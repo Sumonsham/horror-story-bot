@@ -1,24 +1,24 @@
 {
  "horror_bn": {
-  "made": "2026-11-27T01:00+00:00",
+  "made": "2026-11-29T01:00+00:00",
   "lessons": [
-   "Keep narratives focused and concise, as abrupt drop-offs around specific timestamps like 0:57 indicate viewers lose patience during slow setup chapters.",
-   "Prioritize first-person narrative formats ('that happened to me') or dramatic local mysteries, which correlate with higher retention rates compared to standard third-person letter readings.",
-   "Maintain gripping pacing right from the opening chapter, ensuring the initial hook immediately transitions into the core supernatural event to prevent early audience abandonment.",
-   "Utilize rural and semi-urban Bengali settings (such as village cremation grounds and abandoned factories) as they naturally evoke higher engagement and curiosity among the target audience.",
-   "Avoid overly long multi-part structures unless each part maintains high narrative tension, as subsequent episodes often suffer from near-zero watch percentages."
+   "Keep narrative pacing tight right after the introduction to prevent early drop-offs, especially in serial stories like 'অগ্রহায়ণের সেই অভিশপ্ত নিক্তি' where viewers leave around the 'পুরোনো ভিটে' chap",
+   "Shorter, atmospheric standalone pieces such as 'শেষ ট্রামের যাত্রী' generate significantly higher retention and watch-time compared to sprawling multi-part series.",
+   "First-person perspectives ('that happened to me') and direct local folklore ('শহর' or 'গ্রাম' categories) outperform overly stylized or abstract fictional concepts.",
+   "Maintain high stakes throughout the middle chapters instead of relying solely on slow-burn exposition, which loses viewer engagement in longer formats.",
+   "Conclude stories with unresolved, lingering supernatural threats rather than neat resolutions to keep audiences discussing the plot in the comments."
   ],
   "titles": [
-   "Titles that incorporate specific local landmarks, distinct sound/visual sensory words (like blood, footfalls, or night shadows), and clear stakes consistently drive higher initial clicks.",
-   "Shorter, punchy titles ending with relevant emojis perform better than cluttered subtitles containing multiple alternative tags or redundant series labels.",
-   "A/B testing titles is effective for underperforming videos, though titles need an immediate emotional hook related to fear or suspense to genuinely capture attention."
+   "Titles featuring direct sensory or shocking elements (e.g., blood, specific nocturnal sounds, or cryptic objects) achieve higher initial click-through rates.",
+   "Using localized, recognizable settings combined with an uncanny event (e.g., specific stations, markets, or bridges) drives strong curiosity.",
+   "A/B testing titles ('title_b') helps recover underperforming uploads when the initial hook fails to capture audience interest."
   ],
   "requests": [
-   "cremation ground or shashan experiences",
-   "isolated night-time delivery jobs",
-   "abandoned village areas and local coal mines",
-   "fairs and deserted festival grounds",
-   "abandoned hospitals and medical facilities"
+   "Ghost stories involving abandoned or deserted local fairs and shortcuts ('মেলা ভেঙে যাওয়ার পর পোড়ো জায়গা')",
+   "Supernatural encounters in abandoned or midnight hospitals ('পরিত্যক্ত হাসপাতাল')",
+   "Sinister plots involving local boatmen or river journeys ('মাঝির পৈশাচিক ষড়যন্ত্র')",
+   "Creepy survival scenarios in cremation grounds or burial sites ('শ্মশান')",
+   "Isolated and eerie experiences at deserted railway stations or night trains ('নির্জন স্টেশন')"
   ]
  }
 }

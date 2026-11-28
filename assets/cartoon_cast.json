@@ -3505,5 +3505,345 @@
    "missing_fields": [],
    "complete": false
   }
+ },
+ "7b8b1cf56c7b": {
+  "name": "Subimal Roy",
+  "look": "A 28-year-old crime reporter with neatly combed hair, wire-rimmed spectacles, wearing a cream cotton kurta, wrinkled grey woolen shawl, and holding a heavy steel flashlight, wrinkled woolen shawl thrown over his shoulder, notebook pages soaked in dark sticky syrup and hardened into thick cardboard",
+  "design": {
+   "skin": [
+    104,
+    142,
+    186
+   ],
+   "skin_dark": [
+    74,
+    104,
+    142
+   ],
+   "hair": [
+    20,
+    20,
+    24
+   ],
+   "hair_style": "side_part",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    196,
+    222,
+    236
+   ],
+   "shirt_dark": [
+    152,
+    173,
+    184
+   ],
+   "lower": [
+    70,
+    60,
+    52
+   ],
+   "shawl": [
+    130,
+    132,
+    136
+   ],
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 0.97,
+   "build": 0.92,
+   "glasses": [
+    30,
+    30,
+    34
+   ],
+   "hem": 52,
+   "sleeve": "long"
+  },
+  "evidence": [
+   "পুরুষ, তরুণ",
+   "hair: neatly combed",
+   "glasses",
+   "kurta",
+   "shawl",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "neatly combed hair",
+    "wire-rimmed spectacles",
+    "wearing a cream cotton kurta",
+    "wrinkled grey woolen shawl",
+    "wrinkled woolen shawl thrown over his shoulder",
+    "notebook pages soaked in dark sticky syrup"
+   ],
+   "not_drawn": [
+    "holding a heavy steel flashlight",
+    "hardened into thick cardboard"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "49bae4259561": {
+  "name": "Gourango Moira",
+  "look": "A 55-year-old sweet confectioner with thinning greying hair, hollow panicked eyes, drenched in sweat, wearing a stained white banyan, discolored dhoti, and a faded sacred thread, hands were trembling, holding long iron tongs of the furnace with two hands, his sunken cloudy eyes filled with a mad, frenzied violence",
+  "design": {
+   "skin": [
+    110,
+    150,
+    196
+   ],
+   "skin_dark": [
+    80,
+    112,
+    150
+   ],
+   "hair": [
+    150,
+    154,
+    160
+   ],
+   "hair_style": "short",
+   "beard": [
+    215,
+    218,
+    222
+   ],
+   "moustache": null,
+   "shirt": [
+    228,
+    230,
+    232
+   ],
+   "shirt_dark": [
+    177,
+    179,
+    180
+   ],
+   "lower": [
+    228,
+    230,
+    232
+   ],
+   "shawl": null,
+   "feet": [
+    40,
+    48,
+    60
+   ],
+   "height": 1.0,
+   "build": 1.05,
+   "dhoti": true
+  },
+  "evidence": [
+   "পুরুষ, বৃদ্ধ",
+   "hair: short",
+   "hair colour: grey",
+   "dhoti",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "thinning greying hair",
+    "hollow panicked eyes",
+    "discolored dhoti",
+    "his sunken cloudy eyes filled"
+   ],
+   "not_drawn": [
+    "drenched in sweat",
+    "wearing a stained white banyan",
+    "a faded sacred thread",
+    "hands were trembling",
+    "holding long iron tongs of the furnace",
+    "two hands",
+    "a mad",
+    "frenzied violence"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "930412af50c6": {
+  "name": "Alok",
+  "look": "A 19-year-old shop apprentice with disheveled oiled hair, wide frightened eyes, lean frame, wearing a faded striped lungi and bare feet dusted with flour, young helper approaching with a pale face and grabbing Subimal's kurta sleeve",
+  "design": {
+   "skin": [
+    196,
+    206,
+    214
+   ],
+   "skin_dark": [
+    152,
+    160,
+    166
+   ],
+   "hair": [
+    20,
+    20,
+    24
+   ],
+   "hair_style": "short",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    60,
+    120,
+    160
+   ],
+   "shirt_dark": [
+    44,
+    90,
+    120
+   ],
+   "lower": [
+    228,
+    230,
+    232
+   ],
+   "shawl": null,
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 0.97,
+   "build": 0.86,
+   "hem": 52,
+   "sleeve": "long",
+   "dhoti": true
+  },
+  "evidence": [
+   "পুরুষ, তরুণ",
+   "skin: 'pale'",
+   "kurta",
+   "dhoti",
+   "build: thin",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "disheveled oiled hair",
+    "wide frightened eyes",
+    "lean frame",
+    "wearing a faded striped lungi",
+    "bare feet dusted",
+    "a pale face",
+    "grabbing Subimal's kurta sleeve"
+   ],
+   "not_drawn": [
+    "flour",
+    "young helper approaching"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "8099d95bdedb": {
+  "name": "Kadambini",
+  "look": "A horrifying skeletal female specter with taut parchment skin, glowing red ember eyes, dressed in an oil-stained ragged white widow than, bony wrists adorned with blood-red conch bangles, skeletal hunchbacked body emerging from steam coils, dressed in tattered oil-stained white than, facial skin dried tight over bones, and eyes glowing like red-hot coal embers",
+  "design": {
+   "skin": [
+    196,
+    206,
+    214
+   ],
+   "skin_dark": [
+    156,
+    164,
+    171
+   ],
+   "hair": [
+    18,
+    18,
+    22
+   ],
+   "hair_style": "bun",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    228,
+    230,
+    232
+   ],
+   "shirt_dark": [
+    177,
+    179,
+    180
+   ],
+   "lower": [
+    228,
+    230,
+    232
+   ],
+   "shawl": [
+    70,
+    120,
+    190
+   ],
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 0.94,
+   "build": 0.86,
+   "sari": true,
+   "bangles": [
+    220,
+    224,
+    226
+   ],
+   "ghost": true,
+   "alpha": 0.78,
+   "float": 16.0,
+   "ink": [
+    60,
+    40,
+    50
+   ],
+   "glow_eyes": [
+    210,
+    240,
+    250
+   ],
+   "pale": true,
+   "mist": true
+  },
+  "evidence": [
+   "মহিলা, প্রাপ্তবয়স্ক",
+   "bangles",
+   "build: thin",
+   "ghost: see-through, floating, glowing eyes",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "taut parchment skin",
+    "glowing red ember eyes",
+    "dressed in an oil-stained ragged white widow than",
+    "blood-red conch bangles",
+    "dressed in tattered oil-stained white than",
+    "facial skin dried tight over bones",
+    "eyes glowing like red-hot coal embers"
+   ],
+   "not_drawn": [
+    "bony wrists adorned",
+    "skeletal hunchbacked body emerging from steam coils"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
  }
 }
