@@ -616,6 +616,15 @@ class Scene:
             vw = self.W / z
             cx = sx - look * vw * 0.12 + (ox - sx) * 0.15
             cy = gy - h * 0.66
+            if os.getenv("TVTOON_CLEAR_EDGES") != "0" and not portrait:
+                # owner 29 Nov: a thin slice of the listener at the edge looked careless (our people stand at one
+                # depth, so it never read as a shoulder): the listener now stands clearly at the edge third, mostly
+                # in the frame, and the speaker on the other side; if they stand too far apart -> a medium shot
+                sgn = 1.0 if ox >= sx else -1.0
+                cx = ox - sgn * vw * 0.34
+                if abs(sx - cx) > vw * 0.40:
+                    return self.framing(dict(shot, type="medium"), t)
+                cy = min(gy, self.gy_eff(to)) - tall * 0.60
             return cx, cy, z
         if typ == "full":
             z = self.H * 0.66 / h if not portrait else self.W / 760.0
@@ -632,17 +641,66 @@ class Scene:
             return sx, gy - h + hh * 0.42, z
         if typ in ("close", "reaction"):                      # head and shoulders, looking room in front
             hh = self.puppets[who].P["head_h"] * self.cscale(who)
-            z = self.H / (hh * 2.6) if not portrait else self.W / (hh * 2.4)
+            z = self.H / (hh * 2.75) if not portrait else self.W / (hh * 2.4)
             vw = self.W / z
-            cx = sx + look * vw * 0.10
-            cy = gy - h + hh * 0.95
+            cx = sx + look * vw * 0.10 + self._edge_shift(shot, look * vw * 0.10, vw, who, t)
+            cy = gy - h + hh * 0.85                            # (room above a turban / crown)
             if shot.get("move") == "push":
                 z *= 1.0 + 0.07 * G.ease(u)
             return cx, cy, z
-        # medium: from the knees / waist up
-        z = self.H / (h * 0.78) if not portrait else self.W / 620.0
+        # medium: from the knees / waist up - with room above the head (a turban / crown was cut by the frame top)
+        z = self.H / (h * 0.90) if not portrait else self.W / 620.0
         vw = self.W / z
-        return sx + look * vw * 0.12, gy - h * 0.62, z
+        cx_ = sx + look * vw * 0.12 + self._edge_shift(shot, look * vw * 0.12, vw, who, t)
+        bl_ = self._edge_blocker_of(shot, vw, who)
+        if bl_ and not shot.get("_from_edge"):            # someone stands half in the frame: take both in a two-shot
+            return self.framing(dict(shot, type="two", to=bl_, _from_edge=True), t)
+        return cx_, gy - h * 0.65, z
+
+    def _edge_shift(self, shot, off, vw, who, t):
+        """the edge correction of a shot, measured ONCE at its first frame (so the camera never jumps inside it)"""
+        t0 = shot.get("t0", t)
+        key = (id(shot), round(vw, 1), who)
+        cache = self.__dict__.setdefault("_edge_cache", {})
+        if key not in cache:
+            x0 = self.perf[who].x_at(t0) + off
+            self.__dict__["_edge_blocker"] = None
+            cache[key] = self._clear_edges(x0, vw, who, t0) - x0
+            cache[("blocker",) + key] = self.__dict__.get("_edge_blocker")
+        return cache[key]
+
+    def _edge_blocker_of(self, shot, vw, who):
+        return self.__dict__.get("_edge_cache", {}).get(("blocker", id(shot), round(vw, 1), who))
+
+    def _clear_edges(self, cx, vw, who, t):
+        """no one is sliced in half by the edge of a single shot (owner 29 Nov: it looked careless): a person
+        standing ACROSS the frame edge is either taken fully out of the frame or fully into it - whichever needs the
+        smaller camera move - while the subject stays inside the middle 70 %"""
+        if os.getenv("TVTOON_CLEAR_EDGES") == "0":
+            return cx
+        sx = self.perf[who].x_at(t)
+        for _ in range(2):
+            moved = False
+            for c in self.order:
+                if c == who:
+                    continue
+                ox = self.perf[c].x_at(t)
+                half = 0.30 * self.height(c)                   # (half a person's width, arms and turban included)
+                for edge, sgn in ((cx - vw / 2, -1), (cx + vw / 2, 1)):
+                    inside = (edge - ox) * sgn                 # >0: how far the person's centre is inside the frame
+                    if -half < inside < half * 1.6:            # cut by this edge
+                        out_ = inside + half + 8               # move the frame away so he is fully out
+                        in_ = half * 1.6 - inside + 8          # or toward him so he is fully in
+                        for d in sorted((out_ * -sgn, in_ * sgn), key=abs):
+                            if abs((cx + d) - sx) <= vw * 0.35:
+                                cx += d
+                                moved = True
+                                break
+                        else:
+                            self.__dict__["_edge_blocker"] = c     # cannot be cleared: frame the two together
+            if not moved:
+                break
+        return cx
 
     def shot_at(self, t):
         cur = None

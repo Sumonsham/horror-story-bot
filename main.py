@@ -444,6 +444,39 @@ HORROR_CATS = {
                           "a lift in an old north Kolkata building that stops at a floor that does not exist"]},
     # 28 Nov 2026 (owner: "many more kinds, what is watched on YouTube"): the kinds Bengali horror listeners search
     # for most (railway, hospital, hostel, highway, forest-camp, mind-games, regional folk) - each with its own world
+    # ---- owner 29 Nov 2026: still more kinds, so that no two weeks feel alike
+    "digital": {"bn": "মোবাইলের ভয়", "hi": "मोबाइल का डर", "about": "a MODERN DIGITAL horror - a WhatsApp message from "
+                "a dead friend's number, a video call at 3 AM, a photo that changes in the gallery, a smart speaker, a "
+                "live stream; today's Kolkata / small-town life; the phone is the door, never gore",
+                "themes": ["the WhatsApp group where a dead member still types", "a video call from my own number",
+                           "the voice note that records the room after I left", "the gallery photo with one more person each day",
+                           "a delivery app order for a flat that burned down", "the live stream that nobody ended",
+                           "the old phone bought second-hand with its owner's alarms", "the location share of a missing girl"]},
+    "office": {"bn": "অফিসের রাত", "hi": "ऑफिस की रात", "about": "an OFFICE / night-shift horror - an IT park, a call "
+               "centre, a bank's strong room, an old government record room, a newspaper press at night; real work "
+               "routine (shifts, deadlines, the guard, the lift, the server room)",
+               "themes": ["the night shift at the call centre and the caller who knows my name",
+                          "the record room of the old collectorate", "the lift of the empty IT tower at 2 AM",
+                          "the bank strong room's ledger that writes itself", "the newspaper press's last edition",
+                          "the security guard's register of a closed factory", "the overtime nobody approved"]},
+    "nodi": {"bn": "নদী-ঘাটের ভয়", "hi": "नदी-घाट का डर", "about": "a RIVER horror of Bengal - a ferry ghat, a char "
+             "island, a fishing boat on the Padma / Hooghly / Rupnarayan, a cremation ghat, the monsoon flood; the "
+             "boatmen's beliefs (mechho bhoot, the river's call) are part of it",
+             "themes": ["the last ferry with one passenger too many", "the boatman who refuses the north bank after dark",
+                        "a fisherman's net brings up a bride's bangles", "the char island that is there only in the flood",
+                        "the cremation ghat's night keeper", "the river that calls a name in the fog"]},
+    "biye": {"bn": "বিয়েবাড়ির ভয়", "hi": "शादी के घर का डर", "about": "a WEDDING-HOUSE horror - the gaye holud, the "
+             "night before the wedding, the bride's old house, the borjatri bus, the bou-bhat; the warmth and noise of a "
+             "Bengali wedding against a quiet fear",
+             "themes": ["the guest no family invited", "the old bride's trunk opened for the new bride",
+                        "the borjatri bus that took a road not on any map", "the photographer's pictures of the empty chair",
+                        "the bou-bhat cook who cooks for one more", "the conch shell that blows by itself at midnight"]},
+    "pahar": {"bn": "পাহাড়ের ভয়", "hi": "पहाड़ का डर", "about": "a HILLS horror - a Darjeeling / Kalimpong / Sikkim "
+              "homestay, a tea-garden bungalow, a mountain road in the fog, a monastery, an old British cemetery; local "
+              "hill beliefs told with respect",
+              "themes": ["the homestay room the owner never rents", "the tea-garden bungalow's old manager",
+                         "the fog road and the hitch-hiker in a school uniform", "the British cemetery's newest grave",
+                         "the toy train's empty compartment", "the monastery bell that rings at the wrong hour"]},
     "rail": {"bn": "রেলের ভয়", "hi": "रेल का डर", "about": "a RAILWAY horror - a lonely station, the last local, a "
              "level crossing, a signal cabin, an abandoned line or a night express in Bengal; the railway's own world "
              "(timetables, signal lamps, the guard, the gangman) is part of the fear",
@@ -536,11 +569,17 @@ SHOW_NAME = {"bn": {MORNING: "সকালের ভয়", NOON: "দুপু
              "hi": {MORNING: "सुबह का डर", NOON: "दोपहर का डर", EVENING: "रात का डर"}}
 
 
-NEW_PLAIN = ("rail", "hospital", "hostel", "highway", "jongol", "manosik", "lokkotha")
+NEW_PLAIN = ("rail", "hospital", "hostel", "highway", "jongol", "manosik", "lokkotha", "digital", "office", "nodi", "biye",
+             "pahar")
 HORROR_GRID_B = {  # 28 Nov 2026: every other week the new kinds (a channel whose uploads all look alike loses viewers
     # and is at risk as 'repetitive content' - the series stay on their evenings)
     0: ("rail", "rail", "rohoshyo"), 1: ("hospital", "hospital", "karna"), 2: ("lokkotha", "lokkotha", "tantrik"),
     3: ("hostel", "hostel", "notun"), 4: ("highway", "highway", "manosik"), 5: ("jongol", "jongol", "notun"),
+    6: ("sotti", "sotti", "classic"),
+}
+HORROR_GRID_C = {  # 29 Nov 2026: the even weeks take turns between B and C (four weeks, three different programmes)
+    0: ("digital", "digital", "rohoshyo"), 1: ("office", "office", "karna"), 2: ("nodi", "nodi", "tantrik"),
+    3: ("biye", "biye", "notun"), 4: ("pahar", "pahar", "manosik"), 5: ("hospital", "hospital", "notun"),
     6: ("sotti", "sotti", "classic"),
 }
 
@@ -548,7 +587,9 @@ HORROR_GRID_B = {  # 28 Nov 2026: every other week the new kinds (a channel whos
 def category_of(slot_hour, day=None):
     day = dt.datetime.now(extras.IST) if day is None else day
     k = SLOTS.index(slot_hour) if slot_hour in SLOTS else 2
-    grid = HORROR_GRID_B if (env("NEW_KINDS") != "0" and day.isocalendar()[1] % 2 == 0) else HORROR_GRID
+    wk_ = day.isocalendar()[1]
+    grid = ((HORROR_GRID_C if wk_ % 4 == 2 else HORROR_GRID_B) if (env("NEW_KINDS") != "0" and wk_ % 2 == 0)
+            else HORROR_GRID)
     return grid[day.weekday()][k]
 
 
@@ -1089,29 +1130,12 @@ def plan_load(text):
     return {}
 
 
-def plan_story(lang, theme, extra_rules, fmt, parts=1):
-    """A professional writers' room BEFORE the script: (1) plan the whole plot as a chain of cause and effect,
-    every decision and its consequence, the escalating scares, clues and twist; (2) a 'script doctor' finds the
-    plot holes and unrealistic choices and returns the corrected plan. The script then follows it beat by beat."""
-    if MOCK or env("PLAN") == "0" or not env("GEMINI_API_KEY"):
-        return ""
-    key = env("GEMINI_API_KEY")
-    ask1 = f"""You are the head writer of India's best horror audio-drama series. Plan (do not write yet) ONE
-long, realistic, truly frightening {LANGS[lang]['name']} horror story. Idea: {theme}. Telling style: {fmt}.
-Rules and material to use:
-{extra_rules[-9000:]}
-
-Return ONLY JSON (ENGLISH):
-{{"premise": "2 sentences",
- "when_where": "month, weekday, time of day it begins; the exact town/village and place",
- "characters": [{{"name": "", "gender": "male/female", "age": "", "kind": "human/ghost", "who": "relation/job/home", "wants": "", "fears": "", "secret": "ONLY for the one person whose secret is the twist; '' for everybody else"}}],
- "beats": [{{"n": 1, "step": 1, "what_happens": "", "because": "what in the previous beat causes this one", "decision": "who decides what, and WHY (or '')", "follow_up": "how and in which beat this decision is carried out or why it fails - shown, not skipped", "new_fear": "the new, fresh frightening detail of this beat (never a stock phrase)"}}],
- "clues": ["clue - beat where planted - beat where it pays off"],
- "twist": "", "resolution": "what really happened, why, and what became of every character", "last_line": ""}}
-Make {max(14, int(16 * parts))} beats{f" for a story told in {parts} parts of about {int(LONG_MIN)} minutes each (add the key part to every beat: 1 or 2...; part 1 = steps 1-9 and ends on a big cliffhanger, the last part = steps 9-14 and solves everything)" if parts > 1 else ""} that follow THE SHAPE below EXACTLY, step by step,
-in this order (a step may take 2 beats; add the key "step": 1-14 to every beat, and "because": what in the
-previous beat causes this one).
-THE SHAPE (the classic Bengali radio-thriller plot, as in the great Sunday-evening suspense plays - the SHAPE
+# owner 29 Nov 2026: "no story may be of the same kind as another". Every story used to be planned in ONE fixed
+# 14-step shape (arrival - a local's warning - false lead - midpoint - twist), so different stories still felt alike.
+# Now each story gets one of EIGHT different plot shapes (the least used lately - fresh_brief picks it); step 1 (the
+# hook in the first seconds) and step 14 (the last line) stay in all of them.
+STORY_SHAPES = {
+    "classic": """THE SHAPE (the classic Bengali radio-thriller plot, as in the great Sunday-evening suspense plays - the SHAPE
 only, never their stories, names or lines):
  1 HOOK - the most frightening sound or line from later in the story, heard for a moment, not explained.
  2 THE STORYTELLER'S DOOR - the story's own way in (the FRESH BRIEF's opening device): when, where, who and why.
@@ -1131,7 +1155,154 @@ only, never their stories, names or lines):
 11 FACE TO FACE - the confrontation, told slowly, sound by sound, line by line.
 12 THE TWIST - the truth everyone missed; it was PLANTED earlier (a clue from steps 4-8) - fair, never random.
 13 RESOLUTION - calm, in dialogue: what really happened, why, and what became of EVERY person.
-14 THE LAST LINE - one quiet, chilling line from the narrator that keeps the listener awake.
+14 THE LAST LINE - one quiet, chilling line from the narrator that keeps the listener awake.""",
+    "investigation": """THE SHAPE (an investigation: someone pieces the haunting together like a case):
+ 1 HOOK - the most frightening sound or line from later in the story, heard for a moment, not explained.
+ 2 THE CASE - a report, a missing person or a strange death reaches the investigator (doctor, police officer,
+   journalist, insurance clerk, school teacher...): when, where, why him.
+ 3 ON THE SPOT - he and one companion arrive; the 3-4 people involved, each with something to hide.
+ 4 TESTIMONY - two accounts of the same night that do not match; one tiny detail nobody can explain.
+ 5 THE PLACE SPEAKS - he examines the place himself and finds a physical clue that should not exist.
+ 6 HE FEELS IT HIMSELF - the first real fright happens to the investigator, not to a witness.
+ 7 THE LIVING SUSPECT - a rational theory with a living culprit is believed (the false lead).
+ 8 THE RECORD - an old register / letter / photograph / court file brings out the past injustice IN DIALOGUE.
+ 9 SECOND INCIDENT - a witness vanishes, changes or dies; the investigator is cut off.
+10 THE THEORY COLLAPSES - the living suspect is proved innocent; nothing explains it any more.
+11 THE NIGHT WATCH - he waits for it where it happened; face to face, sound by sound.
+12 THE SOLUTION - the truth from a clue PLANTED in steps 4-8 (fair, never random).
+13 THE REPORT - calm: what really happened, why, and what became of every person.
+14 THE LAST LINE - one quiet, chilling line that keeps the listener awake.""",
+    "survival": """THE SHAPE (one night of survival - real time, the dawn is the goal):
+ 1 HOOK - the most frightening sound or line from later in the story, heard for a moment, not explained.
+ 2 STRANDED - a believable reason they are stuck for one night (the last train gone, a flood, a broken car, a
+   curfew, a closed ferry): when, where.
+ 3 THE GROUP - 3-5 people, how they know each other, one old quarrel between two of them.
+ 4 THE FIRST SIGN - something small and wrong; someone laughs it off.
+ 5 WHY THEY CANNOT LEAVE - one tries to go; show exactly why it fails.
+ 6 THE RULE IS LEARNT BY A LOSS - they lose something (a lamp, a phone, a companion for a while) and understand
+   how the thing works.
+ 7 THE PLAN TO LAST TILL DAWN - a clever, practical plan; for a while it works.
+ 8 A SECRET MAKES IT WORSE - one of them hid why the thing came; the quarrel explodes.
+ 9 THE BARRIER FAILS - the plan breaks; the thing is inside / among them.
+10 THE LOWEST HOUR - hours to dawn, no light, someone gone; all is lost.
+11 THE LAST STAND - the final confrontation, sound by sound.
+12 THE TWIST - the truth everyone missed, PLANTED earlier (steps 4-8).
+13 DAWN - calm: what is left, what became of every person, what the daylight shows.
+14 THE LAST LINE - one quiet, chilling line that keeps the listener awake.""",
+    "mind": """THE SHAPE (psychological suspense - is it a ghost or the mind?):
+ 1 HOOK - the most frightening sound or line from later in the story, heard for a moment, not explained.
+ 2 ONE ORDINARY LIFE - the hero's everyday life and one wound (grief, guilt, sleeplessness, a loss), shown not told.
+ 3 THE CHANGE - a move, a new job, a return to an old house; the people around him.
+ 4 SMALL THINGS - things that could be tiredness: a misplaced object, a voice in the next room.
+ 5 THE DOUBTERS - family / a doctor gently say it is his mind; he half believes them.
+ 6 ONLY HE SEES IT - something clear and frightening that nobody else witnesses.
+ 7 THE TEST - he sets a test to prove it is real (a chalk line, a recorder, a locked drawer) - the test answers.
+ 8 WHAT HE BURIED - the past he hid from everyone comes out IN DIALOGUE.
+ 9 THE ONE HE LOVES - someone close is in danger - from the thing, or from him?
+10 NOBODY BELIEVES - he is alone; all is lost.
+11 FACE TO FACE - with the thing and with himself.
+12 THE TWIST - which part was real, from clues PLANTED in steps 4-8 (fair).
+13 RESOLUTION - calm: what really happened and what became of every person (one small question may stay).
+14 THE LAST LINE - one quiet, chilling line that keeps the listener awake.""",
+    "frame": """THE SHAPE (a tale within a tale - a stranger tells it, and the tale reaches the listener):
+ 1 HOOK - the most frightening sound or line from later in the story, heard for a moment, not explained.
+ 2 THE MEETING - the narrator meets a stranger (a night train, a tea stall in the rain, a hospital bench) who
+   offers to tell what happened to him.
+ 3 THE INNER STORY BEGINS - its place, its people, why they were there.
+ 4 THE FIRST WRONG NOTE - in the inner story; the narrator interrupts once with a question.
+ 5 THE WARNING - in the inner story.
+ 6 FIRST FRIGHT - in the inner story; back in the frame something small echoes it (the lamp flickers).
+ 7 THE SEARCH - and a false explanation.
+ 8 THE PAST COMES OUT - in dialogue.
+ 9 IT COMES CLOSER - someone is cut off; the stranger's voice changes as he tells it.
+10 ALL IS LOST - in the inner story.
+11 THE INNER CLIMAX - face to face, sound by sound.
+12 THE TWIST - back in the frame: the truth links the stranger and the narrator (PLANTED earlier).
+13 RESOLUTION - calm: what became of everyone, inside and outside the tale.
+14 THE LAST LINE - one quiet, chilling line that keeps the listener awake.""",
+    "legend": """THE SHAPE (a village legend - the old rule and its price):
+ 1 HOOK - the most frightening sound or line from later in the story, heard for a moment, not explained.
+ 2 THE LEGEND - the village, its old rule and the story everyone half believes, told the way elders tell it.
+ 3 THE ONE WHO DOES NOT BELIEVE - who he is, why he came back / came, his family.
+ 4 THE NIGHT THE RULE MATTERS - a festival, a full moon, a wedding, a harvest.
+ 5 THE ELDER'S WARNING - specific, strange, practical.
+ 6 THE RULE IS BROKEN - by pride, love or need - shown, with its reason.
+ 7 SMALL CONSEQUENCES - the cattle, the well, a child's dream.
+ 8 THE ORIGIN - why the rule exists: an old injustice, told IN DIALOGUE.
+ 9 IT TAKES SOMETHING PRECIOUS - a person, a voice, a face.
+10 THE PRICE - what the spirit wants back; all is lost.
+11 THE OLD RITE - the hero must face it the old way, sound by sound.
+12 THE TWIST - the truth about the legend, PLANTED earlier (steps 4-8).
+13 THE VILLAGE AFTER - calm: what became of every person and of the rule.
+14 THE LAST LINE - one quiet, chilling line that keeps the listener awake.""",
+    "object": """THE SHAPE (a cursed object - it passes from hand to hand):
+ 1 HOOK - the most frightening sound or line from later in the story, heard for a moment, not explained.
+ 2 THE OBJECT - found, bought cheap, inherited or gifted: what it is, exactly, and where it came from.
+ 3 THE FAMILY - the people of the house and their small hopes.
+ 4 THE FIRST WRONG NOTE - around the object, small and specific.
+ 5 SOMEONE RECOGNISES IT - an old dealer / priest / grandmother knows what it is and what it does.
+ 6 THE FIRST PRICE - a small loss that follows the object's 'gift'.
+ 7 GETTING RID OF IT - they sell / throw / burn it - and it comes back (show how).
+ 8 ITS ORIGIN - who made it and why, told IN DIALOGUE (the promise or wrong inside it).
+ 9 IT CHOOSES THE CLOSEST ONE - the person the hero loves most.
+10 NO WAY OUT - every escape tried; all is lost.
+11 UNDOING IT - the hero faces what lives in it, sound by sound.
+12 THE TWIST - the object's real rule, PLANTED earlier (steps 4-8).
+13 RESOLUTION - calm: what became of every person and of the object.
+14 THE LAST LINE - one quiet, chilling line that keeps the listener awake.""",
+    "witness": """THE SHAPE (witnesses - one night told by the people who were there):
+ 1 HOOK - the most frightening sound or line from later in the story, heard for a moment, not explained.
+ 2 THE INCIDENT - the narrator (a reporter, a grandson, a new officer) tells what is known: the date, the place,
+   what was found the next morning.
+ 3 THE FIRST WITNESS - his account, in his own voice and manner.
+ 4 THE SECOND WITNESS - her account does not match his; one detail stands out.
+ 5 THE PLACE TODAY - the narrator goes there; what is still there.
+ 6 THE FIRST FRIGHT - it happens to the narrator himself.
+ 7 THE THIRD WITNESS - the one who was really there that night agrees to speak.
+ 8 THAT NIGHT - his story begins, told forward, scene by scene, in dialogue.
+ 9 IT CAME CLOSER - that night: who was cut off, how.
+10 ALL WAS LOST - that night.
+11 FACE TO FACE - that night, sound by sound.
+12 THE TWIST - one witness is not who he seemed - PLANTED earlier (steps 3-8).
+13 RESOLUTION - calm: what became of every person, then and now.
+14 THE LAST LINE - one quiet, chilling line that keeps the listener awake.""",
+}
+
+
+def shape_of(key):
+    """the plot shape text for the planner and the 14 step names for the script doctor"""
+    text = STORY_SHAPES.get(key) or STORY_SHAPES["classic"]
+    names = [m.group(1).strip().lower() for m in re.finditer(r"^\s*\d+\s+([A-Z][A-Z' -]+?)\s+-", text, re.M)]
+    return text, ", ".join(names[:14])
+
+
+def plan_story(lang, theme, extra_rules, fmt, parts=1):
+    """A professional writers' room BEFORE the script: (1) plan the whole plot as a chain of cause and effect,
+    every decision and its consequence, the escalating scares, clues and twist; (2) a 'script doctor' finds the
+    plot holes and unrealistic choices and returns the corrected plan. The script then follows it beat by beat."""
+    if MOCK or env("PLAN") == "0" or not env("GEMINI_API_KEY"):
+        return ""
+    key = env("GEMINI_API_KEY")
+    shape_key = (STATE.get("fresh") or {}).get("shape") or "classic"
+    shape_text, shape_names = shape_of(shape_key)
+    log(f"  story shape: {shape_key}")
+    ask1 = f"""You are the head writer of India's best horror audio-drama series. Plan (do not write yet) ONE
+long, realistic, truly frightening {LANGS[lang]['name']} horror story. Idea: {theme}. Telling style: {fmt}.
+Rules and material to use:
+{extra_rules[-9000:]}
+
+Return ONLY JSON (ENGLISH):
+{{"premise": "2 sentences",
+ "when_where": "month, weekday, time of day it begins; the exact town/village and place",
+ "characters": [{{"name": "", "gender": "male/female", "age": "", "kind": "human/ghost", "who": "relation/job/home", "wants": "", "fears": "", "secret": "ONLY for the one person whose secret is the twist; '' for everybody else"}}],
+ "beats": [{{"n": 1, "step": 1, "what_happens": "", "because": "what in the previous beat causes this one", "decision": "who decides what, and WHY (or '')", "follow_up": "how and in which beat this decision is carried out or why it fails - shown, not skipped", "new_fear": "the new, fresh frightening detail of this beat (never a stock phrase)"}}],
+ "clues": ["clue - beat where planted - beat where it pays off"],
+ "twist": "", "resolution": "what really happened, why, and what became of every character", "last_line": ""}}
+Make {max(14, int(16 * parts))} beats{f" for a story told in {parts} parts of about {int(LONG_MIN)} minutes each (add the key part to every beat: 1 or 2...; part 1 = steps 1-9 and ends on a big cliffhanger, the last part = steps 9-14 and solves everything)" if parts > 1 else ""} that follow THE SHAPE below EXACTLY, step by step (if THE OWNER'S MODEL STORIES above give steps, blend them: THIS
+shape decides what KIND of plot it is, the model story decides the pacing, the shares of the length and the way of telling),
+in this order (a step may take 2 beats; add the key "step": 1-14 to every beat, and "because": what in the
+previous beat causes this one).
+{shape_text}
 THE FEAR LADDER: every beat is more frightening than the one before (only one short calm moment, just before
 step 9, to make the next fall harder). Every scare is NEW, specific and sensory - never a stock phrase.
 THE CLASSIC BENGALI RADIO-THRILLER SHAPE (the style of the great Kolkata radio suspense plays - style only):
@@ -1149,9 +1320,8 @@ THE CLASSIC BENGALI RADIO-THRILLER SHAPE (the style of the great Kolkata radio s
   night; no flash-forwards; the past appears ONLY when a character tells it or reads it (clearly as a memory).
   A big time jump is allowed only once, at the very end (an epilogue), with a clear spoken bridge."""
     ask2 = """You are a strict script doctor. Here is a horror story plan as JSON. FIRST check THE SHAPE: the
-beats must follow the 14 steps in order (hook, storyteller, arrival, first wrong note, warning, first fright, the
-search with a false lead, midpoint reveal, the ghost comes closer, all is lost, face to face, twist, resolution,
-last line) - add any missing step, move any step that is out of order. Every beat must be CAUSED by the beat
+beats must follow the 14 steps of THIS story's shape in order (""" + shape_names + """) - add any missing
+step, move any step that is out of order. Every beat must be CAUSED by the beat
 before it ("because"); the fear must rise beat by beat; the twist's clue must be planted in steps 4-8.
 Then find EVERY other problem: a decision
 that is not followed up (someone decides to leave - why couldn't he? show it), a person acting unrealistically,
@@ -2749,6 +2919,10 @@ def fresh_brief(history, lang):
         last = {o: max([i for i, r in enumerate(recent) if r.get(k) == o] or [-1]) for o in opts}
         best = sorted(opts, key=lambda o: (cnt[o], last[o], random.random()))
         pick[k] = best[0]
+    if env("STORY_SHAPES") != "0":                    # owner 29 Nov: no two stories of the same shape in a row
+        cnt_ = {o: sum(1 for r in recent if r.get("shape") == o) for o in STORY_SHAPES}
+        last_ = {o: max([i for i, r in enumerate(recent) if r.get("shape") == o] or [-1]) for o in STORY_SHAPES}
+        pick["shape"] = sorted(STORY_SHAPES, key=lambda o: (cnt_[o], last_[o], random.random()))[0]
     used_details = [d for r in recent for d in (r.get("details") or [])][-60:]
     old = [str(h.get("title", ""))[:50] for h in history[-20:] if h.get("title")]
     det = None if MOCK else _gem_json(
@@ -2779,7 +2953,7 @@ def fresh_brief(history, lang):
             log("  title words used too often lately (not in this title): " + ", ".join(over_))
     except Exception:
         pass
-    log(f"  fresh brief: opens with '{pick['opening']}', {pick['telling']}, {pick['ghost']}, twist: {pick['twist']}")
+    log(f"  fresh brief: opens with '{pick['opening']}', {pick['telling']}, {pick['ghost']}, twist: {pick['twist']}, shape: {pick.get('shape', 'classic')}")
     return pick
 
 
@@ -4487,10 +4661,39 @@ AGE_WORDS = {"child": "a small child of about eight", "young": "a young person i
              "adult": "an adult of about forty", "old": "a very old person in their late seventies, with a tired, slightly shaky, aged voice"}
 EMOTION_WORDS = {
     "normal": "naturally", "calm": "calmly and softly", "whisper": "in a frightened whisper, very quietly",
-    "scared": "terrified, breathing fast, voice trembling", "shout": "screaming in panic, very loud",
+    "scared": "scared, breath short, voice shaking a little", "shout": "calling out loudly in fear",
     "angry": "angrily, sharply", "sad": "sadly, slowly, with a heavy heart", "crying": "while crying and sobbing",
     "eerie": "in a low, mysterious voice", "happy": "happily", "excited": "excitedly", "laughing": "laughing",
 }
+# owner 29 Nov 2026: "the voice sounds like stage drama - make it realistic, the storyteller grave". The storyteller
+# never gets the characters' big emotions (an 'eerie'/'scared' line used to send him 'terrified, breathing fast,
+# voice trembling'): his feelings are small and held back, and the characters act like real people, not on a stage.
+NARRATOR_FEEL = {
+    "normal": "plainly and gravely, like telling a true incident", "calm": "quietly, gravely",
+    "whisper": "lower and quieter, close to the listener", "scared": "quietly, with held-back tension",
+    "shout": "firmly, a little louder - never shouting", "angry": "firmly, gravely", "sad": "slowly, with quiet heaviness",
+    "crying": "slowly, with a heavy, saddened voice", "eerie": "low, slow and grave", "happy": "warmly",
+    "excited": "a little quicker, still grave", "laughing": "with a faint smile in the voice",
+}
+REAL_SUFFIX = "like a real person in that moment, not stage acting"
+NARRATOR_TAGS = re.compile(r"<\s*(?:gasp\w*|scream\w*|laugh\w*|giggl\w*|sob\w*|cry\w*|shout\w*|groan\w*|moan\w*|"
+                           r"shriek\w*|pant\w*|howl\w*)\s*>", re.I)
+
+
+def line_feel(ln, narrator):
+    """how ONE line is to be said: the storyteller grave and held back, a character real (never theatrical)"""
+    emo = str(ln.get("emotion", "normal")).lower()
+    if narrator and env("REAL_VOICE") != "0":
+        return NARRATOR_FEEL.get(emo, NARRATOR_FEEL["normal"])
+    feel = EMOTION_WORDS.get(emo, "naturally") + (f", {ln.get('delivery')}" if ln.get("delivery") else "")
+    return feel + (", " + REAL_SUFFIX if env("REAL_VOICE") != "0" else "")
+
+
+def narrator_text(text):
+    """the storyteller does not gasp, scream or sob (those sounds belong to the characters)"""
+    return re.sub(r"\s{2,}", " ", NARRATOR_TAGS.sub(" ", str(text))).strip() if env("REAL_VOICE") != "0" else text
+
+
 NARRATOR_GEMINI = ((os.environ.get("NARRATOR_VOICE") or "Algenib").strip(),
                    "the storyteller: a deep, heavy, grave, low male voice with a little gravel - a man in his fifties "
                    "quietly telling a true incident late at night. Natural, conversational speech, steady and a "
@@ -4596,7 +4799,9 @@ def gemini_line(text, persona, emotion, lang, out_wav, delivery=""):
     if MOCK or env("USE_GEMINI_VOICE") == "0" or extras.TTS_STATE["off"]:
         return False
     voice, who = persona
-    how = EMOTION_WORDS.get(str(emotion).lower(), "naturally")
+    how = line_feel({"emotion": emotion}, str(who).startswith("the storyteller"))
+    if str(who).startswith("the storyteller"):
+        text = narrator_text(text)
     if voice in GEMINI_ALL["female"]:
         how, delivery = female_feel(f"{how}, {delivery}" if delivery else how), ""
     style = f"Character: {who}. Emotion: {how}. " + (f"Delivery: {delivery}. " if delivery else "") + extras.PRONOUNCE[lang]
@@ -4693,7 +4898,9 @@ def estimate_requests(story):
 THEME_PL_EN = {"gram": "Village Ghost Stories", "shohor": "City Horror Stories", "jayga": "Haunted Places",
                "sotti": "Horror Experiences", "classic": "Classic Horror Stories", "rail": "Railway Horror Stories",
                "hospital": "Hospital Horror Stories", "hostel": "Hostel Horror Stories", "highway": "Highway Horror Stories",
-               "jongol": "Forest Horror Stories", "manosik": "Psychological Suspense", "lokkotha": "Bengal Folklore Horror"}
+               "jongol": "Forest Horror Stories", "manosik": "Psychological Suspense", "lokkotha": "Bengal Folklore Horror",
+               "digital": "Mobile Phone Horror", "office": "Night Shift Horror", "nodi": "River Ghost Stories",
+               "biye": "Wedding House Horror", "pahar": "Hill Station Horror"}
 
 
 def theme_playlist(lang, cat, special, festival, true_story):
@@ -4826,11 +5033,11 @@ def prepare_gemini_voices(scenes, voices, lang, max_minutes=45):
     items = []
     for (i, j, ln) in todo:
         voice, who = gemini_persona(voices, ln.get("speaker", "narrator"), ln.get("_revealed", True))
-        feel = EMOTION_WORDS.get(str(ln.get("emotion", "normal")).lower(), "naturally") + (
-            f", {ln.get('delivery')}" if ln.get("delivery") else "")
+        nar_ = str(ln.get("speaker", "narrator")).lower().startswith("narrat")
+        feel = line_feel(ln, nar_)
         if voice in GEMINI_ALL["female"]:
             feel = female_feel(feel)
-        items.append({"text": extras.performed(ln), "plain": extras.strip_tags(str(ln["text"])), "voice": voice,
+        items.append({"text": narrator_text(extras.performed(ln)) if nar_ else extras.performed(ln), "plain": extras.strip_tags(str(ln["text"])), "voice": voice,
                       "who": who, "feel": feel, "spk": voice, "out": os.path.join(WORK, f"g_{i:02d}_{j:02d}.wav"),
                       "lang": lang})
     try:                                              # who speaks with which voice (to check women / men at a glance)
@@ -11622,6 +11829,8 @@ def style_pick(theme="", cat="", sm=None):
                     bag[w] = max(bag.get(w, 0), w_)
         hits = sorted(w for w in want if w in bag or any(w[:5] == b[:5] for b in bag))
         score = sum(bag.get(w, 1.0) for w in hits) - 0.7 * recent.count(n)   # (variety: not the same one always)
+        if recent and recent[-1] == n and len(profs) > 1:   # owner 29 Nov: never the same model story twice running
+            score -= 50
         out.append((n, pr, round(score, 2), ", ".join(hits[:6]) or "সাধারণ মিল (বৈচিত্র্যের জন্য)"))
     out.sort(key=lambda x: (-x[2], recent.count(x[0]), x[0]))
     return out
