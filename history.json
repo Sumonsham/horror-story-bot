@@ -1142,7 +1142,7 @@
    "yt_views": 2,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-11-26T09:28+00:00"
+   "checked": "2026-11-29T10:34+00:00"
   }
  },
  {
@@ -1410,7 +1410,7 @@
    "yt_views": 2,
    "yt_avg_s": 904,
    "yt_avg_pct": 50.5,
-   "checked": "2026-11-26T09:28+00:00"
+   "checked": "2026-11-29T10:34+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -1457,7 +1457,7 @@
    "yt_views": 3,
    "yt_avg_s": 29,
    "yt_avg_pct": 1.2,
-   "checked": "2026-11-26T09:28+00:00"
+   "checked": "2026-11-29T10:34+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -1724,7 +1724,7 @@
    "yt_views": 7,
    "yt_avg_s": 99,
    "yt_avg_pct": 8.8,
-   "checked": "2026-11-26T09:28+00:00"
+   "checked": "2026-11-29T10:34+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -1868,7 +1868,7 @@
    "yt_views": 13,
    "yt_avg_s": 57,
    "yt_avg_pct": 6.2,
-   "checked": "2026-11-26T09:28+00:00"
+   "checked": "2026-11-29T10:34+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -2451,7 +2451,7 @@
    "yt_views": 2,
    "yt_avg_s": 34,
    "yt_avg_pct": 2.1,
-   "checked": "2026-11-26T09:28+00:00"
+   "checked": "2026-11-29T10:34+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -2637,7 +2637,7 @@
    "yt_views": 4,
    "yt_avg_s": 13,
    "yt_avg_pct": 0.7,
-   "checked": "2026-11-26T09:28+00:00"
+   "checked": "2026-11-29T10:34+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -2796,7 +2796,7 @@
    "yt_views": 1,
    "yt_avg_s": 418,
    "yt_avg_pct": 39.7,
-   "checked": "2026-11-26T09:28+00:00"
+   "checked": "2026-11-29T10:34+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -3556,7 +3556,7 @@
    "yt_views": 3,
    "yt_avg_s": 23,
    "yt_avg_pct": 1.8,
-   "checked": "2026-11-26T09:28+00:00"
+   "checked": "2026-11-29T10:34+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -3725,7 +3725,10 @@
    "comments": 1,
    "views": 1,
    "length_s": 1232,
-   "checked": "2026-11-26T09:28+00:00"
+   "yt_views": 1,
+   "yt_avg_s": 190,
+   "yt_avg_pct": 15.4,
+   "checked": "2026-11-29T10:34+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -3749,7 +3752,7 @@
    "yt_views": 5,
    "yt_avg_s": 4,
    "yt_avg_pct": 22.5,
-   "checked": "2026-11-26T09:28+00:00"
+   "checked": "2026-11-29T10:34+00:00"
   }
  },
  {
@@ -3913,7 +3916,7 @@
    "yt_views": 2,
    "yt_avg_s": 318,
    "yt_avg_pct": 29.8,
-   "checked": "2026-11-26T09:28+00:00"
+   "checked": "2026-11-29T10:34+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -4606,10 +4609,10 @@
    "comments": 2,
    "views": 11,
    "length_s": 1083,
-   "yt_views": 10,
-   "yt_avg_s": 50,
-   "yt_avg_pct": 4.6,
-   "checked": "2026-11-26T09:28+00:00"
+   "yt_views": 11,
+   "yt_avg_s": 45,
+   "yt_avg_pct": 4.2,
+   "checked": "2026-11-29T10:34+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -4758,7 +4761,7 @@
    "yt_views": 1,
    "yt_avg_s": 29,
    "yt_avg_pct": 3.4,
-   "checked": "2026-11-26T09:28+00:00"
+   "checked": "2026-11-29T10:34+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -5626,10 +5629,10 @@
    "comments": 2,
    "views": 1,
    "length_s": 1267,
-   "yt_views": 0,
-   "yt_avg_s": 426,
-   "yt_avg_pct": 33.6,
-   "checked": "2026-11-26T09:28+00:00"
+   "yt_views": 1,
+   "yt_avg_s": 29,
+   "yt_avg_pct": 2.3,
+   "checked": "2026-11-29T10:34+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -7634,13 +7637,7 @@
   "date": "2026-11-28T08:31+00:00",
   "lang": "bn",
   "slot": "2026-11-28@14",
-  "pending_comments": [
-   {
-    "id": "1004267018869996",
-    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1880866199598059",
-    "after": 1795926900.0
-   }
-  ],
+  "pending_comments": [],
   "source": null,
   "idea_used": null,
   "trend_used": "A late-night train commuter gets off at a forgotten station where village elders whisper dark tales about a local witch who protects the lost.",
@@ -7779,6 +7776,10 @@
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
    "checked": "2026-11-29T04:33+00:00"
+  },
+  "title_test": {
+   "result": "kept",
+   "views": 4
   }
  },
  {
@@ -7917,17 +7918,23 @@
   "hook_style": "voice",
   "tagline": "প্রতি রাতে সেখানে কেউ টিকিট কাটে!",
   "district": "purulia",
-  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-11-28-20.mp4"
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-11-28-20.mp4",
+  "stats": {
+   "likes": 1,
+   "comments": 2,
+   "views": 8,
+   "length_s": 1231,
+   "yt_views": 0,
+   "yt_avg_s": 0,
+   "yt_avg_pct": 0,
+   "checked": "2026-11-29T10:34+00:00"
+  }
  },
  {
   "date": "2026-11-29T08:31+00:00",
   "lang": "bn",
   "slot": "2026-11-29@14",
   "pending_comments": [
-   {
-    "id": "1640372124506150",
-    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1462094778859802"
-   },
    {
     "id": "2026895381318003",
     "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1462094778859802",
@@ -8071,5 +8078,119 @@
   "hook_style": "voice",
   "district": "kolkata",
   "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-11-29-14.mp4"
+ },
+ {
+  "date": "2026-11-29T14:31+00:00",
+  "lang": "bn",
+  "slot": "2026-11-29@20",
+  "pending_comments": [
+   {
+    "id": "1164364669784030",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1144279604866767"
+   },
+   {
+    "id": "1474075668172998",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1144279604866767",
+    "after": 1796034900.0
+   }
+  ],
+  "source": null,
+  "idea_used": null,
+  "trend_used": null,
+  "len_arm": null,
+  "listener_score": null,
+  "fresh": null,
+  "style_pick": {
+   "sample": "style_sample_2.mp3",
+   "why": "classic, ghost, story",
+   "also": null
+  },
+  "discovery_id": null,
+  "story_class": null,
+  "true_sources": null,
+  "crossover": null,
+  "opening": "question",
+  "category": "classic",
+  "question_post": null,
+  "title_b": "অভিশপ্ত নীল চোখ আর মেঝের নিচের রক্ত হিম করা স্পন্দন 🫀",
+  "theme": "the classic: Edgar Allan Poe's 'The Tell-Tale Heart' (1843)",
+  "format": "two friends telling ghost stories at night, and one story becomes real",
+  "part": 0,
+  "continues": false,
+  "series_id": null,
+  "title": "দ্য টেল-টেল হার্ট | এডগার অ্যালান পো",
+  "festival": null,
+  "summary": "বৃদ্ধ হরিপদবাবুর নীল চোখটা রক্ত হিম করে দিত রতনের। সেই অভিশপ্ত চোখ থেকে মুক্তি পেতে এক চরম সিদ্ধান্ত নিল সে। কিন্তু মৃত্যুর পরেও কি নিভে যায় বুকের ধুকধুকানি? নাকি মেঝের তলদেশ থেকে জেগে ওঠে সেই পিশাচ স্পন্দন? জানতে পুরো গল্পটি শুনুন।",
+  "sequel_of": null,
+  "best_comment_id": null,
+  "special": "classic",
+  "viewer_story_id": null,
+  "classic_id": "poe_telltale",
+  "episode_summary": null,
+  "karna_origin": null,
+  "hidden": 0,
+  "mystery_answer": 0,
+  "facebook": "1144279604866767",
+  "youtube": "a3D5qro2RmY",
+  "fb_reel": "1164364669784030",
+  "fb_story": "1173747165595847",
+  "fb_reel2": "1474075668172998",
+  "yt_short": "jFSfkMVByqM",
+  "thumb_src": "user",
+  "timeline": {
+   "len": 784,
+   "parts": [
+    [
+     0,
+     "⚡ ঝলক"
+    ],
+    [
+     8,
+     "শুরু"
+    ],
+    [
+     18,
+     "অভিশপ্ত শকুনের চোখ"
+    ],
+    [
+     102,
+     "প্রতি রাতের ষড়যন্ত্র"
+    ],
+    [
+     165,
+     "অষ্টম রাতের ভুল"
+    ],
+    [
+     236,
+     "বুকের ধুকধুকানি"
+    ],
+    [
+     295,
+     "ন নৃশংস হত্যাকাণ্ড"
+    ],
+    [
+     361,
+     "মেঝের নিচে গোপন"
+    ],
+    [
+     433,
+     "পুলিশের আগমন"
+    ],
+    [
+     507,
+     "তক্তার ওপর বসা"
+    ],
+    [
+     563,
+     "অদৃশ্য হৃৎস্পন্দনের শব্দ"
+    ],
+    [
+     619,
+     "উন্মাদনার চূড়ান্ত পতন"
+    ]
+   ]
+  },
+  "hook_style": "sound",
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-11-29-20.mp4"
  }
 ]
