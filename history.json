@@ -1066,10 +1066,10 @@
    "comments": 2,
    "views": 4,
    "length_s": 2215,
-   "yt_views": 5,
+   "yt_views": 4,
    "yt_avg_s": 517,
    "yt_avg_pct": 23.4,
-   "checked": "2026-11-26T04:33+00:00"
+   "checked": "2026-11-29T04:33+00:00"
   }
  },
  {
@@ -1106,7 +1106,7 @@
    "yt_views": 7,
    "yt_avg_s": 36,
    "yt_avg_pct": 1.5,
-   "checked": "2026-11-26T04:33+00:00"
+   "checked": "2026-11-29T04:33+00:00"
   }
  },
  {
@@ -1318,7 +1318,7 @@
    "yt_views": 0,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-11-26T04:33+00:00"
+   "checked": "2026-11-29T04:33+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -1364,7 +1364,7 @@
    "yt_views": 0,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-11-26T04:33+00:00"
+   "checked": "2026-11-29T04:33+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -1584,10 +1584,10 @@
    "comments": 2,
    "views": 6,
    "length_s": 993,
-   "yt_views": 5,
-   "yt_avg_s": 0,
-   "yt_avg_pct": 0,
-   "checked": "2026-11-26T04:33+00:00"
+   "yt_views": 6,
+   "yt_avg_s": 45,
+   "yt_avg_pct": 4.6,
+   "checked": "2026-11-29T04:33+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -1631,7 +1631,7 @@
    "yt_views": 1,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-11-26T04:33+00:00"
+   "checked": "2026-11-29T04:33+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -1678,7 +1678,7 @@
    "yt_views": 1,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-11-26T04:33+00:00"
+   "checked": "2026-11-29T04:33+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -3354,7 +3354,7 @@
    "yt_views": 1,
    "yt_avg_s": 30,
    "yt_avg_pct": 0.3,
-   "checked": "2026-11-26T04:33+00:00"
+   "checked": "2026-11-29T04:33+00:00"
   }
  },
  {
@@ -3372,7 +3372,7 @@
    "yt_views": 17,
    "yt_avg_s": 25,
    "yt_avg_pct": 106.1,
-   "checked": "2026-11-26T04:33+00:00"
+   "checked": "2026-11-29T04:33+00:00"
   }
  },
  {
@@ -4396,13 +4396,13 @@
   "stats": {
    "likes": 1,
    "comments": 2,
-   "views": 153,
+   "views": 157,
    "length_s": 1901,
-   "yt_views": 153,
-   "yt_avg_s": 181,
-   "yt_avg_pct": 9.6,
+   "yt_views": 156,
+   "yt_avg_s": 177,
+   "yt_avg_pct": 9.3,
    "yt_drop_at": 3,
-   "checked": "2026-11-26T04:33+00:00"
+   "checked": "2026-11-29T04:33+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -5472,9 +5472,9 @@
    "views": 1,
    "length_s": 1066,
    "yt_views": 1,
-   "yt_avg_s": 117,
-   "yt_avg_pct": 11.1,
-   "checked": "2026-11-26T04:33+00:00"
+   "yt_avg_s": 0,
+   "yt_avg_pct": 0,
+   "checked": "2026-11-29T04:33+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -6729,12 +6729,12 @@
   "stats": {
    "likes": 1,
    "comments": 2,
-   "views": 0,
+   "views": 36,
    "length_s": 903,
    "yt_views": 0,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-11-26T04:33+00:00"
+   "checked": "2026-11-29T04:33+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -7622,6 +7622,12 @@
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
    "checked": "2026-11-28T10:34+00:00"
+  },
+  "title_test": {
+   "result": "swapped",
+   "views_before": 1,
+   "at": "2026-11-29T04:34+00:00",
+   "thumb": true
   }
  },
  {
@@ -7763,7 +7769,17 @@
   },
   "hook_style": "sound",
   "district": "kolkata",
-  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-11-28-14.mp4"
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-11-28-14.mp4",
+  "stats": {
+   "likes": 1,
+   "comments": 2,
+   "views": 4,
+   "length_s": 1054,
+   "yt_views": 0,
+   "yt_avg_s": 0,
+   "yt_avg_pct": 0,
+   "checked": "2026-11-29T04:33+00:00"
+  }
  },
  {
   "date": "2026-11-28T14:31+00:00",
@@ -7902,5 +7918,158 @@
   "tagline": "প্রতি রাতে সেখানে কেউ টিকিট কাটে!",
   "district": "purulia",
   "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-11-28-20.mp4"
+ },
+ {
+  "date": "2026-11-29T08:31+00:00",
+  "lang": "bn",
+  "slot": "2026-11-29@14",
+  "pending_comments": [
+   {
+    "id": "1640372124506150",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1462094778859802"
+   },
+   {
+    "id": "2026895381318003",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1462094778859802",
+    "after": 1796013300.0
+   }
+  ],
+  "source": null,
+  "idea_used": null,
+  "trend_used": "A greedy sweet-shop owner in rural Bengal is haunted at midnight by a sweet-craving Shakchunni demanding a tribute of mishti.",
+  "len_arm": null,
+  "listener_score": 7.0,
+  "fresh": {
+   "opening": "a phone call at the wrong hour",
+   "telling": "a young reporter investigating, interviewing people",
+   "ghost": "a spirit bound to an object",
+   "twist": "two stories that turn out to be one",
+   "setting": "a Kolkata para in the 1970s",
+   "fear": "isolation - nobody believes the hero",
+   "details": [
+    "a heavy bakelite rotary telephone dial featuring a cracked central mirror that reflects an",
+    "the dry, rattling sound of dried palm-leaf hand fans being fanned back and forth by an uns",
+    "the sharp, metallic scent of hot electric iron mixed with the stale starch-water of freshl",
+    "the local para custom of drawing chalk circles around fallen gulmohar petals during twilig",
+    "the everyday 1970s habit of leaving a heavy green glass soda bottle uncapped on the verand"
+   ]
+  },
+  "style_pick": {
+   "sample": "style_sample_2.mp3",
+   "why": "first, person, story",
+   "also": null
+  },
+  "discovery_id": "202611290100-x",
+  "story_class": "fiction",
+  "true_sources": null,
+  "crossover": null,
+  "opening": "question",
+  "category": "sotti",
+  "question_post": null,
+  "title_b": "শ্যামবাজারের পোড়ো মিষ্টির কারখানায় মধ্যরাতের বিভীষিকা 💀",
+  "theme": "A greedy sweet-shop owner in rural Bengal is haunted at midnight by a sweet-craving Shakchunni demanding a tribute of mishti.",
+  "format": "a young reporter investigating, interviewing people",
+  "part": 0,
+  "continues": false,
+  "series_id": null,
+  "title": "শ্যামবাজারের সেই পিতলের ঝাঁঝরি | নলেন গুড়ের কঙ্কাল ও অতৃপ্ত শাঁকচুন্নির বিভীষিকা",
+  "festival": null,
+  "summary": "১৯৭৪ সালের শ্যামবাজারের এক মিষ্টির কারখানায় মাঝরাতে ফুটন্ত গুড়ের কড়াই থেকে উবে যেত সেরকে সের ছানা। অনুসন্ধানে গিয়ে যুগান্তরের তরুণ রিপোর্টার সুবিমল দেখল ফুটন্ত রসে ভেসে ওঠা এক জোড়া লাল শাঁখা পরা কঙ্কাল হাত! কী লুকোনো ছিল তেতাল্লিশের সেই মরচে-ধরা সিন্দুকে?",
+  "sequel_of": null,
+  "best_comment_id": null,
+  "special": "",
+  "viewer_story_id": null,
+  "classic_id": null,
+  "episode_summary": null,
+  "karna_origin": null,
+  "hidden": 4,
+  "mystery_answer": 0,
+  "facebook": "1462094778859802",
+  "youtube": "tLKWCubJRJE",
+  "fb_reel": "1640372124506150",
+  "fb_story": "1510914787592214",
+  "fb_reel2": "2026895381318003",
+  "yt_short": "3bGsNeAYzTQ",
+  "thumb_src": "user",
+  "timeline": {
+   "len": 1340,
+   "parts": [
+    [
+     0,
+     "⚡ ঝলক"
+    ],
+    [
+     12,
+     "শুরু"
+    ],
+    [
+     26,
+     "রহস্যময় ফোন কল"
+    ],
+    [
+     127,
+     "যুগান্তর প্রেস ঘর"
+    ],
+    [
+     212,
+     "নেবুতলা গলির কুয়াশা"
+    ],
+    [
+     291,
+     "গৌরাঙ্গের মিষ্টি কারখানা"
+    ],
+    [
+     374,
+     "ওঝার গণ্ডি ও আলতা পাপাড়ি"
+    ],
+    [
+     450,
+     "রহস্যময় তালপাতার পাখা"
+    ],
+    [
+     511,
+     "ফুটন্ত রসে কঙ্কাল হাত"
+    ],
+    [
+     593,
+     "মরচে ধরা খাতা ও রক্তিম কালি"
+    ],
+    [
+     671,
+     "9"
+    ],
+    [
+     748,
+     "10"
+    ],
+    [
+     824,
+     "11"
+    ],
+    [
+     890,
+     "12"
+    ],
+    [
+     979,
+     "13"
+    ],
+    [
+     1051,
+     "14"
+    ],
+    [
+     1133,
+     "15"
+    ],
+    [
+     1214,
+     "16"
+    ]
+   ]
+  },
+  "hook_style": "voice",
+  "district": "kolkata",
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-11-29-14.mp4"
  }
 ]
