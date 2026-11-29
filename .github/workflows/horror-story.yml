@@ -196,6 +196,19 @@ jobs:
           ANIM_QUALITY: ${{ vars.ANIM_QUALITY }}           # BALANCED (default) or FAST
           ART_MODE: ${{ vars.ART_MODE }}                   # empty = code-drawn characters; cutout = 2.5D AI-drawn parts (when ready)
           ART_MAX_IMAGES: ${{ vars.ART_MAX_IMAGES }}       # pictures one run may make for the 2.5D parts (default 30)
+          # 29-30 Nov 2026: the owner's switches (repo Settings > Variables; empty = on, 0 = off, ONE_A_DAY 1 = on)
+          ONE_A_DAY: ${{ vars.ONE_A_DAY }}                 # 1 = only the 8 PM video (fewer, better videos)
+          UNIVERSE: ${{ vars.UNIVERSE }}                   # 0 = no stories in our own town Kuyashapur
+          DIARY: ${{ vars.DIARY }}                         # 0 = no 'storyteller's diary' note under the story
+          DOCTOR: ${{ vars.DOCTOR }}                       # 0 = the video doctor stops learning
+          NEW_KINDS: ${{ vars.NEW_KINDS }}                 # 0 = only the old weekly kinds of story
+          STORY_SHAPES: ${{ vars.STORY_SHAPES }}           # 0 = every story in the one old plot shape
+          REAL_VOICE: ${{ vars.REAL_VOICE }}               # 0 = the old (more dramatic) voice direction
+          OWNER_VOICE: ${{ vars.OWNER_VOICE }}             # 0 = your own voice clips are not used
+          TVTOON_POLISH: ${{ vars.TVTOON_POLISH }}
+          TVTOON_SHAPE_V2: ${{ vars.TVTOON_SHAPE_V2 }}
+          TVTOON_REAL_PROP: ${{ vars.TVTOON_REAL_PROP }}
+          TVTOON_CLEAR_EDGES: ${{ vars.TVTOON_CLEAR_EDGES }}
         run: python main.py
 
       - name: Keep finished character scenes for a re-run

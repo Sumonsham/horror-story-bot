@@ -2909,6 +2909,66 @@ def overused_title_words(history, last=10, times=3):
     return [w for w, c in sorted(cnt.items(), key=lambda r: -r[1]) if c >= times][:8]
 
 
+# 30 Nov 2026 (owner: "features no other channel has"): OUR OWN STORY WORLD - every few stories happen in one
+# invented Bengal town with its own people, who come back again and again (like a TV universe). The listeners get
+# to know the place, notice its people and the small nods to earlier stories. Never for a 'true story', a classic
+# retelling, a folk tale or a series (those keep their own places). UNIVERSE=0 turns it off.
+UNIVERSE = {
+    "town": "Kuyashapur (কুয়াশাপুর), an invented small town on a river bend in south Bengal - a railway halt, an old "
+            "jute mill that closed in 1987, a ferry ghat, a banyan crossroads, a sub-divisional hospital, a rajbari in "
+            "ruins, a weekly haat on Thursdays",
+    "people": ["Haru-da (হারুদা), who keeps the tea stall at the banyan crossroads and hears every rumour first",
+               "Nibaran-babu (নিবারণবাবু), the retired postmaster who keeps a diary of every strange night since 1971",
+               "Mrinmoyee-di (মৃন্ময়ীদি), the town library's quiet librarian who knows the old records",
+               "Kanai (কানাই), the ferryman who never crosses after the last azan of the evening"],
+}
+UNIVERSE_CATS = ("gram", "shohor", "jayga", "rail", "hospital", "hostel", "highway", "jongol", "manosik", "digital",
+                 "office", "nodi", "biye", "notun")
+
+
+def narrator_diary(story, cat, lang="bn"):
+    """30 Nov 2026 (owner: 'features no other channel has'): 'কথকের ডায়েরি' under every story - one short, TRUE,
+    widely documented note about the real folk belief, custom, place or history the story grew from (what a
+    shakchunni is in Bengal's folklore, why ferries stop at dusk...). It adds real information to an invented story
+    (YouTube / Facebook value original, informative additions). Nothing is invented: unsure = no note. DIARY=0 off."""
+    if MOCK or env("DIARY") == "0":
+        return ""
+    gist = " ".join(str(story.get(k, "")) for k in ("title", "summary", "setting"))[:700]
+    j = _gem_json(
+        "A Bengali horror story was just written (fiction). Story: " + gist + ". Kind: " + str(cat) + ". Write ONE short "
+        "note (2-3 sentences, simple " + ("Bengali" if lang == "bn" else "Hindi") + ") about a REAL, widely documented "
+        "folk belief, custom, place type or piece of history of Bengal that this story draws on - phrased as what "
+        "tradition / folklore says ('লোকবিশ্বাস অনুযায়ী...'), never claiming ghosts are real, never naming a real living "
+        "person, no dates or numbers unless certain. If you are not sure of a true fact, return an empty note. "
+        "Answer ONLY JSON: {\"note\": \"...\"}", temp=0.3)
+    note = str((j or {}).get("note") or "").strip() if isinstance(j, dict) else ""
+    if len(note) < 30:
+        return ""
+    head = "📔 কথকের ডায়েরি: " if lang == "bn" else "📔 कथावाचक की डायरी: "
+    return head + note[:500]
+
+
+def universe_rule(history, cat, special=None):
+    """every 3rd story (of the kinds that may be invented) happens in our own town"""
+    if env("UNIVERSE") == "0" or special or cat not in UNIVERSE_CATS:
+        return ""
+    recent = [h for h in history[-6:] if h.get("title")]
+    if any((h.get("fresh") or {}).get("universe") for h in recent[-2:]):
+        return ""                                     # (not twice in a row - the world stays a treat)
+    if len(history) % 3 and any((h.get("fresh") or {}).get("universe") for h in recent):
+        return ""
+    before = [str(h.get("title", ""))[:60] for h in history if (h.get("fresh") or {}).get("universe")][-4:]
+    if isinstance(STATE.get("fresh"), dict):
+        STATE["fresh"]["universe"] = True
+    log("  this story happens in our own town (Kuyashapur)")
+    return ("\nOUR OWN STORY WORLD (this channel's recurring town): set this story in " + UNIVERSE["town"] + ". "
+            "One or two of these townspeople appear as SIDE characters (never the ghost, never the hero, same name and "
+            "manner every time): " + "; ".join(UNIVERSE["people"]) + ". "
+            + (f"Make ONE small, natural nod to an earlier Kuyashapur story ({'; '.join(before)}) - a single passing "
+               "remark, never a retelling. " if before else "")
+            + "It is clearly fiction: never call Kuyashapur a real place and never say 'true story'.\n")
+
+
 def fresh_brief(history, lang):
     """the devices of THIS story (least used recently) + fresh details (invented by Gemini, checked against the last
     stories) -> STATE['fresh_rule'] for the writer, STATE['fresh'] kept in the history"""
@@ -9652,6 +9712,7 @@ def choose_and_write(slot_hour, history):
         try:                                          # v116: this story's own devices and details
             fresh_brief(history, lang)
             extra_rules += STATE.get("fresh_rule", "")    # (the plan, the writer and the editor all see it)
+            extra_rules += universe_rule(history, cat, special)   # 30 Nov 2026: our own story world
             if not special and STATE.get("fresh"):
                 fmt = STATE["fresh"]["telling"]           # (the way of telling turns too)
         except Exception as e:
@@ -12121,6 +12182,14 @@ def owner_voice_inbox():
         dur = int(v.get("duration") or 0)
         if not (2 <= dur <= 20):
             continue                                  # (longer voices are viewers' / your stories - not greetings)
+        d0_ = int(m.get("date") or 0)
+        if str(m.get("caption") or "").strip().lower().startswith(("কার্টুন", "cartoon")) or any(
+                str((x.get("message") or {}).get("text") or "").strip().lower().startswith(("কার্টুন", "cartoon"))
+                and len(str((x.get("message") or {}).get("text") or "")) < 30
+                and 0 <= int((x.get("message") or {}).get("date") or 0) - d0_ <= 600
+                and str(((x.get("message") or {}).get("chat") or {}).get("id")) == str(chat)
+                for x in (r.get("result") or [])):
+            continue                                  # (29 Nov 2026: 'কার্টুন' after it = the cartoon bot's greeting)
         seen.add(uid)
         changed = True
         ext = ".ogg" if m.get("voice") else os.path.splitext(str(v.get("file_name") or "a.mp3"))[1] or ".mp3"
@@ -14649,6 +14718,11 @@ def main():
     if env("MODE") != "amavasya" and (env("EVENT") == "schedule" or env("MODE") == "auto") and (extras.slot_done(history, SLOT) or (not SLOT and recently_posted(history, hours=2))):
         log("A video for this time slot was already posted - this backup run has nothing to do.")
         return
+    if env("ONE_A_DAY") == "1" and SLOT and str(SLOT).endswith(f"@{NOON}") and env("MODE") in ("", "auto", "story"):
+        # 30 Nov 2026: the owner's switch (repo variable ONE_A_DAY=1): one careful video a day, at 8 PM - fewer,
+        # better videos are the strongest answer to YouTube's 'mass-produced content' rule
+        log(f"ONE_A_DAY=1: only the {EVENING}:00 video is made - nothing to do for {NOON}:00.")
+        return
     if (env("EVENT") == "schedule" or env("MODE") == "auto") and SLOT and "@" in str(SLOT):
         d_, h_ = str(SLOT).split("@")
         post_at = dt.datetime.fromisoformat(d_).replace(hour=int(h_), tzinfo=extras.IST)
@@ -15317,6 +15391,12 @@ def main():
             lnk = (f"https://youtu.be/{p1['youtube']}" if p1.get("youtube")
                    else f"https://www.facebook.com/watch/?v={p1['facebook']}")
             prev_link = ("⏮️ আগের পর্ব আগে শুনে নিন: " if lang == "bn" else "⏮️ पिछला भाग पहले सुनिए: ") + lnk + "\n\n"
+    diary_ = ""
+    try:                                              # 30 Nov 2026: the storyteller's diary - one TRUE note
+        diary_ = narrator_diary(story, cat, lang)
+    except Exception as e:
+        log("  storyteller's diary skipped:", str(e)[:100])
+    story["description"] = (str(story.get("description", "")).strip() + ("\n\n" + diary_ if diary_ else ""))
     description = (f"{title}\n\n{prev_link}{story.get('description', '').strip()}\n\n" + (f"🗳️ {vote_text}\n\n" if vote_text else "")
                    + (f"{L['find_ghost']}\n\n" if hidden and not NO_BAIT else "") + f"{L['your_story']}\n\n{L['share_cta']}\n\n"
                    + f"{ai_note}\n\n{' '.join(tags)}")

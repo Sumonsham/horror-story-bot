@@ -32,3 +32,10 @@ Ground rules (details in the skill and `engine2/RIG_PIPELINE.md`):
   off). The camera keeps headroom and never slices a person at the frame edge (`scene._clear_edges`,
   `TVTOON_CLEAR_EDGES=0`). Cartoon endings are policy-safe: no "write 1/2" or "write your name" comment asks, and a
   made-for-kids video asks nothing (`KIDS_SAFE_END=0` = old).
+- Channel features (owner, 30 Nov 2026): the owner's own 2-20 s Telegram voice clips open the story (horror: any
+  voice; a voice followed within 10 min by the text 'কার্টুন' belongs to the cartoon bot), every 3rd invented story
+  happens in our own town Kuyashapur with recurring townspeople (`universe_rule`, UNIVERSE=0 off), a TRUE
+  'কথকের ডায়েরি' folklore note under each story (`narrator_diary`, DIARY=0 off), `ONE_A_DAY=1` = only the 8 PM video.
+  Cartoon bot: vector-drawn thumbnails, the owner's Telegram thumbnail ('কার্টুন সকাল/দুপুর/সন্ধ্যা'), a matching
+  prompt in the night list, a weekly 'এভাবেই তৈরি হয় আমাদের কার্টুন' Short (MAKING_OF=0 off). The owner's switches
+  are passed as repo variables in the workflow env.
