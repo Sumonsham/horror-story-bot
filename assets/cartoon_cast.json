@@ -3845,5 +3845,888 @@
    "missing_fields": [],
    "complete": false
   }
+ },
+ "64a0ecd316b0": {
+  "name": "Nibaran",
+  "look": "60-year-old Bengali man with grey hair, wearing a white cotton dhoti, faded beige kurta, thick spectacles, carrying a brown leather postman bag, eyelids freezing and breath turning to frost in bone-chilling cold",
+  "design": {
+   "skin": [
+    110,
+    150,
+    196
+   ],
+   "skin_dark": [
+    80,
+    112,
+    150
+   ],
+   "hair": [
+    150,
+    154,
+    160
+   ],
+   "hair_style": "short",
+   "beard": [
+    215,
+    218,
+    222
+   ],
+   "moustache": null,
+   "shirt": [
+    210,
+    214,
+    218
+   ],
+   "shirt_dark": [
+    170,
+    175,
+    180
+   ],
+   "lower": [
+    228,
+    230,
+    232
+   ],
+   "shawl": null,
+   "feet": [
+    40,
+    48,
+    60
+   ],
+   "height": 1.0,
+   "build": 1.05,
+   "glasses": [
+    30,
+    30,
+    34
+   ],
+   "hem": 52,
+   "sleeve": "long",
+   "dhoti": true,
+   "bag": [
+    40,
+    70,
+    110
+   ]
+  },
+  "evidence": [
+   "পুরুষ, বৃদ্ধ",
+   "hair: short",
+   "hair colour: grey",
+   "glasses",
+   "kurta",
+   "dhoti",
+   "bag",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "60-year-old Bengali man",
+    "grey hair",
+    "wearing a white cotton dhoti",
+    "faded beige kurta",
+    "thick spectacles",
+    "carrying a brown leather postman bag"
+   ],
+   "not_drawn": [
+    "eyelids freezing",
+    "breath turning to frost in bone-chilling cold"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "fd32eb894760": {
+  "name": "Shibnath",
+  "look": "40-year-old aristocratic Bengali man with sharp features, slicked back dark hair, wearing a navy blue velvet coat over a white kurta, looking stressed and arrogant, pulling out a brass key from his pocket, collapsing onto his knees with his eyeballs rolling backward inside his head",
+  "design": {
+   "skin": [
+    98,
+    136,
+    182
+   ],
+   "skin_dark": [
+    70,
+    100,
+    138
+   ],
+   "hair": [
+    22,
+    22,
+    26
+   ],
+   "hair_style": "short",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    228,
+    230,
+    232
+   ],
+   "shirt_dark": [
+    177,
+    179,
+    180
+   ],
+   "lower": [
+    60,
+    70,
+    82
+   ],
+   "shawl": null,
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 1.0,
+   "build": 1.0,
+   "hem": 52,
+   "sleeve": "long"
+  },
+  "evidence": [
+   "পুরুষ, প্রাপ্তবয়স্ক",
+   "kurta",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "40-year-old aristocratic Bengali man",
+    "slicked back dark hair",
+    "wearing a navy blue velvet coat over a white kurta"
+   ],
+   "not_drawn": [
+    "sharp features",
+    "looking stressed",
+    "arrogant",
+    "pulling out a brass key from his pocket",
+    "collapsing onto his knees",
+    "his eyeballs rolling backward inside his head"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "f8ff8f5f8977": {
+  "name": "Mrinmoyee",
+  "look": "35-year-old educated Bengali woman with long dark hair tied in a bun, wearing a simple red-bordered saree and black spectacles, observant eyes, observant and questioning Shibnath about the gold-gilded paper",
+  "design": {
+   "skin": [
+    110,
+    150,
+    196
+   ],
+   "skin_dark": [
+    80,
+    112,
+    150
+   ],
+   "hair": [
+    18,
+    18,
+    22
+   ],
+   "hair_style": "bun",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    60,
+    50,
+    160
+   ],
+   "shirt_dark": [
+    40,
+    34,
+    120
+   ],
+   "lower": [
+    60,
+    50,
+    160
+   ],
+   "shawl": [
+    70,
+    120,
+    190
+   ],
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 0.94,
+   "build": 0.9,
+   "sari": true,
+   "glasses": [
+    30,
+    30,
+    34
+   ],
+   "border": [
+    40,
+    40,
+    180
+   ]
+  },
+  "evidence": [
+   "মহিলা, প্রাপ্তবয়স্ক",
+   "hair: bun / braid",
+   "glasses",
+   "saree",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "35-year-old educated Bengali woman",
+    "long dark hair tied in a bun",
+    "wearing a simple red-bordered saree",
+    "black spectacles",
+    "observant eyes"
+   ],
+   "not_drawn": [
+    "observant",
+    "questioning Shibnath about the gold-gilded paper"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "4de72c6b61f9": {
+  "name": "Haru",
+  "look": "28-year-old tea stall owner at the banyan tree crossroads, wearing a checkered gamcha around his neck and worn cotton shirt, curious expression, urging Nibaran to finish his tea before it gets cold",
+  "design": {
+   "skin": [
+    104,
+    142,
+    186
+   ],
+   "skin_dark": [
+    74,
+    104,
+    142
+   ],
+   "hair": [
+    20,
+    20,
+    24
+   ],
+   "hair_style": "short",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    60,
+    120,
+    160
+   ],
+   "shirt_dark": [
+    44,
+    90,
+    120
+   ],
+   "lower": [
+    70,
+    60,
+    52
+   ],
+   "shawl": null,
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 0.97,
+   "build": 0.92,
+   "hem": 22,
+   "sleeve": "elbow"
+  },
+  "evidence": [
+   "পুরুষ, তরুণ",
+   "shirt",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "28-year-old tea stall owner at the banyan tree crossroads",
+    "worn cotton shirt"
+   ],
+   "not_drawn": [
+    "wearing a checkered gamcha around his neck",
+    "urging Nibaran to finish his tea before it gets cold"
+   ],
+   "not_appearance": [
+    "curious expression"
+   ],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "2600ab1244e8": {
+  "name": "Monorama",
+  "look": "16-year-old ghostly Bengali girl, pale translucent spectral skin, burnt saree hem, dark hollow weeping eyes, surrounded by phantom burnt-milk mist, burnt in boiling milk on the hearth at sixteen years old, represented by two white smoky hands descending from the ceiling to choke Shibnath",
+  "design": {
+   "skin": [
+    196,
+    206,
+    214
+   ],
+   "skin_dark": [
+    156,
+    164,
+    171
+   ],
+   "hair": [
+    18,
+    18,
+    22
+   ],
+   "hair_style": "bun",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    228,
+    230,
+    232
+   ],
+   "shirt_dark": [
+    177,
+    179,
+    180
+   ],
+   "lower": [
+    228,
+    230,
+    232
+   ],
+   "shawl": [
+    70,
+    120,
+    190
+   ],
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 0.94,
+   "build": 0.9,
+   "sari": true,
+   "ghost": true,
+   "alpha": 0.78,
+   "float": 16.0,
+   "ink": [
+    60,
+    40,
+    50
+   ],
+   "glow_eyes": [
+    210,
+    240,
+    250
+   ],
+   "pale": true,
+   "mist": true
+  },
+  "evidence": [
+   "মহিলা, তরুণ",
+   "skin: 'pale'",
+   "saree",
+   "ghost: see-through, floating, glowing eyes",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "16-year-old ghostly Bengali girl",
+    "pale translucent spectral skin",
+    "burnt saree hem",
+    "dark hollow weeping eyes",
+    "surrounded by phantom burnt-milk mist",
+    "burnt in boiling milk on the hearth at sixteen years old"
+   ],
+   "not_drawn": [
+    "represented by two white smoky hands descending from the ceiling to choke Shibnath"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "9a3609fdccb4": {
+  "name": "Animesh",
+  "look": "ENGLISH, young adult male reporter with messy black hair, wearing a wet formal shirt and trousers, holding a flashlight with a tense, determined expression, small folding knife in his coat's inner pocket",
+  "design": {
+   "skin": [
+    98,
+    136,
+    182
+   ],
+   "skin_dark": [
+    70,
+    100,
+    138
+   ],
+   "hair": [
+    22,
+    22,
+    26
+   ],
+   "hair_style": "messy",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    150,
+    96,
+    52
+   ],
+   "shirt_dark": [
+    112,
+    70,
+    38
+   ],
+   "lower": [
+    34,
+    32,
+    36
+   ],
+   "shawl": null,
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 1.0,
+   "build": 1.0,
+   "hem": 22,
+   "sleeve": "elbow"
+  },
+  "evidence": [
+   "পুরুষ, প্রাপ্তবয়স্ক",
+   "hair: messy",
+   "hair colour: black",
+   "shirt",
+   "trousers",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "messy black hair",
+    "wearing a wet formal shirt",
+    "trousers"
+   ],
+   "not_drawn": [
+    "young adult male reporter",
+    "holding a flashlight",
+    "a tense",
+    "determined expression",
+    "small folding knife in his coat's inner pocket"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "7013592f1ede": {
+  "name": "Sukumar",
+  "look": "ENGLISH, young man in traditional Bengali attire, drenched in rain, hair matted to his forehead, eyes wide with terror and desperation.",
+  "design": {
+   "skin": [
+    104,
+    142,
+    186
+   ],
+   "skin_dark": [
+    74,
+    104,
+    142
+   ],
+   "hair": [
+    20,
+    20,
+    24
+   ],
+   "hair_style": "topknot",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    60,
+    120,
+    160
+   ],
+   "shirt_dark": [
+    44,
+    90,
+    120
+   ],
+   "lower": [
+    70,
+    60,
+    52
+   ],
+   "shawl": null,
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 0.97,
+   "build": 0.92
+  },
+  "evidence": [
+   "পুরুষ, তরুণ",
+   "hair: matted, tied on top",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "young man in traditional Bengali attire",
+    "hair matted to his forehead",
+    "eyes wide"
+   ],
+   "not_drawn": [
+    "drenched in rain",
+    "terror",
+    "desperation"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "21884f044a5a": {
+  "name": "Brojonath",
+  "look": "ENGLISH, elderly boatman with weathered skin, grey hair, wearing a gamchha around his neck, experienced and fearful of the river's curse.",
+  "design": {
+   "skin": [
+    110,
+    150,
+    196
+   ],
+   "skin_dark": [
+    80,
+    112,
+    150
+   ],
+   "hair": [
+    150,
+    154,
+    160
+   ],
+   "hair_style": "short",
+   "beard": [
+    215,
+    218,
+    222
+   ],
+   "moustache": null,
+   "shirt": [
+    210,
+    214,
+    218
+   ],
+   "shirt_dark": [
+    170,
+    175,
+    180
+   ],
+   "lower": [
+    196,
+    200,
+    204
+   ],
+   "shawl": null,
+   "feet": [
+    40,
+    48,
+    60
+   ],
+   "height": 1.0,
+   "build": 1.05
+  },
+  "evidence": [
+   "পুরুষ, বৃদ্ধ",
+   "hair: short",
+   "hair colour: grey",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "weathered skin",
+    "grey hair"
+   ],
+   "not_drawn": [
+    "elderly boatman",
+    "wearing a gamchha around his neck",
+    "experienced",
+    "fearful of the river's curse"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "49e9dd89e6b2": {
+  "name": "Piyali",
+  "look": "ENGLISH, young newlywed bride in a red Benarasi saree, heavy gold jewelry, sitting trapped inside a dark mahogany palanquin, trembling in fear.",
+  "design": {
+   "skin": [
+    110,
+    150,
+    196
+   ],
+   "skin_dark": [
+    80,
+    112,
+    150
+   ],
+   "hair": [
+    18,
+    18,
+    22
+   ],
+   "hair_style": "bun",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    40,
+    40,
+    180
+   ],
+   "shirt_dark": [
+    31,
+    31,
+    140
+   ],
+   "lower": [
+    40,
+    40,
+    180
+   ],
+   "shawl": [
+    70,
+    120,
+    190
+   ],
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 0.94,
+   "build": 0.9,
+   "sari": true,
+   "necklace": [
+    40,
+    170,
+    220
+   ],
+   "border": [
+    40,
+    170,
+    220
+   ]
+  },
+  "evidence": [
+   "মহিলা, তরুণ",
+   "saree (রং লেখা আছে)",
+   "necklace / ornaments",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "young newlywed bride in a red Benarasi saree",
+    "heavy gold jewelry"
+   ],
+   "not_drawn": [
+    "trembling in fear"
+   ],
+   "not_appearance": [
+    "sitting trapped inside a dark mahogany palanquin"
+   ],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "12049ed702c3": {
+  "name": "Kalnagini",
+  "look": "ENGLISH, ghostly female figure in a tattered blood-stained Benarasi saree, hollow eyes, pale skin, surrounded by a chilling aura and faint smoke, blood-stained Benarasi-clad bride figure with hollow eyes and shadow of unfulfillment",
+  "design": {
+   "skin": [
+    196,
+    206,
+    214
+   ],
+   "skin_dark": [
+    156,
+    164,
+    171
+   ],
+   "hair": [
+    18,
+    18,
+    22
+   ],
+   "hair_style": "bun",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    40,
+    40,
+    180
+   ],
+   "shirt_dark": [
+    31,
+    31,
+    140
+   ],
+   "lower": [
+    40,
+    40,
+    180
+   ],
+   "shawl": [
+    70,
+    120,
+    190
+   ],
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 0.94,
+   "build": 0.9,
+   "sari": true,
+   "ghost": true,
+   "alpha": 0.78,
+   "float": 16.0,
+   "ink": [
+    60,
+    40,
+    50
+   ],
+   "glow_eyes": [
+    210,
+    240,
+    250
+   ],
+   "pale": true,
+   "mist": true
+  },
+  "evidence": [
+   "মহিলা, প্রাপ্তবয়স্ক",
+   "skin: 'pale'",
+   "saree",
+   "ghost: see-through, floating, glowing eyes",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "ghostly female figure in a tattered blood-stained Benarasi saree",
+    "hollow eyes",
+    "pale skin",
+    "faint smoke",
+    "blood-stained Benarasi-clad bride figure",
+    "hollow eyes",
+    "shadow of unfulfillment"
+   ],
+   "not_drawn": [
+    "surrounded by a chilling aura"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "17ef8a96a830": {
+  "name": "Bhairab Thakur",
+  "look": "ENGLISH, wise elderly occult expert with white hair and beard, wearing traditional white dhoti-kurta, sitting in a dimly lit mystical study.",
+  "design": {
+   "skin": [
+    110,
+    150,
+    196
+   ],
+   "skin_dark": [
+    80,
+    112,
+    150
+   ],
+   "hair": [
+    225,
+    228,
+    230
+   ],
+   "hair_style": "short",
+   "beard": [
+    225,
+    228,
+    230
+   ],
+   "moustache": null,
+   "shirt": [
+    228,
+    230,
+    232
+   ],
+   "shirt_dark": [
+    177,
+    179,
+    180
+   ],
+   "lower": [
+    228,
+    230,
+    232
+   ],
+   "shawl": null,
+   "feet": [
+    40,
+    48,
+    60
+   ],
+   "height": 1.0,
+   "build": 1.05,
+   "beard_len": "short",
+   "hem": 52,
+   "sleeve": "long",
+   "dhoti": true
+  },
+  "evidence": [
+   "পুরুষ, বৃদ্ধ",
+   "hair: short",
+   "hair colour: white",
+   "beard: 'beard'",
+   "kurta",
+   "dhoti",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "white hair",
+    "beard",
+    "wearing traditional white dhoti-kurta"
+   ],
+   "not_drawn": [
+    "wise elderly occult expert"
+   ],
+   "not_appearance": [
+    "sitting in a dimly lit mystical study"
+   ],
+   "missing_fields": [],
+   "complete": false
+  }
  }
 }

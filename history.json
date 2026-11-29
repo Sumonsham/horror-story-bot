@@ -6745,7 +6745,8 @@
    "at": "2026-11-26T09:30+00:00",
    "thumb": true
   },
-  "hook_done": true
+  "hook_done": true,
+  "keep30": 63.2
  },
  {
   "date": "2026-11-25T14:31+00:00",
@@ -7503,7 +7504,8 @@
   "title_test": {
    "result": "kept",
    "views": 3
-  }
+  },
+  "hook_done": true
  },
  {
   "date": "2026-11-27T14:31+00:00",
@@ -7631,7 +7633,8 @@
    "views_before": 1,
    "at": "2026-11-29T04:34+00:00",
    "thumb": true
-  }
+  },
+  "hook_done": true
  },
  {
   "date": "2026-11-28T08:31+00:00",
@@ -7786,13 +7789,7 @@
   "date": "2026-11-28T14:31+00:00",
   "lang": "bn",
   "slot": "2026-11-28@20",
-  "pending_comments": [
-   {
-    "id": "1792101068539299",
-    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1001902459637398",
-    "after": 1795948500.0
-   }
-  ],
+  "pending_comments": [],
   "source": null,
   "idea_used": null,
   "trend_used": "A stranded night bus breaks down near the haunted railway platform of Begunkodar where passengers hear a phantom ticket counter bell.",
@@ -8084,10 +8081,6 @@
   "lang": "bn",
   "slot": "2026-11-29@20",
   "pending_comments": [
-   {
-    "id": "1164364669784030",
-    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1144279604866767"
-   },
    {
     "id": "1474075668172998",
     "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1144279604866767",
