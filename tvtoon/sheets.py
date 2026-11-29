@@ -39,8 +39,7 @@ POSES = [  # name, emotion, gesture, turn, mouth
     ("three_quarter_left", "neutral", None, -0.45, None), ("three_quarter_right", "neutral", None, 0.45, None),
     ("side_view", None, None, None, None), ("back_view", None, None, None, None),
 ]
-MISSING_POSES = {"side_view": "a true profile needs its own drawn parts (profile head, one eye, profile body) - planned",
-                 "back_view": "needs a back-of-head hair part and costume back - planned"}
+MISSING_POSES = {}          # 29 Nov 2026: the side view (profile.py) and the back view (puppet 'back') are drawn
 
 
 def still_state(cid, pp, emotion="neutral", gesture=None, turn=0.0, mouth=None, t=1.3):
@@ -113,7 +112,11 @@ def pose_sheet(cid, out):
             _label(ctx, "MISSING", cx, top + chh / 2, 30, (0.75, 0.1, 0.1))
             _label(ctx, "(planned)", cx, top + chh / 2 + 34, 18, (0.4, 0.3, 0.3))
         else:
-            st = still_state(cid, pp, emo, ges, turn, mouth)
+            st = still_state(cid, pp, emo, ges, turn or 0.0, mouth)
+            if name == "side_view":
+                st["side"] = {"d": 1, "mode": "stand", "t": 0.0}
+            elif name == "back_view":
+                st["back"] = True
             ctx.save()
             draw_still(ctx, pp, st, cx, ground, sc)
             ctx.restore()

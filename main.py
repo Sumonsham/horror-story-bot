@@ -12247,6 +12247,8 @@ def thumb_inbox():
         uid, m = u.get("update_id"), u["message"]
         if uid in seen or str((m.get("chat") or {}).get("id")) != str(chat):
             continue
+        if str(m.get("caption") or "").strip().lower().startswith(("কার্টুন", "cartoon")):
+            continue                                 # (29 Nov 2026: a thumbnail for the cartoon bot, not ours)
         doc = m.get("document") or {}
         if m.get("photo"):
             fid = max(m["photo"], key=lambda p: (p.get("width", 0) * p.get("height", 0), p.get("file_size", 0)))["file_id"]

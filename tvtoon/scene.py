@@ -328,6 +328,10 @@ class Scene:
                                                "fall": 1.6}.get(b["act"], 1.0)))
                 pf.acts.append((t0, t1, b["act"]))
                 shot = {"type": "full" if b["act"] in ("jump", "dance", "fall", "bow") else "medium"}
+            elif "turn_away" in b:                             # turns his back on the others for a while
+                t1 = t0 + float(b["turn_away"])
+                pf.backs.append((t0, t1))
+                shot = {"type": "medium"}
             elif "look_back" in b:                             # turn and look back over the shoulder
                 t1 = t0 + float(b["look_back"])
                 pf.lookbacks.append((t0, t1))

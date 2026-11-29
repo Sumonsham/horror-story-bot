@@ -86,6 +86,7 @@ class Perf:
         self.looks = []      # (t0, t1, target_x or None)
         self.facing = []     # (t0, turn)
         self.lookbacks = []  # (t0, t1): looking back over the shoulder
+        self.backs = []      # (t0, t1): standing with the back to us (29 Nov 2026: 'turns his back', 'মুখ ফিরিয়ে')
         self.acts = []       # (t0, t1, kind): jump / dance / nod / shake / bow / fall (actions.py, from the story)
         self.side_talk = False
         self.facing_side = None
@@ -431,6 +432,8 @@ class Perf:
         st["cloth"] = max(-1.0, min(1.0, self.cloth[0] * 5))
         if side_d is not None:
             self._side(st, t, scene, x, side_d, mv, ride, emo, P)
+        elif any(b0 <= t < b1 for b0, b1 in self.backs):
+            st["back"] = True                                      # the back view (no face, the back of the costume)
         self._acts(st, t, P)
         gh = self.pp.spec.get("ghost")
         if gh:                                                     # a ghost floats and drifts up and down

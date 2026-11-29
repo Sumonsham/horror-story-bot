@@ -365,6 +365,26 @@ def head_part(spec, P):
                 G.ellipse(ctx, ex, -hh * 0.31, hw * 0.05, hw * 0.05)
                 fill(ctx, G.rgb("#e6b422"))
                 stroke(ctx, LINE, P["lw"] * 0.6)
+        if C.st.get("back"):                              # THE BACK VIEW: the back of the head, no face
+            bald = "bald" in str(spec.get("hair", {}).get("style", ""))
+            ctx.new_path()
+            G.smooth(ctx, head_points(P, spec, 0.0))
+            ctx.set_source_rgb(*(skin if bald else C.col.get("hair", G.rgb("#1d1410"))))
+            ctx.fill()
+            if bald:                                      # a fringe of hair low at the back
+                ctx.save()
+                ctx.new_path()
+                G.smooth(ctx, head_points(P, spec, 0.0))
+                ctx.clip()
+                ctx.new_path()
+                ctx.rectangle(-hw * 1.2, -hh * 0.52, hw * 2.4, hh * 0.30)
+                fill(ctx, C.col.get("hair", G.rgb("#e8e2d8")), keep=False)
+                ctx.restore()
+            else:                                         # a few strands, a crown whorl
+                for k in (-1, 0, 1):
+                    G.line(ctx, [(k * hw * 0.25, -hh * 0.95), (k * hw * 0.45, -hh * 0.55), (k * hw * 0.38, -hh * 0.22)],
+                           P["lw"] * 0.5, G.shade(C.col.get("hair", G.rgb("#1d1410")), 1.6))
+            return
         draw_face(ctx, C)
     return Part("head", sil, paint)
 
@@ -1480,8 +1500,12 @@ class Puppet:
                 base = self._base(name, p)
                 ctx.set_source_rgb(*C.col.get(base, G.rgb("#ff00ff")) if isinstance(base, str) else base)
                 ctx.fill()
-                if p.paint:
+                if p.paint and not (st.get("back") and p.bone == "spine"):   # (no buttons / collar on the back)
                     p.paint(ctx, C)
+                elif p.paint and st.get("back"):
+                    ctx.new_path()                      # the back: a seam down the middle and the collar line
+                    G.line(ctx, [(0, -P["torso"] * 0.98), (0, -P["torso"] * 0.25)], lw * 0.6,
+                           G.shade(C.col.get(base, (0.5, 0.5, 0.5)) if isinstance(base, str) else base, 0.7))
                 ctx.restore()
                 if POLISH and p.outline:            # pass 3: soft volume light over every part (owner 29 Nov: polished)
                     ctx.save()

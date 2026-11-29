@@ -205,3 +205,162 @@ def still(ep, si, out_jpg, W, H):
         f += 1 / 24.0
     cv2.imwrite(out_jpg, sc.render_frame(t), [cv2.IMWRITE_JPEG_QUALITY, 92])
     return out_jpg
+
+
+def _mood(text):
+    t = str(text or "").lower()
+    for words, emo in ((("scared", "fear", "terrif", "afraid", "ভয়", "डर"), "scared"),
+                       (("laugh", "funny", "joke", "হাসি", "हँस"), "laughing"),
+                       (("angry", "furious", "রাগ", "गुस्"), "angry"),
+                       (("surpris", "shock", "amazed", "wonder", "অবাক", "हैरान"), "surprised"),
+                       (("sad", "cry", "tears", "দুঃখ", "কান্না", "दुख"), "sad")):
+        if any(w in t for w in words):
+            return emo
+    return "happy"
+
+
+def poster(ep, hero, second, out_jpg, W, H, moment=""):
+    """29 Nov 2026 (owner: 'the automatic thumbnails must be made with THESE vector characters'): the thumbnail
+    picture drawn by the cartoon itself - the story's own place (its painted set when it has one) and the hero (and
+    the second character) BIG in the frame, with the face and gesture of the moment. No picture service, and it
+    looks exactly like the video. hero / second = the story's names or cast ids."""
+    import cv2
+    import cairo
+    import numpy as np
+    from tvtoon import scene as SC
+    from tvtoon import sheets as SH
+    from tvtoon import puppet as PP
+    cast = ep.get("cast") or {}
+    ident = lambda n: (cast.get(n) or {}).get("actor") or next(
+        (v.get("actor") for k, v in cast.items() if str(k).lower() == str(n or "").lower()), None) or \
+        (n if n in CH.SPECS else None)
+    h_id, s_id = ident(hero), ident(second) if second else None
+    if not h_id:
+        raise ValueError("no hero for the poster")
+    scenes = ep["scenes"]
+    has = lambda b, c: any(x.get("id") == c for x in b.get("cast") or [])
+    order = sorted(range(len(scenes)), key=lambda i: (not has(scenes[i], h_id), not (s_id and has(scenes[i], s_id)),
+                                                      not (scenes[i].get("world") or {}).get("_bg_image"), i))
+    base = scenes[order[0]]
+    spec = {"location": base["location"], "world": copy.deepcopy(base.get("world", {})), "cast": [],
+            "vehicles": [], "size": [int(W), int(H)], "fps": 24, "subtitles": False, "life": False,
+            "look": os.environ.get("TVTOON_LOOK") or ep.get("look") or "kids",
+            "beats": [{"pause": 2.0, "at": 0.0, "shot": "wide"}]}
+    bg = SC.Scene(spec).render_frame(1.0)                       # the place alone (BGR)
+    bg = cv2.GaussianBlur(bg, (0, 0), 2.2 * H / 1080.0)          # a little depth of field behind the people
+    rgba = cv2.cvtColor(bg, cv2.COLOR_BGR2BGRA)
+    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, int(W), int(H))
+    buf = np.ndarray((int(H), surf.get_stride() // 4, 4), np.uint8, surf.get_data())
+    buf[:, :int(W)] = rgba
+    surf.mark_dirty()
+    ctx = cairo.Context(surf)
+    PP.SCENE_LIGHT = PP.light_for(((base.get("world") or {}).get("hours") or [[0, 12.0]])[0][1], "", base["location"])
+    mood = _mood(moment)
+    ges = {"happy": "explain", "laughing": "belly_laugh", "scared": "scared", "angry": "point", "surprised": "shrug",
+           "sad": None}.get(mood)
+    people = [(s_id, W * 0.70, 0.86, "surprised" if mood != "sad" else "sad", None)] \
+        if s_id and s_id != h_id else []
+    people.append((h_id, W * (0.33 if people else 0.5), 1.0, mood, ges))
+    for cid, x, k, emo, g in people:                             # (the second one first: the hero stands in front)
+        pp = PP.make(CH.SPECS[cid]) if hasattr(PP, "make") else PP.Puppet(CH.SPECS[cid])
+        st = SH.still_state(cid, pp, emo, g, 0.25 if x < W / 2 else -0.25)
+        sc = H * 1.05 * k / pp.P["H"]                            # knees-up: the faces big
+        SH.draw_still(ctx, pp, st, x, H * (1.0 + 0.30 * k), sc)
+    surf.flush()
+    out = np.ndarray((int(H), surf.get_stride() // 4, 4), np.uint8, surf.get_data())[:, :int(W), :3].copy()
+    cv2.imwrite(out_jpg, out, [cv2.IMWRITE_JPEG_QUALITY, 93])
+    return out_jpg
+
+
+_NAMED = [("black", (25, 20, 18)), ("dark brown", (70, 45, 30)), ("brown", (120, 80, 50)), ("tan", (190, 140, 100)),
+          ("light brown", (210, 160, 120)), ("white", (240, 238, 230)), ("cream", (235, 225, 195)), ("grey", (130, 130, 130)),
+          ("silver grey", (200, 200, 200)), ("red", (190, 30, 40)), ("maroon", (120, 25, 35)), ("orange", (235, 130, 40)),
+          ("saffron", (240, 150, 50)), ("yellow", (240, 200, 60)), ("gold", (200, 160, 50)), ("green", (50, 130, 60)),
+          ("dark green", (30, 80, 40)), ("light green", (130, 200, 120)), ("blue", (40, 80, 170)), ("navy blue", (30, 40, 90)),
+          ("sky blue", (110, 170, 220)), ("purple", (90, 45, 140)), ("pink", (230, 120, 160)), ("khaki", (170, 150, 100))]
+
+
+def colour_name(hexcol):
+    h = str(hexcol or "").lstrip("#")
+    try:
+        r, g, b = int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16)
+    except Exception:
+        return ""
+    return min(_NAMED, key=lambda kv: sum((a - c) ** 2 for a, c in zip(kv[1], (r, g, b))))[0]
+
+
+def look_words(cid):
+    """how ONE of our vector characters really looks, in words (for a thumbnail prompt the owner pastes elsewhere)"""
+    sp = CH.SPECS.get(cid) or {}
+    col = sp.get("colours") or {}
+    cos = sp.get("costume") or {}
+    typ = cos.get("type", "")
+    body = sp.get("body") or {}
+    parts = []
+    age = sp.get("age")
+    female = typ in ("saree", "frock") or sp.get("gender") == "female"
+    child = (sp.get("heads") or 5) < 4
+    noun = ("girl" if female else "boy") if child else ("woman" if female else "man")
+    parts.append(("an old " if age and age >= 60 and not child else "a little " if child else "a ") + noun)
+    if body.get("belly", 0) >= 0.08:
+        parts.append("round-bellied, plump")
+    elif body.get("shoulder", 0.7) >= 0.8:
+        parts.append("broad-shouldered")
+    else:
+        parts.append("slim")
+    parts.append(f"{colour_name(col.get('skin'))} skin")
+    hair = (sp.get("hair") or {}).get("style", "")
+    if "bald" in hair:
+        parts.append("bald head" + (" with a small tuft" if "tiki" in hair or "tuft" in hair else ""))
+    elif hair:
+        parts.append(f"{colour_name(col.get('hair'))} hair ({hair.replace('_', ' ')})")
+    f = sp.get("face") or {}
+    if f.get("moustache"):
+        parts.append(f"{f['moustache']} moustache")
+    if f.get("beard"):
+        parts.append("beard")
+    if f.get("glasses") or "glasses" in (sp.get("accessories") or []):
+        parts.append("round glasses")
+    dress = {"kurta_dhoti": f"a {colour_name(col.get('kurta'))} kurta over a {colour_name(col.get('dhoti'))} dhoti",
+             "shirt_trousers": f"a {colour_name(col.get('shirt'))} shirt and {colour_name(col.get('trousers'))} trousers",
+             "tshirt_shorts": f"a {colour_name(col.get('tshirt'))} t-shirt and {colour_name(col.get('shorts'))} shorts",
+             "saree": f"a {colour_name(col.get('saree'))} saree with a {colour_name(col.get('border'))} border and a "
+                      f"{colour_name(col.get('blouse'))} blouse",
+             "frock": f"a {colour_name(col.get('frock'))} frock"}.get(typ, "")
+    if dress:
+        parts.append("wearing " + dress)
+    acc = [a for a in (sp.get("accessories") or []) if a not in ("glasses",)]
+    if "shawl" in acc:
+        parts.append(f"a {colour_name(col.get('shawl'))} shawl over the shoulders")
+    for a in acc:
+        if a in ("turban", "crown", "pagri", "topi", "cap"):
+            c_ = colour_name(col.get(a) or col.get("hat"))
+            parts.append(f"{'an' if c_[:1] in 'aeiou' else 'a'} {c_} {a}")
+    return ", ".join(p for p in parts if p)
+
+
+VECTOR_STYLE = ("flat 2D vector cartoon in the exact style of an Indian Bengali TV cartoon: clean dark-brown outlines "
+                "of even thickness, smooth flat colours with one soft cel-shade, gentle volume light, simple friendly "
+                "faces with big expressive eyes, about 6 heads tall, no photo-realism, no 3D render")
+
+
+def poster_prompt(ep, hero, second, place="", moment="", tall=False):
+    """the thumbnail prompt the owner can paste into an image tool - it describes OUR vector characters exactly,
+    so his picture looks like the video (owner, 29 Nov 2026)"""
+    cast = ep.get("cast") or {}
+    ident = lambda n: (cast.get(n) or {}).get("actor") or next(
+        (v.get("actor") for k, v in cast.items() if str(k).lower() == str(n or "").lower()), None)
+    who = []
+    for n in (hero, second):
+        cid = ident(n) if n else None
+        if cid:
+            who.append(f"{n}: {look_words(cid)}")
+    mood = _mood(moment)
+    return (f"A YouTube thumbnail, {'9:16 tall' if tall else '16:9 wide'}, {VECTOR_STYLE}. "
+            + (" ".join(f"{'Main character, big in the foreground' if k == 0 else 'Second character, a little behind'} - {w}."
+                        for k, w in enumerate(who)))
+            + f" Their faces show strong {mood} emotion, bright eye contact with the viewer."
+            + (f" The moment: {str(moment).rstrip('.')}." if moment else "")
+            + (f" Background: {place}, softly blurred, in the same flat vector style." if place else "")
+            + " Bright, high-contrast colours, clean composition with empty space at the top for a title. "
+              "No text, no letters, no logos, no watermark.")

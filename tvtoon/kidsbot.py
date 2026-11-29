@@ -49,3 +49,5 @@ render_part = BT.render_part
 
 
 still = BT.still
+poster = BT.poster
+poster_prompt = BT.poster_prompt

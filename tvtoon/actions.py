@@ -73,6 +73,9 @@ CUES = [
               "holding the lamp", "holding a lamp", "holds the lamp", "holds up", "with a lantern", "with his lantern",
               "with a torch", "with a small lantern", "লণ্ঠন হাতে", "টর্চ হাতে", "হ্যারিকেন হাতে", "প্রদীপ হাতে",
               "लालटेन लिए", "टॉर्च लिए"]),
+    ("turn_away", ["turns his back", "turned his back", "turns her back", "turned her back", "turns away", "turned away",
+                   "faces away", "facing away", "with his back to", "with her back to", "পিঠ ফিরিয়ে", "মুখ ফিরিয়ে নি",
+                   "উল্টো দিকে ফিরে", "मुँह फेर", "पीठ फेर", "पीठ करके"]),
     ("look_back", ["looks around", "looked around", "looking around", "glances around", "glanced around", "peers", "peered",
                    "peering", "চারদিকে তাকা", "চারপাশে তাকা", "এদিক-ওদিক", "এদিক ওদিক", "इधर-उधर",
                    "looked back", "looks back", "look back", "turned around", "turned round", "turns around", "glanced back",
@@ -477,6 +480,9 @@ class Director:
                     k = ACTS[x] if not (self.animal(a) and x == "bow") else "nod"
                     out.append(("during" if k in ("nod", "shake") else "before", {"who": a, "act": k}))
                     self.log.append(f"{a}: {x}")
+                if x == "turn_away" and a not in self.fixed:   # 29 Nov 2026: the back view
+                    out.append(("during", {"who": a, "turn_away": 2.6}))
+                    self.log.append(f"{a}: turn_away")
                 if x == "look_back" and a not in self.fixed:   # (was named but never acted before 24 Nov 2026)
                     out.append(("during", {"who": a, "look_back": 1.7}))
                     self.log.append(f"{a}: look_back")
