@@ -199,6 +199,7 @@ jobs:
           # 29-30 Nov 2026: the owner's switches (repo Settings > Variables; empty = on, 0 = off, ONE_A_DAY 1 = on)
           ONE_A_DAY: ${{ vars.ONE_A_DAY }}                 # 1 = only the 8 PM video (fewer, better videos)
           UNIVERSE: ${{ vars.UNIVERSE }}                   # 0 = no stories in our own town Kuyashapur
+          VARIED_ENDS: ${{ vars.VARIED_ENDS }}             # 0 = the old fixed opening and goodbye
           DIARY: ${{ vars.DIARY }}                         # 0 = no 'storyteller's diary' note under the story
           DOCTOR: ${{ vars.DOCTOR }}                       # 0 = the video doctor stops learning
           NEW_KINDS: ${{ vars.NEW_KINDS }}                 # 0 = only the old weekly kinds of story

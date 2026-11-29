@@ -2926,6 +2926,51 @@ UNIVERSE_CATS = ("gram", "shohor", "jayga", "rail", "hospital", "hostel", "highw
                  "office", "nodi", "biye", "notun")
 
 
+# 30 Nov 2026 (owner: "the start and the end of every video must NOT be the same - different for every story"):
+# the storyteller's door into the story (one line after the hook, before the title) and his goodbye are written
+# for THIS story (its place, its night, its fear); the channel's 'follow' line comes only every other video, and
+# in turns from several wordings. If Gemini cannot write them, rotating ready lines are used (never one fixed line).
+DOORS = {"bn": ["আজ রাতের গল্প...", "এই গল্পটা শুনুন একা, চুপচাপ...", "আলোটা একটু কমিয়ে দিন... গল্পের নাম",
+                "এমন রাত আসে বছরে একবার... আজকের গল্প", "কান পেতে শুনুন..."],
+         "hi": ["आज रात की कहानी...", "यह कहानी अकेले, चुपचाप सुनिए...", "रोशनी थोड़ी कम कर लीजिए... कहानी का नाम",
+                "ऐसी रात साल में एक बार आती है... आज की कहानी", "कान लगाकर सुनिए..."]}
+GOODBYES = {"bn": ["আজ রাতে আলো নিভিয়ে ঘুমোবেন না যেন... আবার দেখা হবে, অন্ধকারে।",
+                   "জানলাটা বন্ধ আছে তো? ... কাল আবার আসব, নতুন গল্প নিয়ে।",
+                   "পেছনে কেউ দাঁড়িয়ে নেই তো? ... শুভরাত্রি।",
+                   "কিছু গল্প শেষ হয়, কিছু গল্প সঙ্গে থেকে যায়... আবার দেখা হবে।"],
+            "hi": ["आज रात बत्ती बुझाकर मत सोइएगा... फिर मिलेंगे, अंधेरे में।",
+                   "खिड़की बंद है ना? ... कल फिर आऊँगा, नई कहानी के साथ।",
+                   "पीछे कोई खड़ा तो नहीं? ... शुभ रात्रि।",
+                   "कुछ कहानियाँ खत्म होती हैं, कुछ साथ रह जाती हैं... फिर मिलेंगे।"]}
+FOLLOWS = {"bn": ["এমন গল্প আরও শুনতে {page} ফলো করে রাখুন।", "পরের গল্প যেন হাতছাড়া না হয় - {page} ফলো করে রাখুন।",
+                  "রোজ রাতের গল্পের জন্য {page} সঙ্গে থাকুন।"],
+           "hi": ["ऐसी और कहानियों के लिए {page} को फ़ॉलो कर लीजिए।", "अगली कहानी छूट न जाए - {page} को फ़ॉलो कर लीजिए।",
+                  "हर रात की कहानी के लिए {page} के साथ रहिए।"]}
+
+
+def story_door_goodbye(story, lang, history):
+    """(door line, goodbye line) of THIS story - written for it, or from the rotating ready lines"""
+    n = len(history)
+    door, bye = DOORS[lang][n % len(DOORS[lang])], GOODBYES[lang][n % len(GOODBYES[lang])]
+    if MOCK or env("VARIED_ENDS") == "0":
+        return door, bye
+    gist = " ".join(str(story.get(k, "")) for k in ("title", "summary", "setting"))[:600]
+    j = _gem_json(
+        "A " + ("Bengali" if lang == "bn" else "Hindi") + " horror story video (fiction): " + gist + ". Write two "
+        "very short lines for its grave, quiet storyteller (natural spoken " + ("Bengali" if lang == "bn" else "Hindi")
+        + ", no spoilers, no 'follow/like/subscribe', no 'true story'): \"door\" - 5-12 words that open THIS night "
+        "(its place, weather or hour) right before the title is said; \"goodbye\" - 6-14 words, a quiet goodbye "
+        "that belongs ONLY to this story (its place or its fear). Answer ONLY JSON: {\"door\": \"\", \"goodbye\": \"\"}",
+        temp=0.9)
+    if isinstance(j, dict):
+        d_, b_ = str(j.get("door") or "").strip(), str(j.get("goodbye") or "").strip()
+        if 6 <= len(d_) <= 120 and not re.search(r"ফলো|सब्सक्राइब|फ़ॉलो|follow|সত্যি ঘটনা|सच्ची", d_, re.I):
+            door = d_
+        if 8 <= len(b_) <= 150 and not re.search(r"ফলো|सब्सक्राइब|फ़ॉलो|follow|সত্যি ঘটনা|सच्ची", b_, re.I):
+            bye = b_
+    return door, bye
+
+
 def narrator_diary(story, cat, lang="bn"):
     """30 Nov 2026 (owner: 'features no other channel has'): 'কথকের ডায়েরি' under every story - one short, TRUE,
     widely documented note about the real folk belief, custom, place or history the story grew from (what a
@@ -15195,6 +15240,14 @@ def main():
     if district_line(lang):                          # v63: 'আপনাদের ভোটে এ সপ্তাহের জেলা: পুরুলিয়া।'
         tline = f"{tline.rstrip()} {district_line(lang)}"
         log(f"  title line: {tline}")
+    door_, bye_ = "", ""
+    if special != "classic" and env("VARIED_ENDS") != "0":
+        try:                                          # 30 Nov 2026: this story's own door and goodbye
+            door_, bye_ = story_door_goodbye(story, lang, history)
+            tline = f"{door_.rstrip('।.')}... {tline}" if door_ and not tline.startswith(door_[:8]) else tline
+            log(f"  this story's own opening: {door_} | goodbye: {bye_}")
+        except Exception as e:
+            log("  story's own opening / goodbye skipped:", str(e)[:100])
     title_line = {"speaker": "narrator", "emotion": "eerie", "text": tline}
     try:                                              # v112: a real person - YOU - opens the story
         ov_ = owner_intro_wav()
@@ -15304,7 +15357,11 @@ def main():
     # A SHORT ENDING (YouTube: people leave when the story is over - a long goodbye lowers how much of the video
     # is watched): the 'how to join' talk is in the description and the first comment, not spoken any more
     asked = bool(nxt) and any(w in str(nxt) for w in ("ফলো", "फ़ॉलो", "फॉलो"))     # (never 'follow' twice in a row)
-    rest = end_lines[1:] + [{"speaker": "narrator", "text": (L["outro_short"] if asked else L["outro"]).format(page=page)}]
+    if bye_:                                         # 30 Nov 2026: a goodbye of THIS story; 'follow' every 2nd video
+        fl_ = FOLLOWS[lang][(len(history) // 2) % len(FOLLOWS[lang])].format(page=page)
+        rest = end_lines[1:] + [{"speaker": "narrator", "text": bye_ if (asked or len(history) % 2) else f"{fl_} {bye_}"}]
+    else:
+        rest = end_lines[1:] + [{"speaker": "narrator", "text": (L["outro_short"] if asked else L["outro"]).format(page=page)}]
     parts.append({"image": last_img, "lines": rest, "sounds": ["wind"], "mood": "creepy", "voices": voices})
 
     try:
