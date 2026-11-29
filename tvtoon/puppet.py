@@ -1,3 +1,4 @@
+import os
 """the layered vector puppet: builds every part of a character from its identity spec and draws a pose.
 
 Drawing = groups in z order. Inside a group the outlines of all parts are stroked first and the fills drawn after,
@@ -15,9 +16,19 @@ LINE = (0.16, 0.10, 0.08)
 
 # ----------------------------------------------------------------------------------------------- proportions
 
+def real_k(spec):
+    """owner 29 Nov 2026: 'the characters should look at least a little like real people' - grown-ups about 6 heads
+    tall instead of a toy's 4.9, children a little less big-headed (TVTOON_REAL_PROP=0: the old toy proportions)"""
+    if os.getenv("TVTOON_REAL_PROP", "1") == "0" or spec.get("animal") or spec.get("ghost_form"):
+        return 1.0
+    h = float(spec.get("heads") or 5)
+    return 1.22 if h >= 4.2 else 1.10 if h >= 3.0 else 1.0
+
+
 def proportions(spec):
     H = 1000.0 * spec["height"]
-    hh = H / spec["heads"]
+    hb = H / spec["heads"]                          # (the body's widths keep the drawn build)
+    hh = hb / real_k(spec)                          # 29 Nov 2026: nearer real-life proportions (a smaller head)
     b = spec["body"]
     neck = H * b.get("neck", 0.035)
     leg = H * b.get("leg", 0.46)
@@ -30,10 +41,14 @@ def proportions(spec):
     return {"H": H, "head_h": hh, "head_w": hh * spec["head"]["w"], "neck": neck, "leg": leg, "pelvis_up": pelvis_up,
             "torso": torso, "foot_h": foot_h, "thigh": thigh, "shin": shin,
             "uarm": arm * 0.43, "farm": arm * 0.37, "hand": arm * 0.24,
-            "shoulder": hh * b["shoulder"], "shoulder_drop": torso * 0.13, "hip": hh * b["hip"],
-            "waist": hh * b["waist"], "chest": hh * b.get("chest", b["shoulder"] * 0.95),
-            "arm_r": hh * b.get("arm_r", 0.1), "leg_r": hh * b.get("leg_r", 0.13), "belly": b.get("belly", 0.0),
+            "shoulder": hb * b["shoulder"], "shoulder_drop": torso * 0.13, "hip": hb * b["hip"],
+            "waist": hb * b["waist"], "chest": hb * b.get("chest", b["shoulder"] * 0.95),
+            "arm_r": hb * b.get("arm_r", 0.1), "leg_r": hb * b.get("leg_r", 0.13), "belly": b.get("belly", 0.0),
             "stoop": b.get("stoop", 0.0), "lw": H * 0.0055 * spec.get("line_scale", 1.0)}
+
+
+POLISH = os.getenv("TVTOON_POLISH", "1") != "0"   # 29 Nov 2026: soft volume light + contact shadow
+DHOTI_W = 1.55 if os.getenv("TVTOON_SHAPE_V2", "1") != "0" else 1.25   # a dhoti hangs loose, not like tight tubes
 
 
 class Part:
@@ -826,8 +841,15 @@ def torso_pts(P, spec, C, hem):
     sh, ch, wa, hp = P["shoulder"] * k, P["chest"] * k, P["waist"] * k, P["hip"] * k
     belly = P["belly"]
     nw = P["head_w"] * 0.17
-    right = [(hp * 1.0, hem), (wa * (1 + belly), -0.18 * T), (wa * (1 + belly * 0.5), -0.42 * T), (ch, -0.66 * T),
-             (sh, -T * 0.85), (sh * 0.86, -T * 0.96), (sh * 0.55, -T * 1.01), (nw * 1.3, -T * 1.03)]
+    if os.getenv("TVTOON_SHAPE_V2", "1") != "0":
+        # (owner 29 Nov 2026: 'no low-effort look') real shoulders that slope down from the neck instead of a flat box
+        # top, and a round belly that is widest at the middle and tucks in at the hem (it looked like a sack)
+        right = [(hp * (1.0 - 0.10 * min(1.0, belly * 4)), hem), (wa * (1 + belly * 1.25), -0.16 * T),
+                 (wa * (1 + belly * 0.9), -0.38 * T), (ch * (1 + belly * 0.3), -0.62 * T), (sh, -T * 0.83),
+                 (sh * 0.90, -T * 0.92), (sh * 0.66, -T * 0.975), (nw * 1.55, -T * 1.02)]
+    else:
+        right = [(hp * 1.0, hem), (wa * (1 + belly), -0.18 * T), (wa * (1 + belly * 0.5), -0.42 * T), (ch, -0.66 * T),
+                 (sh, -T * 0.85), (sh * 0.86, -T * 0.96), (sh * 0.55, -T * 1.01), (nw * 1.3, -T * 1.03)]
     left = [(-x, y) for x, y in reversed(right)]
     return right + [(0, -T * 1.0)] + left
 
@@ -934,16 +956,18 @@ def body_parts(spec, P):
                 ctx.restore()
         parts.append(Part("root", sk_sil, sk_paint))
 
-    hem = {"shirt_trousers": P["pelvis_up"] * 0.55, "tshirt_shorts": P["pelvis_up"] * 0.5, "kurta_dhoti": P["pelvis_up"] + H * 0.17,
+    kurta_len = H * (0.09 if (P["belly"] >= 0.05 and os.getenv("TVTOON_SHAPE_V2", "1") != "0") else 0.17)
+    hem = {"shirt_trousers": P["pelvis_up"] * 0.55, "tshirt_shorts": P["pelvis_up"] * 0.5, "kurta_dhoti": P["pelvis_up"] + kurta_len,
            "saree": (-P["torso"] * 0.24 if not spec["face"].get("wrinkles") else P["pelvis_up"] * 0.3), "frock": P["pelvis_up"] * 0.15}[typ]
     top_col = {"shirt_trousers": "shirt", "tshirt_shorts": "tshirt", "kurta_dhoti": "kurta", "saree": "blouse",
                "frock": "frock"}[typ]
 
     def t_pts(C):
         pts = torso_pts(P, spec, C, hem)
-        if typ == "kurta_dhoti":                       # the kurta flares to the knees
-            pts[0] = (pts[0][0] * 1.18, pts[0][1])
-            pts[-1] = (pts[-1][0] * 1.18, pts[-1][1])
+        if typ == "kurta_dhoti":                       # the kurta flares to the knees (a big belly: it hangs straight)
+            fl = 1.18 if (P["belly"] < 0.05 or os.getenv("TVTOON_SHAPE_V2", "1") == "0") else 1.02
+            pts[0] = (pts[0][0] * fl, pts[0][1])
+            pts[-1] = (pts[-1][0] * fl, pts[-1][1])
         return pts
 
     def t_sil(ctx, C):
@@ -1045,8 +1069,15 @@ def body_parts(spec, P):
                 stroke(ctx, LINE, lw * 0.4)
         if "shawl" in acc:                                  # a shawl over both shoulders
             ctx.new_path()
-            G.smooth(ctx, [(-sh * 1.05, -T * 0.95), (-sh * 0.5, -T * 1.06), (sh * 0.5, -T * 1.06), (sh * 1.05, -T * 0.95),
-                           (sh * 0.9, -T * 0.45), (sh * 0.5, -T * 0.78), (-sh * 0.5, -T * 0.78), (-sh * 0.9, -T * 0.45)], tension=0.35)
+            if os.getenv("TVTOON_SHAPE_V2", "1") != "0":   # draped over the sloping shoulders, a V in front
+                nw_ = P["head_w"] * 0.17
+                G.smooth(ctx, [(-sh * 1.04, -T * 0.82), (-sh * 0.70, -T * 0.97), (-nw_ * 1.7, -T * 1.045),
+                               (nw_ * 1.7, -T * 1.045), (sh * 0.70, -T * 0.97), (sh * 1.04, -T * 0.82),
+                               (sh * 0.80, -T * 0.50), (sh * 0.40, -T * 0.64), (0, -T * 0.74), (-sh * 0.40, -T * 0.64),
+                               (-sh * 0.80, -T * 0.50)], tension=0.3)
+            else:
+                G.smooth(ctx, [(-sh * 1.05, -T * 0.95), (-sh * 0.5, -T * 1.06), (sh * 0.5, -T * 1.06), (sh * 1.05, -T * 0.95),
+                               (sh * 0.9, -T * 0.45), (sh * 0.5, -T * 0.78), (-sh * 0.5, -T * 0.78), (-sh * 0.9, -T * 0.45)], tension=0.35)
             fill(ctx, C.col.get("shawl", G.rgb("#7a5230")))
             stroke(ctx, LINE, lw * 0.9)
         if "torn" in acc:                                   # rags: a few tears and patches
@@ -1287,13 +1318,13 @@ def leg_parts(spec, P, side):
 
         def sh_sil(ctx, C):
             ctx.new_path()
-            wide = 1.25 if typ == "kurta_dhoti" else 1.0
+            wide = DHOTI_W if typ == "kurta_dhoti" else 1.0
             G.capsule(ctx, P["shin"], r * 0.92 * wide, r * 0.72 * (1.15 if typ == "shirt_trousers" else 1.0))
 
         def sh_paint(ctx, C):
             if gcol and typ != "tshirt_shorts":
                 ctx.save()
-                wide = 1.25 if typ == "kurta_dhoti" else 1.0
+                wide = DHOTI_W if typ == "kurta_dhoti" else 1.0
                 ctx.new_path()
                 G.capsule(ctx, P["shin"], r * 0.92 * wide, r * 0.72 * (1.15 if typ == "shirt_trousers" else 1.0))
                 ctx.clip()
@@ -1424,6 +1455,33 @@ class Puppet:
                 if p.paint:
                     p.paint(ctx, C)
                 ctx.restore()
+                if POLISH and p.outline:            # pass 3: soft volume light over every part (owner 29 Nov: polished)
+                    ctx.save()
+                    ctx.set_matrix(W[p.bone].multiply(m0))
+                    p.sil(ctx, C)
+                    ctx.set_matrix(m0)
+                    ctx.clip()
+                    hh_ = P["H"] * scale
+                    g_ = cairo.LinearGradient(x - hh_ * 0.32 * flip, y - hh_ * 1.02, x + hh_ * 0.30 * flip, y - hh_ * 0.05)
+                    g_.add_color_stop_rgba(0.0, 1, 0.97, 0.9, 0.16)
+                    g_.add_color_stop_rgba(0.42, 1, 1, 1, 0.0)
+                    g_.add_color_stop_rgba(0.62, 0.05, 0.03, 0.1, 0.0)
+                    g_.add_color_stop_rgba(1.0, 0.05, 0.03, 0.1, 0.16)
+                    ctx.set_source(g_)
+                    ctx.paint()
+                    ctx.restore()
+        if POLISH and not only:                         # a soft contact shadow under the feet (they stand ON the ground)
+            ctx.save()
+            ctx.set_matrix(m0)
+            ctx.translate(x, y + P["H"] * scale * 0.01)
+            ctx.scale(1.0, 0.16)
+            rg = cairo.RadialGradient(0, 0, 0, 0, 0, P["H"] * scale * 0.28)
+            rg.add_color_stop_rgba(0, 0, 0, 0, 0.22)
+            rg.add_color_stop_rgba(1, 0, 0, 0, 0.0)
+            ctx.set_source(rg)
+            ctx.arc(0, 0, P["H"] * scale * 0.28, 0, 6.2832)
+            ctx.fill()
+            ctx.restore()
         return W
 
     def _base(self, gname, p):

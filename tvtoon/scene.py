@@ -621,8 +621,8 @@ class Scene:
                 # depth, so it never read as a shoulder): the listener now stands clearly at the edge third, mostly
                 # in the frame, and the speaker on the other side; if they stand too far apart -> a medium shot
                 sgn = 1.0 if ox >= sx else -1.0
-                cx = ox - sgn * vw * 0.34
-                if abs(sx - cx) > vw * 0.40:
+                cx = ox - sgn * vw * 0.27
+                if abs(sx - cx) > vw * 0.42:
                     return self.framing(dict(shot, type="medium"), t)
                 cy = min(gy, self.gy_eff(to)) - tall * 0.60
             return cx, cy, z

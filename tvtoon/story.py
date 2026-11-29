@@ -177,7 +177,10 @@ ROOM_KINDS = [  # first match wins
 
 OUTDOOR_WORDS = [
     ("seaside", ["sea", "beach", "seaside", "shore", "digha", "puri", "সমুদ্র", "সৈকত"]),
-    ("mountain", ["mountain", "darjeeling", "hill station", "himalaya", "peak", "dooars", "kalimpong", "পাহাড়"]),
+    ("mountain", ["mountain", "darjeeling", "hill station", "himalaya", "peak", "dooars", "kalimpong", "পাহাড়",
+                  # 29 Nov 2026: the gods' places were drawn as a village road (the Kali story)
+                  "celestial", "heaven", "heavenly", "swarga", "svarga", "kailash", "kailasa", "summit", "plateau",
+                  "battlefield", "স্বর্গ", "কৈলাস", "যুদ্ধক্ষেত্র", "स्वर्ग", "कैलाश"]),
     ("market", ["market", "bazaar", "bazar", "haat", "fair", "mela", "বাজার", "হাট", "মেলা"]),
     ("temple", ["temple", "mandir", "shrine", "kali bari", "kalibari", "মন্দির", "কালীবাড়ি"]),
     ("school", ["school", "স্কুল", "বিদ্যালয়"]),
