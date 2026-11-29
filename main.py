@@ -442,6 +442,65 @@ HORROR_CATS = {
                           "a second-hand book from College Street with notes written by a dead man",
                           "a PG room where the previous girl left everything behind",
                           "a lift in an old north Kolkata building that stops at a floor that does not exist"]},
+    # 28 Nov 2026 (owner: "many more kinds, what is watched on YouTube"): the kinds Bengali horror listeners search
+    # for most (railway, hospital, hostel, highway, forest-camp, mind-games, regional folk) - each with its own world
+    "rail": {"bn": "রেলের ভয়", "hi": "रेल का डर", "about": "a RAILWAY horror - a lonely station, the last local, a "
+             "level crossing, a signal cabin, an abandoned line or a night express in Bengal; the railway's own world "
+             "(timetables, signal lamps, the guard, the gangman) is part of the fear",
+             "themes": ["the last local that stops at a station closed years ago", "a signalman's night in a cabin by the "
+                        "paddy fields", "a passenger who gets on at every station but never gets off",
+                        "the waiting room of a junction at 2 AM", "the gangman who walks the line after the accident",
+                        "a level-crossing gate that comes down by itself", "a goods train with one lit compartment",
+                        "the ticket checker who checks the tickets of the dead", "a station master's last night duty",
+                        "the abandoned narrow-gauge line in the hills"]},
+    "hospital": {"bn": "হাসপাতালের রাত", "hi": "अस्पताल की रात", "about": "a HOSPITAL night-duty horror - a nurse, a "
+                 "junior doctor, a ward boy or a patient's relative in a government hospital, a nursing home or a "
+                 "morgue at night; real hospital routine, never gore",
+                 "themes": ["the patient in bed 13 who was discharged last year", "a junior doctor's first night in the "
+                            "old ward", "the lift that stops at the closed floor", "a nurse hears the call bell of an "
+                            "empty cabin", "the morgue attendant's ledger", "the night the generator failed",
+                            "an old ambulance that brings no patient", "the children's ward and the lullaby",
+                            "the X-ray that shows someone standing behind", "the relative who waits on the bench every night"]},
+    "hostel": {"bn": "হস্টেল-মেসের ভূত", "hi": "हॉस्टल का भूत", "about": "a HOSTEL / MESS horror - students or young "
+               "workers in a college hostel, a boys' or girls' mess or a PG in Kolkata or a district town; friendship, "
+               "pranks, exams, a room nobody takes",
+               "themes": ["room 17 that the hostel never gives anyone", "the senior who still comes to the ragging night",
+                          "a mess cook who cooks for one more person", "the exam-night study group of five that became six",
+                          "a girls' hostel and the warden's rule after 10 PM", "the roof where the old student fell",
+                          "the voice in the common bathroom", "a PG landlady's locked room", "the hostel's old register",
+                          "the friend who left the group chat a year ago and still writes"]},
+    "highway": {"bn": "হাইওয়ের রাত", "hi": "हाईवे की रात", "about": "a HIGHWAY / night-road horror - a truck driver, a "
+                "bike rider, a taxi or a lorry dhaba on a national highway or a lonely district road at night",
+                "themes": ["the hitch-hiker on NH-34 at midnight", "a dhaba that is open only after 2 AM",
+                           "the milestone that shows the same distance all night", "a truck driver's helper who saw a "
+                           "wedding party on the road", "the ambulance siren behind the bike", "the toll booth on an "
+                           "old road", "a taxi booked by a dead passenger", "the bridge where the headlights die",
+                           "the petrol pump attendant's night shift", "a broken-down bus and the village nobody knows"]},
+    "jongol": {"bn": "জঙ্গলের ভয়", "hi": "जंगल का डर", "about": "a FOREST / TRAVEL horror - a trek, a forest bungalow, "
+               "a camp or a jungle village in the Sundarbans, the Dooars, Jhargram, Purulia or the hills; the forest "
+               "and its rules are the fear",
+               "themes": ["a forest bungalow's caretaker and his one rule", "the Sundarbans boat and Bonbibi's warning",
+                          "a trek group that counts one more at night", "the Dooars tea garden and the elephant path",
+                          "the Jhargram sal forest and the drum at midnight", "a camp fire and the voice from the trees",
+                          "the hill homestay's locked attic", "a wildlife photographer's last pictures",
+                          "the forest guard's tower", "a river island that is not on the map"]},
+    "manosik": {"bn": "মনের ভয় (সাসপেন্স)", "hi": "मन का डर (सस्पेंस)", "about": "a PSYCHOLOGICAL suspense-horror - is "
+                "it a ghost or the mind? Slow dread, an unreliable feeling, a real explanation that is almost there, and "
+                "one last line that leaves the listener unsure; no cheap jump scares",
+                "themes": ["a man who hears his own voice on the phone", "the photo that changes a little every day",
+                           "a wife who sets one more plate at dinner", "the mirror that is one second late",
+                           "a writer whose diary writes back", "the neighbour who knows tomorrow",
+                           "the dream that comes true every Thursday", "a lift that always goes to the 9th floor",
+                           "the voice notes from a number that does not exist", "the house that is a little bigger inside"]},
+    "lokkotha": {"bn": "লোককথার অপদেবতা", "hi": "लोककथा के प्रेत", "about": "a FOLKLORE horror of a REGION of Bengal "
+                 "(Purulia, Bankura, Birbhum, Sundarbans, North Bengal, Medinipur) with its own local spirit, rite, "
+                 "song or festival - told exactly as the local belief has it, with respect",
+                 "themes": ["the Bhadu song that someone answers from the dark", "a Purulia chhau mask that must not be "
+                            "worn after the festival", "Bonbibi and Dakshin Rai in a Sundarbans honey trip",
+                            "the dokra artisan's village and the clay figure", "a Birbhum baul's last song",
+                            "the Tusu festival night in a Bankura village", "a Medinipur pattachitra that tells the future",
+                            "the North Bengal Mech village and the river spirit", "the gajan festival and the sannyasi "
+                            "who never ate", "a jhumur singer's voice in the empty field"]},
     "jayga": {"bn": "ভুতুড়ে জায়গা", "hi": "भुतहा जगहें", "about": "a story set in a REAL place of India famous for "
               "ghost legends (its real history and legend researched, then a believable dramatized story there)",
               "themes": ["Dow Hill and the Victoria Boys' School road in Kurseong", "Begunkodor railway station in Purulia",
@@ -477,10 +536,20 @@ SHOW_NAME = {"bn": {MORNING: "সকালের ভয়", NOON: "দুপু
              "hi": {MORNING: "सुबह का डर", NOON: "दोपहर का डर", EVENING: "रात का डर"}}
 
 
+NEW_PLAIN = ("rail", "hospital", "hostel", "highway", "jongol", "manosik", "lokkotha")
+HORROR_GRID_B = {  # 28 Nov 2026: every other week the new kinds (a channel whose uploads all look alike loses viewers
+    # and is at risk as 'repetitive content' - the series stay on their evenings)
+    0: ("rail", "rail", "rohoshyo"), 1: ("hospital", "hospital", "karna"), 2: ("lokkotha", "lokkotha", "tantrik"),
+    3: ("hostel", "hostel", "notun"), 4: ("highway", "highway", "manosik"), 5: ("jongol", "jongol", "notun"),
+    6: ("sotti", "sotti", "classic"),
+}
+
+
 def category_of(slot_hour, day=None):
     day = dt.datetime.now(extras.IST) if day is None else day
     k = SLOTS.index(slot_hour) if slot_hour in SLOTS else 2
-    return HORROR_GRID[day.weekday()][k]
+    grid = HORROR_GRID_B if (env("NEW_KINDS") != "0" and day.isocalendar()[1] % 2 == 0) else HORROR_GRID
+    return grid[day.weekday()][k]
 
 
 def when_words(lang, slot_hour, days_ahead):
@@ -502,7 +571,7 @@ def next_time_of(cat, slot_hour):
         for k in range(start if d == 0 else 0, 3):
             if SLOTS[k] == MORNING and env("MORNING_TEASERS") != "0":
                 continue                              # no morning story any more (the morning has teasers)
-            if HORROR_GRID[day.weekday()][k] == cat:
+            if category_of(SLOTS[k], day) == cat:
                 return d, SLOTS[k]
     return 7, slot_hour
 
@@ -514,8 +583,8 @@ def next_slot_of(slot_hour):
     k0 = 1 if env("MORNING_TEASERS") != "0" else 0    # the first story of a day: 2 PM (the morning has the teasers)
     if k < 2:
         k = max(k + 1, k0)
-        return 0, SLOTS[k], HORROR_GRID[now.weekday()][k]
-    return 1, SLOTS[k0], HORROR_GRID[(now + dt.timedelta(days=1)).weekday()][k0]
+        return 0, SLOTS[k], category_of(SLOTS[k], now)
+    return 1, SLOTS[k0], category_of(SLOTS[k0], now + dt.timedelta(days=1))
 SLOT = None
 
 
@@ -4622,7 +4691,9 @@ def estimate_requests(story):
 
 
 THEME_PL_EN = {"gram": "Village Ghost Stories", "shohor": "City Horror Stories", "jayga": "Haunted Places",
-               "sotti": "Horror Experiences", "classic": "Classic Horror Stories"}
+               "sotti": "Horror Experiences", "classic": "Classic Horror Stories", "rail": "Railway Horror Stories",
+               "hospital": "Hospital Horror Stories", "hostel": "Hostel Horror Stories", "highway": "Highway Horror Stories",
+               "jongol": "Forest Horror Stories", "manosik": "Psychological Suspense", "lokkotha": "Bengal Folklore Horror"}
 
 
 def theme_playlist(lang, cat, special, festival, true_story):
@@ -9148,7 +9219,7 @@ def choose_and_write(slot_hour, history):
             theme = random.choice(HORROR_CATS["gram"]["themes"] + HORROR_CATS["shohor"]["themes"])
             theme = trend_theme(cat, lang, history) or theme
         else:
-            mine = take_creator_story() if cat in ("gram", "shohor", "jayga", "sotti") else None
+            mine = take_creator_story() if cat in ("gram", "shohor", "jayga", "sotti") + NEW_PLAIN else None
             if mine:
                 STATE["creator_story"] = True
                 STATE["creator_true"] = bool(mine.get("true", True))
@@ -9162,7 +9233,7 @@ def choose_and_write(slot_hour, history):
                     folk_ = folk_for_story()
                 except Exception as e:
                     log("  listener's legend skipped:", str(e)[:100])
-            idea = next_idea(history) if not mine and not folk_ and slot_hour == EVENING and cat in ("gram", "shohor", "jayga") else None
+            idea = next_idea(history) if not mine and not folk_ and slot_hour == EVENING and cat in ("gram", "shohor", "jayga") + NEW_PLAIN else None
             if idea:                                 # our idea list comes first (used once each)
                 theme = idea[0]
                 STATE["idea_used"] = idea[0]
@@ -9175,7 +9246,7 @@ def choose_and_write(slot_hour, history):
                 STATE["sequel_of"] = seq_.get("slot") or seq_.get("title")
                 extra_rules += sequel_rule(seq_, lang)
             req_ = None
-            if not mine and not folk_ and not seq_ and slot_hour == EVENING and cat in ("gram", "shohor", "jayga"):
+            if not mine and not folk_ and not seq_ and slot_hour == EVENING and cat in ("gram", "shohor", "jayga") + NEW_PLAIN:
                 try:                                 # v101: what viewers asked for in the comments
                     req_ = request_for_story()
                 except Exception as e:
@@ -9281,6 +9352,9 @@ def choose_and_write(slot_hour, history):
         try:                                         # v77: what the growth monitor learned + the opening style
             coach = extras.coach_load(COACH_FILE)
             extra_rules += extras.coach_rule(coach, "horror")
+            if env("DOCTOR") != "0":                 # owner 29 Nov: what our own numbers taught us
+                import doctor
+                extra_rules += doctor.rule(COACH_FILE)
             if not (part and part >= 2) and env("OPENING_TEST") != "0":
                 op = extras.pick_opening(coach)
                 STATE["opening"] = op
@@ -12775,6 +12849,18 @@ def daily_monitor(history):
     """v77: ONCE A DAY - the health of every key, the channel's numbers, the first 30 seconds, clicks, how long people
     watch: what the bot changes by itself, and (only if needed) what YOU must do. One message on Telegram."""
     coach, lines, did = extras.growth_monitor(history, COACH_FILE, "horror", "bn", video_len)
+    if lines is not None and not MOCK and env("DOCTOR") != "0":
+        try:                                         # owner 29 Nov: the bot learns from its own videos' numbers
+            import doctor
+            key_ = env("GEMINI_API_KEY")
+            cn = (coach.get("counts") or {}).get(max(coach.get("counts") or {"": 0}), {})
+            dl = doctor.run(history, COACH_FILE, "Bengali horror story (audio drama with pictures)", "Bengali",
+                            list(HORROR_CATS), key_, extras.text_models(key_) if key_ else [],
+                            counts=json.dumps(cn, ensure_ascii=False)[:300], log=log)
+            if dl:
+                lines += [""] + dl
+        except Exception as e:
+            log("  video doctor skipped:", str(e)[:120])
     if lines is not None:
         try:                                         # v95: which trailer opening wins
             hl_ = extras.hook_learn(history, HOOK_FILE)
