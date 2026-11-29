@@ -47,7 +47,26 @@ def proportions(spec):
             "stoop": b.get("stoop", 0.0), "lw": H * 0.0055 * spec.get("line_scale", 1.0)}
 
 
-POLISH = os.getenv("TVTOON_POLISH", "1") != "0"   # 29 Nov 2026: soft volume light + contact shadow
+# 29 Nov 2026 (owner: "they look like boxes - a real body structure"): limbs with their muscles - the shoulder /
+# biceps on the upper arm, the forearm, the thigh and the calf swell a little in the middle instead of straight tubes
+SHAPE_V2 = os.getenv("TVTOON_SHAPE_V2", "1") != "0"
+MUSCLE = 0.14 if SHAPE_V2 else 0.0
+POLISH = os.getenv("TVTOON_POLISH", "1") != "0"
+SCENE_LIGHT = None          # (r, g, b, strength) of the key light - the scene sets it for its hour
+
+
+def light_for(hour, look="", location=""):
+    """the colour of the light that falls on the characters: warm white by day, gold at sunset, cool moonlight
+    at night, a warm lamp indoors at night (premium 'lit by the scene' look, 29 Nov 2026)"""
+    h = float(hour) % 24
+    inside = location in ("ghar", "train_inside", "bus_inside", "tram_inside")
+    if h >= 19.5 or h < 5:
+        return (1.0, 0.78, 0.48, 0.20) if inside else (0.62, 0.74, 1.0, 0.22)
+    if h >= 16.8:
+        return (1.0, 0.70, 0.40, 0.24)
+    if h < 7.5:
+        return (1.0, 0.86, 0.66, 0.18)
+    return (1.0, 0.97, 0.90, 0.16)   # 29 Nov 2026: soft volume light + contact shadow
 DHOTI_W = 1.55 if os.getenv("TVTOON_SHAPE_V2", "1") != "0" else 1.25   # a dhoti hangs loose, not like tight tubes
 
 
@@ -844,9 +863,11 @@ def torso_pts(P, spec, C, hem):
     if os.getenv("TVTOON_SHAPE_V2", "1") != "0":
         # (owner 29 Nov 2026: 'no low-effort look') real shoulders that slope down from the neck instead of a flat box
         # top, and a round belly that is widest at the middle and tucks in at the hem (it looked like a sack)
-        right = [(hp * (1.0 - 0.10 * min(1.0, belly * 4)), hem), (wa * (1 + belly * 1.25), -0.16 * T),
-                 (wa * (1 + belly * 0.9), -0.38 * T), (ch * (1 + belly * 0.3), -0.62 * T), (sh, -T * 0.83),
-                 (sh * 0.90, -T * 0.92), (sh * 0.66, -T * 0.975), (nw * 1.55, -T * 1.02)]
+        # a body: the chest is the widest part of a slim man, the waist goes in, the hips come out a little
+        waist_in = 0.93 if belly < 0.05 else 1.0
+        right = [(max(hp, wa) * (1.0 - 0.18 * min(1.0, belly * 4)), hem), (max(hp, wa * waist_in) * (1 + belly * 1.25), -0.14 * T),
+                 (wa * waist_in * (1 + belly * 0.9), -0.36 * T), (ch * (1 + belly * 0.3), -0.60 * T), (sh * 0.99, -T * 0.80),
+                 (sh * 0.92, -T * 0.90), (sh * 0.70, -T * 0.965), (nw * 1.55, -T * 1.02)]
     else:
         right = [(hp * 1.0, hem), (wa * (1 + belly), -0.18 * T), (wa * (1 + belly * 0.5), -0.42 * T), (ch, -0.66 * T),
                  (sh, -T * 0.85), (sh * 0.86, -T * 0.96), (sh * 0.55, -T * 1.01), (nw * 1.3, -T * 1.03)]
@@ -965,7 +986,7 @@ def body_parts(spec, P):
     def t_pts(C):
         pts = torso_pts(P, spec, C, hem)
         if typ == "kurta_dhoti":                       # the kurta flares to the knees (a big belly: it hangs straight)
-            fl = 1.18 if (P["belly"] < 0.05 or os.getenv("TVTOON_SHAPE_V2", "1") == "0") else 1.02
+            fl = (1.07 if P["belly"] < 0.05 else 1.02) if SHAPE_V2 else 1.18   # (a bell 1.18 read as a box)
             pts[0] = (pts[0][0] * fl, pts[0][1])
             pts[-1] = (pts[-1][0] * fl, pts[-1][1])
         return pts
@@ -989,6 +1010,13 @@ def body_parts(spec, P):
             G.smooth(ctx, t_pts(C), tension=0.45)
             fill(ctx, main, keep=False)
         shadow_side(ctx, lambda c: G.smooth(c, t_pts(C), tension=0.45), G.shade(main, 0.84), -P["shoulder"] * 0.18, 0)
+        if SHAPE_V2 and typ in ("shirt_trousers", "kurta_dhoti", "tshirt_shorts", "frock"):
+            # cloth folds: from under each arm towards the waist, and a soft crease at the waist (cloth, not a box)
+            fc = G.shade(main, 0.72)
+            for sgn in (-1, 1):
+                G.line(ctx, [(sgn * P["chest"] * 0.80, -T * 0.70), (sgn * P["waist"] * 0.62, -T * 0.48),
+                             (sgn * P["waist"] * 0.70, -T * 0.30)], lw * 0.55, fc)
+                G.line(ctx, [(sgn * P["waist"] * 0.25, -T * 0.20), (sgn * P["waist"] * 0.55, -T * 0.16)], lw * 0.45, fc)
         nw = P["head_w"] * 0.17
         if typ in ("shirt_trousers", "kurta_dhoti"):     # collar / placket / pocket / buttons
             G.line(ctx, [(-nw * 1.6, -T * 1.0), (0, -T * 0.82), (nw * 1.6, -T * 1.0)], lw * 0.9, LINE, smooth_it=False)
@@ -1208,20 +1236,20 @@ def arm_parts(spec, P, side):
 
     def ua_sil(ctx, C):
         ctx.new_path()
-        G.capsule(ctx, P["uarm"], r * 1.12, r * 0.95)
+        G.capsule(ctx, P["uarm"], r * 1.12, r * 0.95, MUSCLE * r * 0.9)
         if sleeve == "puff":
             G.ellipse(ctx, 0, P["uarm"] * 0.12, r * 1.6, P["uarm"] * 0.25)
 
     def ua_paint(ctx, C):
         skin = C.col["skin"]
         if sleeve in ("none",):
-            shadow_side(ctx, lambda c: G.capsule(c, P["uarm"], r * 1.12, r * 0.95), G.shade(skin, 0.86), inner * r * 0.45, 0)
+            shadow_side(ctx, lambda c: G.capsule(c, P["uarm"], r * 1.12, r * 0.95, MUSCLE * r * 0.9), G.shade(skin, 0.86), inner * r * 0.45, 0)
             return
         cover = {"short": 0.55, "half": 0.92, "full": 1.2, "puff": 0.0}[sleeve]
         col = C.col[scol]
         if sleeve == "puff":
             ctx.new_path()
-            G.capsule(ctx, P["uarm"], r * 1.12, r * 0.95)
+            G.capsule(ctx, P["uarm"], r * 1.12, r * 0.95, MUSCLE * r * 0.9)
             fill(ctx, skin, keep=False)
             ctx.new_path()
             G.ellipse(ctx, 0, P["uarm"] * 0.12, r * 1.6, P["uarm"] * 0.25)
@@ -1230,7 +1258,7 @@ def arm_parts(spec, P, side):
             return
         ctx.save()
         ctx.new_path()
-        G.capsule(ctx, P["uarm"], r * 1.12, r * 0.95)
+        G.capsule(ctx, P["uarm"], r * 1.12, r * 0.95, MUSCLE * r * 0.9)
         ctx.clip()
         ctx.new_path()
         ctx.rectangle(-r * 3, -r * 3, r * 6, r * 3 + P["uarm"] * cover)
@@ -1245,14 +1273,14 @@ def arm_parts(spec, P, side):
 
     def fa_sil(ctx, C):
         ctx.new_path()
-        G.capsule(ctx, P["farm"], r * 0.95, r * 0.78)
+        G.capsule(ctx, P["farm"], r * 0.95, r * 0.78, MUSCLE * r)
 
     def fa_paint(ctx, C):
         skin = C.col["skin"]
         if sleeve == "full":
             ctx.save()
             ctx.new_path()
-            G.capsule(ctx, P["farm"], r * 0.95, r * 0.78)
+            G.capsule(ctx, P["farm"], r * 0.95, r * 0.78, MUSCLE * r)
             ctx.clip()
             ctx.new_path()
             ctx.rectangle(-r * 3, -r * 3, r * 6, r * 3 + P["farm"] * 0.92)
@@ -1260,7 +1288,7 @@ def arm_parts(spec, P, side):
             ctx.restore()
             G.line(ctx, [(-r * 0.95, P["farm"] * 0.92), (r * 0.95, P["farm"] * 0.92)], lw * 0.9, LINE)
         else:
-            shadow_side(ctx, lambda c: G.capsule(c, P["farm"], r * 0.95, r * 0.78), G.shade(skin, 0.86), inner * r * 0.4, 0)
+            shadow_side(ctx, lambda c: G.capsule(c, P["farm"], r * 0.95, r * 0.78, MUSCLE * r), G.shade(skin, 0.86), inner * r * 0.4, 0)
         if "bangles" in spec.get("accessories", []):
             for k in (0, 1):
                 y = P["farm"] * (0.8 + 0.08 * k)
@@ -1288,7 +1316,7 @@ def leg_parts(spec, P, side):
     if not hidden:
         def th_sil(ctx, C):
             ctx.new_path()
-            G.capsule(ctx, P["thigh"] * C.st.get("len", {}).get("thigh_" + side, 1.0), r * 1.1, r * 0.92)
+            G.capsule(ctx, P["thigh"] * C.st.get("len", {}).get("thigh_" + side, 1.0), r * 1.1, r * 0.92, MUSCLE * r * 0.7)
 
         def th_paint(ctx, C):
             ln = P["thigh"] * C.st.get("len", {}).get("thigh_" + side, 1.0)
@@ -1297,7 +1325,7 @@ def leg_parts(spec, P, side):
             col = C.col[gcol] if gcol else C.col["skin"]
             ctx.save()
             ctx.new_path()
-            G.capsule(ctx, ln, r * 1.1, r * 0.92)
+            G.capsule(ctx, ln, r * 1.1, r * 0.92, MUSCLE * r * 0.7)
             ctx.clip()
             if typ == "tshirt_shorts":
                 ctx.new_path()
@@ -1319,14 +1347,14 @@ def leg_parts(spec, P, side):
         def sh_sil(ctx, C):
             ctx.new_path()
             wide = DHOTI_W if typ == "kurta_dhoti" else 1.0
-            G.capsule(ctx, P["shin"], r * 0.92 * wide, r * 0.72 * (1.15 if typ == "shirt_trousers" else 1.0))
+            G.capsule(ctx, P["shin"], r * 0.92 * wide, r * 0.72 * (1.15 if typ == "shirt_trousers" else 1.0), MUSCLE * r * 0.8)
 
         def sh_paint(ctx, C):
             if gcol and typ != "tshirt_shorts":
                 ctx.save()
                 wide = DHOTI_W if typ == "kurta_dhoti" else 1.0
                 ctx.new_path()
-                G.capsule(ctx, P["shin"], r * 0.92 * wide, r * 0.72 * (1.15 if typ == "shirt_trousers" else 1.0))
+                G.capsule(ctx, P["shin"], r * 0.92 * wide, r * 0.72 * (1.15 if typ == "shirt_trousers" else 1.0), MUSCLE * r * 0.8)
                 ctx.clip()
                 cover = 0.97 if typ == "shirt_trousers" else 0.70
                 ctx.new_path()
@@ -1463,7 +1491,8 @@ class Puppet:
                     ctx.clip()
                     hh_ = P["H"] * scale
                     g_ = cairo.LinearGradient(x - hh_ * 0.32 * flip, y - hh_ * 1.02, x + hh_ * 0.30 * flip, y - hh_ * 0.05)
-                    g_.add_color_stop_rgba(0.0, 1, 0.97, 0.9, 0.16)
+                    lc_ = SCENE_LIGHT or (1, 0.97, 0.9, 0.16)
+                    g_.add_color_stop_rgba(0.0, lc_[0], lc_[1], lc_[2], lc_[3])
                     g_.add_color_stop_rgba(0.42, 1, 1, 1, 0.0)
                     g_.add_color_stop_rgba(0.62, 0.05, 0.03, 0.1, 0.0)
                     g_.add_color_stop_rgba(1.0, 0.05, 0.03, 0.1, 0.16)

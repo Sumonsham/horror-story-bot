@@ -753,6 +753,11 @@ class Scene:
         self.wind = (1.65 if (active_ride or self.lean_out) else max(0.75, self._base_wind)) + breeze
         surf = cairo.ImageSurface(cairo.FORMAT_RGB24, self.W, self.H)
         ctx = cairo.Context(surf)
+        try:                                                # the characters take the light of the scene's hour
+            PP.SCENE_LIGHT = PP.light_for(self.world.hour(t) if self.world is not None else 12.0,
+                                          self.look(), self.spec.get("location"))
+        except Exception:
+            PP.SCENE_LIGHT = None
         cam = self.camera(t)
         cx, cy, z = cam
         m = cairo.Matrix()
