@@ -3904,6 +3904,497 @@
    "sources": [],
    "claim_kinds": null,
    "note": null
+  },
+  {
+   "id": "202611300100-x",
+   "at": "2026-11-30T01:00+00:00",
+   "slot": null,
+   "prefer": "mixed",
+   "queries": [
+    {
+     "source": "google_trends_rss",
+     "q": "geo=IN",
+     "n": 10,
+     "at": "2026-11-30T01:00+00:00"
+    },
+    {
+     "source": "google_news_rss",
+     "q": "ভৌতিক ঘটনা",
+     "lang": "bn",
+     "n": 30,
+     "at": "2026-11-30T01:00+00:00"
+    },
+    {
+     "source": "google_news_rss",
+     "q": "রহস্যময় ঘটনা পশ্চিমবঙ্গ",
+     "lang": "bn",
+     "n": 30,
+     "at": "2026-11-30T01:00+00:00"
+    },
+    {
+     "source": "google_news_rss",
+     "q": "অলৌকিক ঘটনা গ্রাম",
+     "lang": "bn",
+     "n": 11,
+     "at": "2026-11-30T01:00+00:00"
+    },
+    {
+     "source": "google_news_rss",
+     "q": "ভূতুড়ে বাড়ি",
+     "lang": "bn",
+     "n": 30,
+     "at": "2026-11-30T01:00+00:00"
+    },
+    {
+     "source": "google_news_rss",
+     "q": "রহস্যজনক নিখোঁজ",
+     "lang": "bn",
+     "n": 30,
+     "at": "2026-11-30T01:00+00:00"
+    },
+    {
+     "source": "google_news_rss",
+     "q": "haunted West Bengal",
+     "lang": "en",
+     "n": 29,
+     "at": "2026-11-30T01:00+00:00"
+    },
+    {
+     "source": "google_news_rss",
+     "q": "mysterious incident Bengal villagers",
+     "lang": "en",
+     "n": 21,
+     "at": "2026-11-30T01:00+00:00"
+    },
+    {
+     "source": "google_news_rss",
+     "q": "paranormal Kolkata",
+     "lang": "en",
+     "n": 30,
+     "at": "2026-11-30T01:00+00:00"
+    },
+    {
+     "source": "google_news_rss",
+     "q": "haunted railway station India",
+     "lang": "en",
+     "n": 30,
+     "at": "2026-11-30T01:00+00:00"
+    },
+    {
+     "source": "google_news_rss",
+     "q": "unexplained mystery India ghost",
+     "lang": "en",
+     "n": 10,
+     "at": "2026-11-30T01:00+00:00"
+    },
+    {
+     "source": "wikipedia_en",
+     "q": "haunted places West Bengal",
+     "n": 8,
+     "at": "2026-11-30T01:00+00:00"
+    },
+    {
+     "source": "wikipedia_en",
+     "q": "reportedly haunted India",
+     "n": 8,
+     "at": "2026-11-30T01:00+00:00"
+    },
+    {
+     "source": "wikipedia_bn",
+     "q": "ভূতুড়ে স্থান",
+     "n": 8,
+     "at": "2026-11-30T01:00+00:00"
+    }
+   ],
+   "pool_size": 155,
+   "candidates": [
+    {
+     "id": "7859ce98f0",
+     "kind": "news",
+     "title": "বাড়ি ফেরার পথে রহস্যজনক ভাবে নিখোঁজ দুই ভাই, মালদার বাড়িতে দেড় মাস ধরে অপেক্ষায় মা",
+     "source": "Ei Samay",
+     "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPLUcySHRuVENRel9ud3ZwVS1pX2RZdkEwSV92VVhUdDYxRzhpbGFEVkxvYy1MZEk2d1hlWUE5NnJzSHhVcEZIV2w5RGY0SzRpbXJ1QkdlSTFQd1JqTnBaLWNGV1FNbWZrZnMtd2p0N2lMZHhFNVgyRHJ0aVAydUk1QjlBc01mcDZIS0dxWUZWWEs5Z1lFSnMxWTJka1pLXzlFLWhPNElXWmJSUWVsUlpTMjRUcm8waHA0dW41VzlpZ25BMnlK0gHSAUFVX3lxTE0xSVJrVUNNUUpUSlVpY3lZLWFkTmNRWmNpdWkzOVZXanU3Z1k5cTZJSHJpeVc5RGhsTDZQRmNWRGJGcjVWbjVmSm1CUzBpdWhDOVJSdkZuSi1KTkc2alpjZ1hyb1JRUUEzb2FUd3FwUXlSckVJemR5QWo4NGp5SnpmUmRRX2Y1T2Z1ZFREb2l6SEU3OHY0OGdXS09RNVBLT0MzOFI0QlNqTHhGSlJyV2tOYUpIMDJhaVdQN1pBUzBJMnIwV1A1UHdfcThjN3pNZ3FQQQ?oc=5",
+     "published": "Sun, 29 Nov 2026 13:12:07 GMT",
+     "query": "রহস্যজনক নিখোঁজ",
+     "outlets": 1,
+     "views": null,
+     "scores": {
+      "trend": 3,
+      "relevance": 9,
+      "source": 8,
+      "originality": 10.0,
+      "narrative": 5,
+      "visual": 7,
+      "risk": 2,
+      "duplication": 0.0,
+      "total": 5.7
+     },
+     "eligible": true,
+     "why": [],
+     "status": "rejected: নির্ভরযোগ্য তথ্য মেলেনি"
+    },
+    {
+     "id": "7e0e44a1fe",
+     "kind": "news",
+     "title": "Bengali News: বড়পর্দায় সাহিত্যের গল্প, সঙ্গে ভৌতিক ছোঁয়া! ভূতপূর্ব-তে থাকছে কী কী চমক?",
+     "source": "ABP Ananda",
+     "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOaDJKUzNfbzdsVlFrRjZiU3hRYUpEOG53ZWV4M1BUaW1hVXJsOXl0ZUdlbG1fMzlRYmEtZHN5WXhzSlFwNDhjMG5EMkdZNks4d1VYX2pJUzRxc3hXR2w1c2kwM1VjYXNXMHV5OWtaX1VWME52WGk4ZThIa0R0VmJmSnFqUVRJdS1na1NVUXh4Sk85S2F1VGVkTG5oWmh3bEJJV0pIdXZmSWoxdTJaeXVxeFltQWd4Q29lRHhrVHh4T27SAcYBQVVfeXFMUGZHVWxES2RTcGxFamdjSm9zUnBpZEJkOWNDMlVZMGlkbU04ajgwdlF5dk5uTlU1UTZaazZBOE5oNHNtZ3pJQmJVdjNGNk5aME9fbTNPdzZZVGtBNDAwTzl2Y1ZXei1UTmM0QW5GdGJCSml5UE1EaDBOM3I2d2lhWmJ4cXZZU0g4Z2hjSGNBOE1ONFBSbFpHWTNSZXBNR2pVckY5ZVUzemhRejlaZjR0WlN5VDF4WEFtSld0ZFRhak0zM016czZB?oc=5",
+     "published": "Thu, 22 May 2025 07:00:00 GMT",
+     "query": "ভৌতিক ঘটনা",
+     "outlets": 1,
+     "views": null,
+     "scores": {
+      "trend": 2,
+      "relevance": 9,
+      "source": 8,
+      "originality": 10.0,
+      "narrative": 7,
+      "visual": 4,
+      "risk": 2,
+      "duplication": 0.0,
+      "total": 5.5
+     },
+     "eligible": true,
+     "why": [],
+     "status": "rejected: নির্ভরযোগ্য তথ্য মেলেনি"
+    },
+    {
+     "id": "9a9331c3b3",
+     "kind": "news",
+     "title": "Bangla News: কলেজের সামনে পড়ে রহস্যময় ট্রলি ব্যাগ! ভিতরে কী? বুক কেঁপেছিল শিলিগুড়িবাসীর, তারপর...",
+     "source": "News18 Bengali",
+     "link": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxQU2YwZVdtbnpGUC0ySjBMZnpMZ3J1Tk1LbElUYl9PU0xpUDZubUJDbFFMMmtreFNNMDExaTdkUGNRLUdQTkdpdU5yQnBGRHdUWGxWTW5NaHRjS0QxZGdJeWZHR1FZYlB5a0xJRVo4T1VpcF9KRGRjNGM5V0lRRFJZTmh3cFEzbjMxVHR5SXhnUExoWThpZUV0YTJjTFJQSmNubGVLRUNuZWVDMXRoTDNGOXJrTUtjZXBodU9aVUtzRHdPYzlHQlNGdVJmdXRidTloN0dfdWhVWWlsQjJnSVR0REZ5Vk5QTV8xSVpON0o0dzVGY2xiLVBBSUpBZUxqOFBfTFhkaU1aSWE?oc=5",
+     "published": "Thu, 12 Nov 2026 08:00:00 GMT",
+     "query": "রহস্যময় ঘটনা পশ্চিমবঙ্গ",
+     "outlets": 1,
+     "views": null,
+     "scores": {
+      "trend": 3,
+      "relevance": 9,
+      "source": 8,
+      "originality": 10.0,
+      "narrative": 5,
+      "visual": 4,
+      "risk": 2,
+      "duplication": 0.0,
+      "total": 5.4
+     },
+     "eligible": true,
+     "why": [],
+     "status": null
+    },
+    {
+     "id": "977e64cd3b",
+     "kind": "news",
+     "title": "রহস্যজনক ভাবে নিখোঁজ বর্ধমান মেডিক্যাল কলেজের ডাক্তারি পড়ুয়া! ফোন বন্ধ, খোঁজ দিতে পারছেন না বন্ধুরা",
+     "source": "Anandabazar Patrika",
+     "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOSFlDd0xGcEpCdWZNcVVjbEpWSzNmaEQ4M2hIaE5NVGpvdk9YbFNfY0dSSXlkNlpRYWZCdU5GV0VCTUZjMDFpb0EzODg3cWRnSkJlLW9UdFdRU2FRWFM4STlEVkdXWXUtUUhNdmZsRzJWdnBuZmhpclJaZkE5bjVGMXVieWpIMnYyZFc5N28ydXBHTm90dTZUWVV6SnpkNXlnalViYTdVWGZJZEtTOWxMcTBPYzNBVl9DTXBnYzFkTTRBc0XSAcgBQVVfeXFMTVJWU2xEYlJ3bnFxYjUtNXk3eDJpRlNMOVV2UkZVYnBmTjgtR2tra3h6Zms2OFgyY3NQcFBrYmRpZ0YzOG5vd2JFT3pBeWt2WVdWMjNFRW51NWk4NEhSWHlOdDktSm5oNGpPOTZjNXNMQWh3SHQzSVZ6R29YbnladlJ2d1dmSEVjT042aE1rdHltZkd3bXIzejN4eGp6eS1aRTRMa1oxLVd3VUtHa0pIMmpVRmdUbTNhMWVxaWxXUU1VT0VkQkZvclk?oc=5",
+     "published": "Thu, 03 Sep 2026 07:00:00 GMT",
+     "query": "রহস্যজনক নিখোঁজ",
+     "outlets": 2,
+     "views": null,
+     "scores": {
+      "trend": 3,
+      "relevance": 9,
+      "source": 8,
+      "originality": 9.2,
+      "narrative": 5,
+      "visual": 4,
+      "risk": 2,
+      "duplication": 0.8,
+      "total": 5.24
+     },
+     "eligible": true,
+     "why": [
+      "2টি আলাদা সংবাদমাধ্যমে খবর"
+     ],
+     "status": null
+    },
+    {
+     "id": "5152894885",
+     "kind": "wiki",
+     "title": "আহসান মঞ্জিল",
+     "source": "Wikipedia",
+     "link": "https://bn.wikipedia.org/wiki/%E0%A6%86%E0%A6%B9%E0%A6%B8%E0%A6%BE%E0%A6%A8_%E0%A6%AE%E0%A6%9E%E0%A7%8D%E0%A6%9C%E0%A6%BF%E0%A6%B2",
+     "published": null,
+     "query": "ভূতুড়ে স্থান",
+     "outlets": 1,
+     "views": null,
+     "scores": {
+      "trend": 2,
+      "relevance": 9,
+      "source": 8,
+      "originality": 10.0,
+      "narrative": 5,
+      "visual": 4,
+      "risk": 2,
+      "duplication": 0.0,
+      "total": 5.2
+     },
+     "eligible": true,
+     "why": [],
+     "status": null
+    },
+    {
+     "id": "a378e6bdc2",
+     "kind": "news",
+     "title": "‘Ghostbusters’ of Kolkata: Detectives of Supernatural investigate ‘paranormal’ inconveniences",
+     "source": "Telegraph India",
+     "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNUUpMTmJPMGd4Ulc0Tmx4cmJ5ck1ZR1EtbDI0TzRmLTdrX1A4SGN0MHRfaFc4cGEtQnVYWG1PbUJ3Qk8xdDB0UTMyQndfbHU0bUVVekRCOG03ekhsb3NRVWJTaDVWNlZPNndyWE0yeE9CZHZwNDB6dWp1LTRad1Q5dkc3ZzZ2TkFfeGY2bnk1cVNVV0pWTzZ0RF8tYVVnQUdfSHFuQW9UTjdwZ2RoUWdKMlZRVHJ2eEdPTm9hZHJYaGljMkNhQk9PUG42MGxfT1JlSnpGeVBqMDFVNy1kS3BYUmJTcHZDd9IB6wFBVV95cUxQTmpzcmtOamZPc3N0NlZuSzMzVjVINkJmZXlhQmpZdFpMZGNEamxIY0N3T1JhaW1UR20wVlZHRE5NZWtpUHFTZU9NRDRDa0lUaXlndldnbWZIdTBIc2JLTW1lcFByQURPNXhhNXFNTGVOS28zVndQd1ZydXFNZXhtS3B5V2ZyZWY4blR3RGRGWXZQeU9Iamozd1VHeEE1RFo2VXB2NUhzNDBFa2NfVWxvTWR4VklJVS0wVkc5WHdSSDdYemhwd1VKRnJ5LWc1U0hJZVpleC1RVElyNUs4OG9Eay0yZ3hzNFhpMHVz?oc=5",
+     "published": "Thu, 19 Feb 2026 08:00:00 GMT",
+     "query": "paranormal Kolkata",
+     "outlets": 2,
+     "views": null,
+     "scores": {
+      "trend": 3,
+      "relevance": 8,
+      "source": 8,
+      "originality": 6.7,
+      "narrative": 9,
+      "visual": 4,
+      "risk": 2,
+      "duplication": 3.3,
+      "total": 5.19
+     },
+     "eligible": true,
+     "why": [
+      "2টি আলাদা সংবাদমাধ্যমে খবর"
+     ],
+     "status": null
+    },
+    {
+     "id": "0505a72181",
+     "kind": "news",
+     "title": "Bengali Actor: লণ্ডভন্ড বাড়ি-গায়ে আঁচড়ের দাগ, দেওয়াল থেকে খসে পড়ছে ফটো, রণজয়ের বাড়িতে ভূতের উপদ্রব! ভিডিও দেখলে শিউরে উঠবেন",
+     "source": "Indian Express Bengali",
+     "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQeHpncEVYUENsdTdYbjlrcDVNNHdiUU9uQURJemFXTDdqaFZwTFF4NkVRZi1OQ2tlYms4a0hSYTU2RmRKUGxtTmNtQ2JDa0VXcWtxTldJRkJjeHlacHVrVWhGb1Q4SDdvOXFVYVlXdXZJRzZZTlVveER4cXlVa21nLVRCVW51WU9PTHdkY3h0YmNtNGl5am5GZTdhbXlLQ1hraEU4dWlhRG9ZckctazFTeHREdm5jTW56V1RwZDhmVkFXSGpaVEFrc3kwN2Y2dUJy0gHQAUFVX3lxTFB4emdwRVhQQ2x1N1huOWtwNU00d2JRT25BREl6YVdMN2poVnBMUXg2RVFmLU5Da2ViazhrSFJhNTZGZEpQbG1OY21DYkNrRVdxa3FOV0lGQmN4eVpwdWtVaEZvVDhIN285cVVhWVd1dklHNllOVW94RHhxeVVrbWctVEJVbnVZT09Md2RjeHRiY200aXlqbkZlN2FteUtDWGtoRTh1aWFEb1lyRy1rMVN4dER2bmNNbnpXVHBkOGZWQVdIalpUQWtzeTA3ZjZ1QnI?oc=5",
+     "published": "Sat, 31 May 2025 07:00:00 GMT",
+     "query": "ভৌতিক ঘটনা",
+     "outlets": 1,
+     "views": null,
+     "scores": {
+      "trend": 2,
+      "relevance": 9,
+      "source": 8,
+      "originality": 8.3,
+      "narrative": 5,
+      "visual": 7,
+      "risk": 2,
+      "duplication": 1.7,
+      "total": 5.16
+     },
+     "eligible": true,
+     "why": [],
+     "status": null
+    },
+    {
+     "id": "e64d7cb666",
+     "kind": "news",
+     "title": "Bhoot Chaturdashi 2026: Haunted places and curated walks to explore in Kolkata",
+     "source": "The Hindu",
+     "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPMEROOUZ3clFDQ08wLXJNYTVRQmQ1ajRoeUxxOU9TMWQxWGVCWlFJU2pzMDVzQUhpTm9TVEcwaUQ4QVhfV1IwdWlsMG9CVmxKRDdQbHE2dVVnT3BScm53U1pwbk5yaVhGemdObXJrM1dMcF9rclJGUzFLMXFSdkZFbU9SZ3ZzWmpZY0ppN2ljTGRqSHVmVGdpLUZuMl83R2puTlhONnBBQmFZWXVrWmRNVEVhS1JxMFI3eUVDUWZZN19zelFsN2kycktvczRtQl9ZalU40gHaAUFVX3lxTFBLZGxRb2VmbjJyNGZ5WFN2cGpUZ0VuUS00c1BSUXNiNnlDOGxRNTdfSFlqSTNiRnl6Q0FZM0FJZ1BpcXhNaW4tSHVicmlrZ2FlSElycDVJVjdyZ1BaVHZaS0FSbTNKTy1NZGdDcGJmbVlSb3pKSGVVTjhWOUJreWszRUZabTNId1hLcWh2UllTS21YRkFfVkpMRzZMNUhzQ0hjVTVqeHF4QUdYUW91RVVnc3A3VVM3NjFteXZOeXlubEVGbXNKTHl1NmxyM2t2ZHpJT2NnTlFiTjFR?oc=5",
+     "published": "Sat, 07 Nov 2026 08:00:00 GMT",
+     "query": "paranormal Kolkata",
+     "outlets": 2,
+     "views": null,
+     "scores": {
+      "trend": 4,
+      "relevance": 8,
+      "source": 8,
+      "originality": 6.7,
+      "narrative": 7,
+      "visual": 4,
+      "risk": 2,
+      "duplication": 3.3,
+      "total": 5.09
+     },
+     "eligible": true,
+     "why": [
+      "2টি আলাদা সংবাদমাধ্যমে খবর"
+     ],
+     "status": null
+    },
+    {
+     "id": "0c188770fb",
+     "kind": "news",
+     "title": "Poroborti Station Begunkodar revisits Bengal’s haunted rail legend",
+     "source": "The Times of India",
+     "link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxOMWZ0TUNIT29NUzlVdGNscnZkMTlHc2c4aUo0WjRIblpiZHg2REN1UDk0UGs1aExmTmpGT19ITUNtRTk1Z3VJYVNJQlUxbUR2a0h1bTNIRHVJQmpfenBJU1lMSldDMVRtUW83ZE1kSk1rdGdCaWg5dEctdWR3MVVPU1ZicVEzNmhua0MyXzNJbVI2Znk2LXo0T0dxQ0huTUZKMXhDY3dKQmZsbk5LMHpFdVRXRXk2d0lJYjJLVTdaOUppRU53VEtJbjVWV3hFTWhQSEpkdU5vbS1Qb1pmb0dsazVldWpJOEdBSE03d3Vmd21IcVnSAfgBQVVfeXFMT1dqZEg1UGFxYWRpTHFvWjRJekU5SGNLUFpHVjhGOGVoMWRaSGZXZVRfR0RNTmNCQlVSXzNEalJYeVpNOGNrN1UwVGhCbnRzSm1lVF9jQXNjTkh5YWdhNGNNcGdzdVRpSm1VcDZfb3RqTUVjTUdZTXo1bXNoMW91THJCR0EtWk45M2NsX2VqcF8xaUpweXVfSUVTc2Rtc1RGdk9oc1FnOHIwS0NYWTBTeXVUOUN5dllmYmNwMmg5NkZFLUU5Ym5sVFA1QUl0SG12eUJWMnhBeHk3YkdodlBJdTZTMUxXMzdHNFk4RllYMktDU3BaU05HV20?oc=5",
+     "published": "Mon, 09 Mar 2026 07:00:00 GMT",
+     "query": "haunted railway station India",
+     "outlets": 1,
+     "views": null,
+     "scores": {
+      "trend": 2,
+      "relevance": 8,
+      "source": 8,
+      "originality": 8.3,
+      "narrative": 5,
+      "visual": 7,
+      "risk": 2,
+      "duplication": 1.7,
+      "total": 5.01
+     },
+     "eligible": true,
+     "why": [],
+     "status": null
+    },
+    {
+     "id": "8cd518931a",
+     "kind": "news",
+     "title": "Jhargram Tribal Hostel: তৃণমূল জমানায় তৈরি শিলদার ১০০ বেডের হস্টেল আজ ‘ভূতুড়ে বাড়ি’,...",
+     "source": "TV9 Bangla",
+     "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxObGxwN3RqemgzQTBtOGVFSjBBcmxReVB2Vm1fR3lSS0Q3S1dtaGxPNEpGc3FNWWNQc2l6RGRzRkJXb2J0TEphNU01eGhKSU16aUdiR0s4VGItWlE3MGtGOWgwQlJNdDhaejBycWNCOGZISUw2MjNEa2JKaERSUVhXZlZ0RGFHcUg5Mm9pSWN1TDVGOGljTWRBYWdWbHYyOW9RcWFQUmZMd1V5a1VnRGYyLWdJbUViTnRVR1BSQlVYbG9RYVhaU0ZQRHpNVmRlQ1c4V0FuYjdiQdIB3AFBVV95cUxOTGVSSVNqcV8wVHhUUVlLSWlqT3NObGJnR05TQjhnQXlkc3N0dHZ1WGVVc29oQ3FUc3J6ck9IUVVRczV6aHFUZlM2NG42NE1LRFV3RzRPUmZVSkljRk4zd3V2eHZqMkt5b3NNOEJSZlIzM0JIbVUwSURrOUUwakxzSmpWTWRuZEJPTmJHX0IydktxSERPX1V2Z0VKUkh6YnpZbE1WcXpjSktWdUtqbXRpdmo5VDFNUDY3bl9INGZTOXV2VTBZbk1qNzc2d21UeTdhcDhiTS1jZ25tSkZu?oc=5",
+     "published": "Wed, 15 Jul 2026 07:00:00 GMT",
+     "query": "ভূতুড়ে বাড়ি",
+     "outlets": 1,
+     "views": null,
+     "scores": {
+      "trend": 2,
+      "relevance": 9,
+      "source": 8,
+      "originality": 7.5,
+      "narrative": 5,
+      "visual": 7,
+      "risk": 2,
+      "duplication": 2.5,
+      "total": 5.0
+     },
+     "eligible": true,
+     "why": [],
+     "status": null
+    },
+    {
+     "id": "98a4b3e6fa",
+     "kind": "news",
+     "title": "Kolkata’s Haunted Bungalow: Anil Chaturvedi Reveals Chilling Ghost Encounters He Faced There",
+     "source": "The Times of India",
+     "link": "https://news.google.com/rss/articles/CBMihAJBVV95cUxQZHZZbXFGX2NNczM4U2dlcDZBNHg1cFJmWmthMWRheTBCX3NRTmhUeUc4enhGYW5IUUhwaTlYTFFmYmNabkdyZ1lmcXJMQzc4TklXcUxmNE9ybEp4MFYwdXFSSFVlT2lrVHdvblVGWFlkeUlsMFJXRDdGNVhjS0d2U2dpT2lXU2VVVHlLMG9TbXh0YmRNMmVhS2ZjS3cxNVgtQTJMY3Y1dkZxa08yTGxRSmpJWFhHeHJJRk1WRklJbVltTXBnVGMwdTI1MC1iZ1dPbzFxNUZsTGpfX0J0dm9uNkFOaWxqS2lXMHMwVklWajBvU2ROOW04Wml3RGRLYTZHdUdaMtIBigJBVV95cUxOSmZITmFveFdpUk93ZWhteUJidW1sRF9TODNVbFNVNlR2QnY1Qnl4SVBJbXUxSUdUZVdsUXM3cWFZLTQwZm45bEVuZFBXbGNPNUlvRVJ4UXNMVklTUE5yMkpIaG5fcFI0RTg3T3dLaHEyejNyQ1NWS0s4UmNRUnNBdW1LY2IxXzlyX2JZSmlaM0NSUk5CTHg4cjA5cG1USGdoSS1qd3BzVW9NNlpmNnZZN3Z0WWtQcjB4eW1wNFFwWFVaTVloMFZpMElPbXdJLXBSRUtfejFEZ2RYQ0h3TjhaTXlxWkoxdWRlLUp4SV84by1PeVRCb28xcXFPaFVYTTdMTDBoX1ZMdTlLdw?oc=5",
+     "published": "Fri, 26 Dec 2025 08:00:00 GMT",
+     "query": "paranormal Kolkata",
+     "outlets": 1,
+     "views": null,
+     "scores": {
+      "trend": 2,
+      "relevance": 8,
+      "source": 8,
+      "originality": 6.7,
+      "narrative": 7,
+      "visual": 7,
+      "risk": 2,
+      "duplication": 3.3,
+      "total": 4.99
+     },
+     "eligible": true,
+     "why": [],
+     "status": null
+    },
+    {
+     "id": "9d0491ddeb",
+     "kind": "news",
+     "title": "মেলেনি বনদপ্তরের ছাড়পত্র, পুরুলিয়ায় পর্যটকশূন্য ভূতুড়ে বাড়ি, নষ্ট কোটি টাকার সম্পত্তি",
+     "source": "Sangbad Pratidin",
+     "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOa2libktqWjBmTmlwazFFV1hJcW1kelVhOERidXhGeHgwWVR6Qjhhd3BnNHo2TlQ1cXhxRHg1MFF4S3U0bEVXV3l4dVdTWGNlWVYwZEIyaS1NeVZkaEw0NTVSclBrakY0RnlCaWY3NXRaUjctM3pfMnpSVlM1RWpmc2JmOUpqblJnSUZhVEZHd3kzV25lXzlFa29lOUlfRUZzTnl1SzRlbVFiemxJTWxpMGxkZkvSAbwBQVVfeXFMUEo5cEdjLV9adThBZXl0NFZuQ0prOWRmSVc0V0toYmRsN2djdXAtSU5udjJ6bjdSRW5oZWliNzIzTkdWaExVdUZvNFEtMzVCLVdTQk1TaFhmY0pxdTBBeVNkWnF4QXhHSEEtVk0wLWN5dFZtUnNCbDk3a2lQcUhqTnZLOTEzLVFKaUQ4V2ZZTnJoSE1rRWNjdmlCc19Xb0FRTk1BamF5bmJTcEgxcUxXSGt5XzBLVkx4eHYwbk4?oc=5",
+     "published": "Tue, 24 Nov 2026 11:03:28 GMT",
+     "query": "ভূতুড়ে বাড়ি",
+     "outlets": 1,
+     "views": null,
+     "scores": {
+      "trend": 3,
+      "relevance": 4,
+      "source": 8,
+      "originality": 10.0,
+      "narrative": 5,
+      "visual": 7,
+      "risk": 2,
+      "duplication": 0.0,
+      "total": 4.95
+     },
+     "eligible": true,
+     "why": [],
+     "status": null
+    },
+    {
+     "id": "eb2b453b7d",
+     "kind": "news",
+     "title": "How West Bengal’s Begunkodar station overcame haunted tag | India News",
+     "source": "Hindustan Times",
+     "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOUk5kUGtUNHpZZXJNM2EwZGdJYlBEeHFwZlAzVzB3VmgwTEI5NXMwRHBScDZIbDUwMkVtNXI5eTJaenBKTFNqQjBlMUc1aVd6bGs4Tl83amVUVjk4V1NPSUhfY1NjNkkxVDRlZTZRVWpNWlJSTXZ3aXVYNW9oR3Zyd2tXUlR6emd2SkwwaEtMYkRzQ3hkc3RMb3I4eGFid3VhWE95ckNHT2kxLVJ4RnMwaGptc2NwR2lXZzJsWNIBwgFBVV95cUxPNldQTE5DbmMtSDRKUktuN1VDZEJLMEl0VGIwekx4aVhJbGhTekhYQ3BoVHN6MS0zZmlSOHdtNXBoZ1Q2MUZKUE9SRk1jWW9WcC1URzR4bE54cEhYc2Npd2s0cDFJYkVGRWNWUnFqcGZOdkNXNUJFVGRTemFpb1NUeDBockFtVDFNV0dMVXJGUGdTbWFHVGNab3ROUVQ0Y29qZFVRVmpyWGFCVFpXSWFpa1lMQzM5RlcwTFhrRVlZczRyZw?oc=5",
+     "published": "Fri, 26 Sep 2025 07:00:00 GMT",
+     "query": "haunted West Bengal",
+     "outlets": 1,
+     "views": null,
+     "scores": {
+      "trend": 2,
+      "relevance": 8,
+      "source": 8,
+      "originality": 8.0,
+      "narrative": 5,
+      "visual": 7,
+      "risk": 2,
+      "duplication": 2.0,
+      "total": 4.95
+     },
+     "eligible": true,
+     "why": [],
+     "status": null
+    },
+    {
+     "id": "3cc6c8402a",
+     "kind": "wiki",
+     "title": "List of reportedly haunted locations in India",
+     "source": "Wikipedia",
+     "link": "https://en.wikipedia.org/wiki/List_of_reportedly_haunted_locations_in_India",
+     "published": null,
+     "query": "haunted places West Bengal",
+     "outlets": 1,
+     "views": null,
+     "scores": {
+      "trend": 2,
+      "relevance": 5,
+      "source": 8,
+      "originality": 10.0,
+      "narrative": 5,
+      "visual": 7,
+      "risk": 2,
+      "duplication": 0.0,
+      "total": 4.9
+     },
+     "eligible": true,
+     "why": [],
+     "status": null
+    },
+    {
+     "id": "9456bcb237",
+     "kind": "news",
+     "title": "Believing in Ghosts: ভূত, আত্মায় কেন বিশ্বাস করি আমরা? বিজ্ঞানের কাছে রয়েছে উত্তর",
+     "source": "ABP Ananda",
+     "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQZWJzZzlyM1FOcTVEMEJEMHBVTnE1NC1BVEJDamJqTWQzTXNHY2VJNEEwVlZpOWIyU2dzbFYxSXZaSC1OdWJXTmNPMTJoOUItRUVHS3preUtIby14ZmpYUWJNaFNtZHJnRC12ZnNrenUxX3k2VlcyMjg0R2tZM1d4OXpzSkFOWEpYMFJocmxhWHRMdmN5VDB3eHRPc3I2Z0NGaVRiNzBaX3RQYUM3Rkt3d25mcXMwcXVxdC1WcDVZLTdpOVVjTFpwMXlYUTVZUzZsLU1PbU9Vc9IB3AFBVV95cUxOMjJTb1ptRGhTZmdibi1kRWNQQk5WNjV4LU4xZ2xzazNiMkRSM3NSTDlKYnF6ZlVpNUZxeDlBbGIwQ0VxS2FXcnNjWVcyUTM0aGk3TThEdUF5RWNlZlcxUFdhdDVrRWZmSkJkVV9TOE9ORXI1d1hfczJXWExfekh6RlJoRXlQcEJzY1hkYlFQSkxJT19DbFBPVUMwN2ZZWkE0V2h6R2xmblRNNU9TTlFfWW4ySkk3ekd3c2VqeFU3X20xS0pNRmNaNzNJeTBnZGszUExubU9Pd3Y5d1Nw?oc=5",
+     "published": "Sun, 06 Apr 2025 07:00:00 GMT",
+     "query": "ভৌতিক ঘটনা",
+     "outlets": 1,
+     "views": null,
+     "scores": {
+      "trend": 2,
+      "relevance": 4,
+      "source": 8,
+      "originality": 8.9,
+      "narrative": 9,
+      "visual": 4,
+      "risk": 2,
+      "duplication": 1.1,
+      "total": 4.83
+     },
+     "eligible": true,
+     "why": [],
+     "status": null
+    }
+   ],
+   "selected": "c021434e1a",
+   "story_class": "fiction",
+   "sources": [],
+   "claim_kinds": null,
+   "note": null
   }
  ]
 }
