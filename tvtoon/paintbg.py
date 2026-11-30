@@ -86,8 +86,11 @@ def prompt(place, setting="", props=(), hour=12.0, look="kids", location="", roo
     if room and inside:
         where = f"{where} (inside: a {room})" if where else f"inside a {room}"
     objs = ", ".join(str(p) for p in (props or []) if str(p).strip())[:220]
-    frame = ("interior seen from the doorway at eye level, the back wall facing us, the floor filling the lower third"
-             if inside else "wide panoramic landscape at eye level, the ground or path running across the lower third")
+    frame = ("interior seen straight on at eye level, the back wall facing us (no side walls in perspective), a flat "
+             "floor that begins at two thirds of the height and fills the whole bottom third, the middle of the floor "
+             "empty and clear, furniture and the door only along the back wall"
+             if inside else "wide panoramic landscape at eye level, flat open ground or path filling the whole bottom "
+                            "third, the middle of the ground empty and clear")
     parts = [f"EMPTY SET, no people, no persons, no children, no animals, no faces, no figures: {where}",
              str(setting or "").strip()[:200], f"objects: {objs}" if objs else "", time_words(hour),
              weather_words(f"{place} {setting} {extra}"), frame, f"Style: {style}"]

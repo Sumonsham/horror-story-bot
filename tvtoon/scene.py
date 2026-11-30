@@ -134,6 +134,19 @@ class Scene:
                 from tvtoon import paintbg as _PB
                 _bw, _bh = int(BG.WORLD_W + 1400), int(BG.WORLD_H + 620)
                 _src = _PILImage.open(str(self._bg_image_path)).convert("RGB")
+                self._bg_y0 = -400.0
+                if os.getenv("TVTOON_BG_LOCK", "1") != "0":
+                    # 30 Nov 2026 (owner: "they walk on the walls, on the side walls, over the doors"): the painting
+                    # is pinned to the FLOOR - 80 % down the painting (inside its floor / ground, which the painting
+                    # request puts in the lower third) is exactly where the feet stand, and it no longer slides up and
+                    # down against the people as the camera moves; a room's perspective side walls are cut off (people
+                    # walked across them), the back wall continues instead
+                    _bh = 1800
+                    self._bg_y0 = float(BG.GROUND) - 0.80 * _bh
+                    if loc in ("ghar",) or (spec.get("world") or {}).get("kind") in ("hall", "bedroom", "kitchen", "office",
+                                                                                  "hospital", "studio", "flat", "shed"):
+                        _w0 = _src.width
+                        _src = _src.crop((int(_w0 * 0.14), 0, int(_w0 * 0.86), _src.height))
                 # (26 Nov 2026) the painting keeps its shape: scaled to the height, the width continued (mirrored)
                 # instead of squeezed to 2.7:1; the strip under it in the painting's own ground colour
                 _im = _PB.strip(_src, _bw, _bh).convert("RGBA")
@@ -216,12 +229,17 @@ class Scene:
                                    "lipsync": info, "to": to})
                 # camera: the first exchange in a two-shot (eased in from the establishing shot), then shot /
                 # reverse shot over the listener's shoulder, a close-up on strong emotion
+                many = len(self.order) >= 3
                 if n_line == 0 and to:
                     shot = {"type": "two", "to": to, "trans": "ease"}
                 elif emo in self.STRONG:
                     shot = {"type": "close", "move": "push"}
+                elif os.getenv("TVTOON_CONV_WIDE", "1") != "0" and to and many and n_line % 4 == 2:
+                    shot = {"type": "wide"}                    # (30 Nov 2026: now and then the whole group is seen)
                 elif to and n_line % 2 == 1:
                     shot = {"type": "ots", "to": to}
+                elif os.getenv("TVTOON_CONV_WIDE", "1") != "0" and to:
+                    shot = {"type": "two", "to": to}           # (the one spoken to stays in the frame)
                 else:
                     shot = {"type": "medium", "to": to}
                 n_line += 1
@@ -612,6 +630,14 @@ class Scene:
             if typ == "two":
                 cx = (sx + ox) / 2
                 span = abs(sx - ox) + 520
+                if os.getenv("TVTOON_CONV_WIDE", "1") != "0" and not portrait:
+                    # (30 Nov 2026) the others of the same conversation standing near stay in the frame too
+                    talk_ = {l_.get("who") for l_ in self.lines} | {l_.get("to") for l_ in self.lines}
+                    xs_ = [sx, ox] + [self.perf[c].x_at(t) for c in self.order if c in talk_ and c not in (who, to)
+                                      and min(abs(self.perf[c].x_at(t) - sx), abs(self.perf[c].x_at(t) - ox)) < 760]
+                    cx = (min(xs_) + max(xs_)) / 2
+                    span = max(xs_) - min(xs_) + 520
+                    tall = max([tall] + [self.height(c) for c in self.order if c in talk_])
                 z = min(self.W / span, self.H / (tall * 1.55)) if not portrait else self.W / (span * 0.75)
                 return cx, min(gy, self.gy_eff(to)) - (0.30 if portrait else 0.40) * self.H / z, z
             # over the shoulder: the listener's shoulder fills one edge (foreground), the speaker sits on the
@@ -695,7 +721,9 @@ class Scene:
                     if -half < inside < half * 1.6:            # cut by this edge
                         out_ = inside + half + 8               # move the frame away so he is fully out
                         in_ = half * 1.6 - inside + 8          # or toward him so he is fully in
-                        for d in sorted((out_ * -sgn, in_ * sgn), key=abs):
+                        talker = c in {l_.get("who") for l_ in self.lines} or c in {l_.get("to") for l_ in self.lines}
+                        opts = (in_ * sgn,) if talker else (out_ * -sgn, in_ * sgn)   # (a talker is never pushed out)
+                        for d in sorted(opts, key=abs):
                             if abs((cx + d) - sx) <= vw * 0.35:
                                 cx += d
                                 moved = True
@@ -772,10 +800,14 @@ class Scene:
             # 2.5D illustrated story background with 0.72x parallax depth relative to foreground characters
             pm = cairo.Matrix()
             pm.translate(self.W / 2, self.H / 2)
-            pm.scale(z * 1.04, z * 1.04)
-            pm.translate(-(CX0_DEFAULT + (cx - CX0_DEFAULT) * 0.72), -(cy * 0.88))
+            if os.getenv("TVTOON_BG_LOCK", "1") != "0":      # (sideways depth only; up / down it moves with the floor)
+                pm.scale(z * 1.04, z)
+                pm.translate(-(CX0_DEFAULT + (cx - CX0_DEFAULT) * 0.72), -cy)
+            else:
+                pm.scale(z * 1.04, z * 1.04)
+                pm.translate(-(CX0_DEFAULT + (cx - CX0_DEFAULT) * 0.72), -(cy * 0.88))
             ctx.set_matrix(pm)
-            ctx.set_source_surface(self.bg_surface, -700, -400)
+            ctx.set_source_surface(self.bg_surface, -700, getattr(self, "_bg_y0", -400.0))
             ctx.paint()
             sh = self.shot_at(t)
             blur = {"close": 3.0, "reaction": 3.0, "ecu": 4.5, "ots": 2.0, "medium": 1.2}.get(sh.get("type") if sh else "", 0)
