@@ -184,7 +184,7 @@ def _tone_down(path):
     return p
 
 
-def officer(title, desc, tags, thumb, what, lang, kids=False, log=print, telegram=None):
+def officer(title, desc, tags, thumb, what, lang, kids=False, log=print, telegram=None, rules=""):
     """-> (title, desc, thumb) checked and fixed"""
     if _off("POLICY_OFFICER") or os.environ.get("MOCK") == "1" or not os.environ.get("GEMINI_API_KEY"):
         return title, desc, thumb
@@ -198,7 +198,8 @@ def officer(title, desc, tags, thumb, what, lang, kids=False, log=print, telegra
         parts = []
     j = ask(POLICY_ASK.format(what=what, lang=lang, aud="children and families" if kids else "a general audience",
                               kids="This video is MADE FOR KIDS: nothing frightening, no comment requests at all." if kids else "",
-                              title=title, desc=str(desc)[:3500], tags=", ".join(map(str, tags or []))[:500]),
+                              title=title, desc=str(desc)[:3500], tags=", ".join(map(str, tags or []))[:500])
+            + (("\n" + rules) if rules else ""),
             parts=parts, log=log)
     if not isinstance(j, dict):
         return title, desc, thumb
@@ -221,6 +222,12 @@ def officer(title, desc, tags, thumb, what, lang, kids=False, log=print, telegra
             pass
     if fixed:
         log("  policy officer: " + "; ".join(fixed))
+        try:
+            import studio_house as _SH
+            _SH.house_log(os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets"), "নীতি-অফিসার",
+                          "; ".join(fixed)[:200])
+        except Exception:
+            pass
         if telegram and str(j.get("note_bn", "")).strip():
             try:
                 telegram("👮 নীতি-অফিসার আপলোডের আগে ঠিক করল: " + str(j["note_bn"]).strip()[:200])
@@ -236,9 +243,15 @@ def guard_upload(fn, here, what, lang_of=None, kids_of=None, telegram=None, log=
         try:
             tags = a[0] if a and isinstance(a[0], (list, tuple)) else k.get("tags")
             lang = (a[1] if len(a) > 1 else k.get("lang")) or (lang_of() if lang_of else "bn")
+            try:                                      # (the rules the policy watcher verified)
+                import studio_house as _SH
+                rules_ = _SH.policy_rules_text(os.path.join(here, "assets"))
+            except Exception:
+                rules_ = ""
             title, description, thumb = officer(title, description, tags, thumb, what,
                                                 "Bengali" if lang == "bn" else "Hindi",
-                                                kids=bool(kids_of and kids_of(title)), log=log, telegram=telegram)
+                                                kids=bool(kids_of and kids_of(title)), log=log, telegram=telegram,
+                                                rules=rules_)
         except Exception as e:
             log("  policy officer skipped:", str(e)[:100])
         res = fn(video, thumb, title, description, *a, **k)

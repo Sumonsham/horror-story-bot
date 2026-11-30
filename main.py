@@ -5992,6 +5992,11 @@ def freesound(query, loop):
                 with open(path, "wb") as f:
                     f.write(requests.get(url, timeout=60).content)
             log(f"    sound: '{query}' -> freesound #{pick['id']} {pick['name'][:40]}")
+            try:
+                import studio_house as SH
+                SH.note_sound(pick["id"], pick["name"])
+            except Exception:
+                pass
     except Exception as e:
         log(f"    freesound error for '{query}': {str(e)[:100]}")
         path = None
@@ -8160,6 +8165,16 @@ def build_video(scene_parts, lang, out):
             _mf.save(MANIFESTS, os.path.join(WORK, "scene_manifest.json"))
         except Exception:
             pass
+    if VOICE_CONTEXT[0] == "main" and not MOCK:
+        try:                                          # owner 30 Nov 2026: the production house's end credits (5 s)
+            import studio_house as SH
+            cc_, ca_ = os.path.join(WORK, "clip_credits.mp4"), os.path.join(WORK, "audio_credits.wav")
+            if SH.credits_clip(cc_, ca_, W, H, FPS, SR, FONT, SH.credits_lines("horror", len(SH.SOUNDS_USED))):
+                write_wav(ca_, read_wav(ca_))         # (the same wav form as the story's sound)
+                clips.append(cc_)
+                wavs.append(ca_)
+        except Exception as e:
+            log("  credits skipped:", str(e)[:100])
     lst = os.path.join(WORK, "clips.txt")
     with open(lst, "w") as f:
         f.writelines(f"file '{os.path.basename(c)}'\n" for c in clips)
@@ -8170,6 +8185,11 @@ def build_video(scene_parts, lang, out):
     run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", alst, "-c", "pcm_s16le", os.path.join(WORK, "full.wav")])
     extras.normalize_loudness(os.path.join(WORK, "full.wav"))    # as loud as big channels, quiet parts kept
     write_ass(segs, os.path.join(WORK, "subs.ass"), LANGS[lang]["font_family"])
+    try:                                             # owner 30 Nov 2026: the title designer
+        import studio_house as SH
+        SH.title_event(os.path.join(WORK, "subs.ass"), STATE.get("title_now") or "", segs, LANGS[lang]["font_family"], "horror")
+    except Exception as e:
+        log("  title card skipped:", str(e)[:80])
     vf = f"ass=subs.ass:fontsdir={os.path.dirname(FONT)}:shaping=complex,tpad=stop_mode=clone:stop_duration=3"
     total = duration(os.path.join(WORK, "full.wav"))
     TIMELINE = (part_times, segs)
@@ -9978,6 +9998,20 @@ def choose_and_write(slot_hour, history):
     if outline:                                      # the plan of the WHOLE series, made on part 1's day
         extra_rules += ("\nMASTER OUTLINE of the whole series (this part tells its own share of the beats, in order, "
                         "continuing exactly where the last part stopped):\n" + outline + "\n")
+    if not saved and special != "classic" and part <= 1 and not MOCK:
+        try:                                          # owner 30 Nov 2026: the production house's writers' room
+            import studio_house as SH
+            key_ = env("GEMINI_API_KEY")
+            mods_ = extras.helper_models(key_) if key_ else []
+            extra_rules += SH.pitch_room(ASSETS, f"{theme}\n{extra_rules[-2500:]}", "Bengali horror story",
+                                         LANGS[lang]["name"], key_, extras.text_models(key_)[:2] if key_ else [], log=log)
+            if (STATE.get("fresh") or {}).get("universe"):
+                extra_rules += SH.season_rule(ASSETS, "Bengali horror story (our own town Kuyashapur)", LANGS[lang]["name"],
+                                              key_, mods_, log=log)
+            extra_rules += SH.COSTUME_RULE + SH.ACTION_RULE + SH.house_rules_text(ASSETS) + SH.policy_rules_text(ASSETS) \
+                + SH.fans_rule(ASSETS)
+        except Exception as e:
+            log("  production house (writers' room) skipped:", str(e)[:120])
     if not saved and special != "classic" and part <= 1:
         outline = plan_story(lang, theme, extra_rules, fmt, parts=total)
         if outline:
@@ -10027,6 +10061,15 @@ def choose_and_write(slot_hour, history):
                           extras.helper_models(env("GEMINI_API_KEY")), log=log)
         except Exception as e:
             log("  continuity check skipped:", str(e)[:120])
+    if not MOCK:
+        try:                                          # owner 30 Nov 2026: the test audience + the music director
+            import studio_house as SH
+            key_ = env("GEMINI_API_KEY")
+            team["panel"] = SH.audience_panel(story, "Bengali horror story", LANGS[lang]["name"], ASSETS, key_,
+                                              extras.helper_models(key_) if key_ else [], log=log)
+            SH.leitmotifs(story, ASSETS)
+        except Exception as e:
+            log("  test audience skipped:", str(e)[:120])
     if special != "classic" and env("LISTENER_JUDGE") != "0":
         try:                                          # v109: a strict listener scores it - a weak story is mended
             team["judge"] = listener_judge(story, lang)
@@ -13543,6 +13586,27 @@ def daily_monitor(history):
                 lines += [""] + wp_
         except Exception as e:
             log("  autopilot skipped:", str(e)[:120])
+        try:                                         # owner 30 Nov: the production house's daily / weekly desks
+            import studio_house as SH
+            key_ = env("GEMINI_API_KEY")
+            mods_ = extras.helper_models(key_) if key_ else []
+            yh_ = extras.yt_token() if env("YT_REFRESH_TOKEN") else None
+            today_ = [f"২টো: {HORROR_CATS.get(category_of(NOON), {}).get('bn', '')}",
+                      f"৮টা: {HORROR_CATS.get(category_of(EVENING), {}).get('bn', '')}"]
+            cs_ = SH.call_sheet(ASSETS, "ভূতের গল্প", today_)
+            if cs_:
+                lines[:0] = cs_ + [""]
+            for got_ in (SH.accountant(ASSETS, history, TTS_USAGE, "ভূতের গল্প"),
+                         SH.legal_check(history, ASSETS, yh_, log=log),
+                         SH.directors_meeting(ASSETS, history, "Bengali horror story", key_, mods_, log=log),
+                         SH.policy_watch(ASSETS, "Bengali horror story (AI-made animated audio drama)", key_,
+                                         extras.text_models(key_)[:2] if key_ else [], log=log)):
+                if got_:
+                    lines += [""] + [x for x in got_ if x]
+            if SH.archive_page(history, os.path.join(HERE, "docs"), "ভূতের গল্প", HORROR_CATS):
+                push_now([os.path.join(HERE, "docs", "library.html")], "story library")
+        except Exception as e:
+            log("  production house desks skipped:", str(e)[:120])
     if lines is not None:
         try:                                         # v95: which trailer opening wins
             hl_ = extras.hook_learn(history, HOOK_FILE)
@@ -15825,7 +15889,22 @@ def main():
     show_top = (series_label(special, L) if special == "karna" or special in NEW_SERIES else
                 f"{SHOW_NAME[lang].get(slot_hour, SHOW_NAME[lang][EVENING])} · {HORROR_CATS[cat][lang]}")
     STATE["top_text"] = (show_top, re.sub(r"\s*\|.*$", "", title).strip())
+    STATE["title_now"] = title
     VOICE_CONTEXT[0] = "amavasya" if env("MODE") == "amavasya" else "main"
+    if not MOCK and not DRY_RUN:
+        try:                                          # owner 30 Nov 2026: the storyboard to you + the channel's teaser
+            import glob as _gl
+            import studio_house as SH
+            sb_ = SH.storyboard(sorted(_gl.glob(os.path.join(WORK, "tv_still_*.jpg"))), os.path.join(WORK, "storyboard.jpg"),
+                                re.sub(r"\s*\|.*$", "", title).strip(), FONT)
+            if sb_:
+                tg_photo(sb_, f"🎞️ স্টোরিবোর্ড - «{re.sub(r'[|].*$', '', title).strip()[:60]}» ({SLOT_WORD['bn'].get(slot_hour, '')} আসছে)")
+                tt_ = SH.teaser_text(title, "আজ " + SLOT_WORD["bn"].get(slot_hour, ""), HOOK_TEXT[0])
+                if tt_:
+                    extras.tg_channel_post(ASSETS, tt_, sb_)
+                SH.house_log(ASSETS, "স্টোরিবোর্ড", f"«{title[:50]}» - {len(_gl.glob(os.path.join(WORK, 'tv_still_*.jpg')))}টা দৃশ্য")
+        except Exception as e:
+            log("  storyboard / teaser skipped:", str(e)[:100])
     try:
         build_video(parts, lang, video)
     except NoGoodVoice as e:
@@ -16095,6 +16174,8 @@ def main():
             import autopilot as _AP2
             if results.get("youtube") and TIMELINE and TIMELINE[1]:
                 _AP2.save_timeline(ASSETS, results["youtube"], TIMELINE[1])
+            import studio_house as SH                # (the legal department's licence ledger)
+            SH.legal_save(ASSETS, results.get("youtube") or results.get("facebook"))
         except Exception as e_:
             log("  line timeline not saved:", str(e_)[:80])
         if "📔" in (diary_ or ""):                    # (for the diary Short on Mondays / Fridays)

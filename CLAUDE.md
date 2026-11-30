@@ -65,3 +65,17 @@ Ground rules (details in the skill and `engine2/RIG_PIPELINE.md`):
   (10) plain-word Telegram orders: control.py poll -> control.json "orders" (bot-state); the cartoon reads them from the
   public raw bot-state URL; used orders in `assets/orders_used.json`. Switches: SELF_HEAL, TVTOON_INSPECT,
   POLICY_OFFICER, LINE_RETENTION, SECOND_CHANCE, GAP_FINDER, WEEK_PLAN, CONTINUITY, PLAIN_ORDERS (=0 off).
+- Production house (owner, 30 Nov 2026): `studio_house.py` (same file in both repos); every department logs to
+  `assets/house_log.json`, the producer's call sheet heads the daily Telegram report. Writing: pitch room (3 pitches,
+  best chosen, `pitch_bank.json`), showrunner (monthly season, `season_plan.json`; horror only for Kuyashapur
+  stories), costume / action / lyricist (Fri, cartoon) rules, directors' meeting rules (`house_rules.json`, Sundays),
+  verified policy rules (`policy_rules.json`). After writing: 5-person test audience (mends lines), leitmotifs
+  (`leitmotifs.json`). Video: colour script (`tvtoon/bot.color_script`, spec phase), storyboard to the owner + Telegram
+  channel teaser, title in the subtitles (`title_event`), 5-second credits clip (not black - the QC gate), licence
+  ledger (`licenses.json`). Cartoon casting registry (`voice_registry.json`; horror already has
+  series_voice_memory). Desks: accountant (counts only), legal status check (Mon), fans (hashed ids, monthly
+  thanks), archive page `docs/library.html` (horror), policy watch (Tue): Gemini + Google Search -> the producer opens
+  each source, official domains only, Gemini verifies against the page text -> only verified rules are used.
+  Switches (=0 off): HOUSE (all), PRODUCER, PITCH_ROOM, SHOWRUNNER, TEST_AUDIENCE, COLOR_SCRIPT, STORYBOARD,
+  LEITMOTIF, CASTING, CREDITS, TITLE_CARD, ARCHIVE, MARKETING, ACCOUNTANT, LEGAL, FANS, DIRECTORS, POLICY_WATCH;
+  PRODUCTION_NAME = the house's name in the credits.

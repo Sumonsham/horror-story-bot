@@ -151,11 +151,18 @@ COMMENTS:
 {rows}"""
 
 
+AUTHORS = []          # (the commenters' channel ids - only hashed counts are kept, by studio_house.fans_count)
+
+
 def _yt_comments(vid, hdr):
     r = requests.get("https://www.googleapis.com/youtube/v3/commentThreads", headers=hdr, timeout=30, params={
         "part": "snippet", "videoId": vid, "maxResults": 50, "order": "relevance", "textFormat": "plainText"})
-    return [str(it["snippet"]["topLevelComment"]["snippet"].get("textDisplay", ""))[:300]
-            for it in (r.json().get("items") or [])] if r.ok else []
+    items = (r.json().get("items") or []) if r.ok else []
+    for it in items:
+        a_ = ((it["snippet"]["topLevelComment"]["snippet"].get("authorChannelId") or {}).get("value"))
+        if a_:
+            AUTHORS.append(a_)
+    return [str(it["snippet"]["topLevelComment"]["snippet"].get("textDisplay", ""))[:300] for it in items]
 
 
 def _fb_comments(post_id, token):
@@ -183,6 +190,11 @@ def viewer_ideas_collect(history, assets_dir, what, key, models, yt_header=None,
             continue
     rows = [x for x in dict.fromkeys(r.strip() for r in rows) if len(x) >= 8][:300]
     d["read_day"] = today
+    try:                                              # (the fan-relations desk: how many listeners come back)
+        import studio_house as _SH
+        _SH.fans_count(assets_dir, AUTHORS)
+    except Exception:
+        pass
     if len(rows) < 5:
         _save(path, d)
         log(f"  viewer ideas: only {len(rows)} comments - nothing to learn yet")

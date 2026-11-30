@@ -74,6 +74,7 @@ def part_spec(ep, si, lines, subs, line_wavs, dur, W, H, fps):
             "subtitles": False, "t_start": 0.0, "look": os.environ.get("TVTOON_LOOK") or ep.get("look") or "horror"}
     names = _names(ep)
     ids = {c["id"] for c in spec["cast"]}
+    spec["phase"] = round(si / max(1, len(ep["scenes"]) - 1), 3)      # (the art director's colour script)
     anchors = _transform_anchor(base)
     texts = [str(ln.get("text", "")).strip() for ln in lines]
     for actor, (mode, txt) in list(anchors.items()):          # a hook taken from after the change: already a ghost
@@ -192,9 +193,32 @@ def render_part(spec, audio, out, W, H, fps, sr, work_dir, log=print):
                 log(f"  inspector: {os.path.basename(out)} - " + "; ".join(f"{i['kind']} at {i.get('second')}s"
                                                                           for i in rep["issues"][:3]) + " - drawn again safely")
                 d = _render_part(dict(spec, safe=True), audio, out, W, H, fps, sr, work_dir, log)
+                try:
+                    import studio_house as _SH
+                    _SH.house_log(os.path.join(os.getcwd(), "assets"), "AI পরিদর্শক",
+                                  f"{os.path.basename(out)}: {rep['issues'][0]['kind']} - নিরাপদভাবে আবার আঁকা হলো")
+                except Exception:
+                    pass
         except Exception as e:
             log("  inspector skipped:", str(e)[:100])
     return d
+
+
+def color_script(phase, look):
+    """the art director's colour script (owner, 30 Nov 2026): a warm start, a colder middle, a dark climax and a
+    dawn-like end - a gentle grade on top of the drawing (the cartoon look gets half of it, never the dark)."""
+    if phase is None or os.environ.get("COLOR_SCRIPT") == "0" or os.environ.get("HOUSE") == "0":
+        return ""
+    kids = str(look or "").lower() not in ("horror", "cinematic", "film")
+    k = 0.5 if kids else 1.0
+    f = lambda x: f"{x * k:.3f}"
+    if phase < 0.3:
+        return f"colorbalance=rm={f(0.05)}:bm={f(-0.04)},"
+    if phase < 0.7:
+        return f"colorbalance=rm={f(-0.03)}:bm={f(0.06)},eq=saturation={1 - 0.08 * k:.3f},"
+    if phase < 0.92 and not kids:
+        return "colorbalance=bm=0.07:bs=0.04,eq=brightness=-0.05:saturation=0.86,"
+    return f"colorbalance=rm={f(0.04)}:gm={f(0.015)}:bm={f(-0.03)},eq=brightness={0.025 * k:.3f},"
 
 
 def _render_part(spec, audio, out, W, H, fps, sr, work_dir, log=print):
@@ -216,7 +240,8 @@ def _render_part(spec, audio, out, W, H, fps, sr, work_dir, log=print):
     else:
         aud_in = ["-i", audio, "-map", "0:v", "-map", "1:a"]
     r = subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", raw] + aud_in +
-                       ["-t", f"{d:.2f}", "-vf", f"scale={W}:{H},tpad=stop_mode=clone:stop_duration=30,format=yuv420p",
+                       ["-t", f"{d:.2f}", "-vf", f"scale={W}:{H},{color_script(spec.get('phase'), spec.get('look'))}"
+                        "tpad=stop_mode=clone:stop_duration=30,format=yuv420p",
                         "-r", str(fps), "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-maxrate", "3500k",
                         "-bufsize", "7000k", "-c:a", "aac", "-b:a", "160k", "-ar", str(sr), "-ac", "2", out],
                        capture_output=True, text=True)
