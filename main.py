@@ -9818,6 +9818,10 @@ def choose_and_write(slot_hour, history):
             if env("BRAIN") != "0":                  # owner 30 Nov: the long memory
                 import brain
                 extra_rules += brain.rule(ASSETS)
+            import channel_plus                      # owner 30 Nov: today's real weather, the viewers' wishes
+            extra_rules += channel_plus.weather_rule(log=log)
+            if not (part and part >= 2):
+                extra_rules += channel_plus.viewer_idea_rule(ASSETS, lang)
             if not (part and part >= 2) and env("OPENING_TEST") != "0":
                 op = extras.pick_opening(coach)
                 STATE["opening"] = op
@@ -10516,7 +10520,8 @@ def _pin(title, key, lang, fb_id, yt_id, date, cat_name=""):
     return {"t": re.sub(r"\s*\|.*$", "", str(title)).strip()[:90], "d": key, "dn": f"{d[1]} ({d[2]})",
             "lat": round(d[3] + rnd.uniform(-0.12, 0.12), 4), "lon": round(d[4] + rnd.uniform(-0.12, 0.12), 4),
             "fb": f"https://www.facebook.com/watch/?v={fb_id}" if fb_id else "",
-            "yt": f"https://youtu.be/{yt_id}" if yt_id else "", "cat": cat_name, "lang": lang, "date": date}
+            "yt": f"https://youtu.be/{yt_id}" if yt_id else "",
+            "cat": "লোকমুখে প্রচলিত" if cat_name == "সত্যি ঘটনা" else cat_name, "lang": lang, "date": date}
 
 
 def ensure_map_page(history):
@@ -10805,6 +10810,24 @@ def map_add(story, title, results, lang, cat_name=""):
     if env("GHOST_MAP") == "0" or not (results.get("facebook") or results.get("youtube")):
         return None
     key = STATE.get("district") or story_district(story)
+    blob_ = " ".join(str(story.get(k, "")) for k in ("title", "setting", "description", "summary"))
+    town = "কুয়াশাপুর" in blob_ or "kuyashapur" in blob_.lower() or bool((STATE.get("fresh") or {}).get("universe"))
+    if (not key or key not in DISTRICT) and town and env("KUYASHAPUR_PIN") != "0" and not (MOCK or DRY_RUN):
+        # (30 Nov 2026) our own invented town gets its own pin - clearly marked as fiction
+        items = _jload(MAP_JSON, [])
+        items = items if isinstance(items, list) else []
+        rnd = random.Random(str(results.get("facebook") or results.get("youtube") or title))
+        pin = {"t": re.sub(r"\s*\|.*$", "", str(title)).strip()[:90], "d": "kuyashapur",
+               "dn": "কুয়াশাপুর (আমাদের গল্পের কাল্পনিক শহর)", "lat": round(23.05 + rnd.uniform(-0.05, 0.05), 4),
+               "lon": round(88.55 + rnd.uniform(-0.05, 0.05), 4),
+               "fb": f"https://www.facebook.com/watch/?v={results['facebook']}" if results.get("facebook") else "",
+               "yt": f"https://youtu.be/{results['youtube']}" if results.get("youtube") else "",
+               "cat": "কুয়াশাপুরের গল্প", "lang": lang, "date": dt.datetime.now(extras.IST).date().isoformat()}
+        items.append(pin)
+        _jsave(MAP_JSON, items[-3000:])
+        push_now([MAP_DIR], "ghost map: a Kuyashapur story")
+        log("  ghost map: pin in our own town Kuyashapur (marked as fiction)")
+        return None
     if not key or key not in DISTRICT:
         log("  ghost map: this story is not set in a district of West Bengal - no pin")
         return None
@@ -13446,6 +13469,21 @@ def daily_monitor(history):
                 lines += [""] + wl
         except Exception as e:
             log("  brain skipped:", str(e)[:120])
+        try:                                         # owner 30 Nov: viewers' wishes (Sat) + the monthly report card
+            import channel_plus
+            key_ = env("GEMINI_API_KEY")
+            vi = channel_plus.viewer_ideas_collect(
+                history, ASSETS, "Bengali horror story", key_, extras.helper_models(key_) if key_ else [],
+                yt_header=extras.yt_token() if env("YT_REFRESH_TOKEN") else None, fb_token=env("FB_PAGE_TOKEN") or None,
+                log=log)
+            if vi:
+                lines += [""] + vi
+            cn_ = (coach.get("counts") or {}).get(max(coach.get("counts") or {"": 0}), {})
+            mr = channel_plus.monthly_report(history, ASSETS, "ভূতের গল্প চ্যানেল", cn_ if isinstance(cn_, dict) else {}, log=log)
+            if mr:
+                lines += [""] + mr
+        except Exception as e:
+            log("  channel plus skipped:", str(e)[:120])
     if lines is not None:
         try:                                         # v95: which trailer opening wins
             hl_ = extras.hook_learn(history, HOOK_FILE)
@@ -13814,6 +13852,14 @@ def daily_text_short(history):
                     log(f"  today's trend: {topic_[:60]} ({hot[0]['views']:,} views today)")
         except Exception as e:
             log("  trend Short skipped:", str(e)[:100])
+    if not ms and not MOCK:
+        try:                                         # 30 Nov 2026: Mondays / Fridays - the storyteller's diary
+            import channel_plus
+            ms = channel_plus.diary_short(history, lang)
+            if ms:
+                log(f"  today's Short: the storyteller's diary - {ms['title']}")
+        except Exception as e:
+            log("  diary Short skipped:", str(e)[:100])
     if not ms and not MOCK and env("SPECIAL_SHORTS") != "0":
         try:                                         # 30 Nov 2026: 'previously', another ending, the week's stories
             ms = special_text_short(history, lang)
@@ -15986,6 +16032,8 @@ def main():
                 rec[k_] = STATE[k_]
         if STATE.get("district"):
             rec["district_week"] = STATE["district"]
+        if "📔" in (diary_ or ""):                    # (for the diary Short on Mondays / Fridays)
+            rec["diary"] = diary_.split("📔", 1)[1].split(":", 1)[-1].strip()[:500]
         if special in SERIES_BIBLE and story.get("tagline"):
             rec["tagline"] = str(story["tagline"])[:160]      # (shown in the case files on the website)
         if used_names:

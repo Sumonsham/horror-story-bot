@@ -46,3 +46,10 @@ Ground rules (details in the skill and `engine2/RIG_PIPELINE.md`):
   video a day (craft only, never plot). `brain.rule()` goes into every story brief; the daily Telegram report gets one
   line; Sundays it adds the 2 hand links (end screen of the week's best video, related video of the best Short).
   Switches: BRAIN=0, BRAIN_WATCH=0, WEEKLY_LINKS=0.
+- Channel plus (owner, 30 Nov 2026): `channel_plus.py` (same file in both repos). Horror: the story's night has today's
+  real Kolkata weather (Open-Meteo), Mon/Fri the written Short is the latest story's storyteller's diary, Kuyashapur
+  stories get a pin on the ghost map marked as fiction (map labels say 'লোকমুখে প্রচলিত'). Both: on Saturdays the
+  viewers' comments (YouTube + Facebook) give story wishes (`assets/viewer_ideas.json`, the narrator says 'আপনাদের
+  অনুরোধে', never a name); a monthly report card on the 1st. Cartoon: the season in the story, 'আজকের শব্দ' line by
+  the hero at the end, each main character's own day (`CHAR_DAY_STARS`). Switches: WEATHER_STORY, DIARY_SHORT,
+  VIEWER_IDEAS, SEASON, WORD_OF_DAY, CHAR_DAY, MONTHLY, KUYASHAPUR_PIN (=0 off).
