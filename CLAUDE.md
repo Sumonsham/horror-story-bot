@@ -14,7 +14,7 @@ Ground rules (details in the skill and `engine2/RIG_PIPELINE.md`):
 - No secrets, tokens or personal data in the repository.
 
 ## The TV cartoon (tvtoon) is production (owner's decision, 23 Nov 2026)
-- The owner decided that the horror story now comes out as a cartoon. `horror-story.yml` sets `ANIM_MODE=tvtoon` by default; the repo variable `TVTOON_OFF=1` turns it off.
+- The owner decided that the horror story now comes out as a cartoon. NOTE (checked 30 Nov 2026): `horror-story.yml` now sets `ANIM_MODE: ${{ vars.ANIM_MODE || 'cartoon25d' }}` - the horror videos are made by the painted 2.5D engine (`cartoon25d.py`, 'Shot-by-Shot Painted 2.5D Engine active' in the log); tvtoon draws the horror scenes only when the repo variable ANIM_MODE=tvtoon. The cartoon bot always uses tvtoon. So tvtoon-only features (AI inspector, props, colourist, flashback, ghost VFX, colour script) reach the horror videos only in tvtoon mode.
 - `tvtoon/bot.py` replaces only the scene pictures. The bot's own lines, voices, sound, subtitles, thumbnail and uploads are unchanged. A scene that fails is made the classic way.
 - Voices: tests use Chirp only; the normal story mode uses Gemini.
 - Approvals: the owner gave a standing approval for every tvtoon character (`tvtoon/approvals.json` `_all`). He is not to be asked again.
