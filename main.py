@@ -14739,6 +14739,11 @@ def main():
         log("AUTO-PUBLISH IS OFF (Telegram) - the video is made and kept as a run artifact, nothing is posted")
         _tg_text("⏸️ স্বয়ংক্রিয় প্রকাশ বন্ধ আছে - এবারের ভিডিও তৈরি হবে কিন্তু কোথাও প্রকাশ হবে না "
                  "(GitHub-এ ৩ দিন রাখা থাকবে)। চালু করতে: /autopublish_on")
+    if env("MODE") in ("write", "assets", "cartoon_prep") and not MOCK and not DRY_RUN:
+        try:                                         # 30 Nov 2026: your voice clips are taken at night too (they used
+            owner_voice_inbox()                      # to wait for the next video run - up to 9 hours)
+        except Exception as e:
+            log("  your voice clips skipped:", str(e)[:120])
     if env("MODE") == "write":                       # v110: the 2 AM run - ONLY the day's two stories, written + saved
         return write_day_stories(history)
     if env("MODE") in ("assets", "cartoon_prep"):    # 23 Nov 2026: 4 AM - ONLY the new characters of the day's stories
