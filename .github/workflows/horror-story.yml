@@ -207,6 +207,8 @@ jobs:
           REAL_VOICE: ${{ vars.REAL_VOICE }}               # 0 = the old (more dramatic) voice direction
           OWNER_VOICE: ${{ vars.OWNER_VOICE }}             # 0 = your own voice clips are not used
           STORY_VOICE: ${{ vars.STORY_VOICE }}             # 0 = your words about one story are not used
+          SPECIAL_SHORTS: ${{ vars.SPECIAL_SHORTS }}
+          PLACE_CARD: ${{ vars.PLACE_CARD }}
           TVTOON_POLISH: ${{ vars.TVTOON_POLISH }}
           TVTOON_SHAPE_V2: ${{ vars.TVTOON_SHAPE_V2 }}
           TVTOON_REAL_PROP: ${{ vars.TVTOON_REAL_PROP }}

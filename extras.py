@@ -6624,7 +6624,9 @@ def fb_question_post(history, kind, lang, page_name="", photo=None, link=""):
 
 
 # ===================== v28: YOUR OWN stories sent on Telegram (horror + cartoon) =====================
-TRUE_LABEL = {"bn": "সত্য ঘটনা অবলম্বনে", "hi": "सच्ची घटना पर आधारित"}
+# 30 Nov 2026 (owner): a story the owner sends (or a reported local incident) is never called a 'true event' -
+# it is 'told among the people' (লোকমুখে প্রচলিত): honest, and no misleading claim for YouTube / Facebook
+TRUE_LABEL = {"bn": "লোকমুখে প্রচলিত", "hi": "लोगों में प्रचलित"}
 CARTOON_WORDS = ("কার্টুন", "cartoon", "कार्टून")
 FICTION_WORDS = ("কাল্পনিক", "kalponik", "काल्पनिक")
 
@@ -6840,7 +6842,7 @@ def creator_inbox(path, kind="horror", status=None):
                 "সকাল ৮টা বা সন্ধ্যা ৭টার ভিডিও হবে (একবারে একটা করে)")
         telegram(f"✅ আপনার {'কার্টুন ' if kind == 'cartoon' else 'ভূতের '}গল্পটা পেয়েছি ({len(text)} অক্ষর)। "
                  f"এই গল্প দিয়েই পরের ফাঁকা {when}"
-                 + (" - 'সত্য ঘটনা অবলম্বনে' লেখা থাকবে।" if true else " (কাল্পনিক গল্প হিসেবে)।")
+                 + (" - 'লোকমুখে প্রচলিত' লেখা থাকবে।" if true else " (কাল্পনিক গল্প হিসেবে)।")
                  + f" লাইনে আছে: {bn_num(len(data['queue']))}টা গল্প।")
         log(f"Your own story received on Telegram ({len(text)} characters)")
     if cmds:

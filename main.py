@@ -66,7 +66,7 @@ LANGS = {
         "page_default": "हमारे पेज",
         "share_cta": "📌 हर दोपहर और रात नई डरावनी कहानी - पेज फ़ॉलो करके रखिए।",
         "ai_note": "🎨 यह कहानी और तस्वीरें AI की मदद से बनाई गई हैं। सब काल्पनिक है।",
-        "ai_true": "🎨 यह कहानी हमें भेजी गई एक सच्ची घटना पर आधारित है (नाम और कुछ बातें बदली गई हैं); आवाज़ें और तस्वीरें AI की मदद से बनी हैं।",
+        "ai_true": "🎨 यह कहानी लोगों में प्रचलित एक किस्से पर आधारित है (नाम और कुछ बातें बदली गई हैं, यह सच होने का दावा नहीं है); आवाज़ें और तस्वीरें AI की मदद से बनी हैं।",
         "badge": "रोज़ नई कहानी • फॉलो", "part": "भाग {n}",
         "outro_part1": "कहानी का अगला भाग जल्द ही आएगा... उसे मिस मत कीजिए, अभी {page} को फॉलो कीजिए।",
         "ch_intro": "शुरुआत", "ch_end": "अंत", "chapters": "⏱️ अध्याय",
@@ -121,7 +121,7 @@ LANGS = {
         "page_default": "আমাদের পেজ",
         "share_cta": "📌 রোজ দুপুরে আর রাতে নতুন ভূতের গল্প - পেজটা ফলো করে রাখুন।",
         "ai_note": "🎨 এই গল্প ও ছবি AI-এর সাহায্যে তৈরি। সবকিছু কাল্পনিক।",
-        "ai_true": "🎨 আমাদের কাছে আসা একটি সত্যি ঘটনা অবলম্বনে (নাম ও কিছু খুঁটিনাটি বদলানো); গলা ও ছবি AI-এর সাহায্যে তৈরি।",
+        "ai_true": "🎨 লোকমুখে প্রচলিত একটি কাহিনি অবলম্বনে (নাম ও কিছু খুঁটিনাটি বদলানো; এটি সত্য বলে দাবি করা হচ্ছে না); গলা ও ছবি AI-এর সাহায্যে তৈরি।",
         "badge": "রোজ নতুন গল্প • ফলো", "part": "পর্ব {n}",
         "outro_part1": "গল্পের পরের পর্ব আসছে কাল... আর রবিবার আসবে পুরো গল্পটা একসাথে। মিস করতে না চাইলে এখনই {page} ফলো করে রাখুন।",
         "ch_intro": "শুরু", "ch_end": "শেষ", "chapters": "⏱️ অধ্যায়",
@@ -2810,8 +2810,7 @@ def honest_meta(story, lang, minutes=None):
         if not v:
             continue
         new = v
-        if not story.get("true_label"):
-            new = TRUE_CLAIM_RX.sub(" ", new)
+        new = TRUE_CLAIM_RX.sub(" ", new)            # (30 Nov 2026: never 'true event' - even for a folk-told story)
         if minutes < 55:                              # (a claim of hours on a video under an hour)
             new = LONG_CLAIM_RX.sub(" ", new)
         new = re.sub(r"\s{2,}", " ", re.sub(r"(\s*\|\s*)+", " | ", new))
@@ -2984,13 +2983,18 @@ def narrator_diary(story, cat, lang="bn"):
         "note (2-3 sentences, simple " + ("Bengali" if lang == "bn" else "Hindi") + ") about a REAL, widely documented "
         "folk belief, custom, place type or piece of history of Bengal that this story draws on - phrased as what "
         "tradition / folklore says ('লোকবিশ্বাস অনুযায়ী...'), never claiming ghosts are real, never naming a real living "
-        "person, no dates or numbers unless certain. If you are not sure of a true fact, return an empty note. "
-        "Answer ONLY JSON: {\"note\": \"...\"}", temp=0.3)
+        "person, no dates or numbers unless certain. If you are not sure of a true fact, return an empty note. Also "
+        "\"place\": 1-2 short sentences that paint the story's OWN place as it is in the story (a fiction's setting - "
+        "no real address, no claim that it is haunted). Answer ONLY JSON: {\"note\": \"...\", \"place\": \"...\"}",
+        temp=0.3)
     note = str((j or {}).get("note") or "").strip() if isinstance(j, dict) else ""
-    if len(note) < 30:
-        return ""
-    head = "📔 কথকের ডায়েরি: " if lang == "bn" else "📔 कथावाचक की डायरी: "
-    return head + note[:500]
+    place = str((j or {}).get("place") or "").strip() if isinstance(j, dict) else ""
+    out = []
+    if len(place) >= 20 and env("PLACE_CARD") != "0":   # 30 Nov 2026: the place of the story, in two lines
+        out.append(("📍 গল্পের জায়গা: " if lang == "bn" else "📍 कहानी की जगह: ") + place[:300])
+    if len(note) >= 30:
+        out.append(("📔 কথকের ডায়েরি: " if lang == "bn" else "📔 कथावाचक की डायरी: ") + note[:500])
+    return "\n\n".join(out)
 
 
 def universe_rule(history, cat, special=None):
@@ -9107,7 +9111,8 @@ TRUE_WEB_RULE = (
     "reported as the core and never change them; build our radio drama around them. The people of our story are "
     "INVENTED (never a real private person's name, house number or phone; officials only by their role). Do not claim "
     "anything the accounts do not say is proven - what people SAW and FELT is told as what they reported. The narrator's "
-    "first lines say the story is based on a real incident / a real account from {place}.\n")
+    "first lines say the story is told among the people of {place} (লোকমুখে প্রচলিত / 'people of the area still tell "
+    "of it') - NEVER that it is a true or proven event.\n")
 
 
 def true_web_story(history, lang):
@@ -9378,7 +9383,8 @@ CREATOR_RULE = (
     "Turn it into our radio drama: living dialogue for its people, the narrator's bridges, sensory detail and "
     "sounds, small connecting moments - so it reaches the planned length by LIVING its own scenes, never by adding "
     "new main events, new main characters or a different ending. If something is unclear or missing (a name, a "
-    "reason, the ending), fill it in the creator's own spirit. Keep the creator's best lines.\n")
+    "reason, the ending), fill it in the creator's own spirit. Keep the creator's best lines. Never call it a 'true event' or 'real story' - "
+    "if the narrator mentions where it comes from, it is a tale told among the people (লোকমুখে প্রচলিত).\n")
 
 
 PLAN_STATE = ("binaural", "folk_story", "brief", "outline", "outline_saved", "source_name", "idea_used", "own_kind", "trends", "category",
@@ -13557,6 +13563,67 @@ def _drone(secs, seed=0, heart_at=None):
     return a / (np.abs(a).max() + 1e-9) * 0.7
 
 
+BN_DAYS = ["সোমবার", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার", "শুক্রবার", "শনিবার", "রবিবার"]
+
+
+def special_text_short(history, lang="bn"):
+    """30 Nov 2026 (owner: 'features no other channel has'). The daily written Short becomes, on its days:
+    * the day a SERIES goes on (part 2, 3...): '📺 আগের পর্বে' - what happened so far, and tonight's part;
+    * THURSDAY: '🔀 যদি অন্যভাবে শেষ হতো' - another possible ending of this week's story (then: the real one is in the
+      full video);
+    * SUNDAY: '🗓️ এই সপ্তাহের ভূতের গল্প' - the week's stories in one minute.
+    It replaces the day's tiny story (never one Short more: the channel never looks mass-produced). None = a normal day."""
+    now = dt.datetime.now(extras.IST)
+    longs = [h for h in history if h.get("title") and (h.get("youtube") or h.get("facebook")) and not h.get("kind")]
+    plans = _jload(PLANS_FILE, {})
+    today = [p for k, p in (plans or {}).items() if str(k).startswith(now.date().isoformat())]
+    for p in today:                                   # a series goes on today
+        part = int(p.get("part") or 0)
+        sid = p.get("series_id") or (p.get("prev") or {}).get("series_id")
+        if part >= 2 and sid:
+            before = [h for h in longs if h.get("series_id") == sid and int(h.get("part") or 0) == part - 1]
+            if before:
+                b = before[-1]
+                summ = str(b.get("episode_summary") or b.get("summary") or "").strip()
+                sents = [x.strip() for x in re.split(r"(?<=[।!?])\s+", summ) if x.strip()][:3]
+                if len(sents) >= 2:
+                    nn = str(part).translate(str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯"))
+                    return {"title": "📺 আগের পর্বে: " + re.sub(r"\s*\|.*$", "", str(b["title"]))[:40],
+                            "lines": sents + [f"আজ রাত ৮টায় পর্ব {nn}..."],
+                            "picture": str(b.get("theme") or "a dark Bengal night, a lantern, fog"),
+                            "link_id": b.get("youtube")}
+    if now.weekday() == 3 and longs:                  # Thursday: another ending
+        b = next((h for h in reversed(longs) if not h.get("continues") and not h.get("special")), longs[-1])
+        j = _gem_json(
+            "A Bengali horror story video: " + str(b.get("title")) + ". What happens: " +
+            str(b.get("summary") or b.get("episode_summary") or "")[:700] + ". Write ANOTHER possible ending (fiction, "
+            "a 'what if'), as 3 or 4 short, chilling Bengali sentences (max 16 words each), that does NOT reveal or "
+            "contradict the real ending. Answer ONLY JSON: {\"lines\": [\"...\"], \"picture\": \"ENGLISH 10-word "
+            "scene for a dark picture\"}", temp=0.9)
+        ls = [str(x).strip() for x in ((j or {}).get("lines") or []) if str(x).strip()][:4] if isinstance(j, dict) else []
+        if len(ls) >= 3:
+            return {"title": "🔀 যদি অন্যভাবে শেষ হতো: " + re.sub(r"\s*\|.*$", "", str(b["title"]))[:34],
+                    "lines": ls + ["আসল শেষটা আছে পুরো ভিডিওতে..."],
+                    "picture": str(j.get("picture") or b.get("theme") or "a dark Bengal night"),
+                    "link_id": b.get("youtube")}
+    if now.weekday() == 6:                            # Sunday: the week in one minute
+        week = [h for h in longs if h.get("date") and
+                (dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(str(h["date"])).replace(
+                    tzinfo=dt.timezone.utc)).days < 7][-6:]
+        if len(week) >= 3:
+            rows = []
+            for h in week:
+                try:
+                    d_ = dt.datetime.fromisoformat(str(h["date"])).astimezone(extras.IST)
+                    rows.append(f"{BN_DAYS[d_.weekday()]}: " + re.sub(r"\s*\|.*$", "", str(h["title"]))[:38])
+                except Exception:
+                    continue
+            if len(rows) >= 3:
+                return {"title": "🗓️ এই সপ্তাহের ভূতের গল্প", "lines": rows[-5:] + ["কোনটা মিস করেছেন? সব আছে চ্যানেলে।"],
+                        "picture": "an old wooden radio on a table in a dark Bengal room, a lantern, fog at the window"}
+    return None
+
+
 def daily_text_short(history):
     """v83 - EVERY DAY: a tiny written ghost story (3-4 sentences) appearing line by line on a dark picture, with our
     own uneasy sound - a YouTube Short and a Facebook Reel at 10 AM. No voice at all."""
@@ -13589,6 +13656,11 @@ def daily_text_short(history):
                     log(f"  today's trend: {topic_[:60]} ({hot[0]['views']:,} views today)")
         except Exception as e:
             log("  trend Short skipped:", str(e)[:100])
+    if not ms and not MOCK and env("SPECIAL_SHORTS") != "0":
+        try:                                         # 30 Nov 2026: 'previously', another ending, the week's stories
+            ms = special_text_short(history, lang)
+        except Exception as e:
+            log("  special Short skipped:", str(e)[:120])
     ms = ms or (extras.micro_story(lang, avoid) if not MOCK else {
         "title": "শেষ বাসের যাত্রী", "lines": ["রাত সাড়ে এগারোটার শেষ বাসে আমি একাই ছিলাম।", "কন্ডাক্টর দুটো টিকিট কাটল।",
                                              "জিজ্ঞেস করতেই বলল, আপনার পাশের দিদিরটা।", "আমার পাশের সিট ফাঁকা ছিল।"],
@@ -13662,7 +13734,8 @@ def daily_text_short(history):
     if MOCK or DRY_RUN:
         return False
     tags = ["#ভূতের_গল্প", "#BhuterGolpo", "#HorrorShorts", "#ছোট_গল্প", "#shorts"]
-    last_long = next((h.get("youtube") for h in reversed(_hist_safe()) if h.get("youtube") and not h.get("kind")), "")
+    last_long = ms.get("link_id") or next((h.get("youtube") for h in reversed(_hist_safe()) if h.get("youtube")
+                                            and not h.get("kind")), "")
     desc = (f"{ms['title']}\n\n" + (f"▶ আগের পুরো ভূতের গল্পটা শুনুন: https://youtu.be/{last_long}\n\n" if last_long else "")
             + " ".join(ms["lines"]) + "\n\n🕯️ রোজ পুরো ভূতের গল্প দুপুর ২টো আর রাত ৮টায়।\n\n" + " ".join(tags))
     if youtube_ready() and extras.yt_extra_ok():
@@ -16752,6 +16825,10 @@ def grow(video, story, title, lang, L, tags, results, history, page):
             if story.get("_theme_pl") and story.get("_theme_pl") != story.get("_playlist"):
                 extras.yt_add_to_playlist(results["youtube"], story["_theme_pl"], lang)
                 log(f"  added to the themed playlist: {story['_theme_pl']}")
+            if (STATE.get("fresh") or {}).get("universe") and env("UNIVERSE") != "0":   # 30 Nov 2026: our own town
+                extras.yt_add_to_playlist(results["youtube"], "কুয়াশাপুরের গল্প | Kuyashapur Horror Stories"
+                                          if lang == "bn" else "कुयाशापुर की कहानियाँ | Kuyashapur Horror Stories", lang)
+                log("  added to the Kuyashapur playlist")
         except Exception as e:
             log("  playlist skipped:", str(e)[:200])
         if (teaser and extras.yt_extra_ok() and env("YT_SHORTS") != "0"
