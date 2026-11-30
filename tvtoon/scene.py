@@ -224,7 +224,11 @@ class Scene:
                 if emo != "neutral":
                     pf.emotions.append((t0, t1 + 0.6, emo))
                 if b.get("gesture"):
-                    pf.gestures.append((t0, t1, b["gesture"], b.get("side"), None))
+                    g_ = b["gesture"]
+                    if g_ in self.FACE_GESTURES:           # (owner 30 Nov: a hand over the mouth hides the lip-sync)
+                        pf.gestures.append((max(0.0, t0 - 1.3), t0 + 0.15, g_, b.get("side"), None))
+                    else:
+                        pf.gestures.append((t0, t1, g_, b.get("side"), None))
                 self.lines.append({"t0": t0, "t1": t1, "who": who, "text": text, "audio": aud, "voice": how, "emotion": emo,
                                    "lipsync": info, "to": to})
                 # camera: the first exchange in a two-shot (eased in from the establishing shot), then shot /
@@ -406,6 +410,14 @@ class Scene:
         "film": ["think", "glance", "arms_crossed", "nod", "step", "look_back", "hips"],
         "kids": ["nod", "glance", "hips", "think", "step", "arms_crossed", "bounce"],
     }
+    # (owner 30 Nov 2026: "the characters keep putting a hand to the mouth - they must do STRICTLY what the story
+    # says") by default the self-made acts are only the small natural ones of a living person - a glance, a nod,
+    # a look round - never an arm gesture or a step the story did not ask for. TVTOON_IDLE_GESTURES=1 = the old menu.
+    IDLE_QUIET = {"horror": ["glance", "nod", "look_back", "glance", "hold_breath"],
+                  "film": ["glance", "nod", "glance", "look_back"],
+                  "kids": ["nod", "glance", "glance", "nod"]}
+
+    FACE_GESTURES = ("think", "cover_mouth")              # a hand at the chin / over the mouth
 
     def _idle_acting(self, end):
         """(owner's audit, 24 Nov 2026: "characters stand in nearly identical static poses"). Wherever a character has
@@ -415,7 +427,8 @@ class Scene:
         own lines, walks, sitting-down or a ghost's change, and never on the place's passers-by."""
         import random as _r
         look = (os.environ.get("TVTOON_LOOK") or self.spec.get("look") or "film").lower()
-        menu = self.IDLE_MOODS.get("horror" if look in ("horror", "cinematic") else look, self.IDLE_MOODS["film"])
+        moods_ = self.IDLE_MOODS if os.environ.get("TVTOON_IDLE_GESTURES") == "1" else self.IDLE_QUIET
+        menu = moods_.get("horror" if look in ("horror", "cinematic") else look, moods_["film"])
         for cid in self.order:
             pf = self.perf[cid]
             if getattr(pf, "extra", False) or cid in self.life:
@@ -483,7 +496,7 @@ class Scene:
                     else:                                # think (hand to chin), arms_crossed, hips
                         pf.gestures.append((t, t + sec, kind, None, None))
                     self.log.append(f"idle {cid} {kind} {t:.1f}")
-                    t += sec + rng.uniform(1.0, 2.4)
+                    t += sec + (rng.uniform(1.0, 2.4) if moods_ is self.IDLE_MOODS else rng.uniform(2.5, 4.5))
 
     # -------------------------------------------------------------- queries used by the performances
     def x_of(self, cid, t):

@@ -87,6 +87,23 @@ def part_spec(ep, si, lines, subs, line_wavs, dur, W, H, fps):
                 if c["id"] == actor:
                     c.pop("disguise", None)
         anchors.pop(actor)
+    if os.environ.get("TVTOON_ADD_SPEAKERS", "1") != "0":
+        # (owner 30 Nov 2026: "not everyone lip-syncs") a person who SPEAKS in this part but is not in the scene's cast
+        # was treated as narration - his voice played while nobody moved his mouth. He is put in the scene now.
+        shown_ = {str(v.get("actor") if isinstance(v, dict) else v[0]): (v.get("shown") if isinstance(v, dict) else v[1])
+                  for v in (ep.get("cast") or {}).values()}
+        for k_, ln_ in enumerate(lines[:len(subs)]):
+            a_ = names.get(str(ln_.get("speaker", "")).lower())
+            if not a_ or a_ in ids or subs[k_][2]:
+                continue
+            try:
+                CH.get(a_)
+            except Exception:
+                continue
+            used_x = [float(c_.get("x", 0)) for c_ in spec["cast"]]
+            x_ = next((x for x in (1250, 1950, 700, 2500, 1600, 2200) if all(abs(x - u) > 380 for u in used_x)), 1600 + 120 * len(used_x))
+            spec["cast"].append({"id": a_, "x": x_, "z": 0.0, "name_bn": shown_.get(a_) or ""})
+            ids.add(a_)
     beats = _setup_beats(base)
     from tvtoon import actions as AC                       # the story moves the characters, on the bot's line times
     dr = AC.Director(spec["cast"], AC.name_map(ep.get("cast", {})),

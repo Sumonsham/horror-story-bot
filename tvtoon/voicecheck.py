@@ -51,7 +51,7 @@ def expected_seconds(text):
     return max(0.8, n * 0.19)
 
 
-def find_repeat(a, sr, min_s=0.8, thr=0.86):
+def find_repeat(a, sr, min_s=1.2, thr=0.9):
     """(start of the first copy, delay, length) in samples of the longest repeat, or None"""
     f, voiced, hop = _features(np.asarray(a, dtype=np.float64), sr)
     if f is None:
@@ -82,7 +82,7 @@ def find_repeat(a, sr, min_s=0.8, thr=0.86):
                     run, gap = 0, 0
         if run > b_run:
             b_run, b_start = run, start
-        if b_run >= min_run and b_run >= 0.55 * lag and (best is None or b_run > best[2]):
+        if b_run >= min_run and b_run >= 0.75 * lag and (best is None or b_run > best[2]):
             best = (b_start, lag, b_run)
     if not best:
         return None
@@ -104,9 +104,13 @@ def fix_repeats(a, sr, text, max_cuts=3):
         s0, lag, r = rep
         if _text_repeats(text) and dur < exp * 1.9:
             break                                          # the words really repeat - the voice is right
-        if dur < exp * 1.3 and r < 0.9 * lag:
-            break                                          # not longer than its words need: no cut (be careful)
-        cut0, cut1 = s0 + lag, min(len(a), s0 + lag + max(r, lag))
+        if dur < exp * 1.6:
+            break                                          # (owner 30 Nov: words were cut) not clearly too long: no cut
+        cut0 = s0 + lag
+        cut1 = next((min(len(a), cut0 + span) for span in (max(r, lag), lag)
+                     if (len(a) - (min(len(a), cut0 + span) - cut0)) / sr >= exp * 0.9), None)
+        if cut1 is None:
+            break                                          # what is left would be too short for its words: no cut
         if cut1 - cut0 < sr * 0.5:
             break
         fade = int(sr * 0.04)

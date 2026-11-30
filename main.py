@@ -1298,7 +1298,7 @@ Return ONLY JSON (ENGLISH):
  "beats": [{{"n": 1, "step": 1, "what_happens": "", "because": "what in the previous beat causes this one", "decision": "who decides what, and WHY (or '')", "follow_up": "how and in which beat this decision is carried out or why it fails - shown, not skipped", "new_fear": "the new, fresh frightening detail of this beat (never a stock phrase)"}}],
  "clues": ["clue - beat where planted - beat where it pays off"],
  "twist": "", "resolution": "what really happened, why, and what became of every character", "last_line": ""}}
-Make {max(14, int(16 * parts))} beats{f" for a story told in {parts} parts of about {int(LONG_MIN)} minutes each (add the key part to every beat: 1 or 2...; part 1 = steps 1-9 and ends on a big cliffhanger, the last part = steps 9-14 and solves everything)" if parts > 1 else ""} that follow THE SHAPE below EXACTLY, step by step (if THE OWNER'S MODEL STORIES above give steps, blend them: THIS
+Make {max(18, int(18 * parts))} beats{f" for a story told in {parts} parts of about {story_aim_min()} minutes each (add the key part to every beat: 1 or 2...; part 1 = steps 1-9 and ends on a big cliffhanger, the last part = steps 9-14 and solves everything)" if parts > 1 else ""} that follow THE SHAPE below EXACTLY, step by step (if THE OWNER'S MODEL STORIES above give steps, blend them: THIS
 shape decides what KIND of plot it is, the model story decides the pacing, the shares of the length and the way of telling),
 in this order (a step may take 2 beats; add the key "step": 1-14 to every beat, and "because": what in the
 previous beat causes this one).
@@ -2288,16 +2288,22 @@ MASTER_STYLE = (
     "dramatic. If the storyteller opens with a frame ('I am...', 'this letter...'), the frame closes at the end.\n")
 
 
-LONG_MIN = float(os.environ.get("HORROR_MINUTES") or 20)     # (28 Nov 2026: the MAXIMUM - a story is as long as it needs)
+# owner 30 Nov 2026: "a story is at least 20 minutes and at most 35 - never cut, one story, full of suspense"
+LONG_MIN = float(os.environ.get("HORROR_MINUTES") or 35)     # the MAXIMUM minutes (default 35)
 
 
 def story_floor_min():
-    """the shortest a story may be (minutes): 8 by default - YouTube places mid-roll ads only in videos of 8+ minutes"""
+    """the shortest a story may be (minutes): 20 by default (owner, 30 Nov 2026)"""
     try:
-        return max(5.0, min(LONG_MIN, float(os.environ.get("MIN_STORY_MINUTES") or 8)))
+        return max(5.0, min(LONG_MIN, float(os.environ.get("MIN_STORY_MINUTES") or 20)))
     except ValueError:
-        return 8.0
-SLOT_MINUTES = {10: 15.0, 14: 20.0, 20: 20.0}       # v113: both stories about 20 minutes      # every character in the Gemini voice fits the free limit
+        return min(LONG_MIN, 20.0)
+
+
+def story_aim_min():
+    """the length the writer aims at: the middle of the floor and the maximum (about 27 minutes)"""
+    return round((story_floor_min() + LONG_MIN) / 2)
+SLOT_MINUTES = {10: 35.0, 14: 35.0, 20: 35.0}       # owner 30 Nov: every story 20-35 minutes      # every character in the Gemini voice fits the free limit
 os.environ.setdefault("VOICE_MAX", "240")        # Gemini may take its time for a long story (it is the best voice)
 os.environ.setdefault("VOICE_RESERVE", "60")     # ... but leaves an hour for making and posting the video
 JOB_START = time.time()                          # GitHub stops a job after 6 hours - we must finish well before
@@ -3264,6 +3270,7 @@ def ensure_ending(story, lang, cut_short=False):
             if str(ans.get("ending_line", "")).strip():
                 story["ending_line"] = str(ans["ending_line"]).strip()
             log(f"  ending check: the ending was missing - {len(add)} closing lines added")
+            STATE["ending_added"] = True
         return
 
 
@@ -3461,13 +3468,105 @@ def trim_after_ending(story, lang):
         return 0
     k = ids.index((ei, ej))
     cut = len(ids) - 1 - k
-    if cut <= 0 or cut > len(ids) * 0.35:             # (never more than a third - that would be a wrong answer)
-        return 0
+    if cut <= 0 or cut > len(ids) * 0.12 or STATE.get("ending_added"):   # (owner 30 Nov: never cut the story -
+        return 0                                      # at most the last 12%, never after a patched-on ending)
     sc = story["scenes"]
     sc[ei]["lines"] = sc[ei]["lines"][:ej + 1]
     story["scenes"] = sc[:ei + 1]
     log(f"  the story ended at {ei}.{ej} - {cut} line(s) after its real ending cut (no second ending, no extra story)")
     return cut
+
+
+DOCTOR_ASK = """You are the STORY DOCTOR of a Bengali radio-horror show (Sunday Suspense quality). Examine this complete
+{lang} horror script (about {mins} minutes; the owner wants {lo}-{hi} minutes) like a doctor, honestly, 1-10 each:
+"beginning": the first minute grips at once, the people and the place are set up clearly, the first wrong note;
+"middle": it ESCALATES step by step - every scene raises the danger or reveals something, the tension never drops;
+"ending": {ending_rule}
+"one_story": ONE spine (one hero, one place, one ghost with one reason) - no mixed-up subplots, no jumping, nothing
+   patched in, no scene that wanders away from the subject or feels pushed into the middle ("no khichuri"); every
+   scene grows out of the one before;
+"suspense": the listener always wants to know what happens next;
+"logic": no coincidence, no lucky find, people act like real people.
+Then the treatment: the concrete changes that would make every score at least 8 (which scene, what to change).
+Answer ONLY JSON: {{"scores": {{"beginning": n, "middle": n, "ending": n, "one_story": n, "suspense": n, "logic": n}},
+"diagnosis": "2-3 sentences", "treatment": ["at most 8 concrete changes"]}}
+SCRIPT:
+{script}"""
+
+
+DOCTOR_END = {
+    "resolve": ("a long frightening climax, ONE fair twist that was set up earlier, a calm complete resolution (what "
+                "became of every person), one quiet chilling last line - nothing cut short, nothing after it;"),
+    "cliffhanger": ("THIS IS A PART OF A SERIES (not the last): it builds to its big turning point and stops on a strong "
+                    "cliffhanger - the central mystery is NOT solved, a new question is open; the narrator's last lines "
+                    "tell what is waiting ('what will happen when they go to see it...?') so the listener MUST watch "
+                    "the next part; nothing is resolved by accident;"),
+}
+
+
+def _doctor_exam(title, scenes, lang, mins):
+    ans = extras.load_json_loose(_gem_call(DOCTOR_ASK.format(
+        lang=LANGS[lang]["name"], mins=round(mins), lo=int(story_floor_min()), hi=int(LONG_MIN),
+        ending_rule=DOCTOR_END[STATE.get("doctor_end", "resolve")],
+        script=_script_text(title, scenes)), json_mode=True, temp=0.2) or "{}")
+    if not isinstance(ans, dict) or not isinstance(ans.get("scores"), dict):
+        return None
+    sc = {}
+    for k in ("beginning", "middle", "ending", "one_story", "suspense", "logic"):
+        try:
+            sc[k] = float(ans["scores"].get(k) or 0)
+        except (TypeError, ValueError):
+            sc[k] = 0.0
+    ans["scores"], ans["low"] = sc, min(sc.values())
+    ans["avg"] = round(sum(sc.values()) / len(sc), 1)
+    return ans
+
+
+def story_doctor(title, scenes, lang, floor_w, target, aim_w):
+    """owner, 30 Nov 2026: 'check the story with the doctor and only then make it ready' - the doctor examines the
+    whole script (beginning, middle, ending, one story, suspense, logic). While any score is under 8 the author
+    rewrites the WHOLE story with the doctor's treatment (same people, ghost, twist and length range) and the doctor
+    examines it again (at most 2 rounds). The healthiest version within 20-35 minutes is kept - never a cut one."""
+    wpm = max(1.0, 120 * float(STATE.get("len_scale") or 0.6))
+    best_t, best_s = title, scenes
+    exam = _doctor_exam(title, scenes, lang, _words(scenes) / wpm)
+    if not exam:
+        log("  story doctor: no answer - the story stays as it is")
+        return title, scenes
+    best = exam
+    log(f"  story doctor: {exam['scores']} - {str(exam.get('diagnosis', ''))[:160]}")
+    pass_mark = float(env("DOCTOR_PASS") or 8)
+    for rnd in range(int(env("STORY_DOCTOR_ROUNDS") or 2)):
+        if best["low"] >= pass_mark:
+            break
+        treat = "\n".join(f"- {t}" for t in (best.get("treatment") or [])[:8])
+        txt = _gem_call(
+            f"You are the author of this {LANGS[lang]['name']} horror script. The story doctor examined it:\n"
+            f"SCORES: {json.dumps(best['scores'])}\nDIAGNOSIS: {best.get('diagnosis', '')}\nTREATMENT:\n{treat}\n\n"
+            "Rewrite the WHOLE story applying every point of the treatment, so that the beginning grips, the middle "
+            "escalates without a single slack scene, and " + ("the part ends on its strong cliffhanger with the "
+            "narrator's teasing question about what will happen next" if STATE.get("doctor_end") == "cliffhanger"
+            else "the ending is complete and chilling") + ". No scene that wanders from the subject. Keep the same hero, "
+            "place, ghost and its reason, and the same twist (you may set it up better). ONE story only. Length: "
+            f"about {aim_w} spoken words (never under {floor_w}, never over {target}). Natural "
+            + ("Kolkata cholit Bengali" if lang == "bn" else "Hindi")
+            + ". Return the WHOLE script in EXACTLY the same form (TITLE:, ### SCENE | place | mood, speaker: words) "
+            "and nothing else.\n\n" + _script_text(best_t, best_s), temp=0.7)
+        t2, sc2 = _parse_script(txt)
+        if not sc2 or _words(sc2) < min(floor_w, _words(best_s)) * 0.9 or (
+                STATE.get("doctor_end") != "cliffhanger" and not story_has_ended(t2 or best_t, sc2, lang)):
+            log(f"  story doctor: the rewrite (round {rnd + 1}) was incomplete - not used")
+            continue
+        ex2 = _doctor_exam(t2 or best_t, sc2, lang, _words(sc2) / wpm)
+        if not ex2:
+            continue
+        log(f"  story doctor round {rnd + 1}: {ex2['scores']} ({_words(sc2)} words)")
+        if (ex2["low"], ex2["avg"]) > (best["low"], best["avg"]):
+            best, best_t, best_s = ex2, (t2 or best_t), sc2
+    STATE["doctor_scores"] = best["scores"]
+    STATE.setdefault("team", {})["story_doctor"] = f"{best['avg']}/10 (lowest {best['low']})"
+    log(f"  story doctor: the story goes on with {best['avg']}/10, lowest {best['low']} - {_words(best_s)} words")
+    return best_t, best_s
 
 
 def write_whole_story(lang, theme, history, fmt, extra_rules, classic=False, ending="resolve", opening="start", part=0):
@@ -3478,20 +3577,30 @@ def write_whole_story(lang, theme, history, fmt, extra_rules, classic=False, end
     L = LANGS[lang]
     sc = length_scale()
     STATE["len_scale"] = sc
+    STATE.pop("ending_added", None)
     wpm = 120 * sc
     target = int(LONG_MIN * wpm)
+    floor_w, aim_w = int(story_floor_min() * wpm), int(story_aim_min() * wpm)
     base = make_story(lang, theme, history, fmt=fmt, part=0, prev=None, extra_rules=extra_rules, prompt_only=True,
-                      length=(f"- LENGTH (owner, 28 Nov 2026): exactly as long as THIS story needs to be told well - "
-                              f"and NO longer than about {int(LONG_MIN)} minutes ({target} spoken words at the most; "
-                              f"never under about {int(story_floor_min())} minutes). NO padding: no filler talk, no "
-                              "repeated scares, no retelling what the listener already knows, no scene that does not "
-                              "move the story. A tight 12-minute story is better than a stretched 20-minute one."))
+                      length=(f"- LENGTH (owner, 30 Nov 2026 - STRICT): a full radio play of {int(story_floor_min())}-"
+                              f"{int(LONG_MIN)} minutes, aim about {story_aim_min()} minutes = about {aim_w} spoken words "
+                              f"(never under {floor_w} words, never over {target}). A story of this size needs a RICHER "
+                              "plot, not padding: 16-24 scenes; a fully lived beginning (the people, their life, the "
+                              "first wrong notes); a MIDDLE of 4-6 escalating steps, each a new event that raises the "
+                              "danger and reveals a piece of the past (the tension never drops, every scene ends on a "
+                              "small hook); a long, frightening climax night; a calm, complete resolution. Real, full "
+                              "conversations between the people (doubt, argument, fear) carry it. NO filler talk, no "
+                              "repeated scares, no retelling."))
     rules = base.split("Return ONLY JSON with exactly these keys:")[0]
     if opening == "recap":
         rules += ("\nThis is a NEW PART of a series: the narrator opens with a short recap (3-4 lines) of where the last "
                   "part ended, then the story goes on from that exact moment.")
     rules += ("\nTHE ENDING: " + ("this part stops at its big turning point on a strong cliffhanger - the mystery is "
-                                   "NOT solved yet." if ending == "cliffhanger" else
+                                   "NOT solved yet: keep the central secret for the next part. In the LAST 2-3 lines "
+                                   "the narrator, quietly, asks what will happen when they go there / open it / meet "
+                                   "it ('...what was waiting for them there? you will hear it in the next part') - "
+                                   "a real question from THIS story, so the listener must watch the next part."
+                                   if ending == "cliffhanger" else
                                    "the climax, ONE fair twist, a calm resolution that explains everything and what "
                                    "became of every person, then one quiet chilling last line."))
     fmt_rule = SCRIPT_FORMAT.replace("{moods}", ", ".join(MOODS))
@@ -3506,10 +3615,9 @@ def write_whole_story(lang, theme, history, fmt, extra_rules, classic=False, end
     # v113 (17-18 Nov: 'the story ends, then ANOTHER story is pushed on to make it long'): the author goes on ONLY
     # when the story has really not reached its end. A finished story that is too short is made fuller INSIDE its
     # own scenes - never with new events after the ending.
-    floor_w = int(story_floor_min() * wpm)
     while _words(scenes) < floor_w and tries < 2:   # (28 Nov 2026: only an UNFINISHED story goes on - no padding)
         tries += 1
-        if story_has_ended(title, scenes, lang):
+        if ending == "cliffhanger" or story_has_ended(title, scenes, lang):   # (a part ends on its cliffhanger)
             break
         more = _gem_call(rules + fmt_rule + "\n\nTHE STORY SO FAR (already written - do NOT repeat or rewrite it):\n"
                          + _script_text(title, scenes) + "\n\nThe story above has NOT reached its ending yet. Continue "
@@ -3523,21 +3631,43 @@ def write_whole_story(lang, theme, history, fmt, extra_rules, classic=False, end
             break
         scenes += add
         log(f"  the story went on to its end: now {len(scenes)} scenes, {_words(scenes)} words")
-    if _words(scenes) < target * 0.8 and env("DEEPEN") == "1":   # (28 Nov 2026: OFF - the owner wants no stretching)
+    deep_n = 0
+    while _words(scenes) < floor_w and env("DEEPEN") != "0" and deep_n < 2:   # (owner 30 Nov: 20 minutes at least)
+        deep_n += 1
         deep = _gem_call(
-            f"Here is a complete {L['name']} horror script that is too SHORT for a {int(LONG_MIN)}-minute audio story "
-            f"(about {target} spoken words are needed, it has {_words(scenes)}). Make it about {target} words by living "
-            "its EXISTING scenes more fully - more real conversation, doubt, small exact details, the slow build of "
-            "dread inside each moment. Keep EXACTLY the same events, people, order and the same ending; add NOTHING "
-            "after the ending and no new event, night or victim. Return the whole script in the same form "
-            "(TITLE:, ### SCENE | place | mood, speaker: words) and nothing else.\n\n" + _script_text(title, scenes),
-            temp=0.7)
+            f"Here is a complete {L['name']} horror script. It is too SHORT: the owner's rule is {int(story_floor_min())}-"
+            f"{int(LONG_MIN)} minutes = about {aim_w} spoken words, it has only {_words(scenes)}. Make it about {aim_w} "
+            "words as a FULLER, more gripping telling of the SAME story (owner, 30 Nov 2026: never push in a scene "
+            "that does not belong, never lose the subject): (1) keep the same beginning, the same people, the same "
+            "ghost and its one reason, the same twist and the same ending; (2) mostly LIVE THE EXISTING SCENES more "
+            "fully - real conversations, doubt, argument, small exact details, the slow build of dread inside each "
+            "moment; (3) at most 1-2 new moments, and only where the story itself jumps too fast - each must be the "
+            "direct next step of the scene before it, about the hero and this ghost's one mystery (no new subplot, no "
+            "new person, no side trip, no unrelated scare). No filler, no repeated scare, no retelling, no second "
+            "story, nothing after the ending. Return the "
+            "WHOLE script in the same form (TITLE:, ### SCENE | place | mood, speaker: words) and nothing else.\n\n"
+            + _script_text(title, scenes), temp=0.75)
         t3, sc3 = _parse_script(deep)
-        if sc3 and _words(sc3) > _words(scenes) * 1.1 and same_ending(scenes, sc3):
-            log(f"  the story made fuller inside its own scenes: {_words(scenes)} -> {_words(sc3)} words")
+        if sc3 and _words(sc3) > _words(scenes) * 1.08 and same_ending(scenes, sc3):
+            log(f"  the story grown to its full size (same spine and ending): {_words(scenes)} -> {_words(sc3)} words")
             title, scenes = (t3 or title), sc3
-    if _words(scenes) < floor_w * 0.85:
+        else:
+            log("  the bigger version was not usable - tried again" if deep_n < 2 else "  the bigger version was not usable")
+    if _words(scenes) > target * 1.12 and env("TIGHTEN") != "0":      # over 35 minutes: tightened, NEVER cut off
+        tight = _gem_call(
+            f"Here is a complete {L['name']} horror script that is too LONG: at most {target} spoken words "
+            f"({int(LONG_MIN)} minutes), it has {_words(scenes)}. Make it about {aim_w}-{target} words by taking out "
+            "only repetition, filler talk and slack description. Keep EVERY event, the beginning, the twist and the "
+            "whole ending with its last line. Return the WHOLE script in the same form and nothing else.\n\n"
+            + _script_text(title, scenes), temp=0.5)
+        t4, sc4 = _parse_script(tight)
+        if sc4 and floor_w <= _words(sc4) < _words(scenes) and same_ending(scenes, sc4):
+            log(f"  the story tightened to its maximum length: {_words(scenes)} -> {_words(sc4)} words")
+            title, scenes = (t4 or title), sc4
+    if _words(scenes) < floor_w * 0.6:
         raise RuntimeError(f"whole story too short ({_words(scenes)} words)")
+    if _words(scenes) < floor_w:
+        log(f"  NOTE: the story is still under {int(story_floor_min())} minutes ({_words(scenes)} words for {floor_w})")
     if _words(scenes) > target * 1.15:
         log(f"  NOTE: the story is longer than the {int(LONG_MIN)}-minute maximum ({_words(scenes)} words for {target})")
     # ONE editor reads the WHOLE script once (plain text: the editor works on the story, not on JSON fields)
@@ -3561,6 +3691,12 @@ def write_whole_story(lang, theme, history, fmt, extra_rules, classic=False, end
             title, scenes = (t2 or title), sc2
         else:
             log("  the editor's version was incomplete - the author's version stays")
+    if env("STORY_DOCTOR") != "0":
+        try:                                          # owner 30 Nov: the doctor checks the story before it is made
+            STATE["doctor_end"] = "cliffhanger" if ending == "cliffhanger" else "resolve"
+            title, scenes = story_doctor(title, scenes, lang, floor_w, target, aim_w)
+        except Exception as e:
+            log("  story doctor skipped:", str(e)[:150])
     # THE PLAN FOR PICTURES / SOUNDS / VOICES - the words are fixed (each line keeps its id)
     tmpl = "Return ONLY JSON with exactly these keys:" + base.split("Return ONLY JSON with exactly these keys:")[1]
     script = _script_text(title, scenes)
@@ -3665,12 +3801,12 @@ def write_long_story(lang, theme, history, fmt, extra_rules, classic=False, endi
             log("  whole-story writing failed - chapter by chapter instead:", str(e)[:200])
     # TWO halves (not 4-5 small chapters): every join is a place where a story can lose its thread, so a ~22-minute
     # story is written as two big halves - the first ends on the midpoint cliffhanger, the second finishes it
-    n_ch = 2 if LONG_MIN <= 26 else max(2, round(LONG_MIN / 11))
+    n_ch = 2 if story_aim_min() <= 28 else max(2, round(story_aim_min() / 12))
     sc = length_scale()                               # learned from OUR real videos (see learn_length)
     STATE["len_scale"] = sc
     STATE.pop("short_plan", None)
     wpm = 120 * sc                                    # script words that make one minute of the finished video
-    words_per = int(LONG_MIN * wpm / n_ch)
+    words_per = int(story_aim_min() * wpm / n_ch)
     need = int(float(env("MIN_LONG_MINUTES") or story_floor_min()) * wpm)   # (28 Nov 2026: a floor, not a target)
     sc_lo, sc_hi = max(6, round(words_per / 70)), max(8, round(words_per / 48))   # scenes per chapter
     max_ch = n_ch + 3
@@ -3707,7 +3843,7 @@ def write_long_story(lang, theme, history, fmt, extra_rules, classic=False, endi
         # is far better than a long one whose chapters wander off on their own
         share, starts, ends = [], [], []
         n_ch, max_ch = 2, 3                           # (a 3rd chapter only if the first ones came out too short)
-        words_per = int(LONG_MIN * wpm / 2)
+        words_per = int(story_aim_min() * wpm / 2)
         log("  no story plan today - writing the story in 2 chapters so it stays in one piece")
     full_outline = STATE.get("outline") or ""
 
@@ -3742,7 +3878,7 @@ def write_long_story(lang, theme, history, fmt, extra_rules, classic=False, endi
         if share and final and k - 1 < len(share):
             mine = carry + [b for s in share[k - 1:] for b in s]
         rule = (f"\nLONG STORY - CHAPTER {k} (of {n_ch if share else f'about {n_ch}'}): today's video is ONE long "
-                f"story of about {int(LONG_MIN)} minutes, written chapter by chapter. Write ONLY chapter {k}. ")
+                f"story of about {story_aim_min()} minutes, written chapter by chapter. Write ONLY chapter {k}. ")
         if mine:
             first_no = (starts[k - 1] + 1 - len(carry)) if k - 1 < len(starts) else 1
             rule += ("THIS CHAPTER TELLS EXACTLY THESE BEATS OF THE MASTER OUTLINE, IN THIS ORDER - nothing from the "
@@ -9449,7 +9585,7 @@ def choose_and_write(slot_hour, history):
     if not os.environ.get("HORROR_MINUTES"):
         LONG_MIN = SLOT_MINUTES.get(slot_hour, LONG_MIN)
         if env("MODE") == "amavasya":                 # the monthly midnight special: a little shorter, so the
-            LONG_MIN = 18.0                           # day's Gemini voice limit still covers the next videos
+            LONG_MIN = max(LONG_MIN, 35.0)            # (owner 30 Nov: 20-35 minutes for every story)
     cat = category_of(slot_hour)
     festival, special, extra_rules, viewer = None, "", "", None
     classic, plain_rules = None, ""
@@ -9715,7 +9851,7 @@ def choose_and_write(slot_hour, history):
         extra_rules += (f"\nTODAY'S PROGRAMME ({info['bn']}): {info['about']}. The story must clearly be this kind of "
                         "story - our listeners come at this time for exactly this.\n")
     if part >= 1 and total > 1:                      # a story told in parts, one part on each of its days
-        extra_rules += (f"\nTHIS IS PART {part} OF {total} of ONE story (each part about {int(LONG_MIN)} minutes; the "
+        extra_rules += (f"\nTHIS IS PART {part} OF {total} of ONE story (each part about {story_aim_min()} minutes; the "
                         "next part comes on this category's next day). ")
         if part == 1:
             extra_rules += ("Tell only the FIRST part of the master outline's beats - the beginning and the rising "
@@ -12854,7 +12990,8 @@ def length_winner(history):
 
 
 def minutes_for(arm, default):
-    return float(env("SHORT_MINUTES") or 11) if arm == "short" else default
+    """(owner 30 Nov 2026: every story 20-35 minutes - the old 11-minute 'short' test arm is gone)"""
+    return default
 
 
 def follower_watch(history):
@@ -14985,7 +15122,7 @@ def main():
     if not os.environ.get("HORROR_MINUTES"):
         LONG_MIN = SLOT_MINUTES.get(slot_hour, LONG_MIN)
         if env("MODE") == "amavasya":                 # the monthly midnight special: a little shorter, so the
-            LONG_MIN = 18.0                           # day's Gemini voice limit still covers the next videos
+            LONG_MIN = max(LONG_MIN, 35.0)            # (owner 30 Nov: 20-35 minutes for every story)
     log(f"Story length for this time: about {LONG_MIN:.0f} minutes")
     plan = load_plan(SLOT)
     if plan:                                         # written this morning (its teaser is already out)
