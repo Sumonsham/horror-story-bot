@@ -10109,20 +10109,43 @@ def choose_and_write(slot_hour, history):
         try:                                          # owner 30 Nov 2026: the test audience + the music director
             import studio_house as SH
             key_ = env("GEMINI_API_KEY")
-            import studio_crew as CRW              # the censor board + the dialogue coach (the whole story, checked again)
+            import copy as _cp
+            import studio_crew as CRW              # the script department: every pass guarded by the coordinator
             strong_ = extras.text_models(key_)[:2] if key_ else []
-            team["censor"] = CRW.censor_board(story, "a Bengali horror story channel", LANGS[lang]["name"], ASSETS,
-                                              False, key_, strong_, log=log)
-            team["coach"] = CRW.dialogue_coach(story, "Bengali horror story", LANGS[lang]["name"], ASSETS, key_,
-                                               strong_, log=log)
-            team["panel"] = SH.audience_panel(story, "Bengali horror story", LANGS[lang]["name"], ASSETS, key_,
-                                              extras.helper_models(key_) if key_ else [], log=log)
+            lite_ = extras.helper_models(key_) if key_ else []
+            LN_ = LANGS[lang]["name"]
+            co_ = CRW.Coordinator(ASSETS, f"{dt.datetime.now(extras.IST).date().isoformat()}@{slot_hour}", story, log=log)
+            for name_, fn_ in (
+                    ("subject consultant", lambda st: CRW.consultant(st, "Bengali horror story", LN_, ASSETS, key_, strong_, log=log)),
+                    ("clearance reader", lambda st: CRW.clearance(st, "Bengali horror story", LN_, ASSETS, key_, strong_, log=log)),
+                    ("censor board", lambda st: CRW.censor_board(st, "a Bengali horror story channel", LN_, ASSETS, False,
+                                                                 key_, strong_, log=log)),
+                    ("dialogue coach", lambda st: CRW.dialogue_coach(st, "Bengali horror story", LN_, ASSETS, key_, strong_, log=log)),
+                    ("punch-up writer", lambda st: CRW.punch_up(st, LN_, ASSETS, key_, strong_, log=log)),
+                    ("test audience", lambda st: SH.audience_panel(st, "Bengali horror story", LN_, ASSETS, key_, lite_, log=log))):
+                before_ = _cp.deepcopy(story)
+                try:
+                    team[name_] = fn_(story)
+                except Exception as e_:
+                    log(f"  {name_} skipped:", str(e_)[:100])
+                    continue
+                kept_ = co_.guard(name_, before_, story)
+                if kept_ is before_:
+                    story.clear()
+                    story.update(before_)
+            STATE["coordinator"] = co_
+            CRW.prune_drafts(ASSETS)
             SH.leitmotifs(story, ASSETS)
         except Exception as e:
             log("  test audience skipped:", str(e)[:120])
     if special != "classic" and env("LISTENER_JUDGE") != "0":
         try:                                          # v109: a strict listener scores it - a weak story is mended
+            _co = STATE.get("coordinator")
+            _before = __import__("copy").deepcopy(story) if _co else None
             team["judge"] = listener_judge(story, lang)
+            if _co and _co.guard("strict listener", _before, story) is _before:
+                story.clear()
+                story.update(_before)
         except Exception as e:
             log("  listener check skipped:", str(e)[:150])
     if STATE.get("creator_true"):                      # 'সত্য ঘটনা অবলম্বনে' everywhere

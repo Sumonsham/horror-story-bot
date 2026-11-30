@@ -92,3 +92,11 @@ Ground rules (details in the skill and `engine2/RIG_PIPELINE.md`):
   bed set by the voice's loudness and re-measured (horror already had it). Switches (=0 off): CREW, CENSOR,
   DIALOGUE_COACH, VOICE_DIRECTOR, SUBTITLE_EDITOR, THUMB_TESTER, FIRST_AD, AD_REWRITE, COMPOSER, COLORIST, FLASHBACK,
   GHOST_VFX, MIXER.
+- Script department (owner, 30 Nov 2026, `studio_crew.py`): subject consultant (real-world details of the era /
+  place / rituals / procedures, 2 rounds), clearance reader (real living people, brands, addresses, institutions in a
+  bad light -> invented names, 2 rounds), punch-up writer (horror only: the 5-6 peak moments sharpened; a second judge
+  keeps a new line only when it frightens more), script coordinator (`Coordinator`: every pass after writing is
+  guarded - lost lines, a changed ending or >40% rewritten = the pass is undone; drafts with old->new changes in
+  `assets/script_drafts/<date>@<slot>.json`, kept 14 days). Order (horror): consultant, clearance, censor, coach,
+  punch-up, test audience, strict listener. Cartoon: consultant, clearance, censor, coach. Switches (=0 off):
+  CONSULTANT, CLEARANCE, PUNCH_UP, SCRIPT_COORDINATOR.

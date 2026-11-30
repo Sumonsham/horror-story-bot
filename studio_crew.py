@@ -369,3 +369,188 @@ def first_ad(slots, assets_dir, title_bn, voice_left=None, log=print):
                      + (" - যথেষ্ট" if voice_left >= est else " - কম পড়তে পারে, বড় দলে বানানো হবে"))
     _log_house(assets_dir, "প্রথম সহকারী পরিচালক", " | ".join(x[2:] for x in lines[1:])[:220])
     return lines, missing
+
+
+# ================================================================== the script department (owner, 30 Nov 2026)
+CONSULT_ASK = """You are the SUBJECT CONSULTANT of a {what} ({lang}) - an expert in Bengal's rituals and folk belief,
+the old zamindari and British-era life, villages and towns, railways, police, hospitals, schools, rivers and ferries,
+festivals, food, money and everyday objects of each era. Read the story ('scene.line speaker: text') and list ONLY the
+details that are WRONG or not believable for its time and place (a ritual done wrongly, a 1950s village with mobile
+phones, a police or hospital step that never happens so, a wrong festival custom, a wrong object or price for the
+era). For each give a corrected line (same speaker, same purpose, max 30 words, {lang}). Do not touch the
+supernatural itself - only the real-world facts around it.
+Answer ONLY JSON: {{"era_place": "the time and place you understood", "fixes": [{{"id": "scene.line", "why": "short",
+"replace": "..."}}]}}
+STORY:
+{rows}"""
+
+
+def consultant(story, what, lang_name, assets_dir, key=None, models=None, log=print):
+    """the subject consultant: real-world details checked; a second reading of the changed story"""
+    if not on("CONSULTANT") or not isinstance(story, dict):
+        return 0
+    n = 0
+    for rnd in range(2):
+        rows, idx = _rows(story)
+        j = ask(CONSULT_ASK.format(what=what, lang=lang_name, rows="\n".join(rows)[:70000]), key, models, log=log)
+        fx = (j or {}).get("fixes") if isinstance(j, dict) else None
+        if not fx:
+            break
+        k = _apply(story, idx, fx, max_n=15)
+        n += k
+        log(f"  subject consultant (round {rnd + 1}): {len(fx)} detail(s) wrong for {str(j.get('era_place', ''))[:60]}, {k} fixed")
+        if not k:
+            break
+    _log_house(assets_dir, "বিষয়-বিশেষজ্ঞ", f"{n}টা বাস্তব খুঁটিনাটি ঠিক করা হলো" if n else "সব খুঁটিনাটি ঠিক আছে")
+    return n
+
+
+CLEAR_ASK = """You are the CLEARANCE READER (legal) of a {what} ({lang}) - a work of fiction. List every line that names
+or clearly points to a REAL living person, a real company / shop / brand / hospital / school / police station / temple
+by its real name in a bad light, a real house address, a phone number, a vehicle number, or a real recent crime or
+death. For each give a replacement with an invented, natural name or a general description (same speaker, same
+purpose, max 30 words, {lang}). Well-known PLACES (a town, a river, a station) may stay when nothing bad is said about
+real people there. Answer ONLY JSON: {{"fixes": [{{"id": "scene.line", "why": "short", "replace": "..."}}]}} ([] if clear)."""
+
+
+def clearance(story, what, lang_name, assets_dir, key=None, models=None, log=print):
+    """real names / brands / addresses replaced with invented ones; then read again"""
+    if not on("CLEARANCE") or not isinstance(story, dict):
+        return 0
+    n = 0
+    for rnd in range(2):
+        rows, idx = _rows(story)
+        j = ask(CLEAR_ASK.format(what=what, lang=lang_name) + "\nSTORY:\n" + "\n".join(rows)[:70000], key, models, log=log)
+        fx = (j or {}).get("fixes") if isinstance(j, dict) else None
+        if not fx:
+            break
+        k = _apply(story, idx, fx, max_n=15)
+        n += k
+        log(f"  clearance reader (round {rnd + 1}): {len(fx)} real name(s) / place(s) flagged, {k} made fictional")
+        if not k:
+            break
+    _log_house(assets_dir, "নাম-যাচাইকারী", f"{n}টা আসল নাম কাল্পনিক করা হলো" if n else "কোনো আসল মানুষ বা প্রতিষ্ঠান নেই")
+    return n
+
+
+PUNCH_ASK = """You are the SCARE (punch-up) WRITER of a Bengali horror radio play ({lang}). Story ('scene.line speaker: text'):
+{rows}
+Pick the 5-6 moments where the fear must PEAK (the first wrong note, the first sight, the turn, the climax, the last
+line). Rewrite ONLY those lines to hit harder: plainer and more exact words, a held breath ('...'), the frightening
+detail LAST in the sentence, silence before the reveal - same speaker, same event, same length or shorter (max 30
+words). Never add gore. Answer ONLY JSON: {{"lines": [{{"id": "scene.line", "replace": "..."}}]}}"""
+PUNCH_JUDGE = """For each pair, which line frightens a listener MORE in a horror radio play - A (old) or B (new)?
+Judge only the fear and the clarity. Answer ONLY JSON: [{{"n": number, "better": "A" or "B"}}]
+{pairs}"""
+
+
+def punch_up(story, lang_name, assets_dir, key=None, models=None, log=print):
+    """the 5-6 peak moments sharpened; a second judge keeps a new line ONLY if it really frightens more"""
+    if not on("PUNCH_UP") or not isinstance(story, dict):
+        return 0
+    rows, idx = _rows(story)
+    j = ask(PUNCH_ASK.format(lang=lang_name, rows="\n".join(rows)[:70000]), key, models, temp=0.6, log=log)
+    cand = [x for x in ((j or {}).get("lines") or []) if isinstance(x, dict) and x.get("id") in idx][:6] if isinstance(j, dict) else []
+    if not cand:
+        return 0
+    pairs = []
+    for k, x in enumerate(cand):
+        i, l_ = idx[x["id"]]
+        pairs.append(f"{k + 1}. A: {story['scenes'][i]['lines'][l_].get('text')}\n   B: {x.get('replace')}")
+    v = ask(PUNCH_JUDGE.format(pairs="\n".join(pairs)), key, models, log=log)
+    keep = {int(r.get("n")) - 1 for r in (v if isinstance(v, list) else []) if str(r.get("better", "")).upper() == "B"
+            and str(r.get("n", "")).isdigit()}
+    n = _apply(story, idx, [x for k, x in enumerate(cand) if k in keep], max_n=6)
+    log(f"  punch-up writer: {len(cand)} peak moment(s) rewritten, {n} kept (judged more frightening)")
+    _log_house(assets_dir, "ভয়ের মুহূর্ত-লেখক", f"{len(cand)}টা চরম মুহূর্তের মধ্যে {n}টা আরও ধারালো করা হলো")
+    return n
+
+
+# ----------------------------------------------------------------------------- the script coordinator
+def _flat(story):
+    return [(sc_i, j, str(ln.get("speaker", "")), str(ln.get("text", ""))) for sc_i, sc in enumerate(story.get("scenes") or [])
+            for j, ln in enumerate(sc.get("lines") or [])]
+
+
+class Coordinator:
+    """keeps every draft of the script (assets/script_drafts/<name>.json: stage, time, lines changed) and guards
+    every pass: a pass that lost the ending, dropped many lines or rewrote too much of the story is undone."""
+
+    def __init__(self, assets_dir, name, story, log=print):
+        self.on = on("SCRIPT_COORDINATOR")
+        self.path = os.path.join(assets_dir, "script_drafts", re.sub(r"[^\w@-]", "_", str(name))[:60] + ".json")
+        self.log, self.assets = log, assets_dir
+        self.drafts = []
+        if self.on:
+            self.save("first draft", story)
+
+    def save(self, stage, story, note=""):
+        """one draft: what this stage changed (old -> new for every changed line); the first and the latest full text"""
+        if not self.on:
+            return
+        import datetime as _dt
+        flat = _flat(story)
+        prev = self.last if self.drafts else None
+        ch = []
+        if prev is not None:
+            pm = {(x[0], x[1]): x for x in prev}
+            ch = [[f"{x[0]}.{x[1]}", pm[(x[0], x[1])][3], x[3]] for x in flat
+                  if (x[0], x[1]) in pm and pm[(x[0], x[1])][3] != x[3]]
+        self.drafts.append({"stage": stage, "at": _dt.datetime.now(IST).isoformat(timespec="minutes"),
+                            "changed": len(ch) + (abs(len(prev) - len(flat)) if prev is not None else 0),
+                            "note": note, "changes": ch[:80]})
+        if prev is None:
+            self.first = flat
+        self.last = flat
+        try:
+            os.makedirs(os.path.dirname(self.path), exist_ok=True)
+            with open(self.path, "w", encoding="utf-8") as f:
+                json.dump({"drafts": self.drafts, "first": self.first, "latest": self.last}, f, ensure_ascii=False)
+        except Exception:
+            pass
+
+    def guard(self, stage, before, after):
+        """-> the story to keep (after, or before when the pass did harm)"""
+        if not self.on:
+            return after
+        from difflib import SequenceMatcher
+        a, b = _flat(before), _flat(after)
+        tail = lambda fl: " ".join(x[3] for x in fl[-6:])
+        bad = None
+        if len(b) < len(a) * 0.9:
+            bad = f"{len(a) - len(b)} lines lost"
+        elif a and SequenceMatcher(None, tail(a), tail(b)).ratio() < 0.35:
+            bad = "the ending changed"
+        elif a and sum(1 for x, y in zip(a, b) if x[3] != y[3]) > len(a) * 0.4:
+            bad = "too much of the story rewritten"
+        if bad:
+            self.log(f"  script coordinator: '{stage}' undone ({bad}) - the draft before it is kept")
+            _log_house(self.assets, "চিত্রনাট্য-সমন্বয়ক", f"'{stage}' ফেরানো হলো ({bad})")
+            self.save(stage + " (undone)", before, bad)
+            return before
+        self.save(stage, after)
+        return after
+
+    def summary(self):
+        return [f"{d['stage']}: {d['changed']}" for d in self.drafts]
+
+
+def prune_drafts(assets_dir, keep_days=14):
+    import time
+    d = os.path.join(assets_dir, "script_drafts")
+    if not os.path.isdir(d):
+        return
+    idx = os.path.join(d, "_kept.json")
+    try:
+        kept = json.load(open(idx, encoding="utf-8"))
+    except Exception:
+        kept = {}
+    now = time.time()
+    for f in os.listdir(d):
+        if f.endswith(".json") and f != "_kept.json":
+            kept.setdefault(f, now)
+            if now - kept[f] > keep_days * 86400:
+                os.remove(os.path.join(d, f))
+                kept.pop(f, None)
+    with open(idx, "w", encoding="utf-8") as fh:
+        json.dump(kept, fh)
