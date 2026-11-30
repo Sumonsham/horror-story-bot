@@ -78,4 +78,4 @@ Ground rules (details in the skill and `engine2/RIG_PIPELINE.md`):
   each source, official domains only, Gemini verifies against the page text -> only verified rules are used.
   Switches (=0 off): HOUSE (all), PRODUCER, PITCH_ROOM, SHOWRUNNER, TEST_AUDIENCE, COLOR_SCRIPT, STORYBOARD,
   LEITMOTIF, CASTING, CREDITS, TITLE_CARD, ARCHIVE, MARKETING, ACCOUNTANT, LEGAL, FANS, DIRECTORS, POLICY_WATCH;
-  PRODUCTION_NAME = the house's name in the credits.
+  PRODUCTION_NAME = the house's name in the credits (default "SKS Production", the owner's choice).

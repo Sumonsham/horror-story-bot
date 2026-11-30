@@ -398,7 +398,7 @@ def title_event(ass_path, title, segs, font_family, mood="horror"):
 
 
 def credits_lines(kind, sounds_n=0):
-    house = os.environ.get("PRODUCTION_NAME") or ("কুয়াশা স্টুডিও" if kind == "horror" else "আনন্দমেলা কার্টুন স্টুডিও")
+    house = os.environ.get("PRODUCTION_NAME") or "SKS Production"          # (the owner's name for the studio, 30 Nov 2026)
     return [f"🎬 {house}", "গল্প: লেখক-দল · পিচ-রুম · গল্পের ডাক্তার", "দর্শক-প্যানেল · সম্পাদক · ধারাবাহিকতা",
             "গলা: Gemini · ছবি ও অ্যানিমেশন: নিজস্ব ভেক্টর স্টুডিও",
             f"শব্দ: freesound.org (CC0){' · ' + str(sounds_n) + 'টি' if sounds_n else ''}",
