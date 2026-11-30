@@ -9673,6 +9673,9 @@ def choose_and_write(slot_hour, history):
             if env("DOCTOR") != "0":                 # owner 29 Nov: what our own numbers taught us
                 import doctor
                 extra_rules += doctor.rule(COACH_FILE)
+            if env("BRAIN") != "0":                  # owner 30 Nov: the long memory
+                import brain
+                extra_rules += brain.rule(ASSETS)
             if not (part and part >= 2) and env("OPENING_TEST") != "0":
                 op = extras.pick_opening(coach)
                 STATE["opening"] = op
@@ -13288,6 +13291,18 @@ def daily_monitor(history):
                 lines += [""] + dl
         except Exception as e:
             log("  video doctor skipped:", str(e)[:120])
+    if lines is not None and not MOCK:
+        try:                                         # owner 30 Nov: the bot's long memory (channel, YouTube, Google, Wikipedia)
+            import brain
+            key_ = env("GEMINI_API_KEY")
+            bl = brain.daily(history, "horror", "bn", ASSETS, key_, extras.helper_models(key_) if key_ else [], "Bengali horror story (audio drama)", log=log)
+            if bl:
+                lines += ["", bl]
+            wl = brain.weekly_links(history, ASSETS, extras.yt_stats if env("YT_REFRESH_TOKEN") else None, log=log)
+            if wl:
+                lines += [""] + wl
+        except Exception as e:
+            log("  brain skipped:", str(e)[:120])
     if lines is not None:
         try:                                         # v95: which trailer opening wins
             hl_ = extras.hook_learn(history, HOOK_FILE)

@@ -39,3 +39,10 @@ Ground rules (details in the skill and `engine2/RIG_PIPELINE.md`):
   Cartoon bot: vector-drawn thumbnails, the owner's Telegram thumbnail ('কার্টুন সকাল/দুপুর/সন্ধ্যা'), a matching
   prompt in the night list, a weekly 'এভাবেই তৈরি হয় আমাদের কার্টুন' Short (MAKING_OF=0 off). The owner's switches
   are passed as repo variables in the workflow env.
+- The bot's brain (owner, 30 Nov 2026): `brain.py` (same file in both repos) keeps a long memory in
+  `assets/brain.json`: our own best / weakest videos (YouTube + Facebook), the words that keep returning in the week's
+  most watched titles, Google search suggestions, Wikipedia folklore subjects (weekly), the video doctor's lessons, and
+  a storytelling-craft playbook (max 6 rules) learnt by letting Gemini watch the first 4 minutes of one much-watched
+  video a day (craft only, never plot). `brain.rule()` goes into every story brief; the daily Telegram report gets one
+  line; Sundays it adds the 2 hand links (end screen of the week's best video, related video of the best Short).
+  Switches: BRAIN=0, BRAIN_WATCH=0, WEEKLY_LINKS=0.
