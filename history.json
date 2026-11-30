@@ -5043,7 +5043,7 @@
    "yt_views": 4,
    "yt_avg_s": 19,
    "yt_avg_pct": 2.3,
-   "checked": "2026-11-27T10:34+00:00"
+   "checked": "2026-11-30T10:35+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -7187,12 +7187,12 @@
   "stats": {
    "likes": 1,
    "comments": 1,
-   "views": 11,
+   "views": 26,
    "length_s": 1099,
-   "yt_views": 0,
-   "yt_avg_s": 0,
-   "yt_avg_pct": 0,
-   "checked": "2026-11-27T10:34+00:00"
+   "yt_views": 13,
+   "yt_avg_s": 28,
+   "yt_avg_pct": 2.6,
+   "checked": "2026-11-30T10:35+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -7212,11 +7212,12 @@
   "stats": {
    "likes": 2,
    "comments": 0,
-   "views": 41,
-   "yt_views": 0,
-   "yt_avg_s": 0,
-   "yt_avg_pct": 0,
-   "checked": "2026-11-27T10:34+00:00"
+   "views": 43,
+   "yt_views": 43,
+   "yt_avg_s": 19,
+   "yt_avg_pct": 42.7,
+   "yt_drop_at": 17,
+   "checked": "2026-11-30T10:35+00:00"
   }
  },
  {
@@ -7354,7 +7355,7 @@
    "likes": 0,
    "comments": 0,
    "views": 0,
-   "checked": "2026-11-27T10:34+00:00"
+   "checked": "2026-11-30T10:35+00:00"
   }
  },
  {
@@ -7935,13 +7936,7 @@
   "date": "2026-11-29T08:31+00:00",
   "lang": "bn",
   "slot": "2026-11-29@14",
-  "pending_comments": [
-   {
-    "id": "2026895381318003",
-    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1462094778859802",
-    "after": 1796013300.0
-   }
-  ],
+  "pending_comments": [],
   "source": null,
   "idea_used": null,
   "trend_used": "A greedy sweet-shop owner in rural Bengal is haunted at midnight by a sweet-craving Shakchunni demanding a tribute of mishti.",
@@ -8088,6 +8083,12 @@
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
    "checked": "2026-11-30T04:33+00:00"
+  },
+  "title_test": {
+   "result": "swapped",
+   "views_before": 2,
+   "at": "2026-11-30T10:35+00:00",
+   "thumb": true
   }
  },
  {
@@ -8198,17 +8199,23 @@
    ]
   },
   "hook_style": "sound",
-  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-11-29-20.mp4"
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-11-29-20.mp4",
+  "stats": {
+   "likes": 0,
+   "comments": 2,
+   "views": 2,
+   "length_s": 784,
+   "yt_views": 0,
+   "yt_avg_s": 0,
+   "yt_avg_pct": 0,
+   "checked": "2026-11-30T10:35+00:00"
+  }
  },
  {
   "date": "2026-11-30T08:31+00:00",
   "lang": "bn",
   "slot": "2026-11-30@14",
   "pending_comments": [
-   {
-    "id": "1162347779630062",
-    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1891322298717803"
-   },
    {
     "id": "4692020977706429",
     "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1891322298717803",
@@ -8345,5 +8352,140 @@
   },
   "hook_style": "voice",
   "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-11-30-14.mp4"
+ },
+ {
+  "date": "2026-11-30T14:31+00:00",
+  "lang": "bn",
+  "slot": "2026-11-30@20",
+  "pending_comments": [
+   {
+    "id": "1459050416337931",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1550589610213122"
+   },
+   {
+    "id": "1842963150182447",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1550589610213122",
+    "after": 1796121300.0
+   }
+  ],
+  "source": null,
+  "idea_used": null,
+  "trend_used": null,
+  "len_arm": null,
+  "listener_score": 8.0,
+  "fresh": {
+   "opening": "a wedding / puja day preparation",
+   "telling": "a doctor / teacher / postman telling his strangest case",
+   "ghost": "a ghost who only wants to be remembered",
+   "twist": "the curse was a promise never kept",
+   "setting": "a rajbari of a fallen zamindar family",
+   "fear": "slow dread - nothing seen until late",
+   "shape": "mind",
+   "details": [
+    "a bone-handled ledger pen that writes on its own using dark plum juice",
+    "the muffled wet thud of rotting mangoes falling onto a zinc canopy at midnight",
+    "the heavy, cloying scent of melting camphor mixed with damp wool and stale attar",
+    "the local custom of leaving an unlit hurricane lamp on the threshold for an unnamed guest",
+    "the everyday habit of wiping dust off framed family portraits with the loose hem of a dhot"
+   ]
+  },
+  "style_pick": {
+   "sample": "style_sample_2.mp3",
+   "why": "horror, mystery, remote",
+   "also": "style_sample_1.mp3"
+  },
+  "discovery_id": null,
+  "story_class": null,
+  "true_sources": null,
+  "crossover": true,
+  "opening": null,
+  "category": "rohoshyo",
+  "question_post": null,
+  "title_b": "অভিশপ্ত পালকির নিশি-ডাক ও কালনাগিনীর রহস্য 😱 | পর্ব 2",
+  "theme": "A newlywed bride trapped inside\n a cursed bridal palanquin in a remote village during a stormy midnight.",
+  "format": "a listener's letter read out by the narrator, then the events play out",
+  "part": 2,
+  "continues": false,
+  "series_id": "2026-11-23T13:34+00:00",
+  "title": "ভৈরব ঠাকুরের কেস #3: মহা-কেস: অভিশপ্ত পালকির নিশি-ডাক 🩸 | পর্ব ২",
+  "festival": null,
+  "summary": "বিদ্যাধরীর উত্তাল জলে দস্যু আর কালনাগিনীর আক্রোশ! অনিমেষ আর সুকুমার কি পারবে এই অভিশাপ থেকে বাঁচতে? জানতে দেখুন এই পর্ব।",
+  "sequel_of": null,
+  "best_comment_id": null,
+  "special": "bhairab",
+  "viewer_story_id": null,
+  "classic_id": null,
+  "episode_summary": null,
+  "karna_origin": null,
+  "hidden": 3,
+  "mystery_answer": 0,
+  "facebook": "1550589610213122",
+  "youtube": "IReiaiDhZuc",
+  "fb_reel": "1459050416337931",
+  "fb_story": "1654074232879851",
+  "fb_reel2": "1842963150182447",
+  "yt_short": "s2INVkow8qw",
+  "thumb_src": "user",
+  "timeline": {
+   "len": 873,
+   "parts": [
+    [
+     0,
+     "⚡ ঝলক"
+    ],
+    [
+     12,
+     "শুরু"
+    ],
+    [
+     42,
+     "অনিমেষের অন্ধকার ঘর"
+    ],
+    [
+     139,
+     "বিদ্যাধরী নদীর ঝড়"
+    ],
+    [
+     217,
+     "জলদস্যুর আক্রমণ ও ধস্তাধস্তি"
+    ],
+    [
+     283,
+     "অভিশপ্ত পালকির ভেতর পিয়ালী"
+    ],
+    [
+     345,
+     "নিশি-ডাকে হুশিয়ারি"
+    ],
+    [
+     435,
+     "মালঘরের ভেতরে বন্দি মুক্তি"
+    ],
+    [
+     472,
+     "কালনাগিনীর আবির্ভাব"
+    ],
+    [
+     568,
+     "দস্যুবাহিনীর পতন"
+    ],
+    [
+     650,
+     "ভোরের আলোয় উদ্ধার"
+    ],
+    [
+     711,
+     "অদৃশ্য রক্ষাকবচের রহস্য"
+    ],
+    [
+     772,
+     "নদীর গভীরে বিসর্জন"
+    ]
+   ]
+  },
+  "hook_style": "voice",
+  "tagline": "নিশির ডাকে ভুলবে না যে সতী!",
+  "district": "s24",
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-11-30-20.mp4"
  }
 ]
