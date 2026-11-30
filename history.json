@@ -4888,7 +4888,7 @@
    "yt_views": 1,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-11-27T04:33+00:00"
+   "checked": "2026-11-30T04:33+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -4910,7 +4910,7 @@
    "yt_views": 2,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-11-27T04:33+00:00"
+   "checked": "2026-11-30T04:33+00:00"
   }
  },
  {
@@ -5770,10 +5770,10 @@
    "comments": 2,
    "views": 1,
    "length_s": 998,
-   "yt_views": 0,
+   "yt_views": 1,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-11-27T04:33+00:00"
+   "checked": "2026-11-30T04:33+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -5945,7 +5945,7 @@
    "yt_views": 3,
    "yt_avg_s": 3,
    "yt_avg_pct": 0.2,
-   "checked": "2026-11-27T04:33+00:00"
+   "checked": "2026-11-30T04:33+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -6886,12 +6886,12 @@
   "stats": {
    "likes": 1,
    "comments": 2,
-   "views": 2,
+   "views": 29,
    "length_s": 1045,
-   "yt_views": 0,
-   "yt_avg_s": 0,
-   "yt_avg_pct": 0,
-   "checked": "2026-11-26T12:01+00:00"
+   "yt_views": 5,
+   "yt_avg_s": 14,
+   "yt_avg_pct": 1.4,
+   "checked": "2026-11-30T04:33+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -7032,12 +7032,12 @@
   "stats": {
    "likes": 0,
    "comments": 2,
-   "views": 2,
+   "views": 23,
    "length_s": 1046,
-   "yt_views": 0,
-   "yt_avg_s": 0,
-   "yt_avg_pct": 0,
-   "checked": "2026-11-27T04:33+00:00"
+   "yt_views": 5,
+   "yt_avg_s": 116,
+   "yt_avg_pct": 11.2,
+   "checked": "2026-11-30T04:33+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -7925,6 +7925,10 @@
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
    "checked": "2026-11-29T10:34+00:00"
+  },
+  "title_test": {
+   "result": "kept",
+   "views": 6
   }
  },
  {
@@ -8074,7 +8078,17 @@
   },
   "hook_style": "voice",
   "district": "kolkata",
-  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-11-29-14.mp4"
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-11-29-14.mp4",
+  "stats": {
+   "likes": 0,
+   "comments": 2,
+   "views": 2,
+   "length_s": 1340,
+   "yt_views": 0,
+   "yt_avg_s": 0,
+   "yt_avg_pct": 0,
+   "checked": "2026-11-30T04:33+00:00"
+  }
  },
  {
   "date": "2026-11-29T14:31+00:00",
@@ -8185,5 +8199,151 @@
   },
   "hook_style": "sound",
   "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-11-29-20.mp4"
+ },
+ {
+  "date": "2026-11-30T08:31+00:00",
+  "lang": "bn",
+  "slot": "2026-11-30@14",
+  "pending_comments": [
+   {
+    "id": "1162347779630062",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1891322298717803"
+   },
+   {
+    "id": "4692020977706429",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1891322298717803",
+    "after": 1796099700.0
+   }
+  ],
+  "source": null,
+  "idea_used": null,
+  "trend_used": "A delivery boy taking a shortcut through a deserted Howrah lane past midnight is repeatedly flagged down by a young woman holding a glowing lantern who vanishes",
+  "len_arm": null,
+  "listener_score": 6.0,
+  "fresh": {
+   "opening": "a wedding / puja day preparation",
+   "telling": "a doctor / teacher / postman telling his strangest case",
+   "ghost": "a ghost who only wants to be remembered",
+   "twist": "the curse was a promise never kept",
+   "setting": "a rajbari of a fallen zamindar family",
+   "fear": "slow dread - nothing seen until late",
+   "shape": "legend",
+   "details": [
+    "a bone-handled calligraphy pen that writes names in invisible ink on the library ledger",
+    "the muffled, wet thud of falling plaster chunks shaped like human footprints",
+    "the faint, burnt scent of boiled milk scorched at the bottom of a brass pan",
+    "the local custom of placing an empty brass teacup outside the main gate for the nameless g",
+    "an everyday habit of winding an unstrung grandfather clock backward every evening at dusk"
+   ],
+   "universe": true
+  },
+  "style_pick": {
+   "sample": "style_sample_3.mp3",
+   "why": "horror, night, train",
+   "also": null
+  },
+  "discovery_id": "202611300100-x",
+  "story_class": "fiction",
+  "true_sources": null,
+  "crossover": null,
+  "opening": "question",
+  "category": "shohor",
+  "question_post": null,
+  "title_b": "অভিশপ্ত রাজবাড়ির নামহীন আত্মা 👻",
+  "theme": "A delivery boy taking a shortcut through a deserted Howrah lane past midnight is repeatedly flagged down by a young woman holding a glowing lantern who vanishes",
+  "format": "a doctor / teacher / postman telling his strangest case",
+  "part": 0,
+  "continues": false,
+  "series_id": null,
+  "title": "কুয়াশাপুরের নামহীন অতিথি 🪔 | Jagaddhatri Puja Rajbari Horror Story",
+  "festival": null,
+  "summary": "কুয়াশাপুরের দেউলিয়া রাজবাড়িতে অগ্রহায়ণের রাতে বন্দি তিনজন মানুষ। বন্ধ ঘড়ির কাঁটা ঘুরতেই বাতাসে ভেসে এল পোড়া দুধের বিশ্রী গন্ধ। বংশলতিকার পাতায় কার নাম মুছে দিয়েছিল রায়চৌধুরীরা? নামহীন আত্মা কি ক্ষমা করবে শিবনাথকে?",
+  "sequel_of": null,
+  "best_comment_id": null,
+  "special": "",
+  "viewer_story_id": null,
+  "classic_id": null,
+  "episode_summary": null,
+  "karna_origin": null,
+  "hidden": 4,
+  "mystery_answer": 0,
+  "facebook": "1891322298717803",
+  "youtube": "qzRxFn7mV3k",
+  "fb_reel": "1162347779630062",
+  "fb_story": "1682664196833226",
+  "fb_reel2": "4692020977706429",
+  "yt_short": "CDtk7dvc37o",
+  "thumb_src": "user",
+  "timeline": {
+   "len": 770,
+   "parts": [
+    [
+     0,
+     "⚡ ঝলক"
+    ],
+    [
+     7,
+     "শুরু"
+    ],
+    [
+     35,
+     "কুয়াশাপুরের নামহীন অতিথি"
+    ],
+    [
+     117,
+     "রাজবাড়ির পুরোনো প্রথা"
+    ],
+    [
+     188,
+     "অভিশপ্ত অবহেলা"
+    ],
+    [
+     231,
+     "আটকা পড়া মহাফেজখানা"
+    ],
+    [
+     281,
+     "বন্ধ দেয়ালঘড়ি"
+    ],
+    [
+     332,
+     "পোড়া দুধের গন্ধ"
+    ],
+    [
+     374,
+     "কাদামাখা পায়ের ছাপ"
+    ],
+    [
+     415,
+     "মুছে যাওয়া নাম"
+    ],
+    [
+     466,
+     "আত্মার আবেশ"
+    ],
+    [
+     507,
+     "হিমাঙ্কের আতঙ্ক"
+    ],
+    [
+     551,
+     "কাটা পাতা"
+    ],
+    [
+     589,
+     "অন্ধকারের টান"
+    ],
+    [
+     641,
+     "অভিশপ্ত রাজবাড়ি"
+    ],
+    [
+     679,
+     "বেনামী চিঠি"
+    ]
+   ]
+  },
+  "hook_style": "voice",
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-11-30-14.mp4"
  }
 ]
