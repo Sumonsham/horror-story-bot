@@ -397,10 +397,17 @@ class Scene:
             t0_, _t1, xa, xb = v.moves[-1]
             v.moves[-1] = (t0_, max(t, t0_ + 2.0) + 1.0, xa, xb)
         auto.sort(key=lambda r: r[0])
+        safe = bool(self.spec.get("safe"))                     # (30 Nov 2026) the inspector's second try
         for t0, t1, sh in auto:
             sh.update(t0=t0, t1=t1)
+            if safe and sh.get("type") in ("close", "ecu", "ots", "medium", "full", "reaction"):
+                sh["type"] = "two" if sh.get("to") else "wide"   # everyone fully in the picture
+                sh.pop("move", None)
             self.shots.append(sh)
-        if self.spec.get("idle_acting", os.environ.get("TVTOON_IDLE_ACT") != "0"):
+        if safe:                                               # no hand near the face, only the story's own acts
+            for pf in self.perf.values():
+                pf.gestures[:] = [g for g in pf.gestures if g[2] not in self.FACE_GESTURES]
+        if not safe and self.spec.get("idle_acting", os.environ.get("TVTOON_IDLE_ACT") != "0"):
             self._idle_acting(t + 0.6)
         return t + 0.6
 

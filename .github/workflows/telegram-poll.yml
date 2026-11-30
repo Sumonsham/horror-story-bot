@@ -49,6 +49,8 @@ jobs:
           SPOTIFY_SHOW_ID: ${{ vars.SPOTIFY_SHOW_ID }}
           SPOTIFY_URL: ${{ secrets.SPOTIFY_URL }}
           ZERO_COST_MODE: ${{ vars.ZERO_COST_MODE }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}     # (only to understand your plain-word orders)
+          PLAIN_ORDERS: ${{ vars.PLAIN_ORDERS }}
         run: |
           pip install -q requests
           python control.py poll

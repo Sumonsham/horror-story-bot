@@ -13,6 +13,10 @@ on:
         description: "Only for mode = char_sheet: ONE character to draw this run (Hari, Saraswati or Kishori). Empty = all three."
         required: false
         default: ""
+      heal:
+        description: "Leave empty (1 = the self-healing second try of a failed run)."
+        required: false
+        default: ""
       mode:
         description: "Leave empty. assets = 4 AM: ONLY the new characters of the day's two stories are made (Story Scout + Character Asset Builder; at most 5 hours; nothing posted). voice_demo = voice sample only. compilation = weekly long video. amavasya = new-moon special. live = Saturday 10 PM YouTube Live. pilot = 60-second character-animation test (nothing posted). anim_test = 60-second cinematic animation-engine test (nothing posted). story_test = the 3 story assistants + engine on real story lines (nothing posted). art_test = 2.5D: real AI character parts + background, cut, checked, animated (nothing posted). full_test = a whole story video with the cartoon engine, dry run (nothing posted). char_sheet = original 2D character sheets of Hari, Saraswati, Kishori for your approval (nothing posted). library_sync = engine 2: put every character asset into the permanent library + report (no picture made, nothing posted). hybrid_test = engine 2: hybrid 2D preview videos (720p) of Hari, Saraswati, Kishori + one story scene, marked NOT APPROVED (no picture made, nothing posted). rig_test = engine 2: Hari's skeletal rig (Rigby2D) - poses, walk cycle, hand/foot close-ups, 720p proof video with lip-sync, QA report (no picture made, nothing posted). pose_art = engine 2 POSE-FIRST step 1: SIX new complete high-resolution pictures of Hari (Cloudflare, uses the daily free allocation - run 5:35-7:00 AM India time) + contact sheet + old-vs-new sheet; stops with the exact error on HTTP 429 (nothing posted, nothing approved). engine_audit = engine 2 MVP snapshot (what exists, what is approved, what each action would use). asset_qa = engine 2: identity + cut-out checks and close-ups of the pose drawings. render_test = engine 2: 60-second 720p hybrid test video of Hari (nothing generated, nothing posted)."
         required: false
@@ -36,6 +40,7 @@ on:
 
 permissions:
   contents: write
+  actions: write            # (30 Nov 2026) the self-healing step may start a failed run once more
 
 concurrency:                # (a website update never waits for or cancels a video run)
   group: ${{ github.event_name == 'push' && 'horror-website' || (github.event.inputs.mode == 'live' && 'horror-live' || ((github.event.inputs.mode == 'assets' || github.event.inputs.mode == 'cartoon_prep' || github.event.schedule == '0 22 * * *') && 'horror-prep' || 'horror-story')) }}
@@ -213,6 +218,14 @@ jobs:
           CHAR_DAY: ${{ vars.CHAR_DAY }}              # 0 = no character's own day
           MONTHLY: ${{ vars.MONTHLY }}                # 0 = no monthly report card
           KUYASHAPUR_PIN: ${{ vars.KUYASHAPUR_PIN }}  # 0 = no Kuyashapur pin on the map
+          POLICY_OFFICER: ${{ vars.POLICY_OFFICER }}
+          LINE_RETENTION: ${{ vars.LINE_RETENTION }}
+          SECOND_CHANCE: ${{ vars.SECOND_CHANCE }}
+          GAP_FINDER: ${{ vars.GAP_FINDER }}
+          WEEK_PLAN: ${{ vars.WEEK_PLAN }}
+          CONTINUITY: ${{ vars.CONTINUITY }}
+          PLAIN_ORDERS: ${{ vars.PLAIN_ORDERS }}
+          TVTOON_INSPECT: ${{ vars.TVTOON_INSPECT }}
           NEW_KINDS: ${{ vars.NEW_KINDS }}                 # 0 = only the old weekly kinds of story
           STORY_SHAPES: ${{ vars.STORY_SHAPES }}           # 0 = every story in the one old plot shape
           REAL_VOICE: ${{ vars.REAL_VOICE }}               # 0 = the old (more dramatic) voice direction
@@ -265,7 +278,7 @@ jobs:
             fi
           fi
           # one by one: before, ONE missing file made git skip the whole list (lessons, series memory... never saved)
-          for p in history.json next_part.json docs assets/next_up.json assets/lore assets/trends.json assets/lessons.json assets/today_scripts.json assets/teasers.json assets/my_stories.json assets/tts_usage.json assets/series_bible.json assets/ghost_dict.json assets/thumb_b assets/user_thumbs assets/thumb_base assets/title_list.json assets/weekly_report.json assets/podcast.json assets/milestones.json assets/tg_channel.json assets/viewer_voice.json assets/coach.json assets/brain.json assets/viewer_ideas.json assets/monthly_report.json assets/promos.json assets/messenger.json assets/tg_requests.json assets/true_web.json assets/discovery_ledger.json assets/topic_queue.json assets/publish_state.json assets/podcast_status.json assets/style_model.json assets/owner_voice/state.json assets/characters assets/cartoon_cast.json assets/cartoon_parts assets/character_library assets/character_art assets/painted2d_prep assets/cinematic_shots; do
+          for p in history.json next_part.json docs assets/next_up.json assets/lore assets/trends.json assets/lessons.json assets/today_scripts.json assets/teasers.json assets/my_stories.json assets/tts_usage.json assets/series_bible.json assets/ghost_dict.json assets/thumb_b assets/user_thumbs assets/thumb_base assets/title_list.json assets/weekly_report.json assets/podcast.json assets/milestones.json assets/tg_channel.json assets/viewer_voice.json assets/coach.json assets/brain.json assets/viewer_ideas.json assets/monthly_report.json assets/line_timelines assets/continuity_bible.json assets/orders_used.json assets/second_chance.json assets/promos.json assets/messenger.json assets/tg_requests.json assets/true_web.json assets/discovery_ledger.json assets/topic_queue.json assets/publish_state.json assets/podcast_status.json assets/style_model.json assets/owner_voice/state.json assets/characters assets/cartoon_cast.json assets/cartoon_parts assets/character_library assets/character_art assets/painted2d_prep assets/cinematic_shots; do
             if [ -e "$p" ]; then git add -A -f -- "$p" || true; fi
           done
           git commit -q -m "story posted $(date -u +%F_%H%M)" || echo "nothing new to remember"
@@ -277,6 +290,19 @@ jobs:
           done
           echo "could not save to GitHub"
           exit 1
+
+      - name: Self-healing (explain the error; start the run once more if nothing was posted)
+        if: failure()
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GH_DISPATCH_TOKEN: ${{ github.token }}
+          WORKFLOW_FILE: horror-story.yml
+          INPUT_MODE: ${{ github.event.inputs.mode }}
+          INPUT_HEAL: ${{ github.event.inputs.heal }}
+          INPUTS_JSON: ${{ toJSON(github.event.inputs) }}
+          SELF_HEAL: ${{ vars.SELF_HEAL }}
+        run: python autopilot.py heal .
 
       - name: Tell me on Telegram if the run failed
         if: failure()

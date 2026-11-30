@@ -9594,6 +9594,23 @@ def choose_and_write(slot_hour, history):
             LONG_MIN = max(LONG_MIN, 60.0)            # (owner 30 Nov: at least 20 minutes, no fixed maximum)
     cat = category_of(slot_hour)
     festival, special, extra_rules, viewer = None, "", "", None
+    if not MOCK:
+        try:                                          # owner 30 Nov 2026: his plain-word Telegram orders
+            import autopilot as _AP
+            ods_ = _AP.orders_for(_AP.fetch_orders(repo_dir=HERE), dt.datetime.now(extras.IST).date().isoformat(),
+                                  slot_hour, "horror", _AP.orders_used(ASSETS))
+            for o_ in ods_:
+                w_ = str(o_.get("what", "")).lower()
+                hit_ = next((k for k, v in HORROR_CATS.items() if k in w_ or str(v.get("bn", "")) in str(o_.get("what", ""))), None)
+                if hit_ and o_["kind"] == "topic":
+                    cat = hit_
+                    log(f"  your order: this story's kind is {hit_} ({o_['what']})")
+            if ods_:
+                extra_rules += _AP.order_rule(ods_)
+                _AP.mark_used(ASSETS, ods_)
+                log(f"  your order(s) for this story: {'; '.join(o['what'] for o in ods_)}")
+        except Exception as e:
+            log("  your orders not read:", str(e)[:100])
     classic, plain_rules = None, ""
     shout_names, shout_ids = [], []
     lastp = extras.last_post(history)                # who answered the last video's question right?
@@ -9999,6 +10016,17 @@ def choose_and_write(slot_hour, history):
             team["end"] = trim_after_ending(story, lang)
         except Exception as e:
             log("  ending trim skipped:", str(e)[:150])
+    if not MOCK and ((total and total > 1) or (STATE.get("fresh") or {}).get("universe")):
+        try:                                          # owner 30 Nov 2026: the continuity checker (series + Kuyashapur)
+            import autopilot as _AP
+            if (part and part >= 2) or (STATE.get("fresh") or {}).get("universe"):
+                team["continuity"] = _AP.continuity_check(story, _AP.bible_text(ASSETS), "Bengali horror story",
+                                                          LANGS[lang]["name"], env("GEMINI_API_KEY"),
+                                                          extras.text_models(env("GEMINI_API_KEY"))[:2], log=log)
+            _AP.bible_add(ASSETS, story, "Bengali horror story", env("GEMINI_API_KEY"),
+                          extras.helper_models(env("GEMINI_API_KEY")), log=log)
+        except Exception as e:
+            log("  continuity check skipped:", str(e)[:120])
     if special != "classic" and env("LISTENER_JUDGE") != "0":
         try:                                          # v109: a strict listener scores it - a weak story is mended
             team["judge"] = listener_judge(story, lang)
@@ -13484,6 +13512,37 @@ def daily_monitor(history):
                 lines += [""] + mr
         except Exception as e:
             log("  channel plus skipped:", str(e)[:120])
+        try:                                         # owner 30 Nov: the autopilot (retention by line, second chance,
+            import autopilot as _AP                  # content gaps, the week's plan)
+            key_ = env("GEMINI_API_KEY")
+            mods_ = extras.helper_models(key_) if key_ else []
+            yh_ = extras.yt_token() if env("YT_REFRESH_TOKEN") else None
+            for got_ in (
+                    _AP.retention_lessons(history, ASSETS, yh_, "Bengali horror story", key_, mods_, log=log),
+                    _AP.second_chance(history, ASSETS, yh_, env("FB_PAGE_TOKEN") or None, "Bengali horror story",
+                                      "Bengali", key_, mods_, log=log),
+                    _AP.find_gaps(ASSETS, ["bhuter golpo", "ভূতের গল্প"], "bn", yh_, key_, mods_, log=log)):
+                if got_:
+                    lines += [""] + got_
+            now_ = dt.datetime.now(extras.IST)
+            orders_ = _AP.fetch_orders(repo_dir=HERE)
+            used_ = _AP.orders_used(ASSETS)
+            rows_ = []
+            for d_ in range(1, 8):
+                day_ = now_ + dt.timedelta(days=d_)
+                for sl_ in (NOON, EVENING):
+                    if env("ONE_A_DAY") == "1" and sl_ != EVENING:
+                        continue
+                    kind_ = HORROR_CATS.get(category_of(sl_, day_), {}).get("bn", category_of(sl_, day_))
+                    od_ = _AP.orders_for(orders_, day_.date().isoformat(), sl_, "horror", used_)
+                    od_ = [o for o in od_ if o.get("date")]
+                    rows_.append((day_.date().isoformat(), f"{BN_DAYS[day_.weekday()]} {'২টো' if sl_ == NOON else '৮টা'}",
+                                  kind_, ("আপনার কথায়: " + od_[0]["what"]) if od_ else ""))
+            wp_ = _AP.week_plan(rows_, "ভূতের গল্প", ASSETS)
+            if wp_:
+                lines += [""] + wp_
+        except Exception as e:
+            log("  autopilot skipped:", str(e)[:120])
     if lines is not None:
         try:                                         # v95: which trailer opening wins
             hl_ = extras.hook_learn(history, HOOK_FILE)
@@ -16032,6 +16091,12 @@ def main():
                 rec[k_] = STATE[k_]
         if STATE.get("district"):
             rec["district_week"] = STATE["district"]
+        try:                                         # owner 30 Nov: the line timeline (where viewers leave, line by line)
+            import autopilot as _AP2
+            if results.get("youtube") and TIMELINE and TIMELINE[1]:
+                _AP2.save_timeline(ASSETS, results["youtube"], TIMELINE[1])
+        except Exception as e_:
+            log("  line timeline not saved:", str(e_)[:80])
         if "📔" in (diary_ or ""):                    # (for the diary Short on Mondays / Fridays)
             rec["diary"] = diary_.split("📔", 1)[1].split(":", 1)[-1].strip()[:500]
         if special in SERIES_BIBLE and story.get("tagline"):
@@ -17188,16 +17253,34 @@ def _push_feed_log():
         pass
 
 
+try:                                                 # owner 30 Nov 2026: the policy officer before every upload
+    import autopilot as _AP                          # (and the note for the self-healing that something was posted)
+    post_to_youtube = _AP.guard_upload(post_to_youtube, HERE, "Bengali horror story (fiction)", telegram=extras.telegram,
+                                       log=log)
+    post_to_facebook = _AP.guard_upload(post_to_facebook, HERE, "Bengali horror story (fiction)", telegram=extras.telegram,
+                                        log=log)
+except Exception as _e:
+    print("autopilot not loaded:", _e)
+
 if __name__ == "__main__":
     import atexit
+    import traceback as _tb
     atexit.register(_push_feed_log)
     try:
         main()
     except SystemExit as e:                          # a stop with a reason -> the reason in Bengali on Telegram
         if e.code not in (None, 0):
             extras.fail_note(HERE, str(e.code), "ভূতের bot")
+            try:
+                _AP.note_trace(HERE, f"SystemExit: {e.code}")
+            except Exception:
+                pass
         raise
     except BaseException as e:
         extras.fail_note(HERE, f"{type(e).__name__}: {e}", "ভূতের bot")
+        try:
+            _AP.note_trace(HERE, _tb.format_exc())
+        except Exception:
+            pass
         raise
     day_report()

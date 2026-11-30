@@ -3943,8 +3943,12 @@ def listen_check(lines, lang_name, max_minutes=12):
                       "with the script. Report ONLY real faults: (a) \"twice\": words HEARD that are not written at that "
                       "point - a sentence or part of it said twice, or words of a LATER line already heard at the end of "
                       "an earlier line; (b) \"missing\": words or a sentence WRITTEN in a line that are NOT heard at "
-                      "all (skipped, cut off at the start or the end). Ignore small mispronunciations, pauses, breaths, "
-                      "sighs and laughs. Answer ONLY JSON: [{\"line\": line number, \"kind\": \"twice\" or \"missing\", "
+                      "all (skipped, cut off at the start or the end); (c) \"wrong\" (owner, 30 Nov 2026: the "
+                      "pronunciation doctor): a written word said as a different word, or a native word clearly "
+                      "MISPRONOUNCED so a native listener notices at once - a conjunct letter (যুক্তাক্ষর) broken, a "
+                      "wrong vowel, an English accent on a Bengali word, a name said wrongly. Ignore tiny accent "
+                      "differences, pauses, breaths, "
+                      "sighs and laughs. Answer ONLY JSON: [{\"line\": line number, \"kind\": \"twice\", \"missing\" or \"wrong\", "
                       "\"words\": \"the words exactly as written in the script\"}] - [] if every line is heard exactly "
                       "as written, once.\nSCRIPT:\n" + script)
             body = {"contents": [{"parts": [{"text": prompt},
@@ -3972,7 +3976,8 @@ def listen_check(lines, lang_name, max_minutes=12):
                 try:
                     n = int(f_.get("line")) - 1
                     q = keyt(f_.get("words") or f_.get("repeated") or "")
-                    kind = "missing" if str(f_.get("kind", "")).lower().startswith("miss") else "twice"
+                    kd_ = str(f_.get("kind", "")).lower()
+                    kind = "missing" if kd_.startswith(("miss", "wrong", "pron")) else "twice"   # (both: made again alone)
                 except Exception:
                     continue
                 if not (0 <= n < len(chunk)) or len(q) < 4:

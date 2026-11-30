@@ -174,8 +174,30 @@ def part_spec(ep, si, lines, subs, line_wavs, dur, W, H, fps):
     return spec
 
 
+INSPECTED = []        # (30 Nov 2026) what the AI inspector saw in this run's parts (for the report)
+
+
 def render_part(spec, audio, out, W, H, fps, sr, work_dir, log=print):
-    """render the cartoon scene and encode it exactly like main.py's clips (the bot's own scene sound)"""
+    """render the cartoon scene and encode it exactly like main.py's clips (the bot's own scene sound). Then the AI
+    inspector watches it (landscape parts only); a part with a severe fault is drawn once more the SAFE way."""
+    d = _render_part(spec, audio, out, W, H, fps, sr, work_dir, log)
+    if W > H and not spec.get("safe") and os.environ.get("TVTOON_INSPECT") != "0":
+        try:
+            from tvtoon import inspect_ai as IA
+            who = ", ".join(str(c.get("name_bn") or c.get("id")) for c in spec.get("cast") or [])
+            rep = IA.inspect(out, f"Place: {spec.get('location')}. People: {who}.", log=log)
+            if rep is not None:
+                INSPECTED.append({"part": os.path.basename(out), "issues": rep["issues"], "redone": bool(rep["severe"])})
+            if rep and rep["severe"]:
+                log(f"  inspector: {os.path.basename(out)} - " + "; ".join(f"{i['kind']} at {i.get('second')}s"
+                                                                          for i in rep["issues"][:3]) + " - drawn again safely")
+                d = _render_part(dict(spec, safe=True), audio, out, W, H, fps, sr, work_dir, log)
+        except Exception as e:
+            log("  inspector skipped:", str(e)[:100])
+    return d
+
+
+def _render_part(spec, audio, out, W, H, fps, sr, work_dir, log=print):
     from tvtoon import scene as SC
     raw = os.path.join(work_dir, os.path.basename(out).replace(".mp4", "_tvtoon.mp4"))
     _st, sc = SC.render(spec, raw, work_dir=os.path.join(work_dir, "_tvtoon_" + os.path.basename(out).replace(".mp4", "")),

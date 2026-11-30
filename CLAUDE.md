@@ -53,3 +53,15 @@ Ground rules (details in the skill and `engine2/RIG_PIPELINE.md`):
   অনুরোধে', never a name); a monthly report card on the 1st. Cartoon: the season in the story, 'আজকের শব্দ' line by
   the hero at the end, each main character's own day (`CHAR_DAY_STARS`). Switches: WEATHER_STORY, DIARY_SHORT,
   VIEWER_IDEAS, SEASON, WORD_OF_DAY, CHAR_DAY, MONTHLY, KUYASHAPUR_PIN (=0 off).
+- Autopilot (owner, 30 Nov 2026): `autopilot.py` (same file in both repos). (1) self-healing: the workflow's failure
+  step `python autopilot.py heal .` explains the error in Bengali and re-dispatches the run ONCE (input heal=1) only
+  if nothing was posted (`uploaded.flag`), it was a dispatched non-test run; (2) `tvtoon/inspect_ai.py` - Gemini watches
+  every finished landscape part, a severe fault -> the part is redrawn with spec `safe` (wide/two shots, no hand at
+  the face, no idle acts); (3) the listening check also flags clearly mispronounced words (remade); (4) the policy
+  officer wraps post_to_youtube / post_to_facebook (title, description, tags, thumbnail image); (5) line timelines
+  `assets/line_timelines/<yt id>.json` + YouTube retention -> `brain.json` drop_lessons; (6) second chance: one honest
+  new title for a weak video (3-7 days); (7) content gaps (Wednesdays) -> brain.json gaps; (8) Sunday week plan on
+  Telegram; (9) continuity checker + `assets/continuity_bible.json` (series, Kuyashapur, recurring cartoon cast);
+  (10) plain-word Telegram orders: control.py poll -> control.json "orders" (bot-state); the cartoon reads them from the
+  public raw bot-state URL; used orders in `assets/orders_used.json`. Switches: SELF_HEAL, TVTOON_INSPECT,
+  POLICY_OFFICER, LINE_RETENTION, SECOND_CHANCE, GAP_FINDER, WEEK_PLAN, CONTINUITY, PLAIN_ORDERS (=0 off).
