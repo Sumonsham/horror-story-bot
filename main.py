@@ -11684,7 +11684,7 @@ def style_inbox():
             _tg_text("🗑️ গল্পের ধাঁচের সব নমুনা মুছে দিলাম। নতুন পাঠালে আবার শিখবে।")
             continue
         f_ = m.get("audio") or m.get("document") or m.get("voice") or {}
-        if not f_.get("file_id") or not re.search(r"ধাঁচ|ধাচ|style", txt, re.I):
+        if not f_.get("file_id") or not re.search(r"ধাঁচ|ধাচ|style|dhach|dhaach|dhanch", txt, re.I):
             continue
         seen.add(uid)
         changed = True
@@ -12188,6 +12188,106 @@ def _thumb_target(h, sent_at, idx):
 OWNER_DIR = os.path.join(HERE, "assets", "owner_voice")
 
 
+CARTOON_WORDS_RX = r"^\s*(?:কার্টুন|কার্টূন|cartoon|kartun|karton|cartun|kartoon)"
+START_RX = r"শুরু|shuru|suru|start|age\b|agey|agee"
+END_RX = r"শেষ|shesh|sesh|ses\b|end\b|pore|porey"
+
+
+def _text_after(m, updates, chat, secs=600):
+    """the owner's short text sent within `secs` after this message (or its caption) - lower case"""
+    cap = str(m.get("caption") or "").strip()
+    if cap:
+        return cap.lower()
+    d0 = int(m.get("date") or 0)
+    for x in updates:
+        mm = x.get("message") or {}
+        t = str(mm.get("text") or "").strip()
+        if t and len(t) < 40 and str((mm.get("chat") or {}).get("id")) == str(chat) and \
+                0 <= int(mm.get("date") or 0) - d0 <= secs:
+            return t.lower()
+    return ""
+
+
+STORY_VOICE = os.path.join(HERE, "assets", "owner_voice", "story_voice.json")
+
+
+def story_voice_inbox():
+    """30 Nov 2026 (owner): YOUR own words about ONE story - a voice message (3-60 s) and right after it '1' (the
+    2 PM story) or '2' (the 8 PM story), Bengali or English letters ('1 shesh', '2 shuru', 'dupur', 'raat'...).
+    'shuru' = after the opening scene, 'shesh' (the default) = after the story's last line. Only the Telegram id is
+    kept. Returns how many were taken."""
+    tok, chat = env("TELEGRAM_BOT_TOKEN"), env("TELEGRAM_CHAT_ID")
+    if MOCK or DRY_RUN or not tok or not chat or env("STORY_VOICE") == "0":
+        return 0
+    try:
+        r = requests.get(f"https://api.telegram.org/bot{tok}/getUpdates",
+                         params={"allowed_updates": json.dumps(extras.TG_UPDATES)}, timeout=30).json()
+    except Exception as e:
+        log("  your story voices: Telegram not read -", str(e)[:100])
+        return 0
+    ups = r.get("result") or []
+    st = _jload(STORY_VOICE, {})
+    st = st if isinstance(st, dict) else {}
+    seen = set(st.get("seen") or [])
+    got = 0
+    for u in ups:
+        m, uid = u.get("message") or {}, u.get("update_id")
+        if uid in seen or str((m.get("chat") or {}).get("id")) != str(chat):
+            continue
+        v = m.get("voice") or m.get("audio") or {}
+        if not v.get("file_id") or not (3 <= int(v.get("duration") or 0) <= 60):
+            continue
+        tag = _text_after(m, ups, chat)
+        if not tag or re.search(CARTOON_WORDS_RX, tag):
+            continue                                  # (no tag = a greeting; 'cartoon' = the cartoon bot's)
+        h = _which_slot(tag)
+        if h is None:
+            continue
+        seen.add(uid)
+        sent_at = dt.datetime.fromtimestamp(int(m.get("date") or time.time()), extras.IST)
+        target = _thumb_target(h, sent_at, None)
+        if not target:
+            _tg_text(f"🎙️ আপনার কথাটা পেয়েছি, কিন্তু {SLOT_BN[h]}-র পরের গল্পের নাম তখনও পাঠানো হয়নি - তাই কোনো "
+                     "ভিডিওতে বসানো গেল না। রাতে গল্পের নামের তালিকা পাওয়ার পরে পাঠাবেন।")
+            continue
+        pos = "start" if re.search(START_RX, tag) and not re.search(END_RX, tag) else "end"
+        st.setdefault("items", {})[target] = {"fid": v["file_id"], "pos": pos, "uid": uid,
+                                              "dur": int(v.get("duration") or 0)}
+        plans_ = _jload(PLANS_FILE, {})
+        p_ = (plans_ or {}).get(target) or {}
+        _tg_text(f"✅ {SLOT_BN[h]}-র গল্প" + (f" '{_plan_title(p_)}'" if p_.get("story") else "") +
+                 f"-র জন্য আপনার কথা পেয়েছি - {'গল্পের শুরুতে' if pos == 'start' else 'গল্পের শেষে'} বাজবে। "
+                 "(আরেকটা পাঠালে নতুনটাই নেওয়া হবে)")
+        got += 1
+    st["seen"] = sorted(seen)[-400:]
+    keep = {k: v for k, v in (st.get("items") or {}).items() if k >= (dt.datetime.now(extras.IST).date() -
+                                                                         dt.timedelta(days=3)).isoformat()}
+    st["items"] = keep
+    os.makedirs(os.path.dirname(STORY_VOICE), exist_ok=True)
+    _jsave(STORY_VOICE, st)
+    if got:
+        push_now([STORY_VOICE], "your words about a story (ids only - the audio stays private)")
+    return got
+
+
+def story_voice_wav(slot):
+    """(path of YOUR words about this video's story as a clean wav, 'start'/'end') or (None, None)"""
+    it = ((_jload(STORY_VOICE, {}) or {}).get("items") or {}).get(str(slot)) if slot else None
+    if not it or env("STORY_VOICE") == "0":
+        return None, None
+    raw = os.path.join(WORK, "story_voice_raw.ogg")
+    if not _tg_file(env("TELEGRAM_BOT_TOKEN"), it["fid"], raw):
+        log("  your words about the story could not be fetched from Telegram")
+        return None, None
+    out = os.path.join(WORK, "story_voice.wav")
+    run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-af",
+         "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse,"
+         "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse,"
+         "highpass=f=70,loudnorm=I=-18:TP=-2,afade=t=in:d=0.05", "-ar", str(SR), "-ac", "1", out])
+    log(f"  YOUR words about this story ({it.get('dur')} s) - {it.get('pos')}")
+    return out, it.get("pos") or "end"
+
+
 def owner_voice_inbox():
     """v112: YOUR short voice messages on Telegram (2-20 seconds) are kept as the channel's own greetings - a real
     person in every video (Facebook and YouTube both check that a page is not mass-produced). 'আমার গলা মুছে দাও'
@@ -12212,7 +12312,8 @@ def owner_voice_inbox():
         if uid in seen or str((m.get("chat") or {}).get("id")) != str(chat):
             continue
         txt = str(m.get("text") or "").strip()
-        if re.search(r"গলা\s*মুছে\s*দাও|গলা\s*মুছুন|voice\s*delete", txt, re.I):
+        if re.search(r"গলা\s*মুছে\s*দাও|গলা\s*মুছুন|voice\s*delete|gola\s*much|gola\s*mus", txt, re.I) and \
+                not re.search(CARTOON_WORDS_RX, txt.lower()):
             seen.add(uid)
             for f in os.listdir(OWNER_DIR):
                 if f.endswith((".ogg", ".mp3", ".m4a", ".wav")):
@@ -12227,14 +12328,9 @@ def owner_voice_inbox():
         dur = int(v.get("duration") or 0)
         if not (2 <= dur <= 20):
             continue                                  # (longer voices are viewers' / your stories - not greetings)
-        d0_ = int(m.get("date") or 0)
-        if str(m.get("caption") or "").strip().lower().startswith(("কার্টুন", "cartoon")) or any(
-                str((x.get("message") or {}).get("text") or "").strip().lower().startswith(("কার্টুন", "cartoon"))
-                and len(str((x.get("message") or {}).get("text") or "")) < 30
-                and 0 <= int((x.get("message") or {}).get("date") or 0) - d0_ <= 600
-                and str(((x.get("message") or {}).get("chat") or {}).get("id")) == str(chat)
-                for x in (r.get("result") or [])):
-            continue                                  # (29 Nov 2026: 'কার্টুন' after it = the cartoon bot's greeting)
+        tag_ = _text_after(m, r.get("result") or [], chat)
+        if tag_ and (re.search(CARTOON_WORDS_RX, tag_) or _which_slot(tag_) is not None):
+            continue                                  # ('cartoon' after it = the cartoon bot's; '1'/'2' = a story's own)
         seen.add(uid)
         changed = True
         ext = ".ogg" if m.get("voice") else os.path.splitext(str(v.get("file_name") or "a.mp3"))[1] or ".mp3"
@@ -12361,7 +12457,7 @@ def thumb_inbox():
         uid, m = u.get("update_id"), u["message"]
         if uid in seen or str((m.get("chat") or {}).get("id")) != str(chat):
             continue
-        if str(m.get("caption") or "").strip().lower().startswith(("কার্টুন", "cartoon")):
+        if re.search(CARTOON_WORDS_RX, str(m.get("caption") or "").strip().lower()):
             continue                                 # (29 Nov 2026: a thumbnail for the cartoon bot, not ours)
         doc = m.get("document") or {}
         if m.get("photo"):
@@ -14696,6 +14792,7 @@ def main():
     if not MOCK and not DRY_RUN:
         try:                                         # v112: your own short voice clips
             owner_voice_inbox()
+            story_voice_inbox()
         except Exception as e:
             log("  your voice clips skipped:", str(e)[:120])
         try:                                         # v117: stories you send with 'ধাঁচ' = the pattern; learnt once
@@ -14742,6 +14839,7 @@ def main():
     if env("MODE") in ("write", "assets", "cartoon_prep") and not MOCK and not DRY_RUN:
         try:                                         # 30 Nov 2026: your voice clips are taken at night too (they used
             owner_voice_inbox()                      # to wait for the next video run - up to 9 hours)
+            story_voice_inbox()
         except Exception as e:
             log("  your voice clips skipped:", str(e)[:120])
     if env("MODE") == "write":                       # v110: the 2 AM run - ONLY the day's two stories, written + saved
@@ -15254,8 +15352,14 @@ def main():
         except Exception as e:
             log("  story's own opening / goodbye skipped:", str(e)[:100])
     title_line = {"speaker": "narrator", "emotion": "eerie", "text": tline}
+    sv_, sv_pos = (None, None)
+    try:                                              # 30 Nov 2026: YOUR words about THIS story (Telegram)
+        story_voice_inbox()
+        sv_, sv_pos = story_voice_wav(SLOT)
+    except Exception as e:
+        log("  your words about the story skipped:", str(e)[:100])
     try:                                              # v112: a real person - YOU - opens the story
-        ov_ = owner_intro_wav()
+        ov_ = sv_ if (sv_ and sv_pos == "start") else (None if sv_ else owner_intro_wav())
         if ov_:
             title_line["pre_audio"] = ov_
     except Exception as e:
@@ -15367,6 +15471,11 @@ def main():
         rest = end_lines[1:] + [{"speaker": "narrator", "text": bye_ if (asked or len(history) % 2) else f"{fl_} {bye_}"}]
     else:
         rest = end_lines[1:] + [{"speaker": "narrator", "text": (L["outro_short"] if asked else L["outro"]).format(page=page)}]
+    if sv_ and sv_pos == "end":                       # YOUR words right after the story's last line
+        if nxt and parts[-1]["lines"] and parts[-1]["lines"][0].get("text") == nxt:
+            parts[-1]["lines"][0]["pre_audio"] = sv_      # (before 'what comes next')
+        elif rest:
+            rest[0]["pre_audio"] = sv_
     parts.append({"image": last_img, "lines": rest, "sounds": ["wind"], "mood": "creepy", "voices": voices})
 
     try:
