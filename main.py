@@ -3568,6 +3568,7 @@ def story_doctor(title, scenes, lang, floor_w, target, aim_w):
         if (ex2["low"], ex2["avg"]) > (best["low"], best["avg"]):
             best, best_t, best_s = ex2, (t2 or best_t), sc2
     STATE["doctor_scores"] = best["scores"]
+    STATE["doctor_best"] = {"avg": best["avg"], "low": best["low"]}
     STATE.setdefault("team", {})["story_doctor"] = f"{best['avg']}/10 (lowest {best['low']})"
     log(f"  story doctor: the story goes on with {best['avg']}/10, lowest {best['low']} - {_words(best_s)} words")
     return best_t, best_s
@@ -3766,6 +3767,8 @@ def write_whole_story(lang, theme, history, fmt, extra_rules, classic=False, end
             out_scenes.append(new_s)
         log(f"  pictures and sounds planned for scenes {a + 1}-{min(len(scenes), a + step)}")
     story["scenes"] = out_scenes
+    if STATE.get("doctor_best"):                      # (for the 1st assistant director's morning check)
+        story["_doctor"] = STATE.pop("doctor_best")
     story.setdefault("summary", str(story.get("description") or "")[:600])
     names = {str(c.get("name", "")).lower() for c in story.get("characters") or [] if isinstance(c, dict)}
     for s in story["scenes"]:                         # a speaker the details forgot: the storyteller's voice
@@ -6006,6 +6009,13 @@ def freesound(query, loop):
 
 def get_oneshot(name, rnd, max_sec=4.0):
     """A single sound effect (door creak, scream...). Real recording if possible, else built-in."""
+    try:                                              # owner 30 Nov 2026: the composer's own tunes ('motif:', 'tune:')
+        import composer as _CP
+        own_ = _CP.from_name(name, SR, "horror")
+        if own_ is not None:
+            return own_
+    except Exception:
+        pass
     np = _np()
     p = freesound(name, loop=False)
     if p:
@@ -8062,6 +8072,30 @@ def build_video(scene_parts, lang, out):
     except Exception as e_:
         log("  English check skipped:", str(e_)[:100])
     prepare_gemini_voices(scene_parts, voices, lang)       # all lines (intro + story + ending) or none
+    if VOICE_CONTEXT[0] == "main" and not MOCK:
+        try:                                          # owner 30 Nov 2026: the voice director listens to the feeling
+            import studio_crew as CRW
+            vd_items = [{"key": (i, j), "wav": GEMINI_CACHE[(i, j)], "text": extras.strip_tags(str(ln.get("text", ""))),
+                         "emotion": str(ln.get("emotion", "")).lower()}
+                        for i, sp in enumerate(scene_parts) for j, ln in enumerate(sp.get("lines") or [])
+                        if (i, j) in GEMINI_CACHE and str(ln.get("text", "")).strip()]
+
+            def _vd_remake(k_):
+                i_, j_ = k_
+                ln_ = scene_parts[i_]["lines"][j_]
+                tmp_ = GEMINI_CACHE[k_] + ".vd.wav"
+                ok_ = gemini_line(extras.strip_tags(str(ln_.get("text", ""))),
+                                  gemini_persona(voices, ln_.get("speaker", "narrator"), ln_.get("_revealed", True)),
+                                  ln_.get("emotion", "normal"), lang, tmp_,
+                                  "say it with exactly this feeling, clearly: " + str(ln_.get("emotion", "")))
+                if ok_ and os.path.exists(tmp_) and os.path.getsize(tmp_) > 2000:
+                    shutil.move(tmp_, GEMINI_CACHE[k_])
+                    return True
+                return False
+            key_ = env("GEMINI_API_KEY")
+            CRW.voice_director(vd_items, _vd_remake, ASSETS, key_, extras.helper_models(key_) if key_ else [], log=log)
+        except Exception as e:
+            log("  voice director skipped:", str(e)[:120])
     extras.parler_unload()                           # (frees ~4 GB before the video is put together)
     NARR_TEMPO[0] = 1.0
     NARR_WAVS.clear()
@@ -8184,6 +8218,16 @@ def build_video(scene_parts, lang, out):
         f.writelines(f"file '{os.path.basename(a)}'\n" for a in wavs)
     run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", alst, "-c", "pcm_s16le", os.path.join(WORK, "full.wav")])
     extras.normalize_loudness(os.path.join(WORK, "full.wav"))    # as loud as big channels, quiet parts kept
+    if VOICE_CONTEXT[0] == "main" and not MOCK:
+        try:                                         # owner 30 Nov 2026: the subtitle editor
+            import studio_crew as CRW
+            key_ = env("GEMINI_API_KEY")
+            segs, ch_ = CRW.subtitle_editor(segs, ASSETS, key_, extras.helper_models(key_) if key_ else [], log=log)
+            for o_, n_ in ch_.items():                # (the speaker's name label follows the corrected text)
+                if o_ in SUB_NAME:
+                    SUB_NAME[n_] = SUB_NAME[o_]
+        except Exception as e:
+            log("  subtitle editor skipped:", str(e)[:100])
     write_ass(segs, os.path.join(WORK, "subs.ass"), LANGS[lang]["font_family"])
     try:                                             # owner 30 Nov 2026: the title designer
         import studio_house as SH
@@ -10065,6 +10109,12 @@ def choose_and_write(slot_hour, history):
         try:                                          # owner 30 Nov 2026: the test audience + the music director
             import studio_house as SH
             key_ = env("GEMINI_API_KEY")
+            import studio_crew as CRW              # the censor board + the dialogue coach (the whole story, checked again)
+            strong_ = extras.text_models(key_)[:2] if key_ else []
+            team["censor"] = CRW.censor_board(story, "a Bengali horror story channel", LANGS[lang]["name"], ASSETS,
+                                              False, key_, strong_, log=log)
+            team["coach"] = CRW.dialogue_coach(story, "Bengali horror story", LANGS[lang]["name"], ASSETS, key_,
+                                               strong_, log=log)
             team["panel"] = SH.audience_panel(story, "Bengali horror story", LANGS[lang]["name"], ASSETS, key_,
                                               extras.helper_models(key_) if key_ else [], log=log)
             SH.leitmotifs(story, ASSETS)
@@ -11837,6 +11887,43 @@ def cartoon_prep_run():
         log("  2 AM run already completed both stories and all Painted 2D assets - 3:30 AM backup had nothing to do.")
     if not MOCK and notes:
         _tg_text("🎨 রাতের পেইন্টেড ২ডি অ্যাসেট তৈরি:\n" + "\n".join(notes))
+    if not MOCK:
+        try:                                          # owner 30 Nov 2026: the first assistant director's check
+            import studio_crew as CRW
+            slots_, weak_ = [], []
+            for h in (NOON, EVENING):
+                key = f"{day.isoformat()}@{h}"
+                if extras.slot_done(load_history(), key):
+                    continue
+                pl_ = load_plan(key) or {}
+                st_ = pl_.get("story")
+                low_ = float(((st_ or {}).get("_doctor") or {}).get("low") or 10)
+                if st_ and low_ < float(env("AD_REWRITE_BELOW") or 6) and env("AD_REWRITE") != "0" and not pl_.get("ad_redone"):
+                    weak_.append(key)
+                slots_.append({"name": SLOT_BN[h], "story": st_})
+            for key in weak_:                         # a story the doctor could not lift to 6: written once more
+                try:
+                    pl_ = load_plan(key)
+                    pls_ = _jload(PLANS_FILE, {})
+                    pls_.pop(key, None)
+                    _jsave(PLANS_FILE, pls_)
+                    log(f"  1st AD: {key} is too weak (doctor {pl_['story'].get('_doctor')}) - written again")
+                    write_tomorrow(load_history(), day=day)
+                    np_ = load_plan(key)
+                    if np_:
+                        np_["ad_redone"] = True
+                        save_plan(key, np_)
+                    else:                             # (the new writing failed: the old story stays)
+                        save_plan(key, pl_)
+                except Exception as e_w:
+                    log("  1st AD rewrite note:", str(e_w)[:120])
+            ad_lines, miss_ = CRW.first_ad(slots_, ASSETS, "ভূতের গল্প", extras.tts_budget_left(TTS_USAGE), log=log)
+            if miss_ and env("ASSETS_WRITE_MISSING") != "0":
+                write_tomorrow(load_history(), day=day)
+            if ad_lines:
+                _tg_text("\n".join(ad_lines))
+        except Exception as e:
+            log("  1st AD skipped:", str(e)[:120])
     return saved
 
 
@@ -13603,6 +13690,10 @@ def daily_monitor(history):
                                          extras.text_models(key_)[:2] if key_ else [], log=log)):
                 if got_:
                     lines += [""] + [x for x in got_ if x]
+            import studio_crew as CRW                # the thumbnail tester (click rate, 48 h)
+            tt_ = CRW.thumb_tester(history, ASSETS, extras.yt_ctr if yh_ else None, extras.yt_set_thumbnail, THUMB_B, log=log)
+            if tt_:
+                lines += [""] + tt_
             if SH.archive_page(history, os.path.join(HERE, "docs"), "ভূতের গল্প", HORROR_CATS):
                 push_now([os.path.join(HERE, "docs", "library.html")], "story library")
         except Exception as e:

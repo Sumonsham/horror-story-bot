@@ -1079,7 +1079,19 @@ class Scene:
                 ctx.translate(x, gy)
                 ctx.scale(1.0 / math.sqrt(1.0 + q), 1.0 + q)
                 ctx.translate(-x, -gy)
-            pf.pp.draw(ctx, st, x, gy, sc_, solver=AN.solve_legs)
+            m_cam = ctx.get_matrix()
+            Wd = pf.pp.draw(ctx, st, x, gy, sc_, solver=AN.solve_legs)
+            held = (self.spec.get("props_held") or {}).get(cid)
+            if held and isinstance(Wd, dict) and isinstance(Wd.get("hand_a"), cairo.Matrix):
+                try:                                           # (30 Nov 2026) the prop master: the object in the hand
+                    from tvtoon import props as PRP
+                    ctx.save()
+                    ctx.set_matrix(Wd["hand_a"].multiply(m_cam))
+                    ctx.translate(0, pf.pp.P.get("hand", pf.pp.P["head_h"] * 0.4) * 0.75)
+                    PRP.draw(ctx, held, pf.pp.P["head_h"] * 1.3, t, night=self.spec.get("look") in ("horror", "cinematic"))
+                    ctx.restore()
+                except Exception:
+                    pass
             ctx.restore()
             if ghost:                                          # a ghost: see-through, glowing, its feet fade away
                 pat = ctx.pop_group()
@@ -1100,6 +1112,19 @@ class Scene:
                 mg.add_color_stop_rgba(1, 0, 0, 0, 0.0)
                 m0_ = ctx.get_matrix()
                 ctx.mask(mg)
+                if os.environ.get("GHOST_VFX") != "0":     # (30 Nov 2026) the VFX artist: cold fog round its feet
+                    fg = cairo.RadialGradient(x, gy - lift * 0.3, 4, x, gy - lift * 0.3, h_ * 0.6)
+                    fa = 0.30 * (0.85 + 0.15 * math.sin(t * 1.7))
+                    fg.add_color_stop_rgba(0, *tint, fa)
+                    fg.add_color_stop_rgba(1, *tint, 0.0)
+                    ctx.save()
+                    ctx.translate(x, gy - lift * 0.3)
+                    ctx.scale(1.0, 0.28)
+                    ctx.translate(-x, -(gy - lift * 0.3))
+                    ctx.set_source(fg)
+                    ctx.arc(x, gy - lift * 0.3, h_ * 0.6, 0, 2 * math.pi)
+                    ctx.fill()
+                    ctx.restore()
                 ctx.restore()
 
     def _side_seat(self, ctx, cid, x, gy, sc_, d):

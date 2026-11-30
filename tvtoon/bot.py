@@ -105,6 +105,10 @@ def part_spec(ep, si, lines, subs, line_wavs, dur, W, H, fps):
             x_ = next((x for x in (1250, 1950, 700, 2500, 1600, 2200) if all(abs(x - u) > 380 for u in used_x)), 1600 + 120 * len(used_x))
             spec["cast"].append({"id": a_, "x": x_, "z": 0.0, "name_bn": shown_.get(a_) or ""})
             ids.add(a_)
+    try:                                                   # (30 Nov 2026) the prop master + the flashback department
+        spec.update(_props_and_past(lines[:len(subs)], subs, names, ids, ep))
+    except Exception:
+        pass
     beats = _setup_beats(base)
     from tvtoon import actions as AC                       # the story moves the characters, on the bot's line times
     dr = AC.Director(spec["cast"], AC.name_map(ep.get("cast", {})),
@@ -204,6 +208,82 @@ def render_part(spec, audio, out, W, H, fps, sr, work_dir, log=print):
     return d
 
 
+PAST_RX = r"(বছর আগে|বছর আগের|অনেক দিন আগে|সেদিন রাতে|ছোটবেলায়|অতীতে|তখন আমি|সেই সময়|ফ্ল্যাশব্যাক|years ago|long ago|in those days|flashback)"
+
+
+def _props_and_past(lines, subs, names, ids, ep):
+    """the objects people hold in this part (prop master) and whether the part tells the PAST (flashback)"""
+    import re as _re
+    from tvtoon import props as PRP
+    shown = {}
+    for k_, v_ in (ep.get("cast") or {}).items():
+        a_ = v_.get("actor") if isinstance(v_, dict) else v_[0]
+        shown[str(k_).lower()] = a_
+    held, last = {}, None
+    for k, ln in enumerate(lines):
+        txt = " ".join(str(ln.get(f, "")) for f in ("text", "en", "action"))
+        a_ = names.get(str(ln.get("speaker", "")).lower())
+        nar = subs[k][2] if k < len(subs) else True
+        found = [p for p in PRP.find(txt) if p in PRP.HELD]
+        if found:
+            who = a_ if (a_ in ids and not nar) else next((shown[n] for n in shown if n and n in txt.lower() and shown[n] in ids), None)
+            who = who or (last if last in ids else None)
+            if who and who not in held:
+                held[who] = found[0]
+        if a_ in ids and not nar:
+            last = a_
+    first = " ".join(str(ln.get("text", "")) + " " + str(ln.get("en", "")) for ln in lines[:2])
+    past = os.environ.get("FLASHBACK") != "0" and bool(_re.search(PAST_RX, first, _re.I))
+    return {"props_held": held, "flashback": past}
+
+
+def _luma(path):
+    """the mean brightness (0-255) of a clip, from a few frames"""
+    r = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-vf", "fps=1,scale=160:-2,signalstats,"
+                        "metadata=print:key=lavfi.signalstats.YAVG:file=-", "-f", "null", "-"],
+                       capture_output=True, text=True, timeout=300)
+    vals = [float(x.split("=")[1]) for x in r.stdout.split() if x.startswith("lavfi.signalstats.YAVG=")]
+    return sum(vals) / len(vals) if vals else None
+
+
+def colorist(raw, look):
+    """(30 Nov 2026) the colourist: a scene too dark for a phone screen is lifted to the house brightness (horror
+    stays dark but readable; the cartoon stays bright). Returns a filter or ''."""
+    if os.environ.get("COLORIST") == "0" or os.environ.get("HOUSE") == "0":
+        return ""
+    try:
+        y = _luma(raw)
+    except Exception:
+        y = None
+    if not y:
+        return ""
+    target = 62.0 if str(look or "").lower() in ("horror", "cinematic", "film") else 96.0
+    if y >= target - 6:
+        return ""
+    g = max(1.0, min(1.6, (target / max(8.0, y)) ** 0.55))
+    return f"eq=gamma={g:.3f}:brightness={min(0.06, (target - y) / 900):.3f},"
+
+
+def past_look(on):
+    """the flashback department: old film - sepia, grain, a soft vignette"""
+    if not on:
+        return ""
+    return ("colorchannelmixer=.393:.769:.189:0:.349:.686:.168:0:.272:.534:.131,noise=alls=9:allf=t,"
+            "vignette=PI/4.5,")
+
+
+def ghost_flicker(spec):
+    """the VFX artist: while a ghost is in the scene the light trembles a little"""
+    if os.environ.get("GHOST_VFX") == "0":
+        return ""
+    try:
+        if not any(CH.get(c["id"]).get("ghost") is not None and not c.get("disguise") for c in spec.get("cast") or []):
+            return ""
+    except Exception:
+        return ""
+    return "eq=brightness='0.03*sin(t*7.1)*sin(t*2.3)':eval=frame,"
+
+
 def color_script(phase, look):
     """the art director's colour script (owner, 30 Nov 2026): a warm start, a colder middle, a dark climax and a
     dawn-like end - a gentle grade on top of the drawing (the cartoon look gets half of it, never the dark)."""
@@ -240,8 +320,9 @@ def _render_part(spec, audio, out, W, H, fps, sr, work_dir, log=print):
     else:
         aud_in = ["-i", audio, "-map", "0:v", "-map", "1:a"]
     r = subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", raw] + aud_in +
-                       ["-t", f"{d:.2f}", "-vf", f"scale={W}:{H},{color_script(spec.get('phase'), spec.get('look'))}"
-                        "tpad=stop_mode=clone:stop_duration=30,format=yuv420p",
+                       ["-t", f"{d:.2f}", "-vf", f"scale={W}:{H},{colorist(raw, spec.get('look'))}"
+                        f"{past_look(spec.get('flashback')) or color_script(spec.get('phase'), spec.get('look'))}"
+                        f"{ghost_flicker(spec)}tpad=stop_mode=clone:stop_duration=30,format=yuv420p",
                         "-r", str(fps), "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-maxrate", "3500k",
                         "-bufsize", "7000k", "-c:a", "aac", "-b:a", "160k", "-ar", str(sr), "-ac", "2", out],
                        capture_output=True, text=True)

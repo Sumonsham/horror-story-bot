@@ -310,7 +310,7 @@ MOTIFS = ["soft eerie music box melody", "low cello drone", "distant temple bell
           "single piano note reverb", "bansuri flute soft", "gentle santoor melody"]
 
 
-def leitmotifs(story, assets_dir, narrator_words=("narrator", "storyteller")):
+def leitmotifs(story, assets_dir, narrator_words=("narrator", "storyteller"), mood="horror"):
     """every RECURRING character (seen in 2+ stories) gets its own short sound the first time it speaks in a story"""
     if not on("LEITMOTIF") or not isinstance(story, dict):
         return 0
@@ -332,9 +332,10 @@ def leitmotifs(story, assets_dir, narrator_words=("narrator", "storyteller")):
             seen.add(k)
             e = reg.get(k)
             if e and e.get("stories", 0) >= 1:            # (seen in an earlier story: a recurring character)
+                snd = (f"motif:{k}|{mood}" if os.environ.get("COMPOSER") != "0" else e["motif"])   # (our own tune)
                 sfx = [x for x in (ln.get("sfx") or []) if isinstance(x, dict)]
-                if not any(str(x.get("sound", "")) == e["motif"] for x in sfx):
-                    ln["sfx"] = sfx + [{"sound": e["motif"], "when": "before"}]
+                if not any(str(x.get("sound", "")).split("|")[0] == snd.split("|")[0] for x in sfx):
+                    ln["sfx"] = sfx + [{"sound": snd, "when": "before"}]
                     n += 1
     for k in names:
         e = reg.get(k) or {"motif": MOTIFS[int(hashlib.md5(k.encode()).hexdigest()[:4], 16) % len(MOTIFS)], "stories": 0}

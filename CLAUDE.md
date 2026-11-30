@@ -79,3 +79,16 @@ Ground rules (details in the skill and `engine2/RIG_PIPELINE.md`):
   Switches (=0 off): HOUSE (all), PRODUCER, PITCH_ROOM, SHOWRUNNER, TEST_AUDIENCE, COLOR_SCRIPT, STORYBOARD,
   LEITMOTIF, CASTING, CREDITS, TITLE_CARD, ARCHIVE, MARKETING, ACCOUNTANT, LEGAL, FANS, DIRECTORS, POLICY_WATCH;
   PRODUCTION_NAME = the house's name in the credits (default "SKS Production", the owner's choice).
+- The crew (owner, 30 Nov 2026: "every one must do the WHOLE job"): `studio_crew.py` + `composer.py` (same in both
+  repos). Censor board (every line, 2 rounds, strict for made-for-kids), dialogue coach (a way of speaking per person,
+  rewrite + re-check), voice director (Gemini listens to the strongly-felt lines, remakes the unfelt ones via
+  gemini_line, listens again; VOICE_DIRECTOR_MAX=10), subtitle editor (spelling only - write_ass already splits and
+  times the pieces; SUB_NAME follows), thumbnail tester (click rate 48 h -> the kept second thumbnail, result after
+  3 days, `thumb_tests.json`), 1st AD (after the night prep: every slot written / doctored / voice limit; a story with
+  doctor low < 6 is written once more; cartoon: a missing story dispatches mode=write). Composer: our own raga tunes
+  ('motif:<name>|mood', 'tune:<name>') through get_oneshot; leitmotifs use them; the Friday rhyme is said over a tune.
+  tvtoon: colourist (lifts too-dark clips), flashback look (sepia + grain when a part tells the past), ghost VFX (fog at
+  the feet, trembling light), prop master (`tvtoon/props.py`, 20 vector objects held in the hand). Cartoon mixer: the
+  bed set by the voice's loudness and re-measured (horror already had it). Switches (=0 off): CREW, CENSOR,
+  DIALOGUE_COACH, VOICE_DIRECTOR, SUBTITLE_EDITOR, THUMB_TESTER, FIRST_AD, AD_REWRITE, COMPOSER, COLORIST, FLASHBACK,
+  GHOST_VFX, MIXER.
