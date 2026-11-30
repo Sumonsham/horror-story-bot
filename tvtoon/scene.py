@@ -224,7 +224,11 @@ class Scene:
                 if emo != "neutral":
                     pf.emotions.append((t0, t1 + 0.6, emo))
                 if b.get("gesture"):
-                    pf.gestures.append((t0, t1, b["gesture"], b.get("side"), None))
+                    g_ = b["gesture"]
+                    if g_ in self.FACE_GESTURES:           # (owner 30 Nov: a hand over the mouth hides the lip-sync)
+                        pf.gestures.append((max(0.0, t0 - 1.3), t0 + 0.15, g_, b.get("side"), None))
+                    else:
+                        pf.gestures.append((t0, t1, g_, b.get("side"), None))
                 self.lines.append({"t0": t0, "t1": t1, "who": who, "text": text, "audio": aud, "voice": how, "emotion": emo,
                                    "lipsync": info, "to": to})
                 # camera: the first exchange in a two-shot (eased in from the establishing shot), then shot /
@@ -393,10 +397,17 @@ class Scene:
             t0_, _t1, xa, xb = v.moves[-1]
             v.moves[-1] = (t0_, max(t, t0_ + 2.0) + 1.0, xa, xb)
         auto.sort(key=lambda r: r[0])
+        safe = bool(self.spec.get("safe"))                     # (30 Nov 2026) the inspector's second try
         for t0, t1, sh in auto:
             sh.update(t0=t0, t1=t1)
+            if safe and sh.get("type") in ("close", "ecu", "ots", "medium", "full", "reaction"):
+                sh["type"] = "two" if sh.get("to") else "wide"   # everyone fully in the picture
+                sh.pop("move", None)
             self.shots.append(sh)
-        if self.spec.get("idle_acting", os.environ.get("TVTOON_IDLE_ACT") != "0"):
+        if safe:                                               # no hand near the face, only the story's own acts
+            for pf in self.perf.values():
+                pf.gestures[:] = [g for g in pf.gestures if g[2] not in self.FACE_GESTURES]
+        if not safe and self.spec.get("idle_acting", os.environ.get("TVTOON_IDLE_ACT") != "0"):
             self._idle_acting(t + 0.6)
         return t + 0.6
 
@@ -406,6 +417,14 @@ class Scene:
         "film": ["think", "glance", "arms_crossed", "nod", "step", "look_back", "hips"],
         "kids": ["nod", "glance", "hips", "think", "step", "arms_crossed", "bounce"],
     }
+    # (owner 30 Nov 2026: "the characters keep putting a hand to the mouth - they must do STRICTLY what the story
+    # says") by default the self-made acts are only the small natural ones of a living person - a glance, a nod,
+    # a look round - never an arm gesture or a step the story did not ask for. TVTOON_IDLE_GESTURES=1 = the old menu.
+    IDLE_QUIET = {"horror": ["glance", "nod", "look_back", "glance", "hold_breath"],
+                  "film": ["glance", "nod", "glance", "look_back"],
+                  "kids": ["nod", "glance", "glance", "nod"]}
+
+    FACE_GESTURES = ("think", "cover_mouth")              # a hand at the chin / over the mouth
 
     def _idle_acting(self, end):
         """(owner's audit, 24 Nov 2026: "characters stand in nearly identical static poses"). Wherever a character has
@@ -415,7 +434,8 @@ class Scene:
         own lines, walks, sitting-down or a ghost's change, and never on the place's passers-by."""
         import random as _r
         look = (os.environ.get("TVTOON_LOOK") or self.spec.get("look") or "film").lower()
-        menu = self.IDLE_MOODS.get("horror" if look in ("horror", "cinematic") else look, self.IDLE_MOODS["film"])
+        moods_ = self.IDLE_MOODS if os.environ.get("TVTOON_IDLE_GESTURES") == "1" else self.IDLE_QUIET
+        menu = moods_.get("horror" if look in ("horror", "cinematic") else look, moods_["film"])
         for cid in self.order:
             pf = self.perf[cid]
             if getattr(pf, "extra", False) or cid in self.life:
@@ -483,7 +503,7 @@ class Scene:
                     else:                                # think (hand to chin), arms_crossed, hips
                         pf.gestures.append((t, t + sec, kind, None, None))
                     self.log.append(f"idle {cid} {kind} {t:.1f}")
-                    t += sec + rng.uniform(1.0, 2.4)
+                    t += sec + (rng.uniform(1.0, 2.4) if moods_ is self.IDLE_MOODS else rng.uniform(2.5, 4.5))
 
     # -------------------------------------------------------------- queries used by the performances
     def x_of(self, cid, t):
@@ -1059,7 +1079,19 @@ class Scene:
                 ctx.translate(x, gy)
                 ctx.scale(1.0 / math.sqrt(1.0 + q), 1.0 + q)
                 ctx.translate(-x, -gy)
-            pf.pp.draw(ctx, st, x, gy, sc_, solver=AN.solve_legs)
+            m_cam = ctx.get_matrix()
+            Wd = pf.pp.draw(ctx, st, x, gy, sc_, solver=AN.solve_legs)
+            held = (self.spec.get("props_held") or {}).get(cid)
+            if held and isinstance(Wd, dict) and isinstance(Wd.get("hand_a"), cairo.Matrix):
+                try:                                           # (30 Nov 2026) the prop master: the object in the hand
+                    from tvtoon import props as PRP
+                    ctx.save()
+                    ctx.set_matrix(Wd["hand_a"].multiply(m_cam))
+                    ctx.translate(0, pf.pp.P.get("hand", pf.pp.P["head_h"] * 0.4) * 0.75)
+                    PRP.draw(ctx, held, pf.pp.P["head_h"] * 1.3, t, night=self.spec.get("look") in ("horror", "cinematic"))
+                    ctx.restore()
+                except Exception:
+                    pass
             ctx.restore()
             if ghost:                                          # a ghost: see-through, glowing, its feet fade away
                 pat = ctx.pop_group()
@@ -1080,6 +1112,19 @@ class Scene:
                 mg.add_color_stop_rgba(1, 0, 0, 0, 0.0)
                 m0_ = ctx.get_matrix()
                 ctx.mask(mg)
+                if os.environ.get("GHOST_VFX") != "0":     # (30 Nov 2026) the VFX artist: cold fog round its feet
+                    fg = cairo.RadialGradient(x, gy - lift * 0.3, 4, x, gy - lift * 0.3, h_ * 0.6)
+                    fa = 0.30 * (0.85 + 0.15 * math.sin(t * 1.7))
+                    fg.add_color_stop_rgba(0, *tint, fa)
+                    fg.add_color_stop_rgba(1, *tint, 0.0)
+                    ctx.save()
+                    ctx.translate(x, gy - lift * 0.3)
+                    ctx.scale(1.0, 0.28)
+                    ctx.translate(-x, -(gy - lift * 0.3))
+                    ctx.set_source(fg)
+                    ctx.arc(x, gy - lift * 0.3, h_ * 0.6, 0, 2 * math.pi)
+                    ctx.fill()
+                    ctx.restore()
                 ctx.restore()
 
     def _side_seat(self, ctx, cid, x, gy, sc_, d):

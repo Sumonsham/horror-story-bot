@@ -361,6 +361,15 @@ def rule(assets_dir, today_topics=()):
         out.append(f"Our own best recent video: '{b['title']}' ({b['views']} views"
                    + (f", {b['yt_pct']}% watched" if b.get("yt_pct") else "") + ") - keep what worked, do not repeat its story."
                    + (f" Our best kinds lately: {', '.join(own['best_kinds'])}." if own.get("best_kinds") else ""))
+    if mem.get("drop_lessons"):                   # (autopilot: where viewers leave, line by line)
+        out.append("Where OUR viewers leave (YouTube's retention laid over our own lines) - avoid this: "
+                   + " ".join(f"- {r}" for r in mem["drop_lessons"]))
+    gaps = [g for g in mem.get("gaps") or [] if g.get("offered", 0) < 2]
+    if gaps:
+        g = gaps[0]
+        g["offered"] = g.get("offered", 0) + 1
+        out.append(f"A CONTENT GAP (people search '{g['q']}' but few strong videos exist): if it fits today's kind, "
+                   "make our story answer that search (our own original story).")
     les = [x["r"] for x in mem.get("lessons") or []
            if x.get("day", "") < (today - dt.timedelta(days=7)).isoformat()][-3:]
     if les:

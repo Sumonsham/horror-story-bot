@@ -1298,7 +1298,7 @@ Return ONLY JSON (ENGLISH):
  "beats": [{{"n": 1, "step": 1, "what_happens": "", "because": "what in the previous beat causes this one", "decision": "who decides what, and WHY (or '')", "follow_up": "how and in which beat this decision is carried out or why it fails - shown, not skipped", "new_fear": "the new, fresh frightening detail of this beat (never a stock phrase)"}}],
  "clues": ["clue - beat where planted - beat where it pays off"],
  "twist": "", "resolution": "what really happened, why, and what became of every character", "last_line": ""}}
-Make {max(14, int(16 * parts))} beats{f" for a story told in {parts} parts of about {int(LONG_MIN)} minutes each (add the key part to every beat: 1 or 2...; part 1 = steps 1-9 and ends on a big cliffhanger, the last part = steps 9-14 and solves everything)" if parts > 1 else ""} that follow THE SHAPE below EXACTLY, step by step (if THE OWNER'S MODEL STORIES above give steps, blend them: THIS
+Make {max(18, int(18 * parts))} beats{f" for a story told in {parts} parts of about {story_aim_min()} minutes each (add the key part to every beat: 1 or 2...; part 1 = steps 1-9 and ends on a big cliffhanger, the last part = steps 9-14 and solves everything)" if parts > 1 else ""} that follow THE SHAPE below EXACTLY, step by step (if THE OWNER'S MODEL STORIES above give steps, blend them: THIS
 shape decides what KIND of plot it is, the model story decides the pacing, the shares of the length and the way of telling),
 in this order (a step may take 2 beats; add the key "step": 1-14 to every beat, and "because": what in the
 previous beat causes this one).
@@ -2288,16 +2288,24 @@ MASTER_STYLE = (
     "dramatic. If the storyteller opens with a frame ('I am...', 'this letter...'), the frame closes at the end.\n")
 
 
-LONG_MIN = float(os.environ.get("HORROR_MINUTES") or 20)     # (28 Nov 2026: the MAXIMUM - a story is as long as it needs)
+# owner 30 Nov 2026: "a story is at least 20 minutes; how long beyond that depends on the story - long is fine,
+# but the story must be right". There is no length limit for the writer; LONG_MIN is only a SAFETY ceiling (60 min)
+# so that one GitHub job (6 hours: voices + animation + upload) can still finish the video.
+LONG_MIN = float(os.environ.get("HORROR_MINUTES") or 60)
 
 
 def story_floor_min():
-    """the shortest a story may be (minutes): 8 by default - YouTube places mid-roll ads only in videos of 8+ minutes"""
+    """the shortest a story may be (minutes): 20 by default (owner, 30 Nov 2026)"""
     try:
-        return max(5.0, min(LONG_MIN, float(os.environ.get("MIN_STORY_MINUTES") or 8)))
+        return max(5.0, min(LONG_MIN, float(os.environ.get("MIN_STORY_MINUTES") or 20)))
     except ValueError:
-        return 8.0
-SLOT_MINUTES = {10: 15.0, 14: 20.0, 20: 20.0}       # v113: both stories about 20 minutes      # every character in the Gemini voice fits the free limit
+        return min(LONG_MIN, 20.0)
+
+
+def story_aim_min():
+    """a guide for planning only (about 26 minutes): the story itself decides how long it is beyond 20 minutes"""
+    return max(story_floor_min(), min(LONG_MIN, float(os.environ.get("HORROR_AIM_MINUTES") or 26)))
+SLOT_MINUTES = {10: 60.0, 14: 60.0, 20: 60.0}       # owner 30 Nov: at least 20 minutes, no fixed maximum      # every character in the Gemini voice fits the free limit
 os.environ.setdefault("VOICE_MAX", "240")        # Gemini may take its time for a long story (it is the best voice)
 os.environ.setdefault("VOICE_RESERVE", "60")     # ... but leaves an hour for making and posting the video
 JOB_START = time.time()                          # GitHub stops a job after 6 hours - we must finish well before
@@ -3264,6 +3272,7 @@ def ensure_ending(story, lang, cut_short=False):
             if str(ans.get("ending_line", "")).strip():
                 story["ending_line"] = str(ans["ending_line"]).strip()
             log(f"  ending check: the ending was missing - {len(add)} closing lines added")
+            STATE["ending_added"] = True
         return
 
 
@@ -3461,13 +3470,108 @@ def trim_after_ending(story, lang):
         return 0
     k = ids.index((ei, ej))
     cut = len(ids) - 1 - k
-    if cut <= 0 or cut > len(ids) * 0.35:             # (never more than a third - that would be a wrong answer)
-        return 0
+    if cut <= 0 or cut > len(ids) * 0.12 or STATE.get("ending_added"):   # (owner 30 Nov: never cut the story -
+        return 0                                      # at most the last 12%, never after a patched-on ending)
     sc = story["scenes"]
     sc[ei]["lines"] = sc[ei]["lines"][:ej + 1]
     story["scenes"] = sc[:ei + 1]
     log(f"  the story ended at {ei}.{ej} - {cut} line(s) after its real ending cut (no second ending, no extra story)")
     return cut
+
+
+DOCTOR_ASK = """You are the STORY DOCTOR of a Bengali radio-horror show (Sunday Suspense quality). Examine this complete
+{lang} horror script (about {mins} minutes; the owner wants AT LEAST {lo} minutes - longer is fine when every scene
+belongs) like a doctor, honestly, 1-10 each. Also check the PLOTTING: every scene grows out of the one before, every
+clue is set up and paid off, no scene is there only to make it longer:
+"beginning": the first minute grips at once, the people and the place are set up clearly, the first wrong note;
+"middle": it ESCALATES step by step - every scene raises the danger or reveals something, the tension never drops;
+"ending": {ending_rule}
+"one_story": ONE spine (one hero, one place, one ghost with one reason) - no mixed-up subplots, no jumping, nothing
+   patched in, no scene that wanders away from the subject or feels pushed into the middle ("no khichuri"); every
+   scene grows out of the one before;
+"suspense": the listener always wants to know what happens next;
+"logic": no coincidence, no lucky find, people act like real people.
+Then the treatment: the concrete changes that would make every score at least 8 (which scene, what to change).
+Answer ONLY JSON: {{"scores": {{"beginning": n, "middle": n, "ending": n, "one_story": n, "suspense": n, "logic": n}},
+"diagnosis": "2-3 sentences", "treatment": ["at most 8 concrete changes"]}}
+SCRIPT:
+{script}"""
+
+
+DOCTOR_END = {
+    "resolve": ("a long frightening climax, ONE fair twist that was set up earlier, a calm complete resolution (what "
+                "became of every person), one quiet chilling last line - nothing cut short, nothing after it;"),
+    "cliffhanger": ("THIS IS A PART OF A SERIES (not the last): it builds to its big turning point and stops on a strong "
+                    "cliffhanger - the central mystery is NOT solved, a new question is open; the narrator's last lines "
+                    "tell what is waiting ('what will happen when they go to see it...?') so the listener MUST watch "
+                    "the next part; nothing is resolved by accident;"),
+}
+
+
+def _doctor_exam(title, scenes, lang, mins):
+    ans = extras.load_json_loose(_gem_call(DOCTOR_ASK.format(
+        lang=LANGS[lang]["name"], mins=round(mins), lo=int(story_floor_min()), hi=int(LONG_MIN),
+        ending_rule=DOCTOR_END[STATE.get("doctor_end", "resolve")],
+        script=_script_text(title, scenes)), json_mode=True, temp=0.2) or "{}")
+    if not isinstance(ans, dict) or not isinstance(ans.get("scores"), dict):
+        return None
+    sc = {}
+    for k in ("beginning", "middle", "ending", "one_story", "suspense", "logic"):
+        try:
+            sc[k] = float(ans["scores"].get(k) or 0)
+        except (TypeError, ValueError):
+            sc[k] = 0.0
+    ans["scores"], ans["low"] = sc, min(sc.values())
+    ans["avg"] = round(sum(sc.values()) / len(sc), 1)
+    return ans
+
+
+def story_doctor(title, scenes, lang, floor_w, target, aim_w):
+    """owner, 30 Nov 2026: 'check the story with the doctor and only then make it ready' - the doctor examines the
+    whole script (beginning, middle, ending, one story, suspense, logic). While any score is under 8 the author
+    rewrites the WHOLE story with the doctor's treatment (same people, ghost, twist and length range) and the doctor
+    examines it again (at most 2 rounds). The healthiest version (20+ minutes) is kept - never a cut one."""
+    wpm = max(1.0, 120 * float(STATE.get("len_scale") or 0.6))
+    best_t, best_s = title, scenes
+    exam = _doctor_exam(title, scenes, lang, _words(scenes) / wpm)
+    if not exam:
+        log("  story doctor: no answer - the story stays as it is")
+        return title, scenes
+    best = exam
+    log(f"  story doctor: {exam['scores']} - {str(exam.get('diagnosis', ''))[:160]}")
+    pass_mark = float(env("DOCTOR_PASS") or 8)
+    for rnd in range(int(env("STORY_DOCTOR_ROUNDS") or 2)):
+        if best["low"] >= pass_mark:
+            break
+        treat = "\n".join(f"- {t}" for t in (best.get("treatment") or [])[:8])
+        txt = _gem_call(
+            f"You are the author of this {LANGS[lang]['name']} horror script. The story doctor examined it:\n"
+            f"SCORES: {json.dumps(best['scores'])}\nDIAGNOSIS: {best.get('diagnosis', '')}\nTREATMENT:\n{treat}\n\n"
+            "Rewrite the WHOLE story applying every point of the treatment, so that the beginning grips, the middle "
+            "escalates without a single slack scene, and " + ("the part ends on its strong cliffhanger with the "
+            "narrator's teasing question about what will happen next" if STATE.get("doctor_end") == "cliffhanger"
+            else "the ending is complete and chilling") + ". No scene that wanders from the subject. Keep the same hero, "
+            "place, ghost and its reason, and the same twist (you may set it up better). ONE story only. Length: "
+            f"at least {floor_w} spoken words - as long as the story needs, longer is fine if every scene earns it. Natural "
+            + ("Kolkata cholit Bengali" if lang == "bn" else "Hindi")
+            + ". Return the WHOLE script in EXACTLY the same form (TITLE:, ### SCENE | place | mood, speaker: words) "
+            "and nothing else.\n\n" + _script_text(best_t, best_s), temp=0.7)
+        t2, sc2 = _parse_script(txt)
+        if not sc2 or _words(sc2) < min(floor_w, _words(best_s)) * 0.9 or (
+                STATE.get("doctor_end") != "cliffhanger" and not story_has_ended(t2 or best_t, sc2, lang)):
+            log(f"  story doctor: the rewrite (round {rnd + 1}) was incomplete - not used")
+            continue
+        ex2 = _doctor_exam(t2 or best_t, sc2, lang, _words(sc2) / wpm)
+        if not ex2:
+            continue
+        log(f"  story doctor round {rnd + 1}: {ex2['scores']} ({_words(sc2)} words)")
+        if (ex2["low"], ex2["avg"]) > (best["low"], best["avg"]):
+            best, best_t, best_s = ex2, (t2 or best_t), sc2
+    STATE["doctor_scores"] = best["scores"]
+    STATE["doctor_best"] = {"avg": best["avg"], "low": best["low"]}
+    STATE.setdefault("team", {})["story_doctor"] = f"{best['avg']}/10 (lowest {best['low']})"
+    log(f"  story doctor: the story goes on with {best['avg']}/10, lowest {best['low']} - {_words(best_s)} words")
+    return best_t, best_s
 
 
 def write_whole_story(lang, theme, history, fmt, extra_rules, classic=False, ending="resolve", opening="start", part=0):
@@ -3478,20 +3582,31 @@ def write_whole_story(lang, theme, history, fmt, extra_rules, classic=False, end
     L = LANGS[lang]
     sc = length_scale()
     STATE["len_scale"] = sc
+    STATE.pop("ending_added", None)
     wpm = 120 * sc
     target = int(LONG_MIN * wpm)
+    floor_w, aim_w = int(story_floor_min() * wpm), int(story_aim_min() * wpm)
     base = make_story(lang, theme, history, fmt=fmt, part=0, prev=None, extra_rules=extra_rules, prompt_only=True,
-                      length=(f"- LENGTH (owner, 28 Nov 2026): exactly as long as THIS story needs to be told well - "
-                              f"and NO longer than about {int(LONG_MIN)} minutes ({target} spoken words at the most; "
-                              f"never under about {int(story_floor_min())} minutes). NO padding: no filler talk, no "
-                              "repeated scares, no retelling what the listener already knows, no scene that does not "
-                              "move the story. A tight 12-minute story is better than a stretched 20-minute one."))
+                      length=(f"- LENGTH (owner, 30 Nov 2026 - STRICT): a full radio play of AT LEAST "
+                              f"{int(story_floor_min())} minutes = at least {floor_w} spoken words (usually about "
+                              f"{aim_w}); beyond that it is as long as THIS story truly needs - a longer story is welcome "
+                              "when every scene earns its place. A story of this size needs a RICHER "
+                              "plot, not padding: 16-24 scenes; a fully lived beginning (the people, their life, the "
+                              "first wrong notes); a MIDDLE of 4-6 escalating steps, each a new event that raises the "
+                              "danger and reveals a piece of the past (the tension never drops, every scene ends on a "
+                              "small hook); a long, frightening climax night; a calm, complete resolution. Real, full "
+                              "conversations between the people (doubt, argument, fear) carry it. NO filler talk, no "
+                              "repeated scares, no retelling."))
     rules = base.split("Return ONLY JSON with exactly these keys:")[0]
     if opening == "recap":
         rules += ("\nThis is a NEW PART of a series: the narrator opens with a short recap (3-4 lines) of where the last "
                   "part ended, then the story goes on from that exact moment.")
     rules += ("\nTHE ENDING: " + ("this part stops at its big turning point on a strong cliffhanger - the mystery is "
-                                   "NOT solved yet." if ending == "cliffhanger" else
+                                   "NOT solved yet: keep the central secret for the next part. In the LAST 2-3 lines "
+                                   "the narrator, quietly, asks what will happen when they go there / open it / meet "
+                                   "it ('...what was waiting for them there? you will hear it in the next part') - "
+                                   "a real question from THIS story, so the listener must watch the next part."
+                                   if ending == "cliffhanger" else
                                    "the climax, ONE fair twist, a calm resolution that explains everything and what "
                                    "became of every person, then one quiet chilling last line."))
     fmt_rule = SCRIPT_FORMAT.replace("{moods}", ", ".join(MOODS))
@@ -3506,10 +3621,9 @@ def write_whole_story(lang, theme, history, fmt, extra_rules, classic=False, end
     # v113 (17-18 Nov: 'the story ends, then ANOTHER story is pushed on to make it long'): the author goes on ONLY
     # when the story has really not reached its end. A finished story that is too short is made fuller INSIDE its
     # own scenes - never with new events after the ending.
-    floor_w = int(story_floor_min() * wpm)
     while _words(scenes) < floor_w and tries < 2:   # (28 Nov 2026: only an UNFINISHED story goes on - no padding)
         tries += 1
-        if story_has_ended(title, scenes, lang):
+        if ending == "cliffhanger" or story_has_ended(title, scenes, lang):   # (a part ends on its cliffhanger)
             break
         more = _gem_call(rules + fmt_rule + "\n\nTHE STORY SO FAR (already written - do NOT repeat or rewrite it):\n"
                          + _script_text(title, scenes) + "\n\nThe story above has NOT reached its ending yet. Continue "
@@ -3523,21 +3637,44 @@ def write_whole_story(lang, theme, history, fmt, extra_rules, classic=False, end
             break
         scenes += add
         log(f"  the story went on to its end: now {len(scenes)} scenes, {_words(scenes)} words")
-    if _words(scenes) < target * 0.8 and env("DEEPEN") == "1":   # (28 Nov 2026: OFF - the owner wants no stretching)
+    deep_n = 0
+    while _words(scenes) < floor_w and env("DEEPEN") != "0" and deep_n < 2:   # (owner 30 Nov: 20 minutes at least)
+        deep_n += 1
         deep = _gem_call(
-            f"Here is a complete {L['name']} horror script that is too SHORT for a {int(LONG_MIN)}-minute audio story "
-            f"(about {target} spoken words are needed, it has {_words(scenes)}). Make it about {target} words by living "
-            "its EXISTING scenes more fully - more real conversation, doubt, small exact details, the slow build of "
-            "dread inside each moment. Keep EXACTLY the same events, people, order and the same ending; add NOTHING "
-            "after the ending and no new event, night or victim. Return the whole script in the same form "
-            "(TITLE:, ### SCENE | place | mood, speaker: words) and nothing else.\n\n" + _script_text(title, scenes),
-            temp=0.7)
+            f"Here is a complete {L['name']} horror script. It is too SHORT: the owner's rule is at least "
+            f"{int(story_floor_min())} minutes = at least {floor_w} spoken words, it has only {_words(scenes)}. Make it "
+            f"at least {aim_w} "
+            "words as a FULLER, more gripping telling of the SAME story (owner, 30 Nov 2026: never push in a scene "
+            "that does not belong, never lose the subject): (1) keep the same beginning, the same people, the same "
+            "ghost and its one reason, the same twist and the same ending; (2) mostly LIVE THE EXISTING SCENES more "
+            "fully - real conversations, doubt, argument, small exact details, the slow build of dread inside each "
+            "moment; (3) at most 1-2 new moments, and only where the story itself jumps too fast - each must be the "
+            "direct next step of the scene before it, about the hero and this ghost's one mystery (no new subplot, no "
+            "new person, no side trip, no unrelated scare). No filler, no repeated scare, no retelling, no second "
+            "story, nothing after the ending. Return the "
+            "WHOLE script in the same form (TITLE:, ### SCENE | place | mood, speaker: words) and nothing else.\n\n"
+            + _script_text(title, scenes), temp=0.75)
         t3, sc3 = _parse_script(deep)
-        if sc3 and _words(sc3) > _words(scenes) * 1.1 and same_ending(scenes, sc3):
-            log(f"  the story made fuller inside its own scenes: {_words(scenes)} -> {_words(sc3)} words")
+        if sc3 and _words(sc3) > _words(scenes) * 1.08 and same_ending(scenes, sc3):
+            log(f"  the story grown to its full size (same spine and ending): {_words(scenes)} -> {_words(sc3)} words")
             title, scenes = (t3 or title), sc3
-    if _words(scenes) < floor_w * 0.85:
+        else:
+            log("  the bigger version was not usable - tried again" if deep_n < 2 else "  the bigger version was not usable")
+    if _words(scenes) > target * 1.05 and env("TIGHTEN") != "0":      # only past the 60-minute SAFETY ceiling: tightened, NEVER cut off
+        tight = _gem_call(
+            f"Here is a complete {L['name']} horror script that is too LONG: at most {target} spoken words "
+            f"({int(LONG_MIN)} minutes), it has {_words(scenes)}. Make it just under {target} words by taking out "
+            "only repetition, filler talk and slack description. Keep EVERY event, the beginning, the twist and the "
+            "whole ending with its last line. Return the WHOLE script in the same form and nothing else.\n\n"
+            + _script_text(title, scenes), temp=0.5)
+        t4, sc4 = _parse_script(tight)
+        if sc4 and floor_w <= _words(sc4) < _words(scenes) and same_ending(scenes, sc4):
+            log(f"  the story tightened to its maximum length: {_words(scenes)} -> {_words(sc4)} words")
+            title, scenes = (t4 or title), sc4
+    if _words(scenes) < floor_w * 0.6:
         raise RuntimeError(f"whole story too short ({_words(scenes)} words)")
+    if _words(scenes) < floor_w:
+        log(f"  NOTE: the story is still under {int(story_floor_min())} minutes ({_words(scenes)} words for {floor_w})")
     if _words(scenes) > target * 1.15:
         log(f"  NOTE: the story is longer than the {int(LONG_MIN)}-minute maximum ({_words(scenes)} words for {target})")
     # ONE editor reads the WHOLE script once (plain text: the editor works on the story, not on JSON fields)
@@ -3561,6 +3698,12 @@ def write_whole_story(lang, theme, history, fmt, extra_rules, classic=False, end
             title, scenes = (t2 or title), sc2
         else:
             log("  the editor's version was incomplete - the author's version stays")
+    if env("STORY_DOCTOR") != "0":
+        try:                                          # owner 30 Nov: the doctor checks the story before it is made
+            STATE["doctor_end"] = "cliffhanger" if ending == "cliffhanger" else "resolve"
+            title, scenes = story_doctor(title, scenes, lang, floor_w, target, aim_w)
+        except Exception as e:
+            log("  story doctor skipped:", str(e)[:150])
     # THE PLAN FOR PICTURES / SOUNDS / VOICES - the words are fixed (each line keeps its id)
     tmpl = "Return ONLY JSON with exactly these keys:" + base.split("Return ONLY JSON with exactly these keys:")[1]
     script = _script_text(title, scenes)
@@ -3624,6 +3767,8 @@ def write_whole_story(lang, theme, history, fmt, extra_rules, classic=False, end
             out_scenes.append(new_s)
         log(f"  pictures and sounds planned for scenes {a + 1}-{min(len(scenes), a + step)}")
     story["scenes"] = out_scenes
+    if STATE.get("doctor_best"):                      # (for the 1st assistant director's morning check)
+        story["_doctor"] = STATE.pop("doctor_best")
     story.setdefault("summary", str(story.get("description") or "")[:600])
     names = {str(c.get("name", "")).lower() for c in story.get("characters") or [] if isinstance(c, dict)}
     for s in story["scenes"]:                         # a speaker the details forgot: the storyteller's voice
@@ -3665,12 +3810,12 @@ def write_long_story(lang, theme, history, fmt, extra_rules, classic=False, endi
             log("  whole-story writing failed - chapter by chapter instead:", str(e)[:200])
     # TWO halves (not 4-5 small chapters): every join is a place where a story can lose its thread, so a ~22-minute
     # story is written as two big halves - the first ends on the midpoint cliffhanger, the second finishes it
-    n_ch = 2 if LONG_MIN <= 26 else max(2, round(LONG_MIN / 11))
+    n_ch = 2 if story_aim_min() <= 28 else max(2, round(story_aim_min() / 12))
     sc = length_scale()                               # learned from OUR real videos (see learn_length)
     STATE["len_scale"] = sc
     STATE.pop("short_plan", None)
     wpm = 120 * sc                                    # script words that make one minute of the finished video
-    words_per = int(LONG_MIN * wpm / n_ch)
+    words_per = int(story_aim_min() * wpm / n_ch)
     need = int(float(env("MIN_LONG_MINUTES") or story_floor_min()) * wpm)   # (28 Nov 2026: a floor, not a target)
     sc_lo, sc_hi = max(6, round(words_per / 70)), max(8, round(words_per / 48))   # scenes per chapter
     max_ch = n_ch + 3
@@ -3707,7 +3852,7 @@ def write_long_story(lang, theme, history, fmt, extra_rules, classic=False, endi
         # is far better than a long one whose chapters wander off on their own
         share, starts, ends = [], [], []
         n_ch, max_ch = 2, 3                           # (a 3rd chapter only if the first ones came out too short)
-        words_per = int(LONG_MIN * wpm / 2)
+        words_per = int(story_aim_min() * wpm / 2)
         log("  no story plan today - writing the story in 2 chapters so it stays in one piece")
     full_outline = STATE.get("outline") or ""
 
@@ -3742,7 +3887,7 @@ def write_long_story(lang, theme, history, fmt, extra_rules, classic=False, endi
         if share and final and k - 1 < len(share):
             mine = carry + [b for s in share[k - 1:] for b in s]
         rule = (f"\nLONG STORY - CHAPTER {k} (of {n_ch if share else f'about {n_ch}'}): today's video is ONE long "
-                f"story of about {int(LONG_MIN)} minutes, written chapter by chapter. Write ONLY chapter {k}. ")
+                f"story of about {story_aim_min()} minutes, written chapter by chapter. Write ONLY chapter {k}. ")
         if mine:
             first_no = (starts[k - 1] + 1 - len(carry)) if k - 1 < len(starts) else 1
             rule += ("THIS CHAPTER TELLS EXACTLY THESE BEATS OF THE MASTER OUTLINE, IN THIS ORDER - nothing from the "
@@ -5850,6 +5995,11 @@ def freesound(query, loop):
                 with open(path, "wb") as f:
                     f.write(requests.get(url, timeout=60).content)
             log(f"    sound: '{query}' -> freesound #{pick['id']} {pick['name'][:40]}")
+            try:
+                import studio_house as SH
+                SH.note_sound(pick["id"], pick["name"])
+            except Exception:
+                pass
     except Exception as e:
         log(f"    freesound error for '{query}': {str(e)[:100]}")
         path = None
@@ -5859,6 +6009,13 @@ def freesound(query, loop):
 
 def get_oneshot(name, rnd, max_sec=4.0):
     """A single sound effect (door creak, scream...). Real recording if possible, else built-in."""
+    try:                                              # owner 30 Nov 2026: the composer's own tunes ('motif:', 'tune:')
+        import composer as _CP
+        own_ = _CP.from_name(name, SR, "horror")
+        if own_ is not None:
+            return own_
+    except Exception:
+        pass
     np = _np()
     p = freesound(name, loop=False)
     if p:
@@ -7915,6 +8072,30 @@ def build_video(scene_parts, lang, out):
     except Exception as e_:
         log("  English check skipped:", str(e_)[:100])
     prepare_gemini_voices(scene_parts, voices, lang)       # all lines (intro + story + ending) or none
+    if VOICE_CONTEXT[0] == "main" and not MOCK:
+        try:                                          # owner 30 Nov 2026: the voice director listens to the feeling
+            import studio_crew as CRW
+            vd_items = [{"key": (i, j), "wav": GEMINI_CACHE[(i, j)], "text": extras.strip_tags(str(ln.get("text", ""))),
+                         "emotion": str(ln.get("emotion", "")).lower()}
+                        for i, sp in enumerate(scene_parts) for j, ln in enumerate(sp.get("lines") or [])
+                        if (i, j) in GEMINI_CACHE and str(ln.get("text", "")).strip()]
+
+            def _vd_remake(k_):
+                i_, j_ = k_
+                ln_ = scene_parts[i_]["lines"][j_]
+                tmp_ = GEMINI_CACHE[k_] + ".vd.wav"
+                ok_ = gemini_line(extras.strip_tags(str(ln_.get("text", ""))),
+                                  gemini_persona(voices, ln_.get("speaker", "narrator"), ln_.get("_revealed", True)),
+                                  ln_.get("emotion", "normal"), lang, tmp_,
+                                  "say it with exactly this feeling, clearly: " + str(ln_.get("emotion", "")))
+                if ok_ and os.path.exists(tmp_) and os.path.getsize(tmp_) > 2000:
+                    shutil.move(tmp_, GEMINI_CACHE[k_])
+                    return True
+                return False
+            key_ = env("GEMINI_API_KEY")
+            CRW.voice_director(vd_items, _vd_remake, ASSETS, key_, extras.helper_models(key_) if key_ else [], log=log)
+        except Exception as e:
+            log("  voice director skipped:", str(e)[:120])
     extras.parler_unload()                           # (frees ~4 GB before the video is put together)
     NARR_TEMPO[0] = 1.0
     NARR_WAVS.clear()
@@ -8018,6 +8199,16 @@ def build_video(scene_parts, lang, out):
             _mf.save(MANIFESTS, os.path.join(WORK, "scene_manifest.json"))
         except Exception:
             pass
+    if VOICE_CONTEXT[0] == "main" and not MOCK:
+        try:                                          # owner 30 Nov 2026: the production house's end credits (5 s)
+            import studio_house as SH
+            cc_, ca_ = os.path.join(WORK, "clip_credits.mp4"), os.path.join(WORK, "audio_credits.wav")
+            if SH.credits_clip(cc_, ca_, W, H, FPS, SR, FONT, SH.credits_lines("horror", len(SH.SOUNDS_USED))):
+                write_wav(ca_, read_wav(ca_))         # (the same wav form as the story's sound)
+                clips.append(cc_)
+                wavs.append(ca_)
+        except Exception as e:
+            log("  credits skipped:", str(e)[:100])
     lst = os.path.join(WORK, "clips.txt")
     with open(lst, "w") as f:
         f.writelines(f"file '{os.path.basename(c)}'\n" for c in clips)
@@ -8027,7 +8218,22 @@ def build_video(scene_parts, lang, out):
         f.writelines(f"file '{os.path.basename(a)}'\n" for a in wavs)
     run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", alst, "-c", "pcm_s16le", os.path.join(WORK, "full.wav")])
     extras.normalize_loudness(os.path.join(WORK, "full.wav"))    # as loud as big channels, quiet parts kept
+    if VOICE_CONTEXT[0] == "main" and not MOCK:
+        try:                                         # owner 30 Nov 2026: the subtitle editor
+            import studio_crew as CRW
+            key_ = env("GEMINI_API_KEY")
+            segs, ch_ = CRW.subtitle_editor(segs, ASSETS, key_, extras.helper_models(key_) if key_ else [], log=log)
+            for o_, n_ in ch_.items():                # (the speaker's name label follows the corrected text)
+                if o_ in SUB_NAME:
+                    SUB_NAME[n_] = SUB_NAME[o_]
+        except Exception as e:
+            log("  subtitle editor skipped:", str(e)[:100])
     write_ass(segs, os.path.join(WORK, "subs.ass"), LANGS[lang]["font_family"])
+    try:                                             # owner 30 Nov 2026: the title designer
+        import studio_house as SH
+        SH.title_event(os.path.join(WORK, "subs.ass"), STATE.get("title_now") or "", segs, LANGS[lang]["font_family"], "horror")
+    except Exception as e:
+        log("  title card skipped:", str(e)[:80])
     vf = f"ass=subs.ass:fontsdir={os.path.dirname(FONT)}:shaping=complex,tpad=stop_mode=clone:stop_duration=3"
     total = duration(os.path.join(WORK, "full.wav"))
     TIMELINE = (part_times, segs)
@@ -9449,9 +9655,26 @@ def choose_and_write(slot_hour, history):
     if not os.environ.get("HORROR_MINUTES"):
         LONG_MIN = SLOT_MINUTES.get(slot_hour, LONG_MIN)
         if env("MODE") == "amavasya":                 # the monthly midnight special: a little shorter, so the
-            LONG_MIN = 18.0                           # day's Gemini voice limit still covers the next videos
+            LONG_MIN = max(LONG_MIN, 60.0)            # (owner 30 Nov: at least 20 minutes, no fixed maximum)
     cat = category_of(slot_hour)
     festival, special, extra_rules, viewer = None, "", "", None
+    if not MOCK:
+        try:                                          # owner 30 Nov 2026: his plain-word Telegram orders
+            import autopilot as _AP
+            ods_ = _AP.orders_for(_AP.fetch_orders(repo_dir=HERE), dt.datetime.now(extras.IST).date().isoformat(),
+                                  slot_hour, "horror", _AP.orders_used(ASSETS))
+            for o_ in ods_:
+                w_ = str(o_.get("what", "")).lower()
+                hit_ = next((k for k, v in HORROR_CATS.items() if k in w_ or str(v.get("bn", "")) in str(o_.get("what", ""))), None)
+                if hit_ and o_["kind"] == "topic":
+                    cat = hit_
+                    log(f"  your order: this story's kind is {hit_} ({o_['what']})")
+            if ods_:
+                extra_rules += _AP.order_rule(ods_)
+                _AP.mark_used(ASSETS, ods_)
+                log(f"  your order(s) for this story: {'; '.join(o['what'] for o in ods_)}")
+        except Exception as e:
+            log("  your orders not read:", str(e)[:100])
     classic, plain_rules = None, ""
     shout_names, shout_ids = [], []
     lastp = extras.last_post(history)                # who answered the last video's question right?
@@ -9676,6 +9899,10 @@ def choose_and_write(slot_hour, history):
             if env("BRAIN") != "0":                  # owner 30 Nov: the long memory
                 import brain
                 extra_rules += brain.rule(ASSETS)
+            import channel_plus                      # owner 30 Nov: today's real weather, the viewers' wishes
+            extra_rules += channel_plus.weather_rule(log=log)
+            if not (part and part >= 2):
+                extra_rules += channel_plus.viewer_idea_rule(ASSETS, lang)
             if not (part and part >= 2) and env("OPENING_TEST") != "0":
                 op = extras.pick_opening(coach)
                 STATE["opening"] = op
@@ -9715,7 +9942,7 @@ def choose_and_write(slot_hour, history):
         extra_rules += (f"\nTODAY'S PROGRAMME ({info['bn']}): {info['about']}. The story must clearly be this kind of "
                         "story - our listeners come at this time for exactly this.\n")
     if part >= 1 and total > 1:                      # a story told in parts, one part on each of its days
-        extra_rules += (f"\nTHIS IS PART {part} OF {total} of ONE story (each part about {int(LONG_MIN)} minutes; the "
+        extra_rules += (f"\nTHIS IS PART {part} OF {total} of ONE story (each part about {story_aim_min()} minutes; the "
                         "next part comes on this category's next day). ")
         if part == 1:
             extra_rules += ("Tell only the FIRST part of the master outline's beats - the beginning and the rising "
@@ -9815,6 +10042,20 @@ def choose_and_write(slot_hour, history):
     if outline:                                      # the plan of the WHOLE series, made on part 1's day
         extra_rules += ("\nMASTER OUTLINE of the whole series (this part tells its own share of the beats, in order, "
                         "continuing exactly where the last part stopped):\n" + outline + "\n")
+    if not saved and special != "classic" and part <= 1 and not MOCK:
+        try:                                          # owner 30 Nov 2026: the production house's writers' room
+            import studio_house as SH
+            key_ = env("GEMINI_API_KEY")
+            mods_ = extras.helper_models(key_) if key_ else []
+            extra_rules += SH.pitch_room(ASSETS, f"{theme}\n{extra_rules[-2500:]}", "Bengali horror story",
+                                         LANGS[lang]["name"], key_, extras.text_models(key_)[:2] if key_ else [], log=log)
+            if (STATE.get("fresh") or {}).get("universe"):
+                extra_rules += SH.season_rule(ASSETS, "Bengali horror story (our own town Kuyashapur)", LANGS[lang]["name"],
+                                              key_, mods_, log=log)
+            extra_rules += SH.COSTUME_RULE + SH.ACTION_RULE + SH.house_rules_text(ASSETS) + SH.policy_rules_text(ASSETS) \
+                + SH.fans_rule(ASSETS)
+        except Exception as e:
+            log("  production house (writers' room) skipped:", str(e)[:120])
     if not saved and special != "classic" and part <= 1:
         outline = plan_story(lang, theme, extra_rules, fmt, parts=total)
         if outline:
@@ -9853,9 +10094,58 @@ def choose_and_write(slot_hour, history):
             team["end"] = trim_after_ending(story, lang)
         except Exception as e:
             log("  ending trim skipped:", str(e)[:150])
+    if not MOCK and ((total and total > 1) or (STATE.get("fresh") or {}).get("universe")):
+        try:                                          # owner 30 Nov 2026: the continuity checker (series + Kuyashapur)
+            import autopilot as _AP
+            if (part and part >= 2) or (STATE.get("fresh") or {}).get("universe"):
+                team["continuity"] = _AP.continuity_check(story, _AP.bible_text(ASSETS), "Bengali horror story",
+                                                          LANGS[lang]["name"], env("GEMINI_API_KEY"),
+                                                          extras.text_models(env("GEMINI_API_KEY"))[:2], log=log)
+            _AP.bible_add(ASSETS, story, "Bengali horror story", env("GEMINI_API_KEY"),
+                          extras.helper_models(env("GEMINI_API_KEY")), log=log)
+        except Exception as e:
+            log("  continuity check skipped:", str(e)[:120])
+    if not MOCK:
+        try:                                          # owner 30 Nov 2026: the test audience + the music director
+            import studio_house as SH
+            key_ = env("GEMINI_API_KEY")
+            import copy as _cp
+            import studio_crew as CRW              # the script department: every pass guarded by the coordinator
+            strong_ = extras.text_models(key_)[:2] if key_ else []
+            lite_ = extras.helper_models(key_) if key_ else []
+            LN_ = LANGS[lang]["name"]
+            co_ = CRW.Coordinator(ASSETS, f"{dt.datetime.now(extras.IST).date().isoformat()}@{slot_hour}", story, log=log)
+            for name_, fn_ in (
+                    ("subject consultant", lambda st: CRW.consultant(st, "Bengali horror story", LN_, ASSETS, key_, strong_, log=log)),
+                    ("clearance reader", lambda st: CRW.clearance(st, "Bengali horror story", LN_, ASSETS, key_, strong_, log=log)),
+                    ("censor board", lambda st: CRW.censor_board(st, "a Bengali horror story channel", LN_, ASSETS, False,
+                                                                 key_, strong_, log=log)),
+                    ("dialogue coach", lambda st: CRW.dialogue_coach(st, "Bengali horror story", LN_, ASSETS, key_, strong_, log=log)),
+                    ("punch-up writer", lambda st: CRW.punch_up(st, LN_, ASSETS, key_, strong_, log=log)),
+                    ("test audience", lambda st: SH.audience_panel(st, "Bengali horror story", LN_, ASSETS, key_, lite_, log=log))):
+                before_ = _cp.deepcopy(story)
+                try:
+                    team[name_] = fn_(story)
+                except Exception as e_:
+                    log(f"  {name_} skipped:", str(e_)[:100])
+                    continue
+                kept_ = co_.guard(name_, before_, story)
+                if kept_ is before_:
+                    story.clear()
+                    story.update(before_)
+            STATE["coordinator"] = co_
+            CRW.prune_drafts(ASSETS)
+            SH.leitmotifs(story, ASSETS)
+        except Exception as e:
+            log("  test audience skipped:", str(e)[:120])
     if special != "classic" and env("LISTENER_JUDGE") != "0":
         try:                                          # v109: a strict listener scores it - a weak story is mended
+            _co = STATE.get("coordinator")
+            _before = __import__("copy").deepcopy(story) if _co else None
             team["judge"] = listener_judge(story, lang)
+            if _co and _co.guard("strict listener", _before, story) is _before:
+                story.clear()
+                story.update(_before)
         except Exception as e:
             log("  listener check skipped:", str(e)[:150])
     if STATE.get("creator_true"):                      # 'সত্য ঘটনা অবলম্বনে' everywhere
@@ -10374,7 +10664,8 @@ def _pin(title, key, lang, fb_id, yt_id, date, cat_name=""):
     return {"t": re.sub(r"\s*\|.*$", "", str(title)).strip()[:90], "d": key, "dn": f"{d[1]} ({d[2]})",
             "lat": round(d[3] + rnd.uniform(-0.12, 0.12), 4), "lon": round(d[4] + rnd.uniform(-0.12, 0.12), 4),
             "fb": f"https://www.facebook.com/watch/?v={fb_id}" if fb_id else "",
-            "yt": f"https://youtu.be/{yt_id}" if yt_id else "", "cat": cat_name, "lang": lang, "date": date}
+            "yt": f"https://youtu.be/{yt_id}" if yt_id else "",
+            "cat": "লোকমুখে প্রচলিত" if cat_name == "সত্যি ঘটনা" else cat_name, "lang": lang, "date": date}
 
 
 def ensure_map_page(history):
@@ -10663,6 +10954,24 @@ def map_add(story, title, results, lang, cat_name=""):
     if env("GHOST_MAP") == "0" or not (results.get("facebook") or results.get("youtube")):
         return None
     key = STATE.get("district") or story_district(story)
+    blob_ = " ".join(str(story.get(k, "")) for k in ("title", "setting", "description", "summary"))
+    town = "কুয়াশাপুর" in blob_ or "kuyashapur" in blob_.lower() or bool((STATE.get("fresh") or {}).get("universe"))
+    if (not key or key not in DISTRICT) and town and env("KUYASHAPUR_PIN") != "0" and not (MOCK or DRY_RUN):
+        # (30 Nov 2026) our own invented town gets its own pin - clearly marked as fiction
+        items = _jload(MAP_JSON, [])
+        items = items if isinstance(items, list) else []
+        rnd = random.Random(str(results.get("facebook") or results.get("youtube") or title))
+        pin = {"t": re.sub(r"\s*\|.*$", "", str(title)).strip()[:90], "d": "kuyashapur",
+               "dn": "কুয়াশাপুর (আমাদের গল্পের কাল্পনিক শহর)", "lat": round(23.05 + rnd.uniform(-0.05, 0.05), 4),
+               "lon": round(88.55 + rnd.uniform(-0.05, 0.05), 4),
+               "fb": f"https://www.facebook.com/watch/?v={results['facebook']}" if results.get("facebook") else "",
+               "yt": f"https://youtu.be/{results['youtube']}" if results.get("youtube") else "",
+               "cat": "কুয়াশাপুরের গল্প", "lang": lang, "date": dt.datetime.now(extras.IST).date().isoformat()}
+        items.append(pin)
+        _jsave(MAP_JSON, items[-3000:])
+        push_now([MAP_DIR], "ghost map: a Kuyashapur story")
+        log("  ghost map: pin in our own town Kuyashapur (marked as fiction)")
+        return None
     if not key or key not in DISTRICT:
         log("  ghost map: this story is not set in a district of West Bengal - no pin")
         return None
@@ -11601,6 +11910,43 @@ def cartoon_prep_run():
         log("  2 AM run already completed both stories and all Painted 2D assets - 3:30 AM backup had nothing to do.")
     if not MOCK and notes:
         _tg_text("🎨 রাতের পেইন্টেড ২ডি অ্যাসেট তৈরি:\n" + "\n".join(notes))
+    if not MOCK:
+        try:                                          # owner 30 Nov 2026: the first assistant director's check
+            import studio_crew as CRW
+            slots_, weak_ = [], []
+            for h in (NOON, EVENING):
+                key = f"{day.isoformat()}@{h}"
+                if extras.slot_done(load_history(), key):
+                    continue
+                pl_ = load_plan(key) or {}
+                st_ = pl_.get("story")
+                low_ = float(((st_ or {}).get("_doctor") or {}).get("low") or 10)
+                if st_ and low_ < float(env("AD_REWRITE_BELOW") or 6) and env("AD_REWRITE") != "0" and not pl_.get("ad_redone"):
+                    weak_.append(key)
+                slots_.append({"name": SLOT_BN[h], "story": st_})
+            for key in weak_:                         # a story the doctor could not lift to 6: written once more
+                try:
+                    pl_ = load_plan(key)
+                    pls_ = _jload(PLANS_FILE, {})
+                    pls_.pop(key, None)
+                    _jsave(PLANS_FILE, pls_)
+                    log(f"  1st AD: {key} is too weak (doctor {pl_['story'].get('_doctor')}) - written again")
+                    write_tomorrow(load_history(), day=day)
+                    np_ = load_plan(key)
+                    if np_:
+                        np_["ad_redone"] = True
+                        save_plan(key, np_)
+                    else:                             # (the new writing failed: the old story stays)
+                        save_plan(key, pl_)
+                except Exception as e_w:
+                    log("  1st AD rewrite note:", str(e_w)[:120])
+            ad_lines, miss_ = CRW.first_ad(slots_, ASSETS, "ভূতের গল্প", extras.tts_budget_left(TTS_USAGE), log=log)
+            if miss_ and env("ASSETS_WRITE_MISSING") != "0":
+                write_tomorrow(load_history(), day=day)
+            if ad_lines:
+                _tg_text("\n".join(ad_lines))
+        except Exception as e:
+            log("  1st AD skipped:", str(e)[:120])
     return saved
 
 
@@ -12854,7 +13200,8 @@ def length_winner(history):
 
 
 def minutes_for(arm, default):
-    return float(env("SHORT_MINUTES") or 11) if arm == "short" else default
+    """(owner 30 Nov 2026: every story at least 20 minutes - the old 11-minute 'short' test arm is gone)"""
+    return default
 
 
 def follower_watch(history):
@@ -13303,6 +13650,77 @@ def daily_monitor(history):
                 lines += [""] + wl
         except Exception as e:
             log("  brain skipped:", str(e)[:120])
+        try:                                         # owner 30 Nov: viewers' wishes (Sat) + the monthly report card
+            import channel_plus
+            key_ = env("GEMINI_API_KEY")
+            vi = channel_plus.viewer_ideas_collect(
+                history, ASSETS, "Bengali horror story", key_, extras.helper_models(key_) if key_ else [],
+                yt_header=extras.yt_token() if env("YT_REFRESH_TOKEN") else None, fb_token=env("FB_PAGE_TOKEN") or None,
+                log=log)
+            if vi:
+                lines += [""] + vi
+            cn_ = (coach.get("counts") or {}).get(max(coach.get("counts") or {"": 0}), {})
+            mr = channel_plus.monthly_report(history, ASSETS, "ভূতের গল্প চ্যানেল", cn_ if isinstance(cn_, dict) else {}, log=log)
+            if mr:
+                lines += [""] + mr
+        except Exception as e:
+            log("  channel plus skipped:", str(e)[:120])
+        try:                                         # owner 30 Nov: the autopilot (retention by line, second chance,
+            import autopilot as _AP                  # content gaps, the week's plan)
+            key_ = env("GEMINI_API_KEY")
+            mods_ = extras.helper_models(key_) if key_ else []
+            yh_ = extras.yt_token() if env("YT_REFRESH_TOKEN") else None
+            for got_ in (
+                    _AP.retention_lessons(history, ASSETS, yh_, "Bengali horror story", key_, mods_, log=log),
+                    _AP.second_chance(history, ASSETS, yh_, env("FB_PAGE_TOKEN") or None, "Bengali horror story",
+                                      "Bengali", key_, mods_, log=log),
+                    _AP.find_gaps(ASSETS, ["bhuter golpo", "ভূতের গল্প"], "bn", yh_, key_, mods_, log=log)):
+                if got_:
+                    lines += [""] + got_
+            now_ = dt.datetime.now(extras.IST)
+            orders_ = _AP.fetch_orders(repo_dir=HERE)
+            used_ = _AP.orders_used(ASSETS)
+            rows_ = []
+            for d_ in range(1, 8):
+                day_ = now_ + dt.timedelta(days=d_)
+                for sl_ in (NOON, EVENING):
+                    if env("ONE_A_DAY") == "1" and sl_ != EVENING:
+                        continue
+                    kind_ = HORROR_CATS.get(category_of(sl_, day_), {}).get("bn", category_of(sl_, day_))
+                    od_ = _AP.orders_for(orders_, day_.date().isoformat(), sl_, "horror", used_)
+                    od_ = [o for o in od_ if o.get("date")]
+                    rows_.append((day_.date().isoformat(), f"{BN_DAYS[day_.weekday()]} {'২টো' if sl_ == NOON else '৮টা'}",
+                                  kind_, ("আপনার কথায়: " + od_[0]["what"]) if od_ else ""))
+            wp_ = _AP.week_plan(rows_, "ভূতের গল্প", ASSETS)
+            if wp_:
+                lines += [""] + wp_
+        except Exception as e:
+            log("  autopilot skipped:", str(e)[:120])
+        try:                                         # owner 30 Nov: the production house's daily / weekly desks
+            import studio_house as SH
+            key_ = env("GEMINI_API_KEY")
+            mods_ = extras.helper_models(key_) if key_ else []
+            yh_ = extras.yt_token() if env("YT_REFRESH_TOKEN") else None
+            today_ = [f"২টো: {HORROR_CATS.get(category_of(NOON), {}).get('bn', '')}",
+                      f"৮টা: {HORROR_CATS.get(category_of(EVENING), {}).get('bn', '')}"]
+            cs_ = SH.call_sheet(ASSETS, "ভূতের গল্প", today_)
+            if cs_:
+                lines[:0] = cs_ + [""]
+            for got_ in (SH.accountant(ASSETS, history, TTS_USAGE, "ভূতের গল্প"),
+                         SH.legal_check(history, ASSETS, yh_, log=log),
+                         SH.directors_meeting(ASSETS, history, "Bengali horror story", key_, mods_, log=log),
+                         SH.policy_watch(ASSETS, "Bengali horror story (AI-made animated audio drama)", key_,
+                                         extras.text_models(key_)[:2] if key_ else [], log=log)):
+                if got_:
+                    lines += [""] + [x for x in got_ if x]
+            import studio_crew as CRW                # the thumbnail tester (click rate, 48 h)
+            tt_ = CRW.thumb_tester(history, ASSETS, extras.yt_ctr if yh_ else None, extras.yt_set_thumbnail, THUMB_B, log=log)
+            if tt_:
+                lines += [""] + tt_
+            if SH.archive_page(history, os.path.join(HERE, "docs"), "ভূতের গল্প", HORROR_CATS):
+                push_now([os.path.join(HERE, "docs", "library.html")], "story library")
+        except Exception as e:
+            log("  production house desks skipped:", str(e)[:120])
     if lines is not None:
         try:                                         # v95: which trailer opening wins
             hl_ = extras.hook_learn(history, HOOK_FILE)
@@ -13671,6 +14089,14 @@ def daily_text_short(history):
                     log(f"  today's trend: {topic_[:60]} ({hot[0]['views']:,} views today)")
         except Exception as e:
             log("  trend Short skipped:", str(e)[:100])
+    if not ms and not MOCK:
+        try:                                         # 30 Nov 2026: Mondays / Fridays - the storyteller's diary
+            import channel_plus
+            ms = channel_plus.diary_short(history, lang)
+            if ms:
+                log(f"  today's Short: the storyteller's diary - {ms['title']}")
+        except Exception as e:
+            log("  diary Short skipped:", str(e)[:100])
     if not ms and not MOCK and env("SPECIAL_SHORTS") != "0":
         try:                                         # 30 Nov 2026: 'previously', another ending, the week's stories
             ms = special_text_short(history, lang)
@@ -14985,7 +15411,7 @@ def main():
     if not os.environ.get("HORROR_MINUTES"):
         LONG_MIN = SLOT_MINUTES.get(slot_hour, LONG_MIN)
         if env("MODE") == "amavasya":                 # the monthly midnight special: a little shorter, so the
-            LONG_MIN = 18.0                           # day's Gemini voice limit still covers the next videos
+            LONG_MIN = max(LONG_MIN, 60.0)            # (owner 30 Nov: at least 20 minutes, no fixed maximum)
     log(f"Story length for this time: about {LONG_MIN:.0f} minutes")
     plan = load_plan(SLOT)
     if plan:                                         # written this morning (its teaser is already out)
@@ -15577,7 +16003,22 @@ def main():
     show_top = (series_label(special, L) if special == "karna" or special in NEW_SERIES else
                 f"{SHOW_NAME[lang].get(slot_hour, SHOW_NAME[lang][EVENING])} · {HORROR_CATS[cat][lang]}")
     STATE["top_text"] = (show_top, re.sub(r"\s*\|.*$", "", title).strip())
+    STATE["title_now"] = title
     VOICE_CONTEXT[0] = "amavasya" if env("MODE") == "amavasya" else "main"
+    if not MOCK and not DRY_RUN:
+        try:                                          # owner 30 Nov 2026: the storyboard to you + the channel's teaser
+            import glob as _gl
+            import studio_house as SH
+            sb_ = SH.storyboard(sorted(_gl.glob(os.path.join(WORK, "tv_still_*.jpg"))), os.path.join(WORK, "storyboard.jpg"),
+                                re.sub(r"\s*\|.*$", "", title).strip(), FONT)
+            if sb_:
+                tg_photo(sb_, f"🎞️ স্টোরিবোর্ড - «{re.sub(r'[|].*$', '', title).strip()[:60]}» ({SLOT_WORD['bn'].get(slot_hour, '')} আসছে)")
+                tt_ = SH.teaser_text(title, "আজ " + SLOT_WORD["bn"].get(slot_hour, ""), HOOK_TEXT[0])
+                if tt_:
+                    extras.tg_channel_post(ASSETS, tt_, sb_)
+                SH.house_log(ASSETS, "স্টোরিবোর্ড", f"«{title[:50]}» - {len(_gl.glob(os.path.join(WORK, 'tv_still_*.jpg')))}টা দৃশ্য")
+        except Exception as e:
+            log("  storyboard / teaser skipped:", str(e)[:100])
     try:
         build_video(parts, lang, video)
     except NoGoodVoice as e:
@@ -15843,6 +16284,16 @@ def main():
                 rec[k_] = STATE[k_]
         if STATE.get("district"):
             rec["district_week"] = STATE["district"]
+        try:                                         # owner 30 Nov: the line timeline (where viewers leave, line by line)
+            import autopilot as _AP2
+            if results.get("youtube") and TIMELINE and TIMELINE[1]:
+                _AP2.save_timeline(ASSETS, results["youtube"], TIMELINE[1])
+            import studio_house as SH                # (the legal department's licence ledger)
+            SH.legal_save(ASSETS, results.get("youtube") or results.get("facebook"))
+        except Exception as e_:
+            log("  line timeline not saved:", str(e_)[:80])
+        if "📔" in (diary_ or ""):                    # (for the diary Short on Mondays / Fridays)
+            rec["diary"] = diary_.split("📔", 1)[1].split(":", 1)[-1].strip()[:500]
         if special in SERIES_BIBLE and story.get("tagline"):
             rec["tagline"] = str(story["tagline"])[:160]      # (shown in the case files on the website)
         if used_names:
@@ -16997,16 +17448,34 @@ def _push_feed_log():
         pass
 
 
+try:                                                 # owner 30 Nov 2026: the policy officer before every upload
+    import autopilot as _AP                          # (and the note for the self-healing that something was posted)
+    post_to_youtube = _AP.guard_upload(post_to_youtube, HERE, "Bengali horror story (fiction)", telegram=extras.telegram,
+                                       log=log)
+    post_to_facebook = _AP.guard_upload(post_to_facebook, HERE, "Bengali horror story (fiction)", telegram=extras.telegram,
+                                        log=log)
+except Exception as _e:
+    print("autopilot not loaded:", _e)
+
 if __name__ == "__main__":
     import atexit
+    import traceback as _tb
     atexit.register(_push_feed_log)
     try:
         main()
     except SystemExit as e:                          # a stop with a reason -> the reason in Bengali on Telegram
         if e.code not in (None, 0):
             extras.fail_note(HERE, str(e.code), "ভূতের bot")
+            try:
+                _AP.note_trace(HERE, f"SystemExit: {e.code}")
+            except Exception:
+                pass
         raise
     except BaseException as e:
         extras.fail_note(HERE, f"{type(e).__name__}: {e}", "ভূতের bot")
+        try:
+            _AP.note_trace(HERE, _tb.format_exc())
+        except Exception:
+            pass
         raise
     day_report()

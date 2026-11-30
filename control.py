@@ -498,6 +498,7 @@ def poll(state_dir="state", root="."):
     r = rq.get(f"https://api.telegram.org/bot{tok}/getUpdates", timeout=30,
                params={"allowed_updates": json.dumps(TG_UPDATES)}).json()   # (no offset: nothing is consumed)
     handled = set(int(x) for x in s.get("handled") or [])
+    nl_seen = set(int(x) for x in s.get("nl_seen") or [])
     since = _dt.datetime.now(_dt.timezone.utc).timestamp() - 6 * 3600   # (never answer very old messages)
     n = 0
     for u in r.get("result") or []:
@@ -505,6 +506,24 @@ def poll(state_dir="state", root="."):
         if uid in handled or str((m.get("chat") or {}).get("id")) != str(chat) or int(m.get("date") or 0) < since:
             continue
         p = parse(m.get("text") or "")
+        if not p and m.get("text") and uid not in nl_seen:
+            nl_seen.add(uid)                           # (each message is read for an order only once)
+            try:                                       # owner 30 Nov 2026: plain-word orders ("kal raate ... chai")
+                import autopilot
+                o = autopilot.read_order(m.get("text"))
+            except Exception as e:
+                o = None
+                print("plain-word order skipped:", str(e)[:100])
+            if o:
+                if o["bot"] == "horror" and o["kind"] in ("pause", "resume"):
+                    ans = handle("/pause" if o["kind"] == "pause" else "/resume", "", s, root, uid)
+                else:
+                    s["orders"] = (list(s.get("orders") or []) + [o])[-40:]
+                    ans = "✅ " + (o.get("confirm_bn") or "বুঝেছি - পরের গল্পে মানা হবে।")
+                _tg(tok, chat, ans)
+                handled.add(uid)
+                n += 1
+            continue
         if not p:
             continue                                   # stories, pictures, 'বাদ', 'বদলাও'... -> the story run
         cmd, arg = p
@@ -516,6 +535,7 @@ def poll(state_dir="state", root="."):
         handled.add(uid)
         n += 1
     s["handled"] = sorted(handled)[-500:]
+    s["nl_seen"] = sorted(nl_seen)[-500:]
     after = json.dumps({k: v for k, v in s.items() if k != "updated"}, sort_keys=True, ensure_ascii=False)
     if after != before or not os.path.exists(path):   # (saved only when something really changed)
         s["updated"] = _dt.datetime.now(_dt.timezone.utc).isoformat(timespec="minutes")

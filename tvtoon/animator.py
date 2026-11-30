@@ -26,7 +26,7 @@ GESTURES = {
     "namaste": {"a": ("ik", -0.02, 0.38, -178, "flat"), "b": ("ik", -0.02, 0.38, -178, "flat")},
     "clap": {"a": ("ik", -0.02, 0.45, -175, "flat"), "b": ("ik", -0.02, 0.45, -175, "flat"), "clap": 3.0},
     "hips": {"a": ("ik", 0.92, 0.95, 60, "fist"), "b": ("ik", 0.92, 0.95, 60, "fist")},
-    "scared": {"a": ("ik", 0.95, -0.12, -165, "open"), "b": ("ik", 0.95, -0.12, -165, "open"), "over": True},
+    "scared": {"a": ("ik", 0.95, 0.24, -150, "open"), "b": ("ik", 0.95, 0.24, -150, "open"), "over": True},   # (30 Nov: at the chest - never over the mouth)
     "think": {"a": ("ik", 0.1, -0.14, -170, "fist"), "over": True},
     "belly_laugh": {"a": ("ik", 0.55, 0.92, -110, "open"), "b": ("ik", 0.55, 0.92, -110, "open")},
     # (24 Nov 2026, the owner's audit: more acting) holding a lantern / torch out, reaching for someone, a hand over

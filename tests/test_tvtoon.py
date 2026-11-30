@@ -535,9 +535,11 @@ def test_bot_cartoon_follows_the_bots_own_line_timing(tmp_path):
     ap = PRD.approvals()
     assert PRD.approved("petni") and PRD.approved("some_new_character") and ap["_all"]["status"] == "USER_APPROVED"
     wf = open(os.path.join(ROOT, ".github", "workflows", "horror-story.yml"), encoding="utf-8").read()
-    assert "|| 'tvtoon' }}" in wf and "pycairo" in wf                    # production makes the cartoon by default
+    # (28 Nov 2026: the default engine is the painted 2.5D one; ANIM_MODE=tvtoon - a repo variable - picks the TV
+    # cartoon, and the workflow installs its drawing library)
+    assert "ANIM_MODE: ${{ vars.ANIM_MODE ||" in wf and "pycairo" in wf
     src = open(os.path.join(ROOT, "main.py"), encoding="utf-8").read()
-    assert 'env("ANIM_MODE") == "tvtoon"' in src and "made the classic way" in src
+    assert '_am == "tvtoon"' in src and "made the classic way" in src     # (ANIM_MODE read once as _am)
 
 
 def test_places_change_with_the_story_many_rooms_and_the_boat():

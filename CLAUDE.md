@@ -14,7 +14,7 @@ Ground rules (details in the skill and `engine2/RIG_PIPELINE.md`):
 - No secrets, tokens or personal data in the repository.
 
 ## The TV cartoon (tvtoon) is production (owner's decision, 23 Nov 2026)
-- The owner decided that the horror story now comes out as a cartoon. `horror-story.yml` sets `ANIM_MODE=tvtoon` by default; the repo variable `TVTOON_OFF=1` turns it off.
+- The owner decided that the horror story now comes out as a cartoon. NOTE (checked 30 Nov 2026): `horror-story.yml` now sets `ANIM_MODE: ${{ vars.ANIM_MODE || 'cartoon25d' }}` - the horror videos are made by the painted 2.5D engine (`cartoon25d.py`, 'Shot-by-Shot Painted 2.5D Engine active' in the log); tvtoon draws the horror scenes only when the repo variable ANIM_MODE=tvtoon. The cartoon bot always uses tvtoon. So tvtoon-only features (AI inspector, props, colourist, flashback, ghost VFX, colour script) reach the horror videos only in tvtoon mode.
 - `tvtoon/bot.py` replaces only the scene pictures. The bot's own lines, voices, sound, subtitles, thumbnail and uploads are unchanged. A scene that fails is made the classic way.
 - Voices: tests use Chirp only; the normal story mode uses Gemini.
 - Approvals: the owner gave a standing approval for every tvtoon character (`tvtoon/approvals.json` `_all`). He is not to be asked again.
@@ -46,3 +46,57 @@ Ground rules (details in the skill and `engine2/RIG_PIPELINE.md`):
   video a day (craft only, never plot). `brain.rule()` goes into every story brief; the daily Telegram report gets one
   line; Sundays it adds the 2 hand links (end screen of the week's best video, related video of the best Short).
   Switches: BRAIN=0, BRAIN_WATCH=0, WEEKLY_LINKS=0.
+- Channel plus (owner, 30 Nov 2026): `channel_plus.py` (same file in both repos). Horror: the story's night has today's
+  real Kolkata weather (Open-Meteo), Mon/Fri the written Short is the latest story's storyteller's diary, Kuyashapur
+  stories get a pin on the ghost map marked as fiction (map labels say 'লোকমুখে প্রচলিত'). Both: on Saturdays the
+  viewers' comments (YouTube + Facebook) give story wishes (`assets/viewer_ideas.json`, the narrator says 'আপনাদের
+  অনুরোধে', never a name); a monthly report card on the 1st. Cartoon: the season in the story, 'আজকের শব্দ' line by
+  the hero at the end, each main character's own day (`CHAR_DAY_STARS`). Switches: WEATHER_STORY, DIARY_SHORT,
+  VIEWER_IDEAS, SEASON, WORD_OF_DAY, CHAR_DAY, MONTHLY, KUYASHAPUR_PIN (=0 off).
+- Autopilot (owner, 30 Nov 2026): `autopilot.py` (same file in both repos). (1) self-healing: the workflow's failure
+  step `python autopilot.py heal .` explains the error in Bengali and re-dispatches the run ONCE (input heal=1) only
+  if nothing was posted (`uploaded.flag`), it was a dispatched non-test run; (2) `tvtoon/inspect_ai.py` - Gemini watches
+  every finished landscape part, a severe fault -> the part is redrawn with spec `safe` (wide/two shots, no hand at
+  the face, no idle acts); (3) the listening check also flags clearly mispronounced words (remade); (4) the policy
+  officer wraps post_to_youtube / post_to_facebook (title, description, tags, thumbnail image); (5) line timelines
+  `assets/line_timelines/<yt id>.json` + YouTube retention -> `brain.json` drop_lessons; (6) second chance: one honest
+  new title for a weak video (3-7 days); (7) content gaps (Wednesdays) -> brain.json gaps; (8) Sunday week plan on
+  Telegram; (9) continuity checker + `assets/continuity_bible.json` (series, Kuyashapur, recurring cartoon cast);
+  (10) plain-word Telegram orders: control.py poll -> control.json "orders" (bot-state); the cartoon reads them from the
+  public raw bot-state URL; used orders in `assets/orders_used.json`. Switches: SELF_HEAL, TVTOON_INSPECT,
+  POLICY_OFFICER, LINE_RETENTION, SECOND_CHANCE, GAP_FINDER, WEEK_PLAN, CONTINUITY, PLAIN_ORDERS (=0 off).
+- Production house (owner, 30 Nov 2026): `studio_house.py` (same file in both repos); every department logs to
+  `assets/house_log.json`, the producer's call sheet heads the daily Telegram report. Writing: pitch room (3 pitches,
+  best chosen, `pitch_bank.json`), showrunner (monthly season, `season_plan.json`; horror only for Kuyashapur
+  stories), costume / action / lyricist (Fri, cartoon) rules, directors' meeting rules (`house_rules.json`, Sundays),
+  verified policy rules (`policy_rules.json`). After writing: 5-person test audience (mends lines), leitmotifs
+  (`leitmotifs.json`). Video: colour script (`tvtoon/bot.color_script`, spec phase), storyboard to the owner + Telegram
+  channel teaser, title in the subtitles (`title_event`), 5-second credits clip (not black - the QC gate), licence
+  ledger (`licenses.json`). Cartoon casting registry (`voice_registry.json`; horror already has
+  series_voice_memory). Desks: accountant (counts only), legal status check (Mon), fans (hashed ids, monthly
+  thanks), archive page `docs/library.html` (horror), policy watch (Tue): Gemini + Google Search -> the producer opens
+  each source, official domains only, Gemini verifies against the page text -> only verified rules are used.
+  Switches (=0 off): HOUSE (all), PRODUCER, PITCH_ROOM, SHOWRUNNER, TEST_AUDIENCE, COLOR_SCRIPT, STORYBOARD,
+  LEITMOTIF, CASTING, CREDITS, TITLE_CARD, ARCHIVE, MARKETING, ACCOUNTANT, LEGAL, FANS, DIRECTORS, POLICY_WATCH;
+  PRODUCTION_NAME = the house's name in the credits (default "SKS Production", the owner's choice).
+- The crew (owner, 30 Nov 2026: "every one must do the WHOLE job"): `studio_crew.py` + `composer.py` (same in both
+  repos). Censor board (every line, 2 rounds, strict for made-for-kids), dialogue coach (a way of speaking per person,
+  rewrite + re-check), voice director (Gemini listens to the strongly-felt lines, remakes the unfelt ones via
+  gemini_line, listens again; VOICE_DIRECTOR_MAX=10), subtitle editor (spelling only - write_ass already splits and
+  times the pieces; SUB_NAME follows), thumbnail tester (click rate 48 h -> the kept second thumbnail, result after
+  3 days, `thumb_tests.json`), 1st AD (after the night prep: every slot written / doctored / voice limit; a story with
+  doctor low < 6 is written once more; cartoon: a missing story dispatches mode=write). Composer: our own raga tunes
+  ('motif:<name>|mood', 'tune:<name>') through get_oneshot; leitmotifs use them; the Friday rhyme is said over a tune.
+  tvtoon: colourist (lifts too-dark clips), flashback look (sepia + grain when a part tells the past), ghost VFX (fog at
+  the feet, trembling light), prop master (`tvtoon/props.py`, 20 vector objects held in the hand). Cartoon mixer: the
+  bed set by the voice's loudness and re-measured (horror already had it). Switches (=0 off): CREW, CENSOR,
+  DIALOGUE_COACH, VOICE_DIRECTOR, SUBTITLE_EDITOR, THUMB_TESTER, FIRST_AD, AD_REWRITE, COMPOSER, COLORIST, FLASHBACK,
+  GHOST_VFX, MIXER.
+- Script department (owner, 30 Nov 2026, `studio_crew.py`): subject consultant (real-world details of the era /
+  place / rituals / procedures, 2 rounds), clearance reader (real living people, brands, addresses, institutions in a
+  bad light -> invented names, 2 rounds), punch-up writer (horror only: the 5-6 peak moments sharpened; a second judge
+  keeps a new line only when it frightens more), script coordinator (`Coordinator`: every pass after writing is
+  guarded - lost lines, a changed ending or >40% rewritten = the pass is undone; drafts with old->new changes in
+  `assets/script_drafts/<date>@<slot>.json`, kept 14 days). Order (horror): consultant, clearance, censor, coach,
+  punch-up, test audience, strict listener. Cartoon: consultant, clearance, censor, coach. Switches (=0 off):
+  CONSULTANT, CLEARANCE, PUNCH_UP, SCRIPT_COORDINATOR.

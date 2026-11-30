@@ -268,7 +268,7 @@ def test_character_library_makes_once_and_reuses(tmp_path, monkeypatch):
     lib2 = characters.Library(str(tmp_path), str(tmp_path / "cache"), image_fn=_fake_person)
     lib2.ensure(c, "taranath", seed=3)
     assert lib2.stats["images_made"] == 0 and lib2.stats["cache_hits"] == 1      # never made twice
-    assert made == 5
+    assert made == len(characters.BASE_SET) + 1            # the reference + every expression (blink added)
     sp = lib2.sprites(lib2.get("taranath"))
     assert sp["neutral"].mode == "RGBA" and sp["neutral"].getpixel((2, 2))[3] == 0    # transparent background
 
@@ -305,7 +305,7 @@ def test_manifest_and_compositor_render(tmp_path, monkeypatch):
     out = tmp_path / "c.mp4"
     rep = compositor.render_scene(m, {r["id"]: r for r in recs.values()}, lib, str(wav), str(out), quality="FAST")
     assert out.stat().st_size > 1000 and rep["characters"]["rana-1"]["lip_sync"] is True
-    assert rep["characters"]["chhaya-1"]["mode"] == "cartoon"          # (no photo -> a drawn face, not a black shape)
+    assert rep["characters"]["chhaya-1"]["mode"] == "silhouette"       # (no photo -> the drawn silhouette rig)
     assert rep["lip_frames"] > 0
 
 

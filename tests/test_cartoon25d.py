@@ -15,11 +15,13 @@ import cartoon25d as C25
 
 def test_activation_rules():
     assert C25.active(lambda k: {"ANIM_MODE": "cartoon25d"}.get(k, "")) is True
-    assert C25.active(lambda k: {"ANIM_MODE": "tvtoon"}.get(k, "")) is True
+    # (ANIM_MODE=tvtoon chooses the TV cartoon engine - then the 2.5D engine must step aside, see cartoon25d.active)
+    assert C25.active(lambda k: {"ANIM_MODE": "tvtoon"}.get(k, "")) is False
     assert C25.active(lambda k: {"ANIM_MODE": ""}.get(k, "")) is True
     assert C25.active(lambda k: {"ANIM_MODE": "tvtoon", "CARTOON_25D": "0"}.get(k, "")) is False
     assert C25.active(lambda k: {"ANIM_MODE": "cartoon"}.get(k, "")) is False
-    assert C25.active(lambda k: {"ANIM_MODE": "character"}.get(k, "")) is False
+    # (ANIM_MODE=character has no engine of its own any more - the painted 2.5D engine makes it)
+    assert C25.active(lambda k: {"ANIM_MODE": "character"}.get(k, "")) is True
 
 
 def test_weather_and_motion_detection():
@@ -79,7 +81,7 @@ def test_main_wires_rasta1_cleanly():
         "def purify_spoken_language(",
         "def character_dialect_pass(",
         "def production_blueprint_with_writer_loop(",
-        "Pure Story-Matched 2.5D Illustrated Horror active",
+        "Shot-by-Shot Painted 2.5D Engine active",          # (the engine's log line, renamed 28 Nov 2026)
         "Key story objects visible:",
         "prevented mid-line cut",
     ):
