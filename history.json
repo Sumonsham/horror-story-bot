@@ -8363,6 +8363,12 @@
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
    "checked": "2026-12-01T04:33+00:00"
+  },
+  "title_test": {
+   "result": "swapped",
+   "views_before": 1,
+   "at": "2026-12-01T10:33+00:00",
+   "thumb": false
   }
  },
  {
@@ -8494,7 +8500,17 @@
   "hook_style": "voice",
   "tagline": "নিশির ডাকে ভুলবে না যে সতী!",
   "district": "s24",
-  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-11-30-20.mp4"
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-11-30-20.mp4",
+  "stats": {
+   "likes": 1,
+   "comments": 2,
+   "views": 2,
+   "length_s": 873,
+   "yt_views": 0,
+   "yt_avg_s": 0,
+   "yt_avg_pct": 0,
+   "checked": "2026-12-01T10:33+00:00"
+  }
  },
  {
   "date": "2026-12-01T08:31+00:00",
@@ -8627,5 +8643,202 @@
   "diary": "লোকবিশ্বাস অনুযায়ী, সুন্দরবনের গভীর জলীয় হাওয়া ও নদীর ধারের শ্মশানভূমিতে অশরীরী আত্মাদের আনাগোনা থাকে এবং মাঝরাতের জনহীন বাসে অদ্ভুত শক্তির উপস্থিতি টের পাওয়া যায়।",
   "district": "s24",
   "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-01-14.mp4"
+ },
+ {
+  "date": "2026-12-01T14:31+00:00",
+  "lang": "bn",
+  "slot": "2026-12-01@20",
+  "pending_comments": [
+   {
+    "id": "2456091518523437",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1890946252247290"
+   },
+   {
+    "id": "1771540563950506",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1890946252247290",
+    "after": 1796207700.0
+   }
+  ],
+  "source": null,
+  "idea_used": null,
+  "trend_used": "A lonely highway rest stop in rural Bengal where a late-night truck driver picks up a passenger clutching a glowing antique manuscript, only to discover the man",
+  "len_arm": null,
+  "listener_score": 8.0,
+  "fresh": {
+   "opening": "a sound heard in the dark before anything is explained",
+   "telling": "a young reporter investigating, interviewing people",
+   "ghost": "a guardian spirit misunderstood as evil",
+   "twist": "the helper was the ghost all along",
+   "setting": "a monsoon village",
+   "fear": "a puzzle the hero must solve",
+   "shape": "investigation",
+   "details": [
+    "a heavy terracotta floor tile carved with a miniature fishnet pattern that stays bone-dry ",
+    "the hollow, resonant clink of a hollow bamboo internode rolling across a mud courtyard und",
+    "the sharp, medicinal scent of crushed neem-bark paste mixed with the heavy, damp rot of ri",
+    "the local belief that hanging an empty clay earthen pitcher upside down from the central b",
+    "the everyday habit of lining up freshly peeled water-chestnut shells in a neat crescent cu"
+   ]
+  },
+  "style_pick": {
+   "sample": "style_sample_1.mp3",
+   "why": "সাধারণ মিল (বৈচিত্র্যের জন্য)",
+   "also": null
+  },
+  "discovery_id": null,
+  "story_class": null,
+  "true_sources": null,
+  "crossover": null,
+  "opening": "question",
+  "category": "karna",
+  "question_post": null,
+  "title_b": "ইছামতির অভিশপ্ত খাতা ও কর্ণপিশাচিনী 👻 | পর্ব 1",
+  "theme": "a new Karna Pishachini case - its topic: A lonely highway rest stop in rural Bengal where a late-night truck driver picks up a passenger clutching a glowing antique manuscript, only to discover the man",
+  "format": "Bapi tells his uncle Nilkantha's case, with real dialogue between the characters",
+  "part": 1,
+  "continues": true,
+  "series_id": "2026-12-01T10:34+00:00",
+  "title": "কর্ণপিশাচিনী #5: ইছামতী নদীর ধারে কুয়াশার রহস্য | পর্ব ১ | পর্ব ১",
+  "festival": null,
+  "summary": "ইছামতী নদীর ধারের নির্জন ধাবায় ঘটে চলল একের পর এক লরিচালকের রহস্যজনক নিখোঁজ হওয়ার ঘটনা। বাপি ও পানুকাকুর মুখোমুখি হতে হয় এক ভয়ংকর অতীতে। নদীর জল কি ফিরিয়ে নেবে তাদেরও?",
+  "sequel_of": null,
+  "best_comment_id": null,
+  "special": "karna",
+  "viewer_story_id": null,
+  "classic_id": null,
+  "episode_summary": "",
+  "karna_origin": true,
+  "hidden": 0,
+  "mystery_answer": 0,
+  "facebook": "1890946252247290",
+  "youtube": "v0AIZSRXe6k",
+  "fb_reel": "2456091518523437",
+  "fb_story": "1149436391282086",
+  "fb_reel2": "1771540563950506",
+  "yt_short": "CAxUY27DM8Y",
+  "thumb_src": "user",
+  "timeline": {
+   "len": 1397,
+   "parts": [
+    [
+     0,
+     "⚡ ঝলক"
+    ],
+    [
+     11,
+     "শুরু"
+    ],
+    [
+     45,
+     "1"
+    ],
+    [
+     99,
+     "2"
+    ],
+    [
+     153,
+     "3"
+    ],
+    [
+     203,
+     "4"
+    ],
+    [
+     266,
+     "5"
+    ],
+    [
+     323,
+     "6"
+    ],
+    [
+     384,
+     "7"
+    ],
+    [
+     444,
+     "8"
+    ],
+    [
+     502,
+     "টেপ রেকর্ডারের রহস্য"
+    ],
+    [
+     561,
+     "প্রেতের দীর্ঘশ্বাস"
+    ],
+    [
+     621,
+     "বরফশীতল আঙুল"
+    ],
+    [
+     688,
+     "কলসির ঘূর্ণন ও বন্দিদশা"
+    ],
+    [
+     737,
+     "লোহার রড ও জানলার থাবা"
+    ],
+    [
+     799,
+     "নীলকণ্ঠের গোপন খাতা"
+    ],
+    [
+     848,
+     "পানুকাকুর অন্তর্ধান"
+    ],
+    [
+     906,
+     "জ্বলে ওঠা অক্ষর"
+    ],
+    [
+     955,
+     "17"
+    ],
+    [
+     1002,
+     "18"
+    ],
+    [
+     1051,
+     "19"
+    ],
+    [
+     1105,
+     "20"
+    ],
+    [
+     1155,
+     "21"
+    ],
+    [
+     1201,
+     "22"
+    ],
+    [
+     1260,
+     "23"
+    ],
+    [
+     1305,
+     "24"
+    ]
+   ]
+  },
+  "hook_style": "voice",
+  "diary": "লোকবিশ্বাস অনুযায়ী, নদীর বাঁকে বা নির্জন জনহীন ঘাটে বিশেষ সাধনা করলে মানুষ অলৌকিক শক্তির অধিকারী হতে পারে এবং অনেক সময় এই ধরনের স্থানকে কেন্দ্র করে অশরীরী আত্মার উপদ্রবের গল্প প্রচলিত থাকে।",
+  "tagline": "সেই রাতে নদীর ধারে কে ডেকেছিল?",
+  "district": "nadia",
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-01-20.mp4"
+ },
+ {
+  "date": "2026-12-01T14:33+00:00",
+  "lang": "bn",
+  "kind": "old_short",
+  "from_video": "Ma6_v4i-T9s",
+  "title": "কার্তিকের কুয়াশায় সেলাই করা দেয়াল 🕯️ 😱 #shorts",
+  "youtube": "kiW8oGxbass",
+  "facebook": null
  }
 ]
