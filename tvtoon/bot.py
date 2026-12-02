@@ -111,9 +111,21 @@ def part_spec(ep, si, lines, subs, line_wavs, dur, W, H, fps):
         pass
     beats = _setup_beats(base)
     from tvtoon import actions as AC                       # the story moves the characters, on the bot's line times
+    from tvtoon import director_ai as DA
+    sky = spec["location"] == "sky"                        # (2 Dec 2026) the scene is in the air (flight.py)
+    spec["sky"] = sky
+    ai = {}
+    try:                                                   # the AI scene director reads the part first
+        nm_ = {c["id"]: (c.get("name_bn") or CH.get(c["id"]).get("name_bn") or c["id"]) for c in spec["cast"]}
+        ai = DA.ask([(str(ln.get("speaker", "")), str(ln.get("text", ""))) for ln in lines[:len(subs)]], nm_,
+                    place=str((base.get("world") or {}).get("text") or base.get("place") or spec["location"]), sky=sky,
+                    cache_dir=os.environ.get("TVTOON_CACHE") or None)
+    except Exception:
+        ai = {}
     dr = AC.Director(spec["cast"], AC.name_map(ep.get("cast", {})),
                      fixed=[b["who"] for b in beats if b.get("sit") or b.get("ride")],
-                     still=base.get("location") == "boat" or (base.get("world", {}).get("kind") in ("palki", "hold")))
+                     still=base.get("location") == "boat" or (base.get("world", {}).get("kind") in ("palki", "hold")),
+                     sky=sky, ai=ai)
     dr.prepare(lines[:len(subs)], lambda ln_: (lambda a_: a_ if a_ in ids else None)(names.get(str(ln_.get("speaker", "")).lower())))
     changed = set()
     last = None
@@ -140,6 +152,7 @@ def part_spec(ep, si, lines, subs, line_wavs, dur, W, H, fps):
             if wav:
                 b["audio"] = wav
             items, g_, e_ = dr.line(ln, actor, to)
+            g_ = g_ or DA.talk_gesture(text, k)              # (2 Dec 2026) the hands that go with the words
             emo = emo or (None if is_ghost else e_)
             if emo:
                 b["emotion"] = emo

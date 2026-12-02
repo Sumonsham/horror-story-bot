@@ -338,8 +338,8 @@ def kids_cast(story, category="", use_library=True, build=True):
 INSIDE_WORDS = ("room", "house", "home", "kitchen", "hall", "court", "darbar", "durbar", "class", "hospital", "office",
                 "shop", "inside", "bed", "hut", "ঘর", "বাড়ি", "রান্নাঘর", "সভা", "দরবার", "घर", "कमरा", "दरबार", "सभा", "रसोई")
 OUT_PLACES = [  # a kids' place the horror words do not know -> the outdoor place that fits it
-    (("heaven", "swarga", "sky", "cloud", "kailash", "himalaya", "cave", "hill", "স্বর্গ", "আকাশ", "কৈলাস", "পাহাড়", "গুহা",
-      "स्वर्ग", "आकाश", "कैलाश", "पहाड़", "गुफा"), "mountain"),
+    (("kailash", "himalaya", "cave", "hill", "কৈলাস", "পাহাড়", "গুহা", "कैलाश", "पहाड़", "गुफा"), "mountain"),
+    (("heaven", "swarga", "sky", "cloud", "স্বর্গ", "আকাশ", "মেঘ", "स्वर्ग", "आकाश", "बादल"), "open sky among the clouds"),
     (("lanka", "লঙ্কা", "लंका", "fort", "কেল্লা", "किला"), "palace"),
     (("tree", "banyan", "garden", "farm", "orchard", "mango", "ashram", "vrindavan", "gokul", "mathura", "village", "meadow",
       "গাছ", "বাগান", "আশ্রম", "বৃন্দাবন", "গোকুল", "গ্রাম", "पेड़", "बाग", "आश्रम", "वृंदावन", "गोकुल", "गांव", "गाँव"),

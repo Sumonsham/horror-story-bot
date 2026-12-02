@@ -86,7 +86,10 @@ def prompt(place, setting="", props=(), hour=12.0, look="kids", location="", roo
     if room and inside:
         where = f"{where} (inside: a {room})" if where else f"inside a {room}"
     objs = ", ".join(str(p) for p in (props or []) if str(p).strip())[:220]
-    frame = ("interior seen straight on at eye level, the back wall facing us (no side walls in perspective), a flat "
+    sky = location == "sky"
+    frame = ("a vast open sky high above the earth, seen among the clouds at eye level, a soft sea of fluffy clouds "
+             "across the whole bottom third, NO ground, no road, no grass, no buildings standing on the ground" if sky else
+             "interior seen straight on at eye level, the back wall facing us (no side walls in perspective), a flat "
              "floor that begins at two thirds of the height and fills the whole bottom third, the middle of the floor "
              "empty and clear, furniture and the door only along the back wall"
              if inside else "wide panoramic landscape at eye level, flat open ground or path filling the whole bottom "
@@ -176,3 +179,88 @@ def ground_colour(img):
     band = a[int(a.shape[0] * 0.92):, :, :]
     c = band.reshape(-1, 3).mean(axis=0) / 255.0 if band.size else np.array([0.07, 0.07, 0.09])
     return float(c[0]), float(c[1]), float(c[2])
+
+
+# ------------------------------------------------------------------------------------- where the feet stand
+FLOOR_ASK = ("This is an empty background painting for a 2D cartoon. People will be drawn standing on its floor / "
+             "ground. Give, as fractions of the image HEIGHT (0 = top edge, 1 = bottom edge): floor_top = where the "
+             "walkable floor or ground begins (where it meets the back wall, the buildings or the horizon), and feet = "
+             "the line in the FRONT part of that floor where standing people's feet should touch so that they look "
+             "firmly grounded (not on a wall, not on furniture, not in the sky). has_floor = false when there is no "
+             "floor or ground at all (sky, clouds). Answer ONLY JSON: {\"floor_top\": x, \"feet\": y, \"has_floor\": true}")
+
+
+def floor_guess(img):
+    """(2 Dec 2026, owner: "Gopal paa matite thakche na, haoa te vasche") the floor line of a painting, measured:
+    the lowest band of the picture is its floor; going up from it, the first clear, lasting change of colour is
+    where the floor ends (the foot of the wall / the horizon). The feet stand a little into the floor from there.
+    Returns (feet fraction, floor_top fraction or None)."""
+    try:
+        import cv2
+        a = np.asarray(img.convert("RGB").resize((192, 108)), dtype=np.uint8)
+        lab = cv2.cvtColor(a, cv2.COLOR_RGB2LAB).astype(np.float32)
+    except Exception:
+        return 0.80, None
+    rows = lab.mean(axis=1)                                    # one mean colour per row
+    n = rows.shape[0]
+    ref = rows[int(n * 0.90):].mean(axis=0)
+    dist = np.linalg.norm(rows - ref, axis=1)
+    base = float(np.std(dist[int(n * 0.90):])) if n else 0.0
+    thr = max(16.0, 3.0 * base)
+    top = None
+    for y in range(int(n * 0.90), int(n * 0.40), -1):        # upward from the bottom band
+        if all(dist[y - k] > thr for k in range(3)):
+            top = (y + 1) / float(n)
+            break
+    if top is None:
+        return 0.80, None
+    return float(min(0.92, max(0.72, top + 0.45 * (1.0 - top)))), top
+
+
+def floor_line(img, path=None, log=print):
+    """the feet line of a painting (fraction of its height): the Gemini art director's reading of the painting when
+    a key is there (cached next to the picture), else / if it disagrees wildly, the measured guess. TVTOON_FLOOR=0
+    keeps the old fixed 80 %."""
+    import json
+    import os
+    if os.environ.get("TVTOON_FLOOR") == "0":
+        return 0.80
+    cache = (str(path) + ".floor.json") if path else None
+    if cache and os.path.exists(cache):
+        try:
+            return float(json.load(open(cache))["feet"])
+        except Exception:
+            pass
+    guess, top = floor_guess(img)
+    feet = guess
+    key = os.environ.get("GEMINI_API_KEY")
+    if key and os.environ.get("MOCK") != "1" and os.environ.get("TVTOON_FLOOR_AI") != "0":
+        try:
+            import base64
+            import io
+            import requests
+            buf = io.BytesIO()
+            img.convert("RGB").resize((768, int(768 * img.size[1] / max(1, img.size[0])))).save(buf, "JPEG", quality=85)
+            body = {"contents": [{"parts": [{"inline_data": {"mime_type": "image/jpeg",
+                                                             "data": base64.b64encode(buf.getvalue()).decode()}},
+                                            {"text": FLOOR_ASK}]}],
+                    "generationConfig": {"temperature": 0.1, "responseMimeType": "application/json"}}
+            for m in ("gemini-flash-lite-latest", "gemini-flash-latest"):
+                r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent",
+                                  headers={"x-goog-api-key": key}, json=body, timeout=60)
+                if r.status_code != 200:
+                    continue
+                js = json.loads(r.json()["candidates"][0]["content"]["parts"][0]["text"])
+                f = float(js.get("feet"))
+                if js.get("has_floor", True) and 0.6 <= f <= 0.97:
+                    feet = f
+                    log(f"    floor line (AI): {f:.2f} (measured {guess:.2f})")
+                break
+        except Exception:
+            pass
+    if cache:
+        try:
+            json.dump({"feet": feet, "measured": guess, "floor_top": top}, open(cache, "w"))
+        except Exception:
+            pass
+    return feet

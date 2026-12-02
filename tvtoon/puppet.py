@@ -1170,7 +1170,31 @@ HANDS = {   # finger lists: (angle deg from the hand axis, length factor, curl 0
     "point": [(-55, 0.5, 0.6), (0, 1.0, 0.0), (8, 0.55, 1.0), (14, 0.5, 1.0), (20, 0.45, 1.0)],
     "fist": [(-40, 0.48, 0.7), (-8, 0.5, 1.0), (0, 0.5, 1.0), (8, 0.5, 1.0), (16, 0.45, 1.0)],
     "flat": [(-25, 0.5, 0.0), (-3, 0.9, 0.0), (0, 0.95, 0.0), (3, 0.9, 0.0), (6, 0.75, 0.0)],
+    # (2 Dec 2026) the shapes the words need
+    "cup": [(-55, 0.6, 0.25), (-18, 0.85, 0.35), (-5, 0.92, 0.38), (8, 0.88, 0.38), (20, 0.7, 0.35)],
+    "pinch": [(-28, 0.55, 0.45), (-12, 0.72, 0.55), (0, 0.9, 0.12), (9, 0.85, 0.18), (18, 0.7, 0.22)],
+    "count1": [(-55, 0.5, 0.6), (0, 1.0, 0.0), (8, 0.55, 1.0), (14, 0.5, 1.0), (20, 0.45, 1.0)],
+    "count2": [(-55, 0.5, 0.6), (-7, 1.0, 0.0), (7, 1.0, 0.0), (14, 0.5, 1.0), (20, 0.45, 1.0)],
+    "count3": [(-55, 0.5, 0.6), (-11, 1.0, 0.0), (0, 1.0, 0.0), (11, 0.95, 0.0), (20, 0.45, 1.0)],
+    "claw": [(-58, 0.6, 0.5), (-22, 0.85, 0.55), (-7, 0.95, 0.55), (9, 0.9, 0.55), (24, 0.72, 0.5)],
+    "thumbs_up": [(-150, 0.8, 0.0), (-8, 0.5, 1.0), (0, 0.5, 1.0), (8, 0.5, 1.0), (16, 0.45, 1.0)],
+    "spread": [(-75, 0.62, 0.0), (-28, 0.85, 0.0), (-9, 0.95, 0.0), (11, 0.9, 0.0), (30, 0.72, 0.0)],
 }
+
+
+def fingers(shape):
+    """a hand shape -> its five (angle, length, curl). A shape is a name, or ("mix", a, b, w): between two shapes"""
+    if isinstance(shape, (tuple, list)) and len(shape) == 4 and shape[0] == "mix":
+        fa, fb, w = fingers(shape[1]), fingers(shape[2]), max(0.0, min(1.0, float(shape[3])))
+        return [tuple(x + (y - x) * w for x, y in zip(p, q)) for p, q in zip(fa, fb)]
+    return HANDS.get(shape, HANDS["relax"]) if isinstance(shape, str) else HANDS["relax"]
+
+
+def shape_name(shape):
+    """the main shape of a hand (for the details: knuckles on a fist ...)"""
+    if isinstance(shape, (tuple, list)) and len(shape) == 4 and shape[0] == "mix":
+        return shape[1] if float(shape[3]) < 0.5 else shape[2]
+    return shape if shape in HANDS else "relax"
 
 
 def hand_shape(ctx, P, shape, inner):
@@ -1181,21 +1205,33 @@ def hand_shape(ctx, P, shape, inner):
     fr = P["arm_r"] * 0.30
     ctx.new_path()
     G.ellipse(ctx, 0, palm_l * 0.55, pw, palm_l * 0.62)
-    for i, (a, ln, curl) in enumerate(HANDS[shape]):
+    for i, (a, ln, curl) in enumerate(fingers(shape)):
         base_x = inner * pw * 0.75 if i == 0 else (-pw * 0.62 + (i - 1) * pw * 0.41) * -inner
         base_y = palm_l * (0.45 if i == 0 else 0.95)
         ang = math.radians(a) * inner
         flen = L * 0.52 * ln * (1 - 0.55 * curl)
-        ex, ey = base_x - math.sin(ang) * flen, base_y + math.cos(ang) * flen
         ctx.new_sub_path()
         ctx.save()
         ctx.translate(base_x, base_y)
         ctx.rotate(ang)
-        G.capsule(ctx, flen, fr * (1.15 if i == 0 else 1.0), fr * 0.92)
+        if os.environ.get("TVTOON_FINGERS") == "0" or curl < 0.08:
+            G.capsule(ctx, flen, fr * (1.15 if i == 0 else 1.0), fr * 0.92)
+        else:                                             # (2 Dec 2026) a finger with a knuckle: it BENDS as it curls
+            p_ = flen * 0.56
+            G.capsule(ctx, p_ + fr * 0.4, fr * (1.15 if i == 0 else 1.0), fr * 0.96)
+            ctx.new_sub_path()
+            ctx.translate(0, p_)
+            ctx.rotate(-math.copysign(1.0, ang if ang else -inner) * 0.55 * curl)
+            G.capsule(ctx, flen - p_, fr * 0.96, fr * 0.9)
         ctx.restore()
 
 
-def hand_detail(ctx, P, shape, inner, skin, lw):
+def hand_detail(ctx, P, shape_, inner, skin, lw):
+    shape = shape_name(shape_)
+    _hand_detail(ctx, P, shape_, shape, inner, skin, lw)
+
+
+def _hand_detail(ctx, P, shape_, shape, inner, skin, lw):
     """what makes a cartoon hand read as a HAND (23 Nov 2026): a soft shade on the palm's outer edge, the lines
     between the fingers, the thumb's crease, knuckles on a fist, light nails on open fingertips"""
     L = P["hand"]
@@ -1209,7 +1245,7 @@ def hand_detail(ctx, P, shape, inner, skin, lw):
     ctx.fill()
     ctx.restore()
     geo = []
-    for i, (a, ln, curl) in enumerate(HANDS[shape]):
+    for i, (a, ln, curl) in enumerate(fingers(shape_)):
         bx = inner * pw * 0.75 if i == 0 else (-pw * 0.62 + (i - 1) * pw * 0.41) * -inner
         by = palm_l * (0.45 if i == 0 else 0.95)
         ang = math.radians(a) * inner

@@ -1086,6 +1086,8 @@ def _register_interiors():
     NAMES_BN["boat"] = "নদীতে নৌকা"
     from tvtoon import outdoors as OD
     OD.register(LOCATIONS, NAMES_BN)                # market, temple, mountain, seaside, school
+    from tvtoon import flight as FL
+    FL.register(LOCATIONS, NAMES_BN)                # the sky (2 Dec 2026: Hanuman flies to the sun)
 
 
 _register_interiors()

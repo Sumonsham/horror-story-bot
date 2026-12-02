@@ -128,11 +128,16 @@ ORDERS = [
     ("stand", ["stand up", "get up", "উঠে দাঁড়াও", "ওঠো", "উঠে পড়ো", "खड़े हो जाओ", "उठो"]),
 ]
 MOVES = {"run_away", "chase", "leave", "enter", "run", "fly", "approach", "walk", "stand", "sit", "hide", "step_back", "grab"}
-ACTS = {"dance": "dance", "jump": "jump", "fall": "fall", "bow": "bow", "nod": "nod", "shake": "shake"}
+ACTS = {"dance": "dance", "jump": "jump", "fall": "fall", "bow": "bow", "nod": "nod", "shake": "shake",
+        "takeoff": "takeoff", "land": "land", "cruise": "cruise"}        # (2 Dec 2026: flight.py)
 GESTURE = {"namaste": "namaste", "wave": "wave", "point_up": "point_up", "point": "point", "clap": "clap",
            "laugh": "belly_laugh", "cry": None, "scared": "scared", "angry": "hips", "surprised": "raise_hand",
            "think": "think", "shrug": "shrug", "bless": "raise_hand", "give": "explain", "eat": "think", "proud": "hips",
-           "bow": "namaste", "grab": "reach", "cover": "cover_mouth", "hold": "hold_lamp"}
+           "bow": "namaste", "grab": "reach", "cover": "cover_mouth", "hold": "hold_lamp",
+           # (2 Dec 2026) the hands the AI scene director can ask for (director_ai.py)
+           "hand_chest": "hand_chest", "offer": "offer", "stop": "stop", "chop": "chop", "count": "count",
+           "beckon": "beckon", "head_scratch": "head_scratch", "thumbs_up": "thumbs_up", "arms_crossed": "arms_crossed",
+           "reach": "reach", "pinch": "pinch_explain", "spread_arms": "spread_arms"}
 EMOTION = {"laugh": "laughing", "cry": "crying", "scared": "scared", "angry": "angry", "surprised": "surprised",
            "dance": "happy", "jump": "happy", "clap": "happy", "fall": "surprised", "hide": "scared", "run_away": "scared", "step_back": "scared",
            "proud": "happy"}
@@ -194,7 +199,7 @@ class Director:
     """one scene (or one part of the bot's video): where everyone is, who sits, who has gone; turns the story's
     words into beats"""
 
-    def __init__(self, cast_spec, names, fixed=(), still=False):
+    def __init__(self, cast_spec, names, fixed=(), still=False, sky=False, ai=None):
         for c in cast_spec:                                 # (an earlier director moved its entrance off screen)
             if "home_x" in c:
                 c["x"] = c["home_x"]
@@ -210,6 +215,9 @@ class Director:
             if len(nm) >= 2 and actor in self.x:
                 self.names.append((re.compile(B + re.escape(nm.lower()) + r"(?![a-z])", re.I), actor))
         self.log = []
+        self.sky = bool(sky)             # (2 Dec 2026) the scene is in the air: walking is flying
+        self.ai = ai or {}               # the AI scene director's acts: line index -> {actor: [acts]}
+        self.k = -1
 
     # -------------------------------------------------------------- helpers
     def animal(self, a):
@@ -242,6 +250,8 @@ class Director:
     # -------------------------------------------------------------- the moves
     def _walk(self, a, x1, gait="walk"):
         x1 = max(-1300.0, min(4500.0, x1))
+        if self.sky and not self.animal(a):
+            gait = "fly"                                    # nobody walks on the air
         self.x[a] = x1
         self.moved.add(a)
         return {"who": a, "walk_to": round(x1), "gait": gait}
@@ -459,6 +469,9 @@ class Director:
         """the beats a story line asks for: [(when, beat)], plus (gesture, emotion) for the speaker's say beat.
         speaker = the actor who speaks the line (None: narration)"""
         plan = self.plan_of(ln, speaker, to)
+        self.k += 1
+        self._flight(plan, ln, speaker)
+        self._merge_ai(plan, speaker)
         self._dir = None
         out, gest, emo = [], None, None
         chase_target = plan.pop("_chase", None)
@@ -476,9 +489,9 @@ class Director:
                         moved = True
                         out += bs
                         self.log.append(f"{a}: {x}")
-                elif x in ACTS and a not in self.fixed and not (x in ("jump", "dance", "fall") and (a in self.sitting or self.still)):
+                elif x in ACTS and a not in self.fixed and not (x in ("jump", "dance", "fall", "takeoff", "cruise") and (a in self.sitting or self.still)):
                     k = ACTS[x] if not (self.animal(a) and x == "bow") else "nod"
-                    out.append(("during" if k in ("nod", "shake") else "before", {"who": a, "act": k}))
+                    out.append(("during" if k in ("nod", "shake", "cruise") else "before", {"who": a, "act": k}))
                     self.log.append(f"{a}: {x}")
                 if x == "turn_away" and a not in self.fixed:   # 29 Nov 2026: the back view
                     out.append(("during", {"who": a, "turn_away": 2.6}))
@@ -509,6 +522,65 @@ class Director:
             if speaker in self.gone:                     # it speaks: it comes back into the picture first
                 out = self._move(speaker, "enter") + out
         return out, gest, emo
+
+
+FLY_SWALLOWS = {"jump", "fly", "run", "walk", "approach", "enter", "leave", "run_away", "chase", "fall"}
+
+
+def _director_flight(self, plan, ln, speaker):
+    """(2 Dec 2026) what the line says about the air: take-off, landing, flying along (flight.py)"""
+    try:
+        from tvtoon import flight as FL
+    except Exception:
+        return
+    if not FL.ON:
+        return
+    if self.sky:                                           # in the air nobody jumps, sits, falls or dances on a floor
+        for a in [k for k in plan if not k.startswith("_")]:
+            plan[a] = [x for x in plan[a] if x not in ("jump", "sit", "stand", "fall", "dance", "hide")]
+    text = " ".join(str(ln.get(f, "") or "") for f in ("text", "en"))
+    note = ln.get("action") or ""
+    if isinstance(note, (list, tuple)):
+        note = ", ".join(str(x) for x in note)
+    src = text if not speaker else str(note)               # speech is not narration (the writer's note still counts)
+    kind = FL.flight_cue(src, sky=self.sky)
+    if not kind:
+        return
+    who = [a for a in plan if not a.startswith("_")] or self.who_in(src)[:1]
+    if not who and len([a for a in self.x if a not in self.gone]) == 1:
+        who = [a for a in self.x if a not in self.gone]
+    for a in who:
+        if a not in self.x or self.animal(a) and not self.bird(a):
+            continue
+        acts = [x for x in plan.get(a, []) if x not in FLY_SWALLOWS]
+        plan[a] = [kind] + acts
+
+
+def _director_merge_ai(self, plan, speaker):
+    """the AI scene director's reading of this line: what it adds that the word lists did not find"""
+    for a, acts in (self.ai.get(self.k) or {}).items():
+        if a not in self.x:
+            continue
+        have = plan.setdefault(a, [])
+        moved = any(x in MOVES or x in ("takeoff", "land", "cruise") for x in have)
+        for x in acts:
+            if x in have:
+                continue
+            if (x in MOVES or x in ("takeoff", "land", "cruise")) and moved:
+                continue
+            if self.sky and x in ("jump", "sit", "stand", "fall", "dance", "hide", "walk", "enter", "leave"):
+                continue
+            if x in ("takeoff", "cruise") and self.sky != (x == "cruise"):
+                x = "cruise" if self.sky else "takeoff"
+            if x in MOVES or x in ("takeoff", "land", "cruise"):
+                moved = True
+            have.append(x)
+            self.log.append(f"{a}: {x} (AI director)")
+        have.sort(key=lambda x: 0 if x in MOVES else 1)
+
+
+Director._flight = _director_flight
+Director._merge_ai = _director_merge_ai
 
 
 def name_map(cast, extra=None):
@@ -547,6 +619,8 @@ def timed(items, st, du):
         else:
             at = st + max(0.3, du)
         b["at"] = round(at + delay, 3)
+        if b.get("act") == "cruise" and "sec" not in b:      # flying along lasts the whole line
+            b["sec"] = round(max(2.4, du - 0.2), 2)
         b["background"] = True
         b["from_story"] = True
         out.append(b)

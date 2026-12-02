@@ -142,7 +142,10 @@ class Scene:
                     # down against the people as the camera moves; a room's perspective side walls are cut off (people
                     # walked across them), the back wall continues instead
                     _bh = 1800
-                    self._bg_y0 = float(BG.GROUND) - 0.80 * _bh
+                    # (2 Dec 2026) the feet line is READ from each painting (paintbg.floor_line), not assumed at 80 %
+                    _feet = 0.80 if loc == "sky" else _PB.floor_line(_src, self._bg_image_path)
+                    _bh = int(max(1800, (BG.GROUND + 480) / max(0.5, _feet)))    # (the top always covers the sky)
+                    self._bg_y0 = float(BG.GROUND) - _feet * _bh
                     if loc in ("ghar",) or (spec.get("world") or {}).get("kind") in ("hall", "bedroom", "kitchen", "office",
                                                                                   "hospital", "studio", "flat", "shed"):
                         _w0 = _src.width
@@ -181,6 +184,9 @@ class Scene:
         a type ("establish", "wide", "full", "medium", "close", "ecu", "ots", "two", "reaction", "track") or a dict."""
         t = float(self.spec.get("t_start", 0.5))
         prev = (t, t)
+        self.sky = bool(self.spec.get("sky")) or self.spec.get("location") == "sky"
+        for pf_ in self.perf.values():                         # (2 Dec 2026) in the sky everyone is in the air
+            pf_.sky = self.sky and not pf_.pp.spec.get("animal")
         auto = []                      # (t0, t1, shot) chosen by the story rules
         n_line = 0
         to_end = []
@@ -347,9 +353,10 @@ class Scene:
                 auto.append((t0 + 1.25, t0 + 2.6, {"type": "wide", "who": who}))   # then: the whole horror
             elif "act" in b:                                   # a body action from the story (jump, dance, nod, bow...)
                 t1 = t0 + float(b.get("sec", {"jump": 0.65, "dance": 2.9, "nod": 0.9, "shake": 0.9, "bow": 1.4,
-                                               "fall": 1.6}.get(b["act"], 1.0)))
+                                               "fall": 1.6, "takeoff": 1.8, "land": 1.6, "cruise": 3.5}.get(b["act"], 1.0)))
                 pf.acts.append((t0, t1, b["act"]))
-                shot = {"type": "full" if b["act"] in ("jump", "dance", "fall", "bow") else "medium"}
+                shot = {"type": "full" if b["act"] in ("jump", "dance", "fall", "bow") else
+                        "wide" if b["act"] in ("takeoff", "land", "cruise") else "medium"}
             elif "turn_away" in b:                             # turns his back on the others for a while
                 t1 = t0 + float(b["turn_away"])
                 pf.backs.append((t0, t1))
@@ -575,7 +582,7 @@ class Scene:
         standing one, so the 'ground' is moved so that the head is framed where it really is"""
         hh = getattr(self.perf[cid], "hip_h", None)
         if hh is None:
-            return self.gy(cid)
+            return self.gy(cid) - getattr(self.perf[cid], "air_base", 0.0)   # (hovering in the sky: frame him there)
         return self.gy(cid) - (hh - self.puppets[cid].P["leg"] * self.cscale(cid))
 
     def height(self, cid):
@@ -812,6 +819,14 @@ class Scene:
             PP.SCENE_LIGHT = None
         cam = self.camera(t)
         cx, cy, z = cam
+        sky_fx = None
+        if getattr(self, "sky", False):                        # (2 Dec 2026) the clouds stream past a flight
+            from tvtoon import flight as FL
+            if not hasattr(self, "_skyfx"):
+                self._skyfx = FL.SkyFX(horror=self.look() == "horror")
+            sky_fx = (FL, FL.stream_offset(list(self.perf.values()), t), FL.cruising(list(self.perf.values()), t))
+            if self.world is not None and hasattr(self.world, "sky_off"):
+                self.world.sky_off = sky_fx[1]
         m = cairo.Matrix()
         m.translate(self.W / 2, self.H / 2)
         m.scale(z, z)
@@ -866,6 +881,11 @@ class Scene:
             ctx.fill()
             ctx.set_source_surface(bg, 0, 0)
             ctx.paint()
+        if sky_fx:
+            ctx.save()
+            self._skyfx.draw_back(ctx, self.W, self.H, cam, t, sky_fx[1], self.world.hour(t) if self.world else 12.0)
+            ctx.restore()
+            ctx.set_matrix(m)
         sun = self.world.sun_dx(t) if self.world is not None else 0.0
         items = [(self.depth[c], 1, i, c) for i, c in enumerate(self.order)]
         sh_ = self.shot_at(t)
@@ -937,6 +957,12 @@ class Scene:
                 if not v.open_ride() or v.kind in ("auto", "toto"):
                     continue                                   # drawn with the vehicle (in it / in its windows)
             self._draw_person(ctx, cid, t, sun, st=st, x=x)
+        if sky_fx:
+            ctx.save()
+            self._skyfx.draw_front(ctx, self.W, self.H, cam, t, sky_fx[1], sky_fx[2],
+                                   self.world.hour(t) if self.world else 12.0)
+            ctx.restore()
+            ctx.set_matrix(m)
         if self.world is not None:
             self.world.draw_front(ctx, self.W, self.H, cam, t)
         for t0_, t1_, who_ in self.transforms:                 # the screen at the moment of the change
@@ -1069,11 +1095,24 @@ class Scene:
                 BG.mora(ctx, pr["x"], gy, pr["h"], pr["w"])
             if cid in props and props[cid]["type"] == "side_seat" and st.get("side", {}).get("mode") == "sit":
                 self._side_seat(ctx, cid, x, gy, sc_, st["side"]["d"])
-            if not ghost and shadow:
-                self._shadow(ctx, x, pf.pp.P["H"] * sc_, gy, sun)
+            fy_ = st.get("float_y", 0.0)
+            h_full = pf.pp.P["H"] * sc_
+            in_sky = getattr(self, "sky", False)
+            if not ghost and shadow and not in_sky:            # (2 Dec 2026) the shadow shrinks away under a flyer
+                k_sh = max(0.0, 1.0 - fy_ / (0.9 * h_full)) if fy_ > 0.02 * h_full else 1.0
+                if k_sh > 0.02:
+                    self._shadow(ctx, x, h_full * (0.55 + 0.45 * k_sh), gy, sun, alpha=0.16 * k_sh)
+            if in_sky and st.get("air_mode") == "hover" and not ghost:
+                from tvtoon import flight as FL
+                FL.cloud_seat(ctx, x, gy - fy_, h_full * 0.5, t, self.world.hour(t) if self.world else 12.0,
+                              self.look() == "horror")
             ctx.save()
-            if st.get("float_y"):                              # a ghost floating, a child jumping
+            if st.get("float_y"):                              # a ghost floating, a child jumping, a flight
                 ctx.translate(0, -st.get("float_y", 0.0))
+            if st.get("fly_tilt"):                             # the body laid forward into the flight
+                ctx.translate(x, gy - h_full * 0.5)
+                ctx.rotate(st["fly_tilt"])
+                ctx.translate(-x, -(gy - h_full * 0.5))
             q = st.get("squash", 0.0)
             if q:                                              # squash and stretch from the feet, volume kept
                 ctx.translate(x, gy)
@@ -1180,14 +1219,14 @@ class Scene:
         ctx.fill()
         ctx.restore()
 
-    def _shadow(self, ctx, x, h, gy=None, sun=0.0):
+    def _shadow(self, ctx, x, h, gy=None, sun=0.0, alpha=0.16):
         gy = BG.GROUND if gy is None else gy
         ctx.save()
         ctx.translate(x + sun * h * 0.25, gy)                  # the shadow leans away from the low sun
         ctx.scale(1 + sun * 0.8, 0.16)
         ctx.arc(0, 0, h * 0.2, 0, 2 * math.pi)
         ctx.restore()
-        ctx.set_source_rgba(0, 0, 0, 0.16)
+        ctx.set_source_rgba(0, 0, 0, alpha)
         ctx.fill()
 
     # -------------------------------------------------------------- foley (owner, 24 Nov 2026: sound = picture)
@@ -1203,6 +1242,8 @@ class Scene:
                                                                                               "owl", "peacock", "bhutu"):
                 continue                                       # (a ghost floats; a bird flies or hops lightly)
             for t0, t1, xa, xb, gait in pf.moves:
+                if gait == "fly":                              # (no footsteps in the air)
+                    continue
                 step = 0.31 if gait == "run" else 0.52
                 t = t0 + step * 0.5
                 k = 0

@@ -2,6 +2,7 @@
 sit, speak, emotion, gesture, look-at) plus automatic layers (blink, eye darts, breathing, weight shift, head motion,
 hair and cloth springs, talk beats, listener reactions). No frame-by-frame animation is needed."""
 import math
+import os
 import random
 import zlib
 
@@ -35,7 +36,20 @@ GESTURES = {
     "reach": {"a": (64, 78, 82, "open")},
     "cover_mouth": {"a": ("ik", 0.02, -0.24, -172, "open"), "over": True},
     "arms_crossed": {"a": ("ik", -0.42, 0.40, -150, "fist"), "b": ("ik", -0.42, 0.40, -150, "fist"), "over": True},
+    # (2 Dec 2026, owner: "haat vaaj hoi, angul movement hoi") the conversation hands: the elbow really bends, the
+    # fingers make the shape the words need
+    "hand_chest": {"a": ("ik", -0.16, 0.34, -165, "flat")},                 # "I / me": the hand on one's own chest
+    "offer": {"a": (42, 64, 50, "cup")},                                    # an open palm to the listener
+    "stop": {"a": (64, 150, 178, "open")},                                  # a raised palm: stop!
+    "chop": {"a": (30, 96, 96, "flat"), "osc": ("a", "farm", 14, 2.1)},     # the hand chops the air on the words
+    "count": {"a": (34, 128, 140, "count2")},                               # counting on the fingers
+    "beckon": {"a": (40, 98, 122, "open"), "osc": ("a", "hand", 28, 1.7)},  # come here
+    "head_scratch": {"a": ("ik", 0.62, -0.80, -160, "claw"), "over": True},  # puzzled: scratching the head (not the face)
+    "thumbs_up": {"a": (40, 118, 128, "thumbs_up")},
+    "pinch_explain": {"a": (26, 86, 104, "pinch")},
+    "spread_arms": {"a": (92, 104, 110, "spread"), "b": (92, 104, 110, "spread")},
 }
+TALK_CYCLE = ["explain", "pinch_explain", "rest", "explain_both", "chop", "offer", "rest", "explain"]
 
 
 def gesture_weight(since, until, t_in=0.42, t_out=0.3):
@@ -179,6 +193,8 @@ class Perf:
     def side_want(self, t, scene, x, tgt, mv, ride):
         """the facing (+1 / -1) when the TRUE SIDE VIEW is wanted (walking, riding, sitting sideways, talking face to
         face, looking back), else None"""
+        if mv and mv[4] == "fly":
+            return None                                     # (a flight is drawn in the 3/4 view, laid forward)
         if mv:
             return 1.0 if mv[3] > mv[2] else -1.0
         if ride:
@@ -299,6 +315,7 @@ class Perf:
             lv = float(loud[min(len(loud) - 1, max(0, i))]) if len(loud) else 0.0
             rot["head"] += D(3.2) * (lv - 0.5) * math.sin(2 * math.pi * (t - t0) * 0.9) + D(2.0) * lv
             fc["jaw"] = 0.25 * lv if v not in ("X", "MBP") else 0.0
+            self._lv = lv
         # ---- reactions of a listener
         other = scene.current_speaker(t)
         if not speaking and other and other != self.cid:
@@ -349,7 +366,10 @@ class Perf:
         gname = g[2] if g else None
         if gname is None and sp:
             u = (t - sp[0])
-            gname = "explain" if (int(u / 2.4) % 2 == 0) else "rest"
+            if os.environ.get("TVTOON_TALK_HANDS") == "0":
+                gname = "explain" if (int(u / 2.4) % 2 == 0) else "rest"
+            else:                                          # (2 Dec 2026) the talking hands vary like a person's do
+                gname = TALK_CYCLE[(int(u / 2.4) + len(self.cid) + int(sp[0] * 3)) % len(TALK_CYCLE)]
             if sp[5] in ("surprised", "scared"):
                 gname = "scared" if sp[5] == "scared" else "raise_hand"
             if sp[5] == "laughing":
@@ -381,8 +401,11 @@ class Perf:
                 st["face"]["look"] = (0.9 * dirx, -0.4 if gname == "point_up" else 0.0)
                 st["turn"] = st["head_turn"] = max(-0.8, min(0.8, st["turn"] * 0.4 + 0.45 * dirx * max(0.0, min(1.0, w))))
             st["front_arms"] = {k for k in ga if k in ("a", "b")}
-        # ---- walking / running
-        if mv:
+        # ---- walking / running (flying: flight.py draws the flight pose, not steps)
+        if mv and mv[4] == "fly":
+            st["face_dir"] = 1.0 if mv[3] > mv[2] else -1.0
+            root_dx = 0.0
+        elif mv:
             self._walk(st, t, mv, P)
             root_dx = 0.0
         # ---- riding a vehicle: seated on its seat, facing the way it goes, hands on the handlebar
@@ -435,6 +458,12 @@ class Perf:
         elif any(b0 <= t < b1 for b0, b1 in self.backs):
             st["back"] = True                                      # the back view (no face, the back of the costume)
         self._acts(st, t, P)
+        self._fingers(st, t, sp)
+        try:                                                       # (2 Dec 2026) the air: hover, take-off, flight, landing
+            from tvtoon import flight as FL
+            FL.apply(self, st, t, P, scene)
+        except Exception:
+            pass
         gh = self.pp.spec.get("ghost")
         if gh:                                                     # a ghost floats and drifts up and down
             sc_ = getattr(self, "scale", 1.0)
@@ -486,6 +515,19 @@ class Perf:
                 st["squash"] = st.get("squash", 0.0) - 0.12 * w
                 rot["spine"] = rot.get("spine", 0.0) - D(16) * w
                 st["face"]["wide"] = 1.0
+
+    def _fingers(self, st, t, sp):
+        """(2 Dec 2026) the fingers are never frozen: a relaxed hand breathes a little (the fingers curl and open
+        slowly), an open hand that talks closes towards a pinch on the loud syllables and opens again"""
+        if os.environ.get("TVTOON_FINGERS") == "0":
+            return
+        for s_, ph in (("a", 0.0), ("b", 1.7)):
+            shp = st["hands"].get(s_, "relax")
+            if shp == "relax":
+                st["hands"][s_] = ("mix", "relax", "open", 0.18 + 0.14 * math.sin(2 * math.pi * t / 3.3 + ph + len(self.cid)))
+            elif shp == "open" and sp:
+                lv = getattr(self, "_lv", 0.0)
+                st["hands"][s_] = ("mix", "open", "pinch", max(0.0, min(0.75, lv * 0.9 - 0.1)))
 
     def _side(self, st, t, scene, x, d, mv, ride, emo, P):
         """the TRUE SIDE VIEW state (drawn by profile.py)"""

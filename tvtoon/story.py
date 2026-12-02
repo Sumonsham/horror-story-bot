@@ -202,6 +202,12 @@ def room_kind(text):
 
 def place_of(text, outdoor_guess=True):
     t = (text or "").lower()
+    try:                                                    # (2 Dec 2026) the SKY is a place of its own (flight.py)
+        from tvtoon import flight as _FL
+        if _FL.is_sky(t):
+            return "sky"
+    except Exception:
+        pass
     if any(w in t for w in PALKI) and not any(w in t for w in ("inside", "interior", "cramped", "ভেতর")) and \
             any(w in t for w in BOAT):
         return "boat"                                       # the palanquin standing on the boat's deck
