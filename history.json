@@ -5338,7 +5338,7 @@
    "yt_views": 3,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-11-28T10:34+00:00"
+   "checked": "2026-12-02T04:32+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -6570,14 +6570,15 @@
   "district": "nadia",
   "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-11-24-20.mp4",
   "stats": {
-   "likes": 1,
+   "likes": 2,
    "comments": 2,
-   "views": 8,
+   "views": 21,
    "length_s": 1023,
-   "yt_views": 6,
+   "yt_views": 15,
    "yt_avg_s": 23,
    "yt_avg_pct": 2.3,
-   "checked": "2026-11-28T10:34+00:00"
+   "yt_drop_at": 6,
+   "checked": "2026-12-02T04:32+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -6601,7 +6602,7 @@
    "yt_views": 3,
    "yt_avg_s": 16,
    "yt_avg_pct": 36.1,
-   "checked": "2026-11-28T10:34+00:00"
+   "checked": "2026-12-02T04:32+00:00"
   }
  },
  {
@@ -7633,12 +7634,12 @@
   "stats": {
    "likes": 2,
    "comments": 2,
-   "views": 5,
+   "views": 1,
    "length_s": 1190,
-   "yt_views": 0,
-   "yt_avg_s": 0,
-   "yt_avg_pct": 0,
-   "checked": "2026-11-28T10:34+00:00"
+   "yt_views": 5,
+   "yt_avg_s": 88,
+   "yt_avg_pct": 7.5,
+   "checked": "2026-12-02T04:32+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -8507,6 +8508,12 @@
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
    "checked": "2026-12-01T10:33+00:00"
+  },
+  "title_test": {
+   "result": "swapped",
+   "views_before": 1,
+   "at": "2026-12-02T04:33+00:00",
+   "thumb": true
   }
  },
  {
@@ -8639,7 +8646,17 @@
   "district_week": "s24",
   "diary": "লোকবিশ্বাস অনুযায়ী, সুন্দরবনের গভীর জলীয় হাওয়া ও নদীর ধারের শ্মশানভূমিতে অশরীরী আত্মাদের আনাগোনা থাকে এবং মাঝরাতের জনহীন বাসে অদ্ভুত শক্তির উপস্থিতি টের পাওয়া যায়।",
   "district": "s24",
-  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-01-14.mp4"
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-01-14.mp4",
+  "stats": {
+   "likes": 1,
+   "comments": 2,
+   "views": 17,
+   "length_s": 1086,
+   "yt_views": 0,
+   "yt_avg_s": 0,
+   "yt_avg_pct": 0,
+   "checked": "2026-12-02T04:32+00:00"
+  }
  },
  {
   "date": "2026-12-01T14:31+00:00",
@@ -8833,5 +8850,156 @@
   "title": "কার্তিকের কুয়াশায় সেলাই করা দেয়াল 🕯️ 😱 #shorts",
   "youtube": "kiW8oGxbass",
   "facebook": null
+ },
+ {
+  "date": "2026-12-02T08:31+00:00",
+  "lang": "bn",
+  "slot": "2026-12-02@14",
+  "pending_comments": [
+   {
+    "id": "2801404520274762",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1600448888775641"
+   },
+   {
+    "id": "29711071781820396",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1600448888775641",
+    "after": 1796272500.0
+   }
+  ],
+  "source": null,
+  "idea_used": null,
+  "trend_used": "Two cousins exploring an abandoned colonial-era graveyard in Kolkata realize one of them never actually stepped out of the taxi.",
+  "len_arm": null,
+  "listener_score": 6.0,
+  "fresh": {
+   "opening": "the narrator meeting a stranger on a journey",
+   "telling": "an elderly relative telling the family on a stormy night",
+   "ghost": "a spirit that imitates the voices of the living",
+   "twist": "the ghost was protecting them",
+   "setting": "a winter fog town",
+   "fear": "a race against time",
+   "shape": "frame",
+   "details": [
+    "a heavy nickel-plated bicycle bell with a cracked dome that rings once by itself whenever ",
+    "the dry, crackling sound of old wool shawls being violently shaken out inside an empty sec",
+    "the sharp, medicinal smell of camphorated oil mixed with the stale, metallic tang of chill",
+    "the local belief that leaving an unlit clay oil lamp on the outside step during a winter d",
+    "an everyday town habit of stuffing rolled-up strips of old woolen blankets into the bottom"
+   ]
+  },
+  "style_pick": {
+   "sample": "style_sample_2.mp3",
+   "why": "first, person, story",
+   "also": null
+  },
+  "discovery_id": "202612020100-x",
+  "story_class": "fiction",
+  "true_sources": null,
+  "crossover": null,
+  "opening": "question",
+  "category": "sotti",
+  "question_post": null,
+  "title_b": "বিশুপুরের কুয়াশায় হারিয়ে যাওয়া রাত ❄️",
+  "theme": "Two cousins exploring an abandoned colonial-era graveyard in Kolkata realize one of them never actually stepped out of the taxi.",
+  "format": "an elderly relative telling the family on a stormy night",
+  "part": 0,
+  "continues": false,
+  "series_id": null,
+  "title": "শীতের কুয়াশায় বিষুপুরের প্রেত | Bishnupur Winter Fog Horror Story 🕯️🩸",
+  "festival": null,
+  "summary": "শীতের কনকনে ঠান্ডায় বিশুপুরের পোড়ো বাড়ির সামনে আটকে পড়া দুই বন্ধুর গাড়িতে কে বারবার কড়া নাড়ছিল? এক মর্মান্তিক রাতের ভয়ানক সত্য জানতে দেখুন সম্পূর্ণ গল্প।",
+  "sequel_of": null,
+  "best_comment_id": null,
+  "special": "",
+  "viewer_story_id": null,
+  "classic_id": null,
+  "episode_summary": null,
+  "karna_origin": null,
+  "hidden": 3,
+  "mystery_answer": 0,
+  "facebook": "1600448888775641",
+  "youtube": "XRF07jhzM_4",
+  "fb_reel": "2801404520274762",
+  "fb_story": "2603715160107501",
+  "fb_reel2": "29711071781820396",
+  "yt_short": "5WUtwIQvpus",
+  "thumb_src": "bot",
+  "timeline": {
+   "len": 1193,
+   "parts": [
+    [
+     0,
+     "⚡ ঝলক"
+    ],
+    [
+     12,
+     "শুরু"
+    ],
+    [
+     39,
+     "শীতের কুয়াশায় বিষুপুর"
+    ],
+    [
+     123,
+     "কুয়াশাচ্ছন্ন বিশুপুর হাইওয়ে"
+    ],
+    [
+     195,
+     "এস্টেটের প্রাচীন লোহার গেট"
+    ],
+    [
+     276,
+     "দোতলার রহস্যময় শব্দ"
+    ],
+    [
+     354,
+     "বারান্দার সবুজ আগুন"
+    ],
+    [
+     433,
+     "দ্বৈত স্বরের বিভ্রম"
+    ],
+    [
+     495,
+     "মাফলার ঢাকা মুখ"
+    ],
+    [
+     555,
+     "কেয়ারটেকারের আত্মহত্যার ছায়া"
+    ],
+    [
+     621,
+     "ছাদের ওপর রহস্যময় পদশব্দ"
+    ],
+    [
+     692,
+     "কুয়াশার মাঝে অচেনা মুখ"
+    ],
+    [
+     758,
+     "মায়ের চেনা গলা"
+    ],
+    [
+     818,
+     "কলকাতার পুরোনো বৈঠকখানা"
+    ],
+    [
+     883,
+     "অমিষের আসল পরিচয়"
+    ],
+    [
+     960,
+     "দরজায় কড়া নাড়া বিপদ"
+    ],
+    [
+     1033,
+     "কুয়াশায় মোড়া শেষ রাত"
+    ]
+   ]
+  },
+  "hook_style": "voice",
+  "diary": "লোকবিশ্বাস অনুযায়ী, বাংলার গ্রামাঞ্চলের পোড়ো বাড়ি বা জমিদারবাড়ির চারপাশের ঘন কুয়াশায় মাঝেমধ্যে অশরীরী বা অতৃপ্ত আত্মার উপস্থিতি অনুভূত হয়, যা বহু প্রাচীন লোককথায় জায়গা পেয়েছে।",
+  "district": "kolkata",
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-02-14.mp4"
  }
 ]
