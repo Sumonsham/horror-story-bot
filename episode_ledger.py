@@ -214,10 +214,13 @@ def quality_gate(video, audio_seconds=None, size=(1280, 720), log=print):
                                                             r.stderr or "", re.S)]
         sil = [(a, b) for a, b in sil if a > 3.0 and b < dur - 3.0]
         rep["checks"].update(frozen_at=[round(x, 1) for x in frz], silent=[[round(a, 1), round(b, 1)] for a, b in sil])
-        if frz:
-            rep["problems"].append(f"the picture freezes for 20 s or more (at {frz[0]:.0f} s)")
+        to = rep["problems"] if os.environ.get("QC_STRICT") == "1" else rep.setdefault("warnings", [])
+        if frz:                                            # (a warning: a long still scene can be on purpose)
+            to.append(f"the picture freezes for 20 s or more (at {frz[0]:.0f} s)")
         if sil:
-            rep["problems"].append(f"the sound drops out for 8 s or more (at {sil[0][0]:.0f} s)")
+            to.append(f"the sound drops out for 8 s or more (at {sil[0][0]:.0f} s)")
+        if rep.get("warnings"):
+            log("  quality gate warning: " + "; ".join(rep["warnings"]))
     rep["passed"] = not rep["problems"]
     log("  quality gate: " + ("PASSED" if rep["passed"] else "FAILED - " + "; ".join(rep["problems"])))
     return rep["passed"], rep

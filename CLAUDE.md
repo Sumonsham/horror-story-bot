@@ -112,6 +112,10 @@ Ground rules (details in the skill and `engine2/RIG_PIPELINE.md`):
   lines, a dip to dark into a frightening close-up. Switches C25D_DEPTH, C25D_FOG3D, C25D_RAYS, C25D_SHADOW,
   C25D_SOUNDFX, C25D_FEAR, C25D_DIP (=0 off). QC gate (episode_ledger) also checks the frame rate, a frozen picture
   >= 20 s and a sound drop-out >= 8 s (QC_DEEP=0 = only the old checks).
-- The owner asked (2 Dec 2026) for new lines in HIS OWN voice at the start / end (his own Telegram clips, OpenVoice
-  tone conversion). His later brief of the same day makes voice generation read-only, so this is NOT built until he
-  confirms.
+- The owner's own voice (owner, 2 Dec 2026, confirmed "Haa, banan"): `owner_clone.py` (same file in both repos). The
+  opening line and the goodbye are spoken by the normal voice system as before, then ONLY those lines get the owner's
+  tone colour (OpenVoice V2 converter, MIT, CPU; model from the official HF page, cached ~/.cache/sks_openvoice; his
+  voice print from HIS OWN Telegram clips only, never stored in the repo). Off until repo variable OWNER_CLONE=1;
+  horror mode `clone_test` sends him before/after samples on Telegram (nothing posted). Any failure = the bot's own
+  voice. Policy: YouTube lists cloning one's own voice for voice-overs as minor (the bot already sets
+  containsSyntheticMedia); Meta asks a label for realistic AI voices - a video that used it says so in the description.

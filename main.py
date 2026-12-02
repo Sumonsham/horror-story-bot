@@ -6440,6 +6440,11 @@ def make_scene_audio(lines, voices, lang, idx, sounds, mood, out_wav, ambience=N
                 os.replace(tp_, p)
             except Exception as e_:
                 log("    narrator speed not changed:", str(e_)[:80])
+        if ln.get("owner_voice_line"):                # (2 Dec 2026) the opening / the goodbye in YOUR voice
+            try:
+                owner_voice_line(p)
+            except Exception as e_:
+                log("    your voice skipped:", str(e_)[:80])
         a = read_wav(p)
         try:                                          # Strict repeat guard: NEVER cut mid-sentence!
             from tvtoon import voicecheck as _VC
@@ -12736,6 +12741,79 @@ def owner_intro_wav():
     return out
 
 
+def owner_clip_paths(most=6):
+    """(2 Dec 2026) the audio of YOUR own clips (fetched from Telegram into the run's folder) - for your voice print"""
+    st = _jload(os.path.join(OWNER_DIR, "state.json"), {})
+    st = st if isinstance(st, dict) else {}
+    out = []
+    for name in _owner_clips(st)[-most:]:
+        p = os.path.join(OWNER_DIR, name)
+        if not os.path.exists(p):
+            q = os.path.join(WORK, "ov_" + name)
+            if os.path.exists(q) or _tg_file(env("TELEGRAM_BOT_TOKEN"), (st.get("files") or {}).get(name, ""), q):
+                p = q
+            else:
+                continue
+        out.append(p)
+    return out
+
+
+OWNER_CLIPS = []
+OWNER_CLONE_USED = []           # the lines of this video that were given your voice (the description says so)
+
+
+def owner_voice_line(path):
+    """(2 Dec 2026, owner: the opening and the goodbye in MY voice) the line at `path` gets your voice (owner_clone)"""
+    import owner_clone as OC
+    if not OC.on():
+        return False
+    if not OWNER_CLIPS:
+        OWNER_CLIPS.extend(owner_clip_paths())
+    ok = OC.convert_file(path, OWNER_CLIPS, SR, log=log)
+    if ok:
+        OWNER_CLONE_USED.append(os.path.basename(path))
+    return ok
+
+
+def clone_test_run():
+    """mode = clone_test: two sample lines in YOUR voice, sent to you on Telegram before and after (nothing posted)"""
+    os.environ["OWNER_CLONE"] = "1"
+    os.makedirs(WORK, exist_ok=True)
+    tok, chat = env("TELEGRAM_BOT_TOKEN"), env("TELEGRAM_CHAT_ID")
+    lines = ["নমস্কার, আমি আপনাদের গল্পের বন্ধু। আজকের গল্পটা শুরু হচ্ছে এক কুয়াশা ঢাকা রাতে... আলো নিভিয়ে শুনুন।",
+             "আজকের গল্প এখানেই শেষ। সাবধানে থাকবেন, আবার দেখা হবে নতুন গল্পে।"]
+    clips = owner_clip_paths()
+    log(f"CLONE TEST: {len(clips)} of your clips")
+    if not clips:
+        _tg_text("🎙️ আপনার গলার কোনো clip পাওয়া গেল না - আগে Telegram-এ ২-২০ সেকেন্ডের ২-৩টা voice message পাঠান।")
+        return
+    OWNER_CLIPS[:] = clips
+    for k, tx in enumerate(lines):
+        p = os.path.join(WORK, f"clone_test_{k}.wav")
+        if not extras.tts_gemini(tx, GEMINI_VOICE_FOR_TEST, "Character: the storyteller. Emotion: calm, warm. " +
+                                 extras.PRONOUNCE["bn"], LANGS["bn"]["name"], p, SR):
+            _tg_text("🎙️ পরীক্ষার লাইনটা বলানো গেল না (Gemini-র গলা এখন পাওয়া যাচ্ছে না)। পরে আবার চালান।")
+            return
+        before = p.replace(".wav", "_bot.mp3")
+        run(["ffmpeg", "-y", "-loglevel", "error", "-i", p, "-b:a", "96k", before])
+        ok = owner_voice_line(p)
+        after = p.replace(".wav", "_you.mp3")
+        run(["ffmpeg", "-y", "-loglevel", "error", "-i", p, "-b:a", "96k", after])
+        for f_, cap in ((before, f"পরীক্ষা {k + 1}: বটের নিজের গলা"),
+                        (after, f"পরীক্ষা {k + 1}: আপনার গলায়" if ok else f"পরীক্ষা {k + 1}: আপনার গলায় করা গেল না")):
+            try:
+                with open(f_, "rb") as fh:
+                    requests.post(f"https://api.telegram.org/bot{tok}/sendAudio", data={"chat_id": chat, "caption": cap},
+                                  files={"audio": (os.path.basename(f_), fh)}, timeout=120)
+            except Exception as e:
+                log("  test audio not sent:", str(e)[:100])
+    _tg_text("🎙️ শুনে দেখুন। ঠিক লাগলে GitHub-এ repo variable OWNER_CLONE = 1 করে দিন (বা আমাকে বলুন) - তখন থেকে প্রতিটা "
+             "ভিডিওর শুরুর আর শেষের লাইন আপনার গলায় হবে।")
+
+
+GEMINI_VOICE_FOR_TEST = "Charon"
+
+
 def _owner_clips(st):
     """V8 privacy: your clips are NOT kept in the public repo - only their Telegram ids (st['files']); the audio
     is fetched from Telegram when a video needs it. Older clips already in the folder still count."""
@@ -15270,6 +15348,8 @@ def main():
         return hybrid_test_run()
     if env("MODE") == "rig_test":
         return rig_test_run()
+    if env("MODE") == "clone_test":                  # (2 Dec 2026) two sample lines in YOUR voice to your Telegram
+        return clone_test_run()
     if env("MODE") == "pose_art":
         return pose_art_run()
     if env("MODE") == "engine_audit":                # engine 2 MVP: audit snapshot (nothing made, nothing posted)
@@ -15865,7 +15945,7 @@ def main():
             log(f"  this story's own opening: {door_} | goodbye: {bye_}")
         except Exception as e:
             log("  story's own opening / goodbye skipped:", str(e)[:100])
-    title_line = {"speaker": "narrator", "emotion": "eerie", "text": tline}
+    title_line = {"speaker": "narrator", "emotion": "eerie", "text": tline, "owner_voice_line": True}
     sv_, sv_pos = (None, None)
     try:                                              # 30 Nov 2026: YOUR words about THIS story (Telegram)
         story_voice_inbox()
@@ -15990,6 +16070,8 @@ def main():
             parts[-1]["lines"][0]["pre_audio"] = sv_      # (before 'what comes next')
         elif rest:
             rest[0]["pre_audio"] = sv_
+    if rest:
+        rest[-1]["owner_voice_line"] = True           # (2 Dec 2026) the goodbye in YOUR voice (OWNER_CLONE=1)
     parts.append({"image": last_img, "lines": rest, "sounds": ["wind"], "mood": "creepy", "voices": voices})
 
     try:
@@ -16084,6 +16166,9 @@ def main():
     prev_link = ""
     # never 'everything is fictional' under a 'based on true events' story - the two would contradict each other
     ai_note = (L.get("ai_true") or L["ai_note"]) if story.get("true_label") else L["ai_note"]
+    if OWNER_CLONE_USED:                             # (2 Dec 2026) honest: Meta asks a label for a realistic AI voice
+        ai_note += " " + {"bn": "🎙️ শুরু ও শেষের কথা নির্মাতার নিজের গলা থেকে, তাঁর অনুমতিতে, AI-এর সাহায্যে তৈরি।",
+                          "hi": "🎙️ शुरुआत और अंत की बातें निर्माता की अपनी आवाज़ से, उनकी अनुमति से, AI की मदद से बनी हैं।"}.get(lang, "")
     if part >= 2:                                     # part 2: the link to part 1 right at the top
         p1 = next((h for h in reversed(history) if h.get("series_id") and h.get("series_id") == series_id
                    and int(h.get("part") or 0) == part - 1), None)

@@ -141,6 +141,21 @@ jobs:
           key: clips-${{ github.run_id }}
           restore-keys: clips-
 
+      - name: Install the owner's own-voice converter (only when switched on, or for mode clone_test)
+        if: vars.OWNER_CLONE == '1' || github.event.inputs.mode == 'clone_test'
+        run: |
+          pip install -q torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q librosa soundfile
+          pip install -q --no-deps git+https://github.com/myshell-ai/OpenVoice.git
+
+      - name: Cache the owner's voice model (OpenVoice V2 converter)
+        if: vars.OWNER_CLONE == '1' || github.event.inputs.mode == 'clone_test'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/sks_openvoice
+          key: openvoice-v2-${{ github.run_id }}
+          restore-keys: openvoice-v2-
+
       - name: Cache the free depth model (MiDaS small, for the 2.5D parallax)
         uses: actions/cache@v4
         with:
@@ -232,6 +247,7 @@ jobs:
           CONTINUITY: ${{ vars.CONTINUITY }}
           PLAIN_ORDERS: ${{ vars.PLAIN_ORDERS }}
           TVTOON_INSPECT: ${{ vars.TVTOON_INSPECT }}
+          OWNER_CLONE: ${{ vars.OWNER_CLONE }}             # 1 = the opening + the goodbye in the owner's own voice
           HOUSE: ${{ vars.HOUSE }}
           PRODUCER: ${{ vars.PRODUCER }}
           PITCH_ROOM: ${{ vars.PITCH_ROOM }}
