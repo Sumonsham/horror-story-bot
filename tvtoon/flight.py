@@ -327,9 +327,10 @@ class SkyFX:
         s = H / 1080.0
         ctx.save()
         ctx.identity_matrix()
-        for u, v, r, sd in self.front:                         # big soft wisps passing close to the lens
+        near_a = 0.55 * max(0.0, min(1.0, (1.45 - cam[2] / s) / 0.45))   # (only in the wide shots, never over a face)
+        for u, v, r, sd in self.front if near_a > 0.02 else []:          # big soft wisps passing close to the lens
             x, y = self._xy(W, H, cam, 1.6, u, v, off, span)
-            puff(ctx, x, y, r * s * cam[2] ** 0.35, top, under, 0.55, sd)
+            puff(ctx, x, y, r * s * cam[2] ** 0.35, top, under, near_a, sd)
         if flying:                                             # speed lines streak the other way
             d = 1.0 if sum(flying) >= 0 else -1.0
             rnd = random.Random(int(t * 12))
