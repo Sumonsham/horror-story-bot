@@ -1457,7 +1457,7 @@
    "yt_views": 3,
    "yt_avg_s": 29,
    "yt_avg_pct": 1.2,
-   "checked": "2026-11-29T10:34+00:00"
+   "checked": "2026-12-02T10:34+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -1587,7 +1587,7 @@
    "yt_views": 6,
    "yt_avg_s": 45,
    "yt_avg_pct": 4.6,
-   "checked": "2026-11-29T04:33+00:00"
+   "checked": "2026-12-02T10:34+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -1631,7 +1631,7 @@
    "yt_views": 1,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-11-29T04:33+00:00"
+   "checked": "2026-12-02T10:34+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -1678,7 +1678,7 @@
    "yt_views": 1,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-11-29T04:33+00:00"
+   "checked": "2026-12-02T10:34+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -1724,7 +1724,7 @@
    "yt_views": 7,
    "yt_avg_s": 99,
    "yt_avg_pct": 8.8,
-   "checked": "2026-11-29T10:34+00:00"
+   "checked": "2026-12-02T10:34+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -1868,7 +1868,7 @@
    "yt_views": 13,
    "yt_avg_s": 57,
    "yt_avg_pct": 6.2,
-   "checked": "2026-11-29T10:34+00:00"
+   "checked": "2026-12-02T10:34+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -2451,7 +2451,7 @@
    "yt_views": 2,
    "yt_avg_s": 34,
    "yt_avg_pct": 2.1,
-   "checked": "2026-11-29T10:34+00:00"
+   "checked": "2026-12-02T10:34+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -2637,7 +2637,7 @@
    "yt_views": 4,
    "yt_avg_s": 13,
    "yt_avg_pct": 0.7,
-   "checked": "2026-11-29T10:34+00:00"
+   "checked": "2026-12-02T10:34+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -2796,7 +2796,7 @@
    "yt_views": 1,
    "yt_avg_s": 418,
    "yt_avg_pct": 39.7,
-   "checked": "2026-11-29T10:34+00:00"
+   "checked": "2026-12-02T10:34+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -3354,7 +3354,7 @@
    "yt_views": 1,
    "yt_avg_s": 30,
    "yt_avg_pct": 0.3,
-   "checked": "2026-11-29T04:33+00:00"
+   "checked": "2026-12-02T10:34+00:00"
   }
  },
  {
@@ -3372,7 +3372,7 @@
    "yt_views": 17,
    "yt_avg_s": 25,
    "yt_avg_pct": 106.1,
-   "checked": "2026-11-29T04:33+00:00"
+   "checked": "2026-12-02T10:34+00:00"
   }
  },
  {
@@ -3556,7 +3556,7 @@
    "yt_views": 3,
    "yt_avg_s": 23,
    "yt_avg_pct": 1.8,
-   "checked": "2026-11-29T10:34+00:00"
+   "checked": "2026-12-02T10:34+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -3728,7 +3728,7 @@
    "yt_views": 1,
    "yt_avg_s": 190,
    "yt_avg_pct": 15.4,
-   "checked": "2026-11-29T10:34+00:00"
+   "checked": "2026-12-02T10:34+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -3752,7 +3752,7 @@
    "yt_views": 5,
    "yt_avg_s": 4,
    "yt_avg_pct": 22.5,
-   "checked": "2026-11-29T10:34+00:00"
+   "checked": "2026-12-02T10:34+00:00"
   }
  },
  {
@@ -3916,7 +3916,7 @@
    "yt_views": 2,
    "yt_avg_s": 318,
    "yt_avg_pct": 29.8,
-   "checked": "2026-11-29T10:34+00:00"
+   "checked": "2026-12-02T10:34+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -4401,11 +4401,11 @@
    "comments": 2,
    "views": 157,
    "length_s": 1901,
-   "yt_views": 156,
+   "yt_views": 157,
    "yt_avg_s": 177,
    "yt_avg_pct": 9.3,
    "yt_drop_at": 3,
-   "checked": "2026-11-29T04:33+00:00"
+   "checked": "2026-12-02T10:34+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -4612,7 +4612,7 @@
    "yt_views": 11,
    "yt_avg_s": 45,
    "yt_avg_pct": 4.2,
-   "checked": "2026-11-29T10:34+00:00"
+   "checked": "2026-12-02T10:34+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -4761,7 +4761,7 @@
    "yt_views": 1,
    "yt_avg_s": 29,
    "yt_avg_pct": 3.4,
-   "checked": "2026-11-29T10:34+00:00"
+   "checked": "2026-12-02T10:34+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -5477,7 +5477,7 @@
    "yt_views": 1,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-11-29T04:33+00:00"
+   "checked": "2026-12-02T10:34+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -5632,7 +5632,7 @@
    "yt_views": 1,
    "yt_avg_s": 29,
    "yt_avg_pct": 2.3,
-   "checked": "2026-11-29T10:34+00:00"
+   "checked": "2026-12-02T10:34+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -6742,12 +6742,13 @@
   "stats": {
    "likes": 1,
    "comments": 2,
-   "views": 36,
+   "views": 175,
    "length_s": 903,
-   "yt_views": 0,
-   "yt_avg_s": 0,
-   "yt_avg_pct": 0,
-   "checked": "2026-11-29T04:33+00:00"
+   "yt_views": 112,
+   "yt_avg_s": 127,
+   "yt_avg_pct": 14.1,
+   "yt_drop_at": 5,
+   "checked": "2026-12-02T10:34+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -7786,12 +7787,12 @@
   "stats": {
    "likes": 1,
    "comments": 2,
-   "views": 4,
+   "views": 5,
    "length_s": 1054,
-   "yt_views": 0,
-   "yt_avg_s": 0,
-   "yt_avg_pct": 0,
-   "checked": "2026-11-29T04:33+00:00"
+   "yt_views": 4,
+   "yt_avg_s": 234,
+   "yt_avg_pct": 22.3,
+   "checked": "2026-12-02T10:34+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -7932,12 +7933,12 @@
   "stats": {
    "likes": 1,
    "comments": 2,
-   "views": 8,
+   "views": 6,
    "length_s": 1231,
-   "yt_views": 0,
-   "yt_avg_s": 0,
-   "yt_avg_pct": 0,
-   "checked": "2026-11-29T10:34+00:00"
+   "yt_views": 8,
+   "yt_avg_s": 251,
+   "yt_avg_pct": 20.4,
+   "checked": "2026-12-02T10:34+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -8520,13 +8521,7 @@
   "date": "2026-12-01T08:31+00:00",
   "lang": "bn",
   "slot": "2026-12-01@14",
-  "pending_comments": [
-   {
-    "id": "2206990439933798",
-    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1160899156634833",
-    "after": 1796186100.0
-   }
-  ],
+  "pending_comments": [],
   "source": null,
   "idea_used": null,
   "trend_used": "A last-trip midnight bus in rural Bengal breaks down near an abandoned cremation ground where the passengers realize the ticket conductor has no reflection.",
@@ -8656,6 +8651,10 @@
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
    "checked": "2026-12-02T04:32+00:00"
+  },
+  "title_test": {
+   "result": "kept",
+   "views": 17
   }
  },
  {
@@ -8840,7 +8839,17 @@
   "diary": "লোকবিশ্বাস অনুযায়ী, নদীর বাঁকে বা নির্জন জনহীন ঘাটে বিশেষ সাধনা করলে মানুষ অলৌকিক শক্তির অধিকারী হতে পারে এবং অনেক সময় এই ধরনের স্থানকে কেন্দ্র করে অশরীরী আত্মার উপদ্রবের গল্প প্রচলিত থাকে।",
   "tagline": "সেই রাতে নদীর ধারে কে ডেকেছিল?",
   "district": "nadia",
-  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-01-20.mp4"
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-01-20.mp4",
+  "stats": {
+   "likes": 1,
+   "comments": 2,
+   "views": 0,
+   "length_s": 1397,
+   "yt_views": 0,
+   "yt_avg_s": 0,
+   "yt_avg_pct": 0,
+   "checked": "2026-12-02T10:34+00:00"
+  }
  },
  {
   "date": "2026-12-01T14:33+00:00",
@@ -8849,17 +8858,22 @@
   "from_video": "Ma6_v4i-T9s",
   "title": "কার্তিকের কুয়াশায় সেলাই করা দেয়াল 🕯️ 😱 #shorts",
   "youtube": "kiW8oGxbass",
-  "facebook": null
+  "facebook": null,
+  "stats": {
+   "likes": 0,
+   "comments": 0,
+   "views": 1,
+   "yt_views": 0,
+   "yt_avg_s": 0,
+   "yt_avg_pct": 0,
+   "checked": "2026-12-02T10:34+00:00"
+  }
  },
  {
   "date": "2026-12-02T08:31+00:00",
   "lang": "bn",
   "slot": "2026-12-02@14",
   "pending_comments": [
-   {
-    "id": "2801404520274762",
-    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1600448888775641"
-   },
    {
     "id": "29711071781820396",
     "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1600448888775641",
@@ -9001,5 +9015,145 @@
   "diary": "লোকবিশ্বাস অনুযায়ী, বাংলার গ্রামাঞ্চলের পোড়ো বাড়ি বা জমিদারবাড়ির চারপাশের ঘন কুয়াশায় মাঝেমধ্যে অশরীরী বা অতৃপ্ত আত্মার উপস্থিতি অনুভূত হয়, যা বহু প্রাচীন লোককথায় জায়গা পেয়েছে।",
   "district": "kolkata",
   "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-02-14.mp4"
+ },
+ {
+  "date": "2026-12-02T14:31+00:00",
+  "lang": "bn",
+  "slot": "2026-12-02@20",
+  "pending_comments": [
+   {
+    "id": "2090525301593868",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1676682500920115"
+   },
+   {
+    "id": "4666156320287911",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1676682500920115",
+    "after": 1796294100.0
+   }
+  ],
+  "source": null,
+  "idea_used": null,
+  "trend_used": "A stranded night bus breaks down near a dark banyan tree in rural Bengal, where the passengers slowly realize the local ticket collector has no reflection.",
+  "len_arm": null,
+  "listener_score": 6.0,
+  "fresh": {
+   "opening": "the narrator meeting a stranger on a journey",
+   "telling": "a doctor / teacher / postman telling his strangest case",
+   "ghost": "a spirit that imitates the voices of the living",
+   "twist": "the ghost was protecting them",
+   "setting": "a winter fog town",
+   "fear": "a race against time",
+   "shape": "witness",
+   "details": [
+    "a rusted tin tea-strainer dangling by a snapped copper wire from the rusted hand-pump spou",
+    "the dry, crackling sound of dried mustard stalks snapping under bare feet in the midnight ",
+    "the sour, biting smell of damp jute-sack fibers mixed with the oily tang of cold kerosene ",
+    "the local belief that hiding a broken pocket-watch inside a hollow bamboo fence post misgu",
+    "an everyday town habit of draping damp hand-knitted woolen mufflers over the spikes of bou"
+   ]
+  },
+  "style_pick": {
+   "sample": "style_sample_3.mp3",
+   "why": "night",
+   "also": null
+  },
+  "discovery_id": null,
+  "story_class": null,
+  "true_sources": null,
+  "crossover": null,
+  "opening": "question",
+  "category": "tantrik",
+  "question_post": null,
+  "title_b": "কুয়াশার মধ্যে শেষ বাস 🚍 রহস্যময় ভৌতিক কাহিনী 👻",
+  "theme": "A stranded night bus breaks down near a dark banyan tree in rural Bengal, where the passengers slowly realize the local ticket collector has no reflection.",
+  "format": "Taranath Tantrik telling his own true experience to Kishori, in first person",
+  "part": 0,
+  "continues": false,
+  "series_id": null,
+  "title": "তারানাথ তান্ত্রিক #5: কুয়াশার কন্ডাক্টর | 🚌 ভৌতিক গল্প 💀 🕯️",
+  "festival": null,
+  "summary": "উনিশশো আটচল্লিশ সালের এক কুয়াশায় ঢাকা রাতে বিকল হয়ে যায় চৌদ্দ নম্বরের বাস। কিন্তু সেই বাসের কন্ডাক্টর নরেন তো তিন দিন আগেই মারা গিয়েছিল! তবে সে কার টিকিট কাটছিল?",
+  "sequel_of": null,
+  "best_comment_id": null,
+  "special": "taranath",
+  "viewer_story_id": null,
+  "classic_id": null,
+  "episode_summary": null,
+  "karna_origin": null,
+  "hidden": 3,
+  "mystery_answer": 0,
+  "facebook": "1676682500920115",
+  "youtube": "cxGd1oGWVSE",
+  "fb_reel": "2090525301593868",
+  "fb_story": "1322678643332256",
+  "fb_reel2": "4666156320287911",
+  "yt_short": "zyh9N7QQwW0",
+  "thumb_src": "bot",
+  "timeline": {
+   "len": 868,
+   "parts": [
+    [
+     0,
+     "⚡ ঝলক"
+    ],
+    [
+     7,
+     "শুরু"
+    ],
+    [
+     29,
+     "কুয়াশার কন্ডাক্টর"
+    ],
+    [
+     100,
+     "2"
+    ],
+    [
+     168,
+     "3"
+    ],
+    [
+     220,
+     "4"
+    ],
+    [
+     276,
+     "5"
+    ],
+    [
+     362,
+     "6"
+    ],
+    [
+     414,
+     "7"
+    ],
+    [
+     477,
+     "8"
+    ],
+    [
+     544,
+     "ড্রাইভারের কেবিন এবং আয়না"
+    ],
+    [
+     598,
+     "যাত্রীদের আতঙ্ক ও স্বীকারোক্তি"
+    ],
+    [
+     660,
+     "ভোরের আলো ও ভাঙা কুয়াশা"
+    ],
+    [
+     724,
+     "শেষ টিকিটের হিসেব"
+    ]
+   ]
+  },
+  "hook_style": "voice",
+  "diary": "লোকবিশ্বাস অনুযায়ী, বাংলার গ্রামীণ জনপদে শীতের ঘন কুয়াশায় বা নির্জন রাতে অলৌকিক সত্তা বা অতৃপ্ত আত্মাদের যাতায়াত বা বাস করার নানা প্রচলিত ধারণা রয়েছে। অনেক সময় গ্রামীণ লোককথায় আকস্মিক মৃত ব্যক্তিদের স্মৃতি বা তাদের চেনা কাজকর্মে ফিরে আসার অবয়ব নিয়ে গল্প শোনা যায়।",
+  "tagline": "কুয়াশায় ঢাকা পথে নরেন কার টিকিট কাটছিল?",
+  "district": "kolkata",
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-02-20.mp4"
  }
 ]
