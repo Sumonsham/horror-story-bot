@@ -5657,5 +5657,626 @@
    "missing_fields": [],
    "complete": false
   }
+ },
+ "dcb181c13870": {
+  "name": "Nibaran-babu",
+  "look": "A 65-year-old Bengali man with grey thinning hair, wearing a white dhoti, dark grey woolen shawl, spectacles perched on his nose, tired stressed face.",
+  "design": {
+   "skin": [
+    110,
+    150,
+    196
+   ],
+   "skin_dark": [
+    80,
+    112,
+    150
+   ],
+   "hair": [
+    150,
+    154,
+    160
+   ],
+   "hair_style": "short",
+   "beard": [
+    215,
+    218,
+    222
+   ],
+   "moustache": null,
+   "shirt": [
+    210,
+    214,
+    218
+   ],
+   "shirt_dark": [
+    170,
+    175,
+    180
+   ],
+   "lower": [
+    228,
+    230,
+    232
+   ],
+   "shawl": [
+    130,
+    132,
+    136
+   ],
+   "feet": [
+    40,
+    48,
+    60
+   ],
+   "height": 1.0,
+   "build": 1.05,
+   "glasses": [
+    30,
+    30,
+    34
+   ],
+   "dhoti": true
+  },
+  "evidence": [
+   "পুরুষ, বৃদ্ধ",
+   "hair: short",
+   "hair colour: grey",
+   "glasses",
+   "dhoti",
+   "shawl",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "grey thinning hair",
+    "wearing a white dhoti",
+    "dark grey woolen shawl",
+    "spectacles perched on his nose",
+    "tired stressed face"
+   ],
+   "not_drawn": [],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": true
+  }
+ },
+ "5e9e2c7bfa21": {
+  "name": "Subhash Bose",
+  "look": "A 26-year-old man in a navy blue padded winter jacket, dark trousers, short black hair, carrying a torch light with a sharp pale face of anxiety.",
+  "design": {
+   "skin": [
+    196,
+    206,
+    214
+   ],
+   "skin_dark": [
+    152,
+    160,
+    166
+   ],
+   "hair": [
+    22,
+    22,
+    26
+   ],
+   "hair_style": "short",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    60,
+    120,
+    160
+   ],
+   "shirt_dark": [
+    44,
+    90,
+    120
+   ],
+   "lower": [
+    90,
+    90,
+    96
+   ],
+   "shawl": null,
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 0.97,
+   "build": 0.92,
+   "carry": "torch"
+  },
+  "evidence": [
+   "পুরুষ, তরুণ",
+   "skin: 'pale'",
+   "hair colour: black",
+   "trousers",
+   "carries a torch",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "dark trousers",
+    "short black hair",
+    "carrying a torch light",
+    "a sharp pale face of anxiety"
+   ],
+   "not_drawn": [],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": true
+  }
+ },
+ "96ba6fbb559d": {
+  "name": "Arpan Roy",
+  "look": "A 27-year-old promoter's son wearing a brown leather jacket, stylish hair, carrying leather bags and legal papers, hiding deep panic behind a nervous smile.",
+  "design": {
+   "skin": [
+    104,
+    142,
+    186
+   ],
+   "skin_dark": [
+    74,
+    104,
+    142
+   ],
+   "hair": [
+    20,
+    20,
+    24
+   ],
+   "hair_style": "short",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    40,
+    70,
+    110
+   ],
+   "shirt_dark": [
+    31,
+    54,
+    85
+   ],
+   "lower": [
+    70,
+    60,
+    52
+   ],
+   "shawl": null,
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 0.97,
+   "build": 0.92
+  },
+  "evidence": [
+   "পুরুষ, তরুণ",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "stylish hair",
+    "carrying leather bags"
+   ],
+   "not_drawn": [
+    "A 27-year-old promoter's son wearing a brown leather jacket",
+    "legal papers"
+   ],
+   "not_appearance": [
+    "hiding deep panic behind a nervous smile"
+   ],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "dc3b27f4ed27": {
+  "name": "Tiyasa Sen",
+  "look": "A 24-year-old woman with long black ponytailed hair, wearing a maroon cardigan, carrying sound recording equipment and headphones around her neck.",
+  "design": {
+   "skin": [
+    110,
+    150,
+    196
+   ],
+   "skin_dark": [
+    80,
+    112,
+    150
+   ],
+   "hair": [
+    22,
+    22,
+    26
+   ],
+   "hair_style": "bun",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    40,
+    30,
+    110
+   ],
+   "shirt_dark": [
+    31,
+    23,
+    85
+   ],
+   "lower": [
+    40,
+    30,
+    110
+   ],
+   "shawl": [
+    70,
+    120,
+    190
+   ],
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 0.94,
+   "build": 0.9,
+   "sari": true
+  },
+  "evidence": [
+   "মহিলা, তরুণ",
+   "hair colour: black",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "long black ponytailed hair"
+   ],
+   "not_drawn": [
+    "wearing a maroon cardigan",
+    "carrying sound recording equipment",
+    "headphones around her neck"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "bb62e9420a1e": {
+  "name": "Raghunath",
+  "look": "A decaying, grey spectral figure trapped in wet concrete pillar, rotting flesh on stretched long arms, hollow glowing blue eyes, wearing torn worker clothes, day laborer from jute mill number thirteen brick kiln, two long ash-gray decaying human hands with rotting skin",
+  "design": {
+   "skin": [
+    196,
+    206,
+    214
+   ],
+   "skin_dark": [
+    156,
+    164,
+    171
+   ],
+   "hair": [
+    22,
+    22,
+    26
+   ],
+   "hair_style": "short",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    130,
+    132,
+    136
+   ],
+   "shirt_dark": [
+    101,
+    102,
+    106
+   ],
+   "lower": [
+    130,
+    132,
+    136
+   ],
+   "shawl": null,
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 1.0,
+   "build": 1.0,
+   "ghost": true,
+   "alpha": 0.78,
+   "float": 16.0,
+   "ink": [
+    60,
+    40,
+    50
+   ],
+   "glow_eyes": [
+    210,
+    240,
+    250
+   ],
+   "pale": true,
+   "mist": true
+  },
+  "evidence": [
+   "পুরুষ, প্রাপ্তবয়স্ক",
+   "ghost: see-through, floating, glowing eyes",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "grey spectral figure trapped in wet concrete pillar",
+    "hollow glowing blue eyes",
+    "wearing torn worker clothes",
+    "rotting skin"
+   ],
+   "not_drawn": [
+    "rotting flesh on stretched long arms",
+    "day laborer from jute mill number thirteen brick kiln",
+    "two long ash-gray decaying human hands"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "c5e34def1727": {
+  "name": "Mohona",
+  "look": "ENGLISH: A young female radio jockey with tired yet calm eyes, wearing a professional formal kurta, sitting at the studio desk with her hands near the microphone, Sitting leaning over the studio table on Saptami night, tired eyes but a calm voice, Adjusting her collar with her right hand while slightly lowering the master volume, Drawing a small circle on the console glass with her left hand while staring at the flashing IP address, Artificial firmness in her voice",
+  "design": {
+   "skin": [
+    110,
+    150,
+    196
+   ],
+   "skin_dark": [
+    80,
+    112,
+    150
+   ],
+   "hair": [
+    18,
+    18,
+    22
+   ],
+   "hair_style": "bun",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    60,
+    50,
+    160
+   ],
+   "shirt_dark": [
+    40,
+    34,
+    120
+   ],
+   "lower": [
+    60,
+    50,
+    160
+   ],
+   "shawl": [
+    70,
+    120,
+    190
+   ],
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 0.94,
+   "build": 0.9,
+   "sari": true,
+   "hem": 52,
+   "sleeve": "long"
+  },
+  "evidence": [
+   "মহিলা, তরুণ",
+   "kurta",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "tired yet calm eyes",
+    "wearing a professional formal kurta",
+    "tired eyes but a calm voice",
+    "her left hand while staring at the flashing IP address"
+   ],
+   "not_drawn": [
+    "her hands near the microphone",
+    "her right hand while slightly lowering the master volume"
+   ],
+   "not_appearance": [
+    "sitting at the studio desk"
+   ],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "899950a051f7": {
+  "name": "Subhankar",
+  "look": "ENGLISH: A young sound engineer with glasses, wearing a casual t-shirt, sitting in front of the glowing mixing console with sweaty forehead, Sitting in front of the mixing console with furrowed brows, rapidly moving fingers on the screen, Wiping sweat from his forehead, Pushing his chair back slightly and casting a glance around, Sweat pouring profusely from his entire body amidst the cold",
+  "design": {
+   "skin": [
+    104,
+    142,
+    186
+   ],
+   "skin_dark": [
+    74,
+    104,
+    142
+   ],
+   "hair": [
+    20,
+    20,
+    24
+   ],
+   "hair_style": "short",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    60,
+    120,
+    160
+   ],
+   "shirt_dark": [
+    44,
+    90,
+    120
+   ],
+   "lower": [
+    70,
+    60,
+    52
+   ],
+   "shawl": null,
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 0.97,
+   "build": 0.92,
+   "glasses": [
+    30,
+    30,
+    34
+   ],
+   "hem": 22,
+   "sleeve": "elbow"
+  },
+  "evidence": [
+   "পুরুষ, তরুণ",
+   "glasses",
+   "shirt",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "glasses",
+    "wearing a casual t-shirt"
+   ],
+   "not_drawn": [
+    "sweaty forehead",
+    "furrowed brows",
+    "rapidly moving fingers on the screen",
+    "casting a glance around"
+   ],
+   "not_appearance": [
+    "sitting in front of the glowing mixing console"
+   ],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "3ca1a79ec7e0": {
+  "name": "Caller",
+  "look": "ENGLISH: A ghostly young woman with a bruised, wet nylon bridal saree covered in cement dust and burnt mustard oil, unkempt hair, and hollow eyes, Wearing a dirty nylon bridal saree completely smeared in cement and burnt oil with all messy hair, Holding a running tape in her hand",
+  "design": {
+   "skin": [
+    196,
+    206,
+    214
+   ],
+   "skin_dark": [
+    156,
+    164,
+    171
+   ],
+   "hair": [
+    18,
+    18,
+    22
+   ],
+   "hair_style": "open_long",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    60,
+    50,
+    160
+   ],
+   "shirt_dark": [
+    40,
+    34,
+    120
+   ],
+   "lower": [
+    60,
+    50,
+    160
+   ],
+   "shawl": [
+    70,
+    120,
+    190
+   ],
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 0.94,
+   "build": 0.9,
+   "sari": true,
+   "ghost": true,
+   "alpha": 0.78,
+   "float": 16.0,
+   "ink": [
+    60,
+    40,
+    50
+   ],
+   "glow_eyes": [
+    210,
+    240,
+    250
+   ],
+   "pale": true,
+   "mist": true
+  },
+  "evidence": [
+   "মহিলা, তরুণ",
+   "hair: messy",
+   "saree",
+   "ghost: see-through, floating, glowing eyes",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "wet nylon bridal saree covered in cement dust",
+    "unkempt hair",
+    "hollow eyes",
+    "all messy hair"
+   ],
+   "not_drawn": [
+    "a bruised",
+    "burnt mustard oil",
+    "burnt oil"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
  }
 }

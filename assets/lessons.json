@@ -1,25 +1,25 @@
 {
  "horror_bn": {
-  "made": "2026-12-01T01:00+00:00",
+  "made": "2026-12-03T01:00+00:00",
   "lessons": [
-   "Openings need to drop the listener directly into high-stakes dread rather than slow background exposition, as seen in early drop-offs.",
-   "Keep overall story length tight and fast-paced to maintain audience retention, avoiding dragged-out descriptive sections.",
-   "First-person narratives ('that happened to me') and immersive local legends perform best in audience engagement.",
-   "Characters facing moral dilemmas or trapped in isolation (like lonely stations or night shifts) create stronger tension.",
-   "Endings should leave lingering ambiguity rather than neat resolutions to match horror genre expectations."
+   "Videos with strong rural or semi-urban local folklore (e.g., Jalangir Chaimete Jatri, Daspur Bus) outperform abstract classics.",
+   "First-person narratives or grounded listener letters keep retention higher than complex third-person radio dramas.",
+   "Avoid long introductory pacing; chapters where viewers drop off early (like 'Purono Vite') need immediate atmospheric tension within the first minute.",
+   "Keep narrative arcs tighter in multi-part series (like Karnapishachini) to prevent mid-series view drop-offs.",
+   "Shorter, punchier video formats with clear central hooks maintain better average watched percentages."
   ],
   "titles": [
-   "Titles featuring specific local elements and shocking visual words (like blood or cursed objects) drive higher initial clicks.",
-   "Shorter, punchy titles with clear stakes outperform long descriptive sentences.",
-   "Using emojis relevant to suspense (such as 🩸, 💀, 🕯️) acts as a strong visual hook for the Bengali audience."
+   "Titles featuring direct sensory or visual shock elements (blood, footprints, specific times like 'রাত ১২টা') drive higher clicks.",
+   "Question-based hooks in titles ('কেন দুধ ঢালতে হয়?', 'কার নিঃশ্বাস পড়ছে?') prompt higher curiosity than descriptive titles.",
+   "Swapping underperforming titles for localized, high-stakes alternatives helps revive initial engagement."
   ],
   "requests": [
-   "stories involving eerie river banks and boatmen like Haran Majhi",
-   "creepy encounters in deserted midnight railway stations",
-   "haunted cremation grounds and graveyard mysteries",
-   "suspenseful tales dealing with mysterious nocturnal calls or Nishi-dak",
-   "isolated old houses and forgotten rural mansions",
-   "psychological ghost stories involving guilt and past sins"
+   "Stories involving late-night rural transport ghosts (buses, trains, and ferry ghats)",
+   "Local ghost encounters tied to specific districts on the horror map",
+   "Characters dealing with psychological doubt versus supernatural reality (Ratans's mind vs real sounds)",
+   "Mysterious disappearances near village water bodies and dry ponds",
+   "Haunted neighborhood spots and old abandoned local rooms",
+   "Late-night auditory hauntings like 'Nishi-dak' (night calls)"
   ]
  }
 }

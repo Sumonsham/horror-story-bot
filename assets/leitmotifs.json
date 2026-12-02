@@ -62,5 +62,33 @@
  "kaku": {
   "motif": "slow harmonium chord",
   "stories": 1
+ },
+ "nibaran-babu": {
+  "motif": "slow harmonium chord",
+  "stories": 1
+ },
+ "subhash bose": {
+  "motif": "distant temple bell",
+  "stories": 1
+ },
+ "tiyasa sen": {
+  "motif": "dark sitar drone",
+  "stories": 1
+ },
+ "arpan roy": {
+  "motif": "dark sitar drone",
+  "stories": 1
+ },
+ "mohona": {
+  "motif": "low cello drone",
+  "stories": 1
+ },
+ "subhankar": {
+  "motif": "low tanpura drone",
+  "stories": 1
+ },
+ "caller": {
+  "motif": "soft ghostly choir",
+  "stories": 1
  }
 }
