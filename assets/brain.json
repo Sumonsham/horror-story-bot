@@ -1,7 +1,739 @@
 {
- "yt_words": {},
- "yt_seen": {},
- "ideas": [],
+ "yt_words": {
+  "সিমেট্রির": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "জায়গায়": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "পেত্নী": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "প্রেমিক": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "কথা": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "বারাসাতের": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "বাঁশদ্রোণীতে": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "মৃত": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "ইনভেস্টিগেশন": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "প্যারানরমাল": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "পোড়ো": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "গার্ডের": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "পার্ক": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "golpo1": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "পার্ট": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "ফুল": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "কোচবিহারের": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "জীনের": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "১২টায়": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "বাড়িতে": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "এক্সিডেন্টের": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "@pretkotha": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "কলকাতার": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "হলো": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "গেল": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "শ্মশানের": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "realghoststories": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "মাংস": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "ভুতুড়ে": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "অবয়ব": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "অভিশপ্ত": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "ভুল": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "খোল": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "ভয়ংকর": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "খেত": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "ghostly": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "voutik": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "এটা": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "নেশা": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "ঘটেছিল": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "বন্ধুর": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "তখন": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "suscriber": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "পানিমুড়া": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "জ্বিনের": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "গিয়ে": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "অভিশাপের": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "ডাইনি": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "প্রেতাত্মা": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "kahini": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "pretkotha": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "bhootfm": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "ভাইরালভিডিও": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "ফ্ল্যাটে": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "panimura": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "ভাড়া": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "তারপর": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "জানাজা": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "মেসেজ": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "call": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "আত্মহত্যা": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "খাওয়ার": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "মানুষের": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "বাড়ি": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "ব্যক্তির": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "ভূত": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "হিন্দমোটরে": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "চরম": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "সৎমা": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "রহস্য": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "করলাম": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "বাড়ির": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "grambanglar": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "vuture": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "রাত": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "দরজাটা": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "horrorstories": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "সাথে": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "কাকুর": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "animated": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "শেষ": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "নাইট": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "podcast": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "haunted": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "bhoutik": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "বাবা": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "করার": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "ভয়ানক": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "recording": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "আমার": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "vutfm": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "ghoost": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "midnight": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "horrorpodcast": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "files": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "কিসের": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "রক্ত": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "চিবিয়ে": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "email": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "ghost": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "ভিডিওকলে": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "জানাজায়": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "আওয়ার": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "paranormal": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "mystery": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  }
+ },
+ "yt_seen": {
+  "Tz9OZs--5Sw": {
+   "title": "আমার সৎমা কি ডাইনি? | বাংলা ভূতের গল্প | Bangla Horror Story",
+   "first": "2026-12-03",
+   "views": 9945,
+   "last": "2026-12-03"
+  },
+  "_I-g1X3gYmw": {
+   "title": "Bhoot fm. ভয়ানক জীনের গল্প!!  ভয়ানক আওয়ার এটা কিসের অবয়ব #bhootfm ",
+   "first": "2026-12-03",
+   "views": 15,
+   "last": "2026-12-03"
+  },
+  "28J2LO5n8Q8": {
+   "title": "Bhoot Fm Email || নাইট গার্ডের ভয়ানক ঘটনা || Bhoot Fm Email episode #horrorstories #vutfm",
+   "first": "2026-12-03",
+   "views": 4,
+   "last": "2026-12-03"
+  },
+  "D--nOECxhAo": {
+   "title": "জ্বিনের সাথে জানাজা! 😱 মৃত ব্যক্তির জানাজায় কী ঘটেছিল? | Bhoot FM | ভয়ংকর Email Story",
+   "first": "2026-12-03",
+   "views": 0,
+   "last": "2026-12-03"
+  },
+  "Cxhv1z1IIek": {
+   "title": "কলকাতার পার্ক সিমেট্রির সত্যি ভৌতিক ঘটনা | @Pretkotha Live Horror Podcast | Real Ghost Story ",
+   "first": "2026-12-03",
+   "views": 266700,
+   "last": "2026-12-03"
+  },
+  "Oe6W8a7YJvk": {
+   "title": "মৃত প্রেমিক ও শ্মশানের অভিশাপের সত্যি ভৌতিক ঘটনা | Pretkotha Episode 664 | Bengali Real Ghost Story",
+   "first": "2026-12-03",
+   "views": 112195,
+   "last": "2026-12-03"
+  },
+  "LN2x2lMe12g": {
+   "title": "হিন্দমোটরে ভিডিওকলে আত্মহত্যা করার পর | Horror Podcast | Sotti Bhuter Ghotona",
+   "first": "2026-12-03",
+   "views": 82054,
+   "last": "2026-12-03"
+  },
+  "lG4kjtYlPt8": {
+   "title": "কোচবিহারের Haunted বাড়িতে প্যারানরমাল ইনভেস্টিগেশন | Ghostly Call Recording | Sotti Bhuter Ghotona",
+   "first": "2026-12-03",
+   "views": 80417,
+   "last": "2026-12-03"
+  },
+  "LAXlXCvRMNw": {
+   "title": "বারাসাতের ফ্ল্যাটে মাংস চিবিয়ে খেত প্রেতাত্মা | Ghostly Call Recording | Sotti Bhuter Ghotona",
+   "first": "2026-12-03",
+   "views": 52187,
+   "last": "2026-12-03"
+  },
+  "IE88LGAcAiE": {
+   "title": "পানিমুড়া I Panimura I Grambanglar Bhuter Golpo I Bhuter Cartoon Bangla I Horror Animated Story",
+   "first": "2026-12-03",
+   "views": 41061,
+   "last": "2026-12-03"
+  },
+  "0jMOFkb5SvI": {
+   "title": "ভূত কাকুর বাড়ি গেল, তারপর যা হলো... 😲 #Shorts",
+   "first": "2026-12-03",
+   "views": 19608,
+   "last": "2026-12-03"
+  },
+  "zCSASQyUFUU": {
+   "title": "রাত তখন ১০:৩০ | ভৌতিক কথা | New Voutik Kahini | Sotti Bhuter Ghotona | Bhoot Fm | Pretkotha",
+   "first": "2026-12-03",
+   "views": 7054,
+   "last": "2026-12-03"
+  },
+  "SPAv9T7doN0": {
+   "title": "এক্সিডেন্টের পর রক্ত খাওয়ার নেশা। #Pretkotha #horrorpodcast #realghoststories #haunted #paranormal",
+   "first": "2026-12-03",
+   "views": 5844,
+   "last": "2026-12-03"
+  },
+  "VD249SEX-bE": {
+   "title": "রাত ১২টায় ভুতুড়ে জায়গায় গিয়ে চরম ভুল করলাম! 😱👻",
+   "first": "2026-12-03",
+   "views": 4695,
+   "last": "2026-12-03"
+  },
+  "tYP3ArKsuKE": {
+   "title": "মৃ'ত মানুষের মেসেজ! বাবা দরজাটা খোল #Horror #Mystery #shorts",
+   "first": "2026-12-03",
+   "views": 2618,
+   "last": "2026-12-03"
+  },
+  "yWdOa6MXffg": {
+   "title": "পোড়ো বাড়ির রহস্য পার্ট 1 #ghoost #midnight #ভাইরালভিডিও #suscriber",
+   "first": "2026-12-03",
+   "views": 2330,
+   "last": "2026-12-03"
+  },
+  "E9iSmDyDfss": {
+   "title": "পোড়ো বাড়ির পেত্নী 😱 | ৩ বন্ধুর শেষ রাত | Bangla Horror Cartoon | ফুল পর্ব",
+   "first": "2026-12-03",
+   "views": 1469,
+   "last": "2026-12-03"
+  },
+  "1AvBwuttOmA": {
+   "title": "বাঁশদ্রোণীতে ভাড়া ফ্ল্যাটে ভূতের সত্যি ঘটনা | Real Horror Story | Bhoutik Files Shorts",
+   "first": "2026-12-03",
+   "views": 1370,
+   "last": "2026-12-03"
+  },
+  "hnOz5k35eco": {
+   "title": "অভিশপ্ত বাড়ি | New Voutik Kahini | Sotti Bhuter Ghotona | Vuture Golpo1 Episode 77 | Bhoot Fm ",
+   "first": "2026-12-03",
+   "views": 816,
+   "last": "2026-12-03"
+  }
+ },
+ "ideas": [
+  {
+   "t": "A newly married woman in a remote village discovers her mother-in-law grinding strange herbs at midnight and locking the attic door from the outside.",
+   "day": "2026-12-03",
+   "offered": 0
+  },
+  {
+   "t": "A night guard on duty at an isolated multi-story under-construction building in Kolkata hears heavy footsteps and chanting coming from the unpaved basement floo",
+   "day": "2026-12-03",
+   "offered": 0
+  },
+  {
+   "t": "A university student traveling alone in a sleeper coach train late at night wakes up to find every passenger fast asleep while someone outside taps on the windo",
+   "day": "2026-12-03",
+   "offered": 0
+  },
+  {
+   "t": "An old rural graveyard caretaker in Bangladesh experiences terrifying unnatural shadows and whispers during the middle of a midnight burial ritual.",
+   "day": "2026-12-03",
+   "offered": 0
+  },
+  {
+   "t": "A family moving into a newly rented ancestral house in Dhaka finds mysterious warning marks carved inside all wooden almirahs by the previous tenant.",
+   "day": "2026-12-03",
+   "offered": 0
+  },
+  {
+   "t": "A delivery executive taking a shortcut through a dense forest road in West Bengal's Purulia district on a foggy night's last order encounters an entity asking f",
+   "day": "2026-12-03",
+   "offered": 0
+  },
+  {
+   "t": "A newly married woman in a remote village discovers her mother-in-law grinding strange herbs at midnight and locking the attic door from the outside.",
+   "day": "2026-12-03",
+   "offered": 0
+  },
+  {
+   "t": "A night guard on duty at an isolated multi-story under-construction building in Kolkata hears heavy footsteps and chanting coming from the unpaved basement floo",
+   "day": "2026-12-03",
+   "offered": 0
+  },
+  {
+   "t": "A university student traveling alone in a sleeper coach train late at night wakes up to find every passenger fast asleep while someone outside taps on the windo",
+   "day": "2026-12-03",
+   "offered": 0
+  },
+  {
+   "t": "An old rural graveyard caretaker in Bangladesh experiences terrifying unnatural shadows and whispers during the middle of a midnight burial ritual.",
+   "day": "2026-12-03",
+   "offered": 0
+  },
+  {
+   "t": "A family moving into a newly rented ancestral house in Dhaka finds mysterious warning marks carved inside all wooden almirahs by the previous tenant.",
+   "day": "2026-12-03",
+   "offered": 0
+  },
+  {
+   "t": "A delivery executive taking a shortcut through a dense forest road in West Bengal's Purulia district on a foggy night's last order encounters an entity asking f",
+   "day": "2026-12-03",
+   "offered": 0
+  },
+  {
+   "t": "A night-shift cab driver in Rajarhat picks up a woman who demands silence, but her reflection in the rearview mirror faces backward the entire journey.",
+   "day": "2026-12-03",
+   "offered": 0
+  },
+  {
+   "t": "Three engineering students renting a cheap mess in Jadavpur find scratch marks on the inside of their almirah that multiply every time someone knocks from withi",
+   "day": "2026-12-03",
+   "offered": 0
+  },
+  {
+   "t": "A lone security guard monitoring CCTV cameras of an under-construction mega-mall in New Town spots a child playing on the fifth floor where no stairs exist.",
+   "day": "2026-12-03",
+   "offered": 0
+  },
+  {
+   "t": "An urban couple moving into an old colonial bungalow in Chandannagar starts hearing the sound of grinding spices from an empty kitchen every night at 3 AM.",
+   "day": "2026-12-03",
+   "offered": 0
+  },
+  {
+   "t": "A group of friends doing a late-night paranormal vlog inside an abandoned brick kiln near the Hooghly river capture a shadow hand whispering their exact full na",
+   "day": "2026-12-03",
+   "offered": 0
+  },
+  {
+   "t": "A delivery executive taking a shortcut through a deserted lane in Tollygunge is repeatedly asked the time by an elderly man whose watch hands spin backward.",
+   "day": "2026-12-03",
+   "offered": 0
+  }
+ ],
  "google": {
   "ভূতের গল্প ভিডিও": {
    "days": 1,
@@ -9,19 +741,19 @@
    "last": "2026-12-01"
   },
   "তান্ত্রিক গল্প": {
-   "days": 2,
+   "days": 3,
    "first": "2026-12-01",
-   "last": "2026-12-02"
+   "last": "2026-12-03"
   },
   "ভৌতিক গল্প বাংলা": {
-   "days": 2,
+   "days": 3,
    "first": "2026-12-01",
-   "last": "2026-12-02"
+   "last": "2026-12-03"
   },
   "ভৌতিক গল্প সমগ্র সৈয়দ মুস্তাফা সিরাজ": {
-   "days": 2,
+   "days": 3,
    "first": "2026-12-01",
-   "last": "2026-12-02"
+   "last": "2026-12-03"
   },
   "ভূতের গল্প বই": {
    "days": 1,
@@ -29,24 +761,24 @@
    "last": "2026-12-01"
   },
   "bhuter golpo video": {
-   "days": 2,
+   "days": 3,
    "first": "2026-12-01",
-   "last": "2026-12-02"
+   "last": "2026-12-03"
   },
   "ভৌতিক গল্প অসমীয়া": {
-   "days": 2,
+   "days": 3,
    "first": "2026-12-01",
-   "last": "2026-12-02"
+   "last": "2026-12-03"
   },
   "ভৌতিক গল্পের বই": {
-   "days": 2,
+   "days": 3,
    "first": "2026-12-01",
-   "last": "2026-12-02"
+   "last": "2026-12-03"
   },
   "taranath tantrik golpo bangla": {
-   "days": 2,
+   "days": 3,
    "first": "2026-12-01",
-   "last": "2026-12-02"
+   "last": "2026-12-03"
   },
   "ভূতের গল্প বলো": {
    "days": 1,
@@ -54,9 +786,9 @@
    "last": "2026-12-01"
   },
   "ভূতের গল্প শোনাও": {
-   "days": 2,
+   "days": 3,
    "first": "2026-12-01",
-   "last": "2026-12-02"
+   "last": "2026-12-03"
   },
   "bhuter golpo 2": {
    "days": 2,
@@ -74,19 +806,19 @@
    "last": "2026-12-02"
   },
   "ভূতের গল্প বাংলা": {
-   "days": 2,
+   "days": 3,
    "first": "2026-12-01",
-   "last": "2026-12-02"
+   "last": "2026-12-03"
   },
   "ভৌতিক গল্প সমগ্র বিভূতিভূষণ বন্দ্যোপাধ্যায়": {
-   "days": 2,
+   "days": 3,
    "first": "2026-12-01",
-   "last": "2026-12-02"
+   "last": "2026-12-03"
   },
   "taranath tantrik golpo": {
-   "days": 2,
+   "days": 3,
    "first": "2026-12-01",
-   "last": "2026-12-02"
+   "last": "2026-12-03"
   },
   "bhuter golpo bengali": {
    "days": 2,
@@ -94,24 +826,24 @@
    "last": "2026-12-02"
   },
   "tarana tantrik golpo": {
-   "days": 2,
+   "days": 3,
    "first": "2026-12-01",
-   "last": "2026-12-02"
+   "last": "2026-12-03"
   },
   "taranath tantrik golpo list": {
-   "days": 2,
+   "days": 3,
    "first": "2026-12-01",
-   "last": "2026-12-02"
+   "last": "2026-12-03"
   },
   "bhuter golpo bangla": {
-   "days": 2,
+   "days": 3,
    "first": "2026-12-01",
-   "last": "2026-12-02"
+   "last": "2026-12-03"
   },
   "sunday suspense taranath tantrik golpo": {
-   "days": 2,
+   "days": 3,
    "first": "2026-12-01",
-   "last": "2026-12-02"
+   "last": "2026-12-03"
   },
   "bhuter golpo bangla for kids": {
    "days": 1,
@@ -119,9 +851,9 @@
    "last": "2026-12-01"
   },
   "taranath tantrik golpo story video": {
-   "days": 2,
+   "days": 3,
    "first": "2026-12-01",
-   "last": "2026-12-02"
+   "last": "2026-12-03"
   },
   "ভূতের গল্প শুনবো": {
    "days": 1,
@@ -129,14 +861,14 @@
    "last": "2026-12-01"
   },
   "সত্যি ভূতের ঘটনা": {
-   "days": 2,
+   "days": 3,
    "first": "2026-12-01",
-   "last": "2026-12-02"
+   "last": "2026-12-03"
   },
   "ভৌতিক গল্প সমগ্র": {
-   "days": 2,
+   "days": 3,
    "first": "2026-12-01",
-   "last": "2026-12-02"
+   "last": "2026-12-03"
   },
   "ভূতের গল্প দাও।": {
    "days": 1,
@@ -144,24 +876,24 @@
    "last": "2026-12-01"
   },
   "ভৌতিক গল্প বই": {
-   "days": 2,
+   "days": 3,
    "first": "2026-12-01",
-   "last": "2026-12-02"
+   "last": "2026-12-03"
   },
   "sotti bhuter ghotona": {
-   "days": 2,
+   "days": 3,
    "first": "2026-12-01",
-   "last": "2026-12-02"
+   "last": "2026-12-03"
   },
   "ভূতের গল্প পড়ব": {
-   "days": 1,
+   "days": 2,
    "first": "2026-12-02",
-   "last": "2026-12-02"
+   "last": "2026-12-03"
   },
   "ভূতের গল্প দাও": {
-   "days": 1,
+   "days": 2,
    "first": "2026-12-02",
-   "last": "2026-12-02"
+   "last": "2026-12-03"
   },
   "bhuter golpo sunao": {
    "days": 1,
@@ -169,14 +901,14 @@
    "last": "2026-12-02"
   },
   "ভূতের গল্প ছোটদের": {
-   "days": 1,
+   "days": 2,
    "first": "2026-12-02",
-   "last": "2026-12-02"
+   "last": "2026-12-03"
   },
   "ভূতের গল্পের বই": {
-   "days": 1,
+   "days": 2,
    "first": "2026-12-02",
-   "last": "2026-12-02"
+   "last": "2026-12-03"
   },
   "bhuter golpo dao": {
    "days": 1,
@@ -184,9 +916,34 @@
    "last": "2026-12-02"
   },
   "ভূতের গল্পের": {
-   "days": 1,
+   "days": 2,
    "first": "2026-12-02",
-   "last": "2026-12-02"
+   "last": "2026-12-03"
+  },
+  "ভুতের গল্প": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "bhuter golpo সুনাও": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "ভুতের গল্প ভিডিও": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "bhuter golpo লেখা": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
+  },
+  "bhuter golpo bangla pdf": {
+   "days": 1,
+   "first": "2026-12-03",
+   "last": "2026-12-03"
   }
  },
  "library": [
@@ -461,11 +1218,11 @@
  "own": {
   "best": [
    {
-    "title": "অগ্রহায়ণের সেই অভিশপ্ত নিক্তি | পর্ব ১ 🌾",
+    "title": "নিংঘার অভিশপ্ত রেশন ঘর | Bengali Horror Story",
     "kind": "sotti",
-    "slot": "2026-11-18@14",
-    "views": 157,
-    "yt_pct": 9.3,
+    "slot": "2026-11-25@14",
+    "views": 175,
+    "yt_pct": 14.1,
     "fb_s": null,
     "likes": 1,
     "comments": 2,
@@ -483,39 +1240,28 @@
     "opening": null
    },
    {
-    "title": "নিংঘার অভিশপ্ত রেশন ঘর | Bengali Horror Story",
-    "kind": "sotti",
-    "slot": "2026-11-25@14",
-    "views": 36,
-    "yt_pct": 0,
-    "fb_s": null,
-    "likes": 1,
-    "comments": 2,
-    "opening": "voice"
-   }
-  ],
-  "weak": [
-   {
-    "title": "কুয়াশাপুরের নামহীন অতিথি 🪔 | Jagaddhatri Puja Rajbari Horror Story",
-    "kind": "shohor",
-    "slot": "2026-11-30@14",
-    "views": 1,
-    "yt_pct": 0,
-    "fb_s": null,
-    "likes": 1,
-    "comments": 2,
-    "opening": "voice"
-   },
-   {
-    "title": "আমতার অভিশপ্ত ইঁটভাটা | Bengali Horror Story 🕯️",
-    "kind": "gram",
-    "slot": "2026-11-17@14",
-    "views": 0,
-    "yt_pct": 0,
+    "title": "তারানাথ তান্ত্রিক #4: নিমাঞ্চা শ্মশানের রক্ততর্পণ 🩸 | Bengali Horror Story",
+    "kind": "tantrik",
+    "slot": "2026-11-25@20",
+    "views": 29,
+    "yt_pct": 1.4,
     "fb_s": null,
     "likes": 1,
     "comments": 2,
     "opening": "sound"
+   }
+  ],
+  "weak": [
+   {
+    "title": "কার্তিকের কুয়াশায় সেলাই করা দেয়াল 🕯️ 😱 #shorts",
+    "kind": null,
+    "slot": null,
+    "views": 1,
+    "yt_pct": 0,
+    "fb_s": null,
+    "likes": 0,
+    "comments": 0,
+    "opening": null
    },
    {
     "title": "কর্ণপিশাচিনী #3: শুকনো পুকুরের সেই মৃত কণ্ঠ 🕯️ | পর্ব ২",
@@ -527,6 +1273,17 @@
     "likes": 1,
     "comments": 2,
     "opening": "sound"
+   },
+   {
+    "title": "কর্ণপিশাচিনী #5: ইছামতী নদীর ধারে কুয়াশার রহস্য | পর্ব ১ | পর্ব ১",
+    "kind": "karna",
+    "slot": "2026-12-01@20",
+    "views": 0,
+    "yt_pct": 0,
+    "fb_s": null,
+    "likes": 1,
+    "comments": 2,
+    "opening": "voice"
    }
   ],
   "best_kinds": [
@@ -552,10 +1309,33 @@
   {
    "r": "Use distinct, high-contrast thumbnails for each video instead of template-based designs.",
    "day": "2026-12-02"
+  },
+  {
+   "r": "Make video lengths under 10 minutes to reduce drop-off rates.",
+   "day": "2026-12-03"
+  },
+  {
+   "r": "Avoid multi-part series; every story must be a complete standalone narrative.",
+   "day": "2026-12-03"
+  },
+  {
+   "r": "Use high-performing kinds like 'sotti' and 'gram' for upcoming scripts.",
+   "day": "2026-12-03"
+  },
+  {
+   "r": "Post Shorts frequently as they show higher initial engagement than long videos.",
+   "day": "2026-12-03"
   }
  ],
- "watched": [],
- "day": "2026-12-02",
+ "watched": [
+  {
+   "id": "Cxhv1z1IIek",
+   "day": "2026-12-03",
+   "views": 266700,
+   "ok": true
+  }
+ ],
+ "day": "2026-12-03",
  "drop_done": [],
  "gap_day": "2026-12-02",
  "gaps": [
@@ -573,5 +1353,26 @@
    "day": "2026-12-02",
    "offered": 2
   }
- ]
+ ],
+ "craft": [
+  {
+   "hook": "The video instantly hooks the viewer by cutting from an interviewer's question to a chilling cinematic title card and atmospheric recreation of a haunted cemetery in 2018.",
+   "pacing": "The pacing begins with a deliberate, slow buildup in the conversational introduction, transitioning into a suspenseful rhythm with well-timed dramatic pauses during the narration.",
+   "narrator": "The narrator maintains a warm yet grave tone, addressing the audience directly with engaging curiosity and empathetic listening.",
+   "sound": "Background horror soundscapes, subtle ambient rain, and eerie musical stings punctuate the dialogue to heighten the supernatural atmosphere.",
+   "visuals": "The visuals alternate between in-studio conversational shots of the host and guest, and dark, atmospheric cinematic reconstructions depicting the haunted incidents.",
+   "keeps_watching": "The seamless blend of real-time conversational podcast banter with immersive cinematic horror reconstructions keeps the viewer captivated.",
+   "avoid": "Over-reliance on repetitive stock horror imagery could be minimized to maintain freshness.",
+   "day": "2026-12-03",
+   "views": 266700
+  }
+ ],
+ "playbook": [
+  "Open with a gripping cinematic teaser before introducing the podcast host and guest.",
+  "Alternate between in-studio conversational dialogue and dark atmospheric visual reconstructions.",
+  "Use subtle ambient sound effects and suspenseful musical stings to enhance the narrative tension.",
+  "Maintain a warm, engaging, and grave tone to build intimacy and credibility with the audience.",
+  "Incorporate guest call-to-actions to encourage viewer participation and community submissions."
+ ],
+ "playbook_day": "2026-12-03"
 }
