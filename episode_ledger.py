@@ -151,7 +151,7 @@ def integrity(story, segs, removed_keys=()):
 
 # ----------------------------------------------------------------------------------------------- 2. the gate
 def _probe(path):
-    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type,width,height:format=duration",
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type,width,height,r_frame_rate:format=duration",
                         "-of", "json", path], capture_output=True, text=True)
     try:
         return json.loads(r.stdout or "{}")
@@ -182,9 +182,20 @@ def quality_gate(video, audio_seconds=None, size=(1280, 720), log=print):
         rep["problems"].append(f"length {dur:.0f} s does not match its sound ({audio_seconds:.0f} s)")
     if dur < 20:
         rep["problems"].append(f"far too short ({dur:.0f} s)")
-    # one full decode: decoding errors + black stretches
-    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", video, "-vf", "blackdetect=d=4:pix_th=0.04", "-an", "-f", "null",
-                        "-"], capture_output=True, text=True)
+    try:                                                   # (2 Dec 2026) the frame rate is a real video rate
+        n_, d_ = str(vs.get("r_frame_rate") or "0/1").split("/")
+        fps = float(n_) / max(1.0, float(d_))
+    except Exception:
+        fps = 0.0
+    rep["checks"]["fps"] = round(fps, 2)
+    if vs and not (20.0 <= fps <= 61.0):
+        rep["problems"].append(f"odd frame rate {fps:.2f}")
+    deep = os.environ.get("QC_DEEP", "1") != "0"
+    # one full decode: decoding errors + black stretches (+ a frozen picture, a sound that drops out)
+    vf = "blackdetect=d=4:pix_th=0.04" + (",freezedetect=n=0.0008:d=20" if deep else "")
+    cmd = ["ffmpeg", "-hide_banner", "-i", video, "-vf", vf] + (["-af", "silencedetect=n=-55dB:d=8"] if deep and
+                                                                 "audio" in kinds else ["-an"]) + ["-f", "null", "-"]
+    r = subprocess.run(cmd, capture_output=True, text=True)
     errs = [x for x in (r.stderr or "").splitlines() if re.search(r"(?i)error while decoding|corrupt|invalid data|"
                                                                     r"missing picture|concealing", x)]
     err = "\n".join(errs[:5]) if (errs or r.returncode != 0) else ""
@@ -197,6 +208,16 @@ def quality_gate(video, audio_seconds=None, size=(1280, 720), log=print):
         rep["problems"].append("the video does not decode cleanly: " + err.strip()[:200])
     if inner:
         rep["problems"].append(f"{len(inner)} black stretch(es) inside the story (first at {inner[0][0]:.0f} s)")
+    if deep:
+        frz = [float(a) for a in re.findall(r"freeze_start:\s*([\d.]+)", r.stderr or "")]
+        sil = [(float(a), float(b)) for a, b in re.findall(r"silence_start:\s*([\d.]+).*?silence_end:\s*([\d.]+)",
+                                                            r.stderr or "", re.S)]
+        sil = [(a, b) for a, b in sil if a > 3.0 and b < dur - 3.0]
+        rep["checks"].update(frozen_at=[round(x, 1) for x in frz], silent=[[round(a, 1), round(b, 1)] for a, b in sil])
+        if frz:
+            rep["problems"].append(f"the picture freezes for 20 s or more (at {frz[0]:.0f} s)")
+        if sil:
+            rep["problems"].append(f"the sound drops out for 8 s or more (at {sil[0][0]:.0f} s)")
     rep["passed"] = not rep["problems"]
     log("  quality gate: " + ("PASSED" if rep["passed"] else "FAILED - " + "; ".join(rep["problems"])))
     return rep["passed"], rep

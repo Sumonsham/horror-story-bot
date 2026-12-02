@@ -100,3 +100,18 @@ Ground rules (details in the skill and `engine2/RIG_PIPELINE.md`):
   `assets/script_drafts/<date>@<slot>.json`, kept 14 days). Order (horror): consultant, clearance, censor, coach,
   punch-up, test audience, strict listener. Cartoon: consultant, clearance, censor, coach. Switches (=0 off):
   CONSULTANT, CLEARANCE, PUNCH_UP, SCRIPT_COORDINATOR.
+- Video upgrade (owner, 2 Dec 2026; video only - the story, the voices and the schedule untouched):
+  tvtoon: `tvtoon/flight.py` (the sky is its own place `sky` with clouds streaming past; take-off / flying pose /
+  landing / hovering from the story's words; TVTOON_FLIGHT=0), `tvtoon/director_ai.py` (the AI scene director: Gemini
+  reads each part and adds the body acts and hand gestures the word lists missed; TVTOON_AI_DIRECTOR=0; talk hands
+  from the words, TVTOON_TALK_HANDS=0), new hand shapes + jointed fingers + living fingers (TVTOON_FINGERS=0), the feet
+  line read from each painting (`paintbg.floor_line`, measured + Gemini, TVTOON_FLOOR=0 / TVTOON_FLOOR_AI=0).
+  Horror 2.5D: `depth25d.py` - a real depth map per painting (MiDaS small ONNX, MIT, cached by the workflow in
+  ~/.cache/sks_depth; fallback without it), depth parallax, depth fog, light rays, the character's floor + wall shadow
+  (person-shaped cut-outs only), camera jolt + light tremble on thumps in the sound, heartbeat edges on frightened
+  lines, a dip to dark into a frightening close-up. Switches C25D_DEPTH, C25D_FOG3D, C25D_RAYS, C25D_SHADOW,
+  C25D_SOUNDFX, C25D_FEAR, C25D_DIP (=0 off). QC gate (episode_ledger) also checks the frame rate, a frozen picture
+  >= 20 s and a sound drop-out >= 8 s (QC_DEEP=0 = only the old checks).
+- The owner asked (2 Dec 2026) for new lines in HIS OWN voice at the start / end (his own Telegram clips, OpenVoice
+  tone conversion). His later brief of the same day makes voice generation read-only, so this is NOT built until he
+  confirms.

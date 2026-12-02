@@ -329,6 +329,12 @@ def split_25d_layers(img_path, W, H, cutout_fn=None):
                 d["faces"] = sorted(faces, key=lambda f_: -f_.get("mouth", [0, 0, 0])[2])
             except Exception:
                 d["faces"] = []
+    try:                                                        # (2 Dec 2026) the painting's real depth + its light
+        import depth25d as DZ
+        d["depth"] = DZ.depth_map(cv2.cvtColor(d["bg"], cv2.COLOR_BGR2RGB), key=key)
+        d["light"] = DZ.light_source(d["bg"])
+    except Exception:
+        d["depth"], d["light"] = None, None
     _LAYER_CACHE[key] = d
     return d
 
@@ -419,7 +425,7 @@ def render_frame_25d(
     L, W, H, f, sec, t_norm, shot_kind, mood, wx, tex,
     flicker_val=0.0, mouth=0.0, blink=0.0, shape="a", gaze=(0.0, 0.0),
     speaking=False, emo="", motion_verb="idle", jump_dt=None, flash_on=False,
-    ghost_face=None, direction=1, animate_mod=None,
+    ghost_face=None, direction=1, animate_mod=None, impact_dt=None,
 ):
     """Render one full 2.5D multi-plane animated cartoon frame (float32 BGR -> uint8 BGR)."""
     ease = 0.5 - 0.5 * math.cos(math.pi * max(0.0, min(1.0, t_norm)))
@@ -434,6 +440,15 @@ def render_frame_25d(
         amp = 13.0 * (1.0 - jump_dt / 0.7)
         shx += amp * math.sin(jump_dt * 75.0)
         shy += amp * 0.7 * math.cos(jump_dt * 62.0)
+    if impact_dt is not None and 0.0 <= impact_dt < 0.4:         # (2 Dec 2026) a thump in the sound jolts the camera
+        amp = 6.0 * (1.0 - impact_dt / 0.4)
+        shx += amp * math.sin(impact_dt * 80.0)
+        shy += amp * 0.8 * math.cos(impact_dt * 70.0)
+    try:
+        import depth25d as DZ
+    except Exception:
+        DZ = None
+    dep = L.get("depth") if (DZ is not None and DZ.on("C25D_DEPTH")) else None
 
     # 2.5D Camera Choreography (pan + dolly zoom)
     if shot_kind == "dramatic_closeup":
@@ -476,9 +491,16 @@ def render_frame_25d(
     Mb[0, 2] += (W * 0.5 - fx) * (bg_z - 1.0) / bg_z * focus_pull + pan_x * 0.62 + shx * 0.85
     Mb[1, 2] += (H * 0.5 - fy) * (bg_z - 1.0) / bg_z * focus_pull + pan_y * 0.62 + shy * 0.85
     frame = cv2.warpAffine(L["bg"], Mb, (W, H), borderMode=cv2.BORDER_REFLECT).astype(np.float32)
+    dw = None
+    if dep is not None:
+        # (2 Dec 2026) TRUE depth parallax: every pixel moves by its own depth (near things past far things)
+        dw = cv2.warpAffine(dep, Mb, (W, H), borderMode=cv2.BORDER_REFLECT)
+        frame = DZ.parallax(frame, dw, (pan_x + shx) * 1.0, (pan_y + shy) * 0.8, (bz - 1.0) * 0.40, fx, fy)
 
     # --- LAYER 2: Midground Depth Band (0.90x parallax) + Background Volumetric Fog ---
-    if not L["has_fg"]:
+    if dw is not None:
+        pass                                                    # (the depth map already moves the near ground)
+    elif not L["has_fg"]:
         # Pure scenery / empty room: synthesize lower-foreground perspective shift for real 2.5D depth
         Mm = cv2.getRotationMatrix2D((fx, fy), 0.0, bz * 1.035)
         Mm[0, 2] += (W * 0.5 - fx) * (bz - 1.0) / bz * focus_pull + pan_x * 1.15 + shx
@@ -498,7 +520,10 @@ def render_frame_25d(
     # Background fog behind the foreground character (depth separation!)
     if wx["fog"] > 0.05:
         fg1 = _fog_slice(tex["fog1"], W, sec * 19.0)
-        frame = frame + fg1[..., None] * np.array([34.0, 32.0, 28.0], np.float32) * (wx["fog"] * 0.85)
+        if dw is not None and DZ.on("C25D_FOG3D"):             # thick far away, thin near the lens
+            frame = DZ.depth_fog(frame, dw, fg1, wx["fog"] * 0.85)
+        else:
+            frame = frame + fg1[..., None] * np.array([34.0, 32.0, 28.0], np.float32) * (wx["fog"] * 0.85)
 
     # --- LAYER 3: Foreground Illustrated Character (1.38x parallax + story acting + face anim) ---
     if L["has_fg"]:
@@ -568,6 +593,9 @@ def render_frame_25d(
             warm = 0.06 * (0.75 + 0.25 * math.sin(sec * 7.3) + 0.15 * math.sin(sec * 15.1))
             fgw = fgw * np.array([1.0 - warm * 0.3, 1.0 + warm * 0.25, 1.0 + warm * 0.85], np.float32)
 
+        if DZ is not None and DZ.on("C25D_SHADOW"):             # its own shadows: under the feet, on the wall
+            frame = DZ.shadows(frame, aw, feet_y, sec, direction, wall=bool(wx.get("indoor") or wx["lantern"]),
+                               flick=flicker_val)
         frame = frame * (1.0 - aw) + fgw * aw
 
     # --- LAYER 4: Foreground Atmosphere, Weather, Lantern Glow & Cartoon Film Grade ---
@@ -586,6 +614,10 @@ def render_frame_25d(
     if wx["lantern"]:
         pulse = 0.85 + 0.15 * math.sin(sec * 6.4) + 0.10 * math.sin(sec * 14.7)
         frame = frame + tex["lantern"] * np.array([6.0, 18.0, 34.0], np.float32) * pulse
+    if DZ is not None and DZ.on("C25D_RAYS") and L.get("light") and (wx["lantern"] or wx["night"]):
+        lx_, ly_, ls_ = L["light"]                              # shafts of light from the painting's own lamp / moon
+        lx2, ly2 = Mb[0, 0] * lx_ + Mb[0, 1] * ly_ + Mb[0, 2], Mb[1, 0] * lx_ + Mb[1, 1] * ly_ + Mb[1, 2]
+        frame = DZ.rays(frame, lx2, ly2, ls_, sec, flick=1.0 - 0.35 * flicker_val)
 
     # Crisp dark Bengali horror cartoon grade (preserves rich cartoon ink & color contrast)
     gray = frame.mean(axis=2, keepdims=True)
@@ -596,6 +628,10 @@ def render_frame_25d(
     frame *= tex["vig"]
     if mood in ("creepy", "tense", "scare") and flicker_val > 0.0:
         frame *= (1.0 - 0.09 * flicker_val)
+    if impact_dt is not None and 0.0 <= impact_dt < 0.25:       # the light trembles with the thump
+        frame *= (1.0 - 0.16 * math.sin(math.pi * impact_dt / 0.25))
+    if DZ is not None and DZ.on("C25D_FEAR") and emo in ("scared", "shout", "crying", "terrified", "panic"):
+        frame = DZ.heartbeat(frame, 1.0, sec)
     frame += tex["grain"][f % 6]
 
     # Jump-scare ghost-face flash + crimson vignette
@@ -655,6 +691,11 @@ def render_scene(
         lt += float(rnd.uniform(1.1, 2.5))
     gaze_now = [0.0, 0.0]
 
+    try:
+        import depth25d as DZ
+        hits = DZ.impacts(audio, FPS)                           # thumps in the scene's own sound
+    except Exception:
+        hits = []
     actions_list = meta.get("actions") or []
     ghost_names = meta.get("ghost_names") or []
     fxi = scene_fx or {}
@@ -737,9 +778,18 @@ def render_scene(
                 jump_dt=jump_dt, flash_on=flash_on, ghost_face=ghost_face,
                 direction=1 if (idx + k) % 2 == 0 else -1,
                 animate_mod=animate_mod,
+                impact_dt=next((sec - h for h in hits if 0.0 <= sec - h < 0.4), None),
             )
 
-            if prev_last is not None and k > 0 and frame_in_shot < XF:
+            dip = (os.environ.get("C25D_DIP", "1") != "0" and shot_kind == "dramatic_closeup"
+                   and mood in ("tense", "scare"))
+            if prev_last is not None and k > 0 and dip and frame_in_shot < 2 * XF:
+                # (2 Dec 2026) into a frightening close-up the picture dips into the dark and comes back
+                if frame_in_shot < XF:
+                    u8 = (prev_last.astype(np.float32) * (1.0 - (frame_in_shot + 1) / float(XF + 1))).astype(np.uint8)
+                else:
+                    u8 = (u8.astype(np.float32) * ((frame_in_shot - XF + 1) / float(XF + 1))).astype(np.uint8)
+            elif prev_last is not None and k > 0 and frame_in_shot < XF:
                 a_ = (frame_in_shot + 1) / float(XF + 1)
                 u8 = cv2.addWeighted(prev_last, 1.0 - a_, u8, a_, 0.0)
             frame_in_shot += 1
