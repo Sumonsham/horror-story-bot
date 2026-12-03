@@ -6278,5 +6278,414 @@
    "missing_fields": [],
    "complete": false
   }
+ },
+ "bcbf9ce61338": {
+  "name": "Bapi",
+  "look": "ENGLISH: Young adult male with short black hair, wearing a casual damp shirt and trousers, carrying a small torch and cassette recorder, expressing intense panic and curiosity, Smell of the Ichamati's wet mud lingering on his right-hand fingers",
+  "design": {
+   "skin": [
+    104,
+    142,
+    186
+   ],
+   "skin_dark": [
+    74,
+    104,
+    142
+   ],
+   "hair": [
+    22,
+    22,
+    26
+   ],
+   "hair_style": "short",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    60,
+    120,
+    160
+   ],
+   "shirt_dark": [
+    44,
+    90,
+    120
+   ],
+   "lower": [
+    90,
+    90,
+    96
+   ],
+   "shawl": null,
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 0.97,
+   "build": 0.92,
+   "hem": 22,
+   "sleeve": "elbow",
+   "carry": "torch"
+  },
+  "evidence": [
+   "পুরুষ, তরুণ",
+   "hair colour: black",
+   "shirt",
+   "trousers",
+   "carries a torch",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "short black hair",
+    "wearing a casual damp shirt",
+    "trousers",
+    "carrying a small torch"
+   ],
+   "not_drawn": [
+    "cassette recorder",
+    "expressing intense panic",
+    "curiosity"
+   ],
+   "not_appearance": [
+    "Smell of the Ichamati's wet mud lingering on his right-hand fingers"
+   ],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "e69d5a9b470e": {
+  "name": "Panu",
+  "look": "ENGLISH: Elderly man with grey hair and weathered skin, wearing a traditional dhoti and kurta, holding a heavy iron rod, looking deeply terrified and burdened by secrets, Facial skin taut and grim while holding a heavy iron rod on the dhaba counter floor",
+  "design": {
+   "skin": [
+    110,
+    150,
+    196
+   ],
+   "skin_dark": [
+    80,
+    112,
+    150
+   ],
+   "hair": [
+    150,
+    154,
+    160
+   ],
+   "hair_style": "short",
+   "beard": [
+    215,
+    218,
+    222
+   ],
+   "moustache": null,
+   "shirt": [
+    210,
+    214,
+    218
+   ],
+   "shirt_dark": [
+    170,
+    175,
+    180
+   ],
+   "lower": [
+    228,
+    230,
+    232
+   ],
+   "shawl": null,
+   "feet": [
+    40,
+    48,
+    60
+   ],
+   "height": 1.0,
+   "build": 1.05,
+   "hem": 52,
+   "sleeve": "long",
+   "dhoti": true
+  },
+  "evidence": [
+   "পুরুষ, বৃদ্ধ",
+   "hair: short",
+   "hair colour: grey",
+   "kurta",
+   "dhoti",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "grey hair",
+    "weathered skin",
+    "wearing a traditional dhoti",
+    "kurta"
+   ],
+   "not_drawn": [
+    "holding a heavy iron rod",
+    "looking deeply terrified",
+    "burdened by secrets",
+    "grim while holding a heavy iron rod on the dhaba counter floor"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "5b9e416a0de7": {
+  "name": "Voice",
+  "look": "ENGLISH: Disembodied ghostly female voice whispering from the shadows, carrying immense sorrow and a chilling demand, Broken-voiced whisper from the cassette recorder demanding back her lost ledger after forty years",
+  "design": {
+   "skin": [
+    196,
+    206,
+    214
+   ],
+   "skin_dark": [
+    156,
+    164,
+    171
+   ],
+   "hair": [
+    18,
+    18,
+    22
+   ],
+   "hair_style": "bun",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    60,
+    50,
+    160
+   ],
+   "shirt_dark": [
+    40,
+    34,
+    120
+   ],
+   "lower": [
+    60,
+    50,
+    160
+   ],
+   "shawl": [
+    70,
+    120,
+    190
+   ],
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 0.94,
+   "build": 0.9,
+   "sari": true,
+   "ghost": true,
+   "alpha": 0.78,
+   "float": 16.0,
+   "ink": [
+    60,
+    40,
+    50
+   ],
+   "glow_eyes": [
+    210,
+    240,
+    250
+   ],
+   "pale": true,
+   "mist": true
+  },
+  "evidence": [
+   "মহিলা, প্রাপ্তবয়স্ক",
+   "ghost: see-through, floating, glowing eyes",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [],
+   "not_drawn": [
+    "carrying immense sorrow",
+    "a chilling demand"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "49259478b1ed": {
+  "name": "Pishachini",
+  "look": "ENGLISH: Terrifying female spirit with long tangled black hair, glowing hollow eyes, and a tattered saree with a blood-red wide border, emanating supernatural dread, Horrific female apparition emerging from the back chamber with long black hair and a saree with a blood-red wide border",
+  "design": {
+   "skin": [
+    196,
+    206,
+    214
+   ],
+   "skin_dark": [
+    156,
+    164,
+    171
+   ],
+   "hair": [
+    22,
+    22,
+    26
+   ],
+   "hair_style": "open_long",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    60,
+    50,
+    160
+   ],
+   "shirt_dark": [
+    40,
+    34,
+    120
+   ],
+   "lower": [
+    60,
+    50,
+    160
+   ],
+   "shawl": [
+    70,
+    120,
+    190
+   ],
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 0.94,
+   "build": 0.9,
+   "sari": true,
+   "ghost": true,
+   "alpha": 0.78,
+   "float": 16.0,
+   "ink": [
+    60,
+    40,
+    50
+   ],
+   "glow_eyes": [
+    210,
+    240,
+    250
+   ],
+   "pale": true,
+   "mist": true,
+   "border": [
+    24,
+    20,
+    150
+   ]
+  },
+  "evidence": [
+   "মহিলা, প্রাপ্তবয়স্ক",
+   "hair: messy",
+   "hair colour: black",
+   "saree",
+   "ghost: see-through, floating, glowing eyes",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "long tangled black hair",
+    "glowing hollow eyes",
+    "a tattered saree",
+    "a blood-red wide border",
+    "long black hair",
+    "a saree",
+    "a blood-red wide border"
+   ],
+   "not_drawn": [
+    "emanating supernatural dread"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "ee8b0d6288e8": {
+  "name": "Nilkantha",
+  "look": "ENGLISH: Wise elderly man wearing a clean white kurta, sitting quietly on a wooden chair, with calm and knowing eyes that suggest he understands more than he reveals, Sitting quietly on the home veranda reading a newspaper in the morning light",
+  "design": {
+   "skin": [
+    110,
+    150,
+    196
+   ],
+   "skin_dark": [
+    80,
+    112,
+    150
+   ],
+   "hair": [
+    225,
+    228,
+    230
+   ],
+   "hair_style": "bald",
+   "beard": [
+    215,
+    218,
+    222
+   ],
+   "moustache": null,
+   "shirt": [
+    228,
+    230,
+    232
+   ],
+   "shirt_dark": [
+    177,
+    179,
+    180
+   ],
+   "lower": [
+    228,
+    230,
+    232
+   ],
+   "shawl": null,
+   "feet": [
+    40,
+    48,
+    60
+   ],
+   "height": 1.0,
+   "build": 1.05,
+   "hem": 52,
+   "sleeve": "long"
+  },
+  "evidence": [
+   "পুরুষ, বৃদ্ধ",
+   "kurta",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "sitting quietly on a wooden chair",
+    "knowing eyes that suggest he understands more than he reveals"
+   ],
+   "not_drawn": [],
+   "not_appearance": [
+    "calm"
+   ],
+   "missing_fields": [],
+   "complete": true
+  }
  }
 }

@@ -17,19 +17,19 @@
  },
  "bapi": {
   "motif": "bansuri flute soft",
-  "stories": 1
+  "stories": 2
  },
  "panu": {
   "motif": "glass wind chimes",
-  "stories": 1
+  "stories": 2
  },
  "voice": {
   "motif": "bansuri flute soft",
-  "stories": 1
+  "stories": 2
  },
  "nilkantha": {
   "motif": "single piano note reverb",
-  "stories": 1
+  "stories": 2
  },
  "bimal": {
   "motif": "low tanpura drone",
@@ -89,6 +89,26 @@
  },
  "caller": {
   "motif": "soft ghostly choir",
+  "stories": 1
+ },
+ "tapas-babu": {
+  "motif": "gentle santoor melody",
+  "stories": 1
+ },
+ "anirban": {
+  "motif": "dark sitar drone",
+  "stories": 1
+ },
+ "rini": {
+  "motif": "soft eerie music box melody",
+  "stories": 1
+ },
+ "the ghost children voices": {
+  "motif": "gentle santoor melody",
+  "stories": 1
+ },
+ "pishachini": {
+  "motif": "low tanpura drone",
   "stories": 1
  }
 }
