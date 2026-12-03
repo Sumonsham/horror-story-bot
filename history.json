@@ -8884,13 +8884,7 @@
   "date": "2026-12-02T08:31+00:00",
   "lang": "bn",
   "slot": "2026-12-02@14",
-  "pending_comments": [
-   {
-    "id": "29711071781820396",
-    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1600448888775641",
-    "after": 1796272500.0
-   }
-  ],
+  "pending_comments": [],
   "source": null,
   "idea_used": null,
   "trend_used": "Two cousins exploring an abandoned colonial-era graveyard in Kolkata realize one of them never actually stepped out of the taxi.",
@@ -9035,6 +9029,12 @@
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
    "checked": "2026-12-03T04:33+00:00"
+  },
+  "title_test": {
+   "result": "swapped",
+   "views_before": 0,
+   "at": "2026-12-03T10:33+00:00",
+   "thumb": true
   }
  },
  {
@@ -9171,17 +9171,23 @@
   "diary": "লোকবিশ্বাস অনুযায়ী, বাংলার গ্রামীণ জনপদে শীতের ঘন কুয়াশায় বা নির্জন রাতে অলৌকিক সত্তা বা অতৃপ্ত আত্মাদের যাতায়াত বা বাস করার নানা প্রচলিত ধারণা রয়েছে। অনেক সময় গ্রামীণ লোককথায় আকস্মিক মৃত ব্যক্তিদের স্মৃতি বা তাদের চেনা কাজকর্মে ফিরে আসার অবয়ব নিয়ে গল্প শোনা যায়।",
   "tagline": "কুয়াশায় ঢাকা পথে নরেন কার টিকিট কাটছিল?",
   "district": "kolkata",
-  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-02-20.mp4"
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-02-20.mp4",
+  "stats": {
+   "likes": 0,
+   "comments": 2,
+   "views": 0,
+   "length_s": 868,
+   "yt_views": 0,
+   "yt_avg_s": 0,
+   "yt_avg_pct": 0,
+   "checked": "2026-12-03T10:33+00:00"
+  }
  },
  {
   "date": "2026-12-03T08:31+00:00",
   "lang": "bn",
   "slot": "2026-12-03@14",
   "pending_comments": [
-   {
-    "id": "29537017649316969",
-    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1710359464003749"
-   },
    {
     "id": "2701849710247824",
     "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1710359464003749",
@@ -9304,5 +9310,138 @@
   "diary": "লোকবিশ্বাস অনুযায়ী, নদী তীরবর্তী বা নতুন জলাভূমি ভরাটের ওপর তৈরি কনক্রিটের বাড়িতে শীতের ঘন কুয়াশায় অশরীরী ছায়া বা অদ্ভুত শব্দের অনুভূতি প্রবল হয়ে ওঠে। গ্রামীণ বাংলার অনেক পুরানো জনপদে নদীর ধারের নির্জন স্থানে এমন ভৌতিক কল্পকাহিনির প্রচলন দেখা যায়।",
   "district": "hooghly",
   "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-03-14.mp4"
+ },
+ {
+  "date": "2026-12-03T14:31+00:00",
+  "lang": "bn",
+  "slot": "2026-12-03@20",
+  "pending_comments": [
+   {
+    "id": "2345990362609205",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1637188907516435"
+   },
+   {
+    "id": "2463556371051100",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1637188907516435",
+    "after": 1796380500.0
+   }
+  ],
+  "source": null,
+  "idea_used": null,
+  "trend_used": "A newly married woman in a remote village discovers her mother-in-law grinding strange herbs at midnight and locking the attic door from the outside.",
+  "len_arm": null,
+  "listener_score": 6.0,
+  "fresh": {
+   "opening": "a song or lullaby nobody should know",
+   "telling": "two friends taking turns to tell what each saw",
+   "ghost": "a ghost who repeats its last day",
+   "twist": "the victim is the one who caused it",
+   "setting": "a new high-rise flat",
+   "fear": "a family secret coming out",
+   "shape": "classic",
+   "details": [
+    "a heavy aluminum balcony clothes-prop pole notched with a rusted tin measuring tape",
+    "the dry, rattling sound of dried coconut coir stuffing spilling from a slashed sofa cushio",
+    "the sharp, chemical scent of stale mosquito-repellent liquid mixed with burnt cooking oil",
+    "the local housing-society custom of leaving a plastic water bucket upside down on the lift",
+    "an everyday high-rise habit of stuffing crumpled Bengali cinema flyers into the gaps of sl"
+   ]
+  },
+  "style_pick": {
+   "sample": "style_sample_3.mp3",
+   "why": "horror, remote",
+   "also": null
+  },
+  "discovery_id": null,
+  "story_class": null,
+  "true_sources": null,
+  "crossover": null,
+  "opening": "question",
+  "category": "notun",
+  "question_post": null,
+  "title_b": "কাচের ওপারে কে দাঁড়িয়ে? 😱",
+  "theme": "A newly married woman in a remote village discovers her mother-in-law grinding strange herbs at midnight and locking the attic door from the outside.",
+  "format": "RJ Mohona takes a listener's call live at night; the caller's experience is acted out in full, then back to the studio",
+  "part": 0,
+  "continues": false,
+  "series_id": null,
+  "title": "নিশি-রেডিও #2: ১৯ তলার সেই লাইভ ফোন কল এবং কাচের ওপারে দাঁড়িয়ে থাকা চেনা মুখ 👻",
+  "festival": null,
+  "summary": "মাঝরাতে এফএম স্টুডিওতে এক অদ্ভুত লাইভ ফোন কল। এক মৃত বধূ কি এভাবেই ফিরে এল? জানতে পুরোটা শুনুন।",
+  "sequel_of": null,
+  "best_comment_id": null,
+  "special": "nishi",
+  "viewer_story_id": null,
+  "classic_id": null,
+  "episode_summary": null,
+  "karna_origin": null,
+  "hidden": 4,
+  "mystery_answer": 0,
+  "facebook": "1637188907516435",
+  "youtube": "uXQIV5IPA5M",
+  "fb_reel": "2345990362609205",
+  "fb_story": "1567705901783007",
+  "fb_reel2": "2463556371051100",
+  "yt_short": "kyA3sNDlK6M",
+  "thumb_src": "bot",
+  "timeline": {
+   "len": 1390,
+   "parts": [
+    [
+     0,
+     "⚡ ঝলক"
+    ],
+    [
+     9,
+     "শুরু"
+    ],
+    [
+     41,
+     "Late Night Broadcast"
+    ],
+    [
+     234,
+     "The Burning Smell"
+    ],
+    [
+     385,
+     "Mallika's Call"
+    ],
+    [
+     542,
+     "The Sealed Attic"
+    ],
+    [
+     690,
+     "Trapped Inside"
+    ],
+    [
+     830,
+     "The Walls Dissolve"
+    ],
+    [
+     987,
+     "The Cement Wall"
+    ],
+    [
+     1127,
+     "Forever Sealed"
+    ]
+   ]
+  },
+  "hook_style": "sound",
+  "diary": "লোকবিশ্বাস অনুযায়ী, অকালমৃত্যু বা অপঘাতে মারা যাওয়া মানুষদের আত্মারা অনেক সময় তাদের চেনা মানুষদের সঙ্গে যোগাযোগ করার চেষ্টা করে বলে মনে করা হয়। বাংলার নানা লোককথায় গভীর রাতে নিঃসঙ্গ জায়গায় অলৌকিক বা চেনা কণ্ঠস্বর শোনার এমন বহু প্রচলিত বিশ্বাস রয়েছে।",
+  "tagline": "সেই ফোন কল কি সত্যিই ওপার থেকে এসেছিল?",
+  "district": "kolkata",
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-03-20.mp4"
+ },
+ {
+  "date": "2026-12-03T14:32+00:00",
+  "lang": "bn",
+  "kind": "old_short",
+  "from_video": "OTr8NkLmj80",
+  "title": "ছুটির পরের ফাঁকা স্কুল 🔔 😱 #shorts",
+  "youtube": "EW9woZ134OU",
+  "facebook": null
  }
 ]
