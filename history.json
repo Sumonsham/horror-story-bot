@@ -1410,7 +1410,7 @@
    "yt_views": 2,
    "yt_avg_s": 904,
    "yt_avg_pct": 50.5,
-   "checked": "2026-11-29T10:34+00:00"
+   "checked": "2026-12-03T04:33+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -4883,12 +4883,12 @@
   "stats": {
    "likes": 1,
    "comments": 2,
-   "views": 1,
+   "views": 2,
    "length_s": 1052,
-   "yt_views": 1,
-   "yt_avg_s": 0,
-   "yt_avg_pct": 0,
-   "checked": "2026-11-30T04:33+00:00"
+   "yt_views": 2,
+   "yt_avg_s": 759,
+   "yt_avg_pct": 72.2,
+   "checked": "2026-12-03T04:33+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -4910,7 +4910,7 @@
    "yt_views": 2,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-11-30T04:33+00:00"
+   "checked": "2026-12-03T04:33+00:00"
   }
  },
  {
@@ -5773,7 +5773,7 @@
    "yt_views": 1,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-11-30T04:33+00:00"
+   "checked": "2026-12-03T04:33+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -5945,7 +5945,7 @@
    "yt_views": 3,
    "yt_avg_s": 3,
    "yt_avg_pct": 0.2,
-   "checked": "2026-11-30T04:33+00:00"
+   "checked": "2026-12-03T04:33+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -6898,12 +6898,13 @@
   "stats": {
    "likes": 1,
    "comments": 2,
-   "views": 29,
+   "views": 104,
    "length_s": 1045,
-   "yt_views": 5,
-   "yt_avg_s": 14,
-   "yt_avg_pct": 1.4,
-   "checked": "2026-11-30T04:33+00:00"
+   "yt_views": 56,
+   "yt_avg_s": 24,
+   "yt_avg_pct": 2.4,
+   "yt_drop_at": 3,
+   "checked": "2026-12-03T04:33+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -7045,12 +7046,13 @@
   "stats": {
    "likes": 0,
    "comments": 2,
-   "views": 23,
+   "views": 96,
    "length_s": 1046,
-   "yt_views": 5,
-   "yt_avg_s": 116,
-   "yt_avg_pct": 11.2,
-   "checked": "2026-11-30T04:33+00:00"
+   "yt_views": 62,
+   "yt_avg_s": 38,
+   "yt_avg_pct": 3.7,
+   "yt_drop_at": 3,
+   "checked": "2026-12-03T04:33+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -8101,10 +8103,10 @@
    "comments": 2,
    "views": 2,
    "length_s": 1340,
-   "yt_views": 0,
-   "yt_avg_s": 0,
-   "yt_avg_pct": 0,
-   "checked": "2026-11-30T04:33+00:00"
+   "yt_views": 2,
+   "yt_avg_s": 245,
+   "yt_avg_pct": 18.3,
+   "checked": "2026-12-03T04:33+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -8852,6 +8854,12 @@
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
    "checked": "2026-12-02T10:34+00:00"
+  },
+  "title_test": {
+   "result": "swapped",
+   "views_before": 0,
+   "at": "2026-12-03T04:33+00:00",
+   "thumb": true
   }
  },
  {
@@ -9017,7 +9025,17 @@
   "hook_style": "voice",
   "diary": "লোকবিশ্বাস অনুযায়ী, বাংলার গ্রামাঞ্চলের পোড়ো বাড়ি বা জমিদারবাড়ির চারপাশের ঘন কুয়াশায় মাঝেমধ্যে অশরীরী বা অতৃপ্ত আত্মার উপস্থিতি অনুভূত হয়, যা বহু প্রাচীন লোককথায় জায়গা পেয়েছে।",
   "district": "kolkata",
-  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-02-14.mp4"
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-02-14.mp4",
+  "stats": {
+   "likes": 2,
+   "comments": 2,
+   "views": 0,
+   "length_s": 1193,
+   "yt_views": 0,
+   "yt_avg_s": 0,
+   "yt_avg_pct": 0,
+   "checked": "2026-12-03T04:33+00:00"
+  }
  },
  {
   "date": "2026-12-02T14:31+00:00",
@@ -9154,5 +9172,137 @@
   "tagline": "কুয়াশায় ঢাকা পথে নরেন কার টিকিট কাটছিল?",
   "district": "kolkata",
   "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-02-20.mp4"
+ },
+ {
+  "date": "2026-12-03T08:31+00:00",
+  "lang": "bn",
+  "slot": "2026-12-03@14",
+  "pending_comments": [
+   {
+    "id": "29537017649316969",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1710359464003749"
+   },
+   {
+    "id": "2701849710247824",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1710359464003749",
+    "after": 1796358900.0
+   }
+  ],
+  "source": null,
+  "idea_used": null,
+  "trend_used": "A group of friends doing a late-night paranormal vlog inside an abandoned brick kiln near the Hooghly river capture a shadow hand whispering their exact full na",
+  "len_arm": null,
+  "listener_score": 6.0,
+  "fresh": {
+   "opening": "a song or lullaby nobody should know",
+   "telling": "two friends taking turns to tell what each saw",
+   "ghost": "a ghost who repeats its last day",
+   "twist": "the victim is the one who caused it",
+   "setting": "a new high-rise flat",
+   "fear": "a family secret coming out",
+   "shape": "survival",
+   "details": [
+    "a heavy aluminum intercom handset dangling by a frayed gray wire that buzzes with static e",
+    "the sharp, rhythmic scratching sound of a plastic wall-clock second hand jumping backward ",
+    "the distinct, heavy smell of wet plaster dust mixed with the synthetic aroma of stale pine",
+    "the local apartment complex belief that throwing a used apartment key down the garbage chu",
+    "the everyday high-rise habit of wedging a folded plastic milk packet corner underneath the"
+   ],
+   "universe": true
+  },
+  "style_pick": {
+   "sample": "style_sample_2.mp3",
+   "why": "ghost, paranormal, story",
+   "also": null
+  },
+  "discovery_id": "202612030100-x",
+  "story_class": "fiction",
+  "true_sources": null,
+  "crossover": null,
+  "opening": "question",
+  "category": "jayga",
+  "question_post": null,
+  "title_b": "ফ্ল্যাট ৪০২-এর পিলারে কে আটকে ছিল? 👻",
+  "theme": "A group of friends doing a late-night paranormal vlog inside an abandoned brick kiln near the Hooghly river capture a shadow hand whispering their exact full na",
+  "format": "two friends taking turns to tell what each saw",
+  "part": 0,
+  "continues": false,
+  "series_id": null,
+  "title": "কুয়াশাপুরের নীল জোছনা রহস্য: ফ্ল্যাট নম্বর ৪০২ 👻",
+  "festival": null,
+  "summary": "কুয়াশাপুরের তিরুপতি এনক্লেভের ফ্ল্যাট নম্বর ৪০২-এ রাত কাটাতে গিয়ে শুরু হয় ভয়াবহ আতঙ্ক। দেওয়ালের ভেতরে লুকানো পিলারের পেছন থেকে ভেসে আসে এক করুণ সুর আর পচা ছাইরঙা হাত! কী লুকিয়ে আছে দশ বছর আগের সেই অভিশপ্ত রাতে?",
+  "sequel_of": null,
+  "best_comment_id": null,
+  "special": "",
+  "viewer_story_id": null,
+  "classic_id": null,
+  "episode_summary": null,
+  "karna_origin": null,
+  "hidden": 4,
+  "mystery_answer": 0,
+  "facebook": "1710359464003749",
+  "youtube": "oAnS6DzRLOY",
+  "fb_reel": "29537017649316969",
+  "fb_story": "1527340892633479",
+  "fb_reel2": "2701849710247824",
+  "yt_short": "hEdrjQ3ZzRI",
+  "thumb_src": "bot",
+  "timeline": {
+   "len": 1335,
+   "parts": [
+    [
+     0,
+     "⚡ ঝলক"
+    ],
+    [
+     12,
+     "শুরু"
+    ],
+    [
+     44,
+     "কুয়াশাপুরের রাত"
+    ],
+    [
+     201,
+     "অভিশপ্ত সিঁড়ি"
+    ],
+    [
+     330,
+     "ফ্ল্যাট নম্বর ৪০২"
+    ],
+    [
+     439,
+     "পেছনফেরা সময়"
+    ],
+    [
+     565,
+     "আটকা পড়া রাত"
+    ],
+    [
+     679,
+     "নীল আলোর সংকেত"
+    ],
+    [
+     778,
+     "গোপন দলিল"
+    ],
+    [
+     873,
+     "দেওয়ালের ছায়া-হাত"
+    ],
+    [
+     951,
+     "9"
+    ],
+    [
+     1135,
+     "10"
+    ]
+   ]
+  },
+  "hook_style": "sound",
+  "diary": "লোকবিশ্বাস অনুযায়ী, নদী তীরবর্তী বা নতুন জলাভূমি ভরাটের ওপর তৈরি কনক্রিটের বাড়িতে শীতের ঘন কুয়াশায় অশরীরী ছায়া বা অদ্ভুত শব্দের অনুভূতি প্রবল হয়ে ওঠে। গ্রামীণ বাংলার অনেক পুরানো জনপদে নদীর ধারের নির্জন স্থানে এমন ভৌতিক কল্পকাহিনির প্রচলন দেখা যায়।",
+  "district": "hooghly",
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-03-14.mp4"
  }
 ]
