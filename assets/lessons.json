@@ -1,25 +1,25 @@
 {
  "horror_bn": {
-  "made": "2026-12-03T01:00+00:00",
+  "made": "2026-12-05T01:00+00:00",
   "lessons": [
-   "Videos with strong rural or semi-urban local folklore (e.g., Jalangir Chaimete Jatri, Daspur Bus) outperform abstract classics.",
-   "First-person narratives or grounded listener letters keep retention higher than complex third-person radio dramas.",
-   "Avoid long introductory pacing; chapters where viewers drop off early (like 'Purono Vite') need immediate atmospheric tension within the first minute.",
-   "Keep narrative arcs tighter in multi-part series (like Karnapishachini) to prevent mid-series view drop-offs.",
-   "Shorter, punchier video formats with clear central hooks maintain better average watched percentages."
+   "Prioritize high-stakes, immediate horror: Videos with strong narrative hooks in the first 30-45 seconds (like 'Morguer Khata') retain viewers significantly better than slow-paced setups.",
+   "Tighten chapter transitions: Viewers drop off at specific chapter markers (e.g., 0:30-1:10); ensure these transitions are immediate, tense, and avoid repetitive exposition.",
+   "Leverage 'Real-Life' formats: First-person accounts or 'investigative' styles (like 'Morguer Khata' or 'Rat-Todonto') outperform third-person radio dramas in engagement.",
+   "Keep stories concise: Data suggests that shorter, punchy narratives prevent the 'middle-of-story' drop-off observed in longer, multi-part series.",
+   "Optimize for mobile: Shorts and quick-hit horror stories have higher completion rates; ensure long-form content maintains that same intensity throughout."
   ],
   "titles": [
-   "Titles featuring direct sensory or visual shock elements (blood, footprints, specific times like 'রাত ১২টা') drive higher clicks.",
-   "Question-based hooks in titles ('কেন দুধ ঢালতে হয়?', 'কার নিঃশ্বাস পড়ছে?') prompt higher curiosity than descriptive titles.",
-   "Swapping underperforming titles for localized, high-stakes alternatives helps revive initial engagement."
+   "Use direct questions: Titles that pose a moral or survival dilemma (e.g., 'Would you open the book?') drive higher engagement.",
+   "Focus on specific, eerie locations: Titles mentioning specific settings (e.g., 'Hospital Ward 7', 'Drawer No. 9') perform better than generic 'cursed house' titles.",
+   "Incorporate sensory triggers: Titles using visceral imagery like 'blood', 'breath', or 'fog' attract more clicks than abstract horror themes."
   ],
   "requests": [
-   "Stories involving late-night rural transport ghosts (buses, trains, and ferry ghats)",
-   "Local ghost encounters tied to specific districts on the horror map",
-   "Characters dealing with psychological doubt versus supernatural reality (Ratans's mind vs real sounds)",
-   "Mysterious disappearances near village water bodies and dry ponds",
-   "Haunted neighborhood spots and old abandoned local rooms",
-   "Late-night auditory hauntings like 'Nishi-dak' (night calls)"
+   "Viewers want interactive scenarios: They enjoy being asked what they would do in the protagonist's situation.",
+   "Preference for 'cursed' objects: Stories involving cursed books, registers, or personal items are highly requested.",
+   "Interest in urban legends: Stories set in specific, relatable local places like hospitals, buses, or flats.",
+   "Debatable character morality: Viewers are actively discussing the true nature of characters (e.g., 'Was Bimal really a friend?').",
+   "Themes of generational guilt: Interest in stories where descendants pay for the sins of their ancestors.",
+   "Atmospheric settings: High engagement with stories involving fog, night-time travel, and isolated transport."
   ]
  }
 }

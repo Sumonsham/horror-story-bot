@@ -1,0 +1,37 @@
+{
+ "read_day": "2026-12-05",
+ "ideas": [
+  {
+   "idea": "Getting trapped alone at a desolate midnight railway station",
+   "count": 2,
+   "day": "2026-12-05",
+   "used": true,
+   "used_day": "2026-12-05"
+  },
+  {
+   "idea": "Encountering the supernatural Nishi call at night and the fear of opening doors",
+   "count": 1,
+   "day": "2026-12-05",
+   "used": true,
+   "used_day": "2026-12-05"
+  },
+  {
+   "idea": "Waiting for a ghost bus in deep fog or on a late-night route",
+   "count": 1,
+   "day": "2026-12-05",
+   "used": false
+  },
+  {
+   "idea": "Hearing strange and eerie calls by the river at night",
+   "count": 1,
+   "day": "2026-12-05",
+   "used": false
+  },
+  {
+   "idea": "Being trapped inside a cursed, locked flat at night",
+   "count": 1,
+   "day": "2026-12-05",
+   "used": false
+  }
+ ]
+}

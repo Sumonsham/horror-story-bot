@@ -8872,6 +8872,13 @@
    "views_before": 0,
    "at": "2026-12-03T04:33+00:00",
    "thumb": true
+  },
+  "second_chance": {
+   "day": "2026-12-05",
+   "old": "কর্ণপিশাচিনী #5: ইছামতী নদীর ধারে কুয়াশার রহস্য | পর্ব ১ | পর্ব ১",
+   "new": "কর্ণপিশাচিনী ৫: ইছামতী নদীর ধারের রহস্যময় নিখোঁজ ঘটনা",
+   "views_then": 0,
+   "ok": true
   }
  },
  {
@@ -9337,13 +9344,7 @@
   "date": "2026-12-03T14:31+00:00",
   "lang": "bn",
   "slot": "2026-12-03@20",
-  "pending_comments": [
-   {
-    "id": "2463556371051100",
-    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1637188907516435",
-    "after": 1796380500.0
-   }
-  ],
+  "pending_comments": [],
   "source": null,
   "idea_used": null,
   "trend_used": "A newly married woman in a remote village discovers her mother-in-law grinding strange herbs at midnight and locking the attic door from the outside.",
@@ -9605,10 +9606,6 @@
   "lang": "bn",
   "slot": "2026-12-04@20",
   "pending_comments": [
-   {
-    "id": "1132066213037374",
-    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1702504958043289"
-   },
    {
     "id": "2155755822481861",
     "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1702504958043289",
