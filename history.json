@@ -1546,7 +1546,7 @@
    "comments": 2,
    "views": 0,
    "length_s": 802,
-   "checked": "2026-12-01T04:33+00:00"
+   "checked": "2026-12-04T04:34+00:00"
   }
  },
  {
@@ -2017,7 +2017,7 @@
    "yt_views": 3,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-01T04:33+00:00"
+   "checked": "2026-12-04T04:34+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -2155,7 +2155,7 @@
    "yt_views": 0,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-01T04:33+00:00"
+   "checked": "2026-12-04T04:34+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -2294,7 +2294,7 @@
    "yt_views": 3,
    "yt_avg_s": 7,
    "yt_avg_pct": 0.9,
-   "checked": "2026-12-01T04:33+00:00"
+   "checked": "2026-12-04T04:34+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -2818,7 +2818,7 @@
    "yt_views": 10,
    "yt_avg_s": 14,
    "yt_avg_pct": 61.3,
-   "checked": "2026-12-01T04:33+00:00"
+   "checked": "2026-12-04T04:34+00:00"
   }
  },
  {
@@ -3125,7 +3125,7 @@
    "yt_views": 0,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-01T04:33+00:00"
+   "checked": "2026-12-04T04:34+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -3333,7 +3333,7 @@
    "yt_views": 4,
    "yt_avg_s": 2,
    "yt_avg_pct": 0.2,
-   "checked": "2026-12-01T04:33+00:00"
+   "checked": "2026-12-04T04:34+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -4101,7 +4101,7 @@
    "yt_views": 0,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-01T04:33+00:00"
+   "checked": "2026-12-04T04:34+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -5043,7 +5043,7 @@
    "yt_views": 4,
    "yt_avg_s": 19,
    "yt_avg_pct": 2.3,
-   "checked": "2026-11-30T10:35+00:00"
+   "checked": "2026-12-04T04:34+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -5193,7 +5193,7 @@
    "yt_views": 0,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-01T04:33+00:00"
+   "checked": "2026-12-04T04:34+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -6150,12 +6150,13 @@
   "stats": {
    "likes": 2,
    "comments": 2,
-   "views": 18,
+   "views": 24,
    "length_s": 1752,
-   "yt_views": 12,
-   "yt_avg_s": 278,
-   "yt_avg_pct": 15.9,
-   "checked": "2026-12-01T04:33+00:00"
+   "yt_views": 20,
+   "yt_avg_s": 189,
+   "yt_avg_pct": 10.8,
+   "yt_drop_at": 4,
+   "checked": "2026-12-04T04:34+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -6408,12 +6409,13 @@
   "stats": {
    "likes": 1,
    "comments": 2,
-   "views": 18,
+   "views": 32,
    "length_s": 1310,
-   "yt_views": 7,
-   "yt_avg_s": 48,
-   "yt_avg_pct": 3.7,
-   "checked": "2026-12-01T04:33+00:00"
+   "yt_views": 24,
+   "yt_avg_s": 100,
+   "yt_avg_pct": 7.7,
+   "yt_drop_at": 3,
+   "checked": "2026-12-04T04:34+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -7203,12 +7205,13 @@
   "stats": {
    "likes": 1,
    "comments": 1,
-   "views": 26,
+   "views": 77,
    "length_s": 1099,
-   "yt_views": 13,
-   "yt_avg_s": 28,
-   "yt_avg_pct": 2.6,
-   "checked": "2026-11-30T10:35+00:00"
+   "yt_views": 68,
+   "yt_avg_s": 33,
+   "yt_avg_pct": 3.1,
+   "yt_drop_at": 3,
+   "checked": "2026-12-04T04:34+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -7233,7 +7236,7 @@
    "yt_avg_s": 19,
    "yt_avg_pct": 42.7,
    "yt_drop_at": 17,
-   "checked": "2026-11-30T10:35+00:00"
+   "checked": "2026-12-04T04:34+00:00"
   }
  },
  {
@@ -7371,7 +7374,7 @@
    "likes": 0,
    "comments": 0,
    "views": 0,
-   "checked": "2026-11-30T10:35+00:00"
+   "checked": "2026-12-04T04:34+00:00"
   }
  },
  {
@@ -7511,12 +7514,13 @@
   "stats": {
    "likes": 1,
    "comments": 2,
-   "views": 20,
+   "views": 47,
    "length_s": 1013,
-   "yt_views": 3,
-   "yt_avg_s": 506,
-   "yt_avg_pct": 50.0,
-   "checked": "2026-12-01T04:33+00:00"
+   "yt_views": 36,
+   "yt_avg_s": 63,
+   "yt_avg_pct": 6.3,
+   "yt_drop_at": 3,
+   "checked": "2026-12-04T04:34+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -8221,12 +8225,12 @@
   "stats": {
    "likes": 0,
    "comments": 2,
-   "views": 2,
+   "views": 1,
    "length_s": 784,
-   "yt_views": 0,
-   "yt_avg_s": 0,
-   "yt_avg_pct": 0,
-   "checked": "2026-11-30T10:35+00:00"
+   "yt_views": 1,
+   "yt_avg_s": 40,
+   "yt_avg_pct": 5.1,
+   "checked": "2026-12-04T04:34+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -8375,10 +8379,10 @@
    "comments": 2,
    "views": 1,
    "length_s": 770,
-   "yt_views": 0,
-   "yt_avg_s": 0,
-   "yt_avg_pct": 0,
-   "checked": "2026-12-01T04:33+00:00"
+   "yt_views": 1,
+   "yt_avg_s": 323,
+   "yt_avg_pct": 42.0,
+   "checked": "2026-12-04T04:34+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -9183,6 +9187,12 @@
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
    "checked": "2026-12-03T10:33+00:00"
+  },
+  "title_test": {
+   "result": "swapped",
+   "views_before": 1,
+   "at": "2026-12-04T04:35+00:00",
+   "thumb": true
   }
  },
  {
@@ -9311,7 +9321,17 @@
   "hook_style": "sound",
   "diary": "লোকবিশ্বাস অনুযায়ী, নদী তীরবর্তী বা নতুন জলাভূমি ভরাটের ওপর তৈরি কনক্রিটের বাড়িতে শীতের ঘন কুয়াশায় অশরীরী ছায়া বা অদ্ভুত শব্দের অনুভূতি প্রবল হয়ে ওঠে। গ্রামীণ বাংলার অনেক পুরানো জনপদে নদীর ধারের নির্জন স্থানে এমন ভৌতিক কল্পকাহিনির প্রচলন দেখা যায়।",
   "district": "hooghly",
-  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-03-14.mp4"
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-03-14.mp4",
+  "stats": {
+   "likes": 2,
+   "comments": 2,
+   "views": 0,
+   "length_s": 1335,
+   "yt_views": 0,
+   "yt_avg_s": 0,
+   "yt_avg_pct": 0,
+   "checked": "2026-12-04T04:34+00:00"
+  }
  },
  {
   "date": "2026-12-03T14:31+00:00",
@@ -9441,5 +9461,128 @@
   "title": "ছুটির পরের ফাঁকা স্কুল 🔔 😱 #shorts",
   "youtube": "EW9woZ134OU",
   "facebook": null
+ },
+ {
+  "date": "2026-12-04T08:31+00:00",
+  "lang": "bn",
+  "slot": "2026-12-04@14",
+  "pending_comments": [
+   {
+    "id": "1133587689547097",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1867355677801659"
+   },
+   {
+    "id": "3794648120723899",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1867355677801659",
+    "after": 1796445300.0
+   }
+  ],
+  "source": null,
+  "idea_used": null,
+  "trend_used": "Five college girls returning on a single scooter late at night who spot a headless entity standing beneath a highway streetlamp.",
+  "len_arm": null,
+  "listener_score": 7.0,
+  "fresh": {
+   "opening": "a dying person's last words",
+   "telling": "third-person radio drama",
+   "ghost": "a child spirit looking for its mother",
+   "twist": "the 'cure' makes it worse",
+   "setting": "a tea garden in the hills",
+   "fear": "a journey that cannot be turned back",
+   "shape": "legend",
+   "details": [
+    "a heavy brass pruning shears with a missing thumb-loop that snips once on its own inside a",
+    "the distinct, pungent smell of crushed eucalyptus leaves mixed with the sour, fermented ta",
+    "the local hill-station belief that rubbing green tea-buds over a child's eyelids before du",
+    "the everyday plantation custom of spreading dried prune-stones across the packing-house fl",
+    "the dry, rhythmic scratching sound of a woven bamboo tea-withering tray being dragged acro"
+   ]
+  },
+  "style_pick": {
+   "sample": "style_sample_1.mp3",
+   "why": "entity, familiar, shifts",
+   "also": null
+  },
+  "discovery_id": "202612040100-x",
+  "story_class": "fiction",
+  "true_sources": null,
+  "crossover": null,
+  "opening": "question",
+  "category": "shohor",
+  "question_post": null,
+  "title_b": "কার্শিয়াঙের পরিত্যক্ত প্যাকিং-হাউসে কার চিৎকার? 🏔️",
+  "theme": "Five college girls returning on a single scooter late at night who spot a headless entity standing beneath a highway streetlamp.",
+  "format": "third-person radio drama",
+  "part": 0,
+  "continues": false,
+  "series_id": null,
+  "title": "Happy Valley Tea Estate | happy valley tea estate packing house night horror",
+  "festival": null,
+  "summary": "কার্শিয়াঙের হ্যাপি ভ্যালি চা বাগানের এক পরিত্যক্ত প্যাকিং-হাউসে অডিও ফাইল রেকর্ড করতে পৌঁছায় অনির্বাণ ও রিনী। কিন্তু রাত ১২টা বাজতেই পাইন কাঠের মেঝের নিচে শুরু হয় এক অভিশপ্ত তাণ্ডব! ১৯৭৫ সালের সেই ১২টি শিশুর আর্তনাদ কি আজ রাতে রক্ত দাবি করছে? পুরো ভিডিওটি দেখে কমেন্টে জানান আপনার মতামত।",
+  "sequel_of": null,
+  "best_comment_id": null,
+  "special": "",
+  "viewer_story_id": null,
+  "classic_id": null,
+  "episode_summary": null,
+  "karna_origin": null,
+  "hidden": 3,
+  "mystery_answer": 0,
+  "facebook": "1867355677801659",
+  "youtube": "eNA67gTJ-C8",
+  "fb_reel": "1133587689547097",
+  "fb_story": "1630095151649878",
+  "fb_reel2": "3794648120723899",
+  "yt_short": "php3cFQfSU4",
+  "thumb_src": "bot",
+  "timeline": {
+   "len": 1158,
+   "parts": [
+    [
+     0,
+     "⚡ ঝলক"
+    ],
+    [
+     7,
+     "শুরু"
+    ],
+    [
+     23,
+     "অভিশপ্ত প্যাকিং-হাউস"
+    ],
+    [
+     242,
+     "অভিশপ্ত ইতিহাস"
+    ],
+    [
+     443,
+     "অভিশাপের জাগরণ"
+    ],
+    [
+     559,
+     "রক্তের ঋণ"
+    ],
+    [
+     674,
+     "বরফের কবরে"
+    ],
+    [
+     771,
+     "আত্মত্যাগ"
+    ],
+    [
+     967,
+     "ভোরের নিস্তব্ধতা"
+    ],
+    [
+     1059,
+     "রক্তঋণ"
+    ]
+   ]
+  },
+  "hook_style": "voice",
+  "diary": "লোকবিশ্বাস অনুযায়ী, পাহাড়ি অঞ্চলের দীর্ঘদিন ধরে পরিত্যক্ত পুরনো চা বাগান বা গুদামঘরে সন্ধ্যার পর অজানা অশরীরী শক্তির উপস্থিতি ও কান্নার শব্দ শোনা যায় বলে অনেকে মনে করেন।",
+  "district": "darjeeling",
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-04-14.mp4"
  }
 ]
