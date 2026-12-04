@@ -8525,12 +8525,12 @@
   "stats": {
    "likes": 1,
    "comments": 2,
-   "views": 2,
+   "views": 1,
    "length_s": 873,
-   "yt_views": 0,
-   "yt_avg_s": 0,
-   "yt_avg_pct": 0,
-   "checked": "2026-12-01T10:33+00:00"
+   "yt_views": 1,
+   "yt_avg_s": 172,
+   "yt_avg_pct": 19.7,
+   "checked": "2026-12-04T10:34+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -9325,13 +9325,25 @@
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
    "checked": "2026-12-04T04:34+00:00"
+  },
+  "title_test": {
+   "result": "swapped",
+   "views_before": 0,
+   "at": "2026-12-04T10:34+00:00",
+   "thumb": true
   }
  },
  {
   "date": "2026-12-03T14:31+00:00",
   "lang": "bn",
   "slot": "2026-12-03@20",
-  "pending_comments": [],
+  "pending_comments": [
+   {
+    "id": "2463556371051100",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1637188907516435",
+    "after": 1796380500.0
+   }
+  ],
   "source": null,
   "idea_used": null,
   "trend_used": "A newly married woman in a remote village discovers her mother-in-law grinding strange herbs at midnight and locking the attic door from the outside.",
@@ -9439,7 +9451,17 @@
   "diary": "লোকবিশ্বাস অনুযায়ী, অকালমৃত্যু বা অপঘাতে মারা যাওয়া মানুষদের আত্মারা অনেক সময় তাদের চেনা মানুষদের সঙ্গে যোগাযোগ করার চেষ্টা করে বলে মনে করা হয়। বাংলার নানা লোককথায় গভীর রাতে নিঃসঙ্গ জায়গায় অলৌকিক বা চেনা কণ্ঠস্বর শোনার এমন বহু প্রচলিত বিশ্বাস রয়েছে।",
   "tagline": "সেই ফোন কল কি সত্যিই ওপার থেকে এসেছিল?",
   "district": "kolkata",
-  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-03-20.mp4"
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-03-20.mp4",
+  "stats": {
+   "likes": 2,
+   "comments": 2,
+   "views": 1,
+   "length_s": 1390,
+   "yt_views": 0,
+   "yt_avg_s": 0,
+   "yt_avg_pct": 0,
+   "checked": "2026-12-04T10:34+00:00"
+  }
  },
  {
   "date": "2026-12-03T14:32+00:00",
@@ -9448,7 +9470,16 @@
   "from_video": "OTr8NkLmj80",
   "title": "ছুটির পরের ফাঁকা স্কুল 🔔 😱 #shorts",
   "youtube": "EW9woZ134OU",
-  "facebook": null
+  "facebook": null,
+  "stats": {
+   "likes": 0,
+   "comments": 0,
+   "views": 39,
+   "yt_views": 0,
+   "yt_avg_s": 0,
+   "yt_avg_pct": 0,
+   "checked": "2026-12-04T10:34+00:00"
+  }
  },
  {
   "date": "2026-12-04T08:31+00:00",
@@ -9568,5 +9599,153 @@
   "diary": "লোকবিশ্বাস অনুযায়ী, পাহাড়ি অঞ্চলের দীর্ঘদিন ধরে পরিত্যক্ত পুরনো চা বাগান বা গুদামঘরে সন্ধ্যার পর অজানা অশরীরী শক্তির উপস্থিতি ও কান্নার শব্দ শোনা যায় বলে অনেকে মনে করেন।",
   "district": "darjeeling",
   "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-04-14.mp4"
+ },
+ {
+  "date": "2026-12-04T14:31+00:00",
+  "lang": "bn",
+  "slot": "2026-12-04@20",
+  "pending_comments": [
+   {
+    "id": "1132066213037374",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1702504958043289"
+   },
+   {
+    "id": "2155755822481861",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1702504958043289",
+    "after": 1796466900.0
+   }
+  ],
+  "source": null,
+  "idea_used": null,
+  "trend_used": null,
+  "len_arm": null,
+  "listener_score": 6.0,
+  "fresh": {
+   "opening": "a dying person's last words",
+   "telling": "a confession told to a priest or a stranger",
+   "ghost": "a child spirit looking for its mother",
+   "twist": "the 'cure' makes it worse",
+   "setting": "a tea garden in the hills",
+   "fear": "a journey that cannot be turned back",
+   "shape": "legend",
+   "details": [
+    "a heavy tin pruning shears with a rusted butterfly screw that tightens by itself during tw",
+    "the sharp, metallic scent of cold mountain spring water mixed with the oily tang of wet ca",
+    "the local hill custom of tying a knot in a torn green plastic tea-plucking apron and leavi",
+    "an everyday tea-estate habit of scouring blackened copper tea-sampling kettles with coarse",
+    "the dry, crackling sound of sun-dried silver oak leaves being ground into fine dust under "
+   ]
+  },
+  "style_pick": {
+   "sample": "style_sample_3.mp3",
+   "why": "highway, night",
+   "also": null
+  },
+  "discovery_id": null,
+  "story_class": null,
+  "true_sources": null,
+  "crossover": null,
+  "opening": null,
+  "category": "karna",
+  "question_post": null,
+  "title_b": "দরজার ওপাশে কে দাঁড়িয়ে আছে? 😱 | পর্ব 2",
+  "theme": "a new Karna Pishachini case - its topic: A lonely highway rest stop in rural Bengal where a late-night truck driver picks up a passenger clutching a glowing antique manuscript, only to discover the man",
+  "format": "Bapi tells his uncle Nilkantha's case, with real dialogue between the characters",
+  "part": 2,
+  "continues": false,
+  "series_id": "2026-12-01T10:34+00:00",
+  "title": "🎧 কর্ণপিশাচিনী #5: ইছামতী নদীর ধারে কুয়াশার রহস্য | পর্ব ২",
+  "festival": null,
+  "summary": "ইছামতী নদীর ধারের নির্জন ধাবায় একের পর এক রহস্য লুকিয়ে আছে। পেছনের ঘর থেকে ভেসে আসা আওয়াজ আর সেই রক্তমাখা পান্ডুলিপি কি উন্মোচন করবে চল্লিশ বছরের পুরোনো অভিশাপ?",
+  "sequel_of": null,
+  "best_comment_id": null,
+  "special": "karna",
+  "viewer_story_id": null,
+  "classic_id": null,
+  "episode_summary": "",
+  "karna_origin": true,
+  "hidden": 3,
+  "mystery_answer": 0,
+  "facebook": "1702504958043289",
+  "youtube": "UTCllRmJ3tU",
+  "fb_reel": "1132066213037374",
+  "fb_story": "2048598792500883",
+  "fb_reel2": "2155755822481861",
+  "yt_short": "yI-25FDcKa0",
+  "thumb_src": "bot",
+  "timeline": {
+   "len": 1446,
+   "parts": [
+    [
+     0,
+     "⚡ ঝলক"
+    ],
+    [
+     10,
+     "শুরু"
+    ],
+    [
+     47,
+     "অভিশপ্ত ধাবার রাত"
+    ],
+    [
+     190,
+     "অন্ধকার পেছনের ঘর"
+    ],
+    [
+     279,
+     "গোপন কুঠুরির রহস্য"
+    ],
+    [
+     393,
+     "রেকর্ডারের ভয়েস"
+    ],
+    [
+     488,
+     "অন্ধকারের ফাঁদ"
+    ],
+    [
+     576,
+     "রক্তের হিসাব"
+    ],
+    [
+     649,
+     "নিখোঁজ খাতা"
+    ],
+    [
+     751,
+     "দরজার ওপাশে আতঙ্ক"
+    ],
+    [
+     836,
+     "অভিশপ্ত নারীর আত্মপ্রকাশ"
+    ],
+    [
+     930,
+     "ইছামতির কর্দমাক্ত তীরে"
+    ],
+    [
+     1018,
+     "নদীর গতির বিপরীতে মন্ত্র"
+    ],
+    [
+     1091,
+     "নদীর শান্ত হওয়া ও পিশাচীর অন্তর্ধান"
+    ],
+    [
+     1167,
+     "সকালের ফেরা ও নীলকণ্ঠ মামা"
+    ],
+    [
+     1246,
+     "অভিশাপের শেষ পরিণতি"
+    ]
+   ]
+  },
+  "hook_style": "voice",
+  "diary": "লোকবিশ্বাস অনুযায়ী, নদী বা মহাশ্মশানের ধারের নির্জন স্থানে অতৃপ্ত আত্মারা ঘুরে বেড়ায় এবং অনেক সময় কর্ণপিশাচিনী সাধনার মাধ্যমে অতিপ্রাকৃত শক্তি অর্জনের চর্চা করা হতো বলে লোককথায় প্রচলিত আছে।",
+  "tagline": "নদীর জল কি ধাবার পাপ ধুতে পারবে?",
+  "district": "nadia",
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-04-20.mp4"
  }
 ]
