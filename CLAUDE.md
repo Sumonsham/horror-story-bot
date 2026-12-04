@@ -119,3 +119,13 @@ Ground rules (details in the skill and `engine2/RIG_PIPELINE.md`):
   horror mode `clone_test` sends him before/after samples on Telegram (nothing posted). Any failure = the bot's own
   voice. Policy: YouTube lists cloning one's own voice for voice-overs as minor (the bot already sets
   containsSyntheticMedia); Meta asks a label for realistic AI voices - a video that used it says so in the description.
+- Thumbnail art director (owner, 4 Dec 2026): `thumb_director.py` (same file in both repos). Gemini reads the story
+  (the ghost as told, the most gripping moment, the place); six choices (picture style, camera, palette, title place,
+  letter look, frame effect) + the tall title place come from the video's date@slot so consecutive videos share
+  NONE of them (repeat only after ~72 000 videos; same story = same design in the night list, the morning picture
+  and the run). No red anywhere (palettes, prompts, red in the picture turned to the palette colour). Horror: a ghost
+  always, the story's TITLE always on it (both bots now write the title). 16:9 and 9:16 have their own layouts;
+  the second (B) thumbnail = the next design, title mirrored with the picture. The Telegram / ChatGPT prompt has the
+  same design AND the title to write on the picture. extras.title_poster(design=...) draws it; the cartoon's own
+  drawn picture puts the people where the design leaves room (tvtoon/bot.poster subject=). THUMB_DIRECTOR=0 = old
+  formula, THUMB_DIRECTOR_AI=0 = no Gemini reading.

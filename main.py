@@ -11679,7 +11679,7 @@ def _story_cast(plan):
     return story
 
 
-def thumb_plan(story, cast, special, cat):
+def thumb_plan(story, cast, special, cat, slot_key=None):
     """The thumbnail picture of a story - YOUR formula (7 Nov 2026) filled with this story's ghost, place and
     moment. Returns (prompt, formula, hero, ghost's name, the story's thumbnail idea)."""
     ti = story.get("thumbnail_image") or {}
@@ -11703,6 +11703,18 @@ def thumb_plan(story, cast, special, cat):
             subj = f"the face of {subj}"
         t_prompt = extras.user_thumb_prompt(tkind, subj, ti.get("place") or cast.setting,
                                             ti.get("moment") or ti.get("action") or "")
+    if env("THUMB_DIRECTOR") != "0":                # (4 Dec 2026) the thumbnail art director: a new look every video
+        try:
+            import thumb_director as TD
+            d_ = TD.design("horror", slot_key or SLOT, hours=(NOON, EVENING))
+            bits = TD.read_story(story, story.get("title", ""), "horror", log)
+            if not bits.get("subject"):
+                bits["subject"] = describe(gname) if gname else (ghost or "a terrifying ghost")
+            story["_thumb_design"], story["_thumb_bits"] = d_, bits
+            log("Thumbnail design: " + TD.tokens(d_))
+            return TD.image_prompt(d_, bits), tkind, hero, gname, ti
+        except Exception as e:
+            log("  thumbnail director skipped:", str(e)[:120])
     if cartoon25d_on():
         try:
             import cartoon25d
@@ -11955,10 +11967,13 @@ def cartoon_prep_run():
     return saved
 
 
-def chatgpt_prompt(plan, tall=False):
+def chatgpt_prompt(plan, tall=False, slot_key=None):
     """what you paste into ChatGPT for this story's thumbnail picture (your formula, this story's ghost and place)"""
     story = _story_cast(plan)
-    t_prompt = thumb_plan(story, Cast(story), plan.get("special"), plan.get("cat"))[0]
+    t_prompt = thumb_plan(story, Cast(story), plan.get("special"), plan.get("cat"), slot_key)[0]
+    if story.get("_thumb_design"):                   # (4 Dec 2026) the same design + the TITLE written on the picture
+        import thumb_director as TD
+        return TD.owner_prompt(story["_thumb_design"], story.get("_thumb_bits") or {}, _plan_title(plan), tall)
     if tall:
         t_prompt = re.sub(r"16\s*:\s*9\s*landscape|landscape\s*16\s*:\s*9|16\s*:\s*9", "9:16 tall portrait", t_prompt)
         t_prompt = re.sub(r"\bwide landscape\b|\blandscape\b", "tall portrait", t_prompt)
@@ -12452,7 +12467,8 @@ def send_title_list(day):
     lines += ["", "নিজের thumbnail দিতে চাইলে প্রতিটা গল্পের জন্য ২টো ছবি: একটা চওড়া (16:9 - মূল ভিডিও) আর একটা লম্বা "
               "(9:16 - Reel/Short)। নিচের message-গুলোয় প্রতিটা গল্পের লেখা আর ChatGPT-র লেখা আছে।",
               "ছবি পাঠানোর সময় নিচে শুধু লিখুন 1 (দুপুরের) বা 2 (রাতের) - কোনটা চওড়া কোনটা লম্বা, bot নিজেই বুঝবে। "
-              "ছবির লেখা আপনি নিজে বসাবেন - bot আপনার ছবি হুবহু দেবে, তার উপর কিছু লিখবে না।",
+              "prompt-এ গল্পের নামও লেখা আছে, তাই ছবিতেই নাম লেখা হয়ে আসবে - bot আপনার ছবি হুবহু দেবে, তার উপর "
+              "কিছু লিখবে না।",
               "⏰ 1-এর ছবি সকাল ৮টার মধ্যে, 2-এর ছবি বিকেল ৪টের মধ্যে (রাতেই পাঠানো সবচেয়ে ভালো)। কিছু না পাঠালে "
               "bot নিজের thumbnail দেবে।"]
     ok = _tg_text("\n".join(lines))
@@ -12462,8 +12478,9 @@ def send_title_list(day):
             _tg_text(f"{SLOT_NO[h]}️⃣ {SLOT_BN[h]}: {_plan_title(p)}\n\n{story_peek(p)}\n\n"
                      f"গল্প পছন্দ না হলে লিখুন: {SLOT_NO[h]} বদলাও (চাইলে পরে কী চান, যেমন '{SLOT_NO[h]} বদলাও, "
                      "গ্রামের গল্প চাই')")
-            _tg_text(f"{SLOT_NO[h]}️⃣ চওড়া ছবি (16:9) - ChatGPT-তে এটা paste করুন:\n\n{chatgpt_prompt(p)}")
-            _tg_text(f"{SLOT_NO[h]}️⃣ লম্বা ছবি (9:16) - ChatGPT-তে এটা paste করুন:\n\n{chatgpt_prompt(p, tall=True)}")
+            _tg_text(f"{SLOT_NO[h]}️⃣ চওড়া ছবি (16:9) - ChatGPT-তে এটা paste করুন:\n\n{chatgpt_prompt(p, slot_key=f'{day}@{h}')}")
+            _tg_text(f"{SLOT_NO[h]}️⃣ লম্বা ছবি (9:16) - ChatGPT-তে এটা paste করুন:\n\n"
+                     f"{chatgpt_prompt(p, tall=True, slot_key=f'{day}@{h}')}")
         except Exception as e:
             log("  ChatGPT idea not sent:", str(e)[:100])
     if ok:
@@ -13146,7 +13163,7 @@ def premake_thumbs(day):
             continue
         story = _story_cast(plan)
         cast = Cast(story)
-        t_prompt, tkind, hero, gname, _ti = thumb_plan(story, cast, plan.get("special"), plan.get("cat"))
+        t_prompt, tkind, hero, gname, _ti = thumb_plan(story, cast, plan.get("special"), plan.get("cat"), key)
         seed = random.randint(1, 1_000_000)
         cands = []
         if not MOCK:
@@ -13178,8 +13195,9 @@ def premake_thumbs(day):
             lang = plan.get("lang") if plan.get("lang") in LANGS else "bn"
             small = _thumb_small(plan, int(plan.get("part") or 0), plan.get("special"), lang,
                                  bool(story.get("true_label")))
-            extras.title_poster(out, extras.thumb_words(story, _plan_title(plan)), pv, tkind, small=small,
-                                fallback_font=FONT or find_font(lang))
+            extras.title_poster(out, _plan_title(plan) if story.get("_thumb_design") else
+                                extras.thumb_words(story, _plan_title(plan)), pv, tkind, small=small,
+                                fallback_font=FONT or find_font(lang), design=story.get("_thumb_design"))
             tg_photo(pv, f"{SLOT_NO[h]}️⃣ {SLOT_BN[h]}: {_plan_title(plan)}\nbot-এর thumbnail এরকম হবে। নিজেরটা দিতে "
                          f"চাইলে ছবিটা পাঠান, নিচে {SLOT_NO[h]} লিখে।")
         except Exception as e:
@@ -15846,19 +15864,25 @@ def main():
         series_bn or "", L["part"].format(n=bn_part) if part else "") if x)
     title_done = False
     # YouTube's advice (8 Nov 2026): 2-4 BIG words that ADD to the title (a question, a warning) - not the title again
-    tw = own if env("THUMB_WORDS") == "title" else extras.thumb_words(story, title)
+    dsg = story.get("_thumb_design")                 # (4 Dec 2026) the art director's design: the story's TITLE on it
+    tw = own if (env("THUMB_WORDS") == "title" or dsg) else extras.thumb_words(story, title)
     if env("POSTER_STYLE") not in ("old", "words"):
         try:
-            extras.title_poster(thumb_base, tw, thumb, tkind, small=small, fallback_font=FONT)
+            extras.title_poster(thumb_base, tw, thumb, tkind, small=small, fallback_font=FONT, design=dsg)
             extras.title_poster(thumb_base, tw, os.path.join(WORK, "thumbnail_portrait.jpg"), tkind, small=small,
-                                portrait=True, fallback_font=FONT)
+                                portrait=True, fallback_font=FONT, design=dsg)
             try:                                     # a SECOND thumbnail (used only if the video gets few views):
                 mir = os.path.join(WORK, "thumb_base_b.jpg")   # the picture mirrored, the title's own words
                 Image.open(thumb_base).convert("RGB").transpose(Image.FLIP_LEFT_RIGHT).save(mir, quality=92)
                 tb_title = re.sub(r"\s*\|.*$", "", str(story.get("title_b") or "")).strip() or own
                 tb_title = tb_title if tb_title != tw else own
+                dsg_b = None
+                if dsg:                                  # the second one in the NEXT design's look
+                    import thumb_director as TD
+                    dsg_b = TD.mirrored(dsg, "horror", SLOT, hours=(NOON, EVENING))
                 extras.title_poster(mir, tb_title, os.path.join(WORK, "thumbnail_b.jpg"),
-                                    "h_closeup" if tkind != "h_closeup" else "h_cinematic", small=small, fallback_font=FONT)
+                                    "h_closeup" if tkind != "h_closeup" else "h_cinematic", small=small, fallback_font=FONT,
+                                    design=dsg_b)
             except Exception as e:
                 log("  second thumbnail skipped:", str(e)[:100])
             title_done = True

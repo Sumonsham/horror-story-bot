@@ -377,7 +377,7 @@ def _mood(text):
     return "happy"
 
 
-def poster(ep, hero, second, out_jpg, W, H, moment=""):
+def poster(ep, hero, second, out_jpg, W, H, moment="", subject="center"):
     """29 Nov 2026 (owner: 'the automatic thumbnails must be made with THESE vector characters'): the thumbnail
     picture drawn by the cartoon itself - the story's own place (its painted set when it has one) and the hero (and
     the second character) BIG in the frame, with the face and gesture of the moment. No picture service, and it
@@ -416,9 +416,11 @@ def poster(ep, hero, second, out_jpg, W, H, moment=""):
     mood = _mood(moment)
     ges = {"happy": "explain", "laughing": "belly_laugh", "scared": "scared", "angry": "point", "surprised": "shrug",
            "sad": None}.get(mood)
-    people = [(s_id, W * 0.70, 0.86, "surprised" if mood != "sad" else "sad", None)] \
+    # (4 Dec 2026) subject = where the thumbnail director wants the people: the title takes the other side
+    xs = {"right": (0.86, 0.64, 0.68), "left": (0.14, 0.36, 0.32)}.get(subject, (0.70, 0.33, 0.5))
+    people = [(s_id, W * xs[0], 0.86, "surprised" if mood != "sad" else "sad", None)] \
         if s_id and s_id != h_id else []
-    people.append((h_id, W * (0.33 if people else 0.5), 1.0, mood, ges))
+    people.append((h_id, W * (xs[1] if people else xs[2]), 1.0, mood, ges))
     for cid, x, k, emo, g in people:                             # (the second one first: the hero stands in front)
         pp = PP.make(CH.SPECS[cid]) if hasattr(PP, "make") else PP.Puppet(CH.SPECS[cid])
         st = SH.still_state(cid, pp, emo, g, 0.25 if x < W / 2 else -0.25)

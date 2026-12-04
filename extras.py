@@ -4777,7 +4777,7 @@ USER_THUMB = {
     "h_closeup": (
         "Visually shocking, high-impact horror movie poster image, 16:9 landscape. An intense close-up of {subject}: "
         "an extremely terrifying and mysterious supernatural face or haunted figure, on the RIGHT half of the frame, "
-        "staring straight at the viewer. Deep black background, dark crimson red lighting, cold blue highlights, "
+        "staring straight at the viewer. Deep black background, deep teal and violet lighting, cold blue highlights, "
         "cinematic smoke, realistic textures and dramatic shadows - the viewer feels something horrifying is about "
         "to happen. {moment} Clean composition, not overcrowded. The LEFT 45% is deep black smoke only (space for a "
         "big title). Emotionally powerful, impossible to ignore, not gory, no blood. No text, no letters, no words, "
@@ -4823,7 +4823,7 @@ CARTOON_THUMB_KIND = {**{c: "c_funny" for c in ("gopal", "birbal", "funny", "wit
 
 CTR_HORROR = (" CLICK-WORTHY ON A PHONE: one single strong focal point (the ghost's face, a glowing lantern, an eerie "
               "silhouette in a lit doorway), uncluttered; bright rim light and high contrast with ONE vivid colour "
-              "accent (crimson red, sickly green or cold blue glow) - never a muddy, all-dark picture.")
+              "accent (sickly green, cold blue or violet glow - never red) - never a muddy, all-dark picture.")
 CTR_CARTOON = (" CLICK-WORTHY ON A PHONE: one single clear focal point (the main character's big expressive face), "
                "uncluttered, very bright and high contrast.")
 
@@ -4959,10 +4959,15 @@ def _fx_line(img, xy, text, font, top, bottom, stroke, sw, depth, ext, glow, glo
     return out.convert("RGB")
 
 
-def title_poster(base_img, title, out, kind, small="", portrait=False, fallback_font=None):
+def title_poster(base_img, title, out, kind, small="", portrait=False, fallback_font=None, design=None):
     """Your thumbnail: the picture + ONLY the Bengali title, huge, on the side away from the ghost / characters
     (blood-red and glowing white for horror, yellow-white or blood-red for a real incident, bright colourful 3D
-    letters with a thick white outline for cartoons). small = an optional little line (part number / true story)."""
+    letters with a thick white outline for cartoons). small = an optional little line (part number / true story).
+    design = the thumbnail art director's design (thumb_director.py, 4 Dec 2026): a new look every video, no red."""
+    if design:
+        import thumb_director
+        return thumb_director.render(base_img, title, out, design, small=small, tall=portrait,
+                                     fallback_font=fallback_font)
     from PIL import ImageEnhance
     W_, H_ = (1080, 1920) if portrait else (1280, 720)
     src = Image.open(base_img).convert("RGB")
