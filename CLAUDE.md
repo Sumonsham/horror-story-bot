@@ -115,7 +115,7 @@ Ground rules (details in the skill and `engine2/RIG_PIPELINE.md`):
 - The owner's own voice (owner, 2 Dec 2026, confirmed "Haa, banan"): `owner_clone.py` (same file in both repos). The
   opening line and the goodbye are spoken by the normal voice system as before, then ONLY those lines get the owner's
   tone colour (OpenVoice V2 converter, MIT, CPU; model from the official HF page, cached ~/.cache/sks_openvoice; his
-  voice print from HIS OWN Telegram clips only, never stored in the repo). Off until repo variable OWNER_CLONE=1;
+  voice print from HIS OWN Telegram clips only, never stored in the repo). ON by default since 5 Dec 2026 (OWNER_CLONE=0 off);
   horror mode `clone_test` sends him before/after samples on Telegram (nothing posted). Any failure = the bot's own
   voice. Policy: YouTube lists cloning one's own voice for voice-overs as minor (the bot already sets
   containsSyntheticMedia); Meta asks a label for realistic AI voices - a video that used it says so in the description.

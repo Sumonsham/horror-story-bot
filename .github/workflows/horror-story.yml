@@ -142,14 +142,14 @@ jobs:
           restore-keys: clips-
 
       - name: Install the owner's own-voice converter (only when switched on, or for mode clone_test)
-        if: vars.OWNER_CLONE == '1' || github.event.inputs.mode == 'clone_test'
+        if: vars.OWNER_CLONE != '0'
         run: |
           pip install -q torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
           pip install -q librosa soundfile
           pip install -q --no-deps git+https://github.com/myshell-ai/OpenVoice.git
 
       - name: Cache the owner's voice model (OpenVoice V2 converter)
-        if: vars.OWNER_CLONE == '1' || github.event.inputs.mode == 'clone_test'
+        if: vars.OWNER_CLONE != '0'
         uses: actions/cache@v4
         with:
           path: ~/.cache/sks_openvoice
@@ -247,7 +247,7 @@ jobs:
           CONTINUITY: ${{ vars.CONTINUITY }}
           PLAIN_ORDERS: ${{ vars.PLAIN_ORDERS }}
           TVTOON_INSPECT: ${{ vars.TVTOON_INSPECT }}
-          OWNER_CLONE: ${{ vars.OWNER_CLONE }}             # 1 = the opening + the goodbye in the owner's own voice
+          OWNER_CLONE: ${{ vars.OWNER_CLONE || '1' }}      # ON (owner, 5 Dec 2026); 0 = the bot's own voice
           HOUSE: ${{ vars.HOUSE }}
           PRODUCER: ${{ vars.PRODUCER }}
           PITCH_ROOM: ${{ vars.PITCH_ROOM }}
