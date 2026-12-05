@@ -191,3 +191,7 @@ Ground rules (details in the skill and `engine2/RIG_PIPELINE.md`):
   `tvtoon/ambient.py` - drawn flocks of birds cross the sky (flap + glide; a horror night gets bats; never in close
   shots), rings open on the painting's pond (+ now and then a fish's splash), butterflies by day; livebg's leaves now
   sway in rolling gusts with the tree tops bending more than the bushes. TVTOON_AMBIENT=0 off.
+- Rounded, lit characters (owner, 6 Dec 2026: "character gulo realistic korun"): `tvtoon/shade3d.py` - each puppet
+  is drawn on its own canvas (`scene._draw_shaded`), every area closed by the parts' own outlines (not the thin face
+  lines) gets a soft round relief lit from the sun's side in the scene's light colour (sheen + form shadow + a light
+  shadow where parts meet). Ghosts are left as before. TVTOON_SHADE3D=0 off.

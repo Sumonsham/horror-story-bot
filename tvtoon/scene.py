@@ -1150,6 +1150,41 @@ class Scene:
             out = cv2.addWeighted(out, 1.0, g, a, -a * 128)
         return out
 
+    def _draw_shaded(self, ctx, pf, st, x, gy, sc_, h_full, sun, ghost):
+        """(6 Dec 2026, owner: "character gulo realistic korun") the puppet drawn on its own canvas, every area
+        rounded and lit by the scene's light (shade3d.py), then put into the picture"""
+        from tvtoon import shade3d as _S3
+        if ghost or not _S3.on():
+            return pf.pp.draw(ctx, st, x, gy, sc_, solver=AN.solve_legs)
+        try:
+            tgt = ctx.get_target()
+            TW, TH = tgt.get_width(), tgt.get_height()
+            pts = [ctx.user_to_device(px_, py_) for px_ in (x - h_full * 0.9, x + h_full * 0.9)
+                   for py_ in (gy - h_full * 1.25 - st.get("float_y", 0.0), gy + h_full * 0.12)]
+            bx0 = max(0, int(min(p_[0] for p_ in pts)) - 4)
+            by0 = max(0, int(min(p_[1] for p_ in pts)) - 4)
+            bx1 = min(TW, int(max(p_[0] for p_ in pts)) + 4)
+            by1 = min(TH, int(max(p_[1] for p_ in pts)) + 4)
+            if bx1 - bx0 < 8 or by1 - by0 < 8:
+                return pf.pp.draw(ctx, st, x, gy, sc_, solver=AN.solve_legs)
+            tmp = cairo.ImageSurface(cairo.FORMAT_ARGB32, bx1 - bx0, by1 - by0)
+            tc = cairo.Context(tmp)
+            tc.set_matrix(ctx.get_matrix().multiply(cairo.Matrix(x0=-bx0, y0=-by0)))
+            Wd = pf.pp.draw(tc, st, x, gy, sc_, solver=AN.solve_legs)
+            tmp.flush()
+            arr = np.ndarray((tmp.get_height(), tmp.get_stride() // 4, 4), np.uint8, tmp.get_data())
+            dev_h = abs(ctx.user_to_device_distance(0, h_full)[1])
+            _S3.apply(arr[:, : tmp.get_width()], dev_h, -1.0 if sun >= 0 else 1.0, PP.SCENE_LIGHT)
+            tmp.mark_dirty()
+            ctx.save()
+            ctx.identity_matrix()
+            ctx.set_source_surface(tmp, bx0, by0)
+            ctx.paint()
+            ctx.restore()
+            return Wd
+        except Exception:
+            return pf.pp.draw(ctx, st, x, gy, sc_, solver=AN.solve_legs)
+
     def _draw_person(self, ctx, cid, t, sun, st=None, x=None, lift=0.0, shadow=True):
         if True:
             pf = self.perf[cid]
@@ -1198,7 +1233,7 @@ class Scene:
                 ctx.scale(1.0 / math.sqrt(1.0 + q), 1.0 + q)
                 ctx.translate(-x, -gy)
             m_cam = ctx.get_matrix()
-            Wd = pf.pp.draw(ctx, st, x, gy, sc_, solver=AN.solve_legs)
+            Wd = self._draw_shaded(ctx, pf, st, x, gy, sc_, h_full, sun, ghost)
             held = (self.spec.get("props_held") or {}).get(cid)
             if held and isinstance(Wd, dict) and isinstance(Wd.get("hand_a"), cairo.Matrix):
                 try:                                           # (30 Nov 2026) the prop master: the object in the hand
