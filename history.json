@@ -5338,7 +5338,7 @@
    "yt_views": 3,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-02T04:32+00:00"
+   "checked": "2026-12-05T04:33+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -6575,13 +6575,13 @@
   "stats": {
    "likes": 2,
    "comments": 2,
-   "views": 21,
+   "views": 30,
    "length_s": 1023,
-   "yt_views": 15,
-   "yt_avg_s": 23,
-   "yt_avg_pct": 2.3,
+   "yt_views": 27,
+   "yt_avg_s": 31,
+   "yt_avg_pct": 3.0,
    "yt_drop_at": 6,
-   "checked": "2026-12-02T04:32+00:00"
+   "checked": "2026-12-05T04:33+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -6605,7 +6605,7 @@
    "yt_views": 3,
    "yt_avg_s": 16,
    "yt_avg_pct": 36.1,
-   "checked": "2026-12-02T04:32+00:00"
+   "checked": "2026-12-05T04:33+00:00"
   }
  },
  {
@@ -7645,10 +7645,10 @@
    "comments": 2,
    "views": 1,
    "length_s": 1190,
-   "yt_views": 5,
-   "yt_avg_s": 88,
-   "yt_avg_pct": 7.5,
-   "checked": "2026-12-02T04:32+00:00"
+   "yt_views": 1,
+   "yt_avg_s": 303,
+   "yt_avg_pct": 25.5,
+   "checked": "2026-12-05T04:33+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -8667,12 +8667,13 @@
   "stats": {
    "likes": 1,
    "comments": 2,
-   "views": 17,
+   "views": 20,
    "length_s": 1086,
-   "yt_views": 0,
-   "yt_avg_s": 0,
-   "yt_avg_pct": 0,
-   "checked": "2026-12-02T04:32+00:00"
+   "yt_views": 20,
+   "yt_avg_s": 49,
+   "yt_avg_pct": 4.6,
+   "yt_drop_at": 5,
+   "checked": "2026-12-05T04:33+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -9462,6 +9463,12 @@
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
    "checked": "2026-12-04T10:34+00:00"
+  },
+  "title_test": {
+   "result": "swapped",
+   "views_before": 0,
+   "at": "2026-12-05T04:33+00:00",
+   "thumb": true
   }
  },
  {
@@ -9599,7 +9606,17 @@
   "hook_style": "voice",
   "diary": "লোকবিশ্বাস অনুযায়ী, পাহাড়ি অঞ্চলের দীর্ঘদিন ধরে পরিত্যক্ত পুরনো চা বাগান বা গুদামঘরে সন্ধ্যার পর অজানা অশরীরী শক্তির উপস্থিতি ও কান্নার শব্দ শোনা যায় বলে অনেকে মনে করেন।",
   "district": "darjeeling",
-  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-04-14.mp4"
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-04-14.mp4",
+  "stats": {
+   "likes": 2,
+   "comments": 2,
+   "views": 2,
+   "length_s": 1158,
+   "yt_views": 0,
+   "yt_avg_s": 0,
+   "yt_avg_pct": 0,
+   "checked": "2026-12-05T04:33+00:00"
+  }
  },
  {
   "date": "2026-12-04T14:31+00:00",
@@ -9744,5 +9761,169 @@
   "tagline": "নদীর জল কি ধাবার পাপ ধুতে পারবে?",
   "district": "nadia",
   "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-04-20.mp4"
+ },
+ {
+  "date": "2026-12-05T08:31+00:00",
+  "lang": "bn",
+  "slot": "2026-12-05@14",
+  "pending_comments": [
+   {
+    "id": "1179531981427565",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1476126068058346"
+   },
+   {
+    "id": "1804851233959252",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1476126068058346",
+    "after": 1796531700.0
+   }
+  ],
+  "source": null,
+  "idea_used": null,
+  "trend_used": "A paranormal investigator checking a locked colonial-use bungalow in Cooch Behar hears an old cassette tape playing his own voice warning him to escape.",
+  "len_arm": null,
+  "listener_score": 5.0,
+  "fresh": {
+   "opening": "a child's question nobody can answer",
+   "telling": "first person, the one who lived it, years later",
+   "ghost": "a spirit bound to an object",
+   "twist": "two stories that turn out to be one",
+   "setting": "a Sundarbans fishing village",
+   "fear": "isolation - nobody believes the hero",
+   "shape": "mind",
+   "details": [
+    "a hollow-stemmed brass smoking-hookah bowl packed with charred crab-shells and gray river ",
+    "the wet, sucking sound of bare ankles pulling free from deep tidal mud-flats during an ebb",
+    "the heavy, brackish smell of rotting mangrove-apples mixed with stale cooking-lard and dam",
+    "the local river-village belief that nailing an upside-down horseshoe crab shell above the ",
+    "an everyday fishing-boat habit of wedging a spare wooden oar-lock pin tightly into the tha"
+   ],
+   "universe": true
+  },
+  "style_pick": {
+   "sample": "style_sample_1.mp3",
+   "why": "investigator, paranormal, voice, with",
+   "also": "style_sample_2.mp3"
+  },
+  "discovery_id": "202612050100-x",
+  "story_class": "fiction",
+  "true_sources": null,
+  "crossover": null,
+  "opening": "question",
+  "category": "gram",
+  "question_post": null,
+  "title_b": "চরের বন্ধ ডাকবাংলোয় টেপরেকর্ডারে কার গলার কান্না? 📼",
+  "theme": "A paranormal investigator checking a locked colonial-use bungalow in Cooch Behar hears an old cassette tape playing his own voice warning him to escape.",
+  "format": "first person, the one who lived it, years later",
+  "part": 0,
+  "continues": false,
+  "series_id": null,
+  "title": "কুয়াশাপুরের অভিশপ্ত ক্যাসেট 📼 | চরের ডাকবাংলোর কালছায়া",
+  "festival": null,
+  "summary": "২০০৪ সালের এক বৃষ্টিভেজা রাতে উত্তর কলকাতার শব্দসংগ্রাহক সুবিমল রায় গিয়েছিলেন কুয়াশাপুরের পোড়ো ডাকবাংলোয়। সেখানে এক সিল্কের নতুন ক্যাসেটে কীভাবে রেকর্ড হলো দশ বছর আগের এক নৃশংস অপরাধের সাক্ষী? কুয়াশার খাঁড়িতে আজও কেন জ্যান্ত কাদা মানুষ খোঁজে? উত্তর পেতে শুনুন সম্পূর্ণ রহস্যভিত্তিক ভৌতিক কাহিনী।",
+  "sequel_of": null,
+  "best_comment_id": null,
+  "special": "",
+  "viewer_story_id": null,
+  "classic_id": null,
+  "episode_summary": null,
+  "karna_origin": null,
+  "hidden": 3,
+  "mystery_answer": 0,
+  "facebook": "1476126068058346",
+  "youtube": "0gcyeE7i5Ls",
+  "fb_reel": "1179531981427565",
+  "fb_story": "1932458514789182",
+  "fb_reel2": "1804851233959252",
+  "yt_short": "Su4DZjOiOO8",
+  "thumb_src": "bot",
+  "timeline": {
+   "len": 1666,
+   "parts": [
+    [
+     0,
+     "⚡ ঝলক"
+    ],
+    [
+     8,
+     "শুরু"
+    ],
+    [
+     37,
+     "সুবিমলের অতীত ও অভিশাপ"
+    ],
+    [
+     116,
+     "সরকারি তলব ও পুরোনো ক্ষত"
+    ],
+    [
+     159,
+     "কুয়াশাপুরের বিষাক্ত ঘাট"
+    ],
+    [
+     265,
+     "অভিশপ্ত ডাকবাংলোর প্রবেশ"
+    ],
+    [
+     353,
+     "পাঁক ও পচা গন্ধ"
+    ],
+    [
+     415,
+     "উত্তরের উন্মুক্ত জানালা"
+    ],
+    [
+     497,
+     "অন্ধকার ও বুদবুদ"
+    ],
+    [
+     561,
+     "কুলুঙ্গির রহস্যময় হুকো"
+    ],
+    [
+     660,
+     "উল্টো পায়ের ছোপ"
+    ],
+    [
+     724,
+     "অভিশপ্ত রেকর্ডিং"
+    ],
+    [
+     809,
+     "অতীতের আর্ত চিৎকার"
+    ],
+    [
+     897,
+     "ভয়াবহ সত্য"
+    ],
+    [
+     963,
+     "কাদার আহ্বান"
+    ],
+    [
+     1050,
+     "বন্ধ ঘরের রাত"
+    ],
+    [
+     1134,
+     "অনিরুদ্ধের আগমন"
+    ],
+    [
+     1235,
+     "পাপের স্বীকারোক্তি"
+    ],
+    [
+     1381,
+     "ভোরের অনুসন্ধান"
+    ],
+    [
+     1468,
+     "অভিশাপের পুনরাবৃত্তি"
+    ]
+   ]
+  },
+  "hook_style": "sound",
+  "diary": "বাংলার গ্রামীণ লোকবিশ্বাস অনুযায়ী, নদী বা খাড়ির চরে কিছু বিশেষ সময়ে কিছু অলৌকিক বা বিপজ্জল ছায়া দেখা যায় বলে অনেকে মনে করেন। পুরোনো পরিত্যক্ত ডাকবাংলো বা কুঠির নিয়ে নানা ধরনের স্থানীয় কথকতা প্রচলিত আছে।",
+  "district": "kolkata",
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-05-14.mp4"
  }
 ]
