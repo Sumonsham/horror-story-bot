@@ -26,6 +26,9 @@ from tvtoon.puppet import BROWS, HEAD_SHAPES, LINE, VISEMES
 D = math.radians
 
 
+STYLE_V3 = __import__("os").getenv("TVTOON_STYLE_V3", "1") != "0"
+
+
 def _pt(p, ang, ln):
     """the end of a bone of length ln starting at p, angle from straight down, positive = forward (+x)"""
     return (p[0] + math.sin(ang) * ln, p[1] + math.cos(ang) * ln)
@@ -198,7 +201,7 @@ def solve(pp, st):
     u = (math.sin(lean), -math.cos(lean))
     n = (math.cos(lean), math.sin(lean))
     J.update(hip=hip, u=u, n=n, LT=LT, lean=lean)
-    cd = P["chest"] * 1.15
+    cd = P["chest"] * (0.98 if STYLE_V3 else 1.15)      # v3: a real body's depth seen from the side (it read as a box)
     J["cd"] = cd
 
     def on_spine(s, k):
@@ -286,6 +289,19 @@ def draw(pp, ctx, st, x, y, scale):
     _head(ctx, pp, J, st, col, lw)
     _over_cloth(ctx, pp, J, st, col, lw)
     _arm(ctx, pp, J, "near", col, top, 1.0, lw)
+    if STYLE_V3:                                     # the arm grows out of the body: no seam at the shoulder
+        sleeve = spec["costume"].get("sleeve", "short")
+        ctx.save()
+        ctx.new_path()
+        G.smooth(ctx, _torso_pts(pp, J, st), tension=0.5)
+        ctx.clip()
+        ctx.new_path()
+        sx, sy = J["sh_near"]
+        r = P["arm_r"]
+        G.ellipse(ctx, sx, sy + r * 0.2, r * (1.2 if sleeve != "none" else 1.0), r * 1.05)
+        ctx.set_source_rgb(*(top if sleeve != "none" else skin))
+        ctx.fill()
+        ctx.restore()
     ctx.restore()
     return J
 
@@ -403,6 +419,10 @@ def _torso_pts(pp, J, st):
     hd = P["hip"] * 1.2
     bust = 0.12 * P["head_h"] if _female(spec) and spec.get("age", 30) >= 14 else 0.0
     hump = P.get("stoop", 0.0) * P["head_h"] * 1.2
+    if STYLE_V3:                                     # a straighter back, the chest forward, the waist in
+        return [f(-0.02, -0.52 * hd), f(0.45, -0.40 * wd), f(0.78, -0.44 * cd - hump), f(0.97, -0.30 * cd),
+                f(1.0, 0.16 * cd), f(0.82, 0.52 * cd + bust), f(0.55, 0.46 * wd + P["belly"] * P["head_h"] * 0.8),
+                f(0.12, 0.52 * hd), f(-0.06, 0.42 * hd), f(-0.1, -0.3 * hd)]
     return [f(-0.02, -0.55 * hd), f(0.45, -0.48 * wd), f(0.8, -0.5 * cd - hump), f(0.98, -0.36 * cd),
             f(1.0, 0.18 * cd), f(0.84, 0.5 * cd + bust), f(0.55, 0.5 * wd + P["belly"] * P["head_h"] * 0.8),
             f(0.12, 0.55 * hd), f(-0.06, 0.42 * hd), f(-0.1, -0.3 * hd)]
@@ -416,7 +436,7 @@ def _torso(ctx, pp, J, st, col, top, lw):
     neck0, neck1 = J["neck0"], J["neck1"]
     skin = col["skin"]
     acc = spec.get("accessories", [])
-    nr = P["head_w"] * 0.13
+    nr = P["head_w"] * (0.155 if STYLE_V3 else 0.13)
 
     def body_path():
         G.smooth(ctx, pts, tension=0.5)
@@ -663,8 +683,12 @@ def _head(ctx, pp, J, st, col, lw):
         _face_side(ctx, pp, face, col, Dp, hh, ox, mouth, outline)
 
     _group(ctx, [(skull, skin, face_det)], lw)
-    _group(ctx, [(ear, skin, ear_det)], lw * 0.8)
-    _hair_cap(ctx, pp, st, col, lw, Dp, hh, ox)
+    if STYLE_V3 and spec["hair"]["style"] == "bald_sides":     # (the ear sits in front of the side fringe)
+        _hair_cap(ctx, pp, st, col, lw, Dp, hh, ox)
+        _group(ctx, [(ear, skin, ear_det)], lw * 0.8)
+    else:
+        _group(ctx, [(ear, skin, ear_det)], lw * 0.8)
+        _hair_cap(ctx, pp, st, col, lw, Dp, hh, ox)
     _headwear_side(ctx, pp, st, col, lw, Dp, hh, ox)
     if "sindoor" in acc:
         G.line(ctx, [(ox + 0.12 * Dp, -1.0 * hh), (ox + 0.3 * Dp, -0.92 * hh)], hh * 0.025, G.rgb("#c62828"))
@@ -879,7 +903,17 @@ def _hair_cap(ctx, pp, st, col, lw, Dp, hh, ox):
     hc = col["hair"]
     skin = col["skin"]
     parts = []
-    if style == "bald_sides":
+    if style == "bald_sides" and STYLE_V3:            # v3: a thin fringe round the back of the head, with strands
+        pts = [(ox - 0.18 * Dp, -0.66 * hh), (ox - 0.42 * Dp, -0.68 * hh), (ox - 0.52 * Dp, -0.52 * hh), (ox - 0.47 * Dp, -0.33 * hh),
+               (ox - 0.36 * Dp, -0.3 * hh), (ox - 0.34 * Dp, -0.48 * hh), (ox - 0.24 * Dp, -0.6 * hh)]
+
+        def strands():
+            for k_ in range(4):
+                y0 = -0.62 * hh + k_ * 0.07 * hh
+                G.line(ctx, [(ox - 0.26 * Dp - k_ * 0.03 * Dp, y0), (ox - 0.42 * Dp, y0 + 0.05 * hh), (ox - 0.47 * Dp, y0 + 0.11 * hh)],
+                       lw * 0.6, G.shade(hc, 0.72))
+        parts.append((lambda: G.smooth(ctx, pts, tension=0.4), hc, strands))
+    elif style == "bald_sides":
         pts = [(ox - 0.1 * Dp, -0.64 * hh), (ox - 0.4 * Dp, -0.7 * hh), (ox - 0.54 * Dp, -0.52 * hh), (ox - 0.46 * Dp, -0.3 * hh),
                (ox - 0.26 * Dp, -0.27 * hh), (ox - 0.16 * Dp, -0.4 * hh)]
         parts.append((lambda: G.smooth(ctx, pts, tension=0.4), hc, None))

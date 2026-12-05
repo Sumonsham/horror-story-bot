@@ -15,6 +15,10 @@ LINE = (0.16, 0.10, 0.08)
 
 
 # ----------------------------------------------------------------------------------------------- proportions
+# 5 Dec 2026 (owner: "many tell me the characters are below average - kindly fix"): STYLE V3 - a bigger head with
+# bigger, livelier eyes (two catch-lights), smaller hands, a sturdier neck, a cleaner thinner line inside and a bold
+# outer silhouette, a two-tone cel shadow on every part. TVTOON_STYLE_V3=0 = the look before.
+STYLE_V3 = os.getenv("TVTOON_STYLE_V3", "1") != "0"
 
 def real_k(spec):
     """owner 29 Nov 2026: 'the characters should look at least a little like real people' - grown-ups about 6 heads
@@ -40,11 +44,11 @@ def proportions(spec):
     arm = b.get("arm", 0.42) * H
     return {"H": H, "head_h": hh, "head_w": hh * spec["head"]["w"], "neck": neck, "leg": leg, "pelvis_up": pelvis_up,
             "torso": torso, "foot_h": foot_h, "thigh": thigh, "shin": shin,
-            "uarm": arm * 0.43, "farm": arm * 0.37, "hand": arm * 0.24,
+            "uarm": arm * 0.43, "farm": arm * 0.37, "hand": arm * (0.205 if STYLE_V3 else 0.24),
             "shoulder": hb * b["shoulder"], "shoulder_drop": torso * 0.13, "hip": hb * b["hip"],
             "waist": hb * b["waist"], "chest": hb * b.get("chest", b["shoulder"] * 0.95),
             "arm_r": hb * b.get("arm_r", 0.1), "leg_r": hb * b.get("leg_r", 0.13), "belly": b.get("belly", 0.0),
-            "stoop": b.get("stoop", 0.0), "lw": H * 0.0055 * spec.get("line_scale", 1.0)}
+            "stoop": b.get("stoop", 0.0), "lw": H * (0.0048 if STYLE_V3 else 0.0055) * spec.get("line_scale", 1.0)}
 
 
 # 29 Nov 2026 (owner: "they look like boxes - a real body structure"): limbs with their muscles - the shoulder /
@@ -52,6 +56,7 @@ def proportions(spec):
 SHAPE_V2 = os.getenv("TVTOON_SHAPE_V2", "1") != "0"
 MUSCLE = 0.14 if SHAPE_V2 else 0.0
 POLISH = os.getenv("TVTOON_POLISH", "1") != "0"
+NECK_W = (0.175, 0.16) if STYLE_V3 else (0.15, 0.14)
 SCENE_LIGHT = None          # (r, g, b, strength) of the key light - the scene sets it for its hour
 
 
@@ -160,7 +165,7 @@ def feature_layout(P, spec, turn):
 def draw_eye(ctx, c, P, spec, face, cx, cy, side, squash):
     hh = P["head_h"]
     f = spec["face"]
-    er = hh * f.get("eye_size", 0.075)
+    er = hh * f.get("eye_size", 0.075) * (1.08 if STYLE_V3 else 1.0)
     style = f.get("eye_style", "almond")
     ew = er * (1.32 if style == "almond" else 1.0 if style == "round" else 1.5 if style == "narrow" else 1.15) * squash
     eh = er * (0.9 if style == "almond" else 1.12 if style == "round" else 0.62 if style == "narrow" else 1.25)
@@ -187,7 +192,7 @@ def draw_eye(ctx, c, P, spec, face, cx, cy, side, squash):
     ctx.clip()
     lx, ly = face.get("look", (0.0, 0.0))
     ix, iy = cx + lx * ew * 0.42, cy + ly * eh * 0.35 + eh * 0.05
-    ir = eh * 0.86 * (1.05 if style == "round" else 1.0) * (1.0 + 0.08 * f.get("child", 0))
+    ir = eh * (0.74 if STYLE_V3 else 0.86) * (1.05 if style == "round" else 1.0) * (1.0 + 0.08 * f.get("child", 0))
     if wide > 0.5:
         ir *= 0.8
     ctx.new_path()
@@ -203,6 +208,11 @@ def draw_eye(ctx, c, P, spec, face, cx, cy, side, squash):
     ctx.new_path()
     G.ellipse(ctx, ix + ir * 0.32, iy - ir * 0.35, ir * 0.24, ir * 0.24)
     fill(ctx, (1, 1, 1), keep=False)
+    if STYLE_V3 and not f.get("ghost_eyes"):            # a second, small catch-light: the eye looks alive
+        ctx.new_path()
+        G.ellipse(ctx, ix - ir * 0.30, iy + ir * 0.34, ir * 0.11, ir * 0.11)
+        ctx.set_source_rgba(1, 1, 1, 0.85)
+        ctx.fill()
     if lid < 0.99:                                     # the eyelid (skin) over the top of the eye
         ctx.new_path()
         ctx.rectangle(cx - ew * 1.5, cy - eh * 3, ew * 3, top - (cy - eh * 3))
@@ -212,8 +222,12 @@ def draw_eye(ctx, c, P, spec, face, cx, cy, side, squash):
     G.smooth(ctx, [(cx - ew * 1.04, cy + eh * 0.05), (cx - ew * 0.55, min(top, cy) - eh * 0.25 * lid),
                    (cx + ew * 0.55, min(top, cy) - eh * 0.25 * lid), (cx + ew * 1.06, cy)], closed=False)
     stroke(ctx, LINE, lw * 1.35)
-    G.line(ctx, [(cx - ew * 0.75, bot - eh * 0.12), (cx, bot + eh * 0.02), (cx + ew * 0.75, bot - eh * 0.12)], lw * 0.6,
-           G.shade(spec["colours"]["skin"], 0.62))
+    if STYLE_V3:                                        # v3: a short, light lower lid (no dark bag under the eye)
+        G.line(ctx, [(cx - ew * 0.45, bot - eh * 0.08), (cx, bot + eh * 0.01), (cx + ew * 0.45, bot - eh * 0.08)], lw * 0.5,
+               G.shade(spec["colours"]["skin"], 0.8))
+    else:
+        G.line(ctx, [(cx - ew * 0.75, bot - eh * 0.12), (cx, bot + eh * 0.02), (cx + ew * 0.75, bot - eh * 0.12)], lw * 0.6,
+               G.shade(spec["colours"]["skin"], 0.62))
     if f.get("lashes"):
         for k_ in (0.0, 0.35):
             G.line(ctx, [(cx + side * ew * (0.95 - k_ * 0.4), cy - eh * (0.2 + k_)),
@@ -264,7 +278,8 @@ def draw_nose(ctx, P, spec, nx, ny, turn):
     elif st == "broad":
         G.line(ctx, [(nx - 0.06 * sz, ny - 0.03 * sz), (nx - 0.035 * sz, ny + 0.012 * sz), (nx, ny + 0.02 * sz),
                      (nx + 0.035 * sz, ny + 0.012 * sz), (nx + 0.06 * sz, ny - 0.03 * sz)], lw * 1.1, LINE)
-        G.line(ctx, [(nx - 0.02 * sz, ny - 0.12 * sz), (nx - 0.03 * sz, ny - 0.06 * sz)], lw * 0.7, G.shade(LINE, 1.8))
+        if not STYLE_V3:                                 # (v3: no pale stroke on the bridge - it read as a scratch)
+            G.line(ctx, [(nx - 0.02 * sz, ny - 0.12 * sz), (nx - 0.03 * sz, ny - 0.06 * sz)], lw * 0.7, G.shade(LINE, 1.8))
 
 
 # mouth visemes: (width factor, open height, round, teeth top, teeth bottom, tongue)
@@ -430,7 +445,13 @@ def draw_face(ctx, C):
                        (mx, yy + hh * 0.005), (mx - w * 0.55, yy + hh * 0.025), (mx - w, yy + hh * 0.02), (mx - w * 0.5, yy - hh * 0.04)])
         fill(ctx, col)
         stroke(ctx, LINE, P["lw"] * 0.9)
-    if face.get("cheek", 0) > 0.05:                         # cheeks lift with a smile / laugh
+    if face.get("cheek", 0) > 0.05 and STYLE_V3:            # v3: a smile lifts soft round cheeks (no lines -
+        for ex, ey, s, sq in L["eyes"]:                     # the lines under the eyes read as tired bags)
+            ctx.new_path()
+            G.ellipse(ctx, ex + s * hw * 0.10, ey + hh * 0.15, hw * 0.15 * sq, hh * 0.045)
+            ctx.set_source_rgba(0.96, 0.52, 0.48, 0.16 + 0.14 * face["cheek"])
+            ctx.fill()
+    elif face.get("cheek", 0) > 0.05:                       # cheeks lift with a smile / laugh
         for ex, ey, s, sq in L["eyes"]:
             G.line(ctx, [(ex - s * hw * 0.05, ey + hh * 0.105), (ex + s * hw * 0.12 * sq, ey + hh * 0.085 - hh * 0.02 * face["cheek"]),
                          (ex + s * hw * 0.24 * sq, ey + hh * 0.10)], P["lw"] * 0.7, G.shade(spec["colours"]["skin"], 0.7))
@@ -885,6 +906,13 @@ def torso_pts(P, spec, C, hem):
         # top, and a round belly that is widest at the middle and tucks in at the hem (it looked like a sack)
         # a body: the chest is the widest part of a slim man, the waist goes in, the hips come out a little
         waist_in = 0.93 if belly < 0.05 else 1.0
+        if STYLE_V3:                    # v3: the belly is round in the MIDDLE and the shirt falls straight to the hem
+            right = [(max(hp, wa) * (1.0 - 0.10 * min(1.0, belly * 4)), hem),       # (the low bulge read as a pillow)
+                     (max(hp, wa * waist_in) * (1 + belly * 0.55), -0.14 * T),
+                     (wa * waist_in * (1 + belly * 1.0), -0.38 * T), (ch * (1 + belly * 0.35), -0.60 * T),
+                     (sh * 0.99, -T * 0.80), (sh * 0.92, -T * 0.90), (sh * 0.70, -T * 0.965), (nw * 1.55, -T * 1.02)]
+            left = [(-x, y) for x, y in reversed(right)]
+            return right + [(0, -T * 1.0)] + left
         right = [(max(hp, wa) * (1.0 - 0.18 * min(1.0, belly * 4)), hem), (max(hp, wa * waist_in) * (1 + belly * 1.25), -0.14 * T),
                  (wa * waist_in * (1 + belly * 0.9), -0.36 * T), (ch * (1 + belly * 0.3), -0.60 * T), (sh * 0.99, -T * 0.80),
                  (sh * 0.92, -T * 0.90), (sh * 0.70, -T * 0.965), (nw * 1.55, -T * 1.02)]
@@ -908,7 +936,7 @@ def body_parts(spec, P):
         ctx.new_path()
         ctx.save()
         ctx.scale(1, -1)
-        G.capsule(ctx, P["neck"] * 1.6 + P["head_w"] * 0.1, P["head_w"] * 0.15, P["head_w"] * 0.14)
+        G.capsule(ctx, P["neck"] * 1.6 + P["head_w"] * 0.1, P["head_w"] * NECK_W[0], P["head_w"] * NECK_W[1])
         ctx.restore()
 
     def neck_paint(ctx, C):
@@ -916,7 +944,7 @@ def body_parts(spec, P):
         ctx.new_path()
         ctx.save()
         ctx.scale(1, -1)
-        G.capsule(ctx, P["neck"] * 1.6 + P["head_w"] * 0.1, P["head_w"] * 0.15, P["head_w"] * 0.14)
+        G.capsule(ctx, P["neck"] * 1.6 + P["head_w"] * 0.1, P["head_w"] * NECK_W[0], P["head_w"] * NECK_W[1])
         ctx.restore()
         ctx.clip()
         ctx.new_path()
@@ -1515,6 +1543,7 @@ class Puppet:
         C = Ctx(self.spec, P, self.sk, W, st, ctx)
         lw = P["lw"]
         m0 = ctx.get_matrix()                           # the camera
+        torso_ = next((p for p in self.body if p.bone == "spine"), None)
         for name, parts in self.groups(st):
             if only and name not in only:
                 continue
@@ -1559,6 +1588,8 @@ class Puppet:
                     ctx.set_source(g_)
                     ctx.paint()
                     ctx.restore()
+            if STYLE_V3 and name.startswith("arm_") and torso_ is not None and "uarm_" + name[4:] in W:
+                self._blend_shoulder(ctx, C, W, m0, torso_, name[4:])
         if POLISH and not only:                         # a soft contact shadow under the feet (they stand ON the ground)
             ctx.save()
             ctx.set_matrix(m0)
@@ -1572,6 +1603,28 @@ class Puppet:
             ctx.fill()
             ctx.restore()
         return W
+
+    def _blend_shoulder(self, ctx, C, W, m0, torso_, side):
+        """(owner, 5 Dec 2026: "cut part er upor ekta layer din jeno bojha na jai") the top of the arm grows out of the
+        body: inside the torso's outline the seam line at the shoulder is painted over in the sleeve's / skin's colour
+        (the arm keeps its outline everywhere outside the body)"""
+        P = self.P
+        cos = self.spec["costume"]
+        sleeve = cos.get("sleeve", "short")
+        scol = {"shirt_trousers": "shirt", "tshirt_shorts": "tshirt", "kurta_dhoti": "kurta", "saree": "blouse",
+                "frock": "frock"}.get(cos["type"], "skin")
+        col = C.col.get("skin" if sleeve == "none" else scol, C.col.get("skin"))
+        ctx.save()
+        ctx.set_matrix(W["spine"].multiply(m0))
+        torso_.sil(ctx, C)
+        ctx.clip()
+        ctx.new_path()
+        ctx.set_matrix(W["uarm_" + side].multiply(m0))
+        r = P["arm_r"]
+        G.ellipse(ctx, 0, r * 0.15, r * 0.95, r * 0.95)
+        ctx.set_source_rgb(*col)
+        ctx.fill()
+        ctx.restore()
 
     def _base(self, gname, p):
         typ = self.spec["costume"]["type"]

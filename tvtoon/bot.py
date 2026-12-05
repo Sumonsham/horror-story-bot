@@ -408,7 +408,7 @@ def poster(ep, hero, second, out_jpg, W, H, moment="", subject="center", prefer=
             "beats": [{"pause": 2.0, "at": 0.0, "shot": "wide"}]}
     bg = None
     if bg_image and os.path.exists(bg_image):                    # (5 Dec 2026, owner) a painted story background
-        src = cv2.imread(bg_image)                               # (Cloudflare) behind OUR vector characters
+        src = cv2.imread(bg_image)                               # (a painted picture) behind OUR vector characters
         if src is not None:
             sh_, sw_ = src.shape[:2]
             k_ = max(W / float(sw_), H / float(sh_))

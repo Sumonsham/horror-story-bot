@@ -167,3 +167,10 @@ Ground rules (details in the skill and `engine2/RIG_PIPELINE.md`):
   Cloudflare FLUX.2 paints the story's own place as an EMPTY 2D background (`thumb_bg_prompt`) and OUR vector
   characters are drawn in front (`tvtoon/bot.poster(bg_image=, prefer=best scene)`); attempt 3 = the scene's own
   drawn set (THUMB_CF_BG=0 = no painted background).
+- Character look v3 (owner, 5 Dec 2026: "below average ... natural human, no visible cut parts"): tvtoon/puppet.py +
+  profile.py `STYLE_V3` (TVTOON_STYLE_V3=0 = before): natural proportions kept (real_k unchanged); clean faces (no
+  under-eye lines, a short light lower lid, soft round cheeks instead of cheek lines, a smaller iris so the eye white
+  shows, a second catch-light, no pale nose stroke); smaller hands; sturdier neck; thinner inner line; the shirt
+  falls straight (no low pillow belly); the SHOULDER SEAM is painted over inside the body (`Puppet._blend_shoulder`,
+  profile too); profile: a real body depth (no 'backpack' torso), a thicker neck, a bald man's side fringe drawn as
+  hair behind the ear.
