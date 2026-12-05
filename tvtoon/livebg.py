@@ -105,7 +105,10 @@ def apply(surf, W, H, matrix, ox, oy, masks, t, wind=0.45, zoom=1.0):
         yy, xx = np.mgrid[y0:y1, x0:x1].astype(np.float32)
         mm = sm[y0:y1, x0:x1]
         if name == "leaf":                            # a slow sway + a quick flutter, travelling across the place
-            a = (2.2 + 5.5 * wind) * px
+            # (6 Dec 2026) gusts roll across the place and the tree TOPS bend more than the low bushes
+            gust = 0.65 + 0.45 * np.sin(2 * math.pi * 0.07 * t - xx * 0.0012 / px) ** 2
+            tall = np.clip(1.25 - yy / float(H), 0.35, 1.05)
+            a = (3.0 + 8.5 * wind) * px * gust * tall
             dx = a * np.sin(2 * math.pi * (0.32 + 0.12 * wind) * t + xx * 0.006 / px + yy * 0.004 / px) + \
                 0.35 * a * np.sin(2 * math.pi * (1.3 + 0.8 * wind) * t + xx * 0.045 / px + yy * 0.03 / px)
             dy = 0.25 * a * np.sin(2 * math.pi * 0.9 * t + xx * 0.02 / px)

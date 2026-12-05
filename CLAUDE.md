@@ -187,3 +187,7 @@ Ground rules (details in the skill and `engine2/RIG_PIPELINE.md`):
   ~/.cache/sks_depth in both workflows; fallback depth without it); as the camera moves, near trees/bushes slide
   faster than the mid-ground and the far hills/sky hardly move; the move fades out at the frame sides (no edge
   streaks). TVTOON_DEPTH=0 = the old flat slide.
+- The place lives on its own (owner, 6 Dec 2026: "sudhu camera movement noi, originally jeno nore"):
+  `tvtoon/ambient.py` - drawn flocks of birds cross the sky (flap + glide; a horror night gets bats; never in close
+  shots), rings open on the painting's pond (+ now and then a fish's splash), butterflies by day; livebg's leaves now
+  sway in rolling gusts with the tree tops bending more than the bushes. TVTOON_AMBIENT=0 off.

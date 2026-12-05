@@ -198,6 +198,28 @@ class Scene:
         self.log = []
         self.duration = self._plan()
 
+    def _ambient(self):
+        """(6 Dec 2026) birds, pond rings, butterflies - made once per scene (ambient.py)"""
+        a = getattr(self, "_amb", None)
+        if a is not None:
+            return a or None
+        self._amb = False
+        try:
+            from tvtoon import ambient as _AM
+            if not _AM.on() or self.sky:
+                return None
+            hr = self.world.hour(0.0) if self.world is not None else float(self.spec.get("hour", 12.0))
+            wat = None
+            lv = getattr(self, "_live", None) or {}
+            if lv.get("water"):
+                wat = (lv["water"][1], lv["water"][0].get_width(), lv["water"][0].get_height())
+            seed = sum(ord(ch) for ch in str(self.spec.get("title", "")) + str(self.spec.get("location", ""))) + 7
+            self._amb = _AM.Ambient(seed, hr, self.look() == "horror", wat, self._base_wind,
+                                    float(getattr(self, "duration", 0) or 900.0) + 5.0)
+        except Exception:
+            self._amb = False
+        return self._amb or None
+
     # -------------------------------------------------------------- planning
     STRONG = ("surprised", "scared", "angry", "laughing", "crying")
     REACT = {"surprised": "surprised", "scared": "scared", "angry": "scared", "laughing": "happy", "crying": "sad",
@@ -875,6 +897,16 @@ class Scene:
                               self._base_wind + 0.5 * breeze, z)
                 except Exception:
                     self._live = None
+            _amb = self._ambient()                     # (6 Dec 2026) the place's own life: pond rings, birds
+            if _amb is not None:
+                try:
+                    ctx.save()
+                    ctx.set_matrix(pm)
+                    ctx.translate(-700, getattr(self, "_bg_y0", -400.0))
+                    _amb.draw_water(ctx, t, 1.0 / max(0.3, z))
+                    ctx.restore()
+                except Exception:
+                    self._amb = False
             if getattr(self, "_depth", None):         # (6 Dec 2026) near things slide past far things
                 try:
                     from tvtoon import depthpar as _DP
@@ -883,6 +915,15 @@ class Scene:
                 except Exception:
                     self._depth = None
             sh = self.shot_at(t)
+            if _amb and (sh or {}).get("type") not in ("close", "ecu", "reaction", "ots"):
+                try:
+                    ctx.save()
+                    ctx.identity_matrix()
+                    _amb.draw_sky(ctx, self.W, self.H, t, cx - CX0_DEFAULT)
+                    _amb.draw_flies(ctx, self.W, self.H, t)
+                    ctx.restore()
+                except Exception:
+                    self._amb = False
             blur = {"close": 3.0, "reaction": 3.0, "ecu": 4.5, "ots": 2.0, "medium": 1.2}.get(sh.get("type") if sh else "", 0)
             if blur:
                 import cv2
