@@ -94,11 +94,15 @@ def _apply(story, idx, fixes, max_n=30, max_words=36):
 
 # ============================================================================================= censor board
 CENSOR_ASK = """You are the CENSOR BOARD of {what} ({lang}){kids}. Read EVERY line ('scene.line speaker: text').
-Flag only lines that break the rules: graphic violence or gore described in detail, cruelty to children or animals,
-any self-harm or suicide shown or described as a way out, sexual content, hate against a group, a religion or god
-mocked, dangerous acts a viewer could copy, drugs shown positively, real people defamed. Horror may be frightening -
-fear, ghosts, dread are allowed; detail of injury is not. For each flagged line give a replacement that keeps the
-story working (same speaker, same purpose, max 30 words, {lang}).
+Flag only lines that break the rules (YouTube advertiser-friendly + Facebook monetisation, 5 Dec 2026): graphic
+violence or gore described in detail, wounds / blood / a dead body described graphically, body horror, cruelty to
+children or animals, a child in real distress, any self-harm or suicide shown or described as a way out, sexual
+content or innuendo, profanity or slurs, hate against a group, a religion or god mocked, dangerous acts a viewer could
+copy, drugs or alcohol shown positively, real guns aimed at people in detail, a real recent tragedy or disaster used
+for thrills, real living people or brands defamed, a claim that a made-up story is a true event, asks to comment /
+share / like for a reward. The FIRST 3 LINES must be fully clean. Horror may be frightening - fear, ghosts, dread are
+allowed; detail of injury is not. For each flagged line give a replacement that keeps the story working (same
+speaker, same purpose, max 30 words, {lang}).
 Answer ONLY JSON: {{"flags": [{{"id": "scene.line", "why": "short English", "replace": "..."}}]}} ([] when clean)."""
 
 

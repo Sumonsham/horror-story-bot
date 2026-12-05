@@ -6862,7 +6862,8 @@ def scene_clip_animated(segments, audio, out, idx, mood, talk=None):
     ff = subprocess.Popen(
         ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}",
          "-r", str(FPS), "-i", "-", "-i", audio, "-t", f"{dur:.2f}",
-         "-vf", f"fade=t=in:st=0:d=0.4,fade=t=out:st={max(0, dur - 0.4):.2f}:d=0.4,format=yuv420p",
+         "-vf", ("" if idx == 0 and env("FIRST_FRAME_BRIGHT") != "0" else "fade=t=in:st=0:d=0.4,")
+         + f"fade=t=out:st={max(0, dur - 0.4):.2f}:d=0.4,format=yuv420p",
          "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-maxrate", "3500k", "-bufsize", "7000k",
          "-c:a", "aac", "-b:a", "160k", "-ar", str(SR), "-ac", "2", out],
         stdin=subprocess.PIPE, stderr=subprocess.PIPE)
@@ -6989,7 +6990,8 @@ def scene_clip_simple(segments, audio, out, idx, mood):
     with open(lst, "w") as f:
         f.writelines(f"file '{os.path.basename(x)}'\n" for x in parts)
     run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-i", audio, "-t", f"{dur:.2f}",
-         "-vf", f"fade=t=in:st=0:d=0.4,fade=t=out:st={max(0, dur - 0.4):.2f}:d=0.4,format=yuv420p",
+         "-vf", ("" if idx == 0 and env("FIRST_FRAME_BRIGHT") != "0" else "fade=t=in:st=0:d=0.4,")
+         + f"fade=t=out:st={max(0, dur - 0.4):.2f}:d=0.4,format=yuv420p",
          "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-maxrate", "3500k", "-bufsize", "7000k",
          "-c:a", "aac", "-b:a", "160k", "-ar", str(SR), "-ac", "2", out])
     return dur
@@ -10061,6 +10063,16 @@ def choose_and_write(slot_hour, history):
                 + SH.fans_rule(ASSETS)
         except Exception as e:
             log("  production house (writers' room) skipped:", str(e)[:120])
+    if part <= 1 and special != "classic":           # (5 Dec 2026) every story its own shape - never one kind
+        try:
+            import story_variety as SV
+            b_ = SV.brief("horror", SLOT or f"{dt.datetime.now(extras.IST).date().isoformat()}@{slot_hour}",
+                          (NOON, EVENING))
+            if b_:
+                extra_rules += "\n" + b_
+                log("  story shape: " + b_[b_.find(":") + 1:][:160])
+        except Exception as e:
+            log("  story variety skipped:", str(e)[:100])
     if not saved and special != "classic" and part <= 1:
         outline = plan_story(lang, theme, extra_rules, fmt, parts=total)
         if outline:
@@ -16289,6 +16301,40 @@ def main():
     if integ_ and not integ_["ending_present"] and not MOCK:
         extras.note("গল্পের শেষ অংশ ভিডিওতে পাওয়া যায়নি - production_report দেখুন")
 
+    try:                                             # (5 Dec 2026) the MONETISATION GATE: every rule, or no release
+        import monetize_gate as MG
+        portrait_ = os.path.join(WORK, "thumbnail_portrait.jpg")
+
+        def _remake_thumbs():                        # a softer picture + the next design's look
+            from PIL import Image as _I, ImageFilter as _F, ImageEnhance as _E
+            import thumb_director as TD
+            soft = os.path.join(WORK, "thumb_base_soft.jpg")
+            _E.Brightness(_I.open(thumb_base).convert("RGB").filter(_F.GaussianBlur(5))).enhance(0.75).save(soft)
+            d2 = TD.design("horror", SLOT, hours=(NOON, EVENING), shift=2)
+            extras.title_poster(soft, tw, thumb, tkind, small=small, fallback_font=FONT, design=d2)
+            extras.title_poster(soft, tw, portrait_, tkind, small=small, portrait=True, fallback_font=FONT, design=d2)
+            return [thumb, portrait_]
+        earlier_ = [] if (part or 0) > 1 else [str(h.get("summary") or "") for h in history[-60:] if h.get("summary")]
+        ok_m, video, yt_title, yt_description, yt_tags, mrep_ = MG.gate(
+            video, [thumb, portrait_], yt_title, yt_description, yt_tags, "Bengali horror story", HERE, kids=False,
+            remake_thumbs=_remake_thumbs, synthetic_flag=env("YT_SYNTHETIC") != "0",
+            ai_note=bool(ai_note) and ai_note[:20] in yt_description,
+            story_text=str(story.get("summary") or ""), earlier_texts=earlier_,
+            log=log, telegram=None if (MOCK or DRY_RUN) else _tg_text)
+        if ok_m and not (MOCK or DRY_RUN) and os.environ.get("GEMINI_API_KEY"):
+            j_ = MG.check_words("Bengali horror story (Facebook)", title, description, [], os.environ["GEMINI_API_KEY"])
+            if isinstance(j_, dict) and not j_.get("ok", True):
+                title = str(j_.get("title") or title)[:100]
+                description = str(j_.get("description") or description)
+                log("  monetisation gate: the Facebook words mended - " + str(j_.get("why", ""))[:120])
+    except Exception as e:
+        log("  monetisation gate could not run:", str(e)[:150])
+        ok_m = True
+    if not ok_m:
+        with open(os.path.join(HERE, "fail_reason.txt"), "w", encoding="utf-8") as f_:
+            f_.write("মনিটাইজেশন-নিয়মের পরীক্ষায় ভিডিও আটকেছে: " + "; ".join(mrep_.get("problems", []))[:300])
+        raise SystemExit("monetisation gate failed - not posted")
+
     results = {}
     if DRY_RUN:
         log("DRY RUN - not posting. Files are in the 'work' folder.")
@@ -17344,7 +17390,13 @@ def grow(video, story, title, lang, L, tags, results, history, page):
             else:
                 out["fb_reel"] = extras.fb_post_reel(teaser, short_desc)
                 log("Posted Facebook Reel:", out["fb_reel"])
-            link_comment(out.get("fb_reel"))
+            # (5 Dec 2026, Meta: "your teaser has no comments") the full story's link goes under the Reel only once
+            # BOTH are live - a comment tried before that was lost
+            _live = None
+            if pub and pub > now_:
+                _live = pub + (dt.timedelta(minutes=10) if (pub - now_).total_seconds() <= 40 * 60 or
+                               env("FB_TEASER_BEFORE") != "1" else dt.timedelta(minutes=1))
+            link_comment(out.get("fb_reel"), after=_live)
         except Exception as e:
             log("  Facebook Reel skipped:", str(e)[:200])
         finally:

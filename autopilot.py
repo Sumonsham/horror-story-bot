@@ -112,6 +112,8 @@ def heal(here="."):
         why_not = "এটা ইতিমধ্যেই দ্বিতীয় চেষ্টা ছিল - আর চালানো হলো না"
     elif posted:
         why_not = "এই run-এ ভিডিও আগেই পোস্ট হয়ে গিয়েছিল - দুবার পোস্ট এড়াতে আবার চালানো হলো না"
+    elif os.path.exists(os.path.join(here, "policy_block.flag")):
+        why_not = "মনিটাইজেশন-নিয়মের পরীক্ষায় ভিডিও আটকেছে - একই ভিডিও আবার বানালেও আটকাবে, তাই আবার চালানো হলো না"
     elif mode in TEST_MODES or '"test_only": "1"' in (os.environ.get("INPUTS_JSON") or "").replace("'", '"'):
         why_not = "এটা পরীক্ষার run - আবার চালানো হলো না"
     elif os.environ.get("GITHUB_EVENT_NAME") != "workflow_dispatch":

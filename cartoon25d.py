@@ -705,7 +705,9 @@ def render_scene(
             "ffmpeg", "-y", "-loglevel", "error",
             "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
             "-i", audio, "-t", f"{dur + 0.06:.3f}",
-            "-vf", f"fade=t=in:st=0:d=0.4,fade=t=out:st={max(0.0, dur - 0.4):.2f}:d=0.4,format=yuv420p",
+            # (5 Dec 2026, Meta's numbers: viewers leave in the 1st second) the video's FIRST part never starts black
+            "-vf", ("" if idx == 0 and os.environ.get("FIRST_FRAME_BRIGHT") != "0" else "fade=t=in:st=0:d=0.4,")
+            + f"fade=t=out:st={max(0.0, dur - 0.4):.2f}:d=0.4,format=yuv420p",
             "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-maxrate", "3800k", "-bufsize", "7600k",
             "-c:a", "aac", "-b:a", "160k", "-ar", str(SR), "-ac", "2", out,
         ],
@@ -799,6 +801,9 @@ def render_scene(
                     prev_last = u8.copy()
             if vhs and vhs_fn is not None:
                 u8 = vhs_fn(u8, f, sec)
+            if idx == 0 and sec < 1.5 and os.environ.get("FIRST_FRAME_BRIGHT") != "0":
+                k_ = 1.0 - sec / 1.5                      # the very first moment a little brighter: it must catch the eye
+                u8 = cv2.convertScaleAbs(u8, alpha=1.0 + 0.22 * k_, beta=12.0 * k_)
             ff.stdin.write(u8.tobytes())
         ff.stdin.close()
     except Exception:

@@ -129,3 +129,15 @@ Ground rules (details in the skill and `engine2/RIG_PIPELINE.md`):
   same design AND the title to write on the picture. extras.title_poster(design=...) draws it; the cartoon's own
   drawn picture puts the people where the design leaves room (tvtoon/bot.poster subject=). THUMB_DIRECTOR=0 = old
   formula, THUMB_DIRECTOR_AI=0 = no Gemini reading.
+- Monetisation + growth (owner, 5 Dec 2026, "very strictly"): `monetize_gate.py` (same in both repos) - the last
+  check before posting: honest labels (AI label, AI note), originality vs the last 60 summaries, title / description
+  / tags (Gemini, mended once, checked again), the first 7 s + 14 moments + both thumbnails looked at against YouTube's
+  advertiser-friendly rules (kids rules for made-for-kids); bad moments blurred, a bad thumbnail remade softer with the
+  next design; still failing = NOT posted (policy_block.flag, Telegram note, self-heal skips it). MONETIZE_GATE=0 off.
+  The censor board's rubric carries the official categories (first 3 lines fully clean). Facebook originality:
+  `reel_ok` / `reel_note` in extras.fb_post_reel - the same Reel (frame hashes) is never posted twice, a reused
+  caption gets its own first line (assets/reel_ledger.json, REEL_ORIGINAL=0 off). `story_variety.py` - every story
+  its own shape from date@slot (form, haunting, place, time, hero, turn, ending; cartoon: form, value, place, fun,
+  ending), consecutive stories share none (STORY_VARIETY=0 off). `growth.py` - Reels / teasers open on the most
+  striking frame (TEASER_STRIKING=0 off); the video's first part never fades in from black and its first 1.5 s are a
+  little brighter (FIRST_FRAME_BRIGHT=0 off); the full-story link comment under the Reel waits until both are live.

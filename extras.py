@@ -182,6 +182,11 @@ def make_teaser(video, start, end, out, font_path, hook_text, cta_text, workdir,
                 colors=((255, 225, 0), (210, 0, 0)), vertical=False, tagline=""):
     """Vertical 720x1280 teaser: blurred video fills the background, the real video in the middle,
     a big hook text on top and a 'watch the full story' line at the bottom."""
+    try:                                              # (5 Dec 2026) open on the most striking frame, never a dark one
+        import growth as _GR
+        start = _GR.striking_start(video, start, end)
+    except Exception:
+        pass
     top_col, band_col = colors
     hook_text, cta_text = no_tofu(hook_text), no_tofu(cta_text)
     ov = Image.new("RGBA", (VW, VH), (0, 0, 0, 0))
@@ -282,6 +287,14 @@ def fb_post_reel(video, description, at=None, kind="reel"):
         raise RuntimeError("Facebook is switched off on Telegram (/facebook_on)")
     if not feed_ok(at, kind):
         raise RuntimeError(f"today's extra posts are done ({feed_count(_feed_day(at))}, FEED_EXTRA) - this extra Reel waits")
+    _assets = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets")
+    try:                                              # (5 Dec 2026) Facebook originality: never the same Reel twice
+        import monetize_gate as _MG
+        _ok, description = _MG.reel_ok(video, description, _assets)
+    except Exception:
+        _MG, _ok = None, True
+    if not _ok:
+        raise RuntimeError("this Reel looks the same as one already posted - not posted again (Facebook originality)")
     page, token = env("FB_PAGE_ID"), env("FB_PAGE_TOKEN")
     r = requests.post(f"{GRAPH}/{page}/video_reels", data={"upload_phase": "start", "access_token": token},
                       timeout=60).json()
@@ -304,6 +317,8 @@ def fb_post_reel(video, description, at=None, kind="reel"):
     if not fin.get("success"):
         raise RuntimeError(f"reel finish: {str(fin)[:300]}")
     feed_note(kind, at)
+    if _MG is not None:
+        _MG.reel_note(video, description, _assets, vid)
     return vid
 
 
