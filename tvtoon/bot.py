@@ -377,7 +377,7 @@ def _mood(text):
     return "happy"
 
 
-def poster(ep, hero, second, out_jpg, W, H, moment="", subject="center", prefer=None):
+def poster(ep, hero, second, out_jpg, W, H, moment="", subject="center", prefer=None, bg_image=None):
     """29 Nov 2026 (owner: 'the automatic thumbnails must be made with THESE vector characters'): the thumbnail
     picture drawn by the cartoon itself - the story's own place (its painted set when it has one) and the hero (and
     the second character) BIG in the frame, with the face and gesture of the moment. No picture service, and it
@@ -406,8 +406,19 @@ def poster(ep, hero, second, out_jpg, W, H, moment="", subject="center", prefer=
             "vehicles": [], "size": [int(W), int(H)], "fps": 24, "subtitles": False, "life": False,
             "look": os.environ.get("TVTOON_LOOK") or ep.get("look") or "kids",
             "beats": [{"pause": 2.0, "at": 0.0, "shot": "wide"}]}
-    bg = SC.Scene(spec).render_frame(1.0)                       # the place alone (BGR)
-    bg = cv2.GaussianBlur(bg, (0, 0), 2.2 * H / 1080.0)          # a little depth of field behind the people
+    bg = None
+    if bg_image and os.path.exists(bg_image):                    # (5 Dec 2026, owner) a painted story background
+        src = cv2.imread(bg_image)                               # (Cloudflare) behind OUR vector characters
+        if src is not None:
+            sh_, sw_ = src.shape[:2]
+            k_ = max(W / float(sw_), H / float(sh_))
+            src = cv2.resize(src, (int(round(sw_ * k_)), int(round(sh_ * k_))), interpolation=cv2.INTER_CUBIC)
+            y0_, x0_ = (src.shape[0] - int(H)) // 2, (src.shape[1] - int(W)) // 2
+            bg = np.ascontiguousarray(src[y0_:y0_ + int(H), x0_:x0_ + int(W)])
+            bg = cv2.GaussianBlur(bg, (0, 0), 1.4 * H / 1080.0)
+    if bg is None:
+        bg = SC.Scene(spec).render_frame(1.0)                   # the place alone (BGR)
+        bg = cv2.GaussianBlur(bg, (0, 0), 2.2 * H / 1080.0)      # a little depth of field behind the people
     rgba = cv2.cvtColor(bg, cv2.COLOR_BGR2BGRA)
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, int(W), int(H))
     buf = np.ndarray((int(H), surf.get_stride() // 4, 4), np.uint8, surf.get_data())

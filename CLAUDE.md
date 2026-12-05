@@ -162,4 +162,8 @@ Ground rules (details in the skill and `engine2/RIG_PIPELINE.md`):
   pictures, every attempt kept, thumbnail_report.json, assets/thumb_versions.json). The owner's NO-RED rule wins
   over the prompt's 'red light'. The PLACE word of the title (`TS.place_word`: 'কলকাতার' in 'কলকাতার উলুমেরিয়া')
   is drawn bigger (own line x1.4, or same line x1.35, or at least gold) in bright gold with a glow; the ChatGPT
-  prompt asks the same (THUMB_PLACE_BIG=0 off). Switches THUMB_STORY=0, THUMB_QC=0.
+  prompt asks the same (THUMB_PLACE_BIG=0 off). Switches THUMB_STORY=0, THUMB_QC=0. Picture model: the first
+  picture of a video = Lucid Origin (only ~2 free a day), retries = FLUX.2 klein. CARTOON (owner, 5 Dec 2026):
+  Cloudflare FLUX.2 paints the story's own place as an EMPTY 2D background (`thumb_bg_prompt`) and OUR vector
+  characters are drawn in front (`tvtoon/bot.poster(bg_image=, prefer=best scene)`); attempt 3 = the scene's own
+  drawn set (THUMB_CF_BG=0 = no painted background).
