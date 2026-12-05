@@ -33,7 +33,7 @@ Ground rules (details in the skill and `engine2/RIG_PIPELINE.md`):
   `TVTOON_CLEAR_EDGES=0`). Cartoon endings are policy-safe: no "write 1/2" or "write your name" comment asks, and a
   made-for-kids video asks nothing (`KIDS_SAFE_END=0` = old).
 - Channel features (owner, 30 Nov 2026): the owner's own 2-20 s Telegram voice clips open the story (horror: any
-  voice; a voice followed within 10 min by the text 'কার্টুন' belongs to the cartoon bot), every 3rd invented story
+  voice; a voice followed within 11 min (owner, 5 Dec 2026) by the text 'কার্টুন' belongs to the cartoon bot), every 3rd invented story
   happens in our own town Kuyashapur with recurring townspeople (`universe_rule`, UNIVERSE=0 off), a TRUE
   'কথকের ডায়েরি' folklore note under each story (`narrator_diary`, DIARY=0 off), `ONE_A_DAY=1` = only the 8 PM video.
   Cartoon bot: vector-drawn thumbnails, the owner's Telegram thumbnail ('কার্টুন সকাল/দুপুর/সন্ধ্যা'), a matching
@@ -141,3 +141,9 @@ Ground rules (details in the skill and `engine2/RIG_PIPELINE.md`):
   ending), consecutive stories share none (STORY_VARIETY=0 off). `growth.py` - Reels / teasers open on the most
   striking frame (TEASER_STRIKING=0 off); the video's first part never fades in from black and its first 1.5 s are a
   little brighter (FIRST_FRAME_BRIGHT=0 off); the full-story link comment under the Reel waits until both are live.
+- The owner's own intro video (owner, 5 Dec 2026): after the night title list he may send a ~16 s video of himself
+  (made 16:9) on Telegram with '1' / '2' as caption or as a text within 11 minutes (`intro_video_inbox`, ids only in
+  `assets/owner_voice/intro_video.json`). `add_owner_intro` (main.py) + `owner_intro.py` put it at the very start:
+  YouTube gets the 16:9 film, Facebook's 9:16 film gets the same clip big in the middle over a blurred copy; the
+  timeline (chapters, Reels, retention) moves with it; the QC gate counts it. Max 30 s kept. OWNER_INTRO=0 off.
+  The owner's tag window after a voice / photo / video is 11 minutes (was 10), both bots.

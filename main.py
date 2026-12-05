@@ -12482,7 +12482,10 @@ def send_title_list(day):
               "prompt-এ গল্পের নামও লেখা আছে, তাই ছবিতেই নাম লেখা হয়ে আসবে - bot আপনার ছবি হুবহু দেবে, তার উপর "
               "কিছু লিখবে না।",
               "⏰ 1-এর ছবি সকাল ৮টার মধ্যে, 2-এর ছবি বিকেল ৪টের মধ্যে (রাতেই পাঠানো সবচেয়ে ভালো)। কিছু না পাঠালে "
-              "bot নিজের thumbnail দেবে।"]
+              "bot নিজের thumbnail দেবে।",
+              "🎥 নিজের ভূমিকা-ভিডিও (প্রায় ১৬ সেকেন্ড) দিতে চাইলে Telegram-এ ভিডিওটা পাঠিয়ে নিচে বা পরের ১১ মিনিটের "
+              "মধ্যে লিখুন 1 (দুপুরের) বা 2 (রাতের)। ভিডিওর একদম শুরুতে আপনি থাকবেন, তারপর গল্প। 1-এর ভিডিও সকাল "
+              "৯টার মধ্যে, 2-এর দুপুর ৩টের মধ্যে। না পাঠালে ভিডিও আগের মতোই।"]
     ok = _tg_text("\n".join(lines))
     for h, p in items:
         try:
@@ -12582,7 +12585,7 @@ START_RX = r"শুরু|shuru|suru|start|age\b|agey|agee"
 END_RX = r"শেষ|shesh|sesh|ses\b|end\b|pore|porey"
 
 
-def _text_after(m, updates, chat, secs=600):
+def _text_after(m, updates, chat, secs=660):   # (owner, 5 Dec 2026: 10 -> 11 minutes)
     """the owner's short text sent within `secs` after this message (or its caption) - lower case"""
     cap = str(m.get("caption") or "").strip()
     if cap:
@@ -12675,6 +12678,124 @@ def story_voice_wav(slot):
          "highpass=f=70,loudnorm=I=-18:TP=-2,afade=t=in:d=0.05", "-ar", str(SR), "-ac", "1", out])
     log(f"  YOUR words about this story ({it.get('dur')} s) - {it.get('pos')}")
     return out, it.get("pos") or "end"
+
+
+INTRO_VIDEO = os.path.join(HERE, "assets", "owner_voice", "intro_video.json")
+
+
+def intro_video_inbox():
+    """5 Dec 2026 (owner): YOUR own intro video (about 16 s) for ONE story - sent on Telegram after the day's titles,
+    with '1' (the 2 PM story) or '2' (the 8 PM story) as its caption or as a text right after it. It plays at the very
+    start of that story's video. Only the Telegram id is kept (your video stays private). Returns how many were taken."""
+    tok, chat = env("TELEGRAM_BOT_TOKEN"), env("TELEGRAM_CHAT_ID")
+    if MOCK or DRY_RUN or not tok or not chat or env("OWNER_INTRO") == "0":
+        return 0
+    try:
+        r = requests.get(f"https://api.telegram.org/bot{tok}/getUpdates",
+                         params={"allowed_updates": json.dumps(extras.TG_UPDATES)}, timeout=30).json()
+    except Exception as e:
+        log("  your intro videos: Telegram not read -", str(e)[:100])
+        return 0
+    ups = r.get("result") or []
+    st = _jload(INTRO_VIDEO, {})
+    st = st if isinstance(st, dict) else {}
+    seen = set(st.get("seen") or [])
+    got = 0
+    for u in ups:
+        m, uid = u.get("message") or {}, u.get("update_id")
+        if uid in seen or str((m.get("chat") or {}).get("id")) != str(chat):
+            continue
+        v = m.get("video") or m.get("video_note") or {}
+        d_ = m.get("document") or {}
+        if not v and str(d_.get("mime_type") or "").startswith("video/"):
+            v = d_
+        if not v.get("file_id"):
+            continue
+        tag = _text_after(m, ups, chat)
+        if not tag or re.search(CARTOON_WORDS_RX, tag):
+            continue                                  # ('cartoon' = the cartoon bot's)
+        h = _which_slot(tag)
+        if h is None:
+            continue
+        seen.add(uid)
+        dur_ = int(v.get("duration") or 0)
+        if int(v.get("file_size") or 0) > 19_500_000:     # (a Telegram bot can fetch files up to 20 MB)
+            _tg_text("🎥 ভিডিওটা খুব বড় (২০ MB-র বেশি) - bot নামাতে পারবে না। Telegram-এ সাধারণ ভিডিও হিসেবে "
+                     "(file হিসেবে নয়) আবার পাঠান, তাহলে ছোট হয়ে যাবে।")
+            continue
+        if dur_ and dur_ < 2:
+            continue
+        sent_at = dt.datetime.fromtimestamp(int(m.get("date") or time.time()), extras.IST)
+        target = _thumb_target(h, sent_at, None)
+        if not target:
+            _tg_text(f"🎥 আপনার ভিডিওটা পেয়েছি, কিন্তু {SLOT_BN[h]}-র পরের গল্পের নাম তখনও পাঠানো হয়নি - তাই কোনো "
+                     "গল্পের শুরুতে বসানো গেল না। রাতে গল্পের নামের তালিকা পাওয়ার পরে পাঠাবেন।")
+            continue
+        st.setdefault("items", {})[target] = {"fid": v["file_id"], "uid": uid, "dur": dur_}
+        p_ = (_jload(PLANS_FILE, {}) or {}).get(target) or {}
+        _tg_text(f"✅ {SLOT_BN[h]}-র গল্প" + (f" '{_plan_title(p_)}'" if p_.get("story") else "") +
+                 "-র জন্য আপনার ভিডিও পেয়েছি - ভিডিওর একদম শুরুতে আপনি, তারপর গল্প।" +
+                 (" (৩০ সেকেন্ডের বেশি অংশ বাদ যাবে)" if dur_ > 30 else "") + " (আরেকটা পাঠালে নতুনটাই নেওয়া হবে)")
+        got += 1
+    st["seen"] = sorted(seen)[-400:]
+    st["items"] = {k: v for k, v in (st.get("items") or {}).items()
+                   if k >= (dt.datetime.now(extras.IST).date() - dt.timedelta(days=3)).isoformat()}
+    os.makedirs(os.path.dirname(INTRO_VIDEO), exist_ok=True)
+    _jsave(INTRO_VIDEO, st)
+    if got:
+        push_now([INTRO_VIDEO], "your intro video for a story (ids only - the video stays private)")
+    return got
+
+
+def add_owner_intro(video, slot):
+    """YOUR intro video (if you sent one for this story) in front of the finished video; the story's timeline moves
+    with it. Returns the seconds added (0 = nothing added, the video is unchanged)."""
+    global TIMELINE
+    import owner_intro as OI
+    if not slot or not OI.on() or MOCK:
+        return 0.0
+    try:
+        intro_video_inbox()                            # (a video sent while this run was making the story counts too)
+    except Exception as e:
+        log("  your intro videos not read again:", str(e)[:100])
+    it = ((_jload(INTRO_VIDEO, {}) or {}).get("items") or {}).get(str(slot))
+    if not it:
+        return 0.0
+    raw = os.path.join(WORK, "owner_intro_raw.mp4")
+    if not _tg_file(env("TELEGRAM_BOT_TOKEN"), it["fid"], raw):
+        log("  your intro video could not be fetched from Telegram - the video goes out without it")
+        return 0.0
+    try:
+        pv = OI.probe(video)
+        clip = os.path.join(WORK, "owner_intro.mp4")
+        sec = OI.fit(raw, clip, (pv.get("w") or W, pv.get("h") or H), round(pv.get("fps") or FPS),
+                     pv.get("sr") or SR, pv.get("ch") or 2, log=log)
+        if not sec:
+            return 0.0
+        joined = os.path.join(WORK, "final_with_intro.mp4")
+        if not OI.prepend(clip, video, joined, log=log):
+            return 0.0
+        pt_, sg_ = OI.shift_timeline(TIMELINE[0], TIMELINE[1], sec)
+        os.replace(joined, video)
+        TIMELINE = (pt_, sg_)
+        STATE["owner_intro_sec"] = round(sec, 1)
+        if PORTRAIT[0] and os.path.exists(PORTRAIT[0]):
+            try:                                       # Facebook's 9:16 film: your 16:9 clip big in the middle
+                pp_ = OI.probe(PORTRAIT[0])
+                clip_v = os.path.join(WORK, "owner_intro_9x16.mp4")
+                if OI.fit(raw, clip_v, (pp_.get("w") or 720, pp_.get("h") or 1280), round(pp_.get("fps") or FPS),
+                          pp_.get("sr") or SR, pp_.get("ch") or 2, log=log, tall_zoom=True):
+                    joined_v = os.path.join(WORK, "facebook_with_intro.mp4")
+                    if OI.prepend(clip_v, PORTRAIT[0], joined_v, log=log):
+                        os.replace(joined_v, PORTRAIT[0])
+                        log("  YOUR intro video is at the start of the Facebook (9:16) version too")
+            except Exception as e:
+                log("  your intro on the 9:16 version skipped:", str(e)[:120])
+        log(f"  YOUR intro video ({sec:.1f} s) is at the start of this video")
+        return sec
+    except Exception as e:
+        log("  your intro video skipped:", str(e)[:150])
+        return 0.0
 
 
 def owner_voice_inbox():
@@ -15441,6 +15562,7 @@ def main():
         try:                                         # v112: your own short voice clips
             owner_voice_inbox()
             story_voice_inbox()
+            intro_video_inbox()                       # (5 Dec 2026) your own intro video for a story
         except Exception as e:
             log("  your voice clips skipped:", str(e)[:120])
         try:                                         # v117: stories you send with 'ধাঁচ' = the pattern; learnt once
@@ -16213,6 +16335,12 @@ def main():
             os.replace(vw_, video)
         except Exception as e:
             log("  cards over the video skipped:", str(e)[:150])
+    intro_sec_ = 0.0
+    if not DRY_RUN:
+        try:                                         # (owner, 5 Dec 2026) YOUR intro video first, then the story
+            intro_sec_ = add_owner_intro(video, SLOT)
+        except Exception as e:
+            log("  your intro video skipped:", str(e)[:150])
 
     if STATE.get("binaural") and lang == "bn" and "🎧" not in title:     # v96: the headphone episode
         title = ("🎧 " + title)[:100]
@@ -16309,7 +16437,8 @@ def main():
             f"{len(integ_['missing'])} missing, {len(integ_['said_twice'])} twice, ending "
             + ("present" if integ_["ending_present"] else "MISSING"))
         fw_ = os.path.join(WORK, "full.wav")
-        ok_, gate_ = _EL.quality_gate(video, duration(fw_) if os.path.exists(fw_) else None, (W, H), log=log)
+        ok_, gate_ = _EL.quality_gate(video, (duration(fw_) + intro_sec_) if os.path.exists(fw_) else None, (W, H),
+                                      log=log)
     except Exception as e:
         log("  quality gate could not run:", str(e)[:150])
         ok_ = True
