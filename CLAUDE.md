@@ -153,3 +153,13 @@ Ground rules (details in the skill and `engine2/RIG_PIPELINE.md`):
   not the first minute, not the last quarter; `cut`) -> his intro -> the story (INTRO_HOOK=0 = no hook). When his
   intro video is there, his generic greeting voice clip is left out of the start (his story-specific words stay).
   The owner's tag window after a voice / photo / video is 11 minutes (was 10), both bots.
+- Story-aware thumbnails (owner, 5 Dec 2026, two master prompts): `thumb_story.py` (same file in both repos) under
+  thumb_director: Gemini reads the COMPLETE story -> Story Visual Blueprint (subject, people with gender/age, place,
+  mystery, symbol, object, atmosphere, emotion, episode, 3-5 real candidate scenes scored with the prompt's weights)
+  -> best scene; picture prompt = story facts + style + strict negative block (horror blood-free: gore words turned
+  into atmosphere; cartoon: 2D TV style, identity lock); the exact title set by OUR typesetter (never painted);
+  quality loop `TS.run` (technical + Gemini 10-point score, < THUMB_MIN 6.5 -> better prompt, max THUMB_TRIES 3
+  pictures, every attempt kept, thumbnail_report.json, assets/thumb_versions.json). The owner's NO-RED rule wins
+  over the prompt's 'red light'. The PLACE word of the title (`TS.place_word`: 'কলকাতার' in 'কলকাতার উলুমেরিয়া')
+  is drawn bigger (own line x1.4, or same line x1.35, or at least gold) in bright gold with a glow; the ChatGPT
+  prompt asks the same (THUMB_PLACE_BIG=0 off). Switches THUMB_STORY=0, THUMB_QC=0.

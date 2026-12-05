@@ -220,6 +220,23 @@ def read_story(story, title, bot, log=print):
     key = hashlib.sha1((bot + str(title)).encode()).hexdigest()[:12]
     if key in _READ:
         return _READ[key]
+    try:                                   # (5 Dec 2026) the story-aware engine reads the COMPLETE story
+        import thumb_story as TS
+        if TS.on():
+            bp = TS.blueprint(story, title, bot, log)
+            b = TS.bits(bp, bot)
+            for k_, v_ in b.items():
+                if v_:
+                    base[k_] = v_
+                elif k_ not in base:
+                    base[k_] = ""
+            if not base.get("subject"):
+                base["subject"] = str(ti.get("ghost") or ti.get("hero") or "")
+            base["_bp"] = bp
+            _READ[key] = base
+            return base
+    except Exception as e:
+        log("  story-aware thumbnail reading skipped:", str(e)[:100])
     gk = os.environ.get("GEMINI_API_KEY")
     if gk and os.environ.get("MOCK") != "1" and os.environ.get("THUMB_DIRECTOR_AI") != "0":
         try:
@@ -260,35 +277,50 @@ def _clean_red(s):
 def image_prompt(d, bits, tall=False):
     """the picture prompt (no words in it - the bot writes the title itself)"""
     horror = d["bot"] == "horror"
-    subj = _clean_red(bits.get("subject")) or ("a terrifying ghost" if horror else "the cheerful main characters")
-    if horror and not re.search(r"(?i)ghost|spirit|phantom|wraith|witch|demon|ভূত|প্রেত", subj):
-        subj = f"the ghost - {subj}"
+    try:
+        import thumb_story as TS
+    except Exception:
+        TS = None
+    cut = lambda v, n=220: (TS.safe(_clean_red(v), d["bot"]) if TS else _clean_red(v))[:n].strip()
+    subj = cut(bits.get("subject"), 260) or ("a terrifying ghost" if horror else "the cheerful main characters")
+    if horror and not re.search(r"(?i)ghost|spirit|phantom|wraith|witch|demon|presence|apparition|shadow|figure|"
+                                r"ভূত|প্রেত", subj):
+        subj = f"the supernatural presence - {subj}"
     where, room = LAYOUT_WORDS[d["layout"]]
     if tall:
         where, room, _z = TALL_WORDS[d.get("tall_layout", "top")]
+    story_aware = bool(bits.get("mystery") or bits.get("symbol") or bits.get("atmosphere"))
     parts = [
-        f"{'Tall portrait 9:16' if tall else 'Wide landscape 16:9'} thumbnail picture. Art style: {d['style']}.",
-        f"Shot: {d['camera'] if horror else d['camera']}.",
-        f"{'The ghost' if horror else 'Main subject'}: {subj}.",
-        f"The moment: {_clean_red(bits.get('moment'))}." if bits.get("moment") else "",
-        f"Place: {_clean_red(bits.get('place'))}." if bits.get("place") else "",
-        f"Also in the frame: {_clean_red(bits.get('others'))}." if bits.get("others") else "",
-        f"Key object: {_clean_red(bits.get('object'))}." if bits.get("object") else "",
-        f"The viewer must feel: {bits.get('feeling') or ('dread' if horror else 'joy')}.",
+        f"{'Tall portrait 9:16' if tall else 'Wide landscape 16:9'} thumbnail picture. Art style: {d['style']}"
+        + (f" - {TS.HORROR_STYLE if horror else TS.CARTOON_STYLE}." if TS and story_aware else "."),
+        f"Shot: {d['camera']}.",
+        f"{'The supernatural subject' if horror else 'Main subject'}: {subj}.",
+        f"The ONE scene from the story: {cut(bits.get('moment'), 300)}." if bits.get("moment") else "",
+        f"Place: {cut(bits.get('place'))}." if bits.get("place") else "",
+        f"Also in the frame: {cut(bits.get('others'), 260)}." if bits.get("others") else "",
+        f"Key object: {cut(bits.get('object'), 120)}." if bits.get("object") else "",
+        f"The mystery, visible: {cut(bits.get('mystery'), 160)}." if bits.get("mystery") else "",
+        f"Symbol: {cut(bits.get('symbol'), 100)}." if bits.get("symbol") else "",
+        f"Atmosphere: {cut(bits.get('atmosphere'), 120)}." if bits.get("atmosphere") else "",
+        f"The viewer must feel: {cut(bits.get('feeling'), 60) or ('dread' if horror else 'joy')}.",
         f"Colour palette: {d['palette_words']} - ABSOLUTELY NO RED anywhere: no red, no crimson, no blood.",
         f"Composition: {where}; {room}. Keep the main face inside the middle 40% of the width so a tall crop keeps it."
         if not tall else f"Composition: {where}; {room}.",
-        ("The GHOST must be clearly visible and unmistakably a ghost, frightening but not gory." if horror else
-         "Bright, friendly, for children and families, no horror, nothing scary."),
-        "One strong focal point, high contrast, readable on a small phone screen. No text, no letters, no words, "
-        "no watermark, no logo.",
+        ("The supernatural subject must be clearly visible and unmistakable - fear through suspense, mystery and "
+         "atmosphere, never gore." if horror else
+         "Bright, friendly, for children and families, no horror, nothing scary; every character keeps the series' "
+         "own face, hair, costume and colours; men look like men, women like women, children like children."),
+        "One strong focal point, high contrast, readable on a small phone screen, nothing important at the edges.",
     ]
-    return " ".join(p for p in parts if p)[:1990]
+    neg = (" Strictly: " + TS.negative(d["bot"])) if TS else " No text, no letters, no words, no watermark, no logo."
+    body = " ".join(p for p in parts if p)
+    return (body[:1990 - len(neg)].rstrip() + neg)[:1990]
 
 
 def owner_prompt(d, bits, title, tall=False):
     """what you paste into ChatGPT / Gemini: the same design + the TITLE written on the picture"""
     p = image_prompt(d, bits, tall).replace(" No text, no letters, no words, no watermark, no logo.", "")
+    p = re.sub(r"NO text, NO letters, NO random writing, |NO text, NO letters, ", "", p)
     return (p + " " + title_clause(d, title, tall))[:2400]
 
 
@@ -302,7 +334,18 @@ def title_clause(d, title, tall=False):
     return (f"Colour palette: {d['palette_words']} - no red anywhere. Composition: {where}. "
             f"WRITE THIS TITLE ON THE PICTURE, exactly as given, in big clear Bengali letters: «{t}» - "
             f"{TEXTFX_WORDS[d['textfx']]}, in the palette's colours, {zone}, large and readable on a phone. Spell "
-            f"every Bengali letter exactly; no other words, no watermark, no logo.")
+            f"every Bengali letter exactly; no other words, no watermark, no logo." + _place_clause(t))
+
+
+def _place_clause(t):
+    """(owner, 5 Dec 2026) the place in the title stands out: bigger, bright gold, glowing"""
+    try:
+        import thumb_story as TS
+        pw = TS.place_word(t) if os.environ.get("THUMB_PLACE_BIG") != "0" else ""
+    except Exception:
+        pw = ""
+    return (f" Make the place name «{pw}» the most eye-catching part of the title: about 1.4 times bigger than the "
+            f"other words, bright golden yellow with a thick dark outline and a soft glow.") if pw else ""
 
 
 # ------------------------------------------------------------------------------------------------ the picture
@@ -462,7 +505,78 @@ def render(base_img, title, out, d, small="", tall=False, fallback_font=None):
         if not best or size > best[1] * 1.08:
             best = (lines, size)
     lines, size = best
+    hl, hl_size = "", 0
+    if os.environ.get("THUMB_PLACE_BIG") != "0":
+        try:                                          # (owner, 5 Dec 2026) the PLACE in the title, big and bright:
+            import thumb_story as TS                  # 'কলকাতার উলুমেরিয়া' -> 'কলকাতার' on its own, larger line
+            hl = TS.place_word(title)
+            hl = X.fit_glyphs(hl, fpath).strip() if hl else ""
+            if hl and hl in text and len(text.replace(hl, "").strip()) >= 2 and not split:
+                i = text.index(hl)
+                before, after = text[:i].strip(" ,:-"), text[i + len(hl):].strip(" ,:-")
+                hl_best = None
+                for n in (1, 2):
+                    segs = []
+                    if before:
+                        segs += X._title_lines(before, n) if n > 1 else [before]
+                    segs.append("\0" + hl)
+                    if after:
+                        segs += X._title_lines(after, n) if n > 1 else [after]
+                    sz = 300 if tall else 220
+                    while sz >= 36:
+                        fa, _q = tf(sz)
+                        fb, _q = tf(int(sz * 1.4))
+                        ff = lambda l: fb if l.startswith("\0") else fa
+                        txt = lambda l: l.lstrip("\0")
+                        hh = sum(ff(l).getbbox(txt(l))[3] - ff(l).getbbox(txt(l))[1] for l in segs) + \
+                            sz * 0.22 * len(segs) + (sz * 0.5 if small else 0)
+                        if max(probe.textlength(txt(l), font=ff(l)) for l in segs) <= bw and hh <= bh:
+                            break
+                        sz -= 6
+                    if not hl_best or sz > hl_best[1] * 1.08:
+                        hl_best = (segs, sz)
+                if hl_best and hl_best[1] >= 0.8 * size:       # the place on its own, bigger line
+                    lines, size = hl_best
+                    hl_size = int(size * 1.4)
+                else:                                          # little height: the place bigger on the SAME line
+                    row = [(x_, b_) for x_, b_ in ((before, False), (hl, True), (after, False)) if x_]
+                    sz = 300 if tall else 220
+                    while sz >= 36:
+                        fa, _q = tf(sz)
+                        fb, _q = tf(int(sz * 1.35))
+                        wsum = sum(probe.textlength(x_, font=fb if b_ else fa) for x_, b_ in row) + sz * 0.25 * (len(row) - 1)
+                        bbh = fb.getbbox(hl)
+                        if wsum <= bw and (bbh[3] - bbh[1]) + sz * 0.22 + (sz * 0.5 if small else 0) <= bh:
+                            break
+                        sz -= 6
+                    if sz >= 0.8 * size:
+                        lines, size, hl_size = [row], sz, int(sz * 1.35)
+                    # else: the same size, the place only in bright gold (below)
+            elif not (hl and hl in text):
+                hl = ""
+        except Exception:
+            hl, hl_size = "", 0
     f, _p = tf(size)
+    fh = tf(hl_size)[0] if hl_size else f
+    # every line = a list of (words, is_the_place) pieces; the place is drawn bigger and in bright gold
+    rows = [l if isinstance(l, list) else ([(l[1:], True)] if l.startswith("\0") else [(l, False)]) for l in lines]
+    if hl and not hl_size:                       # no room to make it bigger: the place in gold at the same size
+        def _mark(r):
+            out_ = []
+            for t_, b_ in r:
+                if b_ or hl not in t_:
+                    out_.append((t_, b_))
+                    continue
+                i_ = t_.index(hl)
+                for piece, bb_ in ((t_[:i_].strip(), False), (hl, True), (t_[i_ + len(hl):].strip(), False)):
+                    if piece:
+                        out_.append((piece, bb_))
+            return out_
+        rows = [_mark(r) for r in rows]
+    fo = lambda big: fh if big else f
+    gap = lambda: size * 0.25
+    roww = lambda r: sum(probe.textlength(t_, font=fo(b_)) for t_, b_ in r) + gap() * (len(r) - 1)
+    rowbb = lambda r: (min(fo(b_).getbbox(t_)[1] for t_, b_ in r), max(fo(b_).getbbox(t_)[3] for t_, b_ in r))
     main, dark, light = d["main"], d["dark"], d["light"]
     fx = d["textfx"]
     sw = max(3, size // 12)
@@ -471,53 +585,62 @@ def render(base_img, title, out, d, small="", tall=False, fallback_font=None):
     else:
         img = _shade(img, (bx, by, bw, bh) if not split else (bx, by, W - 2 * bx, H - 2 * by), dark,
                      150 if horror else 70)
-    hs = [f.getbbox(l)[3] - f.getbbox(l)[1] for l in lines]
-    total = sum(hs) + int(size * 0.22) * (len(lines) - 1) + 2 * sw
+    hs = [rowbb(r)[1] - rowbb(r)[0] for r in rows]
+    total = sum(hs) + int(size * 0.22) * (len(rows) - 1) + 2 * sw
     y = by + max(0, (bh - total - (int(size * 0.5) if small else 0)) // 2) if not split else by
     band = (d["layout"] == "band" and not tall) or (tall and d.get("tall_layout") == "middle")
     if band or fx == "stamp_box":                                  # the solid block behind the words
-        widths = [probe.textlength(l, font=f) for l in lines]
-        bw_ = max(widths) + 2 * sw + size * 0.5
+        bw_ = max(roww(r) for r in rows) + 2 * sw + size * 0.5
         bx_ = bx if align == "left" else (bx + bw - bw_ if align == "right" else (W - bw_) / 2)
         dd = ImageDraw.Draw(img, "RGBA")
         col = main if fx == "stamp_box" else dark
         dd.rounded_rectangle([bx_, y - size * 0.18, bx_ + bw_, y + total + size * 0.12], radius=int(size * 0.18),
                              fill=col + (235 if fx == "stamp_box" else 190,))
-    for k, ln in enumerate(lines):
-        bb = f.getbbox(ln)
-        tw = probe.textlength(ln, font=f)
+    for k, r in enumerate(rows):
+        top_, bot_ = rowbb(r)
+        tw = roww(r)
         if split:
             x = bx if k == 0 else W - bx - tw
-            ty = (by if k == 0 else H - by - (bb[3] - bb[1]) - 2 * sw) - bb[1] + sw
+            y0 = (by if k == 0 else H - by - (bot_ - top_) - 2 * sw) + sw
         else:
             x = bx if align == "left" else (bx + bw - tw if align == "right" else (W - tw) / 2)
-            ty = y - bb[1] + sw
-        if fx == "gradient_3d":
-            args = (light, main, dark, sw, max(3, size // 16), tuple(c // 2 for c in dark), None, 0)
-        elif fx == "neon_glow":
-            args = ((255, 255, 255), light, main, max(2, sw // 2), 0, dark, main, max(10, size // 5))
-        elif fx == "outline_hollow":
-            args = (dark, dark, light, sw + 2, 0, dark, None, 0)
-        elif fx == "stamp_box":
-            args = (dark, dark, light, max(2, sw // 2), 0, dark, None, 0)
-        elif fx == "split_color":
-            c = (light, main) if k % 2 == 0 else (main, light)
-            args = (c[0], c[1], dark, sw, max(3, size // 16), dark, None, 0)
-        elif fx == "long_shadow":
-            args = (light, light, dark, sw, max(8, size // 5), tuple(int(v * 0.5) for v in dark), None, 0)
-        elif fx == "metal":
-            args = ((250, 250, 250), main, dark, sw, max(3, size // 14), dark, light, max(6, size // 12))
-        else:                                                  # grunge
-            args = (light, main, dark, sw, max(2, size // 20), dark, None, 0)
-        img = X._fx_line(img, (x, ty), ln, f, *args)
-        if fx == "grunge":                                     # scratches through the letters
-            import numpy as np
-            m = Image.new("L", img.size, 0)
-            ImageDraw.Draw(m).text((x, ty), ln, font=f, fill=255)
-            noise = (np.random.default_rng(d["n"] + k).random((img.size[1], img.size[0])) > 0.86).astype("uint8") * 255
-            mm = Image.fromarray(np.minimum(np.asarray(m), noise)).filter(ImageFilter.GaussianBlur(0.6))
-            img = Image.composite(Image.new("RGB", img.size, dark), img, mm)
-        y = ty + bb[3] + sw + int(size * 0.22)
+            y0 = y + sw
+        mid = y0 + (bot_ - top_) / 2.0
+        for ln, big_ in r:
+            fl = fo(big_)
+            bb = fl.getbbox(ln)
+            ty = mid - (bb[1] + bb[3]) / 2.0
+            if fx == "gradient_3d":
+                args = (light, main, dark, sw, max(3, size // 16), tuple(c // 2 for c in dark), None, 0)
+            elif fx == "neon_glow":
+                args = ((255, 255, 255), light, main, max(2, sw // 2), 0, dark, main, max(10, size // 5))
+            elif fx == "outline_hollow":
+                args = (dark, dark, light, sw + 2, 0, dark, None, 0)
+            elif fx == "stamp_box":
+                args = (dark, dark, light, max(2, sw // 2), 0, dark, None, 0)
+            elif fx == "split_color":
+                c = (light, main) if k % 2 == 0 else (main, light)
+                args = (c[0], c[1], dark, sw, max(3, size // 16), dark, None, 0)
+            elif fx == "long_shadow":
+                args = (light, light, dark, sw, max(8, size // 5), tuple(int(v * 0.5) for v in dark), None, 0)
+            elif fx == "metal":
+                args = ((250, 250, 250), main, dark, sw, max(3, size // 14), dark, light, max(6, size // 12))
+            else:                                                  # grunge
+                args = (light, main, dark, sw, max(2, size // 20), dark, None, 0)
+            if big_:                                               # the place: bright gold, thick dark edge, a glow
+                hs_ = fl.size
+                args = ((255, 248, 190), (255, 196, 30), (20, 14, 6), max(5, hs_ // 9), max(3, hs_ // 14),
+                        (40, 28, 8), (255, 200, 60), max(12, hs_ // 5))
+            img = X._fx_line(img, (x, ty), ln, fl, *args)
+            if fx == "grunge" and not big_:                        # scratches through the letters
+                import numpy as np
+                m = Image.new("L", img.size, 0)
+                ImageDraw.Draw(m).text((x, ty), ln, font=fl, fill=255)
+                noise = (np.random.default_rng(d["n"] + k).random((img.size[1], img.size[0])) > 0.86).astype("uint8") * 255
+                mm = Image.fromarray(np.minimum(np.asarray(m), noise)).filter(ImageFilter.GaussianBlur(0.6))
+                img = Image.composite(Image.new("RGB", img.size, dark), img, mm)
+            x += probe.textlength(ln, font=fl) + gap()
+        y = y0 + (bot_ - top_) + sw + int(size * 0.22)
     if small:                                                  # the little line (part / true story) on a pill
         sf, _p2 = tf(max(26, int(size * 0.33)))
         st = X.fit_glyphs(small, _p2)

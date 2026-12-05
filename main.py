@@ -16076,12 +16076,26 @@ def main():
     if env("POSTER_STYLE") not in ("old", "words"):
         log(f"Thumbnail formula: {tkind}")
     STATE["thumb_src"] = "bot"
-    if premade_thumb(SLOT, thumb_base):              # v68: made this morning (best model + Gemini's pick)
-        STATE["thumb_src"] = "bot_morning"
-    elif not extras.hq_image(t_prompt, thumb_base, seed):
-        if not make_image(cast, t_prompt, "", [n for n in (hero, gname) if n], thumb_base, seed):
-            gf_ = os.path.join(WORK, "ghost_face.jpg")
-            shutil.copy(gf_ if os.path.exists(gf_) else first_ok, thumb_base)   # the ghost is always on it
+
+    def _thumb_picture(attempt=0, fix=""):         # (5 Dec 2026) attempt 2-3 = the quality check asked for a better one
+        p_ = t_prompt if not fix else (t_prompt[:1650].rstrip() + " FIX: " + fix)[:1990]
+        if attempt == 0:
+            if premade_thumb(SLOT, thumb_base):      # v68: made this morning (best model + Gemini's pick)
+                STATE["thumb_src"] = "bot_morning"
+                return True
+            if extras.hq_image(p_, thumb_base, seed):
+                return True
+            if not make_image(cast, p_, "", [n for n in (hero, gname) if n], thumb_base, seed):
+                gf_ = os.path.join(WORK, "ghost_face.jpg")
+                shutil.copy(gf_ if os.path.exists(gf_) else first_ok, thumb_base)   # the ghost is always on it
+            return True
+        STATE["thumb_src"] = "bot"
+        return extras.hq_image(p_, thumb_base, seed + 7919 * attempt) or \
+            make_image(cast, p_, "", [n for n in (hero, gname) if n], thumb_base, seed + 7919 * attempt)
+    if env("THUMB_QC") == "0" or env("POSTER_STYLE") in ("old", "words") or not story.get("_thumb_design"):
+        _thumb_picture(0)
+    THUMB_LOOP_ = env("THUMB_QC") != "0" and env("POSTER_STYLE") not in ("old", "words") and \
+        bool(story.get("_thumb_design"))
     thumb = os.path.join(WORK, "thumbnail.jpg")
     series_bn = series_label(special, L)
     big = re.sub(r"[^\w\sঀ-৿ऀ-ॿ!?,।'’-]", " ", re.sub(r"\s*\|.*$", "", title))   # the title on the thumbnail
@@ -16099,6 +16113,23 @@ def main():
     # YouTube's advice (8 Nov 2026): 2-4 BIG words that ADD to the title (a question, a warning) - not the title again
     dsg = story.get("_thumb_design")                 # (4 Dec 2026) the art director's design: the story's TITLE on it
     tw = own if (env("THUMB_WORDS") == "title" or dsg) else extras.thumb_words(story, title)
+    if THUMB_LOOP_:                                  # (5 Dec 2026) story-aware: picture -> exact title -> quality
+        try:                                         # check -> a better picture if needed (at most 3 pictures)
+            import thumb_story as TS
+            import thumb_director as TD
+            bp_ = (story.get("_thumb_bits") or {}).get("_bp") or TS.blueprint(story, title, "horror", log)
+            yours_ = bool(SLOT and (user_thumb_for(SLOT, "l") or user_thumb_for(SLOT, "p")))
+            trep_ = TS.run(_thumb_picture, lambda: extras.title_poster(thumb_base, tw, thumb, tkind, small=small,
+                                                                     fallback_font=FONT, design=dsg),
+                           thumb_base, thumb, tw, bp_, "horror", WORK, log=log, tries=1 if yours_ else None)
+            STATE["thumb_quality"] = {"score": trep_.get("score"), "attempts": len(trep_.get("attempts") or []),
+                                      "passed": trep_.get("passed")}
+            if not MOCK and not DRY_RUN and SLOT:
+                TS.ledger(ASSETS, SLOT, trep_, TD.tokens(dsg))
+        except Exception as e:
+            log("  thumbnail quality loop skipped:", str(e)[:150])
+            if not os.path.exists(thumb_base):
+                _thumb_picture(0)
     if env("POSTER_STYLE") not in ("old", "words"):
         try:
             extras.title_poster(thumb_base, tw, thumb, tkind, small=small, fallback_font=FONT, design=dsg)
