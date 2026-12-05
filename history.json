@@ -1678,7 +1678,7 @@
    "yt_views": 1,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-02T10:34+00:00"
+   "checked": "2026-12-05T12:49+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -1724,7 +1724,7 @@
    "yt_views": 7,
    "yt_avg_s": 99,
    "yt_avg_pct": 8.8,
-   "checked": "2026-12-02T10:34+00:00"
+   "checked": "2026-12-05T12:49+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -1868,7 +1868,7 @@
    "yt_views": 13,
    "yt_avg_s": 57,
    "yt_avg_pct": 6.2,
-   "checked": "2026-12-02T10:34+00:00"
+   "checked": "2026-12-05T12:49+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -2446,12 +2446,12 @@
   "stats": {
    "likes": 1,
    "comments": 2,
-   "views": 2,
+   "views": 3,
    "length_s": 1645,
    "yt_views": 2,
    "yt_avg_s": 34,
    "yt_avg_pct": 2.1,
-   "checked": "2026-12-02T10:34+00:00"
+   "checked": "2026-12-05T12:49+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -2637,7 +2637,7 @@
    "yt_views": 4,
    "yt_avg_s": 13,
    "yt_avg_pct": 0.7,
-   "checked": "2026-12-02T10:34+00:00"
+   "checked": "2026-12-05T12:49+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -2796,7 +2796,7 @@
    "yt_views": 1,
    "yt_avg_s": 418,
    "yt_avg_pct": 39.7,
-   "checked": "2026-12-02T10:34+00:00"
+   "checked": "2026-12-05T12:49+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -3354,7 +3354,7 @@
    "yt_views": 1,
    "yt_avg_s": 30,
    "yt_avg_pct": 0.3,
-   "checked": "2026-12-02T10:34+00:00"
+   "checked": "2026-12-05T12:49+00:00"
   }
  },
  {
@@ -3372,7 +3372,7 @@
    "yt_views": 17,
    "yt_avg_s": 25,
    "yt_avg_pct": 106.1,
-   "checked": "2026-12-02T10:34+00:00"
+   "checked": "2026-12-05T12:49+00:00"
   }
  },
  {
@@ -3556,7 +3556,7 @@
    "yt_views": 3,
    "yt_avg_s": 23,
    "yt_avg_pct": 1.8,
-   "checked": "2026-12-02T10:34+00:00"
+   "checked": "2026-12-05T12:49+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -3728,7 +3728,7 @@
    "yt_views": 1,
    "yt_avg_s": 190,
    "yt_avg_pct": 15.4,
-   "checked": "2026-12-02T10:34+00:00"
+   "checked": "2026-12-05T12:49+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -3752,7 +3752,7 @@
    "yt_views": 5,
    "yt_avg_s": 4,
    "yt_avg_pct": 22.5,
-   "checked": "2026-12-02T10:34+00:00"
+   "checked": "2026-12-05T12:49+00:00"
   }
  },
  {
@@ -3916,7 +3916,7 @@
    "yt_views": 2,
    "yt_avg_s": 318,
    "yt_avg_pct": 29.8,
-   "checked": "2026-12-02T10:34+00:00"
+   "checked": "2026-12-05T12:49+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -4405,7 +4405,7 @@
    "yt_avg_s": 177,
    "yt_avg_pct": 9.3,
    "yt_drop_at": 3,
-   "checked": "2026-12-02T10:34+00:00"
+   "checked": "2026-12-05T12:49+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -4612,7 +4612,7 @@
    "yt_views": 11,
    "yt_avg_s": 45,
    "yt_avg_pct": 4.2,
-   "checked": "2026-12-02T10:34+00:00"
+   "checked": "2026-12-05T12:49+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -4761,7 +4761,7 @@
    "yt_views": 1,
    "yt_avg_s": 29,
    "yt_avg_pct": 3.4,
-   "checked": "2026-12-02T10:34+00:00"
+   "checked": "2026-12-05T12:49+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -5477,7 +5477,7 @@
    "yt_views": 1,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-02T10:34+00:00"
+   "checked": "2026-12-05T12:49+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -5632,7 +5632,7 @@
    "yt_views": 1,
    "yt_avg_s": 29,
    "yt_avg_pct": 2.3,
-   "checked": "2026-12-02T10:34+00:00"
+   "checked": "2026-12-05T12:49+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -6745,13 +6745,13 @@
   "stats": {
    "likes": 1,
    "comments": 2,
-   "views": 175,
+   "views": 218,
    "length_s": 903,
-   "yt_views": 112,
-   "yt_avg_s": 127,
-   "yt_avg_pct": 14.1,
+   "yt_views": 192,
+   "yt_avg_s": 122,
+   "yt_avg_pct": 13.6,
    "yt_drop_at": 5,
-   "checked": "2026-12-02T10:34+00:00"
+   "checked": "2026-12-05T12:49+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -7804,10 +7804,10 @@
    "comments": 2,
    "views": 5,
    "length_s": 1054,
-   "yt_views": 4,
-   "yt_avg_s": 234,
-   "yt_avg_pct": 22.3,
-   "checked": "2026-12-02T10:34+00:00"
+   "yt_views": 5,
+   "yt_avg_s": 142,
+   "yt_avg_pct": 13.6,
+   "checked": "2026-12-05T12:49+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -7948,12 +7948,12 @@
   "stats": {
    "likes": 1,
    "comments": 2,
-   "views": 6,
+   "views": 8,
    "length_s": 1231,
-   "yt_views": 8,
-   "yt_avg_s": 251,
-   "yt_avg_pct": 20.4,
-   "checked": "2026-12-02T10:34+00:00"
+   "yt_views": 7,
+   "yt_avg_s": 64,
+   "yt_avg_pct": 5.2,
+   "checked": "2026-12-05T12:49+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -8866,7 +8866,7 @@
    "yt_views": 0,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-02T10:34+00:00"
+   "checked": "2026-12-05T12:49+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -8894,10 +8894,10 @@
    "likes": 0,
    "comments": 0,
    "views": 1,
-   "yt_views": 0,
+   "yt_views": 1,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-02T10:34+00:00"
+   "checked": "2026-12-05T12:49+00:00"
   }
  },
  {
@@ -9493,13 +9493,7 @@
   "date": "2026-12-04T08:31+00:00",
   "lang": "bn",
   "slot": "2026-12-04@14",
-  "pending_comments": [
-   {
-    "id": "3794648120723899",
-    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1867355677801659",
-    "after": 1796445300.0
-   }
-  ],
+  "pending_comments": [],
   "source": null,
   "idea_used": null,
   "trend_used": "Five college girls returning on a single scooter late at night who spot a headless entity standing beneath a highway streetlamp.",
@@ -9616,19 +9610,19 @@
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
    "checked": "2026-12-05T04:33+00:00"
+  },
+  "title_test": {
+   "result": "swapped",
+   "views_before": 2,
+   "at": "2026-12-05T12:50+00:00",
+   "thumb": true
   }
  },
  {
   "date": "2026-12-04T14:31+00:00",
   "lang": "bn",
   "slot": "2026-12-04@20",
-  "pending_comments": [
-   {
-    "id": "2155755822481861",
-    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1702504958043289",
-    "after": 1796466900.0
-   }
-  ],
+  "pending_comments": [],
   "source": null,
   "idea_used": null,
   "trend_used": null,
@@ -9760,17 +9754,23 @@
   "diary": "লোকবিশ্বাস অনুযায়ী, নদী বা মহাশ্মশানের ধারের নির্জন স্থানে অতৃপ্ত আত্মারা ঘুরে বেড়ায় এবং অনেক সময় কর্ণপিশাচিনী সাধনার মাধ্যমে অতিপ্রাকৃত শক্তি অর্জনের চর্চা করা হতো বলে লোককথায় প্রচলিত আছে।",
   "tagline": "নদীর জল কি ধাবার পাপ ধুতে পারবে?",
   "district": "nadia",
-  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-04-20.mp4"
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-04-20.mp4",
+  "stats": {
+   "likes": 1,
+   "comments": 2,
+   "views": 0,
+   "length_s": 1446,
+   "yt_views": 0,
+   "yt_avg_s": 0,
+   "yt_avg_pct": 0,
+   "checked": "2026-12-05T12:49+00:00"
+  }
  },
  {
   "date": "2026-12-05T08:31+00:00",
   "lang": "bn",
   "slot": "2026-12-05@14",
   "pending_comments": [
-   {
-    "id": "1179531981427565",
-    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1476126068058346"
-   },
    {
     "id": "1804851233959252",
     "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1476126068058346",
@@ -9925,5 +9925,169 @@
   "diary": "বাংলার গ্রামীণ লোকবিশ্বাস অনুযায়ী, নদী বা খাড়ির চরে কিছু বিশেষ সময়ে কিছু অলৌকিক বা বিপজ্জল ছায়া দেখা যায় বলে অনেকে মনে করেন। পুরোনো পরিত্যক্ত ডাকবাংলো বা কুঠির নিয়ে নানা ধরনের স্থানীয় কথকতা প্রচলিত আছে।",
   "district": "kolkata",
   "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-05-14.mp4"
+ },
+ {
+  "date": "2026-12-05T15:03+00:00",
+  "lang": "bn",
+  "slot": "2026-12-05@20",
+  "pending_comments": [
+   {
+    "id": "1153902577002909",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=2032968240733125"
+   },
+   {
+    "id": "1561340512455663",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=2032968240733125",
+    "after": 1796555263.728231
+   }
+  ],
+  "source": null,
+  "idea_used": null,
+  "trend_used": "A night guard taking charge of a locked-down Kolkata medical college morgue discovers a corpse missing its toe tag but clutching a modern smartphone with a live",
+  "len_arm": null,
+  "listener_score": 8.5,
+  "fresh": {
+   "opening": "a child's question nobody can answer",
+   "telling": "first person, the one who lived it, years later",
+   "ghost": "a spirit bound to an object",
+   "twist": "two stories that turn out to be one",
+   "setting": "a Sundarbans fishing village",
+   "fear": "isolation - nobody believes the hero",
+   "shape": "mind",
+   "details": [
+    "a hollow ceramic crab-trap float marked with a charred notch that ticks faintly when the t",
+    "the wet, sucking sound of bare ankles pulling free from deep grey mangrove silt in the dea",
+    "the heavy, brackish scent of dried shrimp-paste mixed with the metallic tang of rusted iro",
+    "the local riverbank belief that placing an unlit clay oil-lamp inside an empty crab shell ",
+    "the everyday village habit of weighting down dried fish-net edges with heavy red brick sha"
+   ]
+  },
+  "style_pick": {
+   "sample": "style_sample_3.mp3",
+   "why": "horror, night",
+   "also": "style_sample_2.mp3"
+  },
+  "discovery_id": null,
+  "story_class": null,
+  "true_sources": null,
+  "crossover": null,
+  "opening": "question",
+  "category": "notun",
+  "question_post": null,
+  "title_b": "হিমঘরের নম্বর ৪: জ্যান্ত কাদা 📱",
+  "theme": "A night guard taking charge of a locked-down Kolkata medical college morgue discovers a corpse missing its toe tag but clutching a modern smartphone with a live",
+  "format": "old night-guard Haradhan tells young doctor Ritam about one body and one night from his register",
+  "part": 0,
+  "continues": false,
+  "series_id": null,
+  "title": "মর্গের খাতা #2: গোসাবার কাদা ও লাইভ স্ক্রিন",
+  "festival": null,
+  "summary": "লকডাউনের রাতে বন্ধ মর্গের চার নম্বর টেবিলের লাশটার হাতে সচল স্মার্টফোন! নদীর কাদা থেকে উঠে আসা কার আর্তনাদ এটা? জানতে পুরো গল্পটি দেখুন।",
+  "sequel_of": null,
+  "best_comment_id": null,
+  "special": "morg",
+  "viewer_story_id": null,
+  "classic_id": null,
+  "episode_summary": null,
+  "karna_origin": null,
+  "hidden": 3,
+  "mystery_answer": 0,
+  "facebook": "2032968240733125",
+  "youtube": "NOkSejoDU3Y",
+  "fb_reel": "1153902577002909",
+  "fb_story": "2066962130634301",
+  "fb_reel2": "1561340512455663",
+  "yt_short": "QsfdIyAHWow",
+  "thumb_src": "bot",
+  "timeline": {
+   "len": 2090,
+   "parts": [
+    [
+     10,
+     "⚡ ঝলক"
+    ],
+    [
+     18,
+     "শুরু"
+    ],
+    [
+     55,
+     "1"
+    ],
+    [
+     185,
+     "2"
+    ],
+    [
+     266,
+     "3"
+    ],
+    [
+     368,
+     "4"
+    ],
+    [
+     487,
+     "5"
+    ],
+    [
+     589,
+     "6"
+    ],
+    [
+     708,
+     "7"
+    ],
+    [
+     802,
+     "8"
+    ],
+    [
+     941,
+     "অতীতের পাপ ও স্বীকারোক্তি"
+    ],
+    [
+     1066,
+     "নোনা মাটির চারা-হাঁড়ি"
+    ],
+    [
+     1195,
+     "ব্ল্যাকআউট ও তালাবন্ধ হিমঘর"
+    ],
+    [
+     1296,
+     "হিমঘরের মেঝেতে নোনা জল"
+    ],
+    [
+     1407,
+     "সুকুমারের পুনরুত্থান"
+    ],
+    [
+     1505,
+     "নদীর দেনা শোধ"
+    ],
+    [
+     1602,
+     "লাইভ স্ক্রিনের আয়না"
+    ],
+    [
+     1693,
+     "শেষ রেজিস্টার ও মুক্তি"
+    ],
+    [
+     1789,
+     "ভোরের আলোয় মুক্তি"
+    ],
+    [
+     1886,
+     "নদীর খাতার শেষ নাম"
+    ]
+   ]
+  },
+  "hook_style": "voice",
+  "diary": "লোকবিশ্বাস অনুযায়ী, সুন্দরবনের নদী ও কাদার সঙ্গে জড়িয়ে রয়েছে নানা অলৌকিক জলদেবী ও অপমৃত্যুর শিকার হওয়া মানুষের অতৃপ্ত আত্মার নানা কাহিনি। জোয়ারের টানে অনেক সময় নদী থেকে ভেসে আসা মৃতদেহ ঘিরে এমন বহু স্থানীয় রূপকথা ও ভয়ের প্রচলন রয়েছে।",
+  "tagline": "মর্গের টেবিলে লাশের হাতে ফোন কেন?",
+  "district": "s24",
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-05-20.mp4"
  }
 ]
