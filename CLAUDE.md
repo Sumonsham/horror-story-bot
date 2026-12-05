@@ -182,3 +182,8 @@ Ground rules (details in the skill and `engine2/RIG_PIPELINE.md`):
   and cloth already follow Scene.wind. Cartoon writer prompt: every character has `behaviour` (how it moves, habits,
   gestures -> the AI scene director), every scene `nature` (time, weather, wind, water, trees, things that move ->
   the painting prompt via `nature_words`) and `blocking` (who starts where, moves where, faces whom -> the director).
+- Real 2.5D depth (owner, 6 Dec 2026: "2.5D cartoon ... camera nolle gaach nore na"; the PC studio is paused, GitHub
+  automation stays): `tvtoon/depthpar.py` - a depth map per painted set (MiDaS small via onnxruntime, cached
+  ~/.cache/sks_depth in both workflows; fallback depth without it); as the camera moves, near trees/bushes slide
+  faster than the mid-ground and the far hills/sky hardly move; the move fades out at the frame sides (no edge
+  streaks). TVTOON_DEPTH=0 = the old flat slide.

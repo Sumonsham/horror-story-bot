@@ -165,6 +165,13 @@ class Scene:
                 _im = _PB.strip(_src, _bw, _bh).convert("RGBA")
                 self._bg_ground = _PB.ground_colour(_src)
                 _arr = np.array(_im)
+                self._depth = None
+                try:                                   # (6 Dec 2026) the painting's own depth: real 2.5D parallax
+                    from tvtoon import depthpar as _DP
+                    if _DP.on():
+                        self._depth = _DP.surface(_DP.depth(_arr[:, :, :3]))
+                except Exception:
+                    self._depth = None
                 self._live = None
                 try:                                   # (5 Dec 2026) the painting's leaves sway, its water ripples
                     from tvtoon import livebg as _LB
@@ -868,6 +875,13 @@ class Scene:
                               self._base_wind + 0.5 * breeze, z)
                 except Exception:
                     self._live = None
+            if getattr(self, "_depth", None):         # (6 Dec 2026) near things slide past far things
+                try:
+                    from tvtoon import depthpar as _DP
+                    _DP.apply(surf, self.W, self.H, pm, -700, getattr(self, "_bg_y0", -400.0), self._depth,
+                              cx - CX0_DEFAULT, z)
+                except Exception:
+                    self._depth = None
             sh = self.shot_at(t)
             blur = {"close": 3.0, "reaction": 3.0, "ecu": 4.5, "ots": 2.0, "medium": 1.2}.get(sh.get("type") if sh else "", 0)
             if blur:
