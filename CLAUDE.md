@@ -145,5 +145,6 @@ Ground rules (details in the skill and `engine2/RIG_PIPELINE.md`):
   (made 16:9) on Telegram with '1' / '2' as caption or as a text within 11 minutes (`intro_video_inbox`, ids only in
   `assets/owner_voice/intro_video.json`). `add_owner_intro` (main.py) + `owner_intro.py` put it at the very start:
   YouTube gets the 16:9 film, Facebook's 9:16 film gets the same clip big in the middle over a blurred copy; the
-  timeline (chapters, Reels, retention) moves with it; the QC gate counts it. Max 30 s kept. OWNER_INTRO=0 off.
+  timeline (chapters, Reels, retention) moves with it; the QC gate counts it. Max 30 s kept; black letter-box bars are cut; our own soft music (composer.py drone + bansuri, different per
+  slot, ducked under his voice) plays behind him (OWNER_INTRO_MUSIC=0 off). OWNER_INTRO=0 off.
   The owner's tag window after a voice / photo / video is 11 minutes (was 10), both bots.

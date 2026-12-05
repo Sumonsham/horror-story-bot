@@ -47,3 +47,14 @@ def test_wide_intro_on_facebook_tall_film():
     po = OI.probe(os.path.join(d, "o.mp4"))
     assert (po["w"], po["h"]) == (720, 1280) and abs(po["dur"] - 14) < 1.0
     shutil.rmtree(d)
+
+
+def test_soft_music_bed():
+    d = tempfile.mkdtemp()
+    assert OI.music_bed(os.path.join(d, "b.wav"), 5.0, 44100, "2026-12-05@20")
+    os.environ["OWNER_INTRO_MUSIC"] = "0"
+    try:
+        assert not OI.music_bed(os.path.join(d, "c.wav"), 5.0, 44100, "x")
+    finally:
+        del os.environ["OWNER_INTRO_MUSIC"]
+    shutil.rmtree(d)

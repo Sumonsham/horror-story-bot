@@ -66,7 +66,43 @@ def bars(src, p=None):
     return ""
 
 
-def fit(src, out, size=(1280, 720), fps=25, sr=44100, ch=2, max_sec=MAX_SEC, log=print, tall_zoom=False):
+def music_bed(path, sec, sr=44100, seed="intro"):
+    """(owner, 5 Dec 2026: "amar voice er pichune ektu soft music") our OWN soft music under his intro - a low
+    bowed drone on Sa + Pa and a slow bansuri line in a dusky raga, synthesised by composer.py (no one else's
+    recording, no copyright question). Different notes for every video (the seed is the video's slot).
+    Writes a stereo 16-bit wav; True when written. OWNER_INTRO_MUSIC=0 = no music."""
+    if os.environ.get("OWNER_INTRO_MUSIC") == "0":
+        return False
+    try:
+        import wave
+        import numpy as np
+        import composer as C
+        n = int(sr * (sec + 0.5))
+        t = np.arange(n) / sr
+        rnd = np.random.default_rng(C._seed("bed:" + str(seed)))
+        drone = sum(C._note(C.SA / 2 * r, sec + 0.5, sr, "bowed", rnd)[:n] * g for r, g in ((1.0, 0.6), (1.5, 0.35)))
+        drone *= 0.75 + 0.25 * np.sin(2 * np.pi * t / 7.0)            # a slow breathing swell
+        mood = ("horror", "sad", "tense", "calm")[int(rnd.integers(0, 4))]
+        line = C._melody("bed:" + str(seed), mood, 10, sr, "flute", 0.9)
+        line = np.tile(line, int(np.ceil(n / len(line))))[:n] if len(line) < n else line[:n]
+        a = drone / (np.abs(drone).max() + 1e-9) * 0.5 + line / (np.abs(line).max() + 1e-9) * 0.35
+        f_in, f_out = int(sr * 1.2), int(sr * 1.0)
+        a[:f_in] *= np.linspace(0, 1, f_in)
+        a[-f_out:] *= np.linspace(1, 0, f_out)
+        a = a / (np.abs(a).max() + 1e-9) * 0.8
+        st = np.stack([a, np.roll(a, int(sr * 0.012))], 1)             # a little width
+        with wave.open(path, "wb") as w:
+            w.setnchannels(2)
+            w.setsampwidth(2)
+            w.setframerate(sr)
+            w.writeframes((st * 32767).astype("<i2").tobytes())
+        return True
+    except Exception:
+        return False
+
+
+def fit(src, out, size=(1280, 720), fps=25, sr=44100, ch=2, max_sec=MAX_SEC, log=print, tall_zoom=False,
+        music_seed=None):
     """his clip -> `out` (H.264 + AAC, exactly `size`, `fps`, `sr`). Returns the seconds or 0.0 when unusable.
     tall_zoom: a WIDE clip on a TALL (9:16, Facebook) frame is shown bigger - the same way the story itself looks
     there (the picture ~44 % of the height, a little of the left / right edges left out, the middle kept)."""
@@ -91,15 +127,29 @@ def fit(src, out, size=(1280, 720), fps=25, sr=44100, ch=2, max_sec=MAX_SEC, log
              f"[b]scale={W}:{H}:force_original_aspect_ratio=decrease[fg];") +
           f"[bg][fg]overlay=(W-w)/2:(H-h)/2,setsar=1,format=yuv420p,"
           f"fade=t=out:st={max(0.0, sec - 0.25):.2f}:d=0.25[v]")
-    # the sound: his voice clear and at the channel's loudness; a clip with no sound gets silence (needed to join)
-    if p["audio"]:
+    # the sound: his voice clear and at the channel's loudness, our own soft music under it (ducked while he speaks);
+    # a clip with no sound gets the music alone (or silence) - a sound track is needed to join the story
+    lay = "stereo" if ch == 2 else "mono"
+    bed = out + ".bed.wav"
+    has_bed = music_bed(bed, sec, sr, music_seed or os.path.basename(out))
+    ends = f"afade=t=out:st={max(0.0, sec - 0.25):.2f}:d=0.25,apad"
+    if p["audio"] and has_bed:
+        af = (f"[0:a]aresample={sr},highpass=f=70,loudnorm=I=-16:TP=-1.5:LRA=11,aformat=sample_rates={sr}:"
+              f"channel_layouts={lay},asplit[vo][sc];"
+              f"[1:a]aformat=sample_rates={sr}:channel_layouts={lay},volume=-25dB[m];"
+              f"[m][sc]sidechaincompress=threshold=0.03:ratio=4:attack=30:release=600[md];"
+              f"[vo][md]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.89,{ends}[a]")
+        ins = ["-i", src, "-i", bed]
+    elif p["audio"]:
         af = (f"[0:a]aresample={sr},highpass=f=70,loudnorm=I=-16:TP=-1.5:LRA=11,"
-              f"aformat=sample_rates={sr}:channel_layouts={'stereo' if ch == 2 else 'mono'},"
-              f"afade=t=out:st={max(0.0, sec - 0.25):.2f}:d=0.25,apad[a]")
+              f"aformat=sample_rates={sr}:channel_layouts={lay},{ends}[a]")
         ins = ["-i", src]
+    elif has_bed:
+        af = f"[1:a]aformat=sample_rates={sr}:channel_layouts={lay},volume=-14dB,{ends}[a]"
+        ins = ["-i", src, "-i", bed]
     else:
-        af = f"[1:a]aformat=sample_rates={sr}:channel_layouts={'stereo' if ch == 2 else 'mono'}[a]"
-        ins = ["-i", src, "-f", "lavfi", "-i", f"anullsrc=r={sr}:cl={'stereo' if ch == 2 else 'mono'}"]
+        af = f"[1:a]aformat=sample_rates={sr}:channel_layouts={lay}[a]"
+        ins = ["-i", src, "-f", "lavfi", "-i", f"anullsrc=r={sr}:cl={lay}"]
     tmp = out + ".part.mp4"
     try:
         _run(["ffmpeg", "-y", "-loglevel", "error"] + ins + ["-filter_complex", vf + ";" + af, "-map", "[v]",
@@ -107,6 +157,8 @@ def fit(src, out, size=(1280, 720), fps=25, sr=44100, ch=2, max_sec=MAX_SEC, log
              "-pix_fmt", "yuv420p", "-r", str(fps), "-c:a", "aac", "-b:a", "192k", "-ar", str(sr), "-ac", str(ch),
              "-movflags", "+faststart", tmp])
         os.replace(tmp, out)
+        if os.path.exists(bed):
+            os.remove(bed)
         return round(probe(out)["dur"], 3)
     except Exception as e:
         log("  your intro video could not be prepared:", str(e)[:160])

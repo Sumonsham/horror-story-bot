@@ -12769,7 +12769,7 @@ def add_owner_intro(video, slot):
         pv = OI.probe(video)
         clip = os.path.join(WORK, "owner_intro.mp4")
         sec = OI.fit(raw, clip, (pv.get("w") or W, pv.get("h") or H), round(pv.get("fps") or FPS),
-                     pv.get("sr") or SR, pv.get("ch") or 2, log=log)
+                     pv.get("sr") or SR, pv.get("ch") or 2, log=log, music_seed=str(slot))
         if not sec:
             return 0.0
         joined = os.path.join(WORK, "final_with_intro.mp4")
@@ -12784,7 +12784,7 @@ def add_owner_intro(video, slot):
                 pp_ = OI.probe(PORTRAIT[0])
                 clip_v = os.path.join(WORK, "owner_intro_9x16.mp4")
                 if OI.fit(raw, clip_v, (pp_.get("w") or 720, pp_.get("h") or 1280), round(pp_.get("fps") or FPS),
-                          pp_.get("sr") or SR, pp_.get("ch") or 2, log=log, tall_zoom=True):
+                          pp_.get("sr") or SR, pp_.get("ch") or 2, log=log, tall_zoom=True, music_seed=str(slot)):
                     joined_v = os.path.join(WORK, "facebook_with_intro.mp4")
                     if OI.prepend(clip_v, PORTRAIT[0], joined_v, log=log):
                         os.replace(joined_v, PORTRAIT[0])
