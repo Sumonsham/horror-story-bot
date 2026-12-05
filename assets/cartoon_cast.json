@@ -6687,5 +6687,743 @@
    "missing_fields": [],
    "complete": true
   }
+ },
+ "a7d8e750756f": {
+  "name": "Subir Roy",
+  "look": "30-year-old Bengali man, short dark neat hair, pale fair skin, wearing an olive green cotton shirt and brown trousers, holding a brass kerosene lamp with tense terrified eyes.",
+  "design": {
+   "skin": [
+    125,
+    165,
+    212
+   ],
+   "skin_dark": [
+    97,
+    128,
+    165
+   ],
+   "hair": [
+    22,
+    22,
+    26
+   ],
+   "hair_style": "short",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    60,
+    130,
+    60
+   ],
+   "shirt_dark": [
+    46,
+    101,
+    46
+   ],
+   "lower": [
+    40,
+    70,
+    110
+   ],
+   "shawl": null,
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 0.92,
+   "build": 1.0,
+   "hem": 22,
+   "sleeve": "elbow"
+  },
+  "evidence": [
+   "পুরুষ, প্রাপ্তবয়স্ক",
+   "skin: 'fair'",
+   "shirt",
+   "trousers",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "30-year-old Bengali man",
+    "short dark neat hair",
+    "pale fair skin",
+    "wearing an olive green cotton shirt",
+    "brown trousers",
+    "tense terrified eyes"
+   ],
+   "not_drawn": [
+    "holding a brass kerosene lamp"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "129c810debb5": {
+  "name": "Tridib Da",
+  "look": "68-year-old Bengali man, grey hair, deep facial wrinkles, pale skin, wearing a beige shawl over a white kurta, trembling fingers with a rusty pocketknife, haunted terrified expression, covered his face with his cotton shawl",
+  "design": {
+   "skin": [
+    196,
+    206,
+    214
+   ],
+   "skin_dark": [
+    152,
+    160,
+    166
+   ],
+   "hair": [
+    150,
+    154,
+    160
+   ],
+   "hair_style": "short",
+   "beard": [
+    215,
+    218,
+    222
+   ],
+   "moustache": null,
+   "shirt": [
+    228,
+    230,
+    232
+   ],
+   "shirt_dark": [
+    177,
+    179,
+    180
+   ],
+   "lower": [
+    196,
+    200,
+    204
+   ],
+   "shawl": [
+    60,
+    70,
+    90
+   ],
+   "feet": [
+    40,
+    48,
+    60
+   ],
+   "height": 1.0,
+   "build": 1.05,
+   "hem": 52,
+   "sleeve": "long"
+  },
+  "evidence": [
+   "পুরুষ, বৃদ্ধ",
+   "skin: 'pale'",
+   "hair: short",
+   "hair colour: grey",
+   "kurta",
+   "shawl",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "68-year-old Bengali man",
+    "grey hair",
+    "pale skin",
+    "wearing a beige shawl over a white kurta",
+    "covered his face",
+    "his cotton shawl"
+   ],
+   "not_drawn": [
+    "deep facial wrinkles",
+    "trembling fingers",
+    "a rusty pocketknife",
+    "haunted terrified expression"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "9bc8a53e2df9": {
+  "name": "Mitali Roy",
+  "look": "25-year-old Bengali woman, long black hair braided, light brown skin, wearing a deep red salwar kameez, wide frightened eyes, huddled in fear.",
+  "design": {
+   "skin": [
+    110,
+    150,
+    196
+   ],
+   "skin_dark": [
+    80,
+    112,
+    150
+   ],
+   "hair": [
+    22,
+    22,
+    26
+   ],
+   "hair_style": "bun",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    30,
+    28,
+    140
+   ],
+   "shirt_dark": [
+    23,
+    21,
+    109
+   ],
+   "lower": [
+    30,
+    28,
+    140
+   ],
+   "shawl": [
+    70,
+    120,
+    190
+   ],
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 0.94,
+   "build": 0.9,
+   "sari": true
+  },
+  "evidence": [
+   "মহিলা, তরুণ",
+   "hair: bun / braid",
+   "hair colour: black",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "25-year-old Bengali woman",
+    "long black hair braided",
+    "light brown skin",
+    "wide frightened eyes"
+   ],
+   "not_drawn": [
+    "wearing a deep red salwar kameez",
+    "huddled in fear"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "31537a3471ac": {
+  "name": "Niren Dey",
+  "look": "Ghost of a 12-year-old orphan schoolboy, oversized faded dark wool blazer, pale blue frozen skin with frost flakes, hollow black eye sockets, lip-less frozen mouth, floating above floor, wearing that greasy wet blazer with dried raw mango pickle hidden in its pocket",
+  "design": {
+   "skin": [
+    196,
+    206,
+    214
+   ],
+   "skin_dark": [
+    156,
+    164,
+    171
+   ],
+   "hair": [
+    20,
+    20,
+    24
+   ],
+   "hair_style": "short",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    60,
+    120,
+    160
+   ],
+   "shirt_dark": [
+    44,
+    90,
+    120
+   ],
+   "lower": [
+    70,
+    60,
+    52
+   ],
+   "shawl": null,
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 0.72,
+   "build": 0.86,
+   "child": true,
+   "ghost": true,
+   "alpha": 0.78,
+   "float": 16.0,
+   "ink": [
+    60,
+    40,
+    50
+   ],
+   "glow_eyes": [
+    210,
+    240,
+    250
+   ],
+   "pale": true,
+   "mist": true
+  },
+  "evidence": [
+   "পুরুষ, তরুণ",
+   "skin: 'pale'",
+   "child: smaller body, bigger head",
+   "ghost: see-through, floating, glowing eyes",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "oversized faded dark wool blazer",
+    "pale blue frozen skin",
+    "hollow black eye sockets"
+   ],
+   "not_drawn": [
+    "frost flakes",
+    "lip-less frozen mouth",
+    "floating above floor",
+    "wearing that greasy wet blazer",
+    "dried raw mango pickle hidden in its pocket"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "1dda74fdb5e0": {
+  "name": "Schoolmaster",
+  "look": "An elderly village schoolmaster with grey hair, wearing a white cotton dhoti and folded shawl, carrying an old bamboo walking stick, wearing round spectacles.",
+  "design": {
+   "skin": [
+    110,
+    150,
+    196
+   ],
+   "skin_dark": [
+    80,
+    112,
+    150
+   ],
+   "hair": [
+    150,
+    154,
+    160
+   ],
+   "hair_style": "short",
+   "beard": [
+    215,
+    218,
+    222
+   ],
+   "moustache": null,
+   "shirt": [
+    210,
+    214,
+    218
+   ],
+   "shirt_dark": [
+    170,
+    175,
+    180
+   ],
+   "lower": [
+    228,
+    230,
+    232
+   ],
+   "shawl": [
+    60,
+    70,
+    90
+   ],
+   "feet": [
+    40,
+    48,
+    60
+   ],
+   "height": 1.0,
+   "build": 1.05,
+   "glasses": [
+    30,
+    30,
+    34
+   ],
+   "dhoti": true
+  },
+  "evidence": [
+   "পুরুষ, বৃদ্ধ",
+   "hair: short",
+   "hair colour: grey",
+   "glasses",
+   "dhoti",
+   "shawl",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "grey hair",
+    "wearing a white cotton dhoti",
+    "folded shawl",
+    "wearing round spectacles"
+   ],
+   "not_drawn": [
+    "carrying an old bamboo walking stick"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "eec24dd675b6": {
+  "name": "Traveler",
+  "look": "A mysterious traveler wrapped in a damp dark shawl, with pale cold skin, hollow dark eyes, and a quiet unnerving posture in dim evening light, The traveler's shawl slipped off as he stood up from the ghat steps.",
+  "design": {
+   "skin": [
+    196,
+    206,
+    214
+   ],
+   "skin_dark": [
+    156,
+    164,
+    171
+   ],
+   "hair": [
+    22,
+    22,
+    26
+   ],
+   "hair_style": "short",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    150,
+    96,
+    52
+   ],
+   "shirt_dark": [
+    112,
+    70,
+    38
+   ],
+   "lower": [
+    60,
+    70,
+    82
+   ],
+   "shawl": [
+    60,
+    70,
+    90
+   ],
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 1.0,
+   "build": 1.0,
+   "ghost": true,
+   "alpha": 0.78,
+   "float": 16.0,
+   "ink": [
+    60,
+    40,
+    50
+   ],
+   "glow_eyes": [
+    210,
+    240,
+    250
+   ],
+   "pale": true,
+   "mist": true
+  },
+  "evidence": [
+   "পুরুষ, প্রাপ্তবয়স্ক",
+   "skin: 'pale'",
+   "shawl",
+   "ghost: see-through, floating, glowing eyes",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "pale cold skin",
+    "hollow dark eyes"
+   ],
+   "not_drawn": [
+    "a quiet unnerving posture in dim evening light"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "542984f54413": {
+  "name": "Phanibhushan",
+  "look": "A wealthy Bengali merchant turned gaunt and pale, with deep sorrowful eyes, wearing a simple traditional silk kurta, Phanibhushan reveals his true identity as the mysterious traveler.",
+  "design": {
+   "skin": [
+    196,
+    206,
+    214
+   ],
+   "skin_dark": [
+    156,
+    164,
+    171
+   ],
+   "hair": [
+    22,
+    22,
+    26
+   ],
+   "hair_style": "short",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    150,
+    96,
+    52
+   ],
+   "shirt_dark": [
+    112,
+    70,
+    38
+   ],
+   "lower": [
+    60,
+    70,
+    82
+   ],
+   "shawl": null,
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 1.0,
+   "build": 1.0,
+   "hem": 52,
+   "sleeve": "long",
+   "ghost": true,
+   "alpha": 0.78,
+   "float": 16.0,
+   "ink": [
+    60,
+    40,
+    50
+   ],
+   "glow_eyes": [
+    210,
+    240,
+    250
+   ],
+   "pale": true,
+   "mist": true
+  },
+  "evidence": [
+   "পুরুষ, প্রাপ্তবয়স্ক",
+   "skin: 'pale'",
+   "kurta",
+   "ghost: see-through, floating, glowing eyes",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "pale",
+    "deep sorrowful eyes",
+    "wearing a simple traditional silk kurta"
+   ],
+   "not_drawn": [],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": true
+  }
+ },
+ "1d67426fedce": {
+  "name": "Monimalika",
+  "look": "A beautiful yet cold woman adorned in gold jewelry, with sharp distrustful eyes, wearing an ornate red saree, later appearing as a skeletal wet phantom, Monimalika's ghost drags victims into the deep river.",
+  "design": {
+   "skin": [
+    196,
+    206,
+    214
+   ],
+   "skin_dark": [
+    156,
+    164,
+    171
+   ],
+   "hair": [
+    18,
+    18,
+    22
+   ],
+   "hair_style": "bun",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    40,
+    40,
+    180
+   ],
+   "shirt_dark": [
+    31,
+    31,
+    140
+   ],
+   "lower": [
+    40,
+    40,
+    180
+   ],
+   "shawl": [
+    70,
+    120,
+    190
+   ],
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 0.94,
+   "build": 0.9,
+   "sari": true,
+   "necklace": [
+    40,
+    170,
+    220
+   ],
+   "ghost": true,
+   "alpha": 0.78,
+   "float": 16.0,
+   "ink": [
+    60,
+    40,
+    50
+   ],
+   "glow_eyes": [
+    210,
+    240,
+    250
+   ],
+   "pale": true,
+   "mist": true
+  },
+  "evidence": [
+   "মহিলা, তরুণ",
+   "saree (রং লেখা আছে)",
+   "necklace / ornaments",
+   "ghost: see-through, floating, glowing eyes",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "sharp distrustful eyes",
+    "wearing an ornate red saree"
+   ],
+   "not_drawn": [
+    "later appearing as a skeletal wet phantom"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "a6981ce3c7e7": {
+  "name": "Madhusudan",
+  "look": "A sly, cunning distant cousin with greedy eyes, wearing a dark kurta and dhoti, looking around constantly, Madhusudan violently kicks Monimalika during the boat struggle.",
+  "design": {
+   "skin": [
+    98,
+    136,
+    182
+   ],
+   "skin_dark": [
+    70,
+    100,
+    138
+   ],
+   "hair": [
+    22,
+    22,
+    26
+   ],
+   "hair_style": "short",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    150,
+    96,
+    52
+   ],
+   "shirt_dark": [
+    112,
+    70,
+    38
+   ],
+   "lower": [
+    228,
+    230,
+    232
+   ],
+   "shawl": null,
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 1.0,
+   "build": 1.0,
+   "hem": 52,
+   "sleeve": "long",
+   "dhoti": true
+  },
+  "evidence": [
+   "পুরুষ, প্রাপ্তবয়স্ক",
+   "kurta",
+   "dhoti",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "greedy eyes",
+    "wearing a dark kurta",
+    "dhoti"
+   ],
+   "not_drawn": [
+    "cunning distant cousin",
+    "looking around constantly"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
  }
 }

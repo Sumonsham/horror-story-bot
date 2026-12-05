@@ -19,13 +19,15 @@
    "idea": "Waiting for a ghost bus in deep fog or on a late-night route",
    "count": 1,
    "day": "2026-12-05",
-   "used": false
+   "used": true,
+   "used_day": "2026-12-06"
   },
   {
    "idea": "Hearing strange and eerie calls by the river at night",
    "count": 1,
    "day": "2026-12-05",
-   "used": false
+   "used": true,
+   "used_day": "2026-12-06"
   },
   {
    "idea": "Being trapped inside a cursed, locked flat at night",
