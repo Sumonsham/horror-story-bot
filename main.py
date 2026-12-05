@@ -12455,6 +12455,55 @@ def story_peek(plan):
     return "\n".join(out)
 
 
+INTRO_ASK = """You help a Bengali horror storyteller record his own short intro video (8-10 seconds, he speaks to the
+camera) for TODAY's story on his channel 'Daily Horror Story'. The video opens with him, then the story.
+Story title: {title}
+What it is about: {about}
+How it starts: {start}
+Time: {when}
+Write in natural spoken Bengali (Bengali script):
+- "say": what he says, 18-26 words, ONE breath. The FIRST words must already pull the viewer into THIS story (its place,
+  its fear, one striking detail) - never a plain "নমস্কার বন্ধুরা". Do not give away the twist or the ending. End
+  so the viewer wants to hear the story now (e.g. that it begins now). No "সত্য ঘটনা" / true-story claim, no asking to
+  like, comment, share or subscribe, no real living person's name.
+- "scene": one short line (Bengali) for how his video could look - his setting and ONE eerie thing in the background
+  that fits this story (e.g. a shadow passing the window), nothing gory.
+Answer ONLY JSON: {{"say": "...", "scene": "..."}}"""
+
+
+def intro_script(plan, slot_hour, slot_key=""):
+    """(owner, 5 Dec 2026) what to say in YOUR intro video for this story: (words, scene idea). Gemini writes it from the
+    story; without Gemini a plain line from the title."""
+    st = plan.get("story") or {}
+    title = re.sub(r"\s*\|.*$", "", _plan_title(plan)).strip()
+    when = "আজ দুপুরের গল্প" if slot_hour == NOON else "আজ রাতের গল্প"
+    key = env("GEMINI_API_KEY")
+    if key and not MOCK:
+        about = re.sub(r"\s+", " ", str(st.get("description") or st.get("summary") or ""))[:500]
+        start = " / ".join(extras.strip_tags(str(ln.get("text", "")))[:140]
+                           for sc in (st.get("scenes") or [])[:1] for ln in (sc.get("lines") or [])[:3])
+        prompt = INTRO_ASK.format(title=title, about=about, start=start, when=when)
+        for model in gemini_models(key)[:3]:
+            if model in TEXT_DAY_OUT:
+                continue
+            try:
+                r = requests.post(f"{GEMINI_BASE}/models/{model}:generateContent", headers={"x-goog-api-key": key},
+                                  json={"contents": [{"parts": [{"text": prompt}]}],
+                                        "generationConfig": {"temperature": 0.9, "responseMimeType": "application/json"}},
+                                  timeout=90)
+                if not r.ok:
+                    continue
+                j = extras.load_json_loose("".join(p_.get("text", "") for p_ in r.json()["candidates"][0]["content"]["parts"]))
+                say = re.sub(r"\s+", " ", str((j or {}).get("say") or "")).strip()
+                bad = re.search(r"সত্য ঘটনা|সত্যি ঘটনা|কমেন্ট|লাইক|শেয়ার|সাবস্ক্রাইব|subscribe", say, re.I)
+                if 8 <= len(say.split()) <= 40 and not bad:
+                    return say, re.sub(r"\s+", " ", str(j.get("scene") or "")).strip()[:200]
+            except Exception as e:
+                log("  intro words:", str(e)[:100])
+    return (f"{when} «{title}»। আলো নিভিয়ে, কানে হেডফোন দিয়ে শুনুন - কারণ এই গল্পটা শেষ না হওয়া পর্যন্ত "
+            "পেছনে ফিরে তাকাবেন না।", "")
+
+
 def send_title_list(day):
     """The day's titles on Telegram:  1 = 2 PM, 2 = 8 PM  (+ for each, what to paste into ChatGPT)."""
     plans = _jload(PLANS_FILE, {})
@@ -12496,6 +12545,12 @@ def send_title_list(day):
             _tg_text(f"{SLOT_NO[h]}️⃣ চওড়া ছবি (16:9) - ChatGPT-তে এটা paste করুন:\n\n{chatgpt_prompt(p, slot_key=f'{day}@{h}')}")
             _tg_text(f"{SLOT_NO[h]}️⃣ লম্বা ছবি (9:16) - ChatGPT-তে এটা paste করুন:\n\n"
                      f"{chatgpt_prompt(p, tall=True, slot_key=f'{day}@{h}')}")
+            if env("OWNER_INTRO") != "0":           # (owner, 5 Dec 2026) the words for YOUR intro video
+                say_, scene_ = intro_script(p, h, f"{day}@{h}")
+                _tg_text(f"{SLOT_NO[h]}️⃣ 🎥 আপনার ভূমিকা-ভিডিওতে যা বলবেন (৮-১০ সেকেন্ড, ক্যামেরার দিকে তাকিয়ে):\n\n"
+                         f"«{say_}»" + (f"\n\n🎬 দৃশ্য: {scene_}" if scene_ else "") +
+                         f"\n\nভিডিও পাঠিয়ে নিচে লিখুন {SLOT_NO[h]}। নিজের মতো করে বদলে বললেও চলবে - শুধু প্রথম কথাতেই "
+                         "গল্পের টান রাখবেন।")
         except Exception as e:
             log("  ChatGPT idea not sent:", str(e)[:100])
     if ok:

@@ -146,5 +146,7 @@ Ground rules (details in the skill and `engine2/RIG_PIPELINE.md`):
   `assets/owner_voice/intro_video.json`). `add_owner_intro` (main.py) + `owner_intro.py` put it at the very start:
   YouTube gets the 16:9 film, Facebook's 9:16 film gets the same clip big in the middle over a blurred copy; the
   timeline (chapters, Reels, retention) moves with it; the QC gate counts it. Max 30 s kept; black letter-box bars are cut; our own soft music (composer.py drone + bansuri, different per
-  slot, ducked under his voice) plays behind him (OWNER_INTRO_MUSIC=0 off). OWNER_INTRO=0 off.
+  slot, ducked under his voice) plays behind him (OWNER_INTRO_MUSIC=0 off). With every story in the night title list the bot sends the words for his intro
+  (`intro_script`: 18-26 words, hook first, no spoiler / true-story claim / like-comment ask) + a scene idea.
+  OWNER_INTRO=0 off.
   The owner's tag window after a voice / photo / video is 11 minutes (was 10), both bots.
