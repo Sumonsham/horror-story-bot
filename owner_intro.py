@@ -49,6 +49,23 @@ def probe(path):
     return out
 
 
+def bars(src, p=None):
+    """black bars baked into his clip (a letter-box) -> 'crop=w:h:x:y,' that removes them, or ''"""
+    try:
+        p = p or probe(src)
+        err = subprocess.run(["ffmpeg", "-hide_banner", "-t", "4", "-i", src, "-vf", "cropdetect=limit=24:round=2:reset=0",
+                              "-f", "null", "-"], capture_output=True, text=True).stderr
+        found = [c for c in __import__("re").findall(r"crop=(\d+:\d+:\d+:\d+)", err)]
+        if not found:
+            return ""
+        w, h, x, y = (int(v) for v in max(set(found), key=found.count).split(":"))
+        if (w * h < 0.94 * p["w"] * p["h"]) and w >= 0.6 * p["w"] and h >= 0.6 * p["h"]:
+            return f"crop={w}:{h}:{x}:{y},"
+    except Exception:
+        pass
+    return ""
+
+
 def fit(src, out, size=(1280, 720), fps=25, sr=44100, ch=2, max_sec=MAX_SEC, log=print, tall_zoom=False):
     """his clip -> `out` (H.264 + AAC, exactly `size`, `fps`, `sr`). Returns the seconds or 0.0 when unusable.
     tall_zoom: a WIDE clip on a TALL (9:16, Facebook) frame is shown bigger - the same way the story itself looks
@@ -63,11 +80,12 @@ def fit(src, out, size=(1280, 720), fps=25, sr=44100, ch=2, max_sec=MAX_SEC, log
         return 0.0
     W, H = size
     sec = min(p["dur"], max_sec)
+    cut = bars(src, p)
     pw, ph = (p["h"], p["w"]) if abs(p.get("rot", 0)) in (90, 270) else (p["w"], p["h"])
     wide_on_tall = bool(tall_zoom) and H > W and pw > ph
     # the picture: whole clip inside the frame (never stretched, never cropped); the space around it is the same
     # clip blurred and darkened - a tall phone video looks finished, not boxed in black bars
-    vf = (f"[0:v]fps={fps},split[a][b];"
+    vf = (f"[0:v]{cut}fps={fps},split[a][b];"
           f"[a]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=24:2,eq=brightness=-0.12[bg];"
           + (f"[b]scale=-2:{int(H * 0.4375) // 2 * 2},crop='min(iw,{W})':ih[fg];" if wide_on_tall else
              f"[b]scale={W}:{H}:force_original_aspect_ratio=decrease[fg];") +
