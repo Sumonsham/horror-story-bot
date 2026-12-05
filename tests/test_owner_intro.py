@@ -58,3 +58,13 @@ def test_soft_music_bed():
     finally:
         del os.environ["OWNER_INTRO_MUSIC"]
     shutil.rmtree(d)
+
+
+def test_hook_cut_and_order():
+    d = tempfile.mkdtemp()
+    _mk(os.path.join(d, "story.mp4"), "1280x720", 25, 40)
+    st = OI.hook_start(os.path.join(d, "story.mp4"), 10.0, [])
+    assert 0.0 <= st <= 30.0
+    assert OI.cut(os.path.join(d, "story.mp4"), st, 10.0, os.path.join(d, "hook.mp4"))
+    assert abs(OI.probe(os.path.join(d, "hook.mp4"))["dur"] - 10.0) < 0.6
+    shutil.rmtree(d)

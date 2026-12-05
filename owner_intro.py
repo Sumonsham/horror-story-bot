@@ -222,3 +222,44 @@ def shift_timeline(part_times, segs, sec):
     pt = [float(t) + sec for t in part_times]
     sg = [(float(s[0]) + sec,) + tuple(s[1:]) for s in segs]
     return pt, sg
+
+
+HOOK_SEC = 10.0
+
+
+def hook_start(video, sec=HOOK_SEC, segs=None):
+    """(owner, 5 Dec 2026: "sob theke voyonkor jaiga ta ketey 10 second dekhiye tar por suru hobe") where the story's
+    most frightening 10 seconds start: the loudest sudden moment of the sound (a scream, a thump, the ghost's cry),
+    never in the first minute (the opening) and never in the last quarter (the ending is not given away). The scare
+    lands ~6.5-8 s in; the start is moved back to the start of the spoken line it falls in, so no word is cut."""
+    import extras
+    total = probe(video)["dur"]
+    st = extras.scariest_window(video, length=sec, skip_start=min(60.0, total * 0.1), skip_end=max(60.0, total * 0.25))
+    st = min(max(0.0, total - sec), st + sec * 0.1)   # (scariest_window puts the peak at 75 %: now ~6.5 s in)
+    for s in segs or []:                    # don't start in the middle of a word
+        try:
+            a, ln = float(s[0]), float(s[1])
+        except (TypeError, ValueError, IndexError):
+            continue
+        if a < st < a + ln and st - a < 1.5:
+            st = max(0.0, a - 0.1)
+            break
+    return round(st, 2)
+
+
+def cut(video, start, sec, out, log=print):
+    """`sec` seconds of `video` from `start`, re-encoded to the same size / rate / sound (a clean join), a quick sound
+    fade at both ends, no fade from black (FIRST_FRAME_BRIGHT rule). True when made."""
+    try:
+        p = probe(video)
+        tmp = out + ".part.mp4"
+        _run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{start:.3f}", "-i", video, "-t", f"{sec:.3f}",
+              "-vf", f"fps={round(p.get('fps') or 25)},format=yuv420p,fade=t=out:st={sec - 0.2:.2f}:d=0.2",
+              "-af", f"afade=t=in:d=0.12,afade=t=out:st={sec - 0.35:.2f}:d=0.35",
+              "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-c:a", "aac", "-b:a", "192k",
+              "-ar", str(p.get("sr") or 44100), "-ac", str(p.get("ch") or 2), "-movflags", "+faststart", tmp])
+        os.replace(tmp, out)
+        return abs(probe(out)["dur"] - sec) < 0.6
+    except Exception as e:
+        log("  the 10-second hook could not be cut:", str(e)[:150])
+        return False

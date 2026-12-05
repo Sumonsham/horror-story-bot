@@ -12827,9 +12827,23 @@ def add_owner_intro(video, slot):
                      pv.get("sr") or SR, pv.get("ch") or 2, log=log, music_seed=str(slot))
         if not sec:
             return 0.0
+        hook_at, hook_sec = None, 0.0
+        if env("INTRO_HOOK") != "0":                  # (owner, 5 Dec 2026) first the story's most frightening 10 s
+            try:
+                hook_at = OI.hook_start(video, OI.HOOK_SEC, TIMELINE[1])
+                hook_ = os.path.join(WORK, "intro_hook.mp4")
+                if OI.cut(video, hook_at, OI.HOOK_SEC, hook_, log=log):
+                    both_ = os.path.join(WORK, "hook_and_intro.mp4")
+                    if OI.prepend(hook_, clip, both_, log=log):
+                        clip, hook_sec = both_, OI.probe(both_)["dur"] - sec
+                        log(f"  the story's scariest 10 s (from {hook_at:.0f} s) open the video, then you")
+            except Exception as e:
+                log("  the 10-second hook skipped:", str(e)[:120])
+                hook_at = None
         joined = os.path.join(WORK, "final_with_intro.mp4")
         if not OI.prepend(clip, video, joined, log=log):
             return 0.0
+        sec = sec + hook_sec
         pt_, sg_ = OI.shift_timeline(TIMELINE[0], TIMELINE[1], sec)
         os.replace(joined, video)
         TIMELINE = (pt_, sg_)
@@ -12840,13 +12854,19 @@ def add_owner_intro(video, slot):
                 clip_v = os.path.join(WORK, "owner_intro_9x16.mp4")
                 if OI.fit(raw, clip_v, (pp_.get("w") or 720, pp_.get("h") or 1280), round(pp_.get("fps") or FPS),
                           pp_.get("sr") or SR, pp_.get("ch") or 2, log=log, tall_zoom=True, music_seed=str(slot)):
+                    if hook_sec and hook_at is not None:     # the same 10 s from the 9:16 film, then you
+                        hook_v = os.path.join(WORK, "intro_hook_9x16.mp4")
+                        both_v = os.path.join(WORK, "hook_and_intro_9x16.mp4")
+                        if OI.cut(PORTRAIT[0], hook_at, OI.HOOK_SEC, hook_v, log=log) and \
+                                OI.prepend(hook_v, clip_v, both_v, log=log):
+                            clip_v = both_v
                     joined_v = os.path.join(WORK, "facebook_with_intro.mp4")
                     if OI.prepend(clip_v, PORTRAIT[0], joined_v, log=log):
                         os.replace(joined_v, PORTRAIT[0])
                         log("  YOUR intro video is at the start of the Facebook (9:16) version too")
             except Exception as e:
                 log("  your intro on the 9:16 version skipped:", str(e)[:120])
-        log(f"  YOUR intro video ({sec:.1f} s) is at the start of this video")
+        log(f"  YOUR intro video is at the start of this video ({sec:.1f} s added with the hook)")
         return sec
     except Exception as e:
         log("  your intro video skipped:", str(e)[:150])
@@ -16193,8 +16213,17 @@ def main():
         sv_, sv_pos = story_voice_wav(SLOT)
     except Exception as e:
         log("  your words about the story skipped:", str(e)[:100])
+    has_intro_video_ = False
+    try:                                              # (owner, 5 Dec 2026) YOUR intro video opens it -> no voice clip
+        intro_video_inbox()
+        has_intro_video_ = bool(((_jload(INTRO_VIDEO, {}) or {}).get("items") or {}).get(str(SLOT))) and \
+            env("OWNER_INTRO") != "0"
+        if has_intro_video_:
+            log("  your intro video is here - your greeting voice clip is left out of the start")
+    except Exception as e:
+        log("  intro video check skipped:", str(e)[:100])
     try:                                              # v112: a real person - YOU - opens the story
-        ov_ = sv_ if (sv_ and sv_pos == "start") else (None if sv_ else owner_intro_wav())
+        ov_ = sv_ if (sv_ and sv_pos == "start") else (None if (sv_ or has_intro_video_) else owner_intro_wav())
         if ov_:
             title_line["pre_audio"] = ov_
     except Exception as e:

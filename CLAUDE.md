@@ -149,4 +149,7 @@ Ground rules (details in the skill and `engine2/RIG_PIPELINE.md`):
   slot, ducked under his voice) plays behind him (OWNER_INTRO_MUSIC=0 off). With every story in the night title list the bot sends the words for his intro
   (`intro_script`: 18-26 words, hook first, no spoiler / true-story claim / like-comment ask) + a scene idea.
   OWNER_INTRO=0 off.
+  ORDER (owner, 5 Dec 2026): the story's most frightening 10 s (`owner_intro.hook_start`: loudest sudden moment,
+  not the first minute, not the last quarter; `cut`) -> his intro -> the story (INTRO_HOOK=0 = no hook). When his
+  intro video is there, his generic greeting voice clip is left out of the start (his story-specific words stay).
   The owner's tag window after a voice / photo / video is 11 minutes (was 10), both bots.
