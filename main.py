@@ -16089,9 +16089,9 @@ def main():
                 gf_ = os.path.join(WORK, "ghost_face.jpg")
                 shutil.copy(gf_ if os.path.exists(gf_) else first_ok, thumb_base)   # the ghost is always on it
             return True
-        STATE["thumb_src"] = "bot"
-        return extras.hq_image(p_, thumb_base, seed + 7919 * attempt) or \
-            make_image(cast, p_, "", [n for n in (hero, gname) if n], thumb_base, seed + 7919 * attempt)
+        STATE["thumb_src"] = "bot"                   # (a second / third try uses FLUX.2 - Lucid Origin's free daily
+        return make_image(cast, p_, "", [n for n in (hero, gname) if n], thumb_base, seed + 7919 * attempt)   # share
+        #   is only ~2 pictures, kept for the first picture of each video)
     if env("THUMB_QC") == "0" or env("POSTER_STYLE") in ("old", "words") or not story.get("_thumb_design"):
         _thumb_picture(0)
     THUMB_LOOP_ = env("THUMB_QC") != "0" and env("POSTER_STYLE") not in ("old", "words") and \
