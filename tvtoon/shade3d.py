@@ -34,8 +34,19 @@ def apply(arr, h_px, sun=-1.0, light=None, strength=1.0, bg=None):
     kk = max(2, int(round(0.0065 * float(h_px))))                                   # only the parts' own outlines
     edge = cv2.morphologyEx(ink.astype(np.uint8), cv2.MORPH_OPEN, np.ones((kk, kk), np.uint8)).astype(bool)
     inside = ((aa > 0.5) & ~edge).astype(np.uint8)                                  # (not eyes, mouth, folds)
-    dist = cv2.distanceTransform(inside, cv2.DIST_L2, 3)
-    R = max(4.0, 0.045 * float(h_px))
+    hh, ww = inside.shape
+    f = 1 if hh * ww < 160_000 else (2 if hh * ww < 700_000 else 3)     # the soft fields on a smaller grid (speed)
+    lw_, lh_ = max(2, ww // f), max(2, hh // f)
+
+    def small(x, interp=cv2.INTER_AREA):
+        return x if f == 1 else cv2.resize(x, (lw_, lh_), interpolation=interp)
+
+    def big(x):
+        return x if f == 1 else cv2.resize(x, (ww, hh), interpolation=cv2.INTER_LINEAR)
+
+    ins_s = (small(inside.astype(np.float32)) > 0.5).astype(np.uint8)
+    dist = cv2.distanceTransform(ins_s, cv2.DIST_L2, 3)
+    R = max(4.0, 0.045 * float(h_px)) / f
     q = np.minimum(dist, R) / R
     hgt = np.sqrt(np.clip(1.0 - (1.0 - q) ** 2, 0, 1)) * R                         # a round pillow per area
     hgt = cv2.GaussianBlur(hgt, (0, 0), max(1.0, R * 0.12))
@@ -45,30 +56,34 @@ def apply(arr, h_px, sun=-1.0, light=None, strength=1.0, bg=None):
     L = np.array([0.52 * float(sun), -0.62, 0.58], np.float32)
     L /= np.linalg.norm(L)
     diff = (-gx * L[0] - gy * L[1] + L[2]) * nz                                     # Lambert on the relief
-    s = float(strength)
-    shade = 1.0 + s * 0.6 * (diff - L[2])                                           # flat middle = unchanged
-    occ = 1.0 - s * 0.10 * (1.0 - q) ** 2                                            # soft shadow along the lines
-    k = np.clip(shade * occ, 0.72, 1.25)
-    lit = np.clip(k - 1.0, 0, None)[..., None]
-    lc = np.array(light[:3] if light else (1.0, 0.97, 0.9), np.float32)[::-1]          # (BGR)
-    out = rgb * np.minimum(k, 1.0)[..., None] + lit * (0.55 * 255.0) * lc * (0.5 + 0.5 * rgb / 255.0)
+    st_ = float(strength)
+    shade = 1.0 + st_ * 0.6 * (diff - L[2])                                         # flat middle = unchanged
+    occ = 1.0 - st_ * 0.10 * (1.0 - q) ** 2                                          # soft shadow along the lines
+    k = big(np.clip(shade * occ, 0.72, 1.25).astype(np.float32))
     m = inside.astype(bool) & ~ink
-    rgb[m] = np.clip(out[m], 0, 255)
+    km = k[m][:, None]
+    lc = np.array(light[:3] if light else (1.0, 0.97, 0.9), np.float32)[::-1]          # (BGR)
+    rm = rgb[m]
+    rgb[m] = np.clip(rm * np.minimum(km, 1.0) + np.clip(km - 1.0, 0, None) * (0.55 * 255.0) * lc *
+                     (0.5 + 0.5 * rm / 255.0), 0, 255)
     if os.environ.get("TVTOON_SOFT_LINE", "1") != "0":       # the outlines take a deep shade of their own colour
-        mf = m.astype(np.float32)                             # (painted-film line, not a black sticker edge)
-        sg = max(1.5, kk * 1.6)
-        den = cv2.GaussianBlur(mf, (0, 0), sg)
-        num = cv2.GaussianBlur(rgb * mf[..., None], (0, 0), sg)
+        mf = small(m.astype(np.float32))                      # (painted-film line, not a black sticker edge)
+        sg = max(1.0, kk * 1.6 / f)
+        den = big(cv2.GaussianBlur(mf, (0, 0), sg))
+        num = big(cv2.GaussianBlur(small(rgb * m[..., None]), (0, 0), sg))
         near = (den > 0.04) & edge
         tone = num[near] / den[near][:, None]
         rgb[near] = 0.3 * rgb[near] + 0.7 * (tone * 0.34)
     if bg is not None and os.environ.get("TVTOON_LIGHT_WRAP", "1") != "0":
         try:                                                  # the place's light wraps round the edge
-            b = bg[y0:y1, x0:x1].astype(np.float32)
-            bb = cv2.GaussianBlur(b, (0, 0), max(2.0, 0.01 * float(h_px)))
             de = cv2.distanceTransform((aa > 0.5).astype(np.uint8), cv2.DIST_L2, 3)
-            w = (np.clip(1.0 - de / max(2.0, 0.007 * float(h_px)), 0, 1) ** 1.5 * 0.22)[..., None]
-            rgb[:] = rgb * (1 - w) + bb * w
+            band = de < max(2.0, 0.007 * float(h_px))
+            band &= aa > 0.02
+            if band.any():
+                bb = big(cv2.GaussianBlur(small(bg[y0:y1, x0:x1].astype(np.float32)), (0, 0),
+                                          max(1.0, 0.01 * float(h_px) / f)))
+                w = (np.clip(1.0 - de[band] / max(2.0, 0.007 * float(h_px)), 0, 1) ** 1.5 * 0.22)[:, None]
+                rgb[band] = rgb[band] * (1 - w) + bb[band] * w
         except Exception:
             pass
     sub[..., :3] = np.clip(rgb * aa[..., None], 0, 255).astype(np.uint8)
