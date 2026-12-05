@@ -377,7 +377,7 @@ def _mood(text):
     return "happy"
 
 
-def poster(ep, hero, second, out_jpg, W, H, moment="", subject="center"):
+def poster(ep, hero, second, out_jpg, W, H, moment="", subject="center", prefer=None):
     """29 Nov 2026 (owner: 'the automatic thumbnails must be made with THESE vector characters'): the thumbnail
     picture drawn by the cartoon itself - the story's own place (its painted set when it has one) and the hero (and
     the second character) BIG in the frame, with the face and gesture of the moment. No picture service, and it
@@ -399,6 +399,8 @@ def poster(ep, hero, second, out_jpg, W, H, moment="", subject="center"):
     has = lambda b, c: any(x.get("id") == c for x in b.get("cast") or [])
     order = sorted(range(len(scenes)), key=lambda i: (not has(scenes[i], h_id), not (s_id and has(scenes[i], s_id)),
                                                       not (scenes[i].get("world") or {}).get("_bg_image"), i))
+    if prefer is not None and 0 <= int(prefer) < len(scenes) and has(scenes[int(prefer)], h_id):
+        order = [int(prefer)] + [i for i in order if i != int(prefer)]   # (5 Dec 2026) the story's best scene
     base = scenes[order[0]]
     spec = {"location": base["location"], "world": copy.deepcopy(base.get("world", {})), "cast": [],
             "vehicles": [], "size": [int(W), int(H)], "fps": 24, "subtitles": False, "life": False,
