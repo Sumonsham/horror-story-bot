@@ -153,6 +153,44 @@ def check_words(what, title, desc, tags, key, kids=False):
     return j if isinstance(j, dict) else None
 
 
+RISKY_RX = re.compile(r"কমেন্ট|কমেণ্ট|comment|कमेंट|লিখে জানান|লিখে পাঠান|লিখুন|শেয়ার কর|share (this|if|with)|शेयर कर|"
+                      r"ট্যাগ কর|tag a friend|like if|লাইক কর|सब्सक्राइब|subscribe now|সত্য ঘটনা|সত্যি ঘটনা|"
+                      r"সত্যিকারের ঘটনা|true story|real story|সच्ची घटना|सच्ची कहानी|#আমার_গল্প|#मेरी_कहानी", re.I)
+
+
+def _quoted(why):
+    return [q.strip() for q in re.findall(r"[\'\"‘“]([^\'\"’”]{6,})[\'\"’”]", str(why or ""))]
+
+
+def strip_risky(title, desc, tags, why=""):
+    """the bot's own repair: every description line with a comment / share / tag ask, a 'true event' claim or the
+    words the checker quoted is left out; the title loses a 'true story' claim; spam-like tags are dropped"""
+    qs = [q[:40] for q in _quoted(why)]
+    keep = [ln for ln in str(desc).split("\n")
+            if not RISKY_RX.search(ln) and not any(q and q[:25] in ln for q in qs)]
+    desc = re.sub(r"\n{3,}", "\n\n", "\n".join(keep)).strip()
+    title = re.sub(r"\s*[|:-]*\s*(সত্য ঘটনা|সত্যি ঘটনা|true story|सच्ची घटना)\s*", " ", str(title), flags=re.I).strip()
+    seen, clean = set(), []
+    for t in tags or []:
+        k = str(t).lower().strip("# ")
+        if k and k not in seen and not RISKY_RX.search(k) and len(clean) < 15:
+            seen.add(k)
+            clean.append(t)
+    return title[:100], desc, clean
+
+
+def plain_words(title, desc, tags, why=""):
+    """the last repair: a short plain description - the first paragraph of the story's summary, the AI note and a
+    few hashtags - and at most 10 plain tags"""
+    title, desc, tags = strip_risky(title, desc, tags, why)
+    paras = [p.strip() for p in str(desc).split("\n\n") if p.strip()]
+    first = next((p for p in paras[1:] + paras if len(p) > 60 and not p.startswith("#")), paras[0] if paras else "")
+    ai = next((p for p in paras if re.search(r"\bAI\b|এআই|কাল্পনিক|काल्पनिक", p)), "")
+    hashes = " ".join(re.findall(r"#[\wঀ-৿ऀ-ॿ]+", str(desc))[:5])
+    out = "\n\n".join(x for x in (title, first, ai, hashes) if x)
+    return title, out, list(tags or [])[:10]
+
+
 def similar(text, others):
     """the highest word-shingle overlap of this story with the earlier ones (0..1)"""
     def sh(s):
@@ -190,8 +228,10 @@ def gate(video, thumbs, title, desc, tags, what, here, kids=False, remake_thumbs
     if mock or not key:
         rep["warnings"].append("Gemini not available - pictures and words checked only by the earlier checks")
         return not rep["problems"], video, title, desc, tags, rep
-    # 3) the words
-    for rnd in range(2):
+    # 3) the words - mended by Gemini, then (owner, 5 Dec 2026: "bot jeno repair kore thik korte pare") the bot
+    #    repairs them itself: the risky lines cut out, and at last a short plain description. Words alone never
+    #    stop a video while a clean version can be written.
+    for rnd in range(4):
         j = check_words(what, title, desc, tags, key, kids)
         if j is None:
             rep["warnings"].append("the words could not be checked by Gemini")
@@ -200,17 +240,22 @@ def gate(video, thumbs, title, desc, tags, what, here, kids=False, remake_thumbs
         if j.get("ok", True):
             break
         why = str(j.get("why", ""))[:200]
-        if rnd == 1:
+        if rnd == 3:
             rep["problems"].append("words: " + why)
             break
-        if j.get("title"):
-            title = str(j["title"])[:100]
-        if j.get("description"):
-            desc = str(j["description"])
-        if isinstance(j.get("tags"), list) and j["tags"]:
-            tags = [str(t)[:60] for t in j["tags"]][:30]
-        rep["mended"].append("words: " + why)
-        log("  monetisation gate: the words mended - " + why)
+        if rnd == 0:
+            if j.get("title"):
+                title = str(j["title"])[:100]
+            if j.get("description"):
+                desc = str(j["description"])
+            if isinstance(j.get("tags"), list) and j["tags"]:
+                tags = [str(t)[:60] for t in j["tags"]][:30]
+        elif rnd == 1:
+            title, desc, tags = strip_risky(title, desc, tags, why)
+        else:
+            title, desc, tags = plain_words(title, desc, tags, why)
+        rep["mended"].append(("words: " if rnd == 0 else "words repaired by the bot: ") + why)
+        log("  monetisation gate: the words " + ("mended - " if rnd == 0 else "repaired by the bot - ") + why)
     # 4) the pictures: the first seconds, the whole video, the thumbnails
     probs, done = look(video, thumbs, key, kids, log=log)
     if not done:
