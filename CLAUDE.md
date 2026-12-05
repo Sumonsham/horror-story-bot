@@ -195,3 +195,7 @@ Ground rules (details in the skill and `engine2/RIG_PIPELINE.md`):
   is drawn on its own canvas (`scene._draw_shaded`), every area closed by the parts' own outlines (not the thin face
   lines) gets a soft round relief lit from the sun's side in the scene's light colour (sheen + form shadow + a light
   shadow where parts meet). Ghosts are left as before. TVTOON_SHADE3D=0 off.
+  Cinematic finish (owner, 6 Dec 2026: "fully realistic cinematic"): the parts' outlines take a deep shade of their own
+  colour instead of black (TVTOON_SOFT_LINE=0 off) and the place's light wraps a few pixels round each character's
+  edge (TVTOON_LIGHT_WRAP=0 off). The owner stopped the PC studio for good ("ami r pc chalabo na"): everything runs on
+  GitHub; `studio_pc/` in the cartoon repo is unused.

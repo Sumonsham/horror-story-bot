@@ -1174,7 +1174,15 @@ class Scene:
             tmp.flush()
             arr = np.ndarray((tmp.get_height(), tmp.get_stride() // 4, 4), np.uint8, tmp.get_data())
             dev_h = abs(ctx.user_to_device_distance(0, h_full)[1])
-            _S3.apply(arr[:, : tmp.get_width()], dev_h, -1.0 if sun >= 0 else 1.0, PP.SCENE_LIGHT)
+            bgv = None
+            try:
+                if tgt.get_format() in (cairo.FORMAT_RGB24, cairo.FORMAT_ARGB32):
+                    tgt.flush()
+                    tv = np.ndarray((TH, tgt.get_stride() // 4, 4), np.uint8, tgt.get_data())
+                    bgv = tv[by0:by1, bx0:bx1, :3].copy()
+            except Exception:
+                bgv = None
+            _S3.apply(arr[:, : tmp.get_width()], dev_h, -1.0 if sun >= 0 else 1.0, PP.SCENE_LIGHT, bg=bgv)
             tmp.mark_dirty()
             ctx.save()
             ctx.identity_matrix()
