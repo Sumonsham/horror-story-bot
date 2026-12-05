@@ -78,6 +78,16 @@ class Scene:
             self.W, self.H = spec["size"]
         _wdict = spec.get("world") if isinstance(spec.get("world"), dict) else {}
         self._base_wind = float(spec.get("wind") if "wind" in spec else _wdict.get("_wind", 0.4))
+        if "wind" not in spec and "_wind" not in _wdict:   # (5 Dec 2026) the story's own words set the wind
+            try:
+                import json as _json
+                from tvtoon import livebg as _LB
+                _ww = _LB.wind_from_words(_json.dumps([spec.get("beats"), _wdict.get("place"), spec.get("weather"),
+                                                       spec.get("place")], ensure_ascii=False, default=str))
+                if _ww is not None:
+                    self._base_wind = _ww
+            except Exception:
+                pass
         self.wind = self._base_wind
         self._talk_view = spec.get("talk_view") or _wdict.get("_talk_view")
         self._bg_image_path = spec.get("bg_image") or _wdict.get("_bg_image")
@@ -155,6 +165,13 @@ class Scene:
                 _im = _PB.strip(_src, _bw, _bh).convert("RGBA")
                 self._bg_ground = _PB.ground_colour(_src)
                 _arr = np.array(_im)
+                self._live = None
+                try:                                   # (5 Dec 2026) the painting's leaves sway, its water ripples
+                    from tvtoon import livebg as _LB
+                    if _LB.on():
+                        self._live = _LB.build(_arr[:, :, :3], (float(BG.GROUND) - self._bg_y0) / float(_bh))
+                except Exception:
+                    self._live = None
                 # Convert RGBA to Cairo ARGB32 (BGRA on little-endian)
                 _bgra = np.empty((_bh, _bw, 4), dtype=np.uint8)
                 _bgra[:, :, 0] = _arr[:, :, 2]
@@ -844,6 +861,13 @@ class Scene:
             ctx.set_matrix(pm)
             ctx.set_source_surface(self.bg_surface, -700, getattr(self, "_bg_y0", -400.0))
             ctx.paint()
+            if getattr(self, "_live", None):          # (5 Dec 2026) the painting lives: leaves sway, water ripples
+                try:
+                    from tvtoon import livebg as _LB
+                    _LB.apply(surf, self.W, self.H, pm, -700, getattr(self, "_bg_y0", -400.0), self._live, t,
+                              self._base_wind + 0.5 * breeze, z)
+                except Exception:
+                    self._live = None
             sh = self.shot_at(t)
             blur = {"close": 3.0, "reaction": 3.0, "ecu": 4.5, "ots": 2.0, "medium": 1.2}.get(sh.get("type") if sh else "", 0)
             if blur:

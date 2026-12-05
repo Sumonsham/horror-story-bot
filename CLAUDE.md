@@ -174,3 +174,11 @@ Ground rules (details in the skill and `engine2/RIG_PIPELINE.md`):
   falls straight (no low pillow belly); the SHOULDER SEAM is painted over inside the body (`Puppet._blend_shoulder`,
   profile too); profile: a real body depth (no 'backpack' torso), a thicker neck, a bald man's side fringe drawn as
   hair behind the ear.
+- Living painting + animation-ready stories (owner, 5 Dec 2026: "chul urbe, pukurer jol norbe, haoa debe, gaach
+  dulbe - golpo onujayi"): `tvtoon/livebg.py` finds the leafy parts and the water of each painted set once (colour +
+  place; the sky's blue never counts) and every frame sways the leaves (slow sway + flutter) and ripples the water
+  (+ scattered glints) with the SAME camera matrix (TVTOON_LIVE_BG=0 off). Wind = the scene's `nature.wind`
+  (calm 0.2 / breeze 0.6 / strong 1.0 / storm 1.35 -> world `_wind`) or the story's words (`wind_from_words`); hair
+  and cloth already follow Scene.wind. Cartoon writer prompt: every character has `behaviour` (how it moves, habits,
+  gestures -> the AI scene director), every scene `nature` (time, weather, wind, water, trees, things that move ->
+  the painting prompt via `nature_words`) and `blocking` (who starts where, moves where, faces whom -> the director).

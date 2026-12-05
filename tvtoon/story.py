@@ -458,10 +458,19 @@ def episode_from_story(story, max_scenes=None, max_lines=None, aspect="16:9", ca
         beats.append({"pause": 0.9})
         if not cast_spec:                                   # a scene with only narration: an empty place
             cast_spec = []
+        nat_ = sc.get("nature") if isinstance(sc.get("nature"), dict) else {}   # (5 Dec 2026) the scene's own wind
+        w_ = {"calm": 0.2, "breeze": 0.6, "strong": 1.0, "storm": 1.35}.get(str(nat_.get("wind", "")).strip().lower())
+        if w_ is not None and "_wind" not in world:
+            world["_wind"] = w_
+        if sc.get("blocking"):
+            world["_blocking"] = str(sc["blocking"])[:300]
         scenes.append({"location": loc, "fps": 24, "aspect": aspect, "subtitles": True, "world": world,
                        "cast": cast_spec, "vehicles": vehicles, "beats": beats, "story_place": place})
+    beh = {str(c.get("name", "")).strip().lower(): str(c.get("behaviour") or "")[:200]
+           for c in story.get("characters") or [] if isinstance(c, dict)}       # (5 Dec 2026) how each one acts
     return {"title": story.get("title", ""), "fade": 0.6, "scenes": scenes,
-            "cast": {k: {"actor": v[0], "shown": v[1]} for k, v in cast.items()}}
+            "cast": {k: {"actor": v[0], "shown": v[1], **({"behaviour": beh[str(k).lower()]} if beh.get(str(k).lower()) else {})}
+                     for k, v in cast.items()}}
 
 
 def latest_story(path=None, key=None):
