@@ -12770,6 +12770,29 @@ def owner_intro_wav():
     return out
 
 
+BRAND_LINKS = {
+    "bn": ["আজ ডেইলি হরর স্টোরির নিবেদন...", "আলো নিভিয়ে শুনুন - আজ ডেইলি হরর স্টোরির নিবেদন...",
+           "হেডফোনটা কানে দিন - আজ ডেইলি হরর স্টোরির নিবেদন...", "একা শুনছেন? তাহলে সাবধান। আজ ডেইলি হরর স্টোরির নিবেদন...",
+           "নতুন গল্প, নতুন ভয় - আজ ডেইলি হরর স্টোরির নিবেদন...", "দরজাটা বন্ধ আছে তো? আজ ডেইলি হরর স্টোরির নিবেদন...",
+           "পেছনে কেউ নেই তো? আজ ডেইলি হরর স্টোরির নিবেদন..."],
+    "hi": ["आज डेली हॉरर स्टोरी की पेशकश...", "लाइट बंद कीजिए - आज डेली हॉरर स्टोरी की पेशकश...",
+           "हेडफ़ोन लगा लीजिए - आज डेली हॉरर स्टोरी की पेशकश...", "अकेले सुन रहे हैं? तो सावधान। आज डेली हॉरर स्टोरी की पेशकश...",
+           "नई कहानी, नया डर - आज डेली हॉरर स्टोरी की पेशकश...", "दरवाज़ा बंद है ना? आज डेली हॉरर स्टोरी की पेशकश...",
+           "पीछे कोई तो नहीं? आज डेली हॉरर स्टोरी की पेशकश..."],
+}
+
+
+def brand_intro(core, door, lang):
+    """(owner, 5 Dec 2026) 'শুরু হচ্ছে ডেইলি হরর স্টোরি।' + this story's own door + a link that changes every
+    video (never the same one twice in a row) + the title. Said in YOUR voice when OWNER_CLONE=1."""
+    import story_variety as SV
+    links = BRAND_LINKS.get(lang, BRAND_LINKS["bn"])
+    link = links[(SV._n(SLOT, (NOON, EVENING)) * 3 + 1) % len(links)]
+    start = "শুরু হচ্ছে ডেইলি হরর স্টোরি।" if lang == "bn" else "शुरू हो रही है डेली हॉरर स्टोरी।"
+    door = f" {door.strip().rstrip('।.')}..." if door else ""
+    return f"{start}{door} {link} {core.strip()}"
+
+
 def owner_clip_paths(most=6):
     """(2 Dec 2026) the audio of YOUR own clips (fetched from Telegram into the run's folder) - for your voice print"""
     st = _jload(os.path.join(OWNER_DIR, "state.json"), {})
@@ -12809,7 +12832,8 @@ def clone_test_run():
     os.environ["OWNER_CLONE"] = "1"
     os.makedirs(WORK, exist_ok=True)
     tok, chat = env("TELEGRAM_BOT_TOKEN"), env("TELEGRAM_CHAT_ID")
-    lines = ["নমস্কার, আমি আপনাদের গল্পের বন্ধু। আজকের গল্পটা শুরু হচ্ছে এক কুয়াশা ঢাকা রাতে... আলো নিভিয়ে শুনুন।",
+    lines = ["শুরু হচ্ছে ডেইলি হরর স্টোরি। আজ ডেইলি হরর স্টোরির নিবেদন... কুয়াশাপুরের অভিশপ্ত ক্যাসেট।",
+             "নমস্কার, আমি আপনাদের গল্পের বন্ধু। আজকের গল্পটা শুরু হচ্ছে এক কুয়াশা ঢাকা রাতে... আলো নিভিয়ে শুনুন।",
              "আজকের গল্প এখানেই শেষ। সাবধানে থাকবেন, আবার দেখা হবে নতুন গল্পে।"]
     clips = owner_clip_paths()
     log(f"CLONE TEST: {len(clips)} of your clips")
@@ -15974,6 +15998,7 @@ def main():
         tline = f"{tline.rstrip()} {district_line(lang)}"
         log(f"  title line: {tline}")
     door_, bye_ = "", ""
+    core_ = tline
     if special != "classic" and env("VARIED_ENDS") != "0":
         try:                                          # 30 Nov 2026: this story's own door and goodbye
             door_, bye_ = story_door_goodbye(story, lang, history)
@@ -15981,6 +16006,9 @@ def main():
             log(f"  this story's own opening: {door_} | goodbye: {bye_}")
         except Exception as e:
             log("  story's own opening / goodbye skipped:", str(e)[:100])
+    if env("BRAND_INTRO") != "0":                     # (5 Dec 2026, owner) 'শুরু হচ্ছে ডেইলি হরর স্টোরি' first, then
+        tline = brand_intro(core_, door_, lang)       # this story's own door, a changing word, the title - never the same
+        log(f"  title line: {tline}")
     title_line = {"speaker": "narrator", "emotion": "eerie", "text": tline, "owner_voice_line": True}
     sv_, sv_pos = (None, None)
     try:                                              # 30 Nov 2026: YOUR words about THIS story (Telegram)
