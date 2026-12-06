@@ -296,8 +296,9 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   regions), `facial_test.py`, `acting_test.py`, workflow mode `acting_test` (nothing posted). Honest state: PARTIAL -
   see the owner's animation_qa_report (blink smear, side-profile O, subtle emotions on small faces, up-looking
   faces untested). Backup branch before this work: `backup-before-acting-2026-12-07`.
-- Floating + double-image fix (owner, 7 Dec 2026) - VERIFIED, waiting for the owner's yes: `cartoon25d._lock_on()` /
-  repo variable `C25D_LOCK=1` (unset = on only together with C25D_ACT=1, so production is unchanged until he says so).
+- Floating + double-image fix (owner, 7 Dec 2026) - VERIFIED and APPROVED by the owner ("Ok. Yes", 7 Dec 03:00):
+  ON in production - the workflow passes `C25D_LOCK: ${{ vars.C25D_LOCK || '1' }}`; repo variable C25D_LOCK=0 = old
+  look (`cartoon25d._lock_on()`; outside the workflow unset = on only together with C25D_ACT=1).
   Root causes found frame by frame: the cut-out person had its own camera (2-7% extra zoom growing through the shot,
   +28% extra pan, a whole-picture bob / scale / rock while speaking and at rest) -> feet up to 40 px off the painted
   ground; and a 6-frame crossfade between two framings of the SAME painting showed the person twice. With the lock
