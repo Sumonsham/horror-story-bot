@@ -162,6 +162,15 @@ jobs:
           path: ~/.cache/sks_depth
           key: midas-small-v21
 
+      - name: Check the Cloudflare keys (token check only - no picture, no secret printed)
+        continue-on-error: true
+        env:
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CF_ACCOUNT_ID_2: ${{ secrets.CF_ACCOUNT_ID_2 }}
+          CF_API_TOKEN_2: ${{ secrets.CF_API_TOKEN_2 }}
+        run: timeout 60 python prodreport.py cfcheck || true
+
       - name: Make the horror video and post it
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -173,6 +182,7 @@ jobs:
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           CF_ACCOUNT_ID_2: ${{ secrets.CF_ACCOUNT_ID_2 }}
           CF_API_TOKEN_2: ${{ secrets.CF_API_TOKEN_2 }}
+          CF_DAILY_BUDGET: ${{ vars.CF_DAILY_BUDGET }}         # Cloudflare pictures a day (both accounts); past 85% no optional remakes
           AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
@@ -340,7 +350,7 @@ jobs:
             fi
           fi
           # one by one: before, ONE missing file made git skip the whole list (lessons, series memory... never saved)
-          for p in history.json next_part.json docs assets/next_up.json assets/lore assets/trends.json assets/lessons.json assets/today_scripts.json assets/teasers.json assets/my_stories.json assets/tts_usage.json assets/series_bible.json assets/ghost_dict.json assets/thumb_b assets/user_thumbs assets/thumb_base assets/title_list.json assets/weekly_report.json assets/podcast.json assets/milestones.json assets/tg_channel.json assets/viewer_voice.json assets/coach.json assets/brain.json assets/craft_skills.json assets/cinema_skills.json assets/viewer_ideas.json assets/monthly_report.json assets/line_timelines assets/continuity_bible.json assets/orders_used.json assets/second_chance.json assets/house_log.json assets/pitch_bank.json assets/season_plan.json assets/leitmotifs.json assets/licenses.json assets/legal_check.json assets/fans.json assets/house_rules.json assets/policy_rules.json assets/thumb_tests.json assets/reel_ledger.json assets/script_drafts assets/promos.json assets/messenger.json assets/tg_requests.json assets/true_web.json assets/discovery_ledger.json assets/topic_queue.json assets/publish_state.json assets/podcast_status.json assets/style_model.json assets/owner_voice/state.json assets/owner_voice/intro_video.json assets/characters assets/cartoon_cast.json assets/cartoon_parts assets/character_library assets/character_art assets/painted2d_prep assets/cinematic_shots; do
+          for p in history.json next_part.json docs assets/next_up.json assets/lore assets/trends.json assets/lessons.json assets/today_scripts.json assets/teasers.json assets/my_stories.json assets/tts_usage.json assets/series_bible.json assets/ghost_dict.json assets/thumb_b assets/user_thumbs assets/thumb_base assets/title_list.json assets/weekly_report.json assets/podcast.json assets/milestones.json assets/tg_channel.json assets/viewer_voice.json assets/coach.json assets/brain.json assets/cf_usage.json assets/craft_skills.json assets/cinema_skills.json assets/viewer_ideas.json assets/monthly_report.json assets/line_timelines assets/continuity_bible.json assets/orders_used.json assets/second_chance.json assets/house_log.json assets/pitch_bank.json assets/season_plan.json assets/leitmotifs.json assets/licenses.json assets/legal_check.json assets/fans.json assets/house_rules.json assets/policy_rules.json assets/thumb_tests.json assets/reel_ledger.json assets/script_drafts assets/promos.json assets/messenger.json assets/tg_requests.json assets/true_web.json assets/discovery_ledger.json assets/topic_queue.json assets/publish_state.json assets/podcast_status.json assets/style_model.json assets/owner_voice/state.json assets/owner_voice/intro_video.json assets/characters assets/cartoon_cast.json assets/cartoon_parts assets/character_library assets/character_art assets/painted2d_prep assets/cinematic_shots; do
             if [ -e "$p" ]; then git add -A -f -- "$p" || true; fi
           done
           git commit -q -m "story posted $(date -u +%F_%H%M)" || echo "nothing new to remember"
@@ -391,6 +401,11 @@ jobs:
             work/final.mp4
             work/thumbnail.jpg
             work/story.json
+            work/production_report.json
+            work/production_report.md
+            work/contact_sheet.jpg
+            work/subs.ass
+            work/subs_v.ass
             work/voice_demo_*.mp3
             work/scene_manifest.json
             work/pilot/pilot.mp4

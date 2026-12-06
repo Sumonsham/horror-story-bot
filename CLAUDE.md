@@ -270,3 +270,12 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   The horror video never uses the drawn puppet engines: ANIM_MODE tvtoon / cartoon / cutout -> the painted 2.5D engine
   unless HORROR_VECTOR_LEGACY=1 (no silent fallback). Limits (honest): one painted picture per shot - real walking legs,
   turnarounds and drawn mouth shapes would need many more free pictures per character than the daily free limit.
+- Production desk (owner's final master prompt, 7 Dec 2026: premium horror on GitHub Actions + Cloudflare Workers AI,
+  PC off, run from Android): `prodreport.py` - every Cloudflare picture request is counted (model, account 1/2,
+  ok / error class auth / quota / rate / unsupported_model / safety / api) in `assets/cf_usage.json` (14 days, no
+  prompt, no key); a rate / server error gets at most 2 short waits, a refused key moves to account 2, 4006 as before
+  -> account 2 -> Agnes; daily safety budget CF_DAILY_BUDGET (default 90, both accounts) - past 85% the optional
+  picture-inspector remakes stop (the story's own pictures never). Workflow step "Check the Cloudflare keys" (token
+  verify only, prints ok / auth failed). Every finished or gate-stopped video gets `work/production_report.json/.md`
+  + `work/contact_sheet.jpg` (12 frames), uploaded with the subtitles in the run's artifact. Secrets are named
+  CF_ACCOUNT_ID / CF_API_TOKEN (+ _2). Switches: PRODUCTION_REPORT=0, CF_LEDGER=0.

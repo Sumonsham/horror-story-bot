@@ -4649,6 +4649,22 @@ CF_ACTIVE = 0
 AGNES_SAID = False
 
 
+def _prod_report(title, video, gate, failed="", results=None):
+    """(7 Dec 2026) work/production_report.json + .md + contact_sheet.jpg (also when the gate stopped the video)"""
+    try:
+        import prodreport as PR
+        outs = [f for f in ("final.mp4", "final_portrait.mp4", "thumbnail.jpg", "thumbnail_portrait.jpg",
+                            "subs.ass", "story.json") if os.path.exists(os.path.join(WORK, f))]
+        res = results or {}
+        PR.write_report(WORK, {"title": title, "slot": SLOT, "engine": env("ANIM_MODE") or "cartoon25d",
+                               "quality_gate": gate, "failed_stage": failed, "outputs": outs,
+                               "posted": {k: bool(v) for k, v in res.items() if k in ("youtube", "facebook")}},
+                        video=video)
+        log("  production report + contact sheet written")
+    except Exception as e:
+        log("  production report skipped:", str(e)[:120])
+
+
 def cf_request(model, prompt, ref_path=None, w=PIC_W, h=PIC_H, seed=None):
     """A picture: Cloudflare first (account 1, then 2); when their free daily limit is used up,
     the free Agnes AI pictures (if AGNES_API_KEY is set)."""
@@ -4675,10 +4691,27 @@ def _cf_request_all(model, prompt, ref_path=None, w=PIC_W, h=PIC_H, seed=None):
     move on to the next account automatically."""
     global CF_ACTIVE, CF_QUOTA_OUT
     accounts = cf_accounts()
+    tries = 0
     while CF_ACTIVE < len(accounts):
         try:
-            return _cf_request_one(accounts[CF_ACTIVE], model, prompt, ref_path, w, h, seed)
-        except RuntimeError as e:
+            data = _cf_request_one(accounts[CF_ACTIVE], model, prompt, ref_path, w, h, seed)
+            _cf_note(model, True)
+            return data
+        except Exception as e:
+            cls = _cf_note(model, False, e)
+            wait = _cf_wait(cls, tries)                  # (7 Dec 2026) a busy / broken moment: ONE short wait
+            if wait:
+                tries += 1
+                log(f"  Cloudflare {cls} - waiting {wait}s, then one more try")
+                time.sleep(0 if MOCK else wait)
+                continue
+            if cls == "auth" and CF_ACTIVE + 1 < len(accounts):
+                CF_ACTIVE += 1
+                log(f"  Cloudflare account {CF_ACTIVE} key refused (auth) - using account {CF_ACTIVE + 1}")
+                extras.note(f"Cloudflare account {CF_ACTIVE}-এর key কাজ করছে না (GitHub Secrets দেখুন)")
+                continue
+            if not isinstance(e, RuntimeError):
+                raise RuntimeError(f"{cls}: {str(e)[:200]}")
             if any(k in str(e).lower() for k in ("4006", "daily free allocation", "neurons")):
                 CF_ACTIVE += 1
                 if CF_ACTIVE < len(accounts):
@@ -4688,6 +4721,23 @@ def _cf_request_all(model, prompt, ref_path=None, w=PIC_W, h=PIC_H, seed=None):
             raise
     CF_QUOTA_OUT = True
     raise RuntimeError("all Cloudflare accounts used up their daily free allocation (4006)")
+
+
+def _cf_note(model, ok, err=""):
+    """(7 Dec 2026) the Cloudflare usage ledger: model, account, ok / error class - never a prompt or key"""
+    try:
+        import prodreport as PR
+        return PR.record(model, CF_ACTIVE + 1, ok, err)
+    except Exception:
+        return ""
+
+
+def _cf_wait(cls, tries):
+    try:
+        import prodreport as PR
+        return PR.wait_for(cls, tries)
+    except Exception:
+        return None
 
 
 def _cf_request_one(account, model, prompt, ref_path, w, h, seed):
@@ -4829,7 +4879,12 @@ def picture_inspector(cast, action, place, names, path, seed, scene_text=""):
     j1 = judge(path)
     if not j1 or j1[0] >= 6.5 or not j1[1]:
         return
-    if PIC_RECHECK["n"] >= int(env("PIC_RECHECK_MAX") or 12) or CF_QUOTA_OUT:
+    try:
+        import prodreport as _PR
+        _bud = _PR.optional_ok()
+    except Exception:
+        _bud = True
+    if PIC_RECHECK["n"] >= int(env("PIC_RECHECK_MAX") or 12) or CF_QUOTA_OUT or not _bud:
         log(f"    picture check: {j1[0]:.0f}/10 ({'; '.join(j1[1])[:120]}) - no remakes left")
         return
     PIC_RECHECK["n"] += 1
@@ -16868,6 +16923,7 @@ def main():
                               integ_, STATE, log=log)
         except Exception:
             pass
+        _prod_report(title, video, "failed: " + msg_, failed="quality_gate")
         with open(os.path.join(HERE, "fail_reason.txt"), "w", encoding="utf-8") as f_:
             f_.write("শেষ মান-পরীক্ষায় ভিডিও আটকেছে: " + msg_)
         raise SystemExit("quality gate failed - not posted")
@@ -16984,6 +17040,7 @@ def main():
                         + (f" | বলার ধরন রেফারেন্সের সঙ্গে {vs_.get('matches')}/{vs_.get('of')} মিলেছে" if vs_ else ""))
     except Exception as e:
         log("  episode package skipped:", str(e)[:150])
+    _prod_report(title, video, "passed", results=results)
     STATE["adda_q"] = str(story.get("comment_question", "")).strip()
     first = [vote_text or str(story.get("comment_question", "")).strip()]
     if hidden and not NO_BAIT:
