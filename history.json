@@ -9196,12 +9196,12 @@
   "stats": {
    "likes": 0,
    "comments": 2,
-   "views": 0,
+   "views": 1,
    "length_s": 868,
-   "yt_views": 0,
-   "yt_avg_s": 0,
-   "yt_avg_pct": 0,
-   "checked": "2026-12-03T10:33+00:00"
+   "yt_views": 1,
+   "yt_avg_s": 333,
+   "yt_avg_pct": 38.4,
+   "checked": "2026-12-06T10:33+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -9941,6 +9941,10 @@
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
    "checked": "2026-12-06T06:27+00:00"
+  },
+  "title_test": {
+   "result": "kept",
+   "views": 3
   }
  },
  {
@@ -10109,10 +10113,6 @@
   "slot": "2026-12-06@14",
   "pending_comments": [
    {
-    "id": "1011163465395007",
-    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1520004536731209"
-   },
-   {
     "id": "1633657337916583",
     "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1520004536731209",
     "after": 1796621738.413509
@@ -10265,5 +10265,126 @@
   "diary": "লোকবিশ্বাস অনুযায়ী, ব্রিটিশ আমলের নির্জন চা-বাগান এবং পুরোনো বাংলোর চারপাশের পরিবেশে মৃত সাহেবদের বা পরিচারকদের অতৃপ্ত আত্মা ও তাদের ব্যবহৃত ঘড়ির কাঁটা বা ঘণ্টার শব্দ আজও ফিরে আসে বলে প্রচলিত আছে।",
   "district": "jalpaiguri",
   "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-06-14.mp4"
+ },
+ {
+  "date": "2026-12-06T14:31+00:00",
+  "lang": "bn",
+  "slot": "2026-12-06@20",
+  "pending_comments": [
+   {
+    "id": "1700276305087960",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=29170108185994901",
+    "after": 1796568300.0
+   },
+   {
+    "id": "1880350642989074",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=29170108185994901",
+    "after": 1796639700.0
+   }
+  ],
+  "source": null,
+  "idea_used": null,
+  "trend_used": null,
+  "len_arm": null,
+  "listener_score": null,
+  "fresh": null,
+  "style_pick": {
+   "sample": "style_sample_3.mp3",
+   "why": "ghost",
+   "also": null
+  },
+  "discovery_id": null,
+  "story_class": null,
+  "true_sources": null,
+  "crossover": null,
+  "opening": "question",
+  "category": "classic",
+  "question_post": null,
+  "title_b": "মনিহারা: গহনার লোভে পদ্মার জলে নামা সেই অভিশপ্ত আত্মা 💎",
+  "theme": "the classic: Rabindranath Tagore's 'Monihara' (The Lost Jewels, 1898)",
+  "format": "two friends telling ghost stories at night, and one story becomes real",
+  "part": 0,
+  "continues": false,
+  "series_id": null,
+  "title": "মণিহারা | রবীন্দ্রনাথ ঠাকুর",
+  "festival": null,
+  "summary": "পদ্মা নদীর তীরের পুরনো পোড়ো রাজবাড়ি আর অমাবস্যার থমথমে আঁধার। গহনার পৈশাচিক লোভে সিন্দুক আঁকড়ে ধরে তলিয়ে গিয়েছিল মণিমালিকা। কিন্তু মৃত্যুর পরও কি মেটে মানুষের লালসা? নাকি নদীর জলতলে তৈরি হয় চিরন্তন প্রেতাত্মার ফাঁদ?",
+  "sequel_of": null,
+  "best_comment_id": null,
+  "special": "classic",
+  "viewer_story_id": null,
+  "classic_id": "tagore_monihara",
+  "episode_summary": null,
+  "karna_origin": null,
+  "hidden": 4,
+  "mystery_answer": 0,
+  "facebook": "29170108185994901",
+  "youtube": "UX7MNCzs23E",
+  "fb_reel": "1700276305087960",
+  "fb_story": "1175156651678673",
+  "fb_reel2": "1880350642989074",
+  "yt_short": "NBnk-fapr-s",
+  "thumb_src": "bot_repaired",
+  "timeline": {
+   "len": 1434,
+   "parts": [
+    [
+     20,
+     "⚡ ঝলক"
+    ],
+    [
+     28,
+     "শুরু"
+    ],
+    [
+     46,
+     "ঘাট ও রহস্যময় পথিক"
+    ],
+    [
+     250,
+     "মণিমালিকার গহনার মোহ"
+    ],
+    [
+     326,
+     "ব্যবসায় বিপর্যয় ও দ্বন্দ"
+    ],
+    [
+     448,
+     "মধুসূদনের ষড়যন্ত্র"
+    ],
+    [
+     565,
+     "পদ্মার বুকে কালরাত"
+    ],
+    [
+     754,
+     "ফণীভূষণের অনুশোচনা"
+    ],
+    [
+     853,
+     "উন্মাদ ফণীভূষণ"
+    ],
+    [
+     926,
+     "অভিশপ্ত অমাবস্যা"
+    ],
+    [
+     1025,
+     "প্রেতাত্মার আহ্বান"
+    ],
+    [
+     1138,
+     "রহস্যময় যুক্তি"
+    ],
+    [
+     1215,
+     "মনিহারা সমাধান"
+    ]
+   ]
+  },
+  "hook_style": "voice",
+  "diary": "লোকবিশ্বাস অনুযায়ী, প্রবল স্রোতস্বিনী পদ্মার ভাঙনে তলিয়ে যাওয়া প্রাচীন রাজবাড়ি বা কুঠিবাড়ির গুপ্তধন এবং সিন্দুক রক্ষার জন্য অতৃপ্ত আত্মারা নদীর তলদেশে প্রহরা দেয় বলে গ্রামীণ সমাজে প্রচলিত আছে। গহনা বা সম্পত্তির মোহে নদীর জলে প্রাণ হারানো মানুষেরা অমাবস্যার রাতে সেই লোভের টানে জলরাশির মাঝে ফিরে আসে এমন ধারণা বাংলার নদীমাতৃক জনপদের লৌকিক গাথায় দীর্ঘকাল ধরে বিদ্যমান।",
+  "district": "murshidabad",
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-06-20.mp4"
  }
 ]
