@@ -23,5 +23,5 @@ def test_moving_legs_are_seen():
 
 def test_eight_phases_alternate_feet():
     names = [n for n, _ in WC.PHASES]
-    assert len(names) == 8 and names[0].startswith("right") and names[4].startswith("left")
-    assert "RIGHT foot forward" in WC.PHASES[0][1] and "LEFT foot forward" in WC.PHASES[4][1]
+    assert len(names) == 8 and "left_planted" in names[0] and "right_planted" in names[4]
+    assert "RIGHT leg swinging" in WC.PHASES[1][1] and "LEFT leg swinging" in WC.PHASES[5][1]

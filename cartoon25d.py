@@ -421,6 +421,24 @@ def _fog_slice(fog_tex, W, off):
 
 
 # ------------------------------------------------------------------ single 2.5D frame renderer
+def _walk_layer(packs, img, verb, sec, talk, W, H):
+    """(7 Dec 2026) the walking person for this frame when the line says walk / run and this painting has a checked
+    pose pack; else None (the usual scene)"""
+    if verb not in ("walk", "run") or not packs or img not in packs:
+        return None
+    try:
+        import walkcycle as WC
+        if not WC.on():
+            return None
+        line = next((tl for tl in talk if tl[0] <= sec < tl[1]), None)
+        if line is None:
+            return None
+        return WC.frame_layer(WC.load_pack(packs[img]), sec - line[0], max(0.5, line[1] - line[0]), W, H,
+                              run=(verb == "run"))
+    except Exception:
+        return None
+
+
 TRACE = None                    # (tests) a list -> every frame's camera + person transform is recorded
 
 
@@ -438,7 +456,7 @@ def render_frame_25d(
     L, W, H, f, sec, t_norm, shot_kind, mood, wx, tex,
     flicker_val=0.0, mouth=0.0, blink=0.0, shape="a", gaze=(0.0, 0.0),
     speaking=False, emo="", motion_verb="idle", jump_dt=None, flash_on=False,
-    ghost_face=None, direction=1, animate_mod=None, impact_dt=None, act_ctx=None,
+    ghost_face=None, direction=1, animate_mod=None, impact_dt=None, act_ctx=None, walk_layer=None,
 ):
     """Render one full 2.5D multi-plane animated cartoon frame (float32 BGR -> uint8 BGR)."""
     ease = 0.5 - 0.5 * math.cos(math.pi * max(0.0, min(1.0, t_norm)))
@@ -512,7 +530,7 @@ def render_frame_25d(
         pan_y = -4.0 * ease
         focus_pull = 0.0
 
-    if motion_verb in ("walk", "run") and os.environ.get("C25D_TRACK", "1") != "0":
+    if motion_verb in ("walk", "run") and os.environ.get("C25D_TRACK", "1") != "0" and walk_layer is None:
         pan_x -= direction * (ease - 0.5) * (36.0 if motion_verb == "walk" else 54.0)   # the camera tracks the walker
     if jump_dt is not None and 0.0 <= jump_dt < 0.45:
         bz += 0.14 * (1.0 - jump_dt / 0.45)
@@ -597,7 +615,9 @@ def render_frame_25d(
         char_alpha = 1.0
 
         track_ = os.environ.get("C25D_TRACK", "1") != "0"     # (6 Dec 2026) the camera follows a walker -
-        if motion_verb == "walk":                              # the person does not slide across the picture
+        if walk_layer is not None:                             # (7 Dec 2026) REAL walking from the pose pack:
+            src, cx = walk_layer[0], walk_layer[2]             # her own legs move, she travels; no fake bob
+        elif motion_verb == "walk":                            # the person does not slide across the picture
             char_dx += direction * (ease - 0.5) * (4.0 if track_ else 14.0)
             char_dy -= abs(math.sin(sec * math.pi * 1.8)) * 3.0
             char_rot += 0.45 * math.sin(sec * math.pi * 1.8)
@@ -667,13 +687,15 @@ def render_frame_25d(
                           "ground": [float(gx_), float(gy_)], "ground_zoom": float(bz * gz_), "head_y": float(head_y),
                           "story_move": [float(char_dx), float(char_dy)], "kind": shot_kind, "t_norm": float(t_norm),
                           "shake": [float(shx), float(shy)], "lock": bool(lock_)})
-        fga = L["fg_a"]
+        fga = L["fg_a"] if walk_layer is None else walk_layer[1]
+        if walk_layer is not None:
+            ACT = None
         if ACT is not None:
             try:
                 src, fga = ACT.frame(L, src, fga, sec, act_ctx)
             except Exception:
                 src, fga = L["fg"], L["fg_a"]
-        if AL is not None and AL.on():                          # the person breathes and sways (not a stiff sticker)
+        if AL is not None and AL.on() and walk_layer is None:   # the person breathes and sways (not a stiff sticker)
             try:
                 src, fga = AL.body(L, src, fga, sec, speaking, mouth, emo, motion_verb, jaw=ACT is None)
             except Exception:
@@ -794,6 +816,8 @@ def render_scene(
         hits = []
     actions_list = meta.get("actions") or []
     ghost_names = meta.get("ghost_names") or []
+    walk_packs = meta.get("walk_packs") or {}
+    walk_t0 = {}
     lip_track, act_on = {}, False
     try:
         import act25d as _ACT
@@ -892,6 +916,7 @@ def render_scene(
                 direction=1 if (idx + k) % 2 == 0 else -1,
                 animate_mod=animate_mod,
                 impact_dt=next((sec - h for h in hits if 0.0 <= sec - h < 0.4), None),
+                walk_layer=_walk_layer(walk_packs, img, verb, sec, talk, W, H),
                 act_ctx=({"speaking": f in lip_track, "mouth": lip_track.get(f), "speaker_name": spk_now,
                           "cast_sheet": meta.get("cast_sheet"), "cast_names": meta.get("cast_names"),
                           "speaker_pick": meta.get("act_speaker_pick"), "blinks": meta.get("act_blinks"),

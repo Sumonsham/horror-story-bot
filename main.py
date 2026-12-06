@@ -7521,6 +7521,65 @@ def hook_png(text, path):
     return path
 
 
+def _walk_prepass(jobs):
+    """(7 Dec 2026, owner: "apni jog korun") for the lines that say walk / run, the painting shown then gets a checked
+    pack of 8 complete walk poses (walkcycle.prepare_pack: Cloudflare with the person as the reference, made once,
+    identity + leg checks; a failed check = the usual scene). At most WALK_MAX_SETS (2) new packs a video, never past
+    the day's picture safety budget. HORROR_FULL_BODY_ANIMATION=0 off."""
+    import walkcycle as WC
+    if not WC.on() or not cartoon25d_on():
+        return
+    import cartoon25d as C25
+    wanted = {}
+    for job in jobs:
+        segments, _a, _c, _i, _mood, talk, comp = job
+        meta = (comp or {}).get("cartoon25d")
+        if meta is None or not talk:
+            continue
+        acts, spks = meta.get("actions") or [], meta.get("speakers") or []
+        for ti, tl in enumerate(talk):
+            verb = C25.detect_motion(tl[4], acts[ti] if ti < len(acts) else "", str(tl[3] or ""),
+                                     spks[ti] if ti < len(spks) else "", meta.get("ghost_names") or [])
+            if verb not in ("walk", "run"):
+                continue
+            img = None
+            for (im_, st_) in segments:
+                if st_ <= tl[0] + 0.01:
+                    img = im_
+            if img:
+                wanted.setdefault(img, 0.0)
+                wanted[img] += tl[1] - tl[0]
+    if not wanted:
+        return
+    try:
+        import prodreport as PR
+        budget_ok = PR.optional_ok
+    except Exception:
+        budget_ok = lambda: True                                   # noqa: E731
+    from rembg import new_session, remove
+    sess = new_session("u2netp")
+
+    def cutout(pic, w_, h_):
+        return np.array(remove(pic, session=sess, only_mask=True).convert("L").resize((w_, h_)))
+
+    def cf_fn(prompt, ref, seed):
+        return cf_request(CF_MODEL, prompt, ref_path=ref, w=576, h=1024, seed=seed)
+    packs, made = {}, 0
+    for img in sorted(wanted, key=lambda k: -wanted[k]):
+        if made >= int(env("WALK_MAX_SETS") or 2) or CF_QUOTA_OUT or not budget_ok():
+            break
+        log(f"  walking: {os.path.basename(img)} ({wanted[img]:.1f} s of walking lines)")
+        pk = WC.prepare_pack(img, cf_fn, cutout, WORK, log=log)
+        made += 1
+        if pk:
+            packs[img] = pk
+    for job in jobs:
+        meta = (job[6] or {}).get("cartoon25d")
+        if meta is not None and packs:
+            meta["walk_packs"] = {k: v for k, v in packs.items() if any(k == s_[0] for s_ in job[0])}
+    STATE["walk_packs"] = len(packs)
+
+
 def _clip_job(job):
     return scene_clip(*job)
 
@@ -8426,6 +8485,10 @@ def render_clips(jobs):
         else:
             log(f"  {left:.0f} minutes to the publish time, but the run has gone only {ran / 60:.1f} hours - full motion "
                 f"anyway (the owner's rule: no simple motion before {full_for / 60:.0f} hours)")
+    try:
+        _walk_prepass(jobs)                           # (7 Dec 2026) real walking: pose packs before the clips
+    except Exception as e:
+        log("  walking packs skipped:", str(e)[:150])
     workers = max(1, min(int(env("CLIP_WORKERS") or 4), os.cpu_count() or 2))
     t0 = time.time()
     if workers > 1 and len(jobs) > 1:

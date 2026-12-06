@@ -316,5 +316,10 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   her own cut-out as the reference image; made ONCE, cached in assets/walk_poses/<shot>/), cut out, identity-checked
   (costume colours vs the reference), `leg_check` (the lower 35% of the silhouette must change between phases - a
   frozen pose = FAIL), walking across her own inpainted painting at her stride's speed with a contact shadow; full-body
-  + feet close-up + pose sheet + locomotion_qa.json to Telegram. Not posted. Production locomotion OFF (no flag)
-  until the owner approves the result. Cost: 8 Cloudflare pictures once.
+  + feet close-up + pose sheet + locomotion_qa.json to Telegram. Not posted. Cost: 8 Cloudflare pictures once.
+  PRODUCTION (owner's order "apni jog korun ... final video te dekhe nebo", 7 Dec 03:45): ON (HORROR_FULL_BODY_ANIMATION,
+  =0 off). `main._walk_prepass` before the clips: the paintings shown during walk / run lines get a pose pack
+  (`walkcycle.prepare_pack`: only a single full-figure person, feet inside the picture; 8 poses in the owner's
+  8-frame order 1 left planted ... 8 weight left; identity + leg checks - a failed check = the usual scene); at most
+  WALK_MAX_SETS (2) new packs a video and never past the picture safety budget; `cartoon25d._walk_layer` draws the
+  pose of the moment travelling at her stride's speed (no fake bob / camera track then).

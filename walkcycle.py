@@ -22,21 +22,23 @@ import os
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PHASES = [
-    ("right_contact", "her RIGHT foot forward touching the ground heel first, left foot behind on its toes, legs apart in a long stride, left arm swinging forward"),
-    ("right_down", "her weight coming down onto the right leg, right knee slightly bent, left foot lifting off behind, body at its lowest"),
-    ("right_passing", "standing on the right leg, the left leg swinging forward past it with the left knee bent and the left foot lifted, arms close to the body"),
-    ("right_up", "rising on the right leg, the left leg reaching forward, body at its highest, right arm starting forward"),
-    ("left_contact", "her LEFT foot forward touching the ground heel first, right foot behind on its toes, legs apart in a long stride, right arm swinging forward"),
-    ("left_down", "her weight coming down onto the left leg, left knee slightly bent, right foot lifting off behind, body at its lowest"),
-    ("left_passing", "standing on the left leg, the right leg swinging forward past it with the right knee bent and the right foot lifted, arms close to the body"),
-    ("left_up", "rising on the left leg, the right leg reaching forward, body at its highest, left arm starting forward"),
+PHASES = [   # (owner's 8-frame specification, 7 Dec 2026 03:50) side view, walking to the right
+    ("1_left_planted", "her LEFT foot planted flat on the ground under her body, her RIGHT foot behind her, lifting at the heel, right arm forward, left arm back"),
+    ("2_right_swing", "her RIGHT leg swinging forward past the left, right knee bent and the right foot lifted off the ground, the LEFT foot still flat on the ground, arms passing the body"),
+    ("3_right_heel", "her RIGHT leg reaching forward and the right HEEL touching the ground in front, the left foot behind on its toes, long stride, left arm forward, right arm back"),
+    ("4_weight_right", "her weight moving onto the RIGHT foot, right knee softly bent, body slightly lower, the left heel lifting behind"),
+    ("5_right_planted", "her RIGHT foot planted flat under her body, her LEFT foot behind lifting at the heel, left arm forward, right arm back"),
+    ("6_left_swing", "her LEFT leg swinging forward past the right, left knee bent and the left foot lifted off the ground, the RIGHT foot still flat on the ground, arms passing the body"),
+    ("7_left_heel", "her LEFT leg reaching forward and the left HEEL touching the ground in front, the right foot behind on its toes, long stride, right arm forward, left arm back"),
+    ("8_weight_left", "her weight moving onto the LEFT foot, left knee softly bent, body slightly lower, the right heel lifting behind, ready to return to the first pose"),
 ]
 
 
 def pose_prompt(desc, phase_words):
-    return ("Use image 0 ONLY for who she is: the SAME woman - same face, same hair, same red saree with the gold border, "
-            "same jewellery, same body proportions. Draw a NEW complete full-body picture of her in the same painted "
+    return ("Use image 0 ONLY for who she is: the SAME woman - exactly the same face, hairstyle, jewellery, saree, blouse, "
+            "colours and body proportions (identity lock: no face change, no costume change, no extra limbs, one person "
+            "only). The loose end of the saree and its pleats move with her step. Draw a NEW complete full-body picture "
+            "of her in the same painted "
             f"illustration style: side view, walking to the right, {phase_words}. Her whole body from head to feet is "
             f"visible, feet on the ground, plain even grey studio background, no other people, no text. {desc}")
 
@@ -232,3 +234,112 @@ def run(out_dir, ref_painting, cf_fn, cutout, desc="", log=print, cache_dir=None
                      "FAIL - the made poses do not move the legs (the picture model kept one pose)")
     json.dump(rep, open(os.path.join(out_dir, "locomotion_qa.json"), "w"), indent=1)
     return rep
+
+
+# ===================================================================== production: a walk pack for one painting
+def on():
+    """HORROR_FULL_BODY_ANIMATION (owner's order 7 Dec 2026: on); =0 off"""
+    return os.environ.get("HORROR_FULL_BODY_ANIMATION", "1") != "0"
+
+
+def suitable(L, H=720):
+    """only a whole standing person: one person, the feet inside the picture, tall enough (not a close-up)"""
+    if not L.get("has_fg") or "bbox" not in L:
+        return False, "no person"
+    bx0, by0, bx1, by1 = L["bbox"]
+    if by1 > H - 6:
+        return False, "the feet are outside the picture (not a full figure)"
+    if (by1 - by0) < 0.33 * H:
+        return False, "the person is too small"
+    if (by1 - by0) > 0.95 * H:
+        return False, "a close-up"
+    faces = [f for f in (L.get("faces") or [])]
+    if len(faces) > 1:
+        return False, "more than one person"
+    return True, "ok"
+
+
+def prepare_pack(painting, cf_fn, cutout, work_dir, log=print):
+    """the 8 poses of the person in this painting (made once, cached by the painting's name), checked; returns the
+    path of a ready pack (npz) or None with the reason logged - then the scene is made the usual way"""
+    import cv2
+    import hashlib
+    import cartoon25d as C
+    key = hashlib.sha1(os.path.abspath(painting).encode()).hexdigest()[:12]
+    d = os.path.join(work_dir, "walk", key)
+    pack = os.path.join(d, "pack.npz")
+    if os.path.exists(pack):
+        return pack
+    L = C.split_25d_layers(painting, 1280, 720, cutout_fn=cutout)
+    ok, why = suitable(L)
+    if not ok:
+        log(f"    walk: not for this picture ({why})")
+        return None
+    os.makedirs(d, exist_ok=True)
+    bx0, by0, bx1, by1 = L["bbox"]
+    ref = os.path.join(d, "reference.jpg")
+    cv2.imwrite(ref, np.clip(L["fg"][by0:by1, bx0:bx1], 0, 255).astype(np.uint8))
+    try:
+        paths = make_poses(ref, os.path.join(d, "poses"), cf_fn, log=log)
+    except Exception as e:
+        log(f"    walk: the pose pictures could not be made ({str(e)[:120]})")
+        return None
+    poses = [cut_pose(p, int(by1 - by0), cutout) for p in paths]
+    if any(P is None for P in poses):
+        log("    walk: a pose could not be cut out - not used")
+        return None
+    sims, ok_ = check_identity(np.clip(L["fg"][by0:by1, bx0:bx1], 0, 255).astype(np.uint8),
+                               (L["fg_a"][by0:by1, bx0:bx1] * 255).astype(np.uint8), poses)
+    legs = leg_check(poses)
+    qa = {"identity": sims, "legs": legs}
+    with open(os.path.join(d, "qa.json"), "w") as f:
+        json.dump(qa, f, indent=1)
+    if not all(ok_) or legs["mean"] <= 0.12:
+        log(f"    walk: rejected (identity {sims}, legs {legs['mean']}) - the usual scene instead")
+        return None
+    np.savez_compressed(pack, n=len(poses), stride=float(np.median([P["stride"] for P in poses])),
+                        feet_y=float(L["feet_y"]), cx=float(L["cx"]), w0=float(bx1 - bx0),
+                        **{f"bgr{k}": P["bgr"].astype(np.uint8) for k, P in enumerate(poses)},
+                        **{f"a{k}": (P["a"] * 255).astype(np.uint8) for k, P in enumerate(poses)})
+    log(f"    walk: pack ready for {os.path.basename(painting)} (identity {min(sims):.2f}, legs {legs['mean']})")
+    return pack
+
+
+_PACKS = {}
+
+
+def load_pack(path):
+    if path in _PACKS:
+        return _PACKS[path]
+    z = np.load(path)
+    n = int(z["n"])
+    P = {"poses": [(z[f"bgr{k}"].astype(np.float32), z[f"a{k}"].astype(np.float32) / 255.0) for k in range(n)],
+         "stride": float(z["stride"]), "feet_y": float(z["feet_y"]), "cx": float(z["cx"]), "w0": float(z["w0"])}
+    _PACKS[path] = P
+    return P
+
+
+def frame_layer(P, t_walk, dur, W, H, run=False):
+    """the walking person for this moment, as full-frame (bgr, alpha) in the painting's coordinates, and her feet x.
+    She walks to the right through her painting's place at her stride's speed (no sliding): centred on her own spot
+    over the walking time."""
+    fps = 25.0
+    fpp = 2 if run else 3                                      # frames per pose (running = quicker steps)
+    n = len(P["poses"])
+    cycle = n * fpp / fps                                      # seconds per two steps
+    speed = 2.0 * P["stride"] * 0.62 / cycle * (1.35 if run else 1.0)      # px per second
+    travel = min(speed * dur, 0.55 * W)
+    x_mid = P["cx"]
+    x = x_mid - travel / 2 + speed * min(t_walk, dur) if travel < 0.55 * W else x_mid - travel / 2 + travel * min(1.0, t_walk / dur)
+    k = int(t_walk * fps / fpp) % n
+    bgr, a = P["poses"][k]
+    h, w = a.shape
+    left = int(round(x - w / 2))
+    top = int(round(P["feet_y"] - h))
+    src = np.zeros((H, W, 3), np.float32)
+    al = np.zeros((H, W), np.float32)
+    y0, y1, x0, x1 = max(0, top), min(H, top + h), max(0, left), min(W, left + w)
+    if y1 > y0 and x1 > x0:
+        src[y0:y1, x0:x1] = bgr[y0 - top:y1 - top, x0 - left:x1 - left]
+        al[y0:y1, x0:x1] = a[y0 - top:y1 - top, x0 - left:x1 - left]
+    return src, al, float(x)
