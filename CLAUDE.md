@@ -207,7 +207,9 @@ Ground rules (details in the skill and `engine2/RIG_PIPELINE.md`):
   teller gola vari ... sohorer name highlight"): (1) `_post_watch` - a writing request refused for the DAY on one key
   goes at once to the other key(s) (`KEY_DAY_OUT` per key+model); a model is skipped only when every key has used
   it; (2) extras voice batches: a cut that would drop > max(2.5 s, 25%) of a recording is recorded once more instead
-  (TTS_DROP_RETRY=0 off); (3) the storyteller: NO pitch shift (the owner heard it as robotic, 6 Dec evening) - a warm EQ
+  (TTS_DROP_RETRY=0 off); a line remade by the voice check is twice-checked WITH its neighbours and the whole
+  story once more at the end (TWICE_FINAL=0 off) - lines were heard twice; the other key answering 400-404 for a
+  model is never asked for it again and the caller gets the limit answer (next model); (3) the storyteller: NO pitch shift (the owner heard it as robotic, 6 Dec evening) - a warm EQ
   (bass shelf + a little less 3.4 kHz, NARR_WARM=0 off) and the deep-voice direction; NARR_DEEP=<semitones> only by hand; (4) STORY_STRENGTH 10-13 (compact, line-to-line, thrill, characters speak their own
   words) + the editor may cut decoration (accepts >= 82% of the words); (5) the thumbnail always carries the town's
   name, big and gold: when the title names no place, the story's district goes in front ('জলপাইগুড়ির ...').

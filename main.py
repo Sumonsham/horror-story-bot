@@ -2157,14 +2157,21 @@ def _post_watch(url, *a, **k):
     order = [first] + [x for x in keys if x != first]
     fresh = [x for x in order if (_ktag(x), mdl) not in KEY_DAY_OUT] or [first]
     r = None
+    r429 = None
     for i, key in enumerate(fresh[:4]):
         kk = dict(k)
         kk["headers"] = dict(hdr, **{"x-goog-api-key": key})
         r = _post(url, *a, **kk)
+        if i and r.status_code in (400, 401, 403, 404):  # (6 Dec 2026) that other key cannot use this model: it is
+            KEY_DAY_OUT.add((_ktag(key), mdl))           # not asked again, and the caller gets the limit answer
+            log(f"  {mdl}: the other key is not allowed this model ({r.status_code}) - the next model is used")
+            r = r429 or r
+            continue
         if r.status_code != 429:
             if i:
                 log(f"  {mdl}: the other Gemini key wrote it")
             return r
+        r429 = r
         try:
             daily = bool(re.search(r"PerDay|per_day|daily", r.text, re.I))
         except Exception:
@@ -2173,6 +2180,7 @@ def _post_watch(url, *a, **k):
             KEY_DAY_OUT.add((_ktag(key), mdl))
         if i + 1 < len(fresh[:4]):
             log(f"  {mdl}: {'today' if daily else 'this minute'}'s limit on key {i + 1} - the other key is asked")
+    r = r429 or r
     try:
         if all((_ktag(x), mdl) in KEY_DAY_OUT for x in keys) and mdl not in TEXT_DAY_OUT:
             TEXT_DAY_OUT.add(mdl)

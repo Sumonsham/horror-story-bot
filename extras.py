@@ -4041,9 +4041,16 @@ def voice_verify(lines, lang_name, remake, max_fix=None):
         try:
             if remake(k):
                 again += 1
-                fix_heard_twice([x])
+                # (owner, 6 Dec 2026: "2-4 ta line majhe majhe double") a remade line may now say words its
+                # neighbour ALSO still says - the line and its neighbours are checked together
+                fix_heard_twice(lines[max(0, k - 1):k + 2])
         except Exception as e:
             log("  a line could not be made again:", str(e)[:100])
+    if again and env("TWICE_FINAL") != "0":           # one last pass over the whole story after the remakes
+        try:
+            cuts += fix_heard_twice(lines)
+        except Exception as e:
+            log("  final twice-check skipped:", str(e)[:100])
     if heard:
         log(f"  voice check: {len(heard)} line(s) differed from the script - {cuts} cut, {again} made again")
     return cuts, again
