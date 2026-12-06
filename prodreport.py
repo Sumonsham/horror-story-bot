@@ -20,7 +20,21 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LEDGER = os.path.join(HERE, "assets", "cf_usage.json")
-_T0 = time.time()
+
+
+def _proc_start():
+    """when this run's python started (Linux), so the render time counts the whole run, not from the first import"""
+    try:
+        with open("/proc/self/stat") as f:
+            ticks = float(f.read().rsplit(")", 1)[1].split()[19])
+        with open("/proc/uptime") as f:
+            up = float(f.read().split()[0])
+        return time.time() - (up - ticks / os.sysconf("SC_CLK_TCK"))
+    except Exception:
+        return time.time()
+
+
+_T0 = _proc_start()
 _RUN = {"requests": 0, "ok": 0, "errors": {}, "models": {}, "accounts": {}, "stages": [], "failed_stage": ""}
 
 
@@ -141,9 +155,11 @@ def contact_sheet(video, out, n=12, cols=4):
         t = dur * (i + 0.5) / n
         try:
             subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{t:.2f}", "-i", video, "-frames:v", "1",
-                            "-vf", f"scale={tw}:{th}:force_original_aspect_ratio=decrease,pad={tw}:{th}:-1:-1",
-                            tmp], check=True, timeout=60)
-            im = Image.open(tmp).convert("RGB")
+                            "-vf", f"scale={tw}:-2", tmp], check=True, timeout=60)
+            src = Image.open(tmp).convert("RGB")
+            src.thumbnail((tw, th))
+            im = Image.new("RGB", (tw, th), (0, 0, 0))
+            im.paste(src, ((tw - src.width) // 2, (th - src.height) // 2))
         except Exception:
             continue
         x, y = (i % cols) * tw, (i // cols) * (th + 22)

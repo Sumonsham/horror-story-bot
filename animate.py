@@ -11,6 +11,8 @@ motion works always. Any failure returns the picture unchanged - the video is ne
 """
 import subprocess
 
+import os
+
 import numpy as np
 
 _BILABIAL = set("mbpvfমবপভফ")
@@ -59,13 +61,38 @@ def viseme_at(text, t, dur):
     return "a"
 
 
+_CASC = {}
+
+
 def _cascade(name):
+    """an OpenCV face / eye finder. (7 Dec 2026) OpenCV 5 wheels no longer carry the haarcascade files, so the face
+    (jaw, eyes, blinks) was silently never found: the file is then fetched once from OpenCV's own repository (Apache-2
+    / BSD) into ~/.cache/sks_cv and kept."""
+    if name in _CASC:
+        return _CASC[name]
     import cv2
+    c = None
     path = getattr(cv2, "data", None)
-    if path is None:
-        return None
-    c = cv2.CascadeClassifier(path.haarcascades + name)
-    return None if c.empty() else c
+    if path is not None and os.path.exists(os.path.join(path.haarcascades, name)):
+        c = cv2.CascadeClassifier(os.path.join(path.haarcascades, name))
+    if c is None or c.empty():
+        cache = os.path.join(os.path.expanduser("~"), ".cache", "sks_cv", name)
+        if not os.path.exists(cache) and os.environ.get("MOCK") != "1":
+            try:
+                import requests
+                r = requests.get("https://raw.githubusercontent.com/opencv/opencv/4.x/data/haarcascades/" + name,
+                                 timeout=30)
+                if r.ok and b"<opencv_storage>" in r.content:
+                    os.makedirs(os.path.dirname(cache), exist_ok=True)
+                    with open(cache, "wb") as f:
+                        f.write(r.content)
+            except Exception:
+                pass
+        if os.path.exists(cache):
+            c = cv2.CascadeClassifier(cache)
+    c = None if c is None or c.empty() else c
+    _CASC[name] = c
+    return c
 
 
 def find_faces(rgb):

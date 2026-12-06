@@ -24,8 +24,11 @@ def test_ledger_budget_report(tmp_path, monkeypatch):
     txt = open(tmp_path / "cf.json").read()
     assert "rate" in txt and "Bearer" not in txt
     v = tmp_path / "v.mp4"
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "testsrc=size=320x180:rate=10:duration=4",
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "testsrc=size=1280x720:rate=10:duration=4",
                     "-pix_fmt", "yuv420p", str(v)], check=True)
     rep = PR.write_report(str(tmp_path), {"title": "t", "outputs": ["final.mp4"]}, video=str(v))
     assert rep["contact_sheet"] == "contact_sheet.jpg"
+    from PIL import Image
+    im = Image.open(tmp_path / "contact_sheet.jpg").convert("L")
+    assert im.getextrema()[1] > 100                       # real frames, not an empty black sheet
     assert os.path.exists(tmp_path / "production_report.md")
