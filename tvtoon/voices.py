@@ -28,7 +28,7 @@ VOICE = {
     "piu": ("Laomedeia", "a tiny energetic six-year-old Bengali GIRL, very high excited girl's voice"),
     "narrator": ("Algenib", "the storyteller of a Bengali horror tale: a deep, grave, low male voice, slow, telling it at night"),
     # horror cast (women and girls: female voices)
-    "petni": ("Achernar", "a thin, echoing, sad female ghost voice"), "shakchunni": ("Despina", "a sweet then hissing female ghost"),
+    "petni": ("Achernar", "a thin, hollow but clear, sad female ghost voice"), "shakchunni": ("Despina", "a sweet then hissing female ghost"),
     "brahmadaitya": ("Rasalgethi", "a deep booming old male ghost"), "mechho_bhoot": ("Puck", "a nasal whiny male ghost"),
     "ojha": ("Sadaltager", "a commanding old exorcist, deep male"), "shibu_dadu": ("Algieba", "a very old husky male storyteller"),
     "abhishek": ("Orus", "a confident young man from Kolkata"), "riya": ("Kore", "a sharp young college girl"),

@@ -242,3 +242,8 @@ Ground rules (details in the skill and `engine2/RIG_PIPELINE.md`):
   age, clothes; place / time / objects; hands, fingers, arms, legs, feet; absurd things; words) - score < 6.5 with
   faults -> made ONCE more with the faults named, the better kept; max PIC_RECHECK_MAX=12 remakes a video
   (PIC_RECHECK=0 off).
+- No echo + content fixed (owner, 6 Dec 2026): no voice gets an echo / room sound (the ghost's mix reverb only with
+  VOICE_ROOM=1; every TTS direction asks for a dry close recording, `extras.DRY_VOICE`, both repos). A story from a
+  reported account keeps its content exactly (TRUE_WEB_RULE "THE CONTENT IS FIXED"); `fact_keeper` reads the
+  finished story against `STATE["web_report"]` and mends only contradicting lines (FACT_KEEPER=0 off); craft skills
+  and the cartoon's web seed change only HOW a story is told, never what it is about.

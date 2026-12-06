@@ -1766,6 +1766,9 @@ PRONOUNCE = {
     "hi": "Speak natural, clear standard Hindi with correct pronunciation, like a professional Hindi radio actor. "
           "Never sound like reading.",
 }
+# (owner, 6 Dec 2026: "karor gola jeno echo na hoi") every voice is asked for a DRY, close recording
+DRY_VOICE = " Recording: dry and close to the microphone - NO echo, NO reverb, NO room sound."
+PRONOUNCE = {k_: v_ + DRY_VOICE for k_, v_ in PRONOUNCE.items()}
 
 
 # ===================== v7: free voice model that runs on GitHub itself (no limit) =====================

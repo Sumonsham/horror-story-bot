@@ -317,7 +317,8 @@ def rule(path, slot_key):
         return ""
     return ("\nTODAY'S CRAFT - A STRICT RULE (owner): the bot's craft school learnt these techniques from writers, "
             "Google, Wikipedia and the best narrations. This story MUST be built with ALL of them, visibly - and so it "
-            "is built differently from our earlier stories:\n"
+            "is built differently from our earlier stories. The skills change only HOW the story is told (style, plotting, "
+            "delivery) - NEVER what it is about: the subject, the given facts and the events stay as given:\n"
             + "\n".join(f"* [{s['kind'].upper()}] {s['name']}: {s['how']}" for s in sk) + "\n")
 
 
@@ -374,4 +375,5 @@ def web_seed(path, bot, key, models, slot_key, log=print):
     return ("\nTODAY'S STORY SEED FROM THE WEB (owner's rule: one story a day grows from a real folk tale found "
             f"online): '{sd.get('title_en')}' ({sd.get('origin')}). What the sources tell: {sd.get('summary')} "
             f"It teaches: {sd.get('value')}. Retell its central idea as OUR OWN episode with our own characters, "
-            "our own scenes and words - faithful to its spirit and its lesson, never copied sentences.\n")
+            "our own scenes and words - its events, its turn and its lesson stay exactly as the tale tells them (nothing "
+            "false about it); only the style, the plotting and the dialogue are ours; never copied sentences.\n")

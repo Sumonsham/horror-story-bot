@@ -4896,7 +4896,7 @@ def age_group(a):
 
 class Voices:
     """Gives every character their own voice: different speaker, pitch and speed.
-    Ghosts get a deep, echoing voice."""
+    Ghosts get a deep voice (never an echo)."""
 
     def __init__(self, lang, cast):
         self.L = LANGS[lang]
@@ -6650,8 +6650,9 @@ def make_scene_audio(lines, voices, lang, idx, sounds, mood, out_wav, ambience=N
         if is_ghost and SPATIAL and STATE.get("binaural"):   # v96: the headphone episode - the ghost circles you
             side = 1 if rnd.uniform() < 0.5 else -1
             l, r = extras.spatialize(a, side * 120, -side * 120, SR)
-            l, r = extras.reverb_stereo(l, r, "room", SR, seed=idx + 7)
-        elif is_ghost and SPATIAL:                    # in front of us, clear - only the cold room around it
+            if env("VOICE_ROOM") == "1":              # (owner, 6 Dec 2026: "karor gola jeno echo na hoi") - no room
+                l, r = extras.reverb_stereo(l, r, "room", SR, seed=idx + 7)
+        elif is_ghost and SPATIAL and env("VOICE_ROOM") == "1":   # (no echo on any voice unless VOICE_ROOM=1)
             l, r = extras.reverb_stereo(a, a, "room", SR, seed=idx + 7)
         else:
             l, r = a, a
@@ -9464,7 +9465,59 @@ TRUE_WEB_RULE = (
     "INVENTED (never a real private person's name, house number or phone; officials only by their role). Do not claim "
     "anything the accounts do not say is proven - what people SAW and FELT is told as what they reported. The narrator's "
     "first lines say the story is told among the people of {place} (লোকমুখে প্রচলিত / 'people of the area still tell "
-    "of it') - NEVER that it is a true or proven event.\n")
+    "of it') - NEVER that it is a true or proven event.\n"
+    "THE CONTENT IS FIXED (owner, 6 Dec 2026: 'golpe ja thakbe tai korte hobe, golper bisoy bostu ek thakbe'): every "
+    "reported fact - the place, the time, what happened and in what order, what people saw and heard, the local "
+    "belief, how it ended - stays EXACTLY as reported; nothing contradicts it and nothing false is told as fact. "
+    "Only HOW it is told is ours: the style, the plotting, the scenes, the invented people's dialogue, the suspense.\n")
+
+
+def fact_keeper(story, report, lang):
+    """(owner, 6 Dec 2026: "golpe vul kichu bola jabe na ... golpe change hobe na") after every writing pass, the
+    story of a REPORTED account is read against the report once more: a line that contradicts it (another place,
+    time, order of events, a different happening or ending, an invented 'fact') is mended - only those lines, the
+    style and the plotting stay. FACT_KEEPER=0 off."""
+    key = env("GEMINI_API_KEY")
+    if MOCK or not key or not report or env("FACT_KEEPER") == "0":
+        return 0
+    lines = []
+    for i, sc_ in enumerate(story.get("scenes") or []):
+        for j, ln in enumerate(sc_.get("lines") or []):
+            lines.append(f"{i}.{j} [{ln.get('speaker', '')}] {ln.get('text', '')}")
+    prompt = ("You are the fact keeper of a story BASED ON a reported account. REPORT (what the sources say):\n"
+              f"<<<{str(report)[:4000]}>>>\nSTORY LINES (id [speaker] text):\n" + "\n".join(lines)[:24000] +
+              "\nFind ONLY lines that CONTRADICT the report or state something as FACT that the report does not say "
+              "(another place or time, another order of events, a different happening or ending). Invented dialogue, "
+              "feelings, atmosphere and the invented people are fine. For each such line give the mended line in "
+              f"the same language ({lang}) and the same speaker, as close to the original as possible. Answer ONLY "
+              "JSON: {\"fixes\": [{\"id\": \"scene.line\", \"text\": \"mended line\", \"why\": \"short English\"}]} "
+              "- {\"fixes\": []} when the story is faithful.")
+    js = None
+    for model in gemini_models(key)[:3]:
+        try:
+            r = requests.post(f"{GEMINI_BASE}/models/{model}:generateContent", headers={"x-goog-api-key": key},
+                              json={"contents": [{"parts": [{"text": prompt}]}],
+                                    "generationConfig": {"temperature": 0.1, "responseMimeType": "application/json"}},
+                              timeout=240)
+            if r.ok:
+                js = extras.load_json_loose(r.json()["candidates"][0]["content"]["parts"][0]["text"])
+                break
+        except Exception as e:
+            log("  fact keeper:", str(e)[:80])
+    n = 0
+    for f_ in ((js or {}).get("fixes") or [])[:10] if isinstance(js, dict) else []:
+        try:
+            i, j = (int(x) for x in str(f_.get("id", "")).split(".")[:2])
+            ln = story["scenes"][i]["lines"][j]
+            new = str(f_.get("text") or "").strip()
+            if new and len(new) >= 0.4 * len(str(ln.get("text", ""))):
+                ln["text"] = new
+                n += 1
+                log(f"  fact keeper: line {i + 1}.{j + 1} mended ({str(f_.get('why', ''))[:80]})")
+        except Exception:
+            continue
+    log(f"  fact keeper: the story read against the report - {n} line(s) mended")
+    return n
 
 
 def true_web_story(history, lang):
@@ -9729,6 +9782,7 @@ def apply_discovery(d, extra_rules):
             STATE["district"] = STATE.get("district") or dz.get("district")
         extra_rules += TRUE_WEB_RULE.format(place=dz.get("place", ""), era=dz.get("era", ""),
                                             text=dz.get("what_is_reported", ""))
+        STATE["web_report"] = f"{dz.get('place', '')} ({dz.get('era', '')}): {dz.get('what_is_reported', '')}"
     elif cls == "inspired":
         STATE["true_sources"] = d.get("sources") or []
         extra_rules += INSPIRED_RULE.format(place=dz.get("place", ""), era=dz.get("era", ""),
@@ -9812,6 +9866,7 @@ def choose_and_write(slot_hour, history):
     writes the afternoon and the night story, makes their teasers, and the later runs use these scripts)."""
     global FONT, VHS, LONG_MIN
     STATE["slot_hour"] = slot_hour
+    STATE.pop("web_report", None)                     # (each story its own report)
     if not os.environ.get("HORROR_MINUTES"):
         LONG_MIN = SLOT_MINUTES.get(slot_hour, LONG_MIN)
         if env("MODE") == "amavasya":                 # the monthly midnight special: a little shorter, so the
@@ -10015,6 +10070,8 @@ def choose_and_write(slot_hour, history):
                     STATE["district"] = STATE.get("district") or tw_.get("district")
                     extra_rules += TRUE_WEB_RULE.format(place=tw_.get("place", ""), era=tw_.get("era", ""),
                                                         text=tw_.get("what_is_reported", ""))
+                    STATE["web_report"] = (f"{tw_.get('place', '')} ({tw_.get('era', '')}): "
+                                           f"{tw_.get('what_is_reported', '')}")
     if env("RETENTION_RULE") != "0":                 # v86: people left in the first minute - keep them
         extra_rules += RETENTION_RULE
     now_ = dt.datetime.now(extras.IST)
@@ -10332,6 +10389,11 @@ def choose_and_write(slot_hour, history):
                 story.update(_before)
         except Exception as e:
             log("  listener check skipped:", str(e)[:150])
+    if STATE.get("web_report"):                        # (6 Dec 2026) the reported facts stay exactly as reported
+        try:
+            fact_keeper(story, STATE["web_report"], lang)
+        except Exception as e:
+            log("  fact keeper skipped:", str(e)[:120])
     if STATE.get("creator_true"):                      # 'সত্য ঘটনা অবলম্বনে' everywhere
         extras.mark_true_story(story, lang)
     team["honest"] = honest_meta(story, lang)          # v112: no title / thumbnail word that the video does not hold
