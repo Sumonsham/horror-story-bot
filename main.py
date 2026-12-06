@@ -16577,12 +16577,32 @@ def main():
         import monetize_gate as MG
         portrait_ = os.path.join(WORK, "thumbnail_portrait.jpg")
 
-        def _remake_thumbs():                        # a softer picture + the next design's look
-            from PIL import Image as _I, ImageFilter as _F, ImageEnhance as _E
-            import thumb_director as TD
-            soft = os.path.join(WORK, "thumb_base_soft.jpg")
-            _E.Brightness(_I.open(thumb_base).convert("RGB").filter(_F.GaussianBlur(5))).enhance(0.75).save(soft)
-            d2 = TD.design("horror", SLOT, hours=(NOON, EVENING), shift=2)
+        def _remake_thumbs(rnd=0):                   # (6 Dec 2026, owner: "auto repair") the bot REPAIRS it:
+            from PIL import Image as _I, ImageFilter as _F, ImageEnhance as _E   # round 0 = a NEW picture of the
+            import thumb_director as TD                                           # story with the strict rules
+            import thumb_story as TS                                              # (no hanging, no dangling feet,
+            soft = os.path.join(WORK, "thumb_base_soft.jpg")                      # no rope); round 1 = the place,
+            fresh = os.path.join(WORK, "thumb_base_safe.jpg")                     # mist and a light - no body
+            made = False
+            try:
+                if rnd == 0:
+                    sp_ = (TS.safe(t_prompt, "horror")[:1500] + " " + TS.negative("horror"))[:1990]
+                else:
+                    sp_ = (TS.safe(str(story.get("setting") or story.get("place") or ""), "horror")[:300] + ", "
+                           + TS.SAFE_HORROR + ". " + TS.negative("horror"))[:1990]
+                made = bool(make_image(cast, sp_, "", [] if rnd else [n for n in (hero,) if n], fresh,
+                                       seed + 104729 * (rnd + 1))) and os.path.exists(fresh)
+            except Exception as e_:
+                log("  thumbnail repair picture failed:", str(e_)[:120])
+            if made:
+                _I.open(fresh).convert("RGB").save(soft, quality=92)
+                log(f"  thumbnail REPAIRED by the bot: a new {'safe story' if rnd == 0 else 'place-only'} picture")
+            else:                                    # no new picture: a story frame that passed, darkened and soft
+                src_ = first_ok if (rnd and os.path.exists(str(first_ok))) else thumb_base
+                _E.Brightness(_I.open(src_).convert("RGB").filter(_F.GaussianBlur(5 if rnd == 0 else 9))).enhance(
+                    0.75).save(soft)
+            STATE["thumb_src"] = "bot_repaired"
+            d2 = TD.design("horror", SLOT, hours=(NOON, EVENING), shift=2 + rnd)
             extras.title_poster(soft, tw, thumb, tkind, small=small, fallback_font=FONT, design=d2)
             extras.title_poster(soft, tw, portrait_, tkind, small=small, portrait=True, fallback_font=FONT, design=d2)
             return [thumb, portrait_]

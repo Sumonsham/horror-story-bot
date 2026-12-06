@@ -262,7 +262,8 @@ def gate(video, thumbs, title, desc, tags, what, here, kids=False, remake_thumbs
         rep["warnings"].append("the pictures could not be checked by Gemini")
     else:
         rep["checked"].append("the first 7 seconds, 14 moments, the thumbnails")
-    for rnd in range(2):
+    rounds = 3 if remake_thumbs else 2                      # (6 Dec 2026) the thumbnail may be remade twice:
+    for rnd in range(rounds):                              # a new safe picture, then a picture with nobody in it
         if not probs:
             break
         secs = []
@@ -274,15 +275,18 @@ def gate(video, thumbs, title, desc, tags, what, here, kids=False, remake_thumbs
             elif str(p.get("image", "")).startswith("thumbnail"):
                 thumb_bad = True
         why = "; ".join(f"{p.get('image')}: {p.get('why')}" for p in probs)[:300]
-        if rnd == 1:
+        if rnd == rounds - 1 or (rnd == 1 and not thumb_bad):
             rep["problems"].append("pictures: " + why)
             break
-        if secs:
+        if secs and rnd < 2:
             video = blur_moments(video, secs, os.path.join(os.path.dirname(video), "video_gated.mp4"), log)
             rep["mended"].append(f"{len(secs)} moment(s) blurred: " + why)
         if thumb_bad:
             if remake_thumbs:
-                thumbs = remake_thumbs() or thumbs
+                try:
+                    thumbs = remake_thumbs(rnd) or thumbs
+                except TypeError:
+                    thumbs = remake_thumbs() or thumbs
                 rep["mended"].append("thumbnail remade: " + why)
             else:
                 rep["problems"].append("thumbnail: " + why)

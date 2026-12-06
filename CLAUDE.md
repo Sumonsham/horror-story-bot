@@ -134,6 +134,10 @@ Ground rules (details in the skill and `engine2/RIG_PIPELINE.md`):
   / tags (Gemini, mended once, checked again), the first 7 s + 14 moments + both thumbnails looked at against YouTube's
   advertiser-friendly rules (kids rules for made-for-kids); bad moments blurred, a bad thumbnail remade softer with the
   next design; still failing = NOT posted (policy_block.flag, Telegram note, self-heal skips it). MONETIZE_GATE=0 off.
+  Thumbnail auto-repair (owner, 6 Dec 2026, after a block for 'a person hanging'): a flagged thumbnail is remade up to
+  TWICE by the bot (horror `_remake_thumbs(rnd)`: 0 = a NEW story picture with the strict prompt, 1 = the place, mist
+  and a light with nobody in it; a story frame darkened if no picture can be made), even when the owner's Telegram
+  picture was the one flagged. thumb_story never lets hanging / noose / dangling feet / suicide into a prompt.
   The censor board's rubric carries the official categories (first 3 lines fully clean). Facebook originality:
   `reel_ok` / `reel_note` in extras.fb_post_reel - the same Reel (frame hashes) is never posted twice, a reused
   caption gets its own first line (assets/reel_ledger.json, REEL_ORIGINAL=0 off). `story_variety.py` - every story

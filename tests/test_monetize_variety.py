@@ -59,3 +59,24 @@ def test_teaser_opens_on_a_striking_frame(tmp_path):
                     "-pix_fmt", "yuv420p", v], check=True)
     t = growth.striking_start(v, 0.0, 33.0)
     assert t >= 3.0
+
+
+def test_bad_thumbnail_is_repaired_twice_before_any_block(tmp_path, monkeypatch):
+    """(6 Dec 2026) 'a person hanging' on both thumbnails: the bot remakes them (a safe story picture, then the place
+    with nobody in it) and the video still goes out"""
+    monkeypatch.delenv("MOCK", raising=False)
+    monkeypatch.setenv("GEMINI_API_KEY", "x")
+    monkeypatch.setattr(MG, "check_words", lambda *a, **k: {"ok": True})
+    looks = iter([[{"image": "thumbnail 1", "why": "hanging"}], [{"image": "thumbnail 1", "why": "hanging"}], []])
+    monkeypatch.setattr(MG, "look", lambda *a, **k: (next(looks), True))
+    rounds = []
+    ok, *_r, rep = MG.gate("x.mp4", ["a.jpg"], "t", "d", [], "test", str(tmp_path),
+                           remake_thumbs=lambda rnd=0: rounds.append(rnd) or ["b.jpg"])
+    assert ok and rounds == [0, 1] and len(rep["mended"]) == 2
+
+
+def test_hanging_never_reaches_the_picture_prompt():
+    import thumb_story as TS
+    s = TS.safe("a woman hanging from a rope, her dangling feet, a noose; ঝুলন্ত দেহ", "horror").lower()
+    assert "hanging" not in s and "dangling" not in s and "noose" not in s and "ঝুলন্ত" not in s
+    assert "noose" in TS.negative("horror").lower()

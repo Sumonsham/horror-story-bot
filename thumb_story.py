@@ -53,7 +53,8 @@ QC_POINTS = {
 }
 NEG = {
     "horror": ("NO blood, NO gore, NO graphic violence, NO exposed organs, NO severed body parts, NO graphic wounds, "
-               "NO dismemberment, NO graphic dead body, NO blood splashes, NO red, NO unrelated monsters, NO generic "
+               "NO dismemberment, NO graphic dead body, NO blood splashes, NO hanging person, NO noose, NO rope round "
+               "the neck, NO dangling or floating legs or feet, NO hanged body, NO suicide or self-harm, NO red, NO unrelated monsters, NO generic "
                "horror template, NO text, NO letters, NO random writing, NO watermark, NO logo, NO unrelated scenery."),
     "cartoon": ("NO photorealism, NO 3D render, NO Pixar style, NO plastic 3D characters, NO random extra characters, "
                 "NO change of a character's face, hair or costume, NO wrong costumes, NO wrong age proportions (a child "
@@ -80,7 +81,17 @@ GORE = [
     (r"\bbloody\b", "dark"),
     (r"\bblood\b", "a cold shadow"),
     (r"রক্তাক্ত|রক্ত", "ছায়া"),
+    # (6 Dec 2026: a thumbnail was blocked as 'a person hanging') - hanging / suicide / dangling feet never drawn
+    (r"\b(hang(?:ing|ed|s)?|hung)\b( (?:from|on|by))?( (?:a|the))?( (?:rope|noose|beam|tree|branch|ceiling|fan))?",
+     "standing still in the mist"),
+    (r"\b(nooses?|gallows|ropes? (?:a)?round (?:the |his |her )?neck)\b", "an old frayed rope coiled on the ground"),
+    (r"\b(dangling|floating|swaying|suspended) (legs?|feet|body|bodies)\b", "a pale figure standing in the fog"),
+    (r"\b(suicid\w*|self[- ]harm\w*|kill(?:ed|s|ing)? (?:him|her|them)sel(?:f|ves))\b", "a sorrowful memory"),
+    (r"ফাঁসি|গলায় দড়ি|ঝুলন্ত|ঝুলছে|ঝুলে|আত্মহত্যা", "কুয়াশায় দাঁড়িয়ে"),
 ]
+# a picture that is ALWAYS within the rules (the monetisation gate's last remake): the place, mist, a light - no body
+SAFE_HORROR = ("the story's place at night in thick mist, an old lantern glowing, a pair of faint pale glowing eyes far "
+               "away in the dark, nobody's body shown, eerie but calm, cinematic horror illustration")
 _BP = {}
 PLACE_HINT = {}                 # title -> the place word(s) in it (for the highlighted title on the thumbnail)
 PLACES = ["কলকাতা", "হাওড়া", "শিয়ালদহ", "দার্জিলিং", "কার্শিয়াং", "কালিম্পং", "শিলিগুড়ি", "জলপাইগুড়ি", "ডুয়ার্স",
