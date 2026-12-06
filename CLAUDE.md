@@ -262,3 +262,11 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   ripples with glints and rings, the cut-out person breathes and sways from the feet up (no stiff sticker), birds by
   day / bats at night cross the sky (tvtoon/ambient, never in a close-up). Masks once per painting; ~+40 ms a frame.
   Switches (=0 off): C25D_ALIVE (all), C25D_LEAVES, C25D_WATER, C25D_BODY, C25D_SKY.
+- The painted person acts + no vector horror (owner's master prompts, 7 Dec 2026): `alive25d.body` - breathing
+  (calm ~15/min, frightened ~30/min and deeper), weight sway, the HEAD's own tilt/turn on the voice's stresses, slow
+  looks in silence, pulled back + trembling in fear, the JAW opening with the voice (only when a face is found and big
+  enough, never in silence; C25D_JAW=0 off), legs/hips swaying in step with shoulder counter-swing; walking / running:
+  the camera TRACKS the person (the background moves, the person no longer slides across; C25D_TRACK=0 = old).
+  The horror video never uses the drawn puppet engines: ANIM_MODE tvtoon / cartoon / cutout -> the painted 2.5D engine
+  unless HORROR_VECTOR_LEGACY=1 (no silent fallback). Limits (honest): one painted picture per shot - real walking legs,
+  turnarounds and drawn mouth shapes would need many more free pictures per character than the daily free limit.

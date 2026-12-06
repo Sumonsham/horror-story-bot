@@ -16148,6 +16148,12 @@ def main():
 
     char_mode = None
     _am = env("ANIM_MODE").strip().lower()
+    if _am in ("tvtoon", "cartoon", "cutout") and env("HORROR_VECTOR_LEGACY") != "1":
+        # (owner, 7 Dec 2026: "remove low-quality vector puppet animation") the horror video is ALWAYS the painted
+        # raster engine; the drawn puppet / cut-out engines only with HORROR_VECTOR_LEGACY=1 (never a silent fallback)
+        log(f"  ANIM_MODE={_am} is the old drawn-puppet engine - the painted 2.5D engine is used instead "
+            "(HORROR_VECTOR_LEGACY=1 to allow it)")
+        os.environ["ANIM_MODE"] = _am = "cartoon25d"
     if (_am == "cutout" and env("PAINTED_2D") != "0"):
         try:
             log("Legacy Cutout Character Studio active (ANIM_MODE=cutout)")

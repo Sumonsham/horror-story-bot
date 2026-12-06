@@ -147,32 +147,81 @@ def background(L, sec):
     return out
 
 
-def body(L, src, alpha, sec, speaking=False, mouth=0.0):
-    """the person breathes and sways a little (top more than the feet) - src BGR float32 (H x W x 3), alpha H x W"""
+FEAR_EMO = ("scared", "shout", "crying", "terrified", "panic", "fear", "afraid", "shock", "shocked", "nervous")
+
+
+def body(L, src, alpha, sec, speaking=False, mouth=0.0, emo="", motion="idle"):
+    """THE PAINTED PERSON ACTS (owner's skill 'realistic-living-cartoon': no photograph moved round the screen).
+    One mesh warp of the person's own picture - never a redrawn face:
+      * breathing: chest, shoulders and head rise and fall - calm ~15 / min, frightened ~30 / min and deeper;
+      * the body sways a little from the feet up (weight shifting), more in the wind;
+      * the HEAD moves on its own: small tilts and turns while speaking (on the stresses of the voice), slow looks
+        when silent, pulled back and trembling in fear;
+      * the JAW opens with the voice (the chin and the lower face stretch down a few pixels) - only when a face was
+        found and is big enough, never in silence;
+      * walking / running: the legs and hips sway in step and the shoulders counter-swing.
+    src BGR float32 (H x W x 3), alpha H x W (both full frame). C25D_BODY=0 off; C25D_JAW=0 = no jaw."""
     import cv2
     if not on("C25D_BODY") or not L.get("has_fg") or "bbox" not in L:
         return src, alpha
     A = L.get("alive") or {}
     H, W = alpha.shape[:2]
-    x0, y0, x1, y1 = L["bbox"]
-    m = int(10 * H / 720)
-    x0, y0, x1, y1 = max(0, x0 - m), max(0, y0 - m), min(W, x1 + m), min(H, y1 + 2)
+    bx0, by0, bx1, by1 = L["bbox"]
+    m = int(12 * H / 720)
+    x0, y0, x1, y1 = max(0, bx0 - m), max(0, by0 - m), min(W, bx1 + m), min(H, by1 + 2)
     if x1 - x0 < 8 or y1 - y0 < 8:
         return src, alpha
     px = H / 720.0
-    hh = float(max(1, L["feet_y"] - L["bbox"][1]))
-    ys = np.arange(y0, y1, dtype=np.float32)
-    t = np.clip((L["feet_y"] - ys) / hh, 0, 1)            # 0 at the feet, 1 at the top of the head
+    feet = float(L["feet_y"])
+    hh = float(max(1, feet - by0))
+    gx, gy = np.meshgrid(np.arange(x0, x1, dtype=np.float32), np.arange(y0, y1, dtype=np.float32))
+    t = np.clip((feet - gy) / hh, 0, 1)                    # 0 at the feet, 1 at the top of the head
     w = float(A.get("wind", 0.45))
-    sway = ((1.1 + 1.4 * w) * px * (math.sin(2 * math.pi * 0.21 * sec + 0.7)
-                                     + 0.4 * math.sin(2 * math.pi * 0.53 * sec + 2.1)))
-    breathe = 1.3 * px * math.sin(2 * math.pi * 0.26 * sec)        # ~15 breaths a minute
-    nod = (1.2 * px * mouth * math.sin(2 * math.pi * 2.2 * sec)) if speaking else 0.0
-    dxr = sway * t ** 1.6 + nod * np.clip((t - 0.8) / 0.2, 0, 1)
-    dyr = -breathe * np.clip((t - 0.35) / 0.4, 0, 1)                   # chest, shoulders and head rise
-    gx, gy = np.meshgrid(np.arange(x0, x1, dtype=np.float32), ys)
-    mx = gx - dxr[:, None]
-    my = gy - dyr[:, None]
+    fear = str(emo or "").lower() in FEAR_EMO
+    mouth = float(mouth or 0.0) if speaking else 0.0
+    # weight shift / sway
+    sway = ((1.0 + 1.3 * w) * px * (math.sin(2 * math.pi * 0.19 * sec + 0.7) + 0.4 * math.sin(2 * math.pi * 0.47 * sec + 2.1)))
+    DX = sway * t ** 1.6
+    # breathing
+    rate, amp = (0.5, 2.0) if fear else (0.26, 1.3)
+    DY = -amp * px * math.sin(2 * math.pi * rate * sec) * np.clip((t - 0.35) / 0.4, 0, 1)
+    # the head: its own small rotation about the neck
+    faces = [f_ for f_ in (L.get("faces") or []) if f_.get("box")]
+    if faces:
+        fx_, fy_, fw_, fh_ = faces[0]["box"]
+        hcx, neck_y, head_h = fx_ + fw_ / 2.0, fy_ + fh_ * 1.15, fh_ * 1.3
+    else:
+        hcx, head_h = (bx0 + bx1) / 2.0, 0.17 * hh
+        neck_y = by0 + head_h
+    theta = 0.006 * math.sin(2 * math.pi * 0.13 * sec + 1.3)                     # slow looks when silent
+    if speaking:
+        theta += 0.020 * mouth * math.sin(2 * math.pi * 1.7 * sec) + 0.008 * math.sin(2 * math.pi * 0.6 * sec)
+    nod = -1.6 * px * mouth * abs(math.sin(2 * math.pi * 2.1 * sec))
+    back = 0.0
+    if fear:
+        theta += 0.004 * math.sin(2 * math.pi * 9.0 * sec)                       # a tremble
+        back = -1.2 * px
+    hw = np.clip((neck_y + 0.12 * head_h - gy) / (0.25 * head_h), 0, 1)          # 1 on the head, 0 below the neck
+    DX += hw * (-(gy - neck_y) * theta)
+    DY += hw * ((gx - hcx) * theta + nod + back)
+    # the jaw
+    if speaking and faces and on("C25D_JAW") and faces[0]["box"][2] >= 60 * px and mouth > 0.05:
+        fx_, fy_, fw_, fh_ = faces[0]["box"]
+        mxc, myc, mw_ = faces[0].get("mouth") or (fx_ + fw_ / 2, fy_ + fh_ * 0.75, fw_ * 0.4)
+        jaw = mouth * 0.055 * fh_
+        chin = fy_ + fh_ * 1.02
+        wy = np.clip((gy - myc) / max(1.0, chin - myc), 0, 1) * np.clip((chin + 0.18 * fh_ - gy) / (0.18 * fh_), 0, 1)
+        wx = np.exp(-((gx - mxc) / (0.42 * fw_)) ** 2)
+        DY += jaw * wy * wx
+    # steps
+    if motion in ("walk", "run"):
+        f_ = 1.8 if motion == "walk" else 3.0
+        st = math.sin(sec * math.pi * f_)
+        legs = np.clip((0.48 - t) / 0.48, 0, 1)
+        shoulders = np.clip((t - 0.6) / 0.25, 0, 1) * np.clip((0.95 - t) / 0.1, 0, 1)
+        DX += (2.4 if motion == "walk" else 3.6) * px * st * legs - 1.2 * px * st * shoulders
+    mx = gx - DX
+    my = gy - DY
     src = src.copy()
     alpha = alpha.copy()
     src[y0:y1, x0:x1] = cv2.remap(src, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0)

@@ -494,6 +494,8 @@ def render_frame_25d(
         pan_y = -4.0 * ease
         focus_pull = 0.0
 
+    if motion_verb in ("walk", "run") and os.environ.get("C25D_TRACK", "1") != "0":
+        pan_x -= direction * (ease - 0.5) * (36.0 if motion_verb == "walk" else 54.0)   # the camera tracks the walker
     if jump_dt is not None and 0.0 <= jump_dt < 0.45:
         bz += 0.14 * (1.0 - jump_dt / 0.45)
 
@@ -565,12 +567,13 @@ def render_frame_25d(
         char_scale = 1.0 + 0.004 * math.sin(sec * 1.55)
         char_alpha = 1.0
 
-        if motion_verb == "walk":
-            char_dx += direction * (ease - 0.5) * 14.0
+        track_ = os.environ.get("C25D_TRACK", "1") != "0"     # (6 Dec 2026) the camera follows a walker -
+        if motion_verb == "walk":                              # the person does not slide across the picture
+            char_dx += direction * (ease - 0.5) * (4.0 if track_ else 14.0)
             char_dy -= abs(math.sin(sec * math.pi * 1.8)) * 3.0
             char_rot += 0.45 * math.sin(sec * math.pi * 1.8)
         elif motion_verb == "run":
-            char_dx += direction * (ease - 0.5) * 20.0
+            char_dx += direction * (ease - 0.5) * (6.0 if track_ else 20.0)
             char_dy -= abs(math.sin(sec * math.pi * 3.0)) * 5.0
             char_rot += 0.9 * math.sin(sec * math.pi * 3.0)
         elif motion_verb == "recoil":
@@ -605,7 +608,7 @@ def render_frame_25d(
         fga = L["fg_a"]
         if AL is not None and AL.on():                          # the person breathes and sways (not a stiff sticker)
             try:
-                src, fga = AL.body(L, src, fga, sec, speaking, mouth)
+                src, fga = AL.body(L, src, fga, sec, speaking, mouth, emo, motion_verb)
             except Exception:
                 fga = L["fg_a"]
         fgw = cv2.warpAffine(src, Mf, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0)
