@@ -4888,7 +4888,7 @@
    "yt_views": 2,
    "yt_avg_s": 759,
    "yt_avg_pct": 72.2,
-   "checked": "2026-12-03T04:33+00:00"
+   "checked": "2026-12-06T06:27+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -4910,7 +4910,7 @@
    "yt_views": 2,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-03T04:33+00:00"
+   "checked": "2026-12-06T06:27+00:00"
   }
  },
  {
@@ -5773,7 +5773,7 @@
    "yt_views": 1,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-03T04:33+00:00"
+   "checked": "2026-12-06T06:27+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -5945,7 +5945,7 @@
    "yt_views": 3,
    "yt_avg_s": 3,
    "yt_avg_pct": 0.2,
-   "checked": "2026-12-03T04:33+00:00"
+   "checked": "2026-12-06T06:27+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -6900,13 +6900,13 @@
   "stats": {
    "likes": 1,
    "comments": 2,
-   "views": 104,
+   "views": 155,
    "length_s": 1045,
-   "yt_views": 56,
-   "yt_avg_s": 24,
-   "yt_avg_pct": 2.4,
+   "yt_views": 134,
+   "yt_avg_s": 34,
+   "yt_avg_pct": 3.3,
    "yt_drop_at": 3,
-   "checked": "2026-12-03T04:33+00:00"
+   "checked": "2026-12-06T06:27+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -7048,13 +7048,13 @@
   "stats": {
    "likes": 0,
    "comments": 2,
-   "views": 96,
+   "views": 122,
    "length_s": 1046,
-   "yt_views": 62,
-   "yt_avg_s": 38,
-   "yt_avg_pct": 3.7,
+   "yt_views": 113,
+   "yt_avg_s": 100,
+   "yt_avg_pct": 9.6,
    "yt_drop_at": 3,
-   "checked": "2026-12-03T04:33+00:00"
+   "checked": "2026-12-06T06:27+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -8108,9 +8108,9 @@
    "views": 2,
    "length_s": 1340,
    "yt_views": 2,
-   "yt_avg_s": 245,
-   "yt_avg_pct": 18.3,
-   "checked": "2026-12-03T04:33+00:00"
+   "yt_avg_s": 308,
+   "yt_avg_pct": 23.0,
+   "checked": "2026-12-06T06:27+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -9050,12 +9050,12 @@
   "stats": {
    "likes": 2,
    "comments": 2,
-   "views": 0,
+   "views": 1,
    "length_s": 1193,
    "yt_views": 0,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-03T04:33+00:00"
+   "checked": "2026-12-06T06:27+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -9771,19 +9771,19 @@
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
    "checked": "2026-12-05T12:49+00:00"
+  },
+  "title_test": {
+   "result": "swapped",
+   "views_before": 0,
+   "at": "2026-12-06T06:27+00:00",
+   "thumb": true
   }
  },
  {
   "date": "2026-12-05T08:31+00:00",
   "lang": "bn",
   "slot": "2026-12-05@14",
-  "pending_comments": [
-   {
-    "id": "1804851233959252",
-    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1476126068058346",
-    "after": 1796531700.0
-   }
-  ],
+  "pending_comments": [],
   "source": null,
   "idea_used": null,
   "trend_used": "A paranormal investigator checking a locked colonial-use bungalow in Cooch Behar hears an old cassette tape playing his own voice warning him to escape.",
@@ -9931,7 +9931,17 @@
   "hook_style": "sound",
   "diary": "বাংলার গ্রামীণ লোকবিশ্বাস অনুযায়ী, নদী বা খাড়ির চরে কিছু বিশেষ সময়ে কিছু অলৌকিক বা বিপজ্জল ছায়া দেখা যায় বলে অনেকে মনে করেন। পুরোনো পরিত্যক্ত ডাকবাংলো বা কুঠির নিয়ে নানা ধরনের স্থানীয় কথকতা প্রচলিত আছে।",
   "district": "kolkata",
-  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-05-14.mp4"
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-05-14.mp4",
+  "stats": {
+   "likes": 0,
+   "comments": 2,
+   "views": 2,
+   "length_s": 1666,
+   "yt_views": 0,
+   "yt_avg_s": 0,
+   "yt_avg_pct": 0,
+   "checked": "2026-12-06T06:27+00:00"
+  }
  },
  {
   "date": "2026-12-05T15:03+00:00",
@@ -10092,5 +10102,168 @@
   "tagline": "মর্গের টেবিলে লাশের হাতে ফোন কেন?",
   "district": "s24",
   "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-05-20.mp4"
+ },
+ {
+  "date": "2026-12-06T09:31+00:00",
+  "lang": "bn",
+  "slot": "2026-12-06@14",
+  "pending_comments": [
+   {
+    "id": "1011163465395007",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1520004536731209"
+   },
+   {
+    "id": "1633657337916583",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1520004536731209",
+    "after": 1796621738.413509
+   }
+  ],
+  "source": null,
+  "idea_used": null,
+  "trend_used": "A lone night-shift worker at a rural roadside tea stall in Bengal gets regular customers who vanish leaving cold ashes instead of coins.",
+  "len_arm": null,
+  "listener_score": 6.0,
+  "fresh": {
+   "opening": "an object bought cheaply at a market",
+   "telling": "an elderly relative telling the family on a stormy night",
+   "ghost": "a vengeful spirit of an old injustice",
+   "twist": "a quiet twist in the last line that changes everything before it",
+   "setting": "a boarding school",
+   "fear": "slow dread - nothing seen until late",
+   "shape": "object",
+   "details": [
+    "a heavy vulcanite school-rugby whistle with a swollen red pea that swells wetly when blown",
+    "the hollow, bouncing clatter of a wooden lacrosse ball rolling down an empty dormitory sta",
+    "the distinct, sour smell of damp flannel blazer cuffs mixed with dried green mango pickle",
+    "the old hill-school custom of carving a classmate's departure date backward into a peeled ",
+    "an everyday boarding-routine habit of stuffing blue chalk-stumps into the hollow brass hin"
+   ]
+  },
+  "style_pick": {
+   "sample": "style_sample_2.mp3",
+   "why": "first, person, story",
+   "also": null
+  },
+  "discovery_id": "202612060100-x",
+  "story_class": "fiction",
+  "true_sources": null,
+  "crossover": null,
+  "opening": "question",
+  "category": "sotti",
+  "question_post": null,
+  "title_b": "কার্শিয়াং বোর্ডিং স্কুলের সেই অপাথিব ঘণ্টাধ্বনি 🪔",
+  "theme": "A lone night-shift worker at a rural roadside tea stall in Bengal gets regular customers who vanish leaving cold ashes instead of coins.",
+  "format": "an elderly relative telling the family on a stormy night",
+  "part": 0,
+  "continues": false,
+  "series_id": null,
+  "title": "কুয়াশার বাঁশি ও অগ্রহায়ণের সেই অভিশপ্ত ঘণ্টা | Bone-Chilling Boarding School Horror",
+  "festival": null,
+  "summary": "জলপাইগুড়ির নির্জন চা-বাগানের বাংলোয় ঝোড়ো রাতে ফিরে এলো ৫৪ বছর আগের অভিশাপ! কার্শিয়াং সেন্ট জুডস বোর্ডিং স্কুলের ঘণ্টার ঘরে কোন নির্মম পাপ লুকিয়েছিলেন ত্রিদিববাবু? আর মরচে-ধরা চাবিটার রহস্যই বা কী? জানতে শুনে নিন হাড়-হিম করা এই হরর কাহিনী।",
+  "sequel_of": null,
+  "best_comment_id": null,
+  "special": "",
+  "viewer_story_id": null,
+  "classic_id": null,
+  "episode_summary": null,
+  "karna_origin": null,
+  "hidden": 4,
+  "mystery_answer": 0,
+  "facebook": "1520004536731209",
+  "youtube": "KEIdARXY0Os",
+  "fb_reel": "1011163465395007",
+  "fb_story": "983638787918640",
+  "fb_reel2": "1633657337916583",
+  "yt_short": "oJQsKWE_3Jw",
+  "thumb_src": "bot_repaired",
+  "timeline": {
+   "len": 1736,
+   "parts": [
+    [
+     20,
+     "⚡ ঝলক"
+    ],
+    [
+     33,
+     "শুরু"
+    ],
+    [
+     65,
+     "কুয়াশার বাঁশি ও অভিশাপ"
+    ],
+    [
+     215,
+     "ভলকানাইট পাথরের বাঁশি"
+    ],
+    [
+     296,
+     "কার্শিয়াংয়ের বোর্ডিং স্কুল"
+    ],
+    [
+     388,
+     "দরজার কব্জায় নীল চক"
+    ],
+    [
+     480,
+     "অনাথ নীরেন দে"
+    ],
+    [
+     555,
+     "হিমাঙ্কের নিচে হাওয়া"
+    ],
+    [
+     634,
+     "ল্যাক্রস বলের শব্দ"
+    ],
+    [
+     710,
+     "বিস্কুটের টিন চুরি"
+    ],
+    [
+     783,
+     "9"
+    ],
+    [
+     873,
+     "10"
+    ],
+    [
+     969,
+     "11"
+    ],
+    [
+     1050,
+     "12"
+    ],
+    [
+     1142,
+     "13"
+    ],
+    [
+     1231,
+     "14"
+    ],
+    [
+     1327,
+     "15"
+    ],
+    [
+     1408,
+     "16"
+    ],
+    [
+     1485,
+     "অভিশপ্ত সকাল"
+    ],
+    [
+     1558,
+     "উষ্ণ লালার স্পর্শ"
+    ]
+   ]
+  },
+  "hook_style": "voice",
+  "diary": "লোকবিশ্বাস অনুযায়ী, ব্রিটিশ আমলের নির্জন চা-বাগান এবং পুরোনো বাংলোর চারপাশের পরিবেশে মৃত সাহেবদের বা পরিচারকদের অতৃপ্ত আত্মা ও তাদের ব্যবহৃত ঘড়ির কাঁটা বা ঘণ্টার শব্দ আজও ফিরে আসে বলে প্রচলিত আছে।",
+  "district": "jalpaiguri",
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-06-14.mp4"
  }
 ]
