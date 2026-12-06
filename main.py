@@ -6476,15 +6476,18 @@ def make_scene_audio(lines, voices, lang, idx, sounds, mood, out_wav, ambience=N
             shutil.move(p, raw_g)
             ghost_fx(raw_g, p, spec[3] if isinstance(spec[3], str) else "male")
         try:                                          # (owner, 6 Dec 2026: "story teller gola vari hobe")
-            deep_ = float(env("NARR_DEEP") or 1.3)    # the storyteller a little deeper (semitones, voice kept natural)
-        except ValueError:
-            deep_ = 1.3
-        if (NARR_TEMPO[0] != 1.0 or deep_ > 0) and VOICE_CONTEXT[0] == "main" and \
+            deep_ = float(env("NARR_DEEP") or 0)      # (owner 6 Dec evening: the pitch drop sounded ROBOTIC) - off;
+        except ValueError:                            # the heavy voice now comes from a warm EQ + the direction only
+            deep_ = 0.0
+        warm_ = env("NARR_WARM") != "0"
+        if (NARR_TEMPO[0] != 1.0 or deep_ > 0 or warm_) and VOICE_CONTEXT[0] == "main" and \
                 str(ln.get("speaker", "narrator")).lower().startswith("narrat") and not ln.get("owner_voice_line"):
             tp_ = p.replace(".wav", "_tempo.wav")
             try:                                      # the reference presenter's pace + a heavier, deeper voice
-                af_ = (f"rubberband=tempo={NARR_TEMPO[0]:.3f}:pitch={2 ** (-deep_ / 12):.4f}:formant=preserved,"
-                       "bass=g=2.5:f=120" if deep_ > 0 else f"atempo={NARR_TEMPO[0]:.3f}")
+                eq_ = ",bass=g=3.5:f=115:w=0.8,equalizer=f=3400:t=q:w=1.4:g=-1.5" if warm_ else ""
+                af_ = (f"rubberband=tempo={NARR_TEMPO[0]:.3f}:pitch={2 ** (-deep_ / 12):.4f}:formant=preserved:"
+                       f"pitchq=quality:window=long:smoothing=on:transients=smooth:phase=laminar{eq_}" if deep_ > 0
+                       else f"atempo={NARR_TEMPO[0]:.3f}{eq_}")
                 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", p, "-af", af_, "-ar", str(SR), "-ac", "1", tp_],
                                check=True)
                 os.replace(tp_, p)
