@@ -235,3 +235,10 @@ Ground rules (details in the skill and `engine2/RIG_PIPELINE.md`):
   Cartoon voices: Google's voice day (13:30 -> 13:30 IST) holds the 7 PM, 7 AM and 1 PM videos (~36 requests); each
   video now keeps its FAIR SHARE (left / videos still to come) with fuller requests (VOICE_FAIR_SHARE=0 off) - the
   1 PM video used to stop with no voice left. The cartoon keeps ONE free TTS key (Google's rules).
+- Ghost voice + picture inspector (owner, 6 Dec 2026 evening): the ghost's voice ONLY from its reveal (story's
+  ghost_reveal / first laugh or jump scare; unknown = from 60% of the story, GHOST_FROM_START=1 = old) and with NO echo
+  (deeper + a dark under-voice + a thin cold breath; GHOST_ECHO=1 = the old echo chain) - echo made words unclear.
+  `picture_inspector` (main.py): Gemini looks at every new scene picture against the moment (people: number, gender,
+  age, clothes; place / time / objects; hands, fingers, arms, legs, feet; absurd things; words) - score < 6.5 with
+  faults -> made ONCE more with the faults named, the better kept; max PIC_RECHECK_MAX=12 remakes a video
+  (PIC_RECHECK=0 off).

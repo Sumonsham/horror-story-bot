@@ -4792,6 +4792,61 @@ def make_image(cast, action, place, names, path, seed):
     return False
 
 
+PIC_RECHECK = {"n": 0}
+
+
+def picture_inspector(cast, action, place, names, path, seed, scene_text=""):
+    """(owner, 6 Dec 2026: "chobi gulo ojuktik ... image recheck korar engine: character sothik, poribesh, haat paa")
+    Gemini LOOKS at every new scene picture against the story moment: the right people (number, man / woman / child,
+    age, clothes as described), the right place and time, hands / fingers / arms / legs / feet whole and natural, no
+    absurd thing. A clear fault -> the picture is made ONCE more with the faults named; the better of the two is
+    kept. At most PIC_RECHECK_MAX (12) remakes a video, so the free picture limit lasts. PIC_RECHECK=0 off."""
+    if MOCK or env("PIC_RECHECK") == "0" or not os.path.exists(path):
+        return
+    chosen = [c for c in (cast.find(n) for n in (names or [])) if c] if isinstance(names, list) else []
+    who = "; ".join(f"{c['name']} ({c['gender']}, {c['age']}): {c['look']}" for c in chosen) or \
+        ("nobody - an empty place" if isinstance(names, list) and not names else "the story's people")
+
+    def judge(p_):
+        js = _vision(
+            "You are the picture checker of a Bengali horror story video. The picture must show THIS story moment:\n"
+            f"MOMENT: {ascii_text(action)[:700]}\nWHO (exactly these): {who}\nPLACE: {ascii_text(place)[:200]}. "
+            f"{cast.setting[:200]}\nSTORY LINES: {ascii_text(scene_text)[:500]}\n"
+            "Check strictly: (1) the number of people and each one's gender, age and clothes match WHO; (2) the "
+            "place, time of day and objects match; (3) ANATOMY - every visible hand has five natural fingers, no extra "
+            "or missing arms / legs / feet, no merged or broken bodies, faces not distorted; (4) LOGIC - nothing absurd "
+            "(things floating for no reason, a person inside a wall, wrong era objects, modern things in an old "
+            "village); (5) no written words. Answer ONLY JSON: {\"score\": 0-10, \"faults\": [\"short fault\"], "
+            "\"fix\": \"one English sentence telling the painter what to change\"}", [p_])
+        if not isinstance(js, dict):
+            return None
+        try:
+            return float(js.get("score") or 0), [str(x)[:80] for x in js.get("faults") or []][:4], str(js.get("fix") or "")[:300]
+        except (TypeError, ValueError):
+            return None
+
+    j1 = judge(path)
+    if not j1 or j1[0] >= 6.5 or not j1[1]:
+        return
+    if PIC_RECHECK["n"] >= int(env("PIC_RECHECK_MAX") or 12) or CF_QUOTA_OUT:
+        log(f"    picture check: {j1[0]:.0f}/10 ({'; '.join(j1[1])[:120]}) - no remakes left")
+        return
+    PIC_RECHECK["n"] += 1
+    alt = path.replace(".jpg", "_re.jpg") if path.endswith(".jpg") else path + "_re.jpg"
+    act2 = (f"{action} CORRECT THESE MISTAKES OF THE LAST PICTURE: {'; '.join(j1[1])}. {j1[2]} Anatomically correct "
+            "hands with five fingers, whole arms and legs, feet on the ground.")
+    if not make_image(cast, act2[:1800], place, names, alt, seed + 104729):
+        return
+    j2 = judge(alt)
+    if j2 and j2[0] > j1[0]:
+        shutil.move(alt, path)
+        log(f"    picture check: {j1[0]:.0f}/10 ({'; '.join(j1[1])[:100]}) -> remade, {j2[0]:.0f}/10")
+    else:
+        log(f"    picture check: {j1[0]:.0f}/10 - the remake was not better, the first kept")
+        if os.path.exists(alt):
+            os.remove(alt)
+
+
 SOFT_WORDS = {
     "corpse": "still figure", "dead body": "figure lying still", "dead": "lifeless-looking", "blood": "red paint",
     "bloody": "stained", "kill": "chase", "killed": "gone", "murder": "mystery", "knife": "old key",
@@ -5682,6 +5737,24 @@ def ghost_fx(src, out_wav, kind, af="anull"):
     """A revealed ghost: the SAME natural voice (never robotic), only a little deeper and heavier, with the cold
     echo of an empty room. The formants are kept, so it still sounds like a real person."""
     k = GHOST_DEPTH.get(kind, 0.92)
+    if env("GHOST_ECHO") != "1":                 # (owner, 6 Dec 2026: "echo hobe na ... kotha clear bojha jachhe
+        low = 0.62 if kind == "male" else 0.7    # na") deeper + a dark voice under it + a thin cold breath - NO echo
+        fc = (f"[0:a]{af},asplit=3[a][b][c];"
+              f"[a]rubberband=pitch={k:.3f}:formant=preserved:pitchq=quality:window=long:smoothing=on,"
+              "bass=g=3:f=130[m];"
+              f"[b]rubberband=pitch={k * low:.3f}:pitchq=quality,lowpass=f=800,volume=0.28,adelay=12[l];"
+              f"[c]highpass=f=3600,tremolo=f=8:d=0.6,volume=0.10[h];"
+              "[m][l][h]amix=inputs=3:normalize=0,alimiter=limit=0.95,lowpass=f=11000[o]")
+        try:
+            run(["ffmpeg", "-y", "-i", src, "-filter_complex", fc, "-map", "[o]", "-ac", "1", "-ar", str(SR), out_wav])
+            return
+        except RuntimeError:
+            try:
+                run(["ffmpeg", "-y", "-i", src, "-af", f"{af},bass=g=3:f=130,lowpass=f=11000", "-ac", "1",
+                     "-ar", str(SR), out_wav])
+                return
+            except RuntimeError:
+                pass
     if env("GHOST_VOICE") != "soft":             # v91: frightening, but every word still clear
         # main: the same voice, deeper + a cold room; under it a second, much deeper voice (the thing inside her);
         # above it a thin breathy hiss that trembles; before each word a backwards breath
@@ -6167,8 +6240,8 @@ def mark_reveals(story):
                        for ln in s.get("lines") or []):
                     rev = i
                     break
-        if rev is None:
-            rev = 0
+        if rev is None:                               # (owner, 6 Dec 2026: "exact time e vut er moto gola, all time
+            rev = int(len(scenes) * 0.6) if env("GHOST_FROM_START") != "1" else 0   # noi") - unknown: late
         for i, s in enumerate(scenes):
             for ln in s.get("lines") or []:
                 if ascii_text(str(ln.get("speaker", ""))).lower() == key:
@@ -16125,6 +16198,12 @@ def main():
                 log(f"Picture {count} (scene {i + 1}, shot {g + 1}/{len(groups)}) [loaded from cache]")
             elif make_image(cast, action, s.get("place", ""), names, p, seed + count * 13):
                 last_ok = p
+                try:
+                    picture_inspector(cast, action, s.get("place", ""), names, p, seed + count * 13,
+                                      " ".join(str(l_.get("en") or l_.get("text", "")) for l_ in grp if isinstance(l_, dict))[:500]
+                                      if isinstance(grp, list) else "")
+                except Exception as e_:
+                    log("    picture check skipped:", str(e_)[:100])
             elif scene_shots:
                 p = scene_shots[-1]                      # reuse; the camera move makes it look different
             elif last_ok:
