@@ -80,3 +80,12 @@ def test_hanging_never_reaches_the_picture_prompt():
     s = TS.safe("a woman hanging from a rope, her dangling feet, a noose; ঝুলন্ত দেহ", "horror").lower()
     assert "hanging" not in s and "dangling" not in s and "noose" not in s and "ঝুলন্ত" not in s
     assert "noose" in TS.negative("horror").lower()
+
+
+def test_self_heal_finds_the_broken_extra():
+    import autopilot as A
+    t = ('Traceback (most recent call last):\n  File "/w/main.py", line 9, in main\n'
+         '  File "/w/tvtoon/depthpar.py", line 50, in apply\nValueError: x')
+    offs, _ = A.heal_plan(t)
+    assert offs == ["TVTOON_DEPTH"]
+    assert not (set(A.HEAL_SWITCHES) & A.NEVER_OFF)

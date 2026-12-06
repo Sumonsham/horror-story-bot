@@ -296,7 +296,10 @@ jobs:
           TVTOON_SHAPE_V2: ${{ vars.TVTOON_SHAPE_V2 }}
           TVTOON_REAL_PROP: ${{ vars.TVTOON_REAL_PROP }}
           TVTOON_CLEAR_EDGES: ${{ vars.TVTOON_CLEAR_EDGES }}
-        run: python main.py
+          HEAL_IN: ${{ github.event.inputs.heal }}   # self-heal second try: "1:SWITCH,SWITCH" = those extras off
+        run: |
+          case "$HEAL_IN" in 1:*) for k in $(echo "${HEAL_IN#1:}" | tr ',' ' '); do case "$k" in ""|*[!A-Z0-9_]*) ;; QC_GATE|MONETIZE_GATE|POLICY_OFFICER|CENSOR) ;; *) export "$k=0"; echo "self-heal: $k=0 for this second try";; esac; done;; esac
+          PYTHONUNBUFFERED=1 python main.py 2>&1 | tee run_log.txt; st=${PIPESTATUS[0]}; tail -c 4000 run_log.txt > run_log_tail.txt; exit $st
 
       - name: Keep finished character scenes for a re-run
         if: always()

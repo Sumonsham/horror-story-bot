@@ -211,3 +211,11 @@ Ground rules (details in the skill and `engine2/RIG_PIPELINE.md`):
   (NARR_DEEP=<semitones>, 0 off); (4) STORY_STRENGTH 10-13 (compact, line-to-line, thrill, characters speak their own
   words) + the editor may cut decoration (accepts >= 82% of the words); (5) the thumbnail always carries the town's
   name, big and gold: when the title names no place, the story's district goes in front ('জলপাইগুড়ির ...').
+- Daily web story + pro self-repair + Shorts (owner, 6 Dec 2026): (1) the 8 PM story is a reported West Bengal
+  account found on the web every day (Google search grounding: news, books, Wikipedia, documentary / news videos -
+  facts only, our own characters; DAILY_WEB_STORY=0 off) unless that day's 2 PM story already was one; labelled
+  'লোকমুখে প্রচলিত', never 'সত্য ঘটনা'. (2) `autopilot.heal_plan`: the second try switches OFF only the optional extra
+  that broke (the traceback's own files, then Gemini reading the error + the log tail `run_log_tail.txt` against
+  `HEAL_SWITCHES`; never QC_GATE / MONETIZE_GATE / POLICY_OFFICER / CENSOR); dispatched as heal="1:SWITCH,..." and
+  the workflow exports SWITCH=0 for that run (both repos). (3) The Short / trailer opens on the story's ghost with the
+  hook line big at the top (`_ghost_hook_card`, also the ghost at the end; SHORT_GHOST_HOOK=0 off).

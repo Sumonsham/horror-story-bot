@@ -84,6 +84,71 @@ TEST_MODES = {"voice_demo", "pilot", "anim_test", "story_test", "art_test", "ful
               "hybrid_test", "rig_test", "pose_art", "engine_audit", "asset_qa", "render_test", "test", "demo"}
 
 
+# (owner, 6 Dec 2026: "bot self repair er jonno pro level er intelligence") the second try does not simply repeat the
+# failed run: the part that broke is found (the traceback's own files + Gemini reading the error against this list)
+# and ONLY that optional extra is switched off for the second try - the story, the voices and the posting stay.
+# Safety checks (the QC gate, the monetisation gate, the policy officer) are NEVER switched off.
+HEAL_SWITCHES = {
+    "OWNER_INTRO": ("owner_intro", "the owner's intro video at the start"),
+    "INTRO_HOOK": ("hook_start", "the 10-second hook before the intro"),
+    "OWNER_INTRO_MUSIC": ("music_bed", "soft music under the owner's intro"),
+    "OWNER_CLONE": ("owner_clone", "the owner's tone colour on the opening / goodbye lines"),
+    "THUMB_STORY": ("thumb_story", "story-aware thumbnail blueprint"),
+    "THUMB_DIRECTOR": ("thumb_director", "the thumbnail art director's designs"),
+    "THUMB_PLACE_BIG": ("place_word", "the big gold town name on the thumbnail"),
+    "TVTOON_DEPTH": ("depthpar", "2.5D depth parallax of the painted sets"),
+    "TVTOON_AMBIENT": ("ambient", "birds / pond rings / butterflies"),
+    "TVTOON_SHADE3D": ("shade3d", "rounded lit characters"),
+    "TVTOON_LIVE_BG": ("livebg", "swaying leaves / rippling water"),
+    "TVTOON_AI_DIRECTOR": ("director_ai", "the AI scene director"),
+    "TVTOON_INSPECT": ("inspect_ai", "Gemini watching the finished cartoon parts"),
+    "TVTOON_FLIGHT": ("flight", "flying scenes"),
+    "C25D_DEPTH": ("depth25d", "the horror 2.5D depth map"),
+    "VOICE_DIRECTOR": ("voice_director", "the voice director's remakes"),
+    "CREW": ("studio_crew", "the script crew passes"),
+    "HOUSE": ("studio_house", "the production house departments"),
+    "BRAIN": ("brain", "the long memory"),
+    "COMPOSER": ("composer", "our own raga tunes"),
+    "STORYBOARD": ("storyboard", "the storyboard to Telegram"),
+    "CREDITS": ("credits", "the 5-second credits clip"),
+    "TEASER_STRIKING": ("growth", "Reels opening on the most striking frame"),
+    "TTS_DROP_RETRY": ("TTS_DROP_RETRY", "recording a voice batch once more instead of cutting"),
+}
+NEVER_OFF = {"QC_GATE", "MONETIZE_GATE", "POLICY_OFFICER", "CENSOR"}
+
+
+def heal_plan(trace, log_tail=""):
+    """-> (switches to turn off for the second try, Bengali note). Files in the traceback first, then Gemini."""
+    out = []
+    frames = re.findall(r'File "([^"]+)", line \d+, in (\w+)', trace or "")
+    for path, fn in reversed(frames[-8:]):                 # the deepest of OUR frames that names an extra
+        low = (path + " " + fn).lower()
+        if "site-packages" in low or "/usr/lib" in low:
+            continue
+        for sw, (needle, _what) in HEAL_SWITCHES.items():
+            if needle.lower() in low and sw not in out:
+                out.append(sw)
+        if out:
+            break
+    note = ""
+    if os.environ.get("GEMINI_API_KEY") and (trace or log_tail):
+        menu = "\n".join(f"{k}: {v[1]}" for k, v in HEAL_SWITCHES.items())
+        j = ask("You are a senior engineer repairing an automatic video bot. It failed; below is the end of the error "
+                "and of its log. These OPTIONAL extras can be switched off for ONE second try (the story, the voices, "
+                "the video and the posting always stay):\n" + menu + "\nChoose the extras (0-3) whose failure most "
+                "likely caused this stop - only when the error really points to them; choose none for a passing "
+                "problem (network, busy server, quota). Answer ONLY JSON: {\"off\": [\"NAME\"], \"bn\": \"one simple "
+                "Bengali sentence (Bengali script) for the owner: what broke and what the second try does\"}\nERROR:\n"
+                + (trace or "")[-2500:] + "\nLOG:\n" + (log_tail or "")[-2000:])
+        if isinstance(j, dict):
+            for sw in j.get("off") or []:
+                sw = str(sw).strip().upper()
+                if sw in HEAL_SWITCHES and sw not in NEVER_OFF and sw not in out:
+                    out.append(sw)
+            note = str(j.get("bn") or "").strip()[:300]
+    return out[:3], note
+
+
 def heal(here="."):
     """the failure step: explain, and start the run once more when that is safe. Writes fail_reason.txt."""
     reason = ""
@@ -108,7 +173,7 @@ def heal(here="."):
     why_not = None
     if _off("SELF_HEAL"):
         why_not = "নিজে-মেরামত বন্ধ (SELF_HEAL=0)"
-    elif os.environ.get("INPUT_HEAL") == "1":
+    elif str(os.environ.get("INPUT_HEAL") or "").startswith("1"):
         why_not = "এটা ইতিমধ্যেই দ্বিতীয় চেষ্টা ছিল - আর চালানো হলো না"
     elif posted:
         why_not = "এই run-এ ভিডিও আগেই পোস্ট হয়ে গিয়েছিল - দুবার পোস্ট এড়াতে আবার চালানো হলো না"
@@ -128,7 +193,16 @@ def heal(here="."):
             inputs = {}
         if mode:
             inputs["mode"] = mode
-        inputs["heal"] = "1"
+        log_tail = ""
+        try:
+            log_tail = open(os.path.join(here, "run_log_tail.txt"), encoding="utf-8").read()[-3000:]
+        except Exception:
+            pass
+        try:
+            offs, note_ = heal_plan(trace, log_tail)
+        except Exception:
+            offs, note_ = [], ""
+        inputs["heal"] = "1" + (":" + ",".join(offs) if offs else "")
         ok = False
         if repo and tok and wf:
             try:
@@ -138,7 +212,9 @@ def heal(here="."):
                 ok = r.status_code in (200, 204)
             except Exception:
                 ok = False
-        action = ("🔧 নিজে-মেরামত: একই run আরেকবার শুরু করা হলো (একবারই) - ঠিক হলে ভিডিও নিজে থেকেই যাবে।" if ok else
+        fix_ = ((" যে অংশটা ভেঙেছিল সেটা এবার বাদ: " + ", ".join(HEAL_SWITCHES[o][1] for o in offs) + "।")
+                if offs else "") + ((" " + note_) if note_ else "")
+        action = ("🔧 নিজে-মেরামত: একই run আরেকবার শুরু করা হলো (একবারই) - ঠিক হলে ভিডিও নিজে থেকেই যাবে।" + fix_ if ok else
                   "🔧 আবার চালানো শুরু করা গেল না (GitHub অনুমতি) - পরের নির্ধারিত run চেষ্টা করবে।")
     else:
         action = "🔧 " + why_not

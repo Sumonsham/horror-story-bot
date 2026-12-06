@@ -9400,12 +9400,17 @@ def true_web_story(history, lang):
         avoid = [u.get("title_en", "") for u in used if u.get("d") == d][-12:]
         prompt = (f"Search the web (Google) for a REAL, documented ghost incident or haunted place in {dn} district, "
                   "West Bengal, India - any town or village of the district. It must be reported in newspapers, books, "
-                  "local history or well-known local accounts (NOT a film, a web series, a novel or a made-up internet "
-                  "story)." + (f" Not these (already used): {avoid}." if avoid else "") + " Pick ONE. Reply with ONLY "
+                  "Wikipedia, local history, documentary or news videos on YouTube, or well-known local accounts (NOT a "
+                  "film, a web series, a novel, another channel's invented story or a made-up internet story). Gather "
+                  "EVERYTHING the sources report about it - the place and its history, when it began, what people saw "
+                  "and heard, the local belief behind it, how the place is today - and set it in order (owner, 6 Dec "
+                  "2026: 'puro bar kore sajiye')." + (f" Not these (already used): {avoid}." if avoid else "") +
+                  " Pick ONE. Reply with ONLY "
                   "a JSON object: {\"found\": true, \"place\": \"town / village, district\", \"era\": \"when it "
                   "happened or was reported\", \"title_en\": \"short name of the account\", \"what_is_reported\": "
-                  "\"8-12 sentences in English: exactly what the sources say happened / what people report (no real "
-                  "private person's name)\"} - or {\"found\": false} if nothing reliable exists.")
+                  "\"10-16 sentences in English, in time order: exactly what the sources say - the place's history, what "
+                  "happened, what people report, the local belief (no real private person's name)\"} - or "
+                  "{\"found\": false} if nothing reliable exists.")
         for model in gemini_models(key)[:3]:
             if model in TEXT_DAY_OUT:
                 continue
@@ -9536,7 +9541,16 @@ def discover_topic(history, lang, cat, slot_hour, report_only=False):
         log("  AUTO_DISCOVER failed - the story is chosen the old way:", str(e)[:150])
         _tg_text(f"⚠️ বিষয়-সন্ধান এবার কাজ করেনি ({str(e)[:80]}) - আগের নিয়মে গল্প হবে। কোনো খোঁজ হয়েছে বলে দাবি করা হচ্ছে না।")
         return None
-    if out and out.get("class") == "fiction" and prefer != "trend" and env("TRUE_WEB") != "0" and not users:
+    # (owner, 6 Dec 2026: "sara din e ekta golpo online theke bar kore") ONE story every day is a reported West Bengal
+    # account found on the web - the 8 PM story, unless today's 2 PM story already was one
+    daily_web_ = (env("DAILY_WEB_STORY") != "0" and slot_hour == EVENING and not users and not report_only
+                  and out and out.get("class") not in ("true", "inspired")
+                  and not any(str(h.get("date", ""))[:10] == dt.datetime.now(extras.IST).date().isoformat()
+                              and h.get("story_class") in ("true", "inspired") for h in (history or [])[-4:]
+                              if isinstance(h, dict)))
+    if daily_web_:
+        log("  today's web story: a reported West Bengal account is searched (Google, Wikipedia, news, YouTube reports)")
+    if out and (out.get("class") == "fiction" or daily_web_) and prefer != "trend" and env("TRUE_WEB") != "0" and not users:
         try:                                         # the old district-by-district true-story search, as before
             tw_ = true_web_story(history, lang)
         except Exception as e:
@@ -10235,7 +10249,7 @@ def choose_and_write(slot_hour, history):
                                        if lang == "bn" else "\n\n📰 A fictional story inspired by this account:\n") + src_)
         else:
             story["description"] = (str(story.get("description") or "").rstrip()
-                                    + ("\n\n📰 যে সত্যি ঘটনার উপর এই গল্প (চরিত্রগুলো কাল্পনিক) - সূত্র:\n" if lang == "bn" else
+                                    + ("\n\n📰 যে লোকমুখে প্রচলিত ঘটনার উপর এই গল্প (চরিত্রগুলো কাল্পনিক) - সূত্র:\n" if lang == "bn" else
                                        "\n\n📰 Based on these real accounts (the characters are invented):\n") + src_)
     if "khata_clue" in KHATA_HOLD and isinstance(story, dict) and not from_saved_:   # v95: the hidden clue goes with the story
         story["khata_clue"] = KHATA_HOLD["khata_clue"]
@@ -17322,6 +17336,45 @@ def _card(path, lines, sizes, colors, bg=None):
     return path
 
 
+def _ghost_hook_card(path, ghost_img, hook, title=""):
+    """(owner, 6 Dec 2026: "Shorts e voyonkor vut er image obossoi + hook line lekha") the story's ghost big and clear,
+    the hook line written large at the top, the title small under it - the Short's first frame"""
+    from PIL import ImageEnhance
+    VW, VH = 720, 1280
+    if ghost_img and os.path.exists(ghost_img):
+        img = Image.open(ghost_img).convert("RGB")
+        sc_ = max(VW / img.width, VH / img.height)
+        img = img.resize((int(img.width * sc_) + 1, int(img.height * sc_) + 1))
+        img = img.crop(((img.width - VW) // 2, (img.height - VH) // 2, (img.width - VW) // 2 + VW,
+                        (img.height - VH) // 2 + VH))
+        img = ImageEnhance.Contrast(ImageEnhance.Brightness(img).enhance(0.92)).enhance(1.12)
+    else:
+        img = Image.new("RGB", (VW, VH), (0, 0, 0))
+    shade = Image.new("L", (VW, VH), 0)                  # a dark band behind the words (the face stays clear)
+    ds = ImageDraw.Draw(shade)
+    for y in range(int(VH * 0.30)):
+        ds.line([(0, y), (VW, y)], fill=int(190 * (1 - y / (VH * 0.30)) ** 0.8))
+    img = Image.composite(Image.new("RGB", (VW, VH), (0, 0, 0)), img, shade)
+    d = ImageDraw.Draw(img)
+    y = 46
+    for text_, size_, col_ in ((hook, 78, (255, 215, 0)), (title, 38, (255, 255, 255))):
+        if not text_:
+            continue
+        rows, f, sz = extras._fit_text(d, extras.no_tofu(text_), FONT, VW - 70, size_, lines_max=3)
+        for r in rows:
+            tw = d.textlength(r, font=f)
+            d.text(((VW - tw) / 2, y), r, font=f, fill=col_, stroke_width=max(3, sz // 12), stroke_fill=(0, 0, 0))
+            y += int(sz * 1.3)
+        y += 14
+    img.save(path, quality=93)
+    return path
+
+
+def short_hook_words(story, title):
+    return (str(story.get("thumbnail_text") or "").strip() or str(story.get("tagline") or "").strip()
+            or reel_words(story, title))
+
+
 def _still_clip(img, sound, dur, out, zoom=False):
     VW, VH = 720, 1280
     wav = out + ".wav"
@@ -17602,6 +17655,12 @@ def make_trailer(video, story, title, lang, L, out, slot_hour, special):
         picks = [first] + [c for c in picks if c is not first]
     else:
         first = picks[0]
+    gface0 = os.path.join(WORK, "ghost_face.jpg")
+    gimg0 = gface0 if os.path.exists(gface0) else os.path.join(WORK, "thumb_base.jpg")
+    if env("SHORT_GHOST_HOOK") != "0":                 # (6 Dec 2026) frame 1 = the ghost + the hook line
+        parts.append(_still_clip(_ghost_hook_card(os.path.join(WORK, "tr_gh0.jpg"), gimg0,
+                                                  short_hook_words(story, title), re.sub(r"\s*\|.*$", "", title).strip()),
+                                 hit, 1.3, nxt("ghosthook")))
     parts.append(_video_clip(video, first[0] - 0.15, first[1] + 0.4, nxt("open"), first[3]))
     if hook:
         parts.append(_still_clip(_card(os.path.join(WORK, "tr_c1.jpg"), [hook], [64], [(255, 255, 255)]),
@@ -17639,7 +17698,8 @@ def make_trailer(video, story, title, lang, L, out, slot_hour, special):
     if scream is not None:
         sc = np.concatenate([sc, np.zeros(max(0, len(scream) - len(sc)))])
         sc[:len(scream)] += scream
-    parts.append(_still_clip(ghost_img, sc, 2.4, nxt("ghost"), zoom=True))
+    parts.append(_still_clip(_ghost_hook_card(os.path.join(WORK, "tr_gh1.jpg"), ghost_img, short_hook_words(story, title))
+                             if env("SHORT_GHOST_HOOK") != "0" else ghost_img, sc, 2.4, nxt("ghost"), zoom=True))
     show = SHOW_NAME[lang].get(slot_hour, SHOW_NAME[lang][EVENING])
     if special == "karna" or special in NEW_SERIES:
         show = series_label(special, L)
@@ -17713,6 +17773,23 @@ def grow(video, story, title, lang, L, tags, results, history, page):
             extras.make_teaser(video, st, en, teaser, FONT, reel_words(story, title), link_place(L), WORK,
                                tagline=re.sub(r"\s*\|.*$", "", title).strip(), colors=((255, 230, 0), (200, 0, 20)))
             log(f"Teaser ready ({en - st:.0f} s, from {st:.0f} s)")
+            if env("SHORT_GHOST_HOOK") != "0":       # (6 Dec 2026) the ghost + the hook line first, here too
+                try:
+                    gf0_ = os.path.join(WORK, "ghost_face.jpg")
+                    card_ = _ghost_hook_card(os.path.join(WORK, "tz_gh.jpg"), gf0_ if os.path.exists(gf0_) else
+                                             os.path.join(WORK, "thumb_base.jpg"), short_hook_words(story, title),
+                                             re.sub(r"\s*\|.*$", "", title).strip())
+                    c0_ = _still_clip(card_, None, 1.3, os.path.join(WORK, "tz_gh.mp4"))
+                    t2_ = os.path.join(WORK, "teaser_gh.mp4")
+                    run(["ffmpeg", "-y", "-i", c0_, "-i", teaser, "-filter_complex",
+                         "[0:v]scale=720:1280,setsar=1,fps=30[a];[1:v]scale=720:1280,setsar=1,fps=30[b];"
+                         "[0:a]aresample=44100,aformat=channel_layouts=stereo[x];"
+                         "[1:a]aresample=44100,aformat=channel_layouts=stereo[y];[a][x][b][y]concat=n=2:v=1:a=1[v][o]",
+                         "-map", "[v]", "-map", "[o]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "22",
+                         "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", t2_])
+                    os.replace(t2_, teaser)
+                except Exception as e_:
+                    log("  ghost + hook frame skipped:", str(e_)[:120])
     except Exception as e:
         log("  teaser skipped:", str(e)[:200])
         teaser = None
