@@ -13427,6 +13427,14 @@ def thumb_inbox():
     return got
 
 
+def has_user_thumb(slot):
+    """(6 Dec 2026) is a picture of yours waiting for this video? - only LOOKS (user_thumb_for marks it used: the
+    thumbnail loop's question used up your wide picture before it could be put on the video)"""
+    idx = _ut_index()
+    return any(it.get("slot") == slot and not it.get("used")
+               and os.path.exists(os.path.join(USER_THUMBS, str(it.get("file")))) for it in idx["items"])
+
+
 def user_thumb_for(slot, orient=None):
     """your newest picture for this video (or None); orient 'l' = wide (16:9), 'p' = tall (9:16)"""
     idx = _ut_index()
@@ -16377,7 +16385,7 @@ def main():
             import thumb_story as TS
             import thumb_director as TD
             bp_ = (story.get("_thumb_bits") or {}).get("_bp") or TS.blueprint(story, title, "horror", log)
-            yours_ = bool(SLOT and (user_thumb_for(SLOT, "l") or user_thumb_for(SLOT, "p")))
+            yours_ = bool(SLOT and has_user_thumb(SLOT))
             trep_ = TS.run(_thumb_picture, lambda: extras.title_poster(thumb_base, tw, thumb, tkind, small=small,
                                                                      fallback_font=FONT, design=dsg),
                            thumb_base, thumb, tw, bp_, "horror", WORK, log=log, tries=1 if yours_ else None)
@@ -16860,6 +16868,15 @@ def main():
                 src_ = first_ok if (rnd and os.path.exists(str(first_ok))) else thumb_base
                 _E.Brightness(_I.open(src_).convert("RGB").filter(_F.GaussianBlur(5 if rnd == 0 else 9))).enhance(
                     0.75).save(soft)
+            if STATE.get("thumb_src") == "user" and not STATE.get("_told_thumb"):
+                STATE["_told_thumb"] = True           # (6 Dec 2026) he must know why his picture is not on it
+                try:
+                    extras.telegram("⚠️ আপনার পাঠানো থাম্বনেইলটা YouTube-এর বিজ্ঞাপন-নিয়মের পরীক্ষায় আটকেছে "
+                                    "(যেমন ঝুলন্ত পা / ফাঁসির মতো দৃশ্য, রক্ত বা ভয়ংকর ক্ষত)। ভিডিওর আয় যাতে না "
+                                    "আটকায়, তাই বট নিজের নিরাপদ ছবি দিল। পরের বার ভূতের মুখ, চোখ বা কুয়াশায় দাঁড়ানো "
+                                    "ছায়ামূর্তি দিন - সেগুলো নিরাপদ।")
+                except Exception:
+                    pass
             STATE["thumb_src"] = "bot_repaired"
             d2 = TD.design("horror", SLOT, hours=(NOON, EVENING), shift=2 + rnd)
             extras.title_poster(soft, tw, thumb, tkind, small=small, fallback_font=FONT, design=d2)
