@@ -10142,6 +10142,20 @@ def choose_and_write(slot_hour, history):
                 log("  story shape: " + b_[b_.find(":") + 1:][:160])
         except Exception as e:
             log("  story variety skipped:", str(e)[:100])
+        try:                                         # (owner, 6 Dec 2026, strict) the craft school's skills
+            import craft_school as CS
+            cpath_ = os.path.join(ASSETS, "craft_skills.json")
+            if CS.on() and env("GEMINI_API_KEY") and not MOCK:      # (once a day; nothing when already done)
+                CS.learn_today(cpath_, env("GEMINI_API_KEY"), gemini_models(env("GEMINI_API_KEY"))[:3], log=log)
+            cr_ = CS.rule(cpath_, SLOT or f"{dt.datetime.now(extras.IST).date().isoformat()}@{slot_hour}")
+            if cr_:
+                extra_rules += cr_
+                log("  craft school: this story is built with - " + "; ".join(
+                    ln_.split("] ", 1)[-1].split(":", 1)[0] for ln_ in cr_.splitlines() if ln_.startswith("* [")))
+                if not MOCK and not DRY_RUN:
+                    push_now([cpath_], "craft school: skills used")
+        except Exception as e:
+            log("  craft school skipped:", str(e)[:100])
     if not saved and special != "classic" and part <= 1:
         outline = plan_story(lang, theme, extra_rules, fmt, parts=total)
         if outline:
@@ -14042,6 +14056,15 @@ def daily_monitor(history):
             bl = brain.daily(history, "horror", "bn", ASSETS, key_, extras.helper_models(key_) if key_ else [], "Bengali horror story (audio drama)", log=log)
             if bl:
                 lines += ["", bl]
+            try:                                     # (owner, 6 Dec 2026) the craft school: 2 sources a day
+                import craft_school as CS
+                cl_ = CS.learn_today(os.path.join(ASSETS, "craft_skills.json"), key_,
+                                     gemini_models(key_)[:3] if key_ else [], log=log)
+                if cl_:
+                    lines += ["", cl_]
+                    push_now([os.path.join(ASSETS, "craft_skills.json")], "craft school: new skills")
+            except Exception as e:
+                log("  craft school skipped:", str(e)[:120])
             wl = brain.weekly_links(history, ASSETS, extras.yt_stats if env("YT_REFRESH_TOKEN") else None, log=log)
             if wl:
                 lines += [""] + wl

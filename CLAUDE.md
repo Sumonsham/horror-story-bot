@@ -219,3 +219,10 @@ Ground rules (details in the skill and `engine2/RIG_PIPELINE.md`):
   `HEAL_SWITCHES`; never QC_GATE / MONETIZE_GATE / POLICY_OFFICER / CENSOR); dispatched as heal="1:SWITCH,..." and
   the workflow exports SWITCH=0 for that run (both repos). (3) The Short / trailer opens on the story's ghost with the
   hook line big at the top (`_ghost_hook_card`, also the ghost at the end; SHORT_GHOST_HOOK=0 off).
+- Craft school (owner, 6 Dec 2026, a STRICT rule: "sob golpo ek rokom ... prottek din ... sikhbe, skill save korbe,
+  sei vabei golpo banabe"): `craft_school.py` - once a day (daily monitor, or at story time) TWO sources in rotation
+  (a classic writer's story via Google, Google craft articles, a Wikipedia narrative-technique article, how the
+  best Bengali audio narrations are told) -> Gemini distils 2-4 SKILLS each (kind: plot / structure / opening /
+  suspense / twist / dialogue / atmosphere / delivery / ending; HOW only, never a plot, name or sentence) ->
+  saved for good in `assets/craft_skills.json`. Every story gets its own 5 skills (least used, never the last 6
+  stories' ones) as "TODAY'S CRAFT - A STRICT RULE" in the writer's brief; `uses` remembers which. CRAFT_SCHOOL=0 off.
