@@ -79,7 +79,37 @@ KIDS_YT = ["how the most-watched Indian children's cartoons on YouTube tell thei
            "how Bengali children's audio stories (galpo) are narrated - the storyteller's warmth and pace"]
 
 
-def _lists(kind):
+# THE CINEMA SCHOOL (owner, 6 Dec 2026: "cinematic skill add korun") - the same school for the PICTURE: how great
+# films and animations are shot, lit, coloured, framed and cut. Saved in assets/cinema_skills.json; every video
+# gets its own 4 picture skills, which go into every scene picture's prompt (horror) / every painted set (cartoon).
+CINEMA_KINDS = ["camera", "lighting", "colour", "composition", "editing", "sound"]
+CINEMA_GROUPS = [("camera",), ("lighting",), ("colour", "composition"), ("editing", "sound")]
+CINEMA_MAKERS = ["Satyajit Ray and Subrata Mitra (bounce light, Pather Panchali, Jalsaghar)", "Ritwik Ghatak",
+                 "Alfred Hitchcock", "Stanley Kubrick (The Shining)", "Val Lewton's RKO horror (Cat People)",
+                 "Mario Bava (Black Sabbath colour lighting)", "Hideo Nakata (Ringu)", "Guillermo del Toro",
+                 "Roger Deakins", "Tarun Majumdar's village films", "Mike Flanagan (The Haunting of Hill House)",
+                 "Ari Aster (Hereditary)", "James Wan (The Conjuring)", "Bengali film Bhooter Bhabishyat",
+                 "Studio Ghibli (Hayao Miyazaki)", "Cartoon Saloon (Song of the Sea, Wolfwalkers)",
+                 "Pixar's colour scripts", "Gopal Bhar Bengali animated series"]
+CINEMA_WIKI = ["Cinematography", "Low-key lighting", "Chiaroscuro", "Dutch angle", "Rule of thirds", "Match cut",
+               "Montage (filmmaking)", "Shot reverse shot", "Long take", "Depth of field", "Color grading",
+               "Film noir", "German Expressionism", "Three-point lighting", "Close-up", "Establishing shot",
+               "Point-of-view shot", "Dolly zoom", "Golden hour (photography)", "Blue hour", "Silhouette",
+               "J-horror", "Leading lines", "Negative space", "Jump scare", "Foley (filmmaking)", "Colour script"]
+CINEMA_GOOGLE = ["how horror films use light and shadow to frighten - cinematography techniques",
+                 "how to frame a frightening shot - composition, negative space, what is hidden",
+                 "colour grading for horror and mystery - palettes that create dread",
+                 "how editing rhythm builds suspense in horror - when to cut, when to hold",
+                 "how great animated films are lit and coloured - colour scripts, mood lighting",
+                 "how sound design and silence make a scene frightening",
+                 "camera movement in horror: slow push-in, static wide, handheld - when each works"]
+CINEMA_YT = ["how the most cinematic horror short films on YouTube are shot - techniques",
+             "how popular animated story channels make their videos look cinematic - camera and colour"]
+
+
+def _lists(kind, school="story"):
+    if school == "cinema":
+        return CINEMA_MAKERS, CINEMA_WIKI, CINEMA_GOOGLE, CINEMA_YT
     if kind == "cartoon":
         return KIDS_WRITERS, KIDS_WIKI, KIDS_GOOGLE, KIDS_YT
     return WRITERS, WIKI_TOPICS, GOOGLE_ASKS, YT_ASKS
@@ -96,6 +126,29 @@ Answer ONLY JSON: {{"skills": [{{"kind": "one of {kinds}", "name": "short name (
 editor can see it was applied"}}], "source_title": "the source's name"}}
 SOURCE ({src}):
 {text}"""
+
+
+CINEMA_PROMPT = """You are a master teacher of CINEMATOGRAPHY for {what}. Study the source below and teach the
+picture craft it shows or explains. Extract 2 to 4 SKILLS - concrete, reusable techniques for making a NEW scene
+look cinematic: camera (distance, lens, height, movement), lighting (sources, direction, contrast, motivated light),
+colour (palette, grading, colour contrast), composition (framing, negative space, depth layers, leading lines),
+editing (rhythm, cuts, holds), sound (silence, off-screen sound). STRICT: our own words; never a film's story or
+names - only HOW it is done. Each skill must be different from these we already know: {known}.
+Answer ONLY JSON: {{"skills": [{{"kind": "one of {kinds}", "name": "short name (3-6 English words)",
+"how": "ENGLISH, 1-2 sentences an image painter or editor can apply directly", "check": "ENGLISH, one sentence: how to
+see it was applied"}}], "source_title": "the source's name"}}
+SOURCE ({src}):
+{text}"""
+
+
+def cinema_rule(path, slot_key):
+    """the picture skills of THIS video, as one short direction for every picture prompt ('' while the book is empty)"""
+    if os.environ.get("CINEMA_SCHOOL") == "0":
+        return ""
+    sk = pick(path, slot_key, groups=CINEMA_GROUPS)
+    if not sk:
+        return ""
+    return " CINEMATOGRAPHY: " + " ".join(f"{s['name']} - {s['how']}" for s in sk)[:600]
 
 
 def on():
@@ -171,10 +224,10 @@ def _wiki(topic):
     return None
 
 
-def _source(kind, d, rnd, key, models, log, bot="horror"):
+def _source(kind, d, rnd, key, models, log, bot="horror", school="story"):
     """-> (title, text, url) of today's source of this kind"""
     seen = set(d.get("studied") or [])
-    writers, wiki_topics, google_asks, yt_asks = _lists(bot)
+    writers, wiki_topics, google_asks, yt_asks = _lists(bot, school)
     what_ = "children's story" if bot == "cartoon" else "ghost / horror / mystery story"
     if kind == "wikipedia":
         for t in rnd.sample(wiki_topics, len(wiki_topics)):
@@ -188,9 +241,14 @@ def _source(kind, d, rnd, key, models, log, bot="horror"):
     if kind == "writer":
         pool = [w for w in writers if "writer:" + w not in seen] or writers
         w = rnd.choice(pool)
-        q = (f"Find one celebrated {what_} by {w}. Using the web, describe in detail HOW it is built: its opening, how "
-             "the tension (or the fun) grows scene by scene, the clues / tries, the turn, the ending, the narrator's "
-             "voice and pacing, what makes it work. 300-500 words.")
+        if school == "cinema":
+            q = (f"Using the web, describe in detail HOW {w} shoots, lights, colours, frames and cuts scenes - concrete "
+                 "techniques (lens / distance, camera height and movement, light sources and their direction, "
+                 "palette, composition, editing rhythm, sound). 300-500 words.")
+        else:
+            q = (f"Find one celebrated {what_} by {w}. Using the web, describe in detail HOW it is built: its opening, "
+                 "how the tension (or the fun) grows scene by scene, the clues / tries, the turn, the ending, the "
+                 "narrator's voice and pacing, what makes it work. 300-500 words.")
         d.setdefault("studied", []).append("writer:" + w)
     elif kind == "youtube":
         q = rnd.choice(yt_asks) + ". Use the web. 300-500 words, concrete techniques."
@@ -225,7 +283,7 @@ def credit_from_history(d, history):
 
 
 def learn_today(path, key, models, what="Bengali horror audio stories", log=print, force=False, bot="horror",
-                history=None):
+                history=None, school="story"):
     """once a day: two sources -> new skills saved. -> a Bengali line for the owner (or None)"""
     if not on() or not key or os.environ.get("MOCK") == "1":
         return None
@@ -245,7 +303,7 @@ def learn_today(path, key, models, what="Bengali horror audio stories", log=prin
     new_n, titles = 0, []
     for kind in kinds_today:
         try:
-            src = _source(kind, d, rnd, key, models, log, bot)
+            src = _source(kind, d, rnd, key, models, log, bot, school)
         except Exception as e:
             log(f"  craft school ({kind}) skipped:", str(e)[:100])
             src = None
@@ -253,13 +311,15 @@ def learn_today(path, key, models, what="Bengali horror audio stories", log=prin
             continue
         title, text, url = src
         names = ", ".join(s["name"] for s in d["skills"][-60:]) or "(none yet)"
-        ans = _ask([{"text": LEARN_PROMPT.format(what=what, known=names, kinds=", ".join(KINDS), src=kind,
+        kinds_ = CINEMA_KINDS if school == "cinema" else KINDS
+        prompt_ = CINEMA_PROMPT if school == "cinema" else LEARN_PROMPT
+        ans = _ask([{"text": prompt_.format(what=what, known=names, kinds=", ".join(kinds_), src=kind,
                                                  text=text[:9000])}], key, models, log)
         for sk in (ans or {}).get("skills") or []:
             name = str(sk.get("name", "")).strip()[:60]
             how = str(sk.get("how", "")).strip()[:500]
             kd = str(sk.get("kind", "")).strip().lower()
-            if not name or not how or kd not in KINDS:
+            if not name or not how or kd not in kinds_:
                 continue
             sid = _sid(name)
             if sid in known:
@@ -278,11 +338,14 @@ def learn_today(path, key, models, what="Bengali horror audio stories", log=prin
           "youtube": "জনপ্রিয় অডিও-গল্পের বলার ধরন"}
     if not titles:
         return None
+    if school == "cinema":
+        return (f"🎬 সিনেমার স্কুল: আজ {' ও '.join(bn[t] for t in titles)} থেকে ক্যামেরা-আলো-রঙের {new_n}টা নতুন "
+                f"কৌশল শিখল (মোট {len(d['skills'])}টা) - প্রতিটা ভিডিওর ছবি আলাদা সিনেমার কৌশলে।")
     return (f"📚 গল্পের স্কুল: আজ {' ও '.join(bn[t] for t in titles)} পড়ে {new_n}টা নতুন কৌশল শিখল "
             f"(মোট {len(d['skills'])}টা কৌশল সংরক্ষিত) - প্রতিটা গল্প আলাদা কৌশলে বানানো হবে।")
 
 
-def pick(path, slot_key, n_recent=6):
+def pick(path, slot_key, n_recent=6, groups=None):
     """the skills for ONE story: one per part of the craft, least used first, never last stories' combination"""
     d = load(path)
     if not d["skills"]:
@@ -293,7 +356,7 @@ def pick(path, slot_key, n_recent=6):
     recent = {i for k in list(d["uses"])[-n_recent:] for i in d["uses"][k]}
     rnd = random.Random(slot_key)
     out = []
-    for group in SLOTS_OF_STORY:
+    for group in groups or SLOTS_OF_STORY:
         cands = [s for s in d["skills"] if s["kind"] in group and s["id"] not in recent and s not in out] or \
                 [s for s in d["skills"] if s["kind"] in group and s not in out]
         if not cands:

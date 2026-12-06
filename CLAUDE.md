@@ -247,3 +247,9 @@ Ground rules (details in the skill and `engine2/RIG_PIPELINE.md`):
   reported account keeps its content exactly (TRUE_WEB_RULE "THE CONTENT IS FIXED"); `fact_keeper` reads the
   finished story against `STATE["web_report"]` and mends only contradicting lines (FACT_KEEPER=0 off); craft skills
   and the cartoon's web seed change only HOW a story is told, never what it is about.
+- Cinema school (owner, 6 Dec 2026: "cinematic skill"): `craft_school.py` school="cinema" - once a day 2 sources
+  (film-makers / animators' techniques via Google, Wikipedia film-craft articles, craft articles, YouTube channels)
+  -> picture SKILLS (camera / lighting / colour / composition / editing / sound) in `assets/cinema_skills.json`;
+  every video gets its own 4 (`cinema_rule`): horror -> `CINEMA_NOTE` in every picture prompt (`set_cinema`, the
+  prebuilt shots too - which now also get the `picture_inspector`); cartoon -> every painted set's prompt (kept bright
+  for children). CINEMA_SCHOOL=0 off.

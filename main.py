@@ -4618,7 +4618,7 @@ class Cast:
         who = (f"Characters in the picture (ONLY these, each exactly as described): {self.describe(chosen)} "
                if chosen else "No people in this picture, only the place and the objects described. ")
         p = (f"{ascii_text(action)}. {who}"
-             f"Location: {ascii_text(place)}. {self.setting}. Style: {active_art_style()}.")
+             f"Location: {ascii_text(place)}. {self.setting}. Style: {active_art_style()}.{CINEMA_NOTE[0]}")
         if use_ref and chosen:
             p = ("Use image 0 ONLY for how the characters look (same faces, hair, body, clothes). Do NOT copy their "
                  "poses or positions from image 0. Draw this NEW scene with a full background, each character in the "
@@ -4626,6 +4626,7 @@ class Cast:
         return p
 
 
+CINEMA_NOTE = [""]             # (6 Dec 2026) this video's cinema-school skills, added to every picture prompt
 CF_QUOTA_OUT = False
 PIC_W, PIC_H = 1024, 576        # 16:9; scaled up to 1280x720 for the video
 
@@ -7527,6 +7528,27 @@ def _plan_cinematic_shots(story, budget=None):
     return planned
 
 
+def set_cinema(slot_key):
+    """(owner, 6 Dec 2026: "cinematic skill") the cinema school: learns once a day (2 sources) and gives THIS video its
+    own 4 picture skills (camera / lighting / colour-composition / editing-sound) for every picture prompt"""
+    try:
+        import craft_school as CS
+        path_ = os.path.join(ASSETS, "cinema_skills.json")
+        key_ = env("GEMINI_API_KEY")
+        if key_ and not MOCK and env("CINEMA_SCHOOL") != "0":
+            line_ = CS.learn_today(path_, key_, gemini_models(key_)[:3], what="Bengali horror story videos",
+                                   log=log, school="cinema")
+            if line_:
+                extras.telegram(line_)
+        CINEMA_NOTE[0] = CS.cinema_rule(path_, slot_key)
+        if CINEMA_NOTE[0]:
+            log("  cinema school: this video is shot with -" + CINEMA_NOTE[0][17:220])
+            if not MOCK and not DRY_RUN:
+                push_now([path_], "cinema school: skills used")
+    except Exception as e:
+        log("  cinema school skipped:", str(e)[:120])
+
+
 def _cinematic_shots_missing(plan, slot_key):
     """Check whether all planned cinematic shots already exist in assets/cinematic_shots/<slot_key>/."""
     if not isinstance(plan, dict) or not isinstance(plan.get("story"), dict):
@@ -7561,6 +7583,7 @@ def _build_plan_cinematic_shots(plan, slot_key, max_new=68):
         log(f"  making cast reference sheet for {slot_key} ...")
         ok_cast = make_cast_sheet(cast, cast_p, seed)
         log(f"  cast reference sheet {'ready' if ok_cast else 'skipped (using text descriptions)'}")
+    set_cinema(slot_key)
     planned = _plan_cinematic_shots(story)
     made, hits, failed = 0, 0, 0
     for idx_p, item in enumerate(planned):
@@ -7576,6 +7599,10 @@ def _build_plan_cinematic_shots(plan, slot_key, max_new=68):
         log(f"  cinematic shot {idx_p + 1}/{len(planned)} ({item['fname']}) ...")
         if make_image(cast, item["action"], item["place"], item["names"], out_p, seed + idx_p * 13):
             made += 1
+            try:                                      # (6 Dec 2026) the prebuilt pictures are checked too
+                picture_inspector(cast, item["action"], item["place"], item["names"], out_p, seed + idx_p * 13)
+            except Exception as e_:
+                log("    picture check skipped:", str(e_)[:100])
             if made % 12 == 0:
                 try:
                     push_now([CINEMATIC_SHOTS_DIR], f"cinematic 2D shots checkpoint ({slot_key}: {made} new)")
@@ -16155,6 +16182,7 @@ def main():
             if not make_cast_sheet(cast, os.path.join(WORK, "cast.jpg"), seed):
                 log("  no cast picture - using text descriptions only")
 
+    set_cinema(SLOT or dt.datetime.now(extras.IST).strftime("%Y-%m-%d@%H"))
     # Rich cinematic shot-by-shot budget (CF account 1 + CF account 2 + Agnes AI backup)
     budget = int(env("MAX_IMAGES") or (64 if LONG_MIN > 16 else 48))
     scene_lines = [[ln for ln in (s.get("lines") or []) if str(ln.get("text", "")).strip()] for s in scenes]
