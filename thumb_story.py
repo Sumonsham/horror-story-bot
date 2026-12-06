@@ -88,7 +88,18 @@ GORE = [
     (r"\b(dangling|floating|swaying|suspended) (legs?|feet|body|bodies)\b", "a pale figure standing in the fog"),
     (r"\b(suicid\w*|self[- ]harm\w*|kill(?:ed|s|ing)? (?:him|her|them)sel(?:f|ves))\b", "a sorrowful memory"),
     (r"ফাঁসি|গলায় দড়ি|ঝুলন্ত|ঝুলছে|ঝুলে|আত্মহত্যা", "কুয়াশায় দাঁড়িয়ে"),
+    # (6 Dec 2026: the owner's 'Monihara' picture with a rotting skeleton-woman was replaced by the gate)
+    (r"\b(decompos\w*|rott(?:ing|en)|putrid|decay(?:ing|ed)?|maggots?|worms? crawling)\b", "pale and ancient"),
+    (r"\b(skeleton[- ]like|skeletal|bony|half[- ]skeleton|exposed bones?|bare skull)\b", "gaunt"),
+    (r"\b(skeletons?|skulls?)\b", "a shadowy figure"),
+    (r"পচা|গলিত|কঙ্কাল", "ফ্যাকাশে"),
 ]
+# what the OWNER's own picture tool is asked to keep (ChatGPT / Gemini prompt in the night list)
+OWNER_SAFE = (" ADVERTISER-SAFE (YouTube's rules - the video's income depends on it): eerie and frightening through "
+              "light, fog, shadow and faces only - NO blood, NO wounds, NO rotting or decomposing flesh, NO skeletons or "
+              "bones, NO hanging person, NO rope round a neck, NO dangling or floating legs or feet (every figure stands "
+              "on the ground or is seen from the waist up), NO dead body, NO weapon pointed at anyone. A ghost is shown as "
+              "a pale face, glowing eyes or a misty silhouette.")
 # a picture that is ALWAYS within the rules (the monetisation gate's last remake): the place, mist, a light - no body
 SAFE_HORROR = ("the story's place at night in thick mist, an old lantern glowing, a pair of faint pale glowing eyes far "
                "away in the dark, nobody's body shown, eerie but calm, cinematic horror illustration")

@@ -321,7 +321,16 @@ def owner_prompt(d, bits, title, tall=False):
     """what you paste into ChatGPT / Gemini: the same design + the TITLE written on the picture"""
     p = image_prompt(d, bits, tall).replace(" No text, no letters, no words, no watermark, no logo.", "")
     p = re.sub(r"NO text, NO letters, NO random writing, |NO text, NO letters, ", "", p)
-    return (p + " " + title_clause(d, title, tall))[:2400]
+    safe_ = ""
+    try:                                              # (owner, 6 Dec 2026: "prompt ta sei vabei pathate hobe") his
+        import thumb_story as TS                      # picture must pass the monetisation gate as it is
+        kind_ = "cartoon" if str(d.get("bot", "")).startswith("cart") else "horror"
+        p = TS.safe(p, kind_)
+        safe_ = TS.OWNER_SAFE if kind_ == "horror" else (" CHILD-SAFE (YouTube's rules for children): bright and "
+                                                          "friendly, nothing scary, violent or dangerous.")
+    except Exception:
+        pass
+    return (p + safe_ + " " + title_clause(d, title, tall))[:2600]
 
 
 def title_clause(d, title, tall=False):
