@@ -2088,7 +2088,10 @@ end is thin or abrupt), and correct,
 natural {L['name']} ({'pure Kolkata cholit Bengali, correct spelling' if lang == 'bn' else 'natural correct Hindi'}).
 Then REWRITE every weak line and scene to make it a 10. {rule}{chapter_note}
 Keep EXACTLY the same JSON structure and ALL keys (every scene, line, sfx, image, people, ghost_reveal, guess,
-next_story...), the same characters with the same names and looks, and about the same length (no more than 10% longer - our videos have a fixed length).
+next_story...), the same characters with the same names and looks, and about the same length (no more than 10% longer - our videos have a fixed length). COMPACT (owner, 6 Dec 2026): cut or
+shorten every line that is only decoration (lists of smells, food, furniture, side memories that never matter
+again) and use the room for the story's own events and fear; every line must connect to the line before it; the
+narrator never quotes a character - a character's words are that character's own line.
 Add one key "editor_scores": {{"fear": n, "twist": n, "logic": n, "flow": n, "structure": n, "names": n, "belief": n, "dialogue": n, "language": n}} with the
 scores of YOUR improved version. Return ONLY the complete improved JSON.
 
@@ -2116,7 +2119,7 @@ STORY JSON:
             sc = new.get("scenes") or []
             words = sum(len(str(ln.get("text", "")).split()) for s in sc for ln in s.get("lines", []) or [])
             if (new.get("title") and len(sc) >= max(6, int(len(story["scenes"]) * 0.8)) and
-                    all(s.get("lines") for s in sc) and words >= words0 * 0.9):
+                    all(s.get("lines") for s in sc) and words >= words0 * 0.82):
                 for k, v in story.items():               # anything the editor dropped stays as it was
                     new.setdefault(k, v)
                 log(f"  editor improved the story ({words0} -> {words} words), scores: {new.get('editor_scores')}")
@@ -2132,17 +2135,48 @@ TEXT_DAY_OUT = set()          # writing models whose free DAILY limit is used up
 _post = requests.post
 
 
+KEY_DAY_OUT = set()           # (key tail, model): that key's free DAILY limit for that model is used up
+
+
+def _ktag(k):
+    return str(k or "")[-6:]
+
+
 def _post_watch(url, *a, **k):
-    """Every Gemini writing request: a model that answers 'daily limit reached' is skipped for the rest of the
-    run - no more wasted requests (each refused one also counts) and no long waits on it."""
-    r = _post(url, *a, **k)
+    """Every Gemini writing request: (owner, 6 Dec 2026: "2 to gemini key bosano ache alternet change er jonno") when
+    one key's free limit for a model is used up, the SAME request goes to the owner's other key at once - the story
+    keeps the strong model instead of falling to a weaker one. A model is skipped for the rest of the run only when
+    EVERY key has used it up (each refused request also counts, so no more wasted requests on it)."""
+    text_call = ":generateContent" in str(url) and "tts" not in str(url)
+    hdr = k.get("headers") if isinstance(k.get("headers"), dict) else None
+    if not (text_call and hdr and hdr.get("x-goog-api-key")):
+        return _post(url, *a, **k)
+    mdl = str(url).split("/models/")[1].split(":")[0]
+    keys = _gem_text_keys()
+    first = hdr["x-goog-api-key"]
+    order = [first] + [x for x in keys if x != first]
+    fresh = [x for x in order if (_ktag(x), mdl) not in KEY_DAY_OUT] or [first]
+    r = None
+    for i, key in enumerate(fresh[:4]):
+        kk = dict(k)
+        kk["headers"] = dict(hdr, **{"x-goog-api-key": key})
+        r = _post(url, *a, **kk)
+        if r.status_code != 429:
+            if i:
+                log(f"  {mdl}: the other Gemini key wrote it")
+            return r
+        try:
+            daily = bool(re.search(r"PerDay|per_day|daily", r.text, re.I))
+        except Exception:
+            daily = False
+        if daily:
+            KEY_DAY_OUT.add((_ktag(key), mdl))
+        if i + 1 < len(fresh[:4]):
+            log(f"  {mdl}: {'today' if daily else 'this minute'}'s limit on key {i + 1} - the other key is asked")
     try:
-        if r.status_code == 429 and ":generateContent" in str(url) and "tts" not in str(url):
-            if re.search(r"PerDay|per_day|daily", r.text, re.I):
-                mdl = str(url).split("/models/")[1].split(":")[0]
-                if mdl not in TEXT_DAY_OUT:
-                    TEXT_DAY_OUT.add(mdl)
-                    log(f"  {mdl}: today's free limit is used up - the next model writes")
+        if all((_ktag(x), mdl) in KEY_DAY_OUT for x in keys) and mdl not in TEXT_DAY_OUT:
+            TEXT_DAY_OUT.add(mdl)
+            log(f"  {mdl}: today's free limit is used up on every key - the next model writes")
     except Exception:
         pass
     return r
@@ -4193,6 +4227,16 @@ STORY STRENGTH (the owner's rule, 23 Nov 2026 - read it before writing a single 
 9. The plot holds together from the first line to the last: every event follows from the one before, the same
    person keeps the same name, the same place stays the same place, nothing that happened is forgotten or
    contradicted, and the ending answers the question of the beginning.
+10. COMPACT, NO PADDING (owner, 6 Dec 2026: "plotting compact, ohetuk barano jabe na"): every line must move the
+   plot, plant / pay off a clue, or raise the fear. No decorative lists of smells, food, furniture or memories that
+   never matter again - every object or detail that is named comes back and MATTERS later. When the story is told,
+   it ends: length comes only from more story EVENTS, never from more description or talk about the same thing.
+11. EVERY LINE CONNECTS TO THE LINE BEFORE IT ("pritita line er sathe mil"): a question is answered, a sound is
+   reacted to, a discovery is followed - never a line that ignores what was just said or happened.
+12. THRILL: every scene ends on a small hook (a sound, a question, a discovery) that pulls into the next scene; the
+   dread grows through restraint; at least two moments where the listener holds his breath; a real, fair twist.
+13. WHO SPEAKS: every word a person says aloud is THAT person's own line in their own voice - the narrator never
+   quotes a character ('সে বলল, "..."'); write it as the character's line instead.
 """
 
 def make_story(lang, theme, history, fmt=None, part=0, prev=None, extra_rules="", total=2, length=None, min_w=None,
@@ -6431,15 +6475,26 @@ def make_scene_audio(lines, voices, lang, idx, sounds, mood, out_wav, ambience=N
             raw_g = p.replace(".wav", "_g.wav")
             shutil.move(p, raw_g)
             ghost_fx(raw_g, p, spec[3] if isinstance(spec[3], str) else "male")
-        if NARR_TEMPO[0] != 1.0 and VOICE_CONTEXT[0] == "main" and \
-                str(ln.get("speaker", "narrator")).lower().startswith("narrat"):
-            try:                                      # the reference presenter's pace (pitch unchanged)
-                tp_ = p.replace(".wav", "_tempo.wav")
-                subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", p, "-af", f"atempo={NARR_TEMPO[0]:.3f}",
-                                "-ar", str(SR), "-ac", "1", tp_], check=True)
+        try:                                          # (owner, 6 Dec 2026: "story teller gola vari hobe")
+            deep_ = float(env("NARR_DEEP") or 1.3)    # the storyteller a little deeper (semitones, voice kept natural)
+        except ValueError:
+            deep_ = 1.3
+        if (NARR_TEMPO[0] != 1.0 or deep_ > 0) and VOICE_CONTEXT[0] == "main" and \
+                str(ln.get("speaker", "narrator")).lower().startswith("narrat") and not ln.get("owner_voice_line"):
+            tp_ = p.replace(".wav", "_tempo.wav")
+            try:                                      # the reference presenter's pace + a heavier, deeper voice
+                af_ = (f"rubberband=tempo={NARR_TEMPO[0]:.3f}:pitch={2 ** (-deep_ / 12):.4f}:formant=preserved,"
+                       "bass=g=2.5:f=120" if deep_ > 0 else f"atempo={NARR_TEMPO[0]:.3f}")
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", p, "-af", af_, "-ar", str(SR), "-ac", "1", tp_],
+                               check=True)
                 os.replace(tp_, p)
             except Exception as e_:
-                log("    narrator speed not changed:", str(e_)[:80])
+                try:
+                    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", p, "-af", f"atempo={NARR_TEMPO[0]:.3f}",
+                                    "-ar", str(SR), "-ac", "1", tp_], check=True)
+                    os.replace(tp_, p)
+                except Exception:
+                    log("    narrator speed not changed:", str(e_)[:80])
         if ln.get("owner_voice_line"):                # (2 Dec 2026) the opening / the goodbye in YOUR voice
             try:
                 owner_voice_line(p)
@@ -16113,6 +16168,21 @@ def main():
     # YouTube's advice (8 Nov 2026): 2-4 BIG words that ADD to the title (a question, a warning) - not the title again
     dsg = story.get("_thumb_design")                 # (4 Dec 2026) the art director's design: the story's TITLE on it
     tw = own if (env("THUMB_WORDS") == "title" or dsg) else extras.thumb_words(story, title)
+    if lang == "bn" and env("THUMB_PLACE_BIG") != "0":  # (owner, 6 Dec 2026) the TOWN's name is always on the
+        try:                                         # thumbnail, big and gold - when the title names no place, the
+            import thumb_story as TS                 # story's own town / district goes in front ('জলপাইগুড়ির ...')
+            if not TS.place_word(tw, story):
+                dk_ = STATE.get("district") or story_district(story)
+                pl_ = DISTRICT[dk_][1] if dk_ in DISTRICT else ""
+                if not pl_ and "কুয়াশাপুর" in json.dumps(story, ensure_ascii=False):
+                    pl_ = "কুয়াশাপুর"
+                if pl_:
+                    gen_ = pl_ + ("র" if re.search(r"[\u09be-\u09cc\u0985-\u0994]$", pl_) else "ের")
+                    tw = f"{gen_} {tw}"
+                    TS.PLACE_HINT[TS._norm(tw)] = gen_
+                    log(f"  thumbnail: the town's name '{gen_}' put in front of the title (big, gold)")
+        except Exception as e_:
+            log("  thumbnail place name skipped:", str(e_)[:100])
     if THUMB_LOOP_:                                  # (5 Dec 2026) story-aware: picture -> exact title -> quality
         try:                                         # check -> a better picture if needed (at most 3 pictures)
             import thumb_story as TS

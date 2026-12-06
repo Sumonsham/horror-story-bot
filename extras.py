@@ -3564,6 +3564,15 @@ def tts_gemini_batch(items, lang_label, sr=44100, minutes=45, max_requests=None)
                 log(f"    alignment failed ({str(ex)[:80]}) - cut by the length of the words")
                 plan = _cut_plan(allv, rate, plains, lang, use_ref=False)
             how = "reading" if "no machine reading" not in plan["info"] and env("TTS_ALIGN") != "0" else "length"
+            dropped = sum(max(0.0, float(de) - float(ds)) for ds, de in plan["drop"])
+            if plan["drop"] and dropped > max(2.5, 0.25 * expect) and can_retry and env("TTS_DROP_RETRY") != "0":
+                # (owner, 6 Dec 2026: "kotha ketey jachhe ... vul vabe line kata jabe na") a big piece would be cut
+                # out - the words may be the story's own: the lines are recorded once more instead of cut
+                retried.add(gid)
+                TTS_SPARE[0] -= 1
+                groups.insert(gi + 1, g)
+                log(f"  voices: {dropped:.0f} s would have been cut out of this recording - recorded once more instead")
+                continue
             if plan["drop"]:
                 log(f"  voices: speech that is not in the story left out - {plan['info'][:260]}")
             ends = [int(c * rate) for c in plan["cuts"]] + [len(allv)]

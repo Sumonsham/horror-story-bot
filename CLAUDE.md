@@ -203,3 +203,11 @@ Ground rules (details in the skill and `engine2/RIG_PIPELINE.md`):
   colour instead of black (TVTOON_SOFT_LINE=0 off) and the place's light wraps a few pixels round each character's
   edge (TVTOON_LIGHT_WRAP=0 off). The owner stopped the PC studio for good ("ami r pc chalabo na"): everything runs on
   GitHub; `studio_pc/` in the cartoon repo is unused.
+- Story + voice fixes (owner, 6 Dec 2026: "kotha ketey jachhe ... 2 to gemini key alternet ... golpo compact ... story
+  teller gola vari ... sohorer name highlight"): (1) `_post_watch` - a writing request refused for the DAY on one key
+  goes at once to the other key(s) (`KEY_DAY_OUT` per key+model); a model is skipped only when every key has used
+  it; (2) extras voice batches: a cut that would drop > max(2.5 s, 25%) of a recording is recorded once more instead
+  (TTS_DROP_RETRY=0 off); (3) the storyteller ~1.3 semitones deeper with formants kept + a little bass
+  (NARR_DEEP=<semitones>, 0 off); (4) STORY_STRENGTH 10-13 (compact, line-to-line, thrill, characters speak their own
+  words) + the editor may cut decoration (accepts >= 82% of the words); (5) the thumbnail always carries the town's
+  name, big and gold: when the title names no place, the story's district goes in front ('জলপাইগুড়ির ...').
