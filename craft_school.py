@@ -59,6 +59,32 @@ YT_ASKS = ["how the most popular Bengali horror audio story channels narrate - s
            "what makes horror story narration on YouTube keep viewers watching - retention techniques",
            "how famous horror podcasts structure an episode - cold open, build, reveal"]
 
+# the cartoon bot (Little Lumi: Bengali children's cartoons) studies children's storytellers instead
+KIDS_WRITERS = ["Upendrakishore Ray Chowdhury (Tuntunir Boi)", "Sukumar Ray (Abol Tabol, Ha-Ja-Ba-Ra-La)",
+                "Dakshinaranjan Mitra Majumdar (Thakurmar Jhuli)", "the Gopal Bhar folk tales of Bengal",
+                "the Panchatantra", "the Jataka tales", "Aesop's fables", "Hans Christian Andersen", "the Brothers Grimm",
+                "Rudyard Kipling (Just So Stories, The Jungle Book)", "Lewis Carroll", "Jnanadanandini Devi",
+                "Abanindranath Tagore (Kheerer Putul, Buro Angla)", "Rabindranath Tagore (children's stories)"]
+KIDS_WIKI = ["Fable", "Trickster", "Rule of three (writing)", "Running gag", "Slapstick", "Moral", "Hero's journey",
+             "Fairy tale", "Cumulative tale", "Folk tale", "Animal tale", "Picture book", "Comic timing", "Catchphrase",
+             "Panchatantra", "Jataka tales", "Gopal Bhar", "Thakurmar Jhuli", "Children's literature"]
+KIDS_GOOGLE = ["how to write a funny children's story that kids want to hear again - craft advice",
+               "how great children's cartoons structure an 8 minute episode - setup, tries, payoff",
+               "how to teach a value in a children's story without preaching - show don't tell",
+               "how to write dialogue and catchphrases children love",
+               "how trickster tales (Gopal Bhar, Birbal, Tenali Raman) build the clever twist",
+               "how to make each children's episode feel different - story shapes"]
+KIDS_YT = ["how the most-watched Indian children's cartoons on YouTube tell their stories - pacing, humour, voices",
+           "what keeps children watching a cartoon episode on YouTube - retention techniques for kids' content",
+           "how Bengali children's audio stories (galpo) are narrated - the storyteller's warmth and pace"]
+
+
+def _lists(kind):
+    if kind == "cartoon":
+        return KIDS_WRITERS, KIDS_WIKI, KIDS_GOOGLE, KIDS_YT
+    return WRITERS, WIKI_TOPICS, GOOGLE_ASKS, YT_ASKS
+
+
 LEARN_PROMPT = """You are a master teacher of story CRAFT for {what}. Study the source below and teach the craft
 it shows or explains. Extract 2 to 4 SKILLS - concrete, reusable techniques a writer can apply to a NEW, different
 story: how the plot is built, how the opening hooks, how suspense grows, how the twist / ending works, how dialogue
@@ -145,11 +171,13 @@ def _wiki(topic):
     return None
 
 
-def _source(kind, d, rnd, key, models, log):
+def _source(kind, d, rnd, key, models, log, bot="horror"):
     """-> (title, text, url) of today's source of this kind"""
     seen = set(d.get("studied") or [])
+    writers, wiki_topics, google_asks, yt_asks = _lists(bot)
+    what_ = "children's story" if bot == "cartoon" else "ghost / horror / mystery story"
     if kind == "wikipedia":
-        for t in rnd.sample(WIKI_TOPICS, len(WIKI_TOPICS)):
+        for t in rnd.sample(wiki_topics, len(wiki_topics)):
             if "wiki:" + t in seen:
                 continue
             got = _wiki(t)
@@ -158,25 +186,55 @@ def _source(kind, d, rnd, key, models, log):
                 return got
         return None
     if kind == "writer":
-        pool = [w for w in WRITERS if "writer:" + w not in seen] or WRITERS
+        pool = [w for w in writers if "writer:" + w not in seen] or writers
         w = rnd.choice(pool)
-        q = (f"Find one celebrated ghost / horror / mystery story by {w}. Using the web, describe in detail HOW it is "
-             "built: its opening, how the dread grows scene by scene, the clues, the turn, the ending, the narrator's "
-             "voice and pacing, what makes it frightening. 300-500 words.")
+        q = (f"Find one celebrated {what_} by {w}. Using the web, describe in detail HOW it is built: its opening, how "
+             "the tension (or the fun) grows scene by scene, the clues / tries, the turn, the ending, the narrator's "
+             "voice and pacing, what makes it work. 300-500 words.")
         d.setdefault("studied", []).append("writer:" + w)
     elif kind == "youtube":
-        q = rnd.choice(YT_ASKS) + ". Use the web. 300-500 words, concrete techniques."
+        q = rnd.choice(yt_asks) + ". Use the web. 300-500 words, concrete techniques."
     else:
-        q = rnd.choice(GOOGLE_ASKS) + ". Use the web (writers' craft articles, teachers, interviews). 300-500 words."
+        q = rnd.choice(google_asks) + ". Use the web (writers' craft articles, teachers, interviews). 300-500 words."
     txt = _ask([{"text": q}], key, models, log, search=True)
     return (q[:90], txt, "") if txt and len(txt) > 300 else None
 
 
-def learn_today(path, key, models, what="Bengali horror audio stories", log=print, force=False):
+def credit_from_history(d, history):
+    """our own numbers: a measured story far above the usual views lifts its skills, far below lowers them"""
+    rows = [(h.get("slot"), int((h.get("stats") or {}).get("views") or 0) + int((h.get("stats") or {}).get("fb_views") or 0))
+            for h in (history or [])[-60:] if isinstance(h, dict) and (h.get("stats") or {}).get("checked") and h.get("slot")]
+    if len(rows) < 6:
+        return 0
+    med = sorted(v for _s, v in rows)[len(rows) // 2] or 1
+    done = set(d.get("credited") or [])
+    n = 0
+    for slot, v in rows:
+        if slot in done or slot not in d["uses"]:
+            continue
+        good = v >= med * 1.25
+        weak = v <= med * 0.7
+        if good or weak:
+            for sk in d["skills"]:
+                if sk["id"] in d["uses"][slot]:
+                    sk["score"] = round(float(sk.get("score") or 0) + (1.0 if good else -0.4), 2)
+            n += 1
+        done.add(slot)
+    d["credited"] = sorted(done)[-200:]
+    return n
+
+
+def learn_today(path, key, models, what="Bengali horror audio stories", log=print, force=False, bot="horror",
+                history=None):
     """once a day: two sources -> new skills saved. -> a Bengali line for the owner (or None)"""
     if not on() or not key or os.environ.get("MOCK") == "1":
         return None
     d = load(path)
+    try:
+        if history and credit_from_history(d, history):
+            log("  craft school: the skills of our best / weakest stories were re-weighed by their views")
+    except Exception:
+        pass
     today = _today().isoformat()
     if today in d["days"] and not force:
         return None
@@ -187,7 +245,7 @@ def learn_today(path, key, models, what="Bengali horror audio stories", log=prin
     new_n, titles = 0, []
     for kind in kinds_today:
         try:
-            src = _source(kind, d, rnd, key, models, log)
+            src = _source(kind, d, rnd, key, models, log, bot)
         except Exception as e:
             log(f"  craft school ({kind}) skipped:", str(e)[:100])
             src = None
@@ -273,3 +331,47 @@ def credit(path, slot_key, good):
         if s["id"] in ids:
             s["score"] = round(float(s.get("score") or 0) + (1.0 if good else -0.4), 2)
     save(path, d)
+
+
+SEED_ASK = {
+    "cartoon": ("Search the web (Google, Wikipedia, books, folklore collections, children's story sites) for ONE "
+                "traditional Bengali folk tale, Gopal Bhar anecdote, Thakurmar Jhuli tale, Panchatantra / Jataka fable "
+                "or local legend of Bengal that is good for children (public-domain folklore). Not these (already "
+                "used): {avoid}. Gather everything the sources tell about it and set it in order. Reply ONLY JSON: "
+                "{{\"found\": true, \"title_en\": \"its name\", \"origin\": \"where it comes from\", \"summary\": "
+                "\"10-14 sentences in English, in order\", \"value\": \"what it teaches\", \"sources\": [\"url\"]}}"),
+}
+
+
+def web_seed(path, bot, key, models, slot_key, log=print):
+    """(owner, 6 Dec 2026: "sara din e ekta golpo online theke") ONE story a day grows from a real folk tale found on
+    the web - its idea only, retold as our own episode. -> the writer's rule ('' when nothing / already today)"""
+    if os.environ.get("DAILY_WEB_STORY") == "0" or bot not in SEED_ASK or not key or os.environ.get("MOCK") == "1":
+        return ""
+    d = load(path)
+    seeds = d.setdefault("seeds", {})
+    day = str(slot_key).split("@")[0]
+    if day in seeds and seeds[day].get("slot") != slot_key:
+        return ""
+    if day in seeds:
+        sd = seeds[day]
+    else:
+        avoid = [v.get("title_en", "") for v in list(seeds.values())[-40:]]
+        txt = _ask([{"text": SEED_ASK[bot].format(avoid=avoid or "none")}], key, models, log, search=True)
+        try:
+            m_ = re.search(r"\{.*\}", txt or "", re.S)
+            sd = json.loads(m_.group(0)) if m_ else None
+        except Exception:
+            sd = None
+        if not isinstance(sd, dict) or not sd.get("found") or not sd.get("summary"):
+            return ""
+        sd = {k: sd.get(k) for k in ("title_en", "origin", "summary", "value", "sources")}
+        sd["slot"] = slot_key
+        seeds[day] = sd
+        d["seeds"] = dict(list(seeds.items())[-60:])
+        save(path, d)
+        log(f"  today's web story seed: {sd.get('title_en')} ({sd.get('origin')})")
+    return ("\nTODAY'S STORY SEED FROM THE WEB (owner's rule: one story a day grows from a real folk tale found "
+            f"online): '{sd.get('title_en')}' ({sd.get('origin')}). What the sources tell: {sd.get('summary')} "
+            f"It teaches: {sd.get('value')}. Retell its central idea as OUR OWN episode with our own characters, "
+            "our own scenes and words - faithful to its spirit and its lesson, never copied sentences.\n")

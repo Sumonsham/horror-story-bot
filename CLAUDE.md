@@ -226,3 +226,10 @@ Ground rules (details in the skill and `engine2/RIG_PIPELINE.md`):
   suspense / twist / dialogue / atmosphere / delivery / ending; HOW only, never a plot, name or sentence) ->
   saved for good in `assets/craft_skills.json`. Every story gets its own 5 skills (least used, never the last 6
   stories' ones) as "TODAY'S CRAFT - A STRICT RULE" in the writer's brief; `uses` remembers which. CRAFT_SCHOOL=0 off.
+  Cartoon too (6 Dec 2026): `craft_school.py` is the same file in both repos (bot="cartoon" studies children's
+  storytellers: Upendrakishore, Sukumar Ray, Thakurmar Jhuli, Gopal Bhar, Panchatantra, Jataka, Aesop...); the 7 PM
+  cartoon grows from a real Bengal folk tale found on the web (`web_seed`, DAILY_WEB_STORY=0 off); cartoon
+  STORY_STRENGTH 9-11. Skills of stories far above / below the usual views are re-weighed (`credit_from_history`).
+  Cartoon voices: Google's voice day (13:30 -> 13:30 IST) holds the 7 PM, 7 AM and 1 PM videos (~36 requests); each
+  video now keeps its FAIR SHARE (left / videos still to come) with fuller requests (VOICE_FAIR_SHARE=0 off) - the
+  1 PM video used to stop with no voice left. The cartoon keeps ONE free TTS key (Google's rules).

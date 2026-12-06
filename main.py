@@ -10146,7 +10146,7 @@ def choose_and_write(slot_hour, history):
             import craft_school as CS
             cpath_ = os.path.join(ASSETS, "craft_skills.json")
             if CS.on() and env("GEMINI_API_KEY") and not MOCK:      # (once a day; nothing when already done)
-                CS.learn_today(cpath_, env("GEMINI_API_KEY"), gemini_models(env("GEMINI_API_KEY"))[:3], log=log)
+                CS.learn_today(cpath_, env("GEMINI_API_KEY"), gemini_models(env("GEMINI_API_KEY"))[:3], log=log, history=history)
             cr_ = CS.rule(cpath_, SLOT or f"{dt.datetime.now(extras.IST).date().isoformat()}@{slot_hour}")
             if cr_:
                 extra_rules += cr_
@@ -14059,7 +14059,7 @@ def daily_monitor(history):
             try:                                     # (owner, 6 Dec 2026) the craft school: 2 sources a day
                 import craft_school as CS
                 cl_ = CS.learn_today(os.path.join(ASSETS, "craft_skills.json"), key_,
-                                     gemini_models(key_)[:3] if key_ else [], log=log)
+                                     gemini_models(key_)[:3] if key_ else [], log=log, history=history)
                 if cl_:
                     lines += ["", cl_]
                     push_now([os.path.join(ASSETS, "craft_skills.json")], "craft school: new skills")
