@@ -284,8 +284,10 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   longer count); a stranger / ghost / unknown person speaks natural Bengali. `bengali_purity_pass` rewrites a Bengali
   speaker's line with 2+ Hindi words in Bengali script ('উসকে বাদ ... যব রুপেয়া') once, same meaning
   (BENGALI_PURITY=0 off). Writer prompt + voice direction follow the same rule.
-- Face + body acting (owner's master prompts, 7 Dec 2026) - BUILT, TESTED, **OFF** (`C25D_ACT=1` turns it on; only
-  after the owner approves the test videos): `act25d.py` (faces once per painting: YuNet + OpenCV LBF 68 points +
+- Face + body acting (owner's master prompts, 7 Dec 2026) - BUILT, TESTED (PARTIAL), **ON in production by the
+  owner's direct order** ("sob chalu korun r push korun eta amar order", 7 Dec 03:22): the workflow passes
+  `C25D_ACT: ${{ vars.C25D_ACT || '1' }}` (repo variable C25D_ACT=0 = off) and caches ~/.cache/sks_act; render cost
+  measured ~+11% (12 s clip: 60.8 s vs 54.8 s). LBF needs opencv-contrib (not installed in CI) -> 5-point faces there. `act25d.py` (faces once per painting: YuNet + OpenCV LBF 68 points +
   MediaPipe Pose ONNX from OpenCV Zoo via onnxruntime, `vendor/opencv_zoo` Apache-2, models cached
   ~/.cache/sks_act; orientation first - front / three-quarter / side profile (visible eye behind the nose, silhouette
   lip line, jaw hinge) / skull (jaw only); blink = the painted lid slides down, gaze, brows, fear / anger (widen,
