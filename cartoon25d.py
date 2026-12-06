@@ -428,10 +428,10 @@ def _lock_on():
     """(7 Dec 2026) registration lock - the cut-out person moves with the painted ground under its feet (no float /
     drift / extra zoom; no whole-picture bob while speaking). C25D_LOCK=1 on, =0 off; unset = on together with the
     acting test (C25D_ACT=1), otherwise the old look (production unchanged until the owner says so)."""
-    v = os.environ.get("C25D_LOCK")
+    v = os.environ.get("C25D_LOCK") or os.environ.get("HORROR_GROUND_LOCK")     # (the owner's flag name too)
     if v is not None and v != "":
         return v == "1"
-    return os.environ.get("C25D_ACT") == "1"
+    return (os.environ.get("C25D_ACT") or os.environ.get("HORROR_FACIAL_ANIMATION")) == "1"
 
 
 def render_frame_25d(

@@ -46,7 +46,8 @@ _DET = {}
 
 
 def on():
-    return os.environ.get("C25D_ACT", "0") == "1"
+    """C25D_ACT=1 (or the owner's name for it, HORROR_FACIAL_ANIMATION=1); OFF by default - tested PARTIAL"""
+    return (os.environ.get("C25D_ACT") or os.environ.get("HORROR_FACIAL_ANIMATION") or "0") == "1"
 
 
 def model(name):
