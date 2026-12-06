@@ -573,6 +573,7 @@ def _visible_eye(F):
 
 
 def _eye_fields(ev, st, blink, gx, gy, DX, DY, paint, side=False):
+    travel = 2.7 if side else 2.15                              # (a side eye's lid has further to go)
     """one eye: gaze (the iris moves inside, the outline stays), widen / squint, and the blink - the painted upper lid
     slides down over the eye (its own skin, stretched), fully closed at the middle of the blink"""
     ex, ey = ev["c"]
@@ -593,13 +594,13 @@ def _eye_fields(ev, st, blink, gx, gy, DX, DY, paint, side=False):
     if lid > 0.01:
         prof = np.sqrt(np.clip(1.0 - u * u, 0, 1))             # the lid is deepest in the middle
         top = ey - hh * prof
-        edge = top + lid * 2.15 * hh * prof                    # where the lid's edge is now
+        edge = top + lid * travel * hh * prof                  # where the lid's edge is now
         A = top - 1.0 * hh                                      # the lid skin is anchored above (less stretch)
         inside = (gy >= A) & (gy <= edge) & (np.abs(u) < 1.08)
         ys_ = A + (gy - A) * (top - A) / np.maximum(1e-3, edge - A)
         wx_ = np.clip((1.08 - np.abs(u)) / 0.3, 0, 1)
         DY += np.where(inside, (gy - ys_) * wx_, 0.0)
-        paint.append(("lash", ex, ey, hw, hh, lid))
+        paint.append(("lash", ex, ey, hw, hh, lid * travel / 2.15))
         if st.get("squint", 0.0) > 0.05:                         # the lower lid rises a little too
             bot = ey + hh * prof
             up = 0.25 * st["squint"] * hh * prof
@@ -817,7 +818,7 @@ def _body_field(p, st, sec, speaking, stress, motion, H, W):
         return None
     ht = max(60.0, p["height"])
     br = math.sin(2 * math.pi * (0.48 if st["fear"] > 0.5 else 0.25) * sec + p["ph"])
-    amp = 0.011 * ht * (1.0 + 0.8 * st["fear"])
+    amp = 0.007 * ht * (1.0 + 0.8 * st["fear"])               # (7 Dec 2026: calmer - no 'floating' body)
     ctr = float(np.mean([h_[0] for h_ in hs if h_[2] == "shoulder"] or [p["c"][0]]))
     trem = st["fear"] * 0.0035 * ht * math.sin(2 * math.pi * 8.5 * sec + p["ph"])
     lift = st["lift"]                                       # a speaker's hand on the stresses (0..1, eased)
@@ -837,7 +838,7 @@ def _body_field(p, st, sec, speaking, stress, motion, H, W):
         else:   # wrist
             g = lift if idx == gest else 0.0
             side = 1.0 if x > ctr else -1.0
-            d = (trem * 1.4 + side * 0.012 * ht * g, -0.35 * amp * (0.5 + 0.5 * br) - 0.035 * ht * g)
+            d = (trem * 1.4 + side * 0.008 * ht * g, -0.35 * amp * (0.5 + 0.5 * br) - 0.022 * ht * g)
         if motion in ("walk", "run") and kind in ("fixed",) and idx in (25, 26, 27, 28):
             ph = 1.0 if idx in (25, 27) else -1.0
             s_ = math.sin(sec * math.pi * (1.8 if motion == "walk" else 3.0)) * ph

@@ -296,3 +296,15 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   regions), `facial_test.py`, `acting_test.py`, workflow mode `acting_test` (nothing posted). Honest state: PARTIAL -
   see the owner's animation_qa_report (blink smear, side-profile O, subtle emotions on small faces, up-looking
   faces untested). Backup branch before this work: `backup-before-acting-2026-12-07`.
+- Floating + double-image fix (owner, 7 Dec 2026) - VERIFIED, waiting for the owner's yes: `cartoon25d._lock_on()` /
+  repo variable `C25D_LOCK=1` (unset = on only together with C25D_ACT=1, so production is unchanged until he says so).
+  Root causes found frame by frame: the cut-out person had its own camera (2-7% extra zoom growing through the shot,
+  +28% extra pan, a whole-picture bob / scale / rock while speaking and at rest) -> feet up to 40 px off the painted
+  ground; and a 6-frame crossfade between two framings of the SAME painting showed the person twice. With the lock
+  the person gets exactly the camera + depth-parallax of the ground under its feet (story motions like recoil /
+  tremble / ghost float still added) and a change between framings of the same painting is a clean cut (new
+  paintings still crossfade). Measured: 0.0 px off the ground and 0 double-image frames in all tests
+  (`stability_test.py`, `ghost_test.py`; `cartoon25d.TRACE` records every frame's transforms; meta `force_shot`
+  forces a camera move, kind `static` for tests). Cloudflare: failover note on Telegram when account 2 takes over,
+  Agnes counted in `assets/cf_usage.json` as 'agnes'; `tests/test_cf_failover.py`. Real walking / running / turning
+  are NOT supported by one painted picture per shot (would need 4-8 full-pose pictures per character).

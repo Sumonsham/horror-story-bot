@@ -135,6 +135,55 @@ def syllables(text):
     return out
 
 
+def _aligned(text, voiced):
+    """(7 Dec 2026, long lines drifted) each WORD is placed in the voice's own sounding stretches (the pauses between
+    stretches are where the words break), syllables spread inside their word's stretch -> per-frame syllable shapes"""
+    import re
+    words = [w for w in re.split(r"[\s,।!?;:\-—…\.]+", str(text or "")) if w]
+    wsyl = [syllables(w) for w in words]
+    wsyl = [x for x in wsyl if x]
+    n = len(voiced)
+    out = [None] * n
+    if not wsyl or not voiced.any():
+        return out
+    runs, k = [], 0                                    # the sounding stretches (a gap of >= 4 frames splits)
+    while k < n:
+        if voiced[k]:
+            a = k
+            gap = 0
+            while k < n and gap < 4:
+                gap = 0 if voiced[k] else gap + 1
+                k += 1
+            runs.append((a, k - gap))
+        else:
+            k += 1
+    tot_f = sum(b - a for a, b in runs)
+    tot_s = sum(len(x) for x in wsyl)
+    # words to stretches by share of syllables vs share of time
+    wi = 0
+    acc_s = 0
+    acc_f = 0
+    for (a, b) in runs:
+        acc_f += b - a
+        mine = []
+        while wi < len(wsyl) and (acc_s + len(wsyl[wi])) / tot_s <= acc_f / tot_f + 0.5 * len(wsyl[wi]) / tot_s:
+            mine += wsyl[wi]
+            acc_s += len(wsyl[wi])
+            wi += 1
+        if not mine and wi < len(wsyl):
+            mine = wsyl[wi]
+            acc_s += len(wsyl[wi])
+            wi += 1
+        if (a, b) == runs[-1]:
+            while wi < len(wsyl):
+                mine += wsyl[wi]
+                wi += 1
+        for f in range(a, b):
+            if mine:
+                out[f] = mine[min(len(mine) - 1, int((f - a) * len(mine) / max(1, b - a)))]
+    return out
+
+
 def line_track(text, t0, t1, env, fps, cues=None):
     """per frame (open, wide, round) for one spoken line [t0, t1) - frames outside the voice are closed"""
     f0, f1 = int(t0 * fps), max(int(t0 * fps) + 1, int(t1 * fps))
@@ -144,28 +193,37 @@ def line_track(text, t0, t1, env, fps, cues=None):
     out[:, 1] = 0.5
     voiced = e >= 0.06
     syl = syllables(text)
+    peak = max(0.25, float(np.percentile(e[voiced], 90))) if voiced.any() else 1.0
+    al = _aligned(text, voiced)
     if cues:
         for k in range(n):
             t = (f0 + k) / fps
             sh = next((s for a, b, s in cues if a <= t < b), "X")
             o, w, r = SHAPES.get(sh, SHAPES["X"])
-            if sh in ("C", "D", "E", "F", "H", "B") and syl and voiced[k]:
-                # the Bengali vowel colour at this point of the line (syllables spread over the voiced frames)
-                pos = int(np.clip(voiced[:k + 1].sum() / max(1, voiced.sum()) * len(syl), 0, len(syl) - 1))
-                vo, vw, vr = syl[pos]
+            if sh in ("C", "D", "E", "F", "H", "B") and syl and voiced[k] and al[k] is not None:
+                # the Bengali vowel colour at this point of the line (words placed in the voice's own stretches)
+                vo, vw, vr = al[k]
                 if vo > 0.05:
                     w, r = 0.5 * w + 0.5 * vw, 0.5 * r + 0.5 * vr
-            out[k] = (o if voiced[k] else 0.0, w, r)
-        return out, "rhubarb+bengali"
+            # (7 Dec 2026) the opening also follows the loudness of the voice at that moment (a louder syllable
+            # opens wider), and every shape is a little bigger than Rhubarb's cartoon table - painted faces need it
+            loud = float(np.clip(e[k] / peak, 0.0, 1.0))
+            oo = min(1.0, 1.3 * (0.55 * o + 0.45 * o * loud + (0.12 * loud if sh not in ("A", "X") else 0.0)))
+            out[k] = (oo if voiced[k] else 0.0, w, r)
+        # smooth one frame each side (no jumps), closures and silence kept
+        sm = out.copy()
+        for k in range(1, n - 1):
+            if out[k, 0] > 0 and out[k - 1, 0] > 0 and out[k + 1, 0] > 0:
+                sm[k, 0] = 0.25 * out[k - 1, 0] + 0.5 * out[k, 0] + 0.25 * out[k + 1, 0]
+        return sm, "rhubarb+bengali"
     if not syl or not voiced.any():
         return out, "bengali-text+energy"
     idx = np.cumsum(voiced) - 1
     pos = np.clip((idx * len(syl)) // max(1, int(voiced.sum())), 0, len(syl) - 1)
-    peak = max(0.25, float(np.percentile(e[voiced], 90)))
     for k in range(n):
         if not voiced[k]:
             continue
-        o, w, r = syl[int(pos[k])]
+        o, w, r = al[k] if al[k] is not None else syl[int(pos[k])]
         loud = float(np.clip(e[k] / peak, 0.25, 1.0))
         out[k] = (o * loud, w, r)
     # smooth (mouths do not jump frame to frame) but keep closures

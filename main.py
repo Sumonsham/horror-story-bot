@@ -4791,7 +4791,13 @@ def cf_request(model, prompt, ref_path=None, w=PIC_W, h=PIC_H, seed=None):
             AGNES_SAID = True
         if "exact pose and action written here: " in prompt:          # no reference picture on Agnes
             prompt = prompt.split("exact pose and action written here: ", 1)[1]
-        return extras.agnes_image(prompt, crop_16x9=(w > h))
+        try:
+            data = extras.agnes_image(prompt, crop_16x9=(w > h))
+            _cf_note_agnes(True)
+            return data
+        except Exception as e:
+            _cf_note_agnes(False, e)
+            raise
     raise RuntimeError("all Cloudflare accounts used up their daily free allocation (4006)")
 
 
@@ -4825,6 +4831,7 @@ def _cf_request_all(model, prompt, ref_path=None, w=PIC_W, h=PIC_H, seed=None):
                 CF_ACTIVE += 1
                 if CF_ACTIVE < len(accounts):
                     log(f"  Cloudflare account {CF_ACTIVE} free limit used up - switching to account {CF_ACTIVE + 1}")
+                    extras.note(f"Cloudflare account {CF_ACTIVE}-এর আজকের ফ্রি সীমা শেষ - account {CF_ACTIVE + 1} চালু হলো")
                     continue
                 CF_QUOTA_OUT = True
             raise
@@ -4839,6 +4846,15 @@ def _cf_note(model, ok, err=""):
         return PR.record(model, CF_ACTIVE + 1, ok, err)
     except Exception:
         return ""
+
+
+def _cf_note_agnes(ok, err=""):
+    """(7 Dec 2026) the Agnes fallback is counted in the same ledger (account 'agnes') - never silent"""
+    try:
+        import prodreport as PR
+        PR.record("agnes", "agnes", ok, err)
+    except Exception:
+        pass
 
 
 def _cf_wait(cls, tries):

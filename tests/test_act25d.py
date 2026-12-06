@@ -86,3 +86,36 @@ def test_bengali_only_unless_the_story_says_so():
           "scenes": [{"lines": [{"speaker": "Pathik", "text": "উসকে বাদ যব রুপেয়া"}]}]}
     M.character_dialect_pass(st, "bn")
     assert st["characters"][0]["speech_style"] != "non_bengali_hindi_mixed"
+
+
+def test_registration_lock_keeps_the_feet_on_the_ground(tmp_path, monkeypatch):
+    """the cut-out person moves exactly with the painted ground under its feet (no float, no extra zoom)"""
+    import cv2
+    import cartoon25d as C
+    img = np.zeros((360, 640, 3), np.uint8)
+    img[:] = (36, 26, 20)
+    cv2.rectangle(img, (275, 155), (365, 340), (60, 110, 195), -1)
+    p = str(tmp_path / "s.jpg")
+    cv2.imwrite(p, img)
+
+    def cutout(pic, W, H):
+        a = np.zeros((H, W), np.uint8)
+        cv2.rectangle(a, (int(W * 0.43), int(H * 0.43)), (int(W * 0.57), int(H * 0.94)), 255, -1)
+        return a
+    L = C.split_25d_layers(p, 640, 360, cutout_fn=cutout)
+    tex = C._textures(640, 360)
+    wx = C.detect_weather("রাত", [], "creepy", [])
+    for lock, expect_zero in (("1", True), ("0", False)):
+        monkeypatch.setenv("C25D_LOCK", lock)
+        C.TRACE = []
+        for f in range(0, 50, 7):
+            C.render_frame_25d(L, 640, 360, f, f / 25.0, f / 50.0, "parallax_lr", "creepy", wx, tex,
+                               speaking=True, mouth=0.9)
+        tr, C.TRACE = C.TRACE, None
+        gaps = []
+        for t in tr:
+            Mf = np.array(t["Mf"])
+            fx, fy = t["feet"]
+            gaps.append(abs(Mf[0, 0] * fx + Mf[0, 1] * fy + Mf[0, 2] - t["ground"][0]) +
+                        abs(Mf[1, 0] * fx + Mf[1, 1] * fy + Mf[1, 2] - t["ground"][1]))
+        assert (max(gaps) < 0.01) == expect_zero

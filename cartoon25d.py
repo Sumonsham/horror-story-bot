@@ -421,6 +421,19 @@ def _fog_slice(fog_tex, W, off):
 
 
 # ------------------------------------------------------------------ single 2.5D frame renderer
+TRACE = None                    # (tests) a list -> every frame's camera + person transform is recorded
+
+
+def _lock_on():
+    """(7 Dec 2026) registration lock - the cut-out person moves with the painted ground under its feet (no float /
+    drift / extra zoom; no whole-picture bob while speaking). C25D_LOCK=1 on, =0 off; unset = on together with the
+    acting test (C25D_ACT=1), otherwise the old look (production unchanged until the owner says so)."""
+    v = os.environ.get("C25D_LOCK")
+    if v is not None and v != "":
+        return v == "1"
+    return os.environ.get("C25D_ACT") == "1"
+
+
 def render_frame_25d(
     L, W, H, f, sec, t_norm, shot_kind, mood, wx, tex,
     flicker_val=0.0, mouth=0.0, blink=0.0, shape="a", gaze=(0.0, 0.0),
@@ -463,7 +476,12 @@ def render_frame_25d(
             bgsrc = L["bg"]
 
     # 2.5D Camera Choreography (pan + dolly zoom)
-    if shot_kind == "dramatic_closeup":
+    if shot_kind == "static":                                   # (tests) a camera that does not move at all
+        fx, fy = W * 0.5, H * 0.5
+        bz = 1.06
+        pan_x = pan_y = 0.0
+        focus_pull = 0.0
+    elif shot_kind == "dramatic_closeup":
         fx, fy = cx, head_y
         bz = 1.26 + 0.12 * ease
         pan_x = direction * (ease - 0.5) * 18.0
@@ -573,8 +591,9 @@ def render_frame_25d(
         # Restrained cinematic breathing & grounded posture (realistic drama feel, zero bouncy sticker)
         char_dx = 0.0
         char_dy = 0.0
-        char_rot = 0.18 * math.sin(sec * 0.90)
-        char_scale = 1.0 + 0.004 * math.sin(sec * 1.55)
+        lock_ = _lock_on()                                     # (7 Dec 2026) the person stays ON the painted ground
+        char_rot = 0.0 if lock_ else 0.18 * math.sin(sec * 0.90)
+        char_scale = 1.0 if lock_ else 1.0 + 0.004 * math.sin(sec * 1.55)
         char_alpha = 1.0
 
         track_ = os.environ.get("C25D_TRACK", "1") != "0"     # (6 Dec 2026) the camera follows a walker -
@@ -601,20 +620,53 @@ def render_frame_25d(
             char_scale += 0.028 * ease
             char_dy -= 2.0 * ease
 
-        if speaking:
-            char_dy -= 1.2 * mouth
+        if speaking and not lock_:                             # (the old whole-picture bob while speaking:
+            char_dy -= 1.2 * mouth                             #  the cause of the 'floating' - off when locked)
             char_scale += 0.0035 * mouth
             char_rot += 0.18 * math.sin(sec * 4.8) * mouth
 
-        # Pivot character transform near feet with refined 2.5D parallax (crisp depth, ZERO inpaint halo smudges)
-        fz = bz * (1.020 + 0.020 * ease) * char_scale
         pivot_x, pivot_y = cx, feet_y
-        Mf = cv2.getRotationMatrix2D((pivot_x, pivot_y), char_rot, fz)
         cam_px = Mb[0, 0] * pivot_x + Mb[0, 1] * pivot_y + Mb[0, 2]
         cam_py = Mb[1, 0] * pivot_x + Mb[1, 1] * pivot_y + Mb[1, 2]
-        Mf[0, 2] += (cam_px - pivot_x) + pan_x * 0.28 + char_dx + shx * 0.18
-        Mf[1, 2] += (cam_py - pivot_y) + pan_y * 0.20 + char_dy + shy * 0.18
+        if True:
+            # REGISTRATION LOCK: the person gets the camera of the ground under its own feet - the same zoom as the
+            # painting, the same pan, the same shake, plus exactly the depth-parallax / mid-ground move that the
+            # ground at the feet gets. Nothing slides, floats or zooms on its own; story motion (walk, recoil,
+            # ghost float, tremble, loom) is still added on purpose.
+            gx_, gy_ = cam_px, cam_py
+            gz_ = 1.0
+            if dw is not None:
+                yy_ = int(min(H - 1, max(0, cam_py - 2)))
+                xx_ = int(min(W - 1, max(0, cam_px)))
+                c_ = float(dw[yy_, xx_]) - 0.5
+                cz_ = max(c_, 0.0)
+                zz_ = (bz - 1.0) * 0.40
+                gx_ += (pan_x + shx) * 1.0 * c_ + (cam_px - fx) * zz_ * cz_
+                gy_ += (pan_y + shy) * 0.8 * c_ + (cam_py - fy) * zz_ * cz_
+                gz_ = 1.0 + zz_ * cz_
+            elif L["has_fg"]:
+                yy_ = int(min(H - 1, max(0, cam_py - 2)))
+                m_ = float(tex["mid_mask"][yy_, int(min(W - 1, max(0, cam_px)))]) * 0.65
+                gx_ += m_ * (pan_x * 0.28 + shx * 0.07 + (cam_px - fx) * 0.018)
+                gy_ += m_ * (pan_y * 0.28 + shy * 0.07 + (cam_py - fy) * 0.018)
+                gz_ = 1.0 + 0.018 * m_
+        if lock_:
+            fz = bz * gz_ * char_scale
+            Mf = cv2.getRotationMatrix2D((pivot_x, pivot_y), char_rot, fz)
+            Mf[0, 2] += (gx_ - pivot_x) + char_dx
+            Mf[1, 2] += (gy_ - pivot_y) + char_dy
+        else:
+            # Pivot character transform near feet with refined 2.5D parallax (the old way)
+            fz = bz * (1.020 + 0.020 * ease) * char_scale
+            Mf = cv2.getRotationMatrix2D((pivot_x, pivot_y), char_rot, fz)
+            Mf[0, 2] += (cam_px - pivot_x) + pan_x * 0.28 + char_dx + shx * 0.18
+            Mf[1, 2] += (cam_py - pivot_y) + pan_y * 0.20 + char_dy + shy * 0.18
 
+        if TRACE is not None:                                  # (tests) the exact transforms of every frame
+            TRACE.append({"sec": float(sec), "Mb": Mb.tolist(), "Mf": Mf.tolist(), "feet": [float(pivot_x), float(pivot_y)],
+                          "ground": [float(gx_), float(gy_)], "ground_zoom": float(bz * gz_), "head_y": float(head_y),
+                          "story_move": [float(char_dx), float(char_dy)], "kind": shot_kind, "t_norm": float(t_norm),
+                          "shake": [float(shx), float(shy)], "lock": bool(lock_)})
         fga = L["fg_a"]
         if ACT is not None:
             try:
@@ -717,6 +769,8 @@ def render_scene(
     )
     tex = _textures(W, H)
     shots = plan_25d_shots(segments, dur, talk, mood)
+    if meta.get("force_shot"):                                  # (tests) one camera move for the whole clip
+        shots = [(s_[0], s_[1], s_[2], meta["force_shot"]) for s_ in shots]
     n_frames = max(1, int(math.ceil((dur + 0.06) * FPS)))
 
     rnd = np.random.default_rng(idx + 250)
@@ -854,7 +908,11 @@ def render_scene(
                     u8 = (prev_last.astype(np.float32) * (1.0 - (frame_in_shot + 1) / float(XF + 1))).astype(np.uint8)
                 else:
                     u8 = (u8.astype(np.float32) * ((frame_in_shot - XF + 1) / float(XF + 1))).astype(np.uint8)
-            elif prev_last is not None and k > 0 and frame_in_shot < XF:
+            elif prev_last is not None and k > 0 and frame_in_shot < XF and not (
+                    _lock_on() and shots[k - 1][0] == img):
+                # (7 Dec 2026) a crossfade between two framings of the SAME painting showed the person twice
+                # (a double image for 0.24 s) - with the lock that change is a clean cut-in; a NEW painting still
+                # crossfades as before
                 a_ = (frame_in_shot + 1) / float(XF + 1)
                 u8 = cv2.addWeighted(prev_last, 1.0 - a_, u8, a_, 0.0)
             frame_in_shot += 1
