@@ -311,3 +311,10 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   forces a camera move, kind `static` for tests). Cloudflare: failover note on Telegram when account 2 takes over,
   Agnes counted in `assets/cf_usage.json` as 'agnes'; `tests/test_cf_failover.py`. Real walking / running / turning
   are NOT supported by one painted picture per shot (would need 4-8 full-pose pictures per character).
+- REAL walking test (owner, 7 Dec 2026 03:31: "the woman appears almost frozen ... fix the actual locomotion"):
+  `walkcycle.py` + workflow mode `walk_test` - 8 COMPLETE walk-cycle pose pictures of the character (FLUX.2 klein with
+  her own cut-out as the reference image; made ONCE, cached in assets/walk_poses/<shot>/), cut out, identity-checked
+  (costume colours vs the reference), `leg_check` (the lower 35% of the silhouette must change between phases - a
+  frozen pose = FAIL), walking across her own inpainted painting at her stride's speed with a contact shadow; full-body
+  + feet close-up + pose sheet + locomotion_qa.json to Telegram. Not posted. Production locomotion OFF (no flag)
+  until the owner approves the result. Cost: 8 Cloudflare pictures once.

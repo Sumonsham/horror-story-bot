@@ -4744,6 +4744,46 @@ def _prod_report(title, video, gate, failed="", results=None):
         log("  production report skipped:", str(e)[:120])
 
 
+def walk_test_run():
+    """(7 Dec 2026, owner: "fix the actual locomotion") the woman of 6 Dec 8 PM (shot_03_00) walks for real: 8 complete
+    walk-cycle pose pictures from her own picture (Cloudflare FLUX.2 klein with her as the reference image - 8 pictures
+    ONCE, cached in assets/walk_poses/), cut out, identity-checked, walking across her own painting at her stride's
+    speed; full-body + feet close-up + pose sheet + QA to Telegram. Nothing is posted; production does not use it."""
+    import walkcycle as WC
+    from rembg import new_session, remove
+    sess = new_session("u2netp")
+
+    def cutout(pic, w_, h_):
+        return np.array(remove(pic, session=sess, only_mask=True).convert("L").resize((w_, h_)))
+
+    def cf_fn(prompt, ref, seed):
+        return cf_request(CF_MODEL, prompt, ref_path=ref, w=576, h=1024, seed=seed)
+    out = os.path.join(WORK, "walk_test")
+    ref = os.path.join(HERE, "assets", "cinematic_shots", env("WALK_SHOT") or "2026-12-06_20/shot_03_00.jpg")
+    rep = WC.run(out, ref, cf_fn, cutout, desc="Bengali woman, painted horror illustration", log=log)
+    log("walk test:", json.dumps(rep, ensure_ascii=False)[:600])
+    tok, chat = env("TELEGRAM_BOT_TOKEN"), env("TELEGRAM_CHAT_ID")
+    for f in ("walk_poses_sheet.jpg", "walking_test_full.mp4", "walking_test_closeup.mp4"):
+        p_ = os.path.join(out, f)
+        if tok and chat and os.path.exists(p_) and not MOCK:
+            try:
+                kind = "video" if f.endswith(".mp4") else "document"
+                with open(p_, "rb") as fh:
+                    requests.post(f"https://api.telegram.org/bot{tok}/send{kind.capitalize()}",
+                                  data={"chat_id": chat, "caption": "🚶 হাঁটার পরীক্ষা: " + f},
+                                  files={kind: (f, fh)}, timeout=300)
+            except Exception:
+                pass
+    _tg_text("🚶 হাঁটার পরীক্ষা শেষ (কিছু প্রকাশ হয়নি): " + str(rep.get("result", ""))[:300])
+    # the 8 poses are kept for good (made once, never again)
+    try:
+        subprocess.run(["git", "add", "assets/walk_poses"], cwd=HERE, check=False)
+        subprocess.run(["git", "commit", "-qm", "walk test: the 8 pose pictures (cached)"], cwd=HERE, check=False)
+        subprocess.run(["git", "push", "-q", "origin", "HEAD:main"], cwd=HERE, check=False)
+    except Exception:
+        pass
+
+
 def acting_test_run():
     """(7 Dec 2026) the face + body acting tests (act25d) on the cached paintings of 6 Dec 8 PM and that video's
     ORIGINAL voices (downloaded from the 'videos' release): face matrix, blink sequence, side profile, a ~20 s
@@ -16057,6 +16097,8 @@ def main():
         return rig_test_run()
     if env("MODE") == "acting_test":                 # (7 Dec 2026) face + body acting tests - no picture, not posted
         return acting_test_run()
+    if env("MODE") == "walk_test":                   # (7 Dec 2026) a REAL walk from 8 complete pose pictures - not posted
+        return walk_test_run()
     if env("MODE") == "clone_test":                  # (2 Dec 2026) two sample lines in YOUR voice to your Telegram
         return clone_test_run()
     if env("MODE") == "pose_art":
