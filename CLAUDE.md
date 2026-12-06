@@ -253,3 +253,8 @@ Ground rules (details in the skill and `engine2/RIG_PIPELINE.md`):
   every video gets its own 4 (`cinema_rule`): horror -> `CINEMA_NOTE` in every picture prompt (`set_cinema`, the
   prebuilt shots too - which now also get the `picture_inspector`); cartoon -> every painted set's prompt (kept bright
   for children). CINEMA_SCHOOL=0 off.
+- The horror picture comes alive (owner, 6 Dec 2026: "horror video animation aro realistic"): `alive25d.py` in
+  cartoon25d.render_frame_25d - the painting's leaves sway in rolling gusts (tops more than bushes), its water
+  ripples with glints and rings, the cut-out person breathes and sways from the feet up (no stiff sticker), birds by
+  day / bats at night cross the sky (tvtoon/ambient, never in a close-up). Masks once per painting; ~+40 ms a frame.
+  Switches (=0 off): C25D_ALIVE (all), C25D_LEAVES, C25D_WATER, C25D_BODY, C25D_SKY.

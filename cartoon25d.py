@@ -449,6 +449,18 @@ def render_frame_25d(
     except Exception:
         DZ = None
     dep = L.get("depth") if (DZ is not None and DZ.on("C25D_DEPTH")) else None
+    try:                                                        # (6 Dec 2026) the painting and the person live
+        import alive25d as AL
+    except Exception:
+        AL = None
+    bgsrc = L["bg"]
+    if AL is not None and AL.on():
+        try:
+            AL.prepare(L, seed=int(L.get("cx", 0)) + int(L.get("feet_y", 0)) + 7, night=bool(wx.get("night")),
+                       wind=1.2 if wx.get("storm") else 0.75 if wx.get("rain") else 0.45)
+            bgsrc = AL.background(L, sec)
+        except Exception:
+            bgsrc = L["bg"]
 
     # 2.5D Camera Choreography (pan + dolly zoom)
     if shot_kind == "dramatic_closeup":
@@ -490,7 +502,7 @@ def render_frame_25d(
     Mb = cv2.getRotationMatrix2D((fx, fy), 0.0, bg_z)
     Mb[0, 2] += (W * 0.5 - fx) * (bg_z - 1.0) / bg_z * focus_pull + pan_x * 0.62 + shx * 0.85
     Mb[1, 2] += (H * 0.5 - fy) * (bg_z - 1.0) / bg_z * focus_pull + pan_y * 0.62 + shy * 0.85
-    frame = cv2.warpAffine(L["bg"], Mb, (W, H), borderMode=cv2.BORDER_REFLECT).astype(np.float32)
+    frame = cv2.warpAffine(bgsrc, Mb, (W, H), borderMode=cv2.BORDER_REFLECT).astype(np.float32)
     dw = None
     if dep is not None:
         # (2 Dec 2026) TRUE depth parallax: every pixel moves by its own depth (near things past far things)
@@ -505,7 +517,7 @@ def render_frame_25d(
         Mm = cv2.getRotationMatrix2D((fx, fy), 0.0, bz * 1.035)
         Mm[0, 2] += (W * 0.5 - fx) * (bz - 1.0) / bz * focus_pull + pan_x * 1.15 + shx
         Mm[1, 2] += (H * 0.5 - fy) * (bz - 1.0) / bz * focus_pull + pan_y * 1.15 + shy
-        mid_img = cv2.warpAffine(L["bg"], Mm, (W, H), borderMode=cv2.BORDER_REFLECT).astype(np.float32)
+        mid_img = cv2.warpAffine(bgsrc, Mm, (W, H), borderMode=cv2.BORDER_REFLECT).astype(np.float32)
         mm = tex["mid_mask"][..., None]
         frame = frame * (1.0 - mm) + mid_img * mm
     else:
@@ -513,7 +525,7 @@ def render_frame_25d(
         Mm = cv2.getRotationMatrix2D((fx, fy), 0.0, bz * 1.018)
         Mm[0, 2] += (W * 0.5 - fx) * (bz - 1.0) / bz * focus_pull + pan_x * 0.90 + shx * 0.92
         Mm[1, 2] += (H * 0.5 - fy) * (bz - 1.0) / bz * focus_pull + pan_y * 0.90 + shy * 0.92
-        mid_img = cv2.warpAffine(L["bg"], Mm, (W, H), borderMode=cv2.BORDER_REFLECT).astype(np.float32)
+        mid_img = cv2.warpAffine(bgsrc, Mm, (W, H), borderMode=cv2.BORDER_REFLECT).astype(np.float32)
         mm = (tex["mid_mask"] * 0.65)[..., None]
         frame = frame * (1.0 - mm) + mid_img * mm
 
@@ -524,6 +536,12 @@ def render_frame_25d(
             frame = DZ.depth_fog(frame, dw, fg1, wx["fog"] * 0.85)
         else:
             frame = frame + fg1[..., None] * np.array([34.0, 32.0, 28.0], np.float32) * (wx["fog"] * 0.85)
+
+    if AL is not None:                                          # birds by day, bats at night (behind the person)
+        try:
+            frame = AL.sky(frame, L, sec, close=(shot_kind == "dramatic_closeup"))
+        except Exception:
+            pass
 
     # --- LAYER 3: Foreground Illustrated Character (1.38x parallax + story acting + face anim) ---
     if L["has_fg"]:
@@ -584,8 +602,14 @@ def render_frame_25d(
         Mf[0, 2] += (cam_px - pivot_x) + pan_x * 0.28 + char_dx + shx * 0.18
         Mf[1, 2] += (cam_py - pivot_y) + pan_y * 0.20 + char_dy + shy * 0.18
 
+        fga = L["fg_a"]
+        if AL is not None and AL.on():                          # the person breathes and sways (not a stiff sticker)
+            try:
+                src, fga = AL.body(L, src, fga, sec, speaking, mouth)
+            except Exception:
+                fga = L["fg_a"]
         fgw = cv2.warpAffine(src, Mf, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0)
-        aw = cv2.warpAffine(L["fg_a"], Mf, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0)
+        aw = cv2.warpAffine(fga, Mf, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0)
         aw = np.clip(aw * char_alpha, 0.0, 1.0)[..., None]
 
         # Subtle warm rim glow on character edge when lantern/indoor is active
