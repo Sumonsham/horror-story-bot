@@ -279,3 +279,20 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   verify only, prints ok / auth failed). Every finished or gate-stopped video gets `work/production_report.json/.md`
   + `work/contact_sheet.jpg` (12 frames), uploaded with the subtitles in the run's artifact. Secrets are named
   CF_ACCOUNT_ID / CF_API_TOKEN (+ _2). Switches: PRODUCTION_REPORT=0, CF_LEDGER=0.
+- Bengali-only dialogue (owner, 7 Dec 2026): a character speaks Hindi-mixed Bengali ONLY when the story itself says
+  he / she is not Bengali (`explicitly_non_bengali`: Marwari, Bihari, Punjabi, 'অবাঙালি'...; jobs and surnames no
+  longer count); a stranger / ghost / unknown person speaks natural Bengali. `bengali_purity_pass` rewrites a Bengali
+  speaker's line with 2+ Hindi words in Bengali script ('উসকে বাদ ... যব রুপেয়া') once, same meaning
+  (BENGALI_PURITY=0 off). Writer prompt + voice direction follow the same rule.
+- Face + body acting (owner's master prompts, 7 Dec 2026) - BUILT, TESTED, **OFF** (`C25D_ACT=1` turns it on; only
+  after the owner approves the test videos): `act25d.py` (faces once per painting: YuNet + OpenCV LBF 68 points +
+  MediaPipe Pose ONNX from OpenCV Zoo via onnxruntime, `vendor/opencv_zoo` Apache-2, models cached
+  ~/.cache/sks_act; orientation first - front / three-quarter / side profile (visible eye behind the nose, silhouette
+  lip line, jaw hinge) / skull (jaw only); blink = the painted lid slides down, gaze, brows, fear / anger (widen,
+  squint, lip press), mouth A / O / closed with a dark inside only for a closed painted mouth; confidence by face
+  size; speaker found by name via the cast sheet, unsure = no mouth moves; body: RBF warp from the pose handles).
+  `lipsync_bn.py`: Rhubarb Lip Sync phonetic (MIT, downloaded once) + Bengali vowel colour, or Bengali text + voice
+  energy; narration never moves a mouth. Tests: `face_matrix.py` (PASS / PARTIAL / FAIL / N/A by measured face
+  regions), `facial_test.py`, `acting_test.py`, workflow mode `acting_test` (nothing posted). Honest state: PARTIAL -
+  see the owner's animation_qa_report (blink smear, side-profile O, subtle emotions on small faces, up-looking
+  faces untested). Backup branch before this work: `backup-before-acting-2026-12-07`.

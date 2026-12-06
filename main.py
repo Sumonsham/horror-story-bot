@@ -2543,12 +2543,83 @@ def purify_spoken_language(story, lang):
     return fixed
 
 
-NON_BENGALI_HINTS = (
-    "non-bengali", "non bengali", "hindi", "marwari", "bihari", "up ", "uttar pradesh", "rajasthani",
-    "nepali", "gujarati", "punjabi", "darwan", "watchman", "guard", "seth", "lala", "singh", "tiwari",
-    "pandey", "sharma", "verma", "agarwal", "maheshwari", "jaiswal", "yadav", "thapa", "bahadur",
-    "মাড়োয়ারি", "বিহারি", "হিন্দিভাষী", "অবাঙালি", "দারোয়ান", "শেঠজি", "লালাজি",
+NON_BENGALI_HINTS = (               # (7 Dec 2026, owner) ONLY words that EXPLICITLY say "not Bengali" - no jobs
+    "non-bengali", "non bengali", "hindi-speaking", "hindi speaking", "speaks hindi", "marwari", "bihari",   # or
+    "uttar pradesh", "rajasthani", "nepali", "gujarati", "punjabi", "from up,", "from bihar",               # surnames
+    "মাড়োয়ারি", "বিহারি", "হিন্দিভাষী", "অবাঙালি", "পাঞ্জাবি", "নেপালি", "রাজস্থানি", "গুজরাটি",
 )
+# Hindi words written in Bengali script that leak into a Bengali person's line ('উসকে বাদ ... যব রুপেয়া জোগাড় করকে')
+HINDI_LEAK = ("উসকে", "উসকা", "উসকি", "ইসকে", "ইসকা", "যব ", "তব ", "লেকিন", "বহুত", "করকে", "হ্যায়", "হুয়া",
+              "ক্যা ", "মুঝে", "মুঝকো", "হামাকে", "হামকো", "কাহানি", "খুবসুরত", "বড়া ", "কামতি", "রুপেয়া", "নেহি",
+              "কিঁউ", "তুমহারা", "হামারা", "আপকা", "আপকে", "রহা হ্যায়", "থা,", "থা।", "গয়া", "বোলা", "দেখো জি")
+
+
+def explicitly_non_bengali(c):
+    """(7 Dec 2026, owner: "do not automatically turn a mysterious stranger into a Hindi-speaking character") a
+    character speaks Hindi-mixed Bengali ONLY when the story itself says he / she is not Bengali"""
+    about = (f"{c.get('name', '')} {c.get('name_local', '')} {c.get('look', '')} {c.get('intro', '')} "
+             f"{c.get('intro_en', '')} {c.get('origin', '')}").lower()
+    return any(h in about for h in NON_BENGALI_HINTS)
+
+
+def hindi_leaks(text):
+    t = " " + str(text or "") + " "
+    return sum(1 for w in HINDI_LEAK if w in t)
+
+
+def bengali_purity_pass(story, lang):
+    """(7 Dec 2026) the narrator and every Bengali character speak natural Bengali: a line with 2+ Hindi words in
+    Bengali script is rewritten once in natural Bengali, same meaning, same length (BENGALI_PURITY=0 off)"""
+    if lang != "bn" or env("BENGALI_PURITY") == "0":
+        return 0
+    nonbn = {str(c.get("name", "")).strip().lower() for c in (story.get("characters") or [])
+             if isinstance(c, dict) and c.get("name") and explicitly_non_bengali(c)}
+    targets = []
+    for i, sc in enumerate(story.get("scenes") or []):
+        for j, ln in enumerate(sc.get("lines") or []):
+            spk = str(ln.get("speaker", "")).strip().lower()
+            if spk not in nonbn and hindi_leaks(ln.get("text", "")) >= 2:
+                targets.append((i, j, str(ln["text"]).strip()))
+    if not targets:
+        return 0
+    log(f"  Bengali purity: {len(targets)} line(s) with Hindi words in a Bengali speaker's mouth")
+    key = env("GEMINI_API_KEY")
+    if MOCK or not key:
+        return 0
+    rows = [{"k": k, "text": tx[:400]} for k, (_i, _j, tx) in enumerate(targets[:60])]
+    prompt = ("These lines of a Bengali horror story are spoken by BENGALI people (or the Bengali narrator), but Hindi "
+              "words written in Bengali script slipped in (e.g. 'উসকে বাদ ফণীভূষণ সাহা যব রুপেয়া জোগাড় করকে' should be "
+              "'তারপর ফণীভূষণ সাহা যখন টাকা জোগাড় করলেন'). Rewrite each line in natural spoken Bengali (চলিত ভাষা). Keep "
+              "EXACTLY the same meaning, facts, names, emotion and about the same length; Bengali script only. "
+              'Answer ONLY JSON: [{"k": number, "text": "line"}]\n' + json.dumps(rows, ensure_ascii=False))
+    changed = 0
+    for model in gemini_models(key)[:3]:
+        try:
+            r = requests.post(f"{GEMINI_BASE}/models/{model}:generateContent", headers={"x-goog-api-key": key},
+                              json={"contents": [{"parts": [{"text": prompt}]}],
+                                    "generationConfig": {"temperature": 0.3, "responseMimeType": "application/json"}},
+                              timeout=180)
+            if not r.ok:
+                continue
+            out = extras.load_json_loose(r.json()["candidates"][0]["content"]["parts"][0]["text"])
+            for o in out if isinstance(out, list) else []:
+                try:
+                    i, j, old_ = targets[int(o["k"])]
+                except Exception:
+                    continue
+                nt = str(o.get("text", "")).strip()
+                if (nt and re.search(r"[\u0980-\u09FF]", nt) and not re.search(r"[A-Za-z]{2,}", nt)
+                        and hindi_leaks(nt) < hindi_leaks(old_) and 0.6 <= len(nt) / max(1, len(old_)) <= 1.5):
+                    ln = story["scenes"][i]["lines"][j]
+                    ln["text"] = nt
+                    ln.pop("voice_text", None)
+                    changed += 1
+            break
+        except Exception:
+            continue
+    if changed:
+        log(f"  Bengali purity: {changed} line(s) now in natural Bengali")
+    return changed
 
 
 def character_dialect_pass(story, lang):
@@ -2565,10 +2636,16 @@ def character_dialect_pass(story, lang):
     for c in chars:
         about = f"{c.get('name', '')} {c.get('name_local', '')} {c.get('look', '')} {c.get('intro', '')} {c.get('intro_en', '')}".lower()
         st = str(c.get("speech_style") or "").lower()
-        if "non_bengali" in st or any(h in about for h in NON_BENGALI_HINTS):
+        if explicitly_non_bengali(c):                  # (7 Dec 2026) only when the story SAYS so
             c["speech_style"] = "non_bengali_hindi_mixed"
             non_bn[str(c["name"]).lower()] = c
-        elif not st:
+        elif "non_bengali" in st:
+            c["speech_style"] = ""
+            st = ""
+            log(f"  {c.get('name')}: not established as non-Bengali in the story - speaks natural Bengali")
+        if c.get("speech_style"):
+            pass
+        if not c.get("speech_style"):
             ag = age_group(c.get("age", "adult"))
             if ag == "old":
                 c["speech_style"] = "elderly_formal"
@@ -2600,6 +2677,7 @@ def character_dialect_pass(story, lang):
         "(such as a Marwari businessman, Bihari/UP darwan or driver, or Hindi-speaking officer). Rewrite their lines "
         "in BENGALI SCRIPT the exact way a non-Bengali speaks Bengali mixed with Hindi in real life (natural Hindi-mixed "
         "Bengali like 'আরে বাবুজি, হামি তো আগেই বলেছিলাম ওদিকে যাবেন না, বহুত খতরনাক জায়গা হ্যায় ওটা!'). "
+        "LIGHT influence only: the sentence stays Bengali and easy to follow, at most 2-3 Hindi words a line. "
         "Keep the exact plot meaning, emotion, and length; use ONLY Bengali script (NO English/Devanagari letters). "
         + 'Answer ONLY JSON: [{"k": number, "text": "adapted line"}]\n'
         + json.dumps(rows, ensure_ascii=False)
@@ -4422,7 +4500,7 @@ Return ONLY JSON with exactly these keys:
  "setting": "ENGLISH: the ONE main place of the story (architecture, objects, era, weather, time of night, colors). Reused in every picture",
  "characters": [{{"name": "name in English letters", "gender": "male or female",
                   "age": "child, young, adult or old", "kind": "human or ghost",
-                  "speech_style": "one of kolkata_cholit, rural_bengali, elderly_formal, child_innocent, non_bengali_hindi_mixed (if the character is non-Bengali, write their Bengali dialogue mixed naturally with Hindi in Bengali script, e.g. 'আরে বাবুজি, হামি তো আগেই বলেছিলাম ওদিকে যাবেন না!')",
+                  "speech_style": "one of kolkata_cholit, rural_bengali, elderly_formal, child_innocent, non_bengali_hindi_mixed (ONLY if the story itself says the character is from outside Bengal - Marwari, Bihari, Punjabi...; then light Hindi mixing in Bengali script, e.g. 'আরে বাবুজি, হামি তো আগেই বলেছিলাম ওদিকে যাবেন না!'. A stranger, a ghost or anyone of unknown origin speaks natural Bengali)",
                   "look": "ENGLISH, very specific never-changing look: age, face, hair, skin, clothes with exact colors, one special detail. 20-35 words",
                   "name_local": "the name exactly as spoken in the {L['name']} story",
                   "intro": "{L['name']}: ONE short narrator sentence that introduces this person when they first enter the story - name, who they are (relation / job / age) and one telling detail, e.g. 'পাশের বাড়ির সরলা পিসি - বিধবা, একা থাকেন, পাড়ার সব খবর তাঁর কাছে।' For a ghost: only how people first meet it (e.g. 'a woman in a white saree at the ghat'), never revealing early that it is a ghost",
@@ -4626,6 +4704,7 @@ class Cast:
         return p
 
 
+CAST_SHEET = []                # [full-size cast sheet picture, names left -> right] - the acting finds who speaks
 CINEMA_NOTE = [""]             # (6 Dec 2026) this video's cinema-school skills, added to every picture prompt
 CF_QUOTA_OUT = False
 PIC_W, PIC_H = 1024, 576        # 16:9; scaled up to 1280x720 for the video
@@ -4663,6 +4742,36 @@ def _prod_report(title, video, gate, failed="", results=None):
         log("  production report + contact sheet written")
     except Exception as e:
         log("  production report skipped:", str(e)[:120])
+
+
+def acting_test_run():
+    """(7 Dec 2026) the face + body acting tests (act25d) on the cached paintings of 6 Dec 8 PM and that video's
+    ORIGINAL voices (downloaded from the 'videos' release): face matrix, blink sequence, side profile, a ~20 s
+    test film, the 46 s before/after scene. No Cloudflare picture, nothing posted; the results go to Telegram."""
+    out = os.path.join(WORK, "acting_test")
+    os.makedirs(out, exist_ok=True)
+    vid = os.path.join(out, "2026-12-06-20.mp4")
+    if not os.path.exists(vid):
+        run(["curl", "-sL", "-m", "900", "-o", vid,
+             "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-06-20.mp4"])
+    run([sys.executable, os.path.join(HERE, "facial_test.py"), out, "--video", vid])
+    os.environ["ACT_TESTS"] = env("ACT_TESTS") or "F"
+    run([sys.executable, os.path.join(HERE, "acting_test.py"), out, "--video", vid])
+    files = [os.path.join(out, f) for f in ("corrected_contact_sheet.jpg", "blink_sequence.jpg",
+                                             "side_profile_before_after.jpg", "facial_animation_test.mp4",
+                                             "side_profile_speech.mp4", "test_F_before_after.mp4")]
+    tok, chat = env("TELEGRAM_BOT_TOKEN"), env("TELEGRAM_CHAT_ID")
+    for f in files:
+        if tok and chat and os.path.exists(f) and os.path.getsize(f) < 48_000_000 and not MOCK:
+            try:
+                kind = "video" if f.endswith(".mp4") else "document"
+                with open(f, "rb") as fh:
+                    requests.post(f"https://api.telegram.org/bot{tok}/send{kind.capitalize()}",
+                                  data={"chat_id": chat, "caption": "🧪 " + os.path.basename(f)},
+                                  files={kind: (os.path.basename(f), fh)}, timeout=300)
+            except Exception:
+                pass
+    _tg_text("🧪 অভিনয়-পরীক্ষা শেষ (কিছু প্রকাশ হয়নি) - সব ফাইল run-এর artifact 'horror-video'-তে।")
 
 
 def cf_request(model, prompt, ref_path=None, w=PIC_W, h=PIC_H, seed=None):
@@ -4778,6 +4887,7 @@ def make_cast_sheet(cast, path, seed):
               f"facing the camera, neutral grey studio background, even soft light. {cast.describe(humans)}")
     plain = [c for c in humans if not str(c.get("kind", "")).startswith("ghost")] or humans
     for attempt in range(3):
+        drawn = plain if attempt == 2 else humans
         if attempt == 1:          # the safety filter said no: gentler words, a new seed
             prompt = soften(prompt)
         elif attempt == 2:        # still no: only the living people (ghosts are drawn later, scene by scene)
@@ -4791,6 +4901,7 @@ def make_cast_sheet(cast, path, seed):
             im.thumbnail((508, 508))
             im.save(path, quality=92)
             cast.ref = path
+            CAST_SHEET[:] = [path + ".raw", [str(c.get("name", "")) for c in drawn]]   # (7 Dec 2026) who is who
             return True
         except Exception as e:
             log(f"  cast sheet attempt {attempt + 1} failed: {str(e)[:200]}")
@@ -5177,7 +5288,7 @@ def _gemini_persona(voices, speaker, revealed=True):
     voice = voices.gemini_map.get(c["name"].lower(), GEMINI_VOICES[(g, ag)])
     st_ = str(c.get("speech_style") or "").lower()
     dialect_note = ""
-    if "non_bengali" in st_ or any(h in f"{c.get('name', '')} {c.get('look', '')}".lower() for h in NON_BENGALI_HINTS):
+    if "non_bengali" in st_ and explicitly_non_bengali(c):
         dialect_note = ", speaking Bengali with a natural Hindi-speaker accent and Hindi-mixed phrasing"
     elif "rural" in st_:
         dialect_note = ", speaking authentic rural Bengal village dialect"
@@ -8382,6 +8493,8 @@ def build_video(scene_parts, lang, out):
             _c25["actions"] = [str(ln.get("action") or ln.get("en") or "") for ln in spoken]
             _c25["speakers"] = [str(ln.get("speaker") or "") for ln in spoken]
             _c25["revealed"] = [bool(ln.get("_revealed", False)) for ln in spoken]
+            if len(CAST_SHEET) == 2:
+                _c25["cast_sheet"], _c25["cast_names"] = CAST_SHEET[0], list(CAST_SHEET[1])
             comp_ = {"cartoon25d": _c25}
         tv_done = False
         if sp.get("tvtoon") is not None and not comp_:   # 23 Nov 2026: the TV cartoon, on the bot's own lines
@@ -15926,6 +16039,8 @@ def main():
         return hybrid_test_run()
     if env("MODE") == "rig_test":
         return rig_test_run()
+    if env("MODE") == "acting_test":                 # (7 Dec 2026) face + body acting tests - no picture, not posted
+        return acting_test_run()
     if env("MODE") == "clone_test":                  # (2 Dec 2026) two sample lines in YOUR voice to your Telegram
         return clone_test_run()
     if env("MODE") == "pose_art":
@@ -16111,6 +16226,7 @@ def main():
         log("  language purifier skipped:", str(e)[:120])
     try:
         character_dialect_pass(story, lang)
+        bengali_purity_pass(story, lang)
     except Exception as e:
         log("  character dialect pass skipped:", str(e)[:120])
     honest_meta(story, lang)                          # v112 (also for stories written before this rule)
@@ -16237,6 +16353,8 @@ def main():
         if use_25d and os.path.exists(_pre_cast) and os.path.getsize(_pre_cast) > 2000:
             shutil.copy(_pre_cast, os.path.join(WORK, "cast.jpg"))
             cast.ref = os.path.join(WORK, "cast.jpg")
+            CAST_SHEET[:] = [_pre_cast + ".raw" if os.path.exists(_pre_cast + ".raw") else _pre_cast,
+                             [str(c.get("name", "")) for c in cast.chars.values()]]
             log("Cast reference picture loaded from pre-built cinematic cache")
         else:
             log("Cast reference picture")

@@ -150,7 +150,7 @@ def background(L, sec):
 FEAR_EMO = ("scared", "shout", "crying", "terrified", "panic", "fear", "afraid", "shock", "shocked", "nervous")
 
 
-def body(L, src, alpha, sec, speaking=False, mouth=0.0, emo="", motion="idle"):
+def body(L, src, alpha, sec, speaking=False, mouth=0.0, emo="", motion="idle", jaw=True):
     """THE PAINTED PERSON ACTS (owner's skill 'realistic-living-cartoon': no photograph moved round the screen).
     One mesh warp of the person's own picture - never a redrawn face:
       * breathing: chest, shoulders and head rise and fall - calm ~15 / min, frightened ~30 / min and deeper;
@@ -205,7 +205,7 @@ def body(L, src, alpha, sec, speaking=False, mouth=0.0, emo="", motion="idle"):
     DX += hw * (-(gy - neck_y) * theta)
     DY += hw * ((gx - hcx) * theta + nod + back)
     # the jaw
-    if speaking and faces and on("C25D_JAW") and faces[0]["box"][2] >= 60 * px and mouth > 0.05:
+    if jaw and speaking and faces and on("C25D_JAW") and faces[0]["box"][2] >= 60 * px and mouth > 0.05:
         fx_, fy_, fw_, fh_ = faces[0]["box"]
         mxc, myc, mw_ = faces[0].get("mouth") or (fx_ + fw_ / 2, fy_ + fh_ * 0.75, fw_ * 0.4)
         jaw = mouth * 0.055 * fh_

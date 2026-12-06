@@ -425,7 +425,7 @@ def render_frame_25d(
     L, W, H, f, sec, t_norm, shot_kind, mood, wx, tex,
     flicker_val=0.0, mouth=0.0, blink=0.0, shape="a", gaze=(0.0, 0.0),
     speaking=False, emo="", motion_verb="idle", jump_dt=None, flash_on=False,
-    ghost_face=None, direction=1, animate_mod=None, impact_dt=None,
+    ghost_face=None, direction=1, animate_mod=None, impact_dt=None, act_ctx=None,
 ):
     """Render one full 2.5D multi-plane animated cartoon frame (float32 BGR -> uint8 BGR)."""
     ease = 0.5 - 0.5 * math.cos(math.pi * max(0.0, min(1.0, t_norm)))
@@ -548,7 +548,17 @@ def render_frame_25d(
     # --- LAYER 3: Foreground Illustrated Character (1.38x parallax + story acting + face anim) ---
     if L["has_fg"]:
         src = L["fg"]
-        if animate_mod is not None and L.get("faces"):
+        ACT = None
+        if act_ctx is not None:                                 # (7 Dec 2026) the face + body acting (act25d)
+            try:
+                import act25d as ACT
+                if not ACT.on() or not ACT.analyse(L).get("ok"):
+                    ACT = None
+                else:
+                    ACT.identify(L, act_ctx.get("cast_sheet"), act_ctx.get("cast_names"))
+            except Exception:
+                ACT = None
+        if animate_mod is not None and L.get("faces") and ACT is None:
             try:
                 clear_faces = [fc for fc in L["faces"] if fc.get("box", (0, 0, 0, 0))[2] >= 72]
                 if clear_faces:
@@ -606,9 +616,14 @@ def render_frame_25d(
         Mf[1, 2] += (cam_py - pivot_y) + pan_y * 0.20 + char_dy + shy * 0.18
 
         fga = L["fg_a"]
+        if ACT is not None:
+            try:
+                src, fga = ACT.frame(L, src, fga, sec, act_ctx)
+            except Exception:
+                src, fga = L["fg"], L["fg_a"]
         if AL is not None and AL.on():                          # the person breathes and sways (not a stiff sticker)
             try:
-                src, fga = AL.body(L, src, fga, sec, speaking, mouth, emo, motion_verb)
+                src, fga = AL.body(L, src, fga, sec, speaking, mouth, emo, motion_verb, jaw=ACT is None)
             except Exception:
                 fga = L["fg_a"]
         fgw = cv2.warpAffine(src, Mf, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0)
@@ -725,6 +740,20 @@ def render_scene(
         hits = []
     actions_list = meta.get("actions") or []
     ghost_names = meta.get("ghost_names") or []
+    lip_track, act_on = {}, False
+    try:
+        import act25d as _ACT
+        act_on = _ACT.on()
+    except Exception:
+        act_on = False
+    if act_on:
+        try:                                                    # (7 Dec 2026) Bengali lip-sync for the dialogue
+            import lipsync_bn as LB
+            lip_track, lip_method = LB.scene_track(audio, talk, env_track, FPS)
+            log(f"    acting: lip-sync {lip_method}, {len(lip_track)} speaking frames")
+            meta["lip_method"] = lip_method
+        except Exception as e:
+            log(f"    acting: lip-sync skipped ({str(e)[:80]})")
     fxi = scene_fx or {}
 
     ff = subprocess.Popen(
@@ -753,13 +782,14 @@ def render_scene(
             L = split_25d_layers(img, W, H, cutout_fn=cutout_fn)
             t_norm = min(1.0, max(0.0, (sec - st) / max(en - st, 0.1)))
 
-            mouth, emo, shape, speaking, verb = 0.0, "", "a", False, "idle"
+            mouth, emo, shape, speaking, verb, spk_now = 0.0, "", "a", False, "idle", ""
             for ti, tl in enumerate(talk):
                 ta, tb, nar, em, tx = tl[0], tl[1], tl[2], tl[3], tl[4]
                 if ta <= sec < tb:
                     emo = str(em or "").lower()
                     act_txt = actions_list[ti] if ti < len(actions_list) else ""
                     spk_txt = meta.get("speakers", [""] * len(talk))[ti] if ti < len(meta.get("speakers", [])) else ""
+                    spk_now = "" if nar else spk_txt
                     rev_list = meta.get("revealed") or []
                     is_rev = bool(rev_list[ti]) if ti < len(rev_list) else False
                     verb = detect_motion(tx, act_txt, emo, spk_txt, ghost_names, revealed=is_rev)
@@ -808,6 +838,12 @@ def render_scene(
                 direction=1 if (idx + k) % 2 == 0 else -1,
                 animate_mod=animate_mod,
                 impact_dt=next((sec - h for h in hits if 0.0 <= sec - h < 0.4), None),
+                act_ctx=({"speaking": f in lip_track, "mouth": lip_track.get(f), "speaker_name": spk_now,
+                          "cast_sheet": meta.get("cast_sheet"), "cast_names": meta.get("cast_names"),
+                          "speaker_pick": meta.get("act_speaker_pick"), "blinks": meta.get("act_blinks"),
+                          "emo": emo, "motion": verb, "dt": 1.0 / FPS,
+                          "stress": float(np.clip((env_track[f] - 0.45) / 0.4, 0, 1)) if f < len(env_track) and f in lip_track else 0.0}
+                         if act_on else None),
             )
 
             dip = (os.environ.get("C25D_DIP", "1") != "0" and shot_kind == "dramatic_closeup"
