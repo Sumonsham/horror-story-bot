@@ -4772,9 +4772,18 @@ def walk_test_run():
                                        ensure_ascii=False)[:600])
         except Exception as e:
             log("walk v2 failed:", str(e)[:200])
+        # (7 Dec 2026) the long tests: 30 s / 60 s, a long line, walk-stop-walk, ltr / rtl (engine test with the
+        # identity gate set aside - production keeps the gate) + the gate's own verdict on these poses
+        try:
+            import walk_long_test as WLT
+            rep2 = WLT.main(os.path.join(out, "long"), gate_off=True)
+            log("walk long tests:", json.dumps(rep2.get("tests"), ensure_ascii=False)[:900])
+        except Exception as e:
+            log("walk long tests failed:", str(e)[:200])
     tok, chat = env("TELEGRAM_BOT_TOKEN"), env("TELEGRAM_CHAT_ID")
     for f in ("walk_poses_sheet.jpg", "walking_test_full.mp4", "walking_test_closeup.mp4", "walk_cycle_order.jpg",
-              "walking_v2_full.mp4", "walking_v2_feet_closeup.mp4", "walk_v2_qa.json"):
+              "walking_v2_full.mp4", "walking_v2_feet_closeup.mp4", "walk_v2_qa.json",
+              "long/T3_long_dialogue_12s.mp4", "long/T4_walk_stop_walk.mp4", "long/walk_long_qa.json"):
         p_ = os.path.join(out, f)
         if tok and chat and os.path.exists(p_) and not MOCK:
             try:
@@ -7580,7 +7589,8 @@ def _walk_prepass(jobs):
         if made >= int(env("WALK_MAX_SETS") or 2) or CF_QUOTA_OUT or not budget_ok():
             break
         log(f"  walking: {os.path.basename(img)} ({wanted[img]:.1f} s of walking lines)")
-        pk = WC.prepare_pack(img, cf_fn, cutout, WORK, log=log)
+        pk = WC.prepare_pack(img, cf_fn, cutout, WORK, log=log,
+                             judge_fn=lambda ref_, ps_: _vision(WC.JUDGE_PROMPT, [ref_] + list(ps_), max_side=512))
         made += 1
         if pk:
             packs[img] = pk

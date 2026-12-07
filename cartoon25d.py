@@ -421,20 +421,44 @@ def _fog_slice(fog_tex, W, off):
 
 
 # ------------------------------------------------------------------ single 2.5D frame renderer
+_WALKERS = {}
+
+
 def _walk_layer(packs, img, verb, sec, talk, W, H):
-    """(7 Dec 2026) the walking person for this frame when the line says walk / run and this painting has a checked
-    pose pack; else None (the usual scene)"""
-    if verb not in ("walk", "run") or not packs or img not in packs:
+    """(7 Dec 2026) the walking person for this frame: during a walk / run line of a painting with a checked pose
+    pack she walks (distance-aware, walk-in-place when the space is used up, eased start and stop on a contact pose);
+    after a walk line in the same clip she stands where she stopped, settled and breathing (no jump back to the
+    painted spot). Otherwise None (the usual scene)."""
+    if not packs or img not in packs:
         return None
     try:
         import walkcycle as WC
         if not WC.on():
             return None
-        line = next((tl for tl in talk if tl[0] <= sec < tl[1]), None)
-        if line is None:
+        import threading
+        key = (packs[img], threading.get_ident())             # parallel clips never share a walker
+        wk = _WALKERS.get(key)
+        if wk is None or sec < wk.last_t - 1e-6:               # a new clip starts its own walker
+            P = WC.load_pack(packs[img])
+            if P.get("v") != 2:
+                if verb not in ("walk", "run"):
+                    return None
+                line = next((tl for tl in talk if tl[0] <= sec < tl[1]), None)
+                if line is None:
+                    return None
+                return WC.frame_layer(P, sec - line[0], max(0.5, line[1] - line[0]), W, H, run=(verb == "run"))
+            wk = WC.Walker(P, W, H)
+            _WALKERS[key] = wk
+        wk.last_t = sec
+        line = None
+        if verb in ("walk", "run"):
+            tl = next((tl for tl in talk if tl[0] <= sec < tl[1]), None)
+            if tl is not None:
+                line = (float(tl[0]), float(tl[1]))
+        r = wk.at(sec, line, run=(verb == "run"))
+        if r is None:
             return None
-        return WC.frame_layer(WC.load_pack(packs[img]), sec - line[0], max(0.5, line[1] - line[0]), W, H,
-                              run=(verb == "run"))
+        return r[0], r[1], r[2]
     except Exception:
         return None
 

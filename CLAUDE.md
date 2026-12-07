@@ -335,3 +335,18 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   _GROUND_LOCK / _DIRECTION (auto|ltr|rtl) / _POSE_COUNT / _MAX_TRAVEL / _FACING. walk_test also renders v2 from the
   cached poses (no Cloudflare). First real pack (assets/walk_poses/shot_03_00): legs move, measured planted-foot
   slide mean ~1.2 px/frame, but 5 of 8 poses differ in face / feet (shoes) -> production rejects that pack.
+- Walk v2 identity + long-line fix (owner, 7 Dec 2026 09:37): `identity_gate` rejects a pose BEFORE the cycle is built
+  when its face / hair, clothing or feet band differs (WALK_CONSIST_MIN), its body proportions differ (>20%), its
+  costume differs from the painted person, or the vision judge (production: Gemini `_vision`, `JUDGE_PROMPT`, free)
+  says another face / hair / outfit, distorted, or another FOOTWEAR than the character's (the reference's, else the
+  majority; barefoot never becomes shoes). Fewer than HORROR_WALK_MIN_POSES (6) left = no walking, reason logged.
+  (HORROR_WALK_GATE=0 only in the engine tests.) The cached shot_03_00 poses: only 2 of 8 pass -> no walking for her.
+  `pin_feet`: each cycle frame is placed so the foot on the ground stays put (most frames 0 px; the pictures' own
+  mismatches stay as a few 20-55 px re-pins); in-betweens re-grounded (feet off ground 15 -> 4 px). `Walker`
+  (cartoon25d._walk_layer, one per clip process): `plan_line` fits the pace to the line (down to
+  HORROR_WALK_MIN_PACE 0.6), she sets off from her painted spot toward the larger space, eases in from 35% speed and
+  stops ON a contact pose; when the middle 60% is used up she WALKS IN PLACE (legs / arms go on, never frozen); after
+  a walk line she stands where she stopped, settling + breathing, and the next walk line starts from there (turns
+  round when no room ahead). Tests: `walk_long_test.py` (30 s, 60 s, long line, walk-stop-walk, ltr, rtl; walk_test
+  mode runs it). Honest limits: in-place on a still painting = the feet slide against the floor (a treadmill) - real
+  tracking would need a wider painting; toward / away from camera not supported.

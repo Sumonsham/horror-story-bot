@@ -287,7 +287,77 @@ def suitable(L, H=720):
     return True, "ok"
 
 
-def prepare_pack(painting, cf_fn, cutout, work_dir, log=print):
+JUDGE_PROMPT = (
+    "Picture 1 is the REFERENCE woman of a story. Pictures 2 and on are walking poses that must show EXACTLY the same "
+    "person. For each pose picture judge strictly: same_person (the same face: shape, age, features), same_hair (the "
+    "same hairstyle / bun / hair length), same_outfit (the same saree, blouse colour, border and jewellery), footwear "
+    "(what is on HER feet: 'barefoot', 'sandals', 'heels', 'shoes' or 'unclear'), distorted (extra / missing / broken "
+    "limbs, a melted face or feet). Answer ONLY JSON: {\"reference_footwear\": \"barefoot|sandals|heels|shoes|unclear\", "
+    "\"poses\": [{\"pose\": 1, \"same_person\": true, \"same_hair\": true, \"same_outfit\": true, "
+    "\"footwear\": \"barefoot\", \"distorted\": false}]}")
+
+
+def identity_gate(poses, judged=None, sims=None):
+    """STRICT IDENTITY GATE (owner, 7 Dec 2026): a pose is kept only when it is the same character as the others -
+    face / hair (head band), clothing (body band), feet / footwear (feet band) against the pack's median
+    (WALK_CONSIST_MIN 0.75), body proportions (shoulder width and figure height within 20% of the median), the
+    costume against the painted person (sims >= 0.55), and - when the vision judge has looked (production: Gemini,
+    free) - the same face, hair and outfit, no distortion, and ONE footwear: the reference's if it shows, else the
+    poses' majority (a barefoot character never gets shoes, nor the other way round). Returns (kept indices, report)."""
+    lim = float(os.environ.get("WALK_CONSIST_MIN") or 0.75)
+    cons = consistency(poses, min_sim=lim)
+    hs = [P["a"].shape[0] for P in poses]
+    sh = []
+    for P in poses:
+        m = P["a"] > 0.5
+        r = int(0.22 * m.shape[0])
+        sh.append(float(m[max(0, r - 3):r + 3].sum(1).mean()))
+    mh, ms = float(np.median(hs)), float(np.median(sh))
+    jl = {}
+    ref_fw = None
+    if isinstance(judged, dict):
+        ref_fw = str(judged.get("reference_footwear") or "").lower() or None
+        for r in judged.get("poses") or []:
+            try:
+                jl[int(r.get("pose")) - 1] = r
+            except (TypeError, ValueError):
+                pass
+    fws = [str(jl[i].get("footwear") or "unclear").lower() for i in jl]
+    known = [f for f in fws if f and f != "unclear"]
+    want_fw = ref_fw if ref_fw and ref_fw != "unclear" else (max(set(known), key=known.count) if known else None)
+    out, keep = [], []
+    for i, P in enumerate(poses):
+        why = []
+        if cons["head"][i] < lim:
+            why.append(f"face / hair looks different ({cons['head'][i]:.2f})")
+        if cons["body"][i] < lim:
+            why.append(f"clothing differs ({cons['body'][i]:.2f})")
+        if cons["feet"][i] < lim:
+            why.append(f"feet / footwear differ ({cons['feet'][i]:.2f})")
+        if abs(sh[i] - ms) > 0.2 * ms or abs(hs[i] - mh) > 0.2 * mh:
+            why.append("body proportions differ")
+        if sims is not None and i < len(sims) and sims[i] < 0.55:
+            why.append(f"costume differs from the painted person ({sims[i]:.2f})")
+        r = jl.get(i)
+        if r is not None:
+            if r.get("same_person") is False:
+                why.append("judge: not the same face")
+            if r.get("same_hair") is False:
+                why.append("judge: different hair")
+            if r.get("same_outfit") is False:
+                why.append("judge: different outfit")
+            if r.get("distorted") is True:
+                why.append("judge: distorted")
+            fw = str(r.get("footwear") or "unclear").lower()
+            if want_fw and fw != "unclear" and fw != want_fw:
+                why.append(f"judge: footwear {fw} (character: {want_fw})")
+        out.append({"pose": i, "file": os.path.basename(str(P.get("path", ""))), "reasons": why})
+        if not why or os.environ.get("HORROR_WALK_GATE") == "0":   # (=0 only in the engine tests, never in production)
+            keep.append(i)
+    return keep, {"kept": keep, "poses": out, "footwear": want_fw, "judge": bool(jl), "limit": lim}
+
+
+def prepare_pack(painting, cf_fn, cutout, work_dir, log=print, judge_fn=None):
     """the 8 poses of the person in this painting (made once, cached by the painting's name), checked; returns the
     path of a ready pack (npz) or None with the reason logged - then the scene is made the usual way"""
     import cv2
@@ -318,15 +388,28 @@ def prepare_pack(painting, cf_fn, cutout, work_dir, log=print):
         return None
     sims, ok_ = check_identity(np.clip(L["fg"][by0:by1, bx0:bx1], 0, 255).astype(np.uint8),
                                (L["fg_a"][by0:by1, bx0:bx1] * 255).astype(np.uint8), poses)
-    legs = leg_check(poses)
-    cons = consistency(poses)
-    qa = {"identity": sims, "legs": legs, "consistency": cons}
+    judged = None
+    if judge_fn is not None:
+        try:
+            judged = judge_fn(ref, paths)
+        except Exception as e:
+            log(f"    walk: the identity judge could not look ({str(e)[:100]})")
+    common = load_common(paths, int(by1 - by0), cutout)       # one common scale: proportions can be compared
+    if any(P is None for P in common):
+        log("    walk: a pose could not be cut out - not used")
+        return None
+    keep, gate = identity_gate(common, judged, sims)
+    legs = leg_check([poses[i] for i in keep]) if len(keep) >= 2 else {"mean": 0.0}
+    qa = {"identity": sims, "legs": legs, "gate": gate}
     with open(os.path.join(d, "qa.json"), "w") as f:
         json.dump(qa, f, indent=1)
-    if not all(ok_) or legs["mean"] <= 0.12 or not cons["ok"]:
-        log(f"    walk: rejected (identity {sims}, legs {legs['mean']}, same look pose to pose "
-            f"{ {k: min(v) for k, v in cons.items() if k != 'ok'} }) - the usual scene instead")
+    need = int(os.environ.get("HORROR_WALK_MIN_POSES") or 6)
+    if len(keep) < need or legs["mean"] <= 0.12:
+        why = "; ".join(f"pose {r['pose'] + 1}: {', '.join(r['reasons'])}" for r in gate["poses"] if r["reasons"])
+        log(f"    walk: NOT used - only {len(keep)} of {len(poses)} poses are the same person (need {need}); "
+            f"{why[:400]} - the usual scene instead")
         return None
+    paths = [paths[i] for i in keep]
     c = cfg()
     full = [P for P in load_common(paths, int(by1 - by0), cutout) if P is not None]
     ref_bgr, ref_a = L["fg"][by0:by1, bx0:bx1], L["fg_a"][by0:by1, bx0:bx1]
@@ -338,7 +421,8 @@ def prepare_pack(painting, cf_fn, cutout, work_dir, log=print):
         json.dump(qa, f, indent=1)
     save_pack(pack, frames, {"facing": facing, "fpp": rep["frames_per_pose"], "feet_y": float(L["feet_y"]),
                              "cx": float(L["cx"])})
-    log(f"    walk: pack ready for {os.path.basename(painting)} (identity {min(sims):.2f}, legs {legs['mean']})")
+    log(f"    walk: pack ready for {os.path.basename(painting)} ({len(keep)} poses kept, identity {min(sims):.2f}, "
+        f"legs {legs['mean']})")
     return pack
 
 
@@ -355,7 +439,8 @@ def load_pack(path):
         P = {"v": 2, "n": n, "frames": [(z[f"bgr{k}"].astype(np.float32), z[f"a{k}"].astype(np.float32) / 255.0)
                                         for k in range(n)],
              "anchors": z["anchors"], "world": z["world"], "cycle_travel": float(meta.get("cycle_travel") or 0.0),
-             "feet_y": float(meta.get("feet_y", 0.0)), "cx": float(meta.get("cx", 0.0)), "fpp": int(meta.get("fpp", 3))}
+             "feet_y": float(meta.get("feet_y", 0.0)), "cx": float(meta.get("cx", 0.0)), "fpp": int(meta.get("fpp", 3)),
+             "contact": [int(c) for c in meta.get("contact") or [0]]}
         _PACKS[path] = P
         return P
     P = {"poses": [(z[f"bgr{k}"].astype(np.float32), z[f"a{k}"].astype(np.float32) / 255.0) for k in range(n)],
@@ -789,7 +874,9 @@ def build_cycle(poses, c=None, log=print):
             for cbgr, ca, off, Wc in mids:
                 ys, xs = np.nonzero(ca > 0.05)
                 y0, x0 = ys.min(), xs.min()
-                fr = {"bgr": cbgr[y0:, x0:xs.max() + 1], "a": ca[y0:, x0:xs.max() + 1], "dx": 0.0, "key": None}
+                y1 = ys.max() + 1                             # (the warped feet can lift a little: the lowest
+                fr = {"bgr": cbgr[y0:y1, x0:xs.max() + 1],    #  opaque pixel goes back onto the ground line)
+                      "a": ca[y0:y1, x0:xs.max() + 1], "dx": 0.0, "key": None}
                 fr["_anchor_abs"] = off                     # anchor offset from the key pose's anchor (canvas based)
                 fr["_t"] = (len([1 for q in frames if q.get("key") is None and q.get("_pair") == k]) + 1) / float(fpp)
                 fr["_pair"] = k
@@ -818,6 +905,14 @@ def build_cycle(poses, c=None, log=print):
         out.append(f)
     for j, f in enumerate(out):
         f["dx"] = f["world"] - (out[j - 1]["world"] if j else out[-1]["world"] - acc)
+    pin = None
+    if c["ground_lock"] and (os.environ.get("HORROR_WALK_PIN_FEET") or "1") != "0":
+        pin = pin_feet(out, facing, float(np.mean(steps)) / fpp)
+        if pin:
+            for f, X in zip(out, pin["world"]):
+                f["world"] = X
+            for j, f in enumerate(out):
+                f["dx"] = f["world"] - (out[j - 1]["world"] if j else out[-1]["world"] - pin["cycle"])
     if not c["ground_lock"]:
         avg = float(np.mean([abs(s) for s in steps])) * facing / fpp
         for f in out:
@@ -825,8 +920,73 @@ def build_cycle(poses, c=None, log=print):
             f["world"] = None
     rep = {"order": orep, "ground": srep, "inbetween": irep, "frames_per_pose": fpp,
            "cycle_frames": len(out), "facing": srep["facing"],
-           "cycle_travel_px": round(float(sum(steps)), 1)}
+           "cycle_travel_px": round(float(pin["cycle"] if pin else sum(steps)), 1),
+           "feet_pinned": bool(pin), "pin": (pin or {}).get("report")}
     return out, rep
+
+
+def _ground_feet(a, anchor):
+    """the feet that touch the ground in this picture: [(x relative to the anchor, gap to the ground px)]"""
+    m = a > 0.5
+    rows = np.nonzero(m.any(1))[0]
+    if len(rows) == 0:
+        return []
+    h = rows.max() + 1
+    low = m[int(0.92 * h):h]
+    cols = np.nonzero(low.any(0))[0]
+    if len(cols) == 0:
+        return []
+    groups, st = [], cols[0]
+    for i in range(1, len(cols)):
+        if cols[i] - cols[i - 1] > max(3, 0.015 * h):
+            groups.append((st, cols[i - 1]))
+            st = cols[i]
+    groups.append((st, cols[-1]))
+    out = []
+    for g0, g1 in groups:
+        r = np.nonzero(m[:h, g0:g1 + 1].any(1))[0]
+        gap = float(h - 1 - r.max()) if len(r) else 99.0
+        if gap < 0.035 * h:
+            out.append((float((g0 + g1) / 2.0 - anchor), gap))
+    return out
+
+
+def pin_feet(frames, facing, mean_dx):
+    """FOOT PINNING (owner, 7 Dec 2026: "improve the worst-case foot sliding"): every frame of the cycle is placed so
+    the foot on the ground stays where it stood in the frame before; the body's travel is what the feet give. A frame
+    whose feet do not fit (the pose pictures disagree) moves by the mean step and the planted foot is taken again.
+    Returns {"world": [...], "cycle": travel of one loop, "report": {...}} or None when the feet cannot be read."""
+    n = len(frames)
+    F = [_ground_feet(f["a"], _frame_anchor(f)) for f in frames]
+    if sum(1 for x in F if x) < 0.7 * n or abs(mean_dx) < 0.5:
+        return None
+    X = [0.0]
+    lowest = min(F[0], key=lambda c: c[1]) if F[0] else (0.0, 0.0)
+    plant_w = X[0] + lowest[0]
+    pinned, repins = 0, 0
+    for j in range(1, n + 1):
+        cand = F[j % n]
+        best = None
+        for r, _ in cand:
+            dx = (plant_w - r) - X[-1]
+            lo_k = float(os.environ.get("HORROR_WALK_PIN_MIN") or -0.5)   # a tiny step back allowed
+            if dx * facing >= lo_k * abs(mean_dx) and abs(dx - mean_dx) <= 1.5 * abs(mean_dx):
+                if best is None or abs(dx - mean_dx) < abs(best - mean_dx):
+                    best = dx
+        if best is None:
+            best = mean_dx
+            repins += 1
+        else:
+            pinned += 1
+        X.append(X[-1] + best)
+        if cand:
+            lo = min(cand, key=lambda c: c[1])
+            plant_w = X[-1] + lo[0]                          # the lowest foot now carries her
+    cyc = X[n] - X[0]
+    if cyc * facing <= 0:
+        return None
+    return {"world": X[:n], "cycle": cyc,
+            "report": {"pinned_frames": pinned, "re_pinned_frames": repins, "cycle_travel_px": round(cyc, 1)}}
 
 
 def _frame_anchor(f):
@@ -865,73 +1025,216 @@ def save_pack(path, frames, meta):
     anchors = [float(f.get("_anchor_pic", _frame_anchor(f))) for f in frames]
     world = [float(f["world"]) if f.get("world") is not None else float(np.sum([g["dx"] for g in frames[:j + 1]]))
              for j, f in enumerate(frames)]
-    meta = dict(meta, cycle_travel=float(sum(f["dx"] for f in frames)))
+    contact = [j for j, f in enumerate(frames) if f.get("key") is not None and not f.get("hold")
+               and len(_ground_feet(f["a"], 0.0)) >= 2]
+    if not contact:
+        contact = [j for j, f in enumerate(frames) if f.get("key") is not None and not f.get("hold")] or [0]
+    meta = dict(meta, cycle_travel=float(sum(f["dx"] for f in frames)), contact=contact)
     np.savez_compressed(path, v=2, n=len(frames), anchors=np.array(anchors, np.float32),
                         world=np.array(world, np.float32), meta=json.dumps(meta), **arrs)
 
 
-def frame_layer_v2(P, t_walk, dur, W, H, run=False, fps=None):
-    """v2 pack: the frame of the cycle for this moment, placed so its anchor stands at the ground-locked world x.
-    Her travel is real (it comes from her feet), so on a long line she would leave the picture: she walks at most
-    HORROR_WALK_MAX_TRAVEL (0.6) of the picture's width, centred on her painted spot, and then STOPS on a key pose
-    (both feet on the ground) - she is never slid, slowed or scrolled to fit."""
-    fps = fps or cfg()["fps"]
+def mirrored(P):
+    """the same pack walking the other way (a side-view walk mirrored is still a correct walk)"""
+    if "_mirror" in P:
+        return P["_mirror"]
+    M = dict(P)
+    M["frames"] = [(b[:, ::-1].copy(), a[:, ::-1].copy()) for b, a in P["frames"]]
+    M["anchors"] = np.array([P["frames"][j][1].shape[1] - float(P["anchors"][j]) for j in range(P["n"])], np.float32)
+    M["world"] = -np.asarray(P["world"], np.float32)
+    M["cycle_travel"] = -float(P["cycle_travel"])
+    M["_mirror"] = P
+    P["_mirror"] = M
+    return M
+
+
+def plan_line(P, dur, W, fps, x_start=None, j_start=None, run=False):
+    """DISTANCE-AWARE WALK for one line (owner, 7 Dec 2026: "she reaches the end in 2 s and then stands still"):
+      * the walking space is the middle 60% of the picture (she never leaves it);
+      * the walking speed is fitted to the line: slower steps (down to HORROR_WALK_MIN_PACE 0.6 of the normal
+        cadence) when the line is long, never faster than normal;
+      * when even the slow walk would run out of space she goes on WALKING IN PLACE - legs, arms and body keep the
+        cycle, she does not freeze while the line is still being spoken;
+      * the start eases in from a contact pose (weight transfer) and the end eases out and stops ON a contact pose
+        (both feet on the ground) - no jump.
+    Returns a plan dict used by layer_at()."""
     n = P["n"]
-    fpp = max(1, int(P.get("fpp") or 3))
-    cyc = float(P["cycle_travel"])                            # one cycle's ground-locked travel (signed)
+    C = float(P["cycle_travel"])
+    facing = 1.0 if C >= 0 else -1.0
+    v0 = abs(C) / n                                            # px per cycle frame (ground-locked)
     rate = 1.5 if run else 1.0
-    per_frame = abs(cyc) / n * rate
-    max_trav = float(os.environ.get("HORROR_WALK_MAX_TRAVEL") or 0.6) * W
-    want = dur * fps * rate
-    walk_frames = want if per_frame * want <= max_trav else max_trav / max(1e-6, per_frame)
-    walk_frames = max(fpp, int(walk_frames // fpp) * fpp)     # stop on a key pose
-    fi = min(t_walk * fps * rate, walk_frames)
-    j = int(fi) % n
-    cycles = int(fi) // n
-    total = cyc * (walk_frames / float(n))
-    lo, hi = 0.2 * W, 0.8 * W                                  # her anchor stays inside the middle 60%
-    if abs(total) > hi - lo:
-        walk_frames = max(fpp, int(((hi - lo) / max(1e-6, per_frame)) // fpp) * fpp)
-        fi = min(t_walk * fps * rate, walk_frames)
-        j, cycles = int(fi) % n, int(fi) // n
-        total = cyc * (walk_frames / float(n))
-    x0 = float(np.clip(P["cx"] - total / 2.0, lo - min(0.0, total), hi - max(0.0, total)))
-    X = x0 + cycles * cyc + float(P["world"][j])
+    lo, hi = 0.2 * W, 0.8 * W
+    contact = P.get("contact") or [0]
+    j0 = int(j_start if j_start is not None else contact[0])
+    ta = td = min(0.35, dur / 4.0)
+    cruise = max(0.0, dur - (ta + td) / 2.0)                  # the accel / decel ramps count half
+    if x_start is None:                                        # she sets off from her own painted spot
+        x_start = float(np.clip(P["cx"], lo, hi))
+    space = (hi - x_start) if facing > 0 else (x_start - lo)
+    space = max(0.0, space)
+    min_pace = float(os.environ.get("HORROR_WALK_MIN_PACE") or 0.6)
+    full = v0 * fps * rate * cruise                            # travel at the normal pace
+    pace = 1.0 if full <= space or full <= 0 else max(min_pace, space / full)
+    phase_total = fps * rate * pace * cruise                   # cycle frames walked in the line
+    # land on a contact pose: the nearest one to where the phase would end
+    end = j0 + phase_total
+    best = None
+    for c in contact:
+        for k in range(int(end // n) - 1, int(end // n) + 2):
+            cand = k * n + c
+            if cand > j0 and (best is None or abs(cand - end) < abs(best - end)):
+                best = cand
+    if best is not None and cruise > 0:
+        pace *= (best - j0) / max(1e-6, phase_total)
+        phase_total = best - j0
+    return {"n": n, "C": C, "facing": facing, "j0": j0, "x0": float(x_start), "space": space, "pace": pace,
+            "ta": ta, "td": td, "dur": dur, "fps": fps, "rate": rate, "phase_total": phase_total,
+            "in_place_after": space / max(1e-6, v0)}           # cycle frames after which she walks in place
+
+
+def _phase(pl, t):
+    """cycle frames walked by time t (smooth ease-in, cruise, ease-out)"""
+    ta, td, dur = pl["ta"], pl["td"], pl["dur"]
+    k = pl["fps"] * pl["rate"] * pl["pace"]
+    t = min(max(t, 0.0), dur)
+    b = 0.35                                                   # she sets off / stops with a real first step
+    ph = 0.0
+    a = min(t, ta)                                             # ease in: the speed rises (smoothstep from 35%)
+    if ta > 0:
+        u = a / ta
+        ph += k * ta * (b * u + (1 - b) * (u ** 3 - 0.5 * u ** 4))
+    if t > ta:
+        ph += k * (min(t, dur - td) - ta)
+    if t > dur - td and td > 0:
+        u = (t - (dur - td)) / td
+        ph += k * td * (b * u + (1 - b) * (u - u ** 3 + 0.5 * u ** 4))
+    full = k * ((dur - ta - td) + (b + (1 - b) / 2) * (ta + td))
+    return ph * (pl["phase_total"] / full) if full > 0 else 0.0
+
+
+def layer_at(P, pl, t, W, H):
+    """the walking person at time t of the planned line: (src, alpha, X, frame index, walking-in-place?)"""
+    n = pl["n"]
+    ph = _phase(pl, t)
+    jj = pl["j0"] + int(ph)
+    j = jj % n
+    cyc0, j0 = divmod(pl["j0"], n)
+    cyc, _ = divmod(jj, n)
+    travelled = (cyc - cyc0) * pl["C"] + float(P["world"][j]) - float(P["world"][j0])
+    in_place = abs(travelled) > pl["space"]
+    if in_place:                                               # out of space: the legs go on, she stays
+        travelled = pl["facing"] * pl["space"]
+    X = pl["x0"] + travelled
     bgr, a = P["frames"][j]
+    return _place(bgr, a, X, float(P["anchors"][j]), P["feet_y"], W, H) + (float(X), j, in_place)
+
+
+def _place(bgr, a, X, anchor, feet_y, W, H, sy=1.0, sx=0.0):
+    import cv2
+    if sy != 1.0 or sx:                                        # breathing / weight shift, sub-pixel, feet fixed
+        h0, w0 = a.shape
+        M = np.float32([[1.0, sx / max(1.0, h0) * 0.0, 0.0], [0.0, sy, (1.0 - sy) * (h0 - 1)]])
+        # the upper body leans by sx px at the head, nothing at the feet (a shear, so the feet stay planted)
+        M[0, 1] = -sx / max(1.0, h0)
+        M[0, 2] = sx
+        bgr = cv2.warpAffine(bgr, M, (w0, h0), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
+        a = cv2.warpAffine(a, M, (w0, h0), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
     h, w = a.shape
-    left = int(round(X - float(P["anchors"][j])))
-    top = int(round(P["feet_y"] - h))
+    left = int(round(X - anchor))
+    top = int(round(feet_y - h))
     src = np.zeros((H, W, 3), np.float32)
     al = np.zeros((H, W), np.float32)
     y0, y1, xa, xb = max(0, top), min(H, top + h), max(0, left), min(W, left + w)
     if y1 > y0 and xb > xa:
         src[y0:y1, xa:xb] = bgr[y0 - top:y1 - top, xa - left:xb - left]
         al[y0:y1, xa:xb] = a[y0 - top:y1 - top, xa - left:xb - left]
-    return src, al, float(X)
+    return src, al
 
 
-def measure_slide(layers, fps):
-    """FOOT CONTACT check on the rendered layers: the lowest foot (on the ground) is followed frame to frame; while
-    the same foot stays planted its world x must not move. Returns px per frame (mean / max) and float (px between
-    the lowest foot and the ground line)."""
+def settled_at(P, X, j, t_since, W, H):
+    """after a stop: the contact pose she stopped on, the body settling (a small dip in the first 0.35 s) and then
+    breathing - never a frozen sticker"""
+    bgr, a = P["frames"][j]
+    dip = 0.006 * np.sin(np.pi * min(1.0, t_since / 0.35)) if t_since < 0.35 else 0.0
+    sy = 1.0 - dip + 0.0035 * np.sin(2 * np.pi * t_since / 3.6 + 0.6)      # breathing never starts at rest
+    sx = 1.6 * np.sin(2 * np.pi * t_since / 5.3)              # a slow weight shift: the head moves, the feet stay
+    return _place(bgr, a, X, float(P["anchors"][j]), P["feet_y"], W, H, sy=sy, sx=sx)
+
+
+def frame_layer_v2(P, t_walk, dur, W, H, run=False, fps=None, x_start=None, j_start=None):
+    """one walking line from its start (no earlier state): plan + the layer at t_walk"""
+    fps = fps or cfg()["fps"]
+    pl = plan_line(P, dur, W, fps, x_start=x_start, j_start=j_start, run=run)
+    src, al, X, j, _ = layer_at(P, pl, t_walk, W, H)
+    return src, al, X
+
+
+class Walker:
+    """the walking person of ONE painting through a clip: walk lines are planned one after the other (she goes on
+    from where she stopped, on the pose she stopped on); between them she stands settled and breathing; when the
+    space in front of her is used up she turns (mirrored pack) for the next walking line"""
+
+    def __init__(self, P, W, H, fps=None):
+        self.P0, self.W, self.H = P, W, H
+        self.fps = fps or cfg()["fps"]
+        self.P = P
+        self.plan = None
+        self.line = None
+        self.pending = None
+        self.stop = None                                       # (X, j, t_stop)
+        self.last_t = -1.0
+
+    def at(self, t, line=None, run=False):
+        """t = clip seconds; line = (start, end) of the walking line now, or None (not walking)"""
+        if line is not None:
+            if self.line != line:
+                self.line = line
+                xs, js = (self.stop[0], self.stop[1]) if self.stop else (None, None)
+                x_ = xs if xs is not None else float(np.clip(self.P["cx"], 0.2 * self.W, 0.8 * self.W))
+                fwd = (self.W * 0.8 - x_) if self.P["cycle_travel"] >= 0 else (x_ - self.W * 0.2)
+                back = 0.6 * self.W - fwd
+                auto = cfg()["direction"] not in ("ltr", "rtl")
+                if (fwd < 0.2 * self.W or (auto and xs is None)) and back > fwd:   # more room behind: she turns
+                    self.P = mirrored(self.P)
+                    js = None
+                self.plan = plan_line(self.P, max(0.5, line[1] - line[0]), self.W, self.fps, x_start=xs,
+                                      j_start=js, run=run)
+                _, _, Xf, jf, _ = layer_at(self.P, self.plan, self.plan["dur"], 4, 4)
+                self.pending = (Xf, jf, line[1])               # where / how she will stand when the line ends
+            src, al, X, j, inplace = layer_at(self.P, self.plan, t - line[0], self.W, self.H)
+            self.stop = self.pending
+            return src, al, X, ("in_place" if inplace else "walk")
+        if self.stop is None:
+            return None
+        X, j, t_stop = self.stop
+        src, al = settled_at(self.P, X, j, max(0.0, t - t_stop), self.W, self.H)
+        return src, al, X, "settled"
+
+
+def measure_slide(layers, fps, skip=None):
+    """FOOT CONTACT check on the rendered layers: in every frame the feet that touch the ground are found; from one
+    frame to the next the foot that stayed on the ground is the one that moved least - that movement is the slide.
+    `skip` = frame indices left out (walk-in-place frames, measured separately). Also the gap between the lowest
+    foot and the ground line."""
     slides, floats, prev = [], [], None
-    for al, ground in layers:
+    skip = skip or set()
+    for i, (al, ground) in enumerate(layers):
         m = al > 0.5
         rows = np.nonzero(m.any(1))[0]
         if len(rows) == 0:
             prev = None
             continue
-        bottom = rows.max()
-        floats.append(float(abs(ground - 1 - bottom)))
-        band = m[max(0, bottom - 3):bottom + 1]
-        cols = np.nonzero(band.any(0))[0]
-        x = float(np.median(cols)) if len(cols) else None
-        if prev is not None and x is not None and abs(x - prev) < 25:   # same foot still planted
-            slides.append(abs(x - prev))
-        prev = x
-    return {"planted_foot_slide_px_mean": round(float(np.mean(slides)) if slides else 0.0, 2),
-            "planted_foot_slide_px_p95": round(float(np.percentile(slides, 95)) if slides else 0.0, 2),
-            "feet_off_ground_px_max": round(float(max(floats)) if floats else 0.0, 1)}
+        floats.append(float(abs(ground - 1 - rows.max())))
+        cur = [x for x, _ in _ground_feet(al, 0.0)]
+        if prev and cur and i not in skip:
+            slides.append(min(abs(x - y) for x in cur for y in prev))
+        prev = cur
+    sl = np.array(slides) if slides else np.zeros(1)
+    return {"planted_foot_slide_px_mean": round(float(sl.mean()), 2),
+            "planted_foot_slide_px_p95": round(float(np.percentile(sl, 95)), 2),
+            "planted_foot_slide_px_max": round(float(sl.max()), 2),
+            "feet_off_ground_px_max": round(float(max(floats)) if floats else 0.0, 1),
+            "frames_measured": len(slides)}
 
 
 def _shadowed(bg, al, feet_y, W, H):

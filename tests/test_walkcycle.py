@@ -110,3 +110,61 @@ def test_v2_settings_names(monkeypatch):
     monkeypatch.setenv("HORROR_WALK_ENABLED", "1")
     monkeypatch.setenv("HORROR_WALK_DIRECTION", "RTL")
     assert WC.on() and WC.cfg()["direction"] == "rtl"
+
+
+def _pack(tmp_path, monkeypatch):
+    monkeypatch.setenv("HORROR_WALK_INTERPOLATION", "0")
+    frames, rep = WC.build_cycle(_cycle(), log=lambda *a: None)
+    frames, facing = WC.orient(frames, rep, "auto")
+    p = str(tmp_path / "pk.npz")
+    WC.save_pack(p, frames, {"facing": facing, "fpp": rep["frames_per_pose"], "feet_y": 600.0, "cx": 640.0})
+    WC._PACKS.pop(p, None)
+    return WC.load_pack(p)
+
+
+def test_identity_gate_footwear_and_judge():
+    poses = _cycle()
+    judged = {"reference_footwear": "unclear", "poses": [
+        {"pose": i + 1, "same_person": i != 2, "same_hair": True, "same_outfit": True,
+         "footwear": "heels" if i == 5 else "barefoot", "distorted": False} for i in range(8)]}
+    keep, rep = WC.identity_gate(poses, judged)
+    assert 2 not in keep and 5 not in keep and len(keep) == 6
+    assert rep["footwear"] == "barefoot"
+    assert any("footwear heels" in r for r in rep["poses"][5]["reasons"])
+
+
+def test_long_line_slows_then_walks_in_place_never_frozen(tmp_path, monkeypatch):
+    P = _pack(tmp_path, monkeypatch)
+    wk = WC.Walker(P, 1280, 720, fps=25)
+    states, sig = [], []
+    for f in range(0, 25 * 40):
+        r = wk.at(f / 25.0, (0.0, 40.0))
+        states.append(r[3])
+        sig.append((round(r[2], 1), float(r[1].sum())))
+    assert "walk" in states and "in_place" in states       # she walks, and when the space ends the legs go on
+    assert all(0.2 * 1280 - 1 <= x <= 0.8 * 1280 + 1 for x, _ in sig)
+    run, worst = 1, 1
+    for i in range(16, len(sig) - 13):                    # (between the 0.35 s ease-in and the ease-out stop)
+        run = run + 1 if sig[i] == sig[i - 1] else 1
+        worst = max(worst, run)
+    assert worst < 13                                         # never the same picture for 0.5 s
+
+
+def test_pace_fits_the_line(tmp_path, monkeypatch):
+    P = _pack(tmp_path, monkeypatch)
+    short = WC.plan_line(P, 1.0, 1280, 25)
+    long_ = WC.plan_line(P, 30.0, 1280, 25)
+    assert short["pace"] >= long_["pace"] >= 0.55
+
+
+def test_walk_stop_walk_continues_from_the_stop(tmp_path, monkeypatch):
+    P = _pack(tmp_path, monkeypatch)
+    wk = WC.Walker(P, 1280, 720, fps=25)
+    for f in range(0, 50):
+        wk.at(f / 25.0, (0.0, 2.0))
+    X_stop, j_stop, _ = wk.stop
+    assert j_stop in P["contact"]                             # she stops on a contact pose (both feet down)
+    s1 = wk.at(2.5, None)
+    assert s1[3] == "settled" and abs(s1[2] - X_stop) < 1e-6  # stands where she stopped (breathing)
+    r = wk.at(3.0, (3.0, 5.0))
+    assert abs(r[2] - X_stop) < 30                           # sets off again from there, no jump
