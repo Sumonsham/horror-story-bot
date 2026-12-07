@@ -10,8 +10,9 @@
    "source_title": "Bhoota",
    "url": "https://en.wikipedia.org/wiki/Bhoota_(supernatural)",
    "day": "2026-12-08",
-   "used": 0,
-   "score": 0.0
+   "used": 1,
+   "score": 0.0,
+   "last_used": "2026-12-08@14"
   },
   {
    "id": "4e822346d4",
@@ -23,8 +24,9 @@
    "source_title": "Bhoota",
    "url": "https://en.wikipedia.org/wiki/Bhoota_(supernatural)",
    "day": "2026-12-08",
-   "used": 0,
-   "score": 0.0
+   "used": 1,
+   "score": 0.0,
+   "last_used": "2026-12-08@14"
   },
   {
    "id": "20fa77656d",
@@ -52,7 +54,12 @@
    "new": 3
   }
  },
- "uses": {},
+ "uses": {
+  "2026-12-08@14": [
+   "4e822346d4",
+   "194344fbe6"
+  ]
+ },
  "credited": [],
  "studied": [
   "wiki:Bhoot (ghost)",
