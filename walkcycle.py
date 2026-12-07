@@ -389,7 +389,15 @@ def prepare_pack(painting, cf_fn, cutout, work_dir, log=print, vision_fn=None, e
         log("    walk: NOT used - Gemini Vision is unavailable, so new poses could not be verified; no picture made")
         return None
     try:
-        paths = make_poses(ref, os.path.join(d, "poses"), cf_fn, desc=master_words(master), log=log)
+        if engine_test or os.path.isdir(os.path.join(d, "poses")):
+            paths = make_poses(ref, os.path.join(d, "poses"), cf_fn, desc=master_words(master), log=log)
+        else:                                                 # NEW poses: the strict consecutive-frame generator
+            paths, gen_rep, _spec = generate_strict(ref, os.path.join(d, "poses"), cf_fn, vision_fn,
+                                                    retries=int(os.environ.get("HORROR_WALK_RETRIES") or 0), log=log)
+            if paths is None:
+                log(f"    walk: NOT used - {gen_rep.get('status')} (pictures requested: "
+                    f"{gen_rep.get('cloudflare_images_requested')})")
+                return None
     except Exception as e:
         log(f"    walk: the pose pictures could not be made ({str(e)[:120]})")
         return None
@@ -409,7 +417,9 @@ def prepare_pack(painting, cf_fn, cutout, work_dir, log=print, vision_fn=None, e
                                   "production_approved": False,
                                   "decision": "ENGINE TEST - identity gate not applied, NOT a production approval"}}
     else:
-        keep, gate = production_gate(ref, paths, common, vision_fn, sims, log=log)
+        mfw = (master or {}).get("footwear")
+        keep, gate = production_gate(ref, paths, common, vision_fn, sims, log=log,
+                                     require_footwear=mfw if mfw and mfw != "unclear" else None)
     legs = leg_check([poses[i] for i in keep]) if len(keep) >= 2 else {"mean": 0.0}
     qa = {"identity_vs_painting_colour": sims, "legs": legs, **gate}
     with open(os.path.join(d, "qa.json"), "w") as f:
@@ -1466,7 +1476,7 @@ def _fw(v):
     return v if v in FOOTWEAR else "unclear"
 
 
-def gemini_verify(ref_path, pose_paths, vision_fn, log=print):
+def gemini_verify(ref_path, pose_paths, vision_fn, log=print, require_footwear=None):
     """one Gemini Vision request per pose (reference + that pose). vision_fn(prompt, [ref, pose]) returns the parsed
     JSON or None. Returns (per-pose list, status: completed / partial / unavailable)."""
     out = []
@@ -1490,6 +1500,8 @@ def gemini_verify(ref_path, pose_paths, vision_fn, log=print):
         fr, fp = _fw(js.get("footwear_reference")), _fw(js.get("footwear_pose"))
         if js.get("footwear_same") is False or (fr != "unclear" and fp != "unclear" and fr != fp):
             why.append(f"footwear {fp} vs reference {fr}")
+        elif require_footwear and fp != require_footwear:
+            why.append(f"footwear {fp} - must be {require_footwear}")
         out.append({"pose_number": k + 1, "index": k, "file": os.path.basename(p), "status": "completed",
                     "answer": {c: js.get(c) for c, _ in CRITERIA} | {"distortion": js.get("distortion"),
                                                                      "footwear_reference": fr, "footwear_pose": fp,
@@ -1521,12 +1533,12 @@ def local_heuristics(poses, sims=None):
             for r in rep["poses"]], lim
 
 
-def production_gate(ref_path, pose_paths, poses, vision_fn, sims=None, log=print):
+def production_gate(ref_path, pose_paths, poses, vision_fn, sims=None, log=print, require_footwear=None):
     """the production identity decision. A pose passes only when Gemini verified it AND the local checks pass.
     production_approved = verification not unavailable AND passed >= HORROR_WALK_MIN_POSES (6). Returns
     (kept indices, report). There is no switch that approves poses without Gemini."""
     need = int(os.environ.get("HORROR_WALK_MIN_POSES") or 6)
-    gem, status, fw = gemini_verify(ref_path, pose_paths, vision_fn, log=log)
+    gem, status, fw = gemini_verify(ref_path, pose_paths, vision_fn, log=log, require_footwear=require_footwear)
     loc, lim = local_heuristics(poses, sims)
     rows, keep = [], []
     for k in range(len(pose_paths)):
@@ -1663,3 +1675,122 @@ def regeneration_plan(shot, master, reasons):
             "turn_poses": [{"phase": n, "prompt_words": w} for n, w in TURN_PHASES],
             "acceptance": "each new pose: Gemini Vision PASS on all 9 points + local checks; >= 6 of 8; foot-contact "
                           "gate max <= 20 px, p95 <= 10 px, mean <= 3 px; forward travel >= 0.35 body heights a cycle"}
+
+
+# ======================================================================================================================
+# STRICT CHARACTER-CONSISTENT POSE GENERATION (owner's master prompt, 7 Dec 2026 16:06: "the goal is not 8 pretty
+# pictures - it is 8 realistic, continuous walking poses of the SAME woman")
+#   0. Gemini writes the Character Identity Specification from the master reference (no Gemini = nothing generated)
+#   1. the 8 poses are made ONE BY ONE as consecutive frames: reference images = the master + the first accepted pose
+#      (scale / camera / style anchor) + the previous accepted pose (continuity); every prompt carries the full spec,
+#      the absolute BAREFOOT rule and the frame-to-frame continuity words
+#   2. Stage A: each pose is checked by Gemini on its own right after it is made (a failed pose is remade only within
+#      the retry budget the owner approved - default 0)
+#   3. Stage B: the production gate (Gemini again + local checks), the foot-contact / forward-travel gate, a real
+#      render through the production renderer, measured, and Gemini looks at the rendered frames for identity drift
+# ======================================================================================================================
+SPEC_PROMPT = (
+    "This is the MASTER REFERENCE of a story character, a woman. Write her Character Identity Specification: exact, "
+    "short, factual words for what must never change. Answer ONLY JSON with these keys: face_shape, eyes (shape, "
+    "size, spacing), nose_mouth, skin_tone, hair_colour, hairstyle, bun (exact shape and position), saree_colour, "
+    "saree_design, saree_border_folds, blouse (colour, sleeve length, neckline), jewellery, body_proportions, "
+    "leg_proportions, footwear (one of barefoot, sandals, heels, shoes, unclear), age, illustration_style, "
+    "outline_thickness.")
+SPEC_KEYS = ("face_shape", "eyes", "nose_mouth", "skin_tone", "hair_colour", "hairstyle", "bun", "saree_colour",
+             "saree_design", "saree_border_folds", "blouse", "jewellery", "body_proportions", "leg_proportions",
+             "age", "illustration_style", "outline_thickness")
+BAREFOOT_WORDS = ("ABSOLUTE RULE: she is completely BAREFOOT - bare left foot and bare right foot, natural toes "
+                  "visible where the pose allows, natural foot anatomy. NO footwear of any kind: no sandals, no "
+                  "slippers, no chappals, no shoes, no heels, no socks, no straps, no soles, no footwear-like shadows.")
+DRIFT_PROMPT = (
+    "Picture 1 is the MASTER REFERENCE of a woman. Pictures 2 and on are frames of a rendered walking video of her. "
+    "Judge strictly: is it the same woman in every frame (face, hair/bun, saree, blouse, body), is she barefoot in "
+    "every frame, is anything distorted? Answer ONLY JSON: {\"same_woman_all_frames\": true, \"barefoot_all_frames\": "
+    "true, \"distortion\": false, \"notes\": \"one sentence\"}")
+
+
+def identity_spec(ref_path, vision_fn, log=print):
+    """the Character Identity Specification from Gemini, or None (Gemini unavailable)"""
+    if vision_fn is None:
+        return None
+    try:
+        js = vision_fn(SPEC_PROMPT, [ref_path])
+    except Exception as e:
+        log(f"    identity spec: {str(e)[:100]}")
+        return None
+    if not isinstance(js, dict) or not any(js.get(k) for k in SPEC_KEYS):
+        return None
+    spec = {k: str(js.get(k) or "")[:160] for k in SPEC_KEYS}
+    spec["footwear_seen_by_gemini"] = _fw(js.get("footwear"))
+    return spec
+
+
+def strict_pose_prompt(spec, k, footwear="barefoot"):
+    name, words = PHASES[k]
+    ident = "; ".join(f"{k_.replace('_', ' ')}: {v}" for k_, v in spec.items() if k_ in SPEC_KEYS and v)
+    refs = ("Image 0 is the MASTER REFERENCE: who she is. " +
+            ("Image 1 is frame 1 of this same walk and image 2 is the frame just before this one: keep EXACTLY their "
+             "scale, camera angle, distance, lighting, canvas framing, outline thickness and colours; only her legs, "
+             "arms and weight move on to the next frame. " if k > 0 else ""))
+    fw = BAREFOOT_WORDS if footwear == "barefoot" else f"Footwear: exactly the reference's {footwear}, same pair."
+    return (refs + f"Draw frame {k + 1} of 8 of ONE continuous walking cycle of the SAME woman (not a new character, "
+            f"not a variation): side view, walking to the right, {words}. Never redesign, beautify, modernise or age "
+            f"her; same body and leg proportions; her whole body from the top of the head to the toes inside the "
+            f"picture, feet on one flat ground line, plain even grey studio background, one person only, no text. "
+            f"CHARACTER IDENTITY SPECIFICATION (unchanged): {ident}. {fw}")[:1990]
+
+
+def generate_strict(ref_path, out_dir, cf_fn, vision_fn, retries=0, seed=5150, log=print):
+    """the 8 consecutive poses, each checked by Gemini right after it is made. cf_fn(prompt, [refs], seed) -> bytes.
+    Returns (paths in pose order or None, report). Pose files keep the project names (00_1_left_planted.png ...)."""
+    from io import BytesIO
+    from PIL import Image
+    os.makedirs(out_dir, exist_ok=True)
+    rep = {"cloudflare_images_requested": 0, "retries_allowed": retries, "retries_used": 0, "poses": []}
+    spec = identity_spec(ref_path, vision_fn, log=log)
+    if spec is None:
+        rep["status"] = "REJECTED — GEMINI UNAVAILABLE"
+        rep["note"] = "Gemini could not write the identity specification - no picture was generated"
+        return None, rep, None
+    with open(os.path.join(out_dir, "character_identity_spec.json"), "w") as f:
+        json.dump({"master_reference": os.path.basename(ref_path), "footwear_rule": "barefoot (owner)", **spec}, f,
+                  indent=1, ensure_ascii=False)
+    paths, first, prev = [], None, None
+    budget = int(retries)
+    for k, (name, _) in enumerate(PHASES):
+        p = os.path.join(out_dir, f"{k:02d}_{name}.png")
+        tries = 0
+        while True:
+            refs = [ref_path] + ([first] if first else []) + ([prev] if prev and prev != first else [])
+            try:
+                data = cf_fn(strict_pose_prompt(spec, k), refs, seed + 37 * k + 1000 * tries)
+                rep["cloudflare_images_requested"] += 1
+            except Exception as e:
+                rep["status"] = "STOPPED — Cloudflare refused"
+                rep["error"] = str(e)[:200]
+                log(f"    pose {k + 1}: Cloudflare refused ({str(e)[:120]}) - stopped")
+                return None, rep, spec
+            Image.open(BytesIO(data)).convert("RGB").save(p)
+            g, status, _ = gemini_verify(ref_path, [p], vision_fn, log=log)
+            r = g[0]
+            fwp = (r.get("answer") or {}).get("footwear_pose")
+            if r["status"] == "completed" and fwp != "barefoot":
+                r["passed"] = False
+                r["reasons"].append(f"not clearly barefoot ({fwp})")
+            r.update({"pose_number": k + 1, "index": k, "file": os.path.basename(p), "attempt": tries + 1})
+            rep["poses"].append(r)
+            log(f"    pose {k + 1} try {tries + 1}: {'PASS' if r['passed'] else 'FAIL'} {'; '.join(r['reasons'])[:200]}")
+            if r["status"] != "completed":
+                rep["status"] = "REJECTED — GEMINI UNAVAILABLE"
+                return None, rep, spec
+            if r["passed"] or budget <= 0:
+                break
+            budget -= 1
+            rep["retries_used"] += 1
+            tries += 1
+        if r["passed"]:
+            if first is None:
+                first = p
+            prev = p
+        paths.append(p)
+    return paths, rep, spec

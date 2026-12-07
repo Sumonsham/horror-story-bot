@@ -4760,6 +4760,8 @@ def walk_test_run():
         return cf_request(CF_MODEL, prompt, ref_path=ref, w=576, h=1024, seed=seed)
     out = os.path.join(WORK, "walk_test")
     ref = os.path.join(HERE, "assets", "cinematic_shots", env("WALK_SHOT") or "2026-12-06_20/shot_03_00.jpg")
+    if env("CHAR_SHEET_CHARACTER").startswith("generate"):   # (7 Dec 2026) the owner-approved strict generation
+        return walk_generate_run(ref, cutout)
     if env("CHAR_SHEET_CHARACTER") == "gate":         # (7 Dec 2026) only the production identity decision on the
         os.makedirs(out, exist_ok=True)               # cached poses: Gemini per pose + local checks + foot contact
         poses = sorted(glob.glob(os.path.join(HERE, "assets", "walk_poses",
@@ -4825,6 +4827,75 @@ def walk_test_run():
     try:
         subprocess.run(["git", "add", "assets/walk_poses"], cwd=HERE, check=False)
         subprocess.run(["git", "commit", "-qm", "walk test: the 8 pose pictures (cached)"], cwd=HERE, check=False)
+        subprocess.run(["git", "push", "-q", "origin", "HEAD:main"], cwd=HERE, check=False)
+    except Exception:
+        pass
+
+
+def walk_generate_run(painting, cutout):
+    """(owner's master prompt, 7 Dec 2026) 8 NEW consecutive barefoot walking poses of the 6 Dec 8 PM woman, made only
+    with the owner's approval (dispatch: mode walk_test, character generate[+N retries] -> HORROR_WALK_GENERATE=1),
+    checked in two stages (walk_generate.py). Cloudflare FLUX.2 klein only - never Agnes (no reference picture there).
+    Nothing is posted. The poses + reports are kept in assets/walk_poses/shot_03_00_v2/."""
+    import walkcycle as WC
+    import walk_generate as WG
+    import prodreport as PR
+    out = os.path.join(WORK, "walk_test", "generate")
+    os.makedirs(out, exist_ok=True)
+    if env("HORROR_WALK_GENERATE") != "1":
+        log("walk generate: NOT approved (HORROR_WALK_GENERATE is not 1) - nothing generated")
+        return
+    try:
+        retries = int(env("CHAR_SHEET_CHARACTER").split("+", 1)[1]) if "+" in env("CHAR_SHEET_CHARACTER") else 0
+    except ValueError:
+        retries = 0
+    retries = max(0, min(retries, 8))
+    left = PR.budget() - PR.used_today() if hasattr(PR, "used_today") else 99
+    if left < 8 + retries:
+        log(f"walk generate: only {left} pictures left in today's safety budget - stopped before generating")
+        _tg_text(f"🚶 হাঁটার ছবি: আজকের ছবির সীমায় জায়গা নেই ({left} বাকি) - কিছু বানানো হয়নি")
+        return
+
+    def cf_fn(prompt, refs, seed):
+        return _cf_request_all(CF_MODEL, prompt, refs, 576, 1024, seed)   # Cloudflare only - no Agnes fallback
+
+    def vision_fn(prompt, images):
+        return _vision(prompt, images, max_side=640)
+    res = WG.run(out, painting, cf_fn, vision_fn, cutout, retries=retries, log=log)
+    keep_dir = os.path.join(HERE, "assets", "walk_poses", "shot_03_00_v2")
+    os.makedirs(keep_dir, exist_ok=True)
+    for f in glob.glob(os.path.join(out, "poses", "*.png")) + [os.path.join(out, x) for x in (
+            "character_identity_spec.json", "walking_pose_validation.json", "walking_continuity_qa.json",
+            "final_status.json")]:
+        if os.path.exists(f):
+            shutil.copyfile(f, os.path.join(keep_dir, os.path.basename(f)))
+    sheet = os.path.join(out, "poses_sheet.jpg")
+    try:
+        ims = [Image.open(p).convert("RGB").resize((288, 512)) for p in sorted(glob.glob(os.path.join(out, "poses", "*.png")))]
+        if ims:
+            sh = Image.new("RGB", (288 * len(ims), 512), "white")
+            for k, im in enumerate(ims):
+                sh.paste(im, (288 * k, 0))
+            sh.save(sheet, quality=90)
+    except Exception:
+        pass
+    _tg_text(f"🚶 হাঁটার নতুন ছবি: {res.get('final_status')} - Cloudflare ছবি {res.get('cloudflare_images_requested')}টি "
+             f"(কিছু প্রকাশ হয়নি)")
+    tok, chat = env("TELEGRAM_BOT_TOKEN"), env("TELEGRAM_CHAT_ID")
+    for f in ("poses_sheet.jpg", "walking_preview.mp4", "character_identity_spec.json",
+              "walking_pose_validation.json", "walking_continuity_qa.json"):
+        p_ = os.path.join(out, f)
+        if tok and chat and os.path.exists(p_) and not MOCK:
+            try:
+                kind = "video" if f.endswith(".mp4") else "document"
+                with open(p_, "rb") as fh:
+                    requests.post(f"https://api.telegram.org/bot{tok}/send{kind.capitalize()}",
+                                  data={"chat_id": chat, "caption": "🚶 " + f}, files={kind: (f, fh)}, timeout=300)
+            except Exception:
+                pass
+    try:
+        subprocess.run(["git", "add", "assets/walk_poses/shot_03_00_v2"], cwd=HERE, check=False)
+        subprocess.run(["git", "commit", "-qm", f"walk generate: {res.get('final_status')}"], cwd=HERE, check=False)
         subprocess.run(["git", "push", "-q", "origin", "HEAD:main"], cwd=HERE, check=False)
     except Exception:
         pass
@@ -4960,7 +5031,17 @@ def _cf_request_one(account, model, prompt, ref_path, w, h, seed):
         if seed is not None:
             fields["seed"] = (None, str(seed))
         if ref_path:
-            fields["input_image_0"] = ("ref.jpg", open(ref_path, "rb"), "image/jpeg")
+            refs = list(ref_path) if isinstance(ref_path, (list, tuple)) else [ref_path]
+            for k, rp in enumerate(refs[:4]):            # FLUX.2 klein: up to 4 references, each under 512x512
+                if isinstance(ref_path, (list, tuple)):
+                    from io import BytesIO
+                    im_ = Image.open(rp).convert("RGB")
+                    im_.thumbnail((504, 504))
+                    b_ = BytesIO()
+                    im_.save(b_, "JPEG", quality=92)
+                    fields[f"input_image_{k}"] = (f"ref{k}.jpg", b_.getvalue(), "image/jpeg")
+                else:                                     # (one reference: sent exactly as before)
+                    fields["input_image_0"] = ("ref.jpg", open(rp, "rb"), "image/jpeg")
         r = requests.post(url, headers=hdr, files=fields, timeout=150)
     else:
         r = requests.post(url, headers=hdr, json={"prompt": prompt[:2000], "steps": 6}, timeout=150)
@@ -7609,7 +7690,7 @@ def _walk_prepass(jobs):
         return np.array(remove(pic, session=sess, only_mask=True).convert("L").resize((w_, h_)))
 
     def cf_fn(prompt, ref, seed):
-        return cf_request(CF_MODEL, prompt, ref_path=ref, w=576, h=1024, seed=seed)
+        return _cf_request_all(CF_MODEL, prompt, ref, 576, 1024, seed)   # Cloudflare only: no Agnes (no reference)
     packs, made = {}, 0
     for img in sorted(wanted, key=lambda k: -wanted[k]):
         if made >= int(env("WALK_MAX_SETS") or 2) or CF_QUOTA_OUT or not budget_ok():

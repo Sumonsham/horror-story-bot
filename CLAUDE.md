@@ -370,3 +370,17 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   0) - otherwise only already-made poses can be used, so production walks only when approved poses exist. First real
   Gemini verdict (walk_test character=gate, run 47796120997): reference barefoot; poses 1, 4, 5, 8 sandals, 7 heels;
   2 and 6 passed Gemini but failed the local face/hair + proportion checks; only pose 3 passed both -> 1/8 -> static.
+- Strict pose generation (owner's master prompt, 7 Dec 2026 16:06: "the goal is not 8 pretty pictures - 8 realistic,
+  continuous walking poses of the SAME woman"): `walkcycle.generate_strict` - Gemini writes the Character Identity
+  Specification first (no Gemini = nothing generated); the 8 poses are made one by one as consecutive frames with up to
+  3 reference images (FLUX.2 klein input_image_0..2, each <= 504 px: the master, frame 1, the previous frame), the
+  full spec + the absolute BAREFOOT rule in every prompt; Gemini checks each pose at once; a failed pose is remade
+  only within the owner's retry budget (default 0). `walk_generate.py` = Stage A (production_gate, barefoot required)
+  + Stage B (best_continuous, the PRODUCTION renderer, measured slide / off-ground / frozen frames, Gemini looks at
+  the rendered MP4 for identity drift) -> one of APPROVED FOR PRODUCTION / REJECTED — IDENTITY / FOOTWEAR / WALKING
+  CONTINUITY / FOOT CONTACT FAILURE / GEMINI UNAVAILABLE; files character_identity_spec.json,
+  walking_pose_validation.json, walking_continuity_qa.json, walking_preview.mp4 (kept in
+  assets/walk_poses/shot_03_00_v2/). Run ONLY with the owner's yes: dispatch mode walk_test, character
+  `generate` (or `generate+N` = up to N remakes) -> the workflow sets HORROR_WALK_GENERATE=1 for that run. Walking
+  pose pictures use Cloudflare only (never Agnes - it takes no reference picture). Production (HORROR_WALK_GENERATE=1)
+  uses the same strict generator for new poses (HORROR_WALK_RETRIES, default 0).

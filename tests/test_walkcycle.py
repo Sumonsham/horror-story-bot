@@ -312,3 +312,56 @@ def test_no_new_pose_pictures_without_the_owners_approval(tmp_path, monkeypatch)
     pk = WC.prepare_pack(str(tmp_path / "p.jpg"), lambda *a: calls.append(a) or b"", None, str(tmp_path),
                          log=lambda *a: None, vision_fn=lambda pr, ims: {"hair": "bun", "footwear": "barefoot"})
     assert pk is None and calls == []
+
+
+def _jpeg():
+    from io import BytesIO
+    from PIL import Image
+    b = BytesIO()
+    Image.new("RGB", (40, 80), (120, 120, 120)).save(b, "JPEG")
+    return b.getvalue()
+
+
+def _vis(bad=()):
+    def fn(prompt, ims):
+        if "Identity Specification" in prompt:
+            return {"face_shape": "oval", "bun": "low bun at the nape", "footwear": "barefoot"}
+        name = os.path.basename(ims[-1])
+        fw = "sandals" if any(name.startswith(f"{b:02d}_") for b in bad) else "barefoot"
+        return {"face_same": True, "hair_same": True, "saree_same": True, "blouse_same": True,
+                "proportions_same": True, "legs_feet_ok": True, "footwear_reference": "barefoot",
+                "footwear_pose": fw, "footwear_same": fw == "barefoot", "style_same": True, "distortion": False}
+    return fn
+
+
+def test_strict_generation_needs_gemini_first(tmp_path):
+    calls = []
+    paths, rep, spec = WC.generate_strict(str(tmp_path / "ref.jpg"), str(tmp_path / "o"),
+                                          lambda *a: calls.append(a) or _jpeg(), None)
+    assert paths is None and calls == [] and rep["status"] == "REJECTED — GEMINI UNAVAILABLE"
+
+
+def test_strict_generation_refs_prompt_and_no_auto_regeneration(tmp_path):
+    from PIL import Image
+    ref = str(tmp_path / "ref.jpg")
+    Image.new("RGB", (40, 80)).save(ref)
+    seen = []
+    paths, rep, spec = WC.generate_strict(ref, str(tmp_path / "o"),
+                                          lambda p, refs, s: seen.append((p, list(refs))) or _jpeg(), _vis(bad=(2,)))
+    assert len(paths) == 8 and rep["cloudflare_images_requested"] == 8 and rep["retries_used"] == 0
+    assert all(r[1][0] == ref and len(r[1]) <= 3 for r in seen)          # the master is always image 0
+    assert len(seen[1][1]) == 2 and len(seen[3][1]) == 3                 # + frame 1 (+ the previous frame)
+    assert "BAREFOOT" in seen[0][0] and "low bun at the nape" in seen[0][0]
+    assert [os.path.basename(p) for p in paths][0] == "00_1_left_planted.png"
+    bad = [r for r in rep["poses"] if not r["passed"]]
+    assert [r["pose_number"] for r in bad] == [3]
+
+
+def test_strict_generation_retry_budget(tmp_path):
+    from PIL import Image
+    ref = str(tmp_path / "ref.jpg")
+    Image.new("RGB", (40, 80)).save(ref)
+    n = []
+    paths, rep, _ = WC.generate_strict(ref, str(tmp_path / "o"), lambda p, refs, s: n.append(1) or _jpeg(),
+                                       _vis(bad=(2,)), retries=1)
+    assert rep["retries_used"] == 1 and len(n) == 9                    # pose 3 remade once, within the budget
