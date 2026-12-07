@@ -33,7 +33,8 @@
    "idea": "Being trapped inside a cursed, locked flat at night",
    "count": 1,
    "day": "2026-12-05",
-   "used": false
+   "used": true,
+   "used_day": "2026-12-07"
   }
  ]
 }

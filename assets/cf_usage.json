@@ -1,0 +1,17 @@
+{
+ "2026-12-07": {
+  "requests": 145,
+  "ok": 141,
+  "errors": {
+   "safety": 3,
+   "quota": 1
+  },
+  "models": {
+   "flux-2-klein-4b": 145
+  },
+  "accounts": {
+   "1": 65,
+   "2": 80
+  }
+ }
+}
