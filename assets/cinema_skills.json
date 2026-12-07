@@ -1,10 +1,69 @@
 {
- "skills": [],
+ "skills": [
+  {
+   "id": "9814c489e9",
+   "kind": "composition",
+   "name": "Frontal Face Obscuration Framing",
+   "how": "Frame the actor directly at eye level with long dark hair draped entirely forward to obscure all facial features, turning the entity into an anonymous, unnatural void.",
+   "check": "The subject's entire face is hidden behind a curtain of hanging hair while remaining motionless in the center of the frame.",
+   "source": "wikipedia",
+   "source_title": "Japanese horror",
+   "url": "https://en.wikipedia.org/wiki/Japanese_horror",
+   "day": "2026-12-08",
+   "used": 1,
+   "score": 0.0,
+   "last_used": "2026-12-08@14"
+  },
+  {
+   "id": "1c61710c85",
+   "kind": "editing",
+   "name": "Prolonged Restrained Tension Hold",
+   "how": "Hold static wide or medium shots well beyond standard cutting points during uncanny reveals, relying on lingering stillness rather than fast cuts or visual jump scares to build dread.",
+   "check": "The shot remains uninterrupted on a subtle terror element for an uncomfortably long duration without cutting away.",
+   "source": "wikipedia",
+   "source_title": "Japanese horror",
+   "url": "https://en.wikipedia.org/wiki/Japanese_horror",
+   "day": "2026-12-08",
+   "used": 1,
+   "score": 0.0,
+   "last_used": "2026-12-08@14"
+  },
+  {
+   "id": "e89e4c9abf",
+   "kind": "lighting",
+   "name": "High Contrast Mask Like Chiaroscuro",
+   "how": "Position a single steep overhead or steep lower key light to throw severe shadows across the subject's face, transforming human features into a stark, rigid mask shape.",
+   "check": "Deep, stylized shadows swallow the eyes and facial hollows, giving the head a frozen theatrical mask appearance.",
+   "source": "wikipedia",
+   "source_title": "Japanese horror",
+   "url": "https://en.wikipedia.org/wiki/Japanese_horror",
+   "day": "2026-12-08",
+   "used": 1,
+   "score": 0.0,
+   "last_used": "2026-12-08@14"
+  }
+ ],
  "days": {
   "2026-12-07": {
    "sources": [],
    "new": 0
+  },
+  "2026-12-08": {
+   "sources": [
+    "wikipedia"
+   ],
+   "new": 3
   }
  },
- "uses": {}
+ "uses": {
+  "2026-12-08@14": [
+   "e89e4c9abf",
+   "9814c489e9",
+   "1c61710c85"
+  ]
+ },
+ "studied": [
+  "wiki:J-horror",
+  "writer:Pixar's colour scripts"
+ ]
 }
