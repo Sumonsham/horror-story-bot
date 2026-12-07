@@ -957,7 +957,8 @@ def build_cycle(poses, c=None, log=print):
             for cbgr, ca, off, Wc in mids:
                 ys, xs = np.nonzero(ca > 0.05)
                 y0, x0 = ys.min(), xs.min()
-                y1 = ys.max() + 1                             # (the warped feet can lift a little: the lowest
+                ys5 = np.nonzero((ca > 0.5).any(1))[0]        # the solid feet (not the faint warped edge) stand
+                y1 = (ys5.max() if len(ys5) else ys.max()) + 1  # on the ground line (the warped feet can lift: the lowest
                 fr = {"bgr": cbgr[y0:y1, x0:xs.max() + 1],    #  opaque pixel goes back onto the ground line)
                       "a": ca[y0:y1, x0:xs.max() + 1], "dx": 0.0, "key": None}
                 fr["_anchor_abs"] = off                     # anchor offset from the key pose's anchor (canvas based)
