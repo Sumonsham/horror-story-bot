@@ -2155,7 +2155,7 @@
    "yt_views": 0,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-04T04:34+00:00"
+   "checked": "2026-12-07T10:33+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -2294,7 +2294,7 @@
    "yt_views": 3,
    "yt_avg_s": 7,
    "yt_avg_pct": 0.9,
-   "checked": "2026-12-04T04:34+00:00"
+   "checked": "2026-12-07T10:33+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -2818,7 +2818,7 @@
    "yt_views": 10,
    "yt_avg_s": 14,
    "yt_avg_pct": 61.3,
-   "checked": "2026-12-04T04:34+00:00"
+   "checked": "2026-12-07T10:33+00:00"
   }
  },
  {
@@ -3125,7 +3125,7 @@
    "yt_views": 0,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-04T04:34+00:00"
+   "checked": "2026-12-07T10:33+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -3333,7 +3333,7 @@
    "yt_views": 4,
    "yt_avg_s": 2,
    "yt_avg_pct": 0.2,
-   "checked": "2026-12-04T04:34+00:00"
+   "checked": "2026-12-07T10:33+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -4101,7 +4101,7 @@
    "yt_views": 0,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-04T04:34+00:00"
+   "checked": "2026-12-07T10:33+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -5043,7 +5043,7 @@
    "yt_views": 4,
    "yt_avg_s": 19,
    "yt_avg_pct": 2.3,
-   "checked": "2026-12-04T04:34+00:00"
+   "checked": "2026-12-07T10:33+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -5193,7 +5193,7 @@
    "yt_views": 0,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-04T04:34+00:00"
+   "checked": "2026-12-07T10:33+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -6150,13 +6150,12 @@
   "stats": {
    "likes": 2,
    "comments": 2,
-   "views": 24,
+   "views": 30,
    "length_s": 1752,
-   "yt_views": 20,
-   "yt_avg_s": 189,
-   "yt_avg_pct": 10.8,
-   "yt_drop_at": 4,
-   "checked": "2026-12-04T04:34+00:00"
+   "yt_views": 28,
+   "yt_avg_s": 127,
+   "yt_avg_pct": 7.3,
+   "checked": "2026-12-07T10:33+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -6409,13 +6408,13 @@
   "stats": {
    "likes": 1,
    "comments": 2,
-   "views": 32,
+   "views": 48,
    "length_s": 1310,
-   "yt_views": 24,
-   "yt_avg_s": 100,
-   "yt_avg_pct": 7.7,
+   "yt_views": 47,
+   "yt_avg_s": 98,
+   "yt_avg_pct": 7.5,
    "yt_drop_at": 3,
-   "checked": "2026-12-04T04:34+00:00"
+   "checked": "2026-12-07T10:33+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -7205,13 +7204,13 @@
   "stats": {
    "likes": 1,
    "comments": 1,
-   "views": 77,
+   "views": 99,
    "length_s": 1099,
-   "yt_views": 68,
+   "yt_views": 82,
    "yt_avg_s": 33,
-   "yt_avg_pct": 3.1,
+   "yt_avg_pct": 3.0,
    "yt_drop_at": 3,
-   "checked": "2026-12-04T04:34+00:00"
+   "checked": "2026-12-07T10:33+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -7236,7 +7235,7 @@
    "yt_avg_s": 19,
    "yt_avg_pct": 42.7,
    "yt_drop_at": 17,
-   "checked": "2026-12-04T04:34+00:00"
+   "checked": "2026-12-07T10:33+00:00"
   }
  },
  {
@@ -7374,7 +7373,7 @@
    "likes": 0,
    "comments": 0,
    "views": 0,
-   "checked": "2026-12-04T04:34+00:00"
+   "checked": "2026-12-07T10:33+00:00"
   }
  },
  {
@@ -7514,13 +7513,13 @@
   "stats": {
    "likes": 1,
    "comments": 2,
-   "views": 47,
+   "views": 73,
    "length_s": 1013,
-   "yt_views": 36,
-   "yt_avg_s": 63,
-   "yt_avg_pct": 6.3,
+   "yt_views": 52,
+   "yt_avg_s": 96,
+   "yt_avg_pct": 9.5,
    "yt_drop_at": 3,
-   "checked": "2026-12-04T04:34+00:00"
+   "checked": "2026-12-07T10:33+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -8230,7 +8229,7 @@
    "yt_views": 1,
    "yt_avg_s": 40,
    "yt_avg_pct": 5.1,
-   "checked": "2026-12-04T04:34+00:00"
+   "checked": "2026-12-07T10:33+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -8389,7 +8388,7 @@
    "yt_views": 1,
    "yt_avg_s": 323,
    "yt_avg_pct": 42.0,
-   "checked": "2026-12-04T04:34+00:00"
+   "checked": "2026-12-07T10:33+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -9335,12 +9334,12 @@
   "stats": {
    "likes": 2,
    "comments": 2,
-   "views": 0,
+   "views": 1,
    "length_s": 1335,
-   "yt_views": 0,
+   "yt_views": 1,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-04T04:34+00:00"
+   "checked": "2026-12-07T10:33+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -10127,13 +10126,7 @@
   "date": "2026-12-06T09:31+00:00",
   "lang": "bn",
   "slot": "2026-12-06@14",
-  "pending_comments": [
-   {
-    "id": "1633657337916583",
-    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1520004536731209",
-    "after": 1796621738.413509
-   }
-  ],
+  "pending_comments": [],
   "source": null,
   "idea_used": null,
   "trend_used": "A lone night-shift worker at a rural roadside tea stall in Bengal gets regular customers who vanish leaving cold ashes instead of coins.",
@@ -10280,7 +10273,21 @@
   "hook_style": "voice",
   "diary": "লোকবিশ্বাস অনুযায়ী, ব্রিটিশ আমলের নির্জন চা-বাগান এবং পুরোনো বাংলোর চারপাশের পরিবেশে মৃত সাহেবদের বা পরিচারকদের অতৃপ্ত আত্মা ও তাদের ব্যবহৃত ঘড়ির কাঁটা বা ঘণ্টার শব্দ আজও ফিরে আসে বলে প্রচলিত আছে।",
   "district": "jalpaiguri",
-  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-06-14.mp4"
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-06-14.mp4",
+  "stats": {
+   "likes": 0,
+   "comments": 2,
+   "views": 2,
+   "length_s": 1736,
+   "yt_views": 0,
+   "yt_avg_s": 0,
+   "yt_avg_pct": 0,
+   "checked": "2026-12-07T10:33+00:00"
+  },
+  "title_test": {
+   "result": "kept",
+   "views": 2
+  }
  },
  {
   "date": "2026-12-06T14:31+00:00",
@@ -10396,18 +10403,23 @@
   "hook_style": "voice",
   "diary": "লোকবিশ্বাস অনুযায়ী, প্রবল স্রোতস্বিনী পদ্মার ভাঙনে তলিয়ে যাওয়া প্রাচীন রাজবাড়ি বা কুঠিবাড়ির গুপ্তধন এবং সিন্দুক রক্ষার জন্য অতৃপ্ত আত্মারা নদীর তলদেশে প্রহরা দেয় বলে গ্রামীণ সমাজে প্রচলিত আছে। গহনা বা সম্পত্তির মোহে নদীর জলে প্রাণ হারানো মানুষেরা অমাবস্যার রাতে সেই লোভের টানে জলরাশির মাঝে ফিরে আসে এমন ধারণা বাংলার নদীমাতৃক জনপদের লৌকিক গাথায় দীর্ঘকাল ধরে বিদ্যমান।",
   "district": "murshidabad",
-  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-06-20.mp4"
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-06-20.mp4",
+  "stats": {
+   "likes": 1,
+   "comments": 2,
+   "views": 2,
+   "length_s": 1434,
+   "yt_views": 0,
+   "yt_avg_s": 0,
+   "yt_avg_pct": 0,
+   "checked": "2026-12-07T10:33+00:00"
+  }
  },
  {
   "date": "2026-12-07T08:31+00:00",
   "lang": "bn",
   "slot": "2026-12-07@14",
   "pending_comments": [
-   {
-    "id": "1625604522205443",
-    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1866820430991800",
-    "after": 1796633100.0
-   },
    {
     "id": "1744232634083166",
     "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1866820430991800",
@@ -10541,5 +10553,182 @@
   "diary": "লোকবিশ্বাস অনুযায়ী, কালিন্দী নদীর মতো শ্মশানঘাটসংলগ্ন নদী ও প্রাচীন রথের মেলা বা দুর্ঘটনার স্থানগুলিতে অতৃপ্ত আত্মার উপস্থিতি নিয়ে নানা গ্রামীণ জনশ্রুতি প্রচলিত আছে। বর্ষার দিনে নদীর ভাঙন ও প্লাবনের সঙ্গে এই ধরনের স্থান ঘিরে নানা অলৌকিক কল্পকাহিনি ও ভয়ের আবহ তৈরি হয়।",
   "district": "malda",
   "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-07-14.mp4"
+ },
+ {
+  "date": "2026-12-07T14:31+00:00",
+  "lang": "bn",
+  "slot": "2026-12-07@20",
+  "pending_comments": [
+   {
+    "id": "1538929571625769",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=29899900209617814",
+    "after": 1796654700.0
+   },
+   {
+    "id": "1175031961685031",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=29899900209617814",
+    "after": 1796726100.0
+   }
+  ],
+  "source": null,
+  "idea_used": null,
+  "trend_used": "An abandoned tea garden bungalow in North Bengal where a British overseer's headless ghost plays a haunting piano melody at midnight, trapping any traveler who",
+  "len_arm": null,
+  "listener_score": 5.0,
+  "fresh": {
+   "opening": "an old photograph with one face too many",
+   "telling": "an elderly relative telling the family on a stormy night",
+   "ghost": "a presence never seen, only its effects",
+   "twist": "the real danger was a living person",
+   "setting": "a temple town during a festival",
+   "fear": "isolation - nobody believes the hero",
+   "shape": "investigation",
+   "details": [
+    "a small brass temple-bell clapper wrapped tightly with a strip of magenta silk ribbon",
+    "the dull, rhythmic thud of heavy wooden palanquin poles dropping onto cobblestones outside",
+    "the rich, buttery smell of cooling khoya sweetmeats mixed with the acrid smoke of burnt co",
+    "the local festival belief that sweeping stray marigold petals away from a threshold after ",
+    "the everyday temple-town habit of propping open heavy iron donation-boxes with carved soap"
+   ]
+  },
+  "style_pick": {
+   "sample": "style_sample_3.mp3",
+   "why": "ghost, horror, traveler",
+   "also": "style_sample_1.mp3"
+  },
+  "discovery_id": null,
+  "story_class": null,
+  "true_sources": null,
+  "crossover": null,
+  "opening": "question",
+  "category": "rohoshyo",
+  "question_post": null,
+  "title_b": "অম্বিকা কালনার দেবোত্তর এস্টেটে আষাঢ়ের অভিশাপ 🕯️ | পর্ব 1",
+  "theme": "An abandoned tea garden bungalow in North Bengal where a British overseer's headless ghost plays a haunting piano melody at midnight, trapping any traveler who",
+  "format": "classic third-person radio-drama narration",
+  "part": 1,
+  "continues": true,
+  "series_id": "2026-12-07T10:36+00:00",
+  "title": "ভৈরব ঠাকুরের কেস #4: কালনার দেবোত্তর এস্টেট ও সেই নিখোঁজ অডিটর 🕯️ | পর্ব ১",
+  "festival": null,
+  "summary": "Chapter 1: Archivist Subimal Roy arrives at the ancient Rajbari Devasthanam estate in Ambika Kalna during the rainy Asharh festival to audit trust records. He is haunted by nightmares of heavy wooden palanquin poles crashing on cobblestones. Trustee Tarit Kanti Deb serves him spiced tea, which Subimal drinks, unaware it contains datura extract that numbs his tongue. Archaeological chemist Niharika Sen warns him that previous auditor Manoranjan Sengupta never left on the train but fled madly into",
+  "sequel_of": null,
+  "best_comment_id": null,
+  "special": "bhairab",
+  "viewer_story_id": null,
+  "classic_id": null,
+  "episode_summary": null,
+  "karna_origin": null,
+  "hidden": 3,
+  "mystery_answer": 0,
+  "facebook": "29899900209617814",
+  "youtube": "H6s29eVaYjQ",
+  "fb_reel": "1538929571625769",
+  "fb_story": "1494986599493791",
+  "fb_reel2": "1175031961685031",
+  "yt_short": "WVGN9uwozbI",
+  "thumb_src": "user",
+  "timeline": {
+   "len": 1224,
+   "parts": [
+    [
+     20,
+     "⚡ ঝলক"
+    ],
+    [
+     29,
+     "শুরু"
+    ],
+    [
+     56,
+     "ট্রেনের দুঃস্বপ্ন"
+    ],
+    [
+     122,
+     "কালনা স্টেশন ও লাল ফাইল"
+    ],
+    [
+     167,
+     "মনোরঞ্জনের রহস্যময় ফাইল"
+    ],
+    [
+     201,
+     "কালনা স্টেশনের প্ল্যাটফর্ম"
+    ],
+    [
+     245,
+     "সন্ধ্যা নামা দেবোত্তর গলি"
+    ],
+    [
+     284,
+     "দেব উত্তর এস্টেটের উঠোন"
+    ],
+    [
+     324,
+     "ট্রাস্টি ত্বরিতকান্তি দেব"
+    ],
+    [
+     369,
+     "বিষাক্ত আতিথেয়তা"
+    ],
+    [
+     414,
+     "নীহারিকা সেনের আবির্ভাব"
+    ],
+    [
+     452,
+     "মনোরঞ্জনের অন্তর্ধান"
+    ],
+    [
+     495,
+     "পাতকুয়োর ঘরের রহস্য"
+    ],
+    [
+     536,
+     "কেয়ারটেকার ভবানী পাল"
+    ],
+    [
+     579,
+     "উৎসবের নিষিদ্ধ রাত"
+    ],
+    [
+     617,
+     "গেটে শালকাঠের অর্গল"
+    ],
+    [
+     664,
+     "মধ্যরাতের সঙ্কেত"
+    ],
+    [
+     716,
+     "পালকির ছায়া"
+    ],
+    [
+     816,
+     "রক্তাভ রেশম"
+    ],
+    [
+     883,
+     "অষ্টম অবয়ব"
+    ],
+    [
+     953,
+     "হিমশীতল খিল"
+    ],
+    [
+     1019,
+     "অদৃশ্য পদধ্বনি"
+    ],
+    [
+     1087,
+     "ধুতরোর বিষ"
+    ]
+   ]
+  },
+  "hook_style": "voice",
+  "diary": "লোকবিশ্বাস অনুযায়ী, কালনার মতো প্রাচীন রাজবাড়ি ও দেবোত্তর সম্পত্তির সঙ্গে বহু পুরনো গুপ্তধন এবং অভিশপ্ত অন্ধকূপের গল্প জড়িত থাকে। অনেক ক্ষেত্রে এই সমস্ত গোপন স্থান ঘিরে রহস্যময় নিখোঁজ হওয়ার জনশ্রুতি শোনা যায়।",
+  "tagline": "প্রতি অমাবস্যায় দেবোত্তর এস্টেটে কেন নামে রক্তচক্ষু ছায়া?",
+  "district": "bardhaman_p",
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-07-20.mp4"
  }
 ]
