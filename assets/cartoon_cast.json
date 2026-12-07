@@ -8212,5 +8212,326 @@
    "missing_fields": [],
    "complete": false
   }
+ },
+ "8921f709975a": {
+  "name": "Subhash Banerjee",
+  "look": "24-year-old Indian male geology student, slender build, neat side-parted dark hair, wearing a dark brown knitted woolen sweater over a beige shirt, pale complexion with tense wide eyes.",
+  "design": {
+   "skin": [
+    196,
+    206,
+    214
+   ],
+   "skin_dark": [
+    152,
+    160,
+    166
+   ],
+   "hair": [
+    20,
+    20,
+    24
+   ],
+   "hair_style": "side_part",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    60,
+    120,
+    160
+   ],
+   "shirt_dark": [
+    44,
+    90,
+    120
+   ],
+   "lower": [
+    70,
+    60,
+    52
+   ],
+   "shawl": null,
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 0.97,
+   "build": 0.92,
+   "hem": 22,
+   "sleeve": "elbow"
+  },
+  "evidence": [
+   "পুরুষ, তরুণ",
+   "skin: 'pale'",
+   "hair: neatly combed",
+   "shirt",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "24-year-old Indian male geology student",
+    "neat side-parted dark hair",
+    "wearing a dark brown knitted woolen sweater over a beige shirt",
+    "pale complexion",
+    "tense wide eyes"
+   ],
+   "not_drawn": [
+    "slender build"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "6c0e53ed6642": {
+  "name": "Dr. Pranab Roy",
+  "look": "58-year-old tall elderly doctor, graying hair combed back, solemn expression, wearing a thick dark wool coat over a traditional kurta, carrying a brass kerosene lantern.",
+  "design": {
+   "skin": [
+    110,
+    150,
+    196
+   ],
+   "skin_dark": [
+    80,
+    112,
+    150
+   ],
+   "hair": [
+    150,
+    154,
+    160
+   ],
+   "hair_style": "side_part",
+   "beard": [
+    215,
+    218,
+    222
+   ],
+   "moustache": null,
+   "shirt": [
+    210,
+    214,
+    218
+   ],
+   "shirt_dark": [
+    170,
+    175,
+    180
+   ],
+   "lower": [
+    196,
+    200,
+    204
+   ],
+   "shawl": null,
+   "feet": [
+    40,
+    48,
+    60
+   ],
+   "height": 1.07,
+   "build": 1.05,
+   "hem": 52,
+   "sleeve": "long",
+   "carry": "lantern",
+   "ghost": true,
+   "alpha": 0.78,
+   "float": 16.0,
+   "ink": [
+    60,
+    40,
+    50
+   ],
+   "glow_eyes": [
+    210,
+    240,
+    250
+   ],
+   "mist": true
+  },
+  "evidence": [
+   "পুরুষ, বৃদ্ধ",
+   "hair: neatly combed",
+   "hair colour: gray",
+   "kurta",
+   "carries a lantern",
+   "ghost: see-through, floating, glowing eyes",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "58-year-old tall elderly doctor",
+    "graying hair combed back",
+    "wearing a thick dark wool coat over a traditional kurta",
+    "carrying a brass kerosene lantern"
+   ],
+   "not_drawn": [
+    "solemn expression"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "3e5c532191ca": {
+  "name": "Biren Da",
+  "look": "50-year-old rugged colliery supervisor, weathered dark skin, thick mustache, wearing a dusty brown jacket with a coarse woolen shawl draped over his shoulders.",
+  "design": {
+   "skin": [
+    64,
+    94,
+    132
+   ],
+   "skin_dark": [
+    49,
+    73,
+    102
+   ],
+   "hair": [
+    22,
+    22,
+    26
+   ],
+   "hair_style": "short",
+   "beard": null,
+   "moustache": [
+    22,
+    22,
+    26
+   ],
+   "shirt": [
+    40,
+    70,
+    110
+   ],
+   "shirt_dark": [
+    31,
+    54,
+    85
+   ],
+   "lower": [
+    60,
+    70,
+    82
+   ],
+   "shawl": [
+    60,
+    70,
+    90
+   ],
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 1.0,
+   "build": 1.0,
+   "moustache_thick": true
+  },
+  "evidence": [
+   "পুরুষ, প্রাপ্তবয়স্ক",
+   "skin: 'dark skin'",
+   "moustache",
+   "shawl",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "weathered dark skin",
+    "thick mustache",
+    "a coarse woolen shawl draped over his shoulders"
+   ],
+   "not_drawn": [
+    "50-year-old rugged colliery supervisor",
+    "wearing a dusty brown jacket"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "d1de5bfb3913": {
+  "name": "The Nishi of Pit Three",
+  "look": "A terrifying tall shadowy silhouette covered in thick black coal sludge, cracked miner helmet, glowing dim yellow light from the broken headlamp, holding a rusted iron pen.",
+  "design": {
+   "skin": [
+    196,
+    206,
+    214
+   ],
+   "skin_dark": [
+    156,
+    164,
+    171
+   ],
+   "hair": [
+    22,
+    22,
+    26
+   ],
+   "hair_style": "short",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    34,
+    32,
+    36
+   ],
+   "shirt_dark": [
+    26,
+    24,
+    28
+   ],
+   "lower": [
+    34,
+    32,
+    36
+   ],
+   "shawl": null,
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 1.07,
+   "build": 1.0,
+   "ghost": true,
+   "alpha": 0.78,
+   "float": 16.0,
+   "ink": [
+    60,
+    40,
+    50
+   ],
+   "glow_eyes": [
+    210,
+    240,
+    250
+   ],
+   "pale": true,
+   "mist": true
+  },
+  "evidence": [
+   "পুরুষ, প্রাপ্তবয়স্ক",
+   "ghost: see-through, floating, glowing eyes",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [],
+   "not_drawn": [
+    "cracked miner helmet",
+    "glowing dim yellow light from the broken headlamp",
+    "holding a rusted iron pen"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
  }
 }

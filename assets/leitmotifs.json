@@ -65,7 +65,7 @@
  },
  "nibaran-babu": {
   "motif": "slow harmonium chord",
-  "stories": 1
+  "stories": 2
  },
  "subhash bose": {
   "motif": "distant temple bell",
@@ -209,6 +209,34 @@
  },
  "bhabani pal": {
   "motif": "soft ghostly choir",
+  "stories": 1
+ },
+ "sourav": {
+  "motif": "eerie flute melody",
+  "stories": 1
+ },
+ "tarun": {
+  "motif": "glass wind chimes",
+  "stories": 1
+ },
+ "biren-da": {
+  "motif": "gentle santoor melody",
+  "stories": 1
+ },
+ "subhash banerjee": {
+  "motif": "single piano note reverb",
+  "stories": 1
+ },
+ "dr. pranab roy": {
+  "motif": "eerie flute melody",
+  "stories": 1
+ },
+ "biren da": {
+  "motif": "eerie flute melody",
+  "stories": 1
+ },
+ "the nishi of pit three": {
+  "motif": "distant temple bell",
   "stories": 1
  }
 }
