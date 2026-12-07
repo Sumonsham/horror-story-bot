@@ -4760,6 +4760,32 @@ def walk_test_run():
         return cf_request(CF_MODEL, prompt, ref_path=ref, w=576, h=1024, seed=seed)
     out = os.path.join(WORK, "walk_test")
     ref = os.path.join(HERE, "assets", "cinematic_shots", env("WALK_SHOT") or "2026-12-06_20/shot_03_00.jpg")
+    if env("CHAR_SHEET_CHARACTER") == "gate":         # (7 Dec 2026) only the production identity decision on the
+        os.makedirs(out, exist_ok=True)               # cached poses: Gemini per pose + local checks + foot contact
+        poses = sorted(glob.glob(os.path.join(HERE, "assets", "walk_poses",
+                                              os.path.splitext(os.path.basename(ref))[0], "*.png")))
+        rep = WC.gate_report(ref, poses, cutout, lambda pr_, ims_: _vision(pr_, ims_, max_side=640), log=log,
+                             out_dir=out)
+        p_ = os.path.join(out, "identity_gate_report.json")
+        with open(p_, "w") as f:
+            json.dump(rep, f, indent=1, ensure_ascii=False)
+        g = rep["identity_gate"]
+        log("walk identity gate:", json.dumps(g, ensure_ascii=False))
+        for r in rep["poses"]:
+            log(f"  pose {r['pose_number']}: {'PASS' if r['final_passed'] else 'FAIL'} {'; '.join(r['reasons'])[:300]}")
+        tok, chat = env("TELEGRAM_BOT_TOKEN"), env("TELEGRAM_CHAT_ID")
+        if tok and chat:
+            try:
+                msg = (f"🚶 হাঁটার পরিচয়-পরীক্ষা (Gemini: {g['verification_status']}): {g['passed']}/{g['total_poses']} "
+                       f"পাস, দরকার {g['minimum_required']} -> {rep['final_production_decision']}")
+                requests.post(f"https://api.telegram.org/bot{tok}/sendMessage", data={"chat_id": chat, "text": msg},
+                              timeout=30)
+                with open(p_, "rb") as fh:
+                    requests.post(f"https://api.telegram.org/bot{tok}/sendDocument", data={"chat_id": chat},
+                                  files={"document": fh}, timeout=60)
+            except Exception as e:
+                log("telegram:", str(e)[:100])
+        return
     rep = WC.run(out, ref, cf_fn, cutout, desc="Bengali woman, painted horror illustration", log=log)
     log("walk test:", json.dumps(rep, ensure_ascii=False)[:600])
     # (7 Dec 2026, owner's 8-pose master prompt) the walk ENGINE v2 on the SAME cached poses - no new picture:
@@ -7590,7 +7616,7 @@ def _walk_prepass(jobs):
             break
         log(f"  walking: {os.path.basename(img)} ({wanted[img]:.1f} s of walking lines)")
         pk = WC.prepare_pack(img, cf_fn, cutout, WORK, log=log,
-                             judge_fn=lambda ref_, ps_: _vision(WC.JUDGE_PROMPT, [ref_] + list(ps_), max_side=512))
+                             vision_fn=lambda pr_, ims_: _vision(pr_, ims_, max_side=640))
         made += 1
         if pk:
             packs[img] = pk
@@ -16278,6 +16304,9 @@ def main():
         return cartoon_prep_run()
     global SLOT
     SLOT = None if env("MODE") in ("amavasya", "compilation") or env("FULL_TEST") == "1" else extras.current_slot(TRIGGERS)
+    log(f"RUN STATUS: started by {env('EVENT') or '?'} (mode {env('MODE') or 'auto'}) at "
+        f"{dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30))):%Y-%m-%d %H:%M} IST for slot {SLOT} "
+        f"(all clock times in this bot are India time, UTC+5:30)")
     extras.plan_publish(SLOT)
     if env("MODE") == "compilation":
         try:                                         # v68: Sunday night - the week in numbers on Telegram

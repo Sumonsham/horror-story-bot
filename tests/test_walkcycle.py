@@ -1,3 +1,5 @@
+import os
+
 import numpy as np
 
 import walkcycle as WC
@@ -168,3 +170,132 @@ def test_walk_stop_walk_continues_from_the_stop(tmp_path, monkeypatch):
     assert s1[3] == "settled" and abs(s1[2] - X_stop) < 1e-6  # stands where she stopped (breathing)
     r = wk.at(3.0, (3.0, 5.0))
     assert abs(r[2] - X_stop) < 30                           # sets off again from there, no jump
+
+
+def _answer(ok=True, fw="barefoot", ref_fw="barefoot", **over):
+    a = {"face_same": ok, "hair_same": True, "saree_same": True, "blouse_same": True, "proportions_same": True,
+         "legs_feet_ok": True, "footwear_reference": ref_fw, "footwear_pose": fw, "footwear_same": fw == ref_fw,
+         "style_same": True, "distortion": False, "notes": "x"}
+    a.update(over)
+    return a
+
+
+def _vision_for(answers):
+    calls = []
+
+    def fn(prompt, images):
+        calls.append(images)
+        k = int(os.path.basename(images[1]).split("_")[1]) - 1
+        return answers[k]
+    return fn, calls
+
+
+def _paths(tmp_path, n=8):
+    ps = []
+    for k in range(n):
+        p = tmp_path / f"{k:02d}_{k + 1}_pose.png"
+        p.write_bytes(b"x")
+        ps.append(str(p))
+    return ps
+
+
+def test_gate_gemini_unavailable_never_approves(tmp_path):
+    keep, rep = WC.production_gate(str(tmp_path / "ref.jpg"), _paths(tmp_path), _cycle(), None)
+    g = rep["identity_gate"]
+    assert keep == [] and g["verification_status"] == "unavailable" and g["production_approved"] is False
+    assert g["passed"] == 0 and g["failed"] == 8
+    assert all(r["gemini_vision"]["status"] == "no_response" for r in rep["poses"])
+
+
+def test_gate_one_request_per_pose_and_numbering(tmp_path):
+    fn, calls = _vision_for([_answer() for _ in range(8)])
+    keep, rep = WC.production_gate(str(tmp_path / "ref.jpg"), _paths(tmp_path), _cycle(), fn)
+    assert len(calls) == 8 and all(len(c) == 2 for c in calls)        # reference + ONE pose each time
+    assert keep == list(range(8)) and rep["identity_gate"]["production_approved"] is True
+    assert [r["pose_number"] for r in rep["poses"]] == list(range(1, 9))
+    assert [r["index"] for r in rep["poses"]] == list(range(8))
+
+
+def test_gate_exactly_six_pass(tmp_path):
+    ans = [_answer() for _ in range(8)]
+    ans[1] = _answer(ok=False)                                         # another face
+    ans[6] = _answer(fw="heels")                                       # heels on a barefoot character
+    fn, _ = _vision_for(ans)
+    keep, rep = WC.production_gate(str(tmp_path / "ref.jpg"), _paths(tmp_path), _cycle(), fn)
+    g = rep["identity_gate"]
+    assert g["passed"] == 6 and g["production_approved"] is True and 1 not in keep and 6 not in keep
+    assert any("footwear heels" in x for x in rep["poses"][6]["reasons"])
+    assert rep["footwear"]["character"] == "barefoot"
+
+
+def test_gate_fewer_than_six_rejects(tmp_path):
+    ans = [_answer() for _ in range(8)]
+    for k in (0, 2, 4):
+        ans[k] = _answer(fw="sandals")
+    fn, _ = _vision_for(ans)
+    keep, rep = WC.production_gate(str(tmp_path / "ref.jpg"), _paths(tmp_path), _cycle(), fn)
+    assert keep == [] and rep["identity_gate"]["passed"] == 5 and rep["identity_gate"]["production_approved"] is False
+
+
+def test_gate_partial_answers_count_as_unverified(tmp_path):
+    ans = [_answer() for _ in range(8)]
+    ans[3] = None
+    fn, _ = _vision_for(ans)
+    keep, rep = WC.production_gate(str(tmp_path / "ref.jpg"), _paths(tmp_path), _cycle(), fn)
+    assert rep["identity_gate"]["verification_status"] == "partial"
+    assert rep["poses"][3]["final_passed"] is False and 3 not in keep
+
+
+def test_local_checks_are_reported_apart_from_gemini(tmp_path):
+    poses = _cycle()
+    b = np.zeros_like(poses[2]["bgr"])
+    b[..., 1] = 210.0                                                    # a green costume instead of grey
+    poses[2] = dict(poses[2], bgr=b)
+    fn, _ = _vision_for([_answer() for _ in range(8)])
+    keep, rep = WC.production_gate(str(tmp_path / "ref.jpg"), _paths(tmp_path), poses, fn)
+    r = rep["poses"][2]
+    assert r["gemini_vision"]["passed"] is True and r["local_heuristics"]["passed"] is False
+    assert r["final_passed"] is False and all(x.startswith(("gemini:", "local:")) for x in r["reasons"])
+
+
+def test_no_instant_flip_when_no_room(tmp_path, monkeypatch):
+    P = _pack(tmp_path, monkeypatch)
+    wk = WC.Walker(P, 1280, 720, fps=25)
+    for f in range(0, 25 * 12):
+        wk.at(f / 25.0, (0.0, 12.0))                     # walks to the end of her space
+    sign = np.sign(wk.P["cycle_travel"])
+    wk.at(12.5, None)
+    wk.at(13.0, (13.0, 16.0))                            # next walk line: no room ahead
+    assert np.sign(wk.P["cycle_travel"]) == sign         # she did NOT flip round
+    r = wk.at(14.0, (13.0, 16.0))
+    assert r[3] == "in_place"
+
+
+def test_marching_poses_are_not_a_walk():
+    poses = [_walker(-8, 6, 0) for _ in range(4)] + [_walker(-6, 8, 4) for _ in range(4)]
+    sel, rep = WC.best_continuous(poses)
+    assert sel is None
+
+
+def test_no_gemini_no_cloudflare_picture(tmp_path, monkeypatch):
+    import cartoon25d as C
+    L = {"bbox": (10, 10, 60, 110), "fg": np.full((120, 80, 3), 100.0), "fg_a": np.ones((120, 80)),
+         "feet_y": 110.0, "cx": 35.0}
+    monkeypatch.setattr(C, "split_25d_layers", lambda *a, **k: L)
+    monkeypatch.setattr(WC, "suitable", lambda L_: (True, ""))
+    calls = []
+    pk = WC.prepare_pack(str(tmp_path / "paint.jpg"), lambda *a: calls.append(a) or b"", None, str(tmp_path),
+                         log=lambda *a: None, vision_fn=None)
+    assert pk is None and calls == []                         # unverifiable -> not one credit spent
+
+
+def test_master_words_lock_footwear(tmp_path):
+    m = WC.master_reference.__wrapped__ if hasattr(WC.master_reference, "__wrapped__") else None
+    ref = tmp_path / "r.jpg"
+    from PIL import Image
+    Image.new("RGB", (10, 10)).save(ref)
+    mm = WC.master_reference(str(ref), lambda pr, ims: {"hair": "low bun", "footwear": "barefoot"}, str(tmp_path / "m"))
+    w = WC.master_words(mm)
+    assert "barefoot in EVERY picture" in w and "low bun" in w
+    plan = WC.regeneration_plan("shot", mm, ["x"])
+    assert plan["images_required"]["total_minimum"] == 8 and "WAITING" in plan["status"]

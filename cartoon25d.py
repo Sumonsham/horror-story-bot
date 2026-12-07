@@ -440,6 +440,8 @@ def _walk_layer(packs, img, verb, sec, talk, W, H):
         wk = _WALKERS.get(key)
         if wk is None or sec < wk.last_t - 1e-6:               # a new clip starts its own walker
             P = WC.load_pack(packs[img])
+            if P.get("engine_test") and os.environ.get("WALK_ENGINE_TEST") != "1":
+                return None                                    # an engine-test pack is never used in production
             if P.get("v") != 2:
                 if verb not in ("walk", "run"):
                     return None

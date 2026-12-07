@@ -297,7 +297,7 @@ JUDGE_PROMPT = (
     "\"footwear\": \"barefoot\", \"distorted\": false}]}")
 
 
-def identity_gate(poses, judged=None, sims=None):
+def identity_gate(poses, judged=None, sims=None, _force_strict=False):
     """STRICT IDENTITY GATE (owner, 7 Dec 2026): a pose is kept only when it is the same character as the others -
     face / hair (head band), clothing (body band), feet / footwear (feet band) against the pack's median
     (WALK_CONSIST_MIN 0.75), body proportions (shoulder width and figure height within 20% of the median), the
@@ -352,12 +352,12 @@ def identity_gate(poses, judged=None, sims=None):
             if want_fw and fw != "unclear" and fw != want_fw:
                 why.append(f"judge: footwear {fw} (character: {want_fw})")
         out.append({"pose": i, "file": os.path.basename(str(P.get("path", ""))), "reasons": why})
-        if not why or os.environ.get("HORROR_WALK_GATE") == "0":   # (=0 only in the engine tests, never in production)
+        if not why:
             keep.append(i)
     return keep, {"kept": keep, "poses": out, "footwear": want_fw, "judge": bool(jl), "limit": lim}
 
 
-def prepare_pack(painting, cf_fn, cutout, work_dir, log=print, judge_fn=None):
+def prepare_pack(painting, cf_fn, cutout, work_dir, log=print, vision_fn=None, engine_test=False):
     """the 8 poses of the person in this painting (made once, cached by the painting's name), checked; returns the
     path of a ready pack (npz) or None with the reason logged - then the scene is made the usual way"""
     import cv2
@@ -377,8 +377,12 @@ def prepare_pack(painting, cf_fn, cutout, work_dir, log=print, judge_fn=None):
     bx0, by0, bx1, by1 = L["bbox"]
     ref = os.path.join(d, "reference.jpg")
     cv2.imwrite(ref, np.clip(L["fg"][by0:by1, bx0:bx1], 0, 255).astype(np.uint8))
+    master = master_reference(ref, vision_fn, d, log=log) if not engine_test else None
+    if master is None and not engine_test and not os.path.isdir(os.path.join(d, "poses")):
+        log("    walk: NOT used - Gemini Vision is unavailable, so new poses could not be verified; no picture made")
+        return None
     try:
-        paths = make_poses(ref, os.path.join(d, "poses"), cf_fn, log=log)
+        paths = make_poses(ref, os.path.join(d, "poses"), cf_fn, desc=master_words(master), log=log)
     except Exception as e:
         log(f"    walk: the pose pictures could not be made ({str(e)[:120]})")
         return None
@@ -388,42 +392,113 @@ def prepare_pack(painting, cf_fn, cutout, work_dir, log=print, judge_fn=None):
         return None
     sims, ok_ = check_identity(np.clip(L["fg"][by0:by1, bx0:bx1], 0, 255).astype(np.uint8),
                                (L["fg_a"][by0:by1, bx0:bx1] * 255).astype(np.uint8), poses)
-    judged = None
-    if judge_fn is not None:
-        try:
-            judged = judge_fn(ref, paths)
-        except Exception as e:
-            log(f"    walk: the identity judge could not look ({str(e)[:100]})")
     common = load_common(paths, int(by1 - by0), cutout)       # one common scale: proportions can be compared
     if any(P is None for P in common):
         log("    walk: a pose could not be cut out - not used")
         return None
-    keep, gate = identity_gate(common, judged, sims)
+    if engine_test:                                           # walk_long_test only: the ENGINE is tested, nothing
+        keep = list(range(len(paths)))                        # is approved (the pack is marked and production's
+        gate = {"identity_gate": {"verification_provider": None, "verification_status": "not_run_engine_test",
+                                  "production_approved": False,
+                                  "decision": "ENGINE TEST - identity gate not applied, NOT a production approval"}}
+    else:
+        keep, gate = production_gate(ref, paths, common, vision_fn, sims, log=log)
     legs = leg_check([poses[i] for i in keep]) if len(keep) >= 2 else {"mean": 0.0}
-    qa = {"identity": sims, "legs": legs, "gate": gate}
+    qa = {"identity_vs_painting_colour": sims, "legs": legs, **gate}
     with open(os.path.join(d, "qa.json"), "w") as f:
-        json.dump(qa, f, indent=1)
-    need = int(os.environ.get("HORROR_WALK_MIN_POSES") or 6)
-    if len(keep) < need or legs["mean"] <= 0.12:
-        why = "; ".join(f"pose {r['pose'] + 1}: {', '.join(r['reasons'])}" for r in gate["poses"] if r["reasons"])
-        log(f"    walk: NOT used - only {len(keep)} of {len(poses)} poses are the same person (need {need}); "
-            f"{why[:400]} - the usual scene instead")
+        json.dump(qa, f, indent=1, ensure_ascii=False)
+    if not keep or legs["mean"] <= 0.12:
+        g = gate["identity_gate"]
+        bad = "; ".join(f"pose {r['pose_number']}: {', '.join(r['reasons'])}" for r in gate.get("poses", [])
+                        if r["reasons"])
+        log(f"    walk: NOT used - {g.get('decision')}; {bad[:500]} - the static scene instead")
         return None
-    paths = [paths[i] for i in keep]
     c = cfg()
-    full = [P for P in load_common(paths, int(by1 - by0), cutout) if P is not None]
     ref_bgr, ref_a = L["fg"][by0:by1, bx0:bx1], L["fg_a"][by0:by1, bx0:bx1]
-    full = [match_light(P, ref_bgr, ref_a) for P in full]
-    frames, rep = build_cycle(full, c, log=log)              # v2: ordered, in-betweens, ground-locked travel
+    full = [match_light(common[i], ref_bgr, ref_a) for i in keep]
+    sel, cont = best_continuous(full, c, log=log)             # poses that make a CONTINUOUS walk, or none
+    qa["continuity"] = cont
+    if engine_test and sel is None:                           # engine test: all poses, the failure is REPORTED
+        sel = list(range(len(full)))
+        qa["continuity"]["engine_test_note"] = "continuity gate not applied in the engine test - see the measured slide"
+    if sel is None:
+        with open(os.path.join(d, "qa.json"), "w") as f:
+            json.dump(qa, f, indent=1, ensure_ascii=False)
+        log(f"    walk: NOT used - the poses do not make a continuous walk ({cont.get('decision')}) - static scene")
+        return None
+    frames, rep = build_cycle([full[i] for i in sel], c, log=log)
     frames, facing = orient(frames, rep, c["direction"])
     qa["engine_v2"] = {k: rep[k] for k in ("order", "ground", "inbetween", "cycle_frames", "facing")}
+    qa["used_pose_numbers"] = [keep[i] + 1 for i in sel]
     with open(os.path.join(d, "qa.json"), "w") as f:
-        json.dump(qa, f, indent=1)
+        json.dump(qa, f, indent=1, ensure_ascii=False)
     save_pack(pack, frames, {"facing": facing, "fpp": rep["frames_per_pose"], "feet_y": float(L["feet_y"]),
-                             "cx": float(L["cx"])})
-    log(f"    walk: pack ready for {os.path.basename(painting)} ({len(keep)} poses kept, identity {min(sims):.2f}, "
-        f"legs {legs['mean']})")
+                             "cx": float(L["cx"]), "engine_test": bool(engine_test),
+                             "used_pose_numbers": qa["used_pose_numbers"]})
+    keep = [keep[i] for i in sel]
+    log(f"    walk: pack ready for {os.path.basename(painting)} (poses {qa['used_pose_numbers']}, "
+        f"{'ENGINE TEST' if engine_test else 'Gemini-verified'}, legs {legs['mean']})")
     return pack
+
+
+def cycle_slides(frames, cyc):
+    """planted-foot movement at every frame change of the cycle (incl. the loop seam), placed at their world x"""
+    prev, out = None, []
+    n = len(frames)
+    for k in range(n + 1):
+        f = frames[k % n]
+        X = (k // n) * cyc + float(f["world"])
+        g = [x + X - _frame_anchor(f) for x, _ in _ground_feet(f["a"], 0.0)]
+        if prev and g:
+            out.append(min(abs(x - y) for x in g for y in prev))
+        prev = g
+    return out
+
+
+def best_continuous(poses, c=None, log=print):
+    """FOOT-CONTACT GATE (owner: "if generated poses are incompatible with continuous walking, reject them rather than
+    forcing interpolation"): the cycle of the given poses - or of the best subset with at least HORROR_WALK_MIN_POSES -
+    must keep the planted foot within HORROR_WALK_MAX_SLIDE px (default 20) at EVERY frame change, p95 within 10 and
+    mean within 3. Returns (indices or None, report)."""
+    import itertools
+    c = dict(c or cfg())
+    need = int(os.environ.get("HORROR_WALK_MIN_POSES") or 6)
+    mx = float(os.environ.get("HORROR_WALK_MAX_SLIDE") or 20)
+    p95_lim, mean_lim = min(10.0, mx), min(3.0, mx)
+    fast = dict(c, interp=False)
+    h = float(np.median([P["a"].shape[0] for P in poses]))
+    min_travel = float(os.environ.get("HORROR_WALK_MIN_STRIDE") or 0.35) * h   # one cycle must carry her this far
+    tried, shuffles = [], []
+    for size in range(len(poses), max(need, 2) - 1, -1):
+        for sub in itertools.combinations(range(len(poses)), size):
+            fr, rep = build_cycle([poses[i] for i in sub], fast, log=lambda *a: None)
+            sl = cycle_slides(fr, rep["cycle_travel_px"])
+            if not sl:
+                continue
+            if abs(rep["cycle_travel_px"]) < min_travel:       # feet that barely move her = marching, not walking
+                shuffles.append((sub, round(abs(rep["cycle_travel_px"]), 1), round(max(sl), 1)))
+                continue
+            tried.append((max(sl), sub, sl))
+            if len(tried) > 64:
+                break
+        if any(t[0] <= mx for t in tried):
+            break
+    if not tried:
+        return None, {"decision": f"no pose set moves her forward at least {min_travel:.0f} px a cycle "
+                                  f"(real forward movement)", "marching_sets": shuffles[:5]}
+    tried.sort(key=lambda t: t[0])
+    for _, sub, _ in tried[:6]:                              # the best candidates, now WITH the in-betweens
+        fr, rep = build_cycle([poses[i] for i in sub], c, log=lambda *a: None)
+        sl = np.array(cycle_slides(fr, rep["cycle_travel_px"]))
+        m = {"pose_indices": list(sub), "max": round(float(sl.max()), 1), "p95": round(float(np.percentile(sl, 95)), 1),
+             "mean": round(float(sl.mean()), 2), "cycle_travel_px": round(abs(rep["cycle_travel_px"]), 1),
+             "min_travel_px": round(min_travel, 1)}
+        if abs(rep["cycle_travel_px"]) >= min_travel and m["max"] <= mx and m["p95"] <= p95_lim and m["mean"] <= mean_lim:
+            return list(sub), dict(m, decision="continuous", limits={"max": mx, "p95": p95_lim, "mean": mean_lim})
+    best = tried[0]
+    return None, {"decision": f"the best walking set still slides {best[0]:.0f} px (limit {mx:.0f})",
+                  "best_subset": list(best[1]), "best_max_slide_keys_only": round(best[0], 1),
+                  "limits": {"max": mx, "p95": p95_lim, "mean": mean_lim}}
 
 
 _PACKS = {}
@@ -440,7 +515,8 @@ def load_pack(path):
                                         for k in range(n)],
              "anchors": z["anchors"], "world": z["world"], "cycle_travel": float(meta.get("cycle_travel") or 0.0),
              "feet_y": float(meta.get("feet_y", 0.0)), "cx": float(meta.get("cx", 0.0)), "fpp": int(meta.get("fpp", 3)),
-             "contact": [int(c) for c in meta.get("contact") or [0]]}
+             "contact": [int(c) for c in meta.get("contact") or [0]],
+             "engine_test": bool(meta.get("engine_test"))}
         _PACKS[path] = P
         return P
     P = {"poses": [(z[f"bgr{k}"].astype(np.float32), z[f"a{k}"].astype(np.float32) / 255.0) for k in range(n)],
@@ -1172,7 +1248,7 @@ def frame_layer_v2(P, t_walk, dur, W, H, run=False, fps=None, x_start=None, j_st
 class Walker:
     """the walking person of ONE painting through a clip: walk lines are planned one after the other (she goes on
     from where she stopped, on the pose she stopped on); between them she stands settled and breathing; when the
-    space in front of her is used up she turns (mirrored pack) for the next walking line"""
+    space in front of her is used up she walks in place (no instant flip round - there are no turning poses)"""
 
     def __init__(self, P, W, H, fps=None):
         self.P0, self.W, self.H = P, W, H
@@ -1194,7 +1270,10 @@ class Walker:
                 fwd = (self.W * 0.8 - x_) if self.P["cycle_travel"] >= 0 else (x_ - self.W * 0.2)
                 back = 0.6 * self.W - fwd
                 auto = cfg()["direction"] not in ("ltr", "rtl")
-                if (fwd < 0.2 * self.W or (auto and xs is None)) and back > fwd:   # more room behind: she turns
+                # the FIRST walk may set off toward the larger space (nothing of the walker was on screen before).
+                # Later, with no room ahead, she does NOT flip round (no turning poses = no natural turn): the safe
+                # transition is to keep walking in place from where she stood.
+                if xs is None and auto and back > fwd:
                     self.P = mirrored(self.P)
                     js = None
                 self.plan = plan_line(self.P, max(0.5, line[1] - line[0]), self.W, self.fps, x_start=xs,
@@ -1346,3 +1425,233 @@ def render_v2(out_dir, painting, pose_paths, cutout, seconds=12.0, direction=Non
     with open(os.path.join(out_dir, "walk_v2_qa.json"), "w") as f:
         json.dump(qa, f, indent=1)
     return qa
+
+
+# ======================================================================================================================
+# GEMINI VISION IDENTITY VERIFICATION (owner's final production fix prompt, 7 Dec 2026)
+#   every pose is shown to Gemini ON ITS OWN next to the master reference (one request per pose); the answer is the
+#   only thing recorded as "gemini_vision". No key / no answer = UNAVAILABLE = not approved. The local colour /
+#   proportion heuristics are recorded separately ("local_heuristics") and never written as Gemini's result.
+#   Numbering: pose_number = 1-based (the file order: 00_1_... = pose 1), index = 0-based.
+# ======================================================================================================================
+FOOTWEAR = ("barefoot", "sandals", "heels", "shoes", "unclear")
+POSE_JUDGE_PROMPT = (
+    "Picture 1 is the MASTER REFERENCE of a story character (a woman). Picture 2 is ONE walking pose that must show "
+    "EXACTLY the same character. Judge strictly and independently, ONLY from what you see:\n"
+    "face_same (same face shape, age, features), hair_same (same hairstyle and bun), saree_same (same saree colour "
+    "and design/border), blouse_same (same blouse colour and design), proportions_same (same body proportions), "
+    "legs_feet_ok (two legs, two feet, natural anatomy), footwear_reference and footwear_pose (each one of: "
+    "barefoot, sandals, heels, shoes, unclear), footwear_same (the same footwear as the reference, or both clearly "
+    "barefoot; false if one has footwear and the other not, or a different kind), style_same (same drawing style), "
+    "distortion (true if any limb, hand, foot or the face is broken, melted, extra or missing).\n"
+    "Answer ONLY JSON: {\"face_same\": true, \"hair_same\": true, \"saree_same\": true, \"blouse_same\": true, "
+    "\"proportions_same\": true, \"legs_feet_ok\": true, \"footwear_reference\": \"barefoot\", "
+    "\"footwear_pose\": \"barefoot\", \"footwear_same\": true, \"style_same\": true, \"distortion\": false, "
+    "\"notes\": \"one short sentence\"}")
+CRITERIA = (("face_same", "face differs"), ("hair_same", "hair / bun differs"), ("saree_same", "saree differs"),
+            ("blouse_same", "blouse differs"), ("proportions_same", "body proportions differ"),
+            ("legs_feet_ok", "legs / feet wrong"), ("style_same", "drawing style differs"))
+
+
+def _fw(v):
+    v = str(v or "unclear").strip().lower()
+    return v if v in FOOTWEAR else "unclear"
+
+
+def gemini_verify(ref_path, pose_paths, vision_fn, log=print):
+    """one Gemini Vision request per pose (reference + that pose). vision_fn(prompt, [ref, pose]) returns the parsed
+    JSON or None. Returns (per-pose list, status: completed / partial / unavailable)."""
+    out = []
+    got = 0
+    for k, p in enumerate(pose_paths):
+        js = None
+        if vision_fn is not None:
+            try:
+                js = vision_fn(POSE_JUDGE_PROMPT, [ref_path, p])
+            except Exception as e:
+                log(f"    gemini pose {k + 1}: {str(e)[:100]}")
+                js = None
+        if not isinstance(js, dict) or not any(c in js for c, _ in CRITERIA):
+            out.append({"pose_number": k + 1, "index": k, "file": os.path.basename(p), "status": "no_response",
+                        "passed": False, "reasons": ["not verified by Gemini (no answer)"]})
+            continue
+        got += 1
+        why = [msg for c, msg in CRITERIA if js.get(c) is False]
+        if js.get("distortion") is True:
+            why.append("distortion")
+        fr, fp = _fw(js.get("footwear_reference")), _fw(js.get("footwear_pose"))
+        if js.get("footwear_same") is False or (fr != "unclear" and fp != "unclear" and fr != fp):
+            why.append(f"footwear {fp} vs reference {fr}")
+        out.append({"pose_number": k + 1, "index": k, "file": os.path.basename(p), "status": "completed",
+                    "answer": {c: js.get(c) for c, _ in CRITERIA} | {"distortion": js.get("distortion"),
+                                                                     "footwear_reference": fr, "footwear_pose": fp,
+                                                                     "footwear_same": js.get("footwear_same"),
+                                                                     "notes": str(js.get("notes") or "")[:200]},
+                    "passed": not why, "reasons": why})
+    status = "unavailable" if got == 0 else ("completed" if got == len(pose_paths) else "partial")
+    # one footwear for the whole character: the reference's when Gemini could see it, else the passing poses' own
+    refs = [r["answer"]["footwear_reference"] for r in out if r["status"] == "completed"
+            and r["answer"]["footwear_reference"] != "unclear"]
+    ref_fw = max(set(refs), key=refs.count) if refs else None
+    poses_fw = [r["answer"]["footwear_pose"] for r in out if r["status"] == "completed" and r["passed"]
+                and r["answer"]["footwear_pose"] != "unclear"]
+    char_fw = ref_fw or (max(set(poses_fw), key=poses_fw.count) if poses_fw else None)
+    for r in out:
+        if r["status"] == "completed" and char_fw:
+            fp = r["answer"]["footwear_pose"]
+            if fp != "unclear" and fp != char_fw and not any(x.startswith("footwear") for x in r["reasons"]):
+                r["reasons"].append(f"footwear {fp} vs the character's {char_fw}")
+                r["passed"] = False
+    return out, status, {"reference": ref_fw, "character": char_fw}
+
+
+def local_heuristics(poses, sims=None):
+    """the local colour / proportion checks (NOT Gemini): per pose passed + reasons"""
+    lim = float(os.environ.get("WALK_CONSIST_MIN") or 0.75)
+    keep, rep = identity_gate(poses, None, sims, _force_strict=True)
+    return [{"index": r["pose"], "pose_number": r["pose"] + 1, "passed": not r["reasons"], "reasons": r["reasons"]}
+            for r in rep["poses"]], lim
+
+
+def production_gate(ref_path, pose_paths, poses, vision_fn, sims=None, log=print):
+    """the production identity decision. A pose passes only when Gemini verified it AND the local checks pass.
+    production_approved = verification not unavailable AND passed >= HORROR_WALK_MIN_POSES (6). Returns
+    (kept indices, report). There is no switch that approves poses without Gemini."""
+    need = int(os.environ.get("HORROR_WALK_MIN_POSES") or 6)
+    gem, status, fw = gemini_verify(ref_path, pose_paths, vision_fn, log=log)
+    loc, lim = local_heuristics(poses, sims)
+    rows, keep = [], []
+    for k in range(len(pose_paths)):
+        g, l_ = gem[k], loc[k]
+        reasons = [f"gemini: {x}" for x in g["reasons"]] + [f"local: {x}" for x in l_["reasons"]]
+        ok = g["passed"] and l_["passed"]
+        rows.append({"pose_number": k + 1, "index": k, "file": os.path.basename(pose_paths[k]),
+                     "gemini_vision": g, "local_heuristics": l_, "final_passed": ok, "reasons": reasons})
+        if ok:
+            keep.append(k)
+    approved = status != "unavailable" and len(keep) >= need
+    if status == "unavailable":
+        why = "Gemini Vision verification UNAVAILABLE - unverified poses are never approved"
+    elif len(keep) < need:
+        why = f"only {len(keep)} of {len(pose_paths)} poses passed (minimum {need})"
+    else:
+        why = f"{len(keep)} of {len(pose_paths)} poses passed"
+    rep = {"identity_gate": {"verification_provider": "gemini_vision", "verification_status": status,
+                             "total_poses": len(pose_paths), "passed": len(keep),
+                             "failed": len(pose_paths) - len(keep), "minimum_required": need,
+                             "production_approved": approved, "decision": why,
+                             "passed_pose_numbers": [k + 1 for k in keep]},
+           "numbering": "pose_number is 1-based (file order: 00_1_... = pose 1); index is 0-based",
+           "footwear": {"source": "gemini_vision" if status != "unavailable" else None, **fw},
+           "local_heuristics_provider": f"local colour bands + proportions (limit {lim}) - not Gemini",
+           "poses": rows}
+    return (keep if approved else []), rep
+
+
+def gate_report(painting, pose_paths, cutout, vision_fn, log=print, out_dir=None):
+    """the production decision for already-made poses, WITHOUT making any picture: master reference from the
+    painting, Gemini per pose, local checks, then the foot-contact gate on the passing poses. Returns the report."""
+    import cv2
+    import cartoon25d as C
+    L = C.split_25d_layers(painting, 1280, 720, cutout_fn=cutout)
+    bx0, by0, bx1, by1 = L["bbox"]
+    out_dir = out_dir or os.path.dirname(pose_paths[0])
+    os.makedirs(out_dir, exist_ok=True)
+    ref = os.path.join(out_dir, "master_reference.jpg")
+    cv2.imwrite(ref, np.clip(L["fg"][by0:by1, bx0:bx1], 0, 255).astype(np.uint8))
+    common = load_common(pose_paths, int(by1 - by0), cutout)
+    u8 = [dict(P, bgr=np.clip(P["bgr"], 0, 255).astype(np.uint8)) for P in common]
+    sims, _ = check_identity(np.clip(L["fg"][by0:by1, bx0:bx1], 0, 255).astype(np.uint8),
+                             (L["fg_a"][by0:by1, bx0:bx1] * 255).astype(np.uint8), u8)
+    keep, rep = production_gate(ref, pose_paths, common, vision_fn, sims, log=log)
+    rep["identity_vs_painting_colour"] = [round(float(x), 3) for x in sims]
+    if keep:
+        ref_bgr, ref_a = L["fg"][by0:by1, bx0:bx1], L["fg_a"][by0:by1, bx0:bx1]
+        sel, cont = best_continuous([match_light(common[i], ref_bgr, ref_a) for i in keep], log=log)
+        rep["foot_contact_gate"] = cont
+        if sel is None:
+            rep["identity_gate"]["production_approved"] = False
+            rep["identity_gate"]["decision"] += " - but the poses do not make a continuous walk: " + cont["decision"]
+    else:
+        rep["foot_contact_gate"] = {"decision": "not run (identity gate did not approve)"}
+    rep["final_production_decision"] = ("WALK" if rep["identity_gate"]["production_approved"]
+                                        else "STATIC SCENE (safe fallback)")
+    return rep
+
+
+# ======================================================================================================================
+# MASTER REFERENCE (owner, 7 Dec 2026: "every new walking pose must use the same reference character")
+#   one master per character: the reference picture + Gemini's written description of what must never change
+#   (face, hair / bun, saree, blouse, jewellery, proportions, FOOTWEAR, style). The same master picture goes into every
+#   pose request and into every Gemini check; its words go into every pose prompt. No master (Gemini unavailable) =
+#   no pose picture is made at all (an unverifiable picture would only waste a Cloudflare credit).
+# ======================================================================================================================
+MASTER_PROMPT = (
+    "This is the MASTER REFERENCE of a story character. Describe ONLY what must stay identical in every new picture "
+    "of her, in short exact words. Answer ONLY JSON: {\"face\": \"\", \"age\": \"\", \"hair\": \"\", \"bun\": \"\", "
+    "\"saree\": \"colour + border/design\", \"blouse\": \"colour + design\", \"jewellery\": \"\", "
+    "\"footwear\": \"barefoot|sandals|heels|shoes|unclear\", \"body\": \"build / proportions\", \"style\": \"\"}")
+
+
+def master_reference(ref_path, vision_fn, out_dir, log=print):
+    """build (once) or read the character's master: master.json next to master_reference.jpg"""
+    import shutil
+    os.makedirs(out_dir, exist_ok=True)
+    mj = os.path.join(out_dir, "master.json")
+    if os.path.exists(mj):
+        try:
+            with open(mj) as f:
+                m = json.load(f)
+            if m.get("description"):
+                return m
+        except Exception:
+            pass
+    mref = os.path.join(out_dir, "master_reference.jpg")
+    if os.path.abspath(ref_path) != os.path.abspath(mref):
+        shutil.copyfile(ref_path, mref)
+    js = None
+    if vision_fn is not None:
+        try:
+            js = vision_fn(MASTER_PROMPT, [mref])
+        except Exception as e:
+            log(f"    master reference: {str(e)[:100]}")
+    if not isinstance(js, dict) or not js:
+        return None
+    m = {"reference": os.path.basename(mref), "description": {k: str(v)[:120] for k, v in js.items()},
+         "footwear": _fw(js.get("footwear"))}
+    with open(mj, "w") as f:
+        json.dump(m, f, indent=1, ensure_ascii=False)
+    return m
+
+
+def master_words(m):
+    """the master's description as identity-lock words for a pose prompt"""
+    if not m:
+        return ""
+    d = m.get("description") or {}
+    parts = [f"{k}: {d[k]}" for k in ("face", "age", "hair", "bun", "saree", "blouse", "jewellery", "body", "style")
+             if d.get(k)]
+    fw = m.get("footwear")
+    if fw and fw != "unclear":
+        parts.append(f"footwear: {fw} in EVERY picture" + (" (no sandals, no shoes, no heels)" if fw == "barefoot"
+                                                           else " - exactly the same pair"))
+    return "MASTER CHARACTER (must not change): " + "; ".join(parts) + "."
+
+
+TURN_PHASES = (("t1_side_to_threequarter", "turning: from a side view toward the camera, three-quarter view"),
+               ("t2_front", "turning: facing the camera, weight on both feet"),
+               ("t3_threequarter_other_side", "turning: three-quarter view toward the other side"))
+
+
+def regeneration_plan(shot, master, reasons):
+    """what new pictures would be needed (NOT made - the owner approves Cloudflare credits first)"""
+    return {"shot": shot, "status": "WAITING FOR THE OWNER'S APPROVAL - nothing generated",
+            "why": reasons,
+            "images_required": {"walk_cycle": len(PHASES), "turning_optional": len(TURN_PHASES),
+                                "total_minimum": len(PHASES), "total_with_turning": len(PHASES) + len(TURN_PHASES)},
+            "model": "Cloudflare FLUX.2 klein (free daily allocation), the master reference as the reference image",
+            "identity_lock": master_words(master) or "(master description needs Gemini - not available here)",
+            "walk_poses": [{"pose_number": k + 1, "phase": n, "prompt_words": w} for k, (n, w) in enumerate(PHASES)],
+            "turn_poses": [{"phase": n, "prompt_words": w} for n, w in TURN_PHASES],
+            "acceptance": "each new pose: Gemini Vision PASS on all 9 points + local checks; >= 6 of 8; foot-contact "
+                          "gate max <= 20 px, p95 <= 10 px, mean <= 3 px; forward travel >= 0.35 body heights a cycle"}

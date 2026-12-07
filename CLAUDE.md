@@ -24,7 +24,7 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
 - Approvals: the owner gave a standing approval for every tvtoon character (`tvtoon/approvals.json` `_all`). He is not to be asked again.
 - The Cartoon Studio (`tvtoon/studio.py`) turns the owner's own story into a finished episode. When he gives a story in chat, run `python -m tvtoon.studio <story.txt> <out> --voice ...` and deliver `final_episode.mp4` with its reports; don't ask about agents, backgrounds or characters. On GitHub, a story uploaded to `studio/inbox/` starts the "Cartoon Studio" workflow.
 - The story moves the characters (`tvtoon/actions.py`): every movement the script names is acted; talking people face each other; places have their own people by day (`tvtoon/life.py`); the cinematic look is the default (`TVTOON_LOOK=flat` turns it off).
-- Night character assets (owner's schedule, 23 Nov 2026): horror 2:00 write, 4:00 mode `assets` (only the new characters: `tvtoon/prep.py` Story Scout -> Character Asset Builder, saved in `assets/tvtoon_library.json`), 9:30 run for the 2 PM video, 15:00 run for the 8 PM video. The cartoon bot: 23:00 `write` (tomorrow's 3 stories), 2:00 `assets`, 2:30 / 8:30 / 14:30 runs for 7 AM / 1 PM / 7 PM. The animation is drawn to the voices' timing, so it is made in the video run after the voices.
+- Night character assets (owner's schedule, 23 Nov 2026): horror 2:00 write, 4:00 mode `assets` (only the new characters: `tvtoon/prep.py` Story Scout -> Character Asset Builder, saved in `assets/tvtoon_library.json`), 9:30 run for the 2 PM video, 15:00 run for the 8 PM video. CHECKED 7 Dec 2026 from the run list: cron-job.org actually dispatches the horror runs at 02:00, 10:00 and 16:00 IST (every day since 28 Nov, on the minute); GitHub's own clocks (22:00 / 05:45 / 11:15 UTC) arrive 5-9 HOURS late and the 05:45 / 11:15 ones are skipped (repo variable BACKUP_CLOCK=0); telegram-poll's */15 clock really runs only every ~6 h. The cartoon bot: 23:00 `write` (tomorrow's 3 stories), 2:00 `assets`, 2:30 / 8:30 / 14:30 runs for 7 AM / 1 PM / 7 PM. The animation is drawn to the voices' timing, so it is made in the video run after the voices.
 - Every recorded line is checked for a voice that repeats itself (`tvtoon/voicecheck.py`); the repeat is cut.
 - The cartoon sister bot (Sumonsham/hindi-story-bot) uses the same engine (`tvtoon/kids.py`, `tvtoon/kidsbot.py`); keep the `tvtoon/` folder identical in both repos.
 - Narration style (owner, 24 Nov 2026): `voice_style.py` measured the approved reference recordings (assets/style_sample_*.mp3) into the LOCKED `assets/voice_style_profile.json` (speed, pauses, pitch movement, sentence endings, dynamics, whispers, opening / middle / final). The narrator's Gemini direction, the pauses between lines and a gentle narrator speed change (x0.90-1.06, pitch kept) follow it; every episode gets `narration_consistency_report.json`. The presenter's own voice is NOT cloned (a real person's voice) - only his style. Rebuild only when the owner changes the reference: `python voice_style.py build`.
@@ -350,3 +350,18 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   round when no room ahead). Tests: `walk_long_test.py` (30 s, 60 s, long line, walk-stop-walk, ltr, rtl; walk_test
   mode runs it). Honest limits: in-place on a still painting = the feet slide against the floor (a treadmill) - real
   tracking would need a wider painting; toward / away from camera not supported.
+- Walk production gate (owner's final production fix prompt, 7 Dec 2026 15:25): `walkcycle.production_gate` - Gemini
+  Vision looks at EVERY pose on its own next to the master reference (one request per pose; 9 points: face, hair/bun,
+  saree, blouse, proportions, legs/feet, footwear, style, distortion; one footwear for the character); no key / no
+  answer = verification UNAVAILABLE = nothing approved; partial answers = those poses unverified. Local colour /
+  proportion checks are reported SEPARATELY ("local_heuristics"); a pose passes only when both pass; >= 6 of 8 =
+  approved. Report numbering: pose_number 1-based (file 00_1_... = pose 1), index 0-based. Then `best_continuous`:
+  the passing poses (or the best subset >= 6) must make a CONTINUOUS walk - planted foot max <= 20 px, p95 <= 10,
+  mean <= 3 at every frame change, and one cycle must carry her >= 0.35 body heights forward (marching on the spot is
+  not walking) - else no walking. `master_reference` (master.json + master_reference.jpg, Gemini description incl.
+  footwear) goes into every pose prompt; without Gemini no pose picture is made (no wasted credit).
+  `regeneration_plan` lists what new pictures would be needed (never generated without the owner's yes). The
+  engine-test path (`prepare_pack(engine_test=True)`, walk_long_test --gate-off) marks the pack `engine_test` and
+  `cartoon25d._walk_layer` refuses such a pack unless WALK_ENGINE_TEST=1 (tests only). No instant flip round: with no
+  room ahead she walks in place. walk_test with input character=gate = only the production gate on the cached poses
+  (Gemini, Telegram, nothing generated / posted).

@@ -78,7 +78,7 @@ def main(out, gate_off=False):
     import walkcycle as WC
     os.makedirs(out, exist_ok=True)
     if gate_off:
-        os.environ["HORROR_WALK_GATE"] = "0"
+        os.environ["WALK_ENGINE_TEST"] = "1"                 # the renderer may use the marked engine-test pack
     os.environ.setdefault("C25D_LOCK", "1")
     os.environ.setdefault("C25D_ACT", "1")
     cut = cutout_fn()
@@ -95,7 +95,8 @@ def main(out, gate_off=False):
         it = iter(poses)
         os.environ["HORROR_WALK_DIRECTION"] = direction or "auto"
         shutil.rmtree(work, ignore_errors=True)
-        pk = WC.prepare_pack(PAINT, lambda p, r, s: open(next(it), "rb").read(), cut, work, log=lambda *a: None)
+        pk = WC.prepare_pack(PAINT, lambda p, r, s: open(next(it), "rb").read(), cut, work, log=lambda *a: None,
+                             engine_test=gate_off)
         if not pk:
             qa = json.load(open(os.path.join(work, "walk", os.listdir(os.path.join(work, "walk"))[0], "qa.json")))
             report["tests"][tid] = {"result": "NOT WALKING - identity gate", "gate": qa.get("gate")}
