@@ -1,0 +1,160 @@
+{
+ "stage_a": null,
+ "generation": {
+  "cloudflare_images_requested": 7,
+  "retries_allowed": 0,
+  "retries_used": 0,
+  "poses": [
+   {
+    "pose_number": 1,
+    "index": 0,
+    "file": "00_1_left_planted.png",
+    "status": "completed",
+    "answer": {
+     "face_same": true,
+     "hair_same": true,
+     "saree_same": true,
+     "blouse_same": true,
+     "proportions_same": true,
+     "legs_feet_ok": true,
+     "style_same": true,
+     "distortion": false,
+     "footwear_reference": "barefoot",
+     "footwear_pose": "barefoot",
+     "footwear_same": true,
+     "notes": "The character and attire are accurately matched in both pictures."
+    },
+    "passed": true,
+    "reasons": [],
+    "attempt": 1
+   },
+   {
+    "pose_number": 2,
+    "index": 1,
+    "file": "01_2_right_swing.png",
+    "status": "completed",
+    "answer": {
+     "face_same": true,
+     "hair_same": true,
+     "saree_same": true,
+     "blouse_same": true,
+     "proportions_same": true,
+     "legs_feet_ok": true,
+     "style_same": true,
+     "distortion": false,
+     "footwear_reference": "barefoot",
+     "footwear_pose": "barefoot",
+     "footwear_same": true,
+     "notes": "The character in Picture 2 is a very consistent recreation of the master reference."
+    },
+    "passed": true,
+    "reasons": [],
+    "attempt": 1
+   },
+   {
+    "pose_number": 3,
+    "index": 2,
+    "file": "02_3_right_heel.png",
+    "status": "completed",
+    "answer": {
+     "face_same": true,
+     "hair_same": true,
+     "saree_same": true,
+     "blouse_same": true,
+     "proportions_same": true,
+     "legs_feet_ok": true,
+     "style_same": true,
+     "distortion": false,
+     "footwear_reference": "barefoot",
+     "footwear_pose": "barefoot",
+     "footwear_same": true,
+     "notes": "The character in Picture 2 matches the master reference accurately in all features, clothing, and style."
+    },
+    "passed": true,
+    "reasons": [],
+    "attempt": 1
+   },
+   {
+    "pose_number": 4,
+    "index": 3,
+    "file": "03_4_weight_right.png",
+    "status": "completed",
+    "answer": {
+     "face_same": true,
+     "hair_same": true,
+     "saree_same": true,
+     "blouse_same": true,
+     "proportions_same": true,
+     "legs_feet_ok": true,
+     "style_same": true,
+     "distortion": false,
+     "footwear_reference": "barefoot",
+     "footwear_pose": "barefoot",
+     "footwear_same": true,
+     "notes": "The character in picture 2 accurately matches the master reference in all aspects."
+    },
+    "passed": true,
+    "reasons": [],
+    "attempt": 1
+   },
+   {
+    "pose_number": 5,
+    "index": 4,
+    "file": "04_5_right_planted.png",
+    "status": "completed",
+    "answer": {
+     "face_same": true,
+     "hair_same": true,
+     "saree_same": true,
+     "blouse_same": true,
+     "proportions_same": true,
+     "legs_feet_ok": true,
+     "style_same": true,
+     "distortion": false,
+     "footwear_reference": "barefoot",
+     "footwear_pose": "barefoot",
+     "footwear_same": true,
+     "notes": "The character in picture 2 accurately matches the master reference with consistent features, clothing, and style."
+    },
+    "passed": true,
+    "reasons": [],
+    "attempt": 1
+   },
+   {
+    "pose_number": 6,
+    "index": 5,
+    "file": "05_6_left_swing.png",
+    "status": "completed",
+    "answer": {
+     "face_same": true,
+     "hair_same": true,
+     "saree_same": true,
+     "blouse_same": true,
+     "proportions_same": true,
+     "legs_feet_ok": true,
+     "style_same": true,
+     "distortion": false,
+     "footwear_reference": "barefoot",
+     "footwear_pose": "barefoot",
+     "footwear_same": true,
+     "notes": "The character in picture 2 is a very accurate representation of the master reference."
+    },
+    "passed": true,
+    "reasons": [],
+    "attempt": 1
+   },
+   {
+    "pose_number": 7,
+    "index": 6,
+    "file": "06_7_left_heel.png",
+    "status": "no_response",
+    "passed": false,
+    "reasons": [
+     "not verified by Gemini (no answer)"
+    ],
+    "attempt": 1
+   }
+  ],
+  "status": "REJECTED — GEMINI UNAVAILABLE"
+ }
+}
