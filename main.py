@@ -4762,8 +4762,19 @@ def walk_test_run():
     ref = os.path.join(HERE, "assets", "cinematic_shots", env("WALK_SHOT") or "2026-12-06_20/shot_03_00.jpg")
     rep = WC.run(out, ref, cf_fn, cutout, desc="Bengali woman, painted horror illustration", log=log)
     log("walk test:", json.dumps(rep, ensure_ascii=False)[:600])
+    # (7 Dec 2026, owner's 8-pose master prompt) the walk ENGINE v2 on the SAME cached poses - no new picture:
+    # cycle order from the pictures, optical-flow in-betweens, planted-foot ground lock, light matched, then a stop
+    poses = sorted(glob.glob(os.path.join(HERE, "assets", "walk_poses", os.path.splitext(os.path.basename(ref))[0], "*.png")))
+    if len(poses) >= 4:
+        try:
+            qa2 = WC.render_v2(out, ref, poses, cutout, log=log)
+            log("walk v2:", json.dumps({k: qa2[k] for k in ("measured", "pose_flags", "ghost_ratio_max_any_frame")},
+                                       ensure_ascii=False)[:600])
+        except Exception as e:
+            log("walk v2 failed:", str(e)[:200])
     tok, chat = env("TELEGRAM_BOT_TOKEN"), env("TELEGRAM_CHAT_ID")
-    for f in ("walk_poses_sheet.jpg", "walking_test_full.mp4", "walking_test_closeup.mp4"):
+    for f in ("walk_poses_sheet.jpg", "walking_test_full.mp4", "walking_test_closeup.mp4", "walk_cycle_order.jpg",
+              "walking_v2_full.mp4", "walking_v2_feet_closeup.mp4", "walk_v2_qa.json"):
         p_ = os.path.join(out, f)
         if tok and chat and os.path.exists(p_) and not MOCK:
             try:

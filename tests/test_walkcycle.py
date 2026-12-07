@@ -25,3 +25,88 @@ def test_eight_phases_alternate_feet():
     names = [n for n, _ in WC.PHASES]
     assert len(names) == 8 and "left_planted" in names[0] and "right_planted" in names[4]
     assert "RIGHT leg swinging" in WC.PHASES[1][1] and "LEFT leg swinging" in WC.PHASES[5][1]
+
+
+def _walker(back, front, lift=0, h=240, w=140):
+    """a side-view figure: torso + two legs ending in feet at x = anchor + back / front (the back foot may lift)"""
+    a = np.zeros((h, w), np.float32)
+    ax = w // 2
+    a[10:40, ax - 10:ax + 10] = 1.0                    # head
+    a[40:150, ax - 18:ax + 18] = 1.0                   # body (anchor band 35-55%)
+    for fx, up in ((back, lift), (front, 0)):
+        x = ax + fx
+        x0, x1 = sorted((ax, x))
+        a[150:h - 1 - up, min(x0, x1 - 6):max(x1, x0 + 6)] = 1.0 if abs(fx) < 8 else 0.0
+        a[150:h - 1 - up, x - 4:x + 4] = 1.0           # the leg column
+        a[h - 10 - up:h - up, x - 8:x + 10] = 1.0      # the foot
+    bgr = np.full((h, w, 3), 120.0, np.float32)
+    return {"a": a, "bgr": bgr, "path": "synthetic"}
+
+
+def _cycle():
+    # the planted foot moves back 12 px each pose; legs alternate
+    spec = [(-36, 30, 0), (-24, 18, 6), (-12, 6, 10), (0, -6, 0), (-36, 30, 0), (-24, 18, 6), (-12, 6, 10), (0, -6, 0)]
+    return [_walker(b, f, l) for b, f, l in spec]
+
+
+def test_v2_cycle_even_steps_and_frames(monkeypatch):
+    monkeypatch.setenv("HORROR_WALK_SPEED", "normal")
+    frames, rep = WC.build_cycle(_cycle(), log=lambda *a: None)
+    assert rep["frames_per_pose"] == 3 and rep["cycle_frames"] == 24 == len(frames)
+    st = rep["ground"]["steps"]
+    assert len(set(st)) == 1 and st[0] > 0                  # one even step, walking right
+    assert rep["facing"] == "right"
+
+
+def test_v2_speed_setting(monkeypatch):
+    monkeypatch.setenv("HORROR_WALK_SPEED", "slow")
+    frames, rep = WC.build_cycle(_cycle(), log=lambda *a: None)
+    assert rep["frames_per_pose"] == 4 and len(frames) == 32
+
+
+def test_v2_pack_walks_then_stops_inside_the_picture(tmp_path, monkeypatch):
+    monkeypatch.setenv("HORROR_WALK_INTERPOLATION", "0")
+    frames, rep = WC.build_cycle(_cycle(), log=lambda *a: None)
+    frames, facing = WC.orient(frames, rep, "auto")
+    p = str(tmp_path / "pack.npz")
+    WC.save_pack(p, frames, {"facing": facing, "fpp": rep["frames_per_pose"], "feet_y": 600.0, "cx": 640.0})
+    P = WC.load_pack(p)
+    xs = [WC.frame_layer_v2(P, t / 24.0, 20.0, 1280, 720, fps=24)[2] for t in range(0, 480, 4)]
+    assert all(0.2 * 1280 - 1 <= x <= 0.8 * 1280 + 1 for x in xs)
+    assert xs[-1] == xs[-2]                                  # a long line: she stopped (never slid to fit)
+    assert xs[5] > xs[0]                                     # she travels to the right
+
+
+def test_v2_mirror_for_right_to_left():
+    frames, rep = WC.build_cycle(_cycle(), WC.cfg() | {"interp": False}, log=lambda *a: None)
+    m, facing = WC.orient(frames, rep, "rtl")
+    assert facing == -1 and m[1]["dx"] == -frames[1]["dx"]
+    assert np.array_equal(m[0]["a"], frames[0]["a"][:, ::-1])
+
+
+def test_split_sheet_counts_and_flags(tmp_path):
+    import cv2
+    sheet = np.full((300, 1000, 3), 128, np.uint8)
+    for i in range(5):                                       # 5 figures (any count is allowed)
+        cv2.rectangle(sheet, (40 + i * 190, 30), (110 + i * 190 + (i == 4) * 20, 270), (40, 40, 200), -1)
+    cv2.rectangle(sheet, (40 + 2 * 190, 30), (60 + 2 * 190, 120), (40, 200, 40), -1)
+    p = str(tmp_path / "sheet.png")
+    cv2.imwrite(p, sheet)
+    paths, rep = WC.split_sheet(p, str(tmp_path / "poses"), log=lambda *a: None)
+    assert len(rep) == 5
+    dup = [r for r in rep if any("duplicate" in f for f in r.get("flags", []))]
+    assert dup                                               # identical figures are flagged
+    cut = np.full((300, 300, 3), 128, np.uint8)
+    cv2.rectangle(cut, (100, 0), (180, 299), (40, 40, 200), -1)   # head cut at the top
+    q = str(tmp_path / "cut.png")
+    cv2.imwrite(q, cut)
+    _, rep2 = WC.split_sheet(q, str(tmp_path / "p2"), log=lambda *a: None)
+    assert any("incomplete" in f for f in rep2[0]["flags"])
+
+
+def test_v2_settings_names(monkeypatch):
+    monkeypatch.setenv("HORROR_WALK_ENABLED", "0")
+    assert WC.on() is False
+    monkeypatch.setenv("HORROR_WALK_ENABLED", "1")
+    monkeypatch.setenv("HORROR_WALK_DIRECTION", "RTL")
+    assert WC.on() and WC.cfg()["direction"] == "rtl"

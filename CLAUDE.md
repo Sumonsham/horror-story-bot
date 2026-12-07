@@ -323,3 +323,15 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   8-frame order 1 left planted ... 8 weight left; identity + leg checks - a failed check = the usual scene); at most
   WALK_MAX_SETS (2) new packs a video and never past the picture safety budget; `cartoon25d._walk_layer` draws the
   pose of the moment travelling at her stride's speed (no fake bob / camera track then).
+- Walk engine v2 (owner's 8-pose master prompt, 7 Dec 2026) in `walkcycle.py` (no new engine): `split_sheet` (pose
+  sheet -> single poses, any count; incomplete / duplicate / distorted flagged), `load_common` (one common scale),
+  `order_cycle` (the loop with the smallest silhouette change; file order kept within 8%), `consistency` (head / body /
+  feet bands vs the pack median, WALK_CONSIST_MIN 0.75 - a pose that differs = the pack is NOT used), optical-flow
+  in-betweens (`inbetween`: DIS flow, short blend window, the head never cross-fades; warp error > 34 or overlap < 0.7
+  or ghost > 0.12 -> a clean cut), planted-foot ground lock (`support_steps`: even body speed from the measured foot
+  steps), light matched to the painting, `frame_layer_v2`: she walks at most 60% of the width around her painted spot
+  and then STOPS on a key pose (never slid / slowed / scrolled). Directions ltr / rtl only (mirror); toward / away from
+  the camera NOT supported. Settings: HORROR_WALK_ENABLED / _FPS / _SPEED (slow|normal|fast) / _INTERPOLATION /
+  _GROUND_LOCK / _DIRECTION (auto|ltr|rtl) / _POSE_COUNT / _MAX_TRAVEL / _FACING. walk_test also renders v2 from the
+  cached poses (no Cloudflare). First real pack (assets/walk_poses/shot_03_00): legs move, measured planted-foot
+  slide mean ~1.2 px/frame, but 5 of 8 poses differ in face / feet (shoes) -> production rejects that pack.

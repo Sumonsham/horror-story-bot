@@ -190,6 +190,14 @@ jobs:
           CF_API_TOKEN_2: ${{ secrets.CF_API_TOKEN_2 }}
           C25D_LOCK: ${{ vars.C25D_LOCK || '1' }}              # (owner's yes, 7 Dec 2026) the person stays on the painted ground (no float / double image); repo variable C25D_LOCK=0 = the old look
           C25D_ACT: ${{ vars.C25D_ACT || '1' }}                # (owner's order, 7 Dec 2026 03:22 "sob chalu korun") face + body acting ON; repo variable C25D_ACT=0 = off
+          # (owner's 8-pose walking master prompt, 7 Dec 2026) the walk engine's settings - repo variables override
+          HORROR_WALK_ENABLED: ${{ vars.HORROR_WALK_ENABLED || '1' }}
+          HORROR_WALK_FPS: ${{ vars.HORROR_WALK_FPS || '24' }}
+          HORROR_WALK_SPEED: ${{ vars.HORROR_WALK_SPEED || 'normal' }}
+          HORROR_WALK_INTERPOLATION: ${{ vars.HORROR_WALK_INTERPOLATION || '1' }}
+          HORROR_WALK_GROUND_LOCK: ${{ vars.HORROR_WALK_GROUND_LOCK || '1' }}
+          HORROR_WALK_DIRECTION: ${{ vars.HORROR_WALK_DIRECTION || 'auto' }}
+          HORROR_WALK_POSE_COUNT: ${{ vars.HORROR_WALK_POSE_COUNT || '8' }}
           CF_DAILY_BUDGET: ${{ vars.CF_DAILY_BUDGET }}         # Cloudflare pictures a day (both accounts); past 85% no optional remakes
           AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
