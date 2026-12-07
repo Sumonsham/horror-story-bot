@@ -1,11 +1,61 @@
 {
- "skills": [],
+ "skills": [
+  {
+   "id": "194344fbe6",
+   "kind": "suspense",
+   "name": "Gradual Anatomical Clue Reveal",
+   "how": "Introduce an apparently normal companion who joins the protagonist in an isolated setting and engages in ordinary conversation. Gradually layer minor, discordant anomalies across the encounter—starting with subtle vocal oddities, progressing to missing environmental interactions like a lack of shadow, and culminating in an impossible bodily deformity.",
+   "check": "Verify that the protagonist notices at least three sequential physical anomalies of increasing severity before the full supernatural revelation occurs.",
+   "source": "wikipedia",
+   "source_title": "Bhoota",
+   "url": "https://en.wikipedia.org/wiki/Bhoota_(supernatural)",
+   "day": "2026-12-08",
+   "used": 0,
+   "score": 0.0
+  },
+  {
+   "id": "4e822346d4",
+   "kind": "plot",
+   "name": "Unfinished Obligation Resolution Arc",
+   "how": "Frame the central malevolent force as an indestructible entity driven entirely by an interrupted rite, sudden trauma, or unperformed duty. Build the narrative climax not around physically defeating or banishing the apparition, but around uncovering and completing the specific mortal task it left behind.",
+   "check": "Ensure the story concludes with the protagonist satisfying the entity's lingering earthly grievance or funeral debt rather than destroying it in combat.",
+   "source": "wikipedia",
+   "source_title": "Bhoota",
+   "url": "https://en.wikipedia.org/wiki/Bhoota_(supernatural)",
+   "day": "2026-12-08",
+   "used": 0,
+   "score": 0.0
+  },
+  {
+   "id": "20fa77656d",
+   "kind": "atmosphere",
+   "name": "Domestic Ward Sensory Grounding",
+   "how": "Incorporate sensory-rich protective elements—such as pungent smells of scorched spices, the tactile weight of raw iron, or barriers of scattered soil—into the environment. Use the sudden fading, breach, or sensory corruption of these tangible items to signal to the listener that the entity has breached the safe zone.",
+   "check": "Confirm that specific household tactile or olfactory wards are established early and that their physical degradation signals imminent danger.",
+   "source": "wikipedia",
+   "source_title": "Bhoota",
+   "url": "https://en.wikipedia.org/wiki/Bhoota_(supernatural)",
+   "day": "2026-12-08",
+   "used": 0,
+   "score": 0.0
+  }
+ ],
  "days": {
   "2026-12-07": {
    "sources": [],
    "new": 0
+  },
+  "2026-12-08": {
+   "sources": [
+    "wikipedia"
+   ],
+   "new": 3
   }
  },
  "uses": {},
- "credited": []
+ "credited": [],
+ "studied": [
+  "wiki:Bhoot (ghost)",
+  "writer:E. F. Benson"
+ ]
 }
