@@ -10107,7 +10107,21 @@
   "diary": "লোকবিশ্বাস অনুযায়ী, সুন্দরবনের নদী ও কাদার সঙ্গে জড়িয়ে রয়েছে নানা অলৌকিক জলদেবী ও অপমৃত্যুর শিকার হওয়া মানুষের অতৃপ্ত আত্মার নানা কাহিনি। জোয়ারের টানে অনেক সময় নদী থেকে ভেসে আসা মৃতদেহ ঘিরে এমন বহু স্থানীয় রূপকথা ও ভয়ের প্রচলন রয়েছে।",
   "tagline": "মর্গের টেবিলে লাশের হাতে ফোন কেন?",
   "district": "s24",
-  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-05-20.mp4"
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-05-20.mp4",
+  "stats": {
+   "likes": 0,
+   "comments": 2,
+   "views": 4,
+   "length_s": 2090,
+   "yt_views": 0,
+   "yt_avg_s": 0,
+   "yt_avg_pct": 0,
+   "checked": "2026-12-07T04:32+00:00"
+  },
+  "title_test": {
+   "result": "kept",
+   "views": 4
+  }
  },
  {
   "date": "2026-12-06T09:31+00:00",
@@ -10383,5 +10397,149 @@
   "diary": "লোকবিশ্বাস অনুযায়ী, প্রবল স্রোতস্বিনী পদ্মার ভাঙনে তলিয়ে যাওয়া প্রাচীন রাজবাড়ি বা কুঠিবাড়ির গুপ্তধন এবং সিন্দুক রক্ষার জন্য অতৃপ্ত আত্মারা নদীর তলদেশে প্রহরা দেয় বলে গ্রামীণ সমাজে প্রচলিত আছে। গহনা বা সম্পত্তির মোহে নদীর জলে প্রাণ হারানো মানুষেরা অমাবস্যার রাতে সেই লোভের টানে জলরাশির মাঝে ফিরে আসে এমন ধারণা বাংলার নদীমাতৃক জনপদের লৌকিক গাথায় দীর্ঘকাল ধরে বিদ্যমান।",
   "district": "murshidabad",
   "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-06-20.mp4"
+ },
+ {
+  "date": "2026-12-07T08:31+00:00",
+  "lang": "bn",
+  "slot": "2026-12-07@14",
+  "pending_comments": [
+   {
+    "id": "1625604522205443",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1866820430991800",
+    "after": 1796633100.0
+   },
+   {
+    "id": "1744232634083166",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1866820430991800",
+    "after": 1796704500.0
+   }
+  ],
+  "source": null,
+  "idea_used": null,
+  "trend_used": "An isolated tea stall in rural Sylhet where a late-night tea vendor receives continuous orders on his broken landline from the village burning ghat.",
+  "len_arm": null,
+  "listener_score": 7.0,
+  "fresh": {
+   "opening": "an old photograph with one face too many",
+   "telling": "a young reporter investigating, interviewing people",
+   "ghost": "a presence never seen, only its effects",
+   "twist": "the real danger was a living person",
+   "setting": "a temple town during a festival",
+   "fear": "isolation - nobody believes the hero",
+   "shape": "investigation",
+   "details": [
+    "a small brass temple-bell clapper wrapped tightly with black tailoring thread that hums wh",
+    "the dull, metallic clank of a festival charity tin being shaken repeatedly inside an empty",
+    "the sharp, oily stench of frying singara mixed with the damp, sour odor of trampled marigo",
+    "the local town belief that nailing a copper coin upside down beneath a chariot wheel stops",
+    "an everyday temple-lane habit of stuffing wet lotus-stem slices into the gaps of rotting w"
+   ]
+  },
+  "style_pick": {
+   "sample": "style_sample_2.mp3",
+   "why": "horror, isolated",
+   "also": null
+  },
+  "discovery_id": "202612070100-x",
+  "story_class": "fiction",
+  "true_sources": null,
+  "crossover": null,
+  "opening": "question",
+  "category": "digital",
+  "question_post": null,
+  "title_b": "কালিন্দীর ঘাটে মধ্যরাতে কার ফোন বাজে? 📞",
+  "theme": "An isolated tea stall in rural Sylhet where a late-night tea vendor receives continuous orders on his broken landline from the village burning ghat.",
+  "format": "a young reporter investigating, interviewing people",
+  "part": 0,
+  "continues": false,
+  "series_id": null,
+  "title": "পোড়ো রথের চাকা ও সেই ছেঁড়া টেলিফোন 📞 | মহেশপুরের অভিশপ্ত শ্মশানঘাট",
+  "festival": null,
+  "summary": "মহেশপুরের কালিন্দী শ্মশানঘাটের এক জীর্ণ কাঠের দোকানে আজও রাখা আছে তার-কাটা এক প্রাচীন ল্যান্ডফোন। তিরিশ বছর আগের আষাঢ়ের নবমীতে একত্রিশটি প্রাণের সলিলসমাধি ঘটেছিল রথের চাকার নিচে। সেই অভিশপ্ত রাতে যখন সেই ছেঁড়া ফোনটি বেজে উঠল, তখন ওপার থেকে কে কথা বলল?",
+  "sequel_of": null,
+  "best_comment_id": null,
+  "special": "",
+  "viewer_story_id": null,
+  "classic_id": null,
+  "episode_summary": null,
+  "karna_origin": null,
+  "hidden": 3,
+  "mystery_answer": 0,
+  "facebook": "1866820430991800",
+  "youtube": "cB9mD490FAs",
+  "fb_reel": "1625604522205443",
+  "fb_story": "1006802662494082",
+  "fb_reel2": "1744232634083166",
+  "yt_short": "H_-t-SD1lsM",
+  "thumb_src": "user",
+  "timeline": {
+   "len": 1886,
+   "parts": [
+    [
+     20,
+     "⚡ ঝলক"
+    ],
+    [
+     34,
+     "শুরু"
+    ],
+    [
+     62,
+     "নথিশালার রহস্য"
+    ],
+    [
+     169,
+     "বাসন্তীর কাঠের দোকান"
+    ],
+    [
+     385,
+     "চাকার কীলক"
+    ],
+    [
+     514,
+     "ভাণ্ডারীর আগমন"
+    ],
+    [
+     680,
+     "শালকাঠের রথশালা"
+    ],
+    [
+     847,
+     "উল্টো পায়ের ছাপ"
+    ],
+    [
+     1021,
+     "অতৃপ্ত প্রেতাত্মার ঘেরাও"
+    ],
+    [
+     1123,
+     "সেই ছেঁড়া টেলিফোন"
+    ],
+    [
+     1279,
+     "হরিপদর পৈশাচিক আক্রমণ"
+    ],
+    [
+     1388,
+     "তিরিশ ভাঁড় ফুটন্ত চা"
+    ],
+    [
+     1509,
+     "রক্তাক্ত কীলক ও প্রেতের বিচার"
+    ],
+    [
+     1629,
+     "তারহীন স্বীকারোক্তি"
+    ],
+    [
+     1714,
+     "কালিন্দীর সুবিচার"
+    ]
+   ]
+  },
+  "hook_style": "voice",
+  "diary": "লোকবিশ্বাস অনুযায়ী, কালিন্দী নদীর মতো শ্মশানঘাটসংলগ্ন নদী ও প্রাচীন রথের মেলা বা দুর্ঘটনার স্থানগুলিতে অতৃপ্ত আত্মার উপস্থিতি নিয়ে নানা গ্রামীণ জনশ্রুতি প্রচলিত আছে। বর্ষার দিনে নদীর ভাঙন ও প্লাবনের সঙ্গে এই ধরনের স্থান ঘিরে নানা অলৌকিক কল্পকাহিনি ও ভয়ের আবহ তৈরি হয়।",
+  "district": "malda",
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-07-14.mp4"
  }
 ]
