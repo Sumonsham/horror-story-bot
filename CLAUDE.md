@@ -365,3 +365,8 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   `cartoon25d._walk_layer` refuses such a pack unless WALK_ENGINE_TEST=1 (tests only). No instant flip round: with no
   room ahead she walks in place. walk_test with input character=gate = only the production gate on the cached poses
   (Gemini, Telegram, nothing generated / posted).
+  COST RULE (owner, 7 Dec 2026 15:25: "do not spend Cloudflare image-generation credits without my explicit
+  approval"): new walking pose pictures are made ONLY with the repo variable HORROR_WALK_GENERATE=1 (workflow default
+  0) - otherwise only already-made poses can be used, so production walks only when approved poses exist. First real
+  Gemini verdict (walk_test character=gate, run 47796120997): reference barefoot; poses 1, 4, 5, 8 sandals, 7 heels;
+  2 and 6 passed Gemini but failed the local face/hair + proportion checks; only pose 3 passed both -> 1/8 -> static.

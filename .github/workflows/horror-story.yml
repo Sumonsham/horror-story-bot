@@ -198,6 +198,9 @@ jobs:
           HORROR_WALK_GROUND_LOCK: ${{ vars.HORROR_WALK_GROUND_LOCK || '1' }}
           HORROR_WALK_DIRECTION: ${{ vars.HORROR_WALK_DIRECTION || 'auto' }}
           HORROR_WALK_POSE_COUNT: ${{ vars.HORROR_WALK_POSE_COUNT || '8' }}
+          # (owner, 7 Dec 2026) new walking pose pictures cost Cloudflare credits: made ONLY when the owner sets the
+          # repo variable HORROR_WALK_GENERATE=1 (default 0 = no new pictures, the static scene)
+          HORROR_WALK_GENERATE: ${{ vars.HORROR_WALK_GENERATE || '0' }}
           CF_DAILY_BUDGET: ${{ vars.CF_DAILY_BUDGET }}         # Cloudflare pictures a day (both accounts); past 85% no optional remakes
           AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}

@@ -88,6 +88,30 @@ def main(out, gate_off=False):
     shutil.rmtree(work, ignore_errors=True)
     report = {"gate_overridden_for_engine_test": gate_off, "tests": {}}
     only = [x for x in (os.environ.get("WALK_TESTS") or "").split(",") if x]
+    # T0: PRODUCTION mode - the real gate, Gemini not available here -> the safe static scene through the renderer
+    if not only or "T0" in only:
+        it0 = iter(poses)
+        shutil.rmtree(work, ignore_errors=True)
+        os.environ.pop("WALK_ENGINE_TEST", None)
+        spent = []
+        pk0 = WC.prepare_pack(PAINT, lambda p, r, s: spent.append(1) or open(next(it0), "rb").read(), cut, work,
+                              log=lambda *a: None, vision_fn=None)
+        wav = os.path.join(out, "_T0.wav")
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "anoisesrc=d=6:c=pink:a=0.015",
+                        "-ar", "44100", "-ac", "1", wav], check=True)
+        C._LAYER_CACHE.clear()
+        C._WALKERS.clear()
+        w0 = "সে ধীরে ধীরে হাঁটতে লাগল"
+        C.render_scene([(PAINT, 0.0)], wav, os.path.join(out, "T0_production_gemini_unavailable.mp4"), 2, "creepy",
+                       talk=[(0.0, 6.0, True, "", w0)], meta={"place": "রাত", "ambience": ["night"], "actions": [w0],
+                       "speakers": [""], "walk_packs": {PAINT: pk0} if pk0 else {}}, cutout_fn=cut, log=lambda *a: None)
+        os.remove(wav)
+        report["tests"]["T0_production_gemini_unavailable"] = {
+            "pack": pk0, "cloudflare_pictures_requested": len(spent),
+            "result": "STATIC SCENE (safe fallback)" if not pk0 else "WALK (unexpected)"}
+        print("T0", report["tests"]["T0_production_gemini_unavailable"], flush=True)
+        if gate_off:
+            os.environ["WALK_ENGINE_TEST"] = "1"
     for tid, dur, lines, direction in tests():
         if only and not any(tid.startswith(o) for o in only):
             continue
@@ -98,8 +122,7 @@ def main(out, gate_off=False):
         pk = WC.prepare_pack(PAINT, lambda p, r, s: open(next(it), "rb").read(), cut, work, log=lambda *a: None,
                              engine_test=gate_off)
         if not pk:
-            qa = json.load(open(os.path.join(work, "walk", os.listdir(os.path.join(work, "walk"))[0], "qa.json")))
-            report["tests"][tid] = {"result": "NOT WALKING - identity gate", "gate": qa.get("gate")}
+            report["tests"][tid] = {"result": "NOT WALKING - no pack"}
             continue
         P = WC.load_pack(pk)
         P = dict(P, feet_y=P["feet_y"], cx=P["cx"])
@@ -116,8 +139,11 @@ def main(out, gate_off=False):
                        cutout_fn=cut, log=lambda *a: None)
         os.remove(wav)
         print(tid, json.dumps(report["tests"][tid]), flush=True)
-    gate = json.load(open(os.path.join(work, "walk", os.listdir(os.path.join(work, "walk"))[0], "qa.json"))).get("gate")
-    report["identity_gate"] = gate
+    try:
+        qa_ = json.load(open(os.path.join(work, "walk", os.listdir(os.path.join(work, "walk"))[0], "qa.json")))
+        report["engine_test_pack_qa"] = {k: qa_.get(k) for k in ("identity_gate", "continuity", "used_pose_numbers")}
+    except Exception:
+        pass
     with open(os.path.join(out, "walk_long_qa.json"), "w") as f:
         json.dump(report, f, indent=1, ensure_ascii=False)
     return report

@@ -299,3 +299,16 @@ def test_master_words_lock_footwear(tmp_path):
     assert "barefoot in EVERY picture" in w and "low bun" in w
     plan = WC.regeneration_plan("shot", mm, ["x"])
     assert plan["images_required"]["total_minimum"] == 8 and "WAITING" in plan["status"]
+
+
+def test_no_new_pose_pictures_without_the_owners_approval(tmp_path, monkeypatch):
+    import cartoon25d as C
+    L = {"bbox": (10, 10, 60, 110), "fg": np.full((120, 80, 3), 100.0), "fg_a": np.ones((120, 80)),
+         "feet_y": 110.0, "cx": 35.0}
+    monkeypatch.setattr(C, "split_25d_layers", lambda *a, **k: L)
+    monkeypatch.setattr(WC, "suitable", lambda L_: (True, ""))
+    monkeypatch.delenv("HORROR_WALK_GENERATE", raising=False)
+    calls = []
+    pk = WC.prepare_pack(str(tmp_path / "p.jpg"), lambda *a: calls.append(a) or b"", None, str(tmp_path),
+                         log=lambda *a: None, vision_fn=lambda pr, ims: {"hair": "bun", "footwear": "barefoot"})
+    assert pk is None and calls == []

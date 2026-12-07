@@ -377,6 +377,13 @@ def prepare_pack(painting, cf_fn, cutout, work_dir, log=print, vision_fn=None, e
     bx0, by0, bx1, by1 = L["bbox"]
     ref = os.path.join(d, "reference.jpg")
     cv2.imwrite(ref, np.clip(L["fg"][by0:by1, bx0:bx1], 0, 255).astype(np.uint8))
+    if (not engine_test and os.environ.get("HORROR_WALK_GENERATE", "0") != "1"
+            and not os.path.isdir(os.path.join(d, "poses"))):
+        # (owner, 7 Dec 2026: "do not spend Cloudflare image-generation credits without my explicit approval") -
+        # new pose pictures are made only when the owner turns HORROR_WALK_GENERATE=1 on
+        log("    walk: no approved pose pictures for this person and new ones need the owner's approval "
+            "(HORROR_WALK_GENERATE=1) - the static scene, no credit spent")
+        return None
     master = master_reference(ref, vision_fn, d, log=log) if not engine_test else None
     if master is None and not engine_test and not os.path.isdir(os.path.join(d, "poses")):
         log("    walk: NOT used - Gemini Vision is unavailable, so new poses could not be verified; no picture made")
