@@ -191,6 +191,32 @@ def leg_check(poses):
             "verdict": "legs move" if np.mean(out) > 0.12 else "legs (almost) do not move - NOT a walk"}
 
 
+BANDS = {"head": (0.0, 0.16), "body": (0.16, 0.88), "feet": (0.90, 1.0)}
+
+
+def consistency(poses, min_sim=None):
+    """the 8 poses against EACH OTHER (owner's walk test, 7 Dec 2026: the face, the bun, the shoes and the saree
+    changed from pose to pose - a heel, a slipper, bare feet - and the walk flickered). Each pose's head / body / feet
+    band against the pack's median; any band below min_sim (WALK_CONSIST_MIN, default 0.75) = the pack is not used.
+    Measured on that pack: head 0.62, body 0.63, feet 0.58 -> rejected."""
+    import cv2
+    min_sim = float(os.environ.get("WALK_CONSIST_MIN") or 0.75) if min_sim is None else min_sim
+    rep, ok = {}, True
+    for nm, (a, b) in BANDS.items():
+        H = []
+        for P in poses:
+            h = P["bgr"].shape[0]
+            y0, y1 = int(a * h), max(int(a * h) + 2, int(b * h))
+            H.append(_hist(P["bgr"][y0:y1], (P["a"][y0:y1] * 255).astype(np.uint8)).astype(np.float32))
+        med = np.median(np.stack(H), 0).astype(np.float32)
+        med /= max(1e-6, float(med.sum()))
+        v = [round(float(cv2.compareHist(med, x, cv2.HISTCMP_INTERSECT)), 3) for x in H]
+        rep[nm] = v
+        ok = ok and min(v) >= min_sim
+    rep["ok"] = ok
+    return rep
+
+
 def run(out_dir, ref_painting, cf_fn, cutout, desc="", log=print, cache_dir=None):
     """the whole test: poses (cached), cut-outs, identity check, the walk, the close-up, the QA report"""
     import cv2
@@ -291,11 +317,13 @@ def prepare_pack(painting, cf_fn, cutout, work_dir, log=print):
     sims, ok_ = check_identity(np.clip(L["fg"][by0:by1, bx0:bx1], 0, 255).astype(np.uint8),
                                (L["fg_a"][by0:by1, bx0:bx1] * 255).astype(np.uint8), poses)
     legs = leg_check(poses)
-    qa = {"identity": sims, "legs": legs}
+    cons = consistency(poses)
+    qa = {"identity": sims, "legs": legs, "consistency": cons}
     with open(os.path.join(d, "qa.json"), "w") as f:
         json.dump(qa, f, indent=1)
-    if not all(ok_) or legs["mean"] <= 0.12:
-        log(f"    walk: rejected (identity {sims}, legs {legs['mean']}) - the usual scene instead")
+    if not all(ok_) or legs["mean"] <= 0.12 or not cons["ok"]:
+        log(f"    walk: rejected (identity {sims}, legs {legs['mean']}, same look pose to pose "
+            f"{ {k: min(v) for k, v in cons.items() if k != 'ok'} }) - the usual scene instead")
         return None
     np.savez_compressed(pack, n=len(poses), stride=float(np.median([P["stride"] for P in poses])),
                         feet_y=float(L["feet_y"]), cx=float(L["cx"]), w0=float(bx1 - bx0),
