@@ -9054,8 +9054,39 @@ def fb_when():
     return {"published": "true"}
 
 
+FB_TITLE_BYTES = 240        # Facebook refuses a title over 255 UTF-8 bytes ("The filename is too long", 1363143)
+
+
+def fb_title(title, limit=None):
+    """the title cut to Facebook's byte limit (a Bengali letter is 3 bytes): at a word / ':' / '|' boundary,
+    the emoji kept when it still fits"""
+    limit = limit or FB_TITLE_BYTES
+    t = re.sub(r"\s+", " ", str(title or "")).strip()
+    if len(t.encode("utf-8")) <= limit:
+        return t
+    emo = ""
+    m = re.search(r"\s*([^\w\s:|।,!?\-–—]+)\s*$", t)
+    if m and len(m.group(1).encode("utf-8")) <= 12:
+        emo, t = " " + m.group(1), t[:m.start()].rstrip()
+    room = limit - len(emo.encode("utf-8"))
+    cut = t
+    while len(cut.encode("utf-8")) > room:
+        cut = cut[:-1]
+    sp = max(cut.rfind(" "), cut.rfind(":"), cut.rfind("|"))
+    if sp >= len(cut) * 0.5:
+        cut = cut[:sp]
+    w = cut.split(" ")                               # no dangling '... ও বন্ধ' - cut before a late 'ও / আর / এবং'
+    for k in range(len(w) - 1, max(len(w) - 4, 0), -1):
+        if w[k] in ("ও", "আর", "এবং", "আর্", "&"):
+            cut = " ".join(w[:k])
+            break
+    cut = cut.rstrip(" :|-–—,")
+    return (cut + emo) if len((cut + emo).encode("utf-8")) <= limit else cut
+
+
 def post_to_facebook(video, thumb, title, description):
     """Uploads in pieces (resumable), so big videos don't fail half-way."""
+    title = fb_title(title)
     if PORTRAIT[0] and os.path.exists(PORTRAIT[0]):           # 9:16 - fills the whole phone screen
         video = PORTRAIT[0]
         try:
