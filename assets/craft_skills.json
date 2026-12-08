@@ -24,9 +24,9 @@
    "source_title": "Bhoota",
    "url": "https://en.wikipedia.org/wiki/Bhoota_(supernatural)",
    "day": "2026-12-08",
-   "used": 2,
+   "used": 3,
    "score": 0.0,
-   "last_used": "2026-12-08@20"
+   "last_used": "2026-12-09@14"
   },
   {
    "id": "20fa77656d",
@@ -38,9 +38,9 @@
    "source_title": "Bhoota",
    "url": "https://en.wikipedia.org/wiki/Bhoota_(supernatural)",
    "day": "2026-12-08",
-   "used": 1,
+   "used": 2,
    "score": 0.0,
-   "last_used": "2026-12-08@20"
+   "last_used": "2026-12-09@14"
   }
  ],
  "days": {
@@ -53,6 +53,10 @@
     "wikipedia"
    ],
    "new": 3
+  },
+  "2026-12-09": {
+   "sources": [],
+   "new": 0
   }
  },
  "uses": {
@@ -61,6 +65,10 @@
    "194344fbe6"
   ],
   "2026-12-08@20": [
+   "4e822346d4",
+   "20fa77656d"
+  ],
+  "2026-12-09@14": [
    "4e822346d4",
    "20fa77656d"
   ]
