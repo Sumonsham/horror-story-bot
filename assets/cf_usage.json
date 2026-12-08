@@ -29,5 +29,20 @@
    "2": 1,
    "agnes": 123
   }
+ },
+ "2026-12-09": {
+  "requests": 143,
+  "ok": 141,
+  "errors": {
+   "safety": 1,
+   "quota": 1
+  },
+  "models": {
+   "flux-2-klein-4b": 143
+  },
+  "accounts": {
+   "1": 60,
+   "2": 83
+  }
  }
 }

@@ -238,5 +238,37 @@
  "the nishi of pit three": {
   "motif": "distant temple bell",
   "stories": 1
+ },
+ "biren majhi": {
+  "motif": "single piano note reverb",
+  "stories": 1
+ },
+ "haru-da": {
+  "motif": "slow harmonium chord",
+  "stories": 1
+ },
+ "sanatan mondal": {
+  "motif": "low cello drone",
+  "stories": 1
+ },
+ "biswas": {
+  "motif": "low cello drone",
+  "stories": 1
+ },
+ "joydeep": {
+  "motif": "soft eerie music box melody",
+  "stories": 1
+ },
+ "arup": {
+  "motif": "slow harmonium chord",
+  "stories": 1
+ },
+ "haripada": {
+  "motif": "soft ghostly choir",
+  "stories": 1
+ },
+ "mandira": {
+  "motif": "soft eerie music box melody",
+  "stories": 1
  }
 }

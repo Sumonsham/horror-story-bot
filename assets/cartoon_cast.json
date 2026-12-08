@@ -8533,5 +8533,226 @@
    "missing_fields": [],
    "complete": false
   }
+ },
+ "60fcc732c00e": {
+  "name": "Haru-da",
+  "look": "Sixty-year-old tea vendor with weathered wrinkled face, thick grey stubble, wearing a worn beige cotton vest, faded lungi, thick framed round spectacles, rough calloused hands.",
+  "design": {
+   "skin": [
+    110,
+    150,
+    196
+   ],
+   "skin_dark": [
+    80,
+    112,
+    150
+   ],
+   "hair": [
+    225,
+    228,
+    230
+   ],
+   "hair_style": "bald",
+   "beard": [
+    128,
+    151,
+    179
+   ],
+   "moustache": null,
+   "shirt": [
+    210,
+    214,
+    218
+   ],
+   "shirt_dark": [
+    170,
+    175,
+    180
+   ],
+   "lower": [
+    228,
+    230,
+    232
+   ],
+   "shawl": null,
+   "feet": [
+    40,
+    48,
+    60
+   ],
+   "height": 1.0,
+   "build": 1.05,
+   "beard_len": "short",
+   "glasses": [
+    30,
+    30,
+    34
+   ],
+   "hem": 22,
+   "sleeve": "elbow",
+   "dhoti": true
+  },
+  "evidence": [
+   "পুরুষ, বৃদ্ধ",
+   "beard: 'thick grey stubble'",
+   "glasses",
+   "upper",
+   "dhoti",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "weathered wrinkled face",
+    "thick grey stubble",
+    "wearing a worn beige cotton vest",
+    "faded lungi",
+    "thick framed round spectacles"
+   ],
+   "not_drawn": [
+    "rough calloused hands"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "300f1bc1c2ea": {
+  "name": "Biren Majhi",
+  "look": "Early thirties boatman with a lean athletic frame, sunburnt copper skin, nervous wide eyes, wearing an unbuttoned checkered gamchha and indigo faded lungi.",
+  "design": {
+   "skin": [
+    98,
+    136,
+    182
+   ],
+   "skin_dark": [
+    70,
+    100,
+    138
+   ],
+   "hair": [
+    22,
+    22,
+    26
+   ],
+   "hair_style": "short",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    150,
+    96,
+    52
+   ],
+   "shirt_dark": [
+    112,
+    70,
+    38
+   ],
+   "lower": [
+    228,
+    230,
+    232
+   ],
+   "shawl": null,
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 1.0,
+   "build": 0.86,
+   "dhoti": true
+  },
+  "evidence": [
+   "পুরুষ, প্রাপ্তবয়স্ক",
+   "dhoti",
+   "build: thin",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "a lean athletic frame",
+    "sunburnt copper skin",
+    "nervous wide eyes",
+    "indigo faded lungi"
+   ],
+   "not_drawn": [
+    "wearing an unbuttoned checkered gamchha"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "e7cb4dfa1eae": {
+  "name": "Sanatan Mondal",
+  "look": "Mid-fifties fisherman covered in wet river mud, hollow sunken cheeks, terrified bloodshot eyes, wearing a soaked tattered green kurta, with a scarred thumb on his left hand, Simple clothes marked only by stains of salty river mud",
+  "design": {
+   "skin": [
+    98,
+    136,
+    182
+   ],
+   "skin_dark": [
+    70,
+    100,
+    138
+   ],
+   "hair": [
+    22,
+    22,
+    26
+   ],
+   "hair_style": "short",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    60,
+    130,
+    60
+   ],
+   "shirt_dark": [
+    46,
+    101,
+    46
+   ],
+   "lower": [
+    60,
+    70,
+    82
+   ],
+   "shawl": null,
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 1.0,
+   "build": 1.0,
+   "hem": 52,
+   "sleeve": "long"
+  },
+  "evidence": [
+   "পুরুষ, প্রাপ্তবয়স্ক",
+   "kurta",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "terrified bloodshot eyes",
+    "wearing a soaked tattered green kurta"
+   ],
+   "not_drawn": [
+    "hollow sunken cheeks",
+    "a scarred thumb on his left hand"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
  }
 }
