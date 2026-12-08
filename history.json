@@ -5338,7 +5338,7 @@
    "yt_views": 3,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-05T04:33+00:00"
+   "checked": "2026-12-08T04:33+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -6572,15 +6572,15 @@
   "district": "nadia",
   "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-11-24-20.mp4",
   "stats": {
-   "likes": 2,
+   "likes": 3,
    "comments": 2,
-   "views": 30,
+   "views": 43,
    "length_s": 1023,
-   "yt_views": 27,
-   "yt_avg_s": 31,
-   "yt_avg_pct": 3.0,
+   "yt_views": 34,
+   "yt_avg_s": 27,
+   "yt_avg_pct": 2.7,
    "yt_drop_at": 6,
-   "checked": "2026-12-05T04:33+00:00"
+   "checked": "2026-12-08T04:33+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -6604,7 +6604,7 @@
    "yt_views": 3,
    "yt_avg_s": 16,
    "yt_avg_pct": 36.1,
-   "checked": "2026-12-05T04:33+00:00"
+   "checked": "2026-12-08T04:33+00:00"
   }
  },
  {
@@ -7647,7 +7647,7 @@
    "yt_views": 1,
    "yt_avg_s": 303,
    "yt_avg_pct": 25.5,
-   "checked": "2026-12-05T04:33+00:00"
+   "checked": "2026-12-08T04:33+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -8536,7 +8536,7 @@
    "yt_views": 1,
    "yt_avg_s": 172,
    "yt_avg_pct": 19.7,
-   "checked": "2026-12-04T10:34+00:00"
+   "checked": "2026-12-08T04:33+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -8673,13 +8673,13 @@
   "stats": {
    "likes": 1,
    "comments": 2,
-   "views": 20,
+   "views": 24,
    "length_s": 1086,
    "yt_views": 20,
    "yt_avg_s": 49,
    "yt_avg_pct": 4.6,
    "yt_drop_at": 5,
-   "checked": "2026-12-05T04:33+00:00"
+   "checked": "2026-12-08T04:33+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -9473,10 +9473,10 @@
    "comments": 2,
    "views": 1,
    "length_s": 1390,
-   "yt_views": 0,
-   "yt_avg_s": 0,
-   "yt_avg_pct": 0,
-   "checked": "2026-12-04T10:34+00:00"
+   "yt_views": 2,
+   "yt_avg_s": 50,
+   "yt_avg_pct": 3.6,
+   "checked": "2026-12-08T04:33+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -9496,11 +9496,11 @@
   "stats": {
    "likes": 0,
    "comments": 0,
-   "views": 39,
-   "yt_views": 0,
-   "yt_avg_s": 0,
-   "yt_avg_pct": 0,
-   "checked": "2026-12-04T10:34+00:00"
+   "views": 38,
+   "yt_views": 38,
+   "yt_avg_s": 23,
+   "yt_avg_pct": 50.7,
+   "checked": "2026-12-08T04:33+00:00"
   }
  },
  {
@@ -9618,12 +9618,12 @@
   "stats": {
    "likes": 2,
    "comments": 2,
-   "views": 2,
+   "views": 1,
    "length_s": 1158,
-   "yt_views": 0,
-   "yt_avg_s": 0,
-   "yt_avg_pct": 0,
-   "checked": "2026-12-05T04:33+00:00"
+   "yt_views": 2,
+   "yt_avg_s": 211,
+   "yt_avg_pct": 18.2,
+   "checked": "2026-12-08T04:33+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -10414,13 +10414,23 @@
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
    "checked": "2026-12-07T10:33+00:00"
+  },
+  "title_test": {
+   "result": "kept",
+   "views": 3
   }
  },
  {
   "date": "2026-12-07T08:31+00:00",
   "lang": "bn",
   "slot": "2026-12-07@14",
-  "pending_comments": [],
+  "pending_comments": [
+   {
+    "id": "1744232634083166",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1866820430991800",
+    "after": 1796704500.0
+   }
+  ],
   "source": null,
   "idea_used": null,
   "trend_used": "An isolated tea stall in rural Sylhet where a late-night tea vendor receives continuous orders on his broken landline from the village burning ghat.",
@@ -10547,7 +10557,17 @@
   "hook_style": "voice",
   "diary": "লোকবিশ্বাস অনুযায়ী, কালিন্দী নদীর মতো শ্মশানঘাটসংলগ্ন নদী ও প্রাচীন রথের মেলা বা দুর্ঘটনার স্থানগুলিতে অতৃপ্ত আত্মার উপস্থিতি নিয়ে নানা গ্রামীণ জনশ্রুতি প্রচলিত আছে। বর্ষার দিনে নদীর ভাঙন ও প্লাবনের সঙ্গে এই ধরনের স্থান ঘিরে নানা অলৌকিক কল্পকাহিনি ও ভয়ের আবহ তৈরি হয়।",
   "district": "malda",
-  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-07-14.mp4"
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-07-14.mp4",
+  "stats": {
+   "likes": 0,
+   "comments": 2,
+   "views": 1,
+   "length_s": 1886,
+   "yt_views": 0,
+   "yt_avg_s": 0,
+   "yt_avg_pct": 0,
+   "checked": "2026-12-08T04:33+00:00"
+  }
  },
  {
   "date": "2026-12-07T14:31+00:00",
@@ -10720,5 +10740,166 @@
   "tagline": "প্রতি অমাবস্যায় দেবোত্তর এস্টেটে কেন নামে রক্তচক্ষু ছায়া?",
   "district": "bardhaman_p",
   "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-07-20.mp4"
+ },
+ {
+  "date": "2026-12-08T08:31+00:00",
+  "lang": "bn",
+  "slot": "2026-12-08@14",
+  "pending_comments": [
+   {
+    "id": "1711618386977463",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1901432657532017",
+    "after": 1796719500.0
+   },
+   {
+    "id": "1186032980652312",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1901432657532017",
+    "after": 1796790900.0
+   }
+  ],
+  "source": null,
+  "idea_used": null,
+  "trend_used": "A lone ticket collector working the graveyard shift at a remote village railway station in Bengal hears announcements for a train that stopped running in 1971.",
+  "len_arm": null,
+  "listener_score": 6.0,
+  "fresh": {
+   "opening": "a power cut in the middle of something",
+   "telling": "a doctor / teacher / postman telling his strangest case",
+   "ghost": "a folk spirit of Bengal true to its lore (nishi, shakchunni, brahmadaitya, petni, mechho bhoot, gechho bhoot, ...)",
+   "twist": "the narrator himself is part of it",
+   "setting": "a mela / fair ground after closing",
+   "fear": "slow dread - nothing seen until late",
+   "shape": "frame",
+   "details": [
+    "a heavy tin Ferris-wheel grease-bucket with a bent wire handle that drips dark oil onto em",
+    "the hollow, metallic twang of a tension-spring snapping inside an unattended shooting-gall",
+    "the sharp, caramelized smell of burnt molten sugar mixed with the damp, powdery odor of tr",
+    "the local mela belief that walking backward past a silent merry-go-round after midnight in",
+    "an everyday fairground habit of tying loose strands of colored cellophane streamers to the"
+   ],
+   "universe": true
+  },
+  "style_pick": {
+   "sample": "style_sample_2.mp3",
+   "why": "horror, remote, room",
+   "also": null
+  },
+  "discovery_id": "202612080100-x",
+  "story_class": "fiction",
+  "true_sources": null,
+  "crossover": null,
+  "opening": "question",
+  "category": "office",
+  "question_post": null,
+  "title_b": "কুয়াশাপুর স্টেশনের অভিশপ্ত রিফ্যুজি ট্রেন 🚂",
+  "theme": "A lone ticket collector working the graveyard shift at a remote village railway station in Bengal hears announcements for a train that stopped running in 1971.",
+  "format": "a doctor / teacher / postman telling his strangest case",
+  "part": 0,
+  "continues": false,
+  "series_id": null,
+  "title": "কুয়াশাপুর হাল্টের নিঝুম প্ল্যাটফর্ম ও ১৯৭১ সালের সেই শেষ টিকিট 🚂",
+  "festival": null,
+  "summary": "আমহার্স্ট স্ট্রিটের এক পুরনো মেসে কালবৈশাখীর রাতে রহস্যময় রুমমেটের গল্প। ১৯৯৩ সালের কুয়াশাপুর হাল্ট স্টেশনের সেই অভিশপ্ত ১৯৭১ সালের রিফ্যুজি ট্রেনের গোপন সত্যি কি প্রকাশিত হবে? শেষ টিকিটটা কার ছিল?",
+  "sequel_of": null,
+  "best_comment_id": null,
+  "special": "",
+  "viewer_story_id": null,
+  "classic_id": null,
+  "episode_summary": null,
+  "karna_origin": null,
+  "hidden": 4,
+  "mystery_answer": 0,
+  "facebook": "1901432657532017",
+  "youtube": "V4WUA4g-6eQ",
+  "fb_reel": "1711618386977463",
+  "fb_story": "1402610575132763",
+  "fb_reel2": "1186032980652312",
+  "yt_short": "wBeJETNzn2M",
+  "thumb_src": "bot",
+  "timeline": {
+   "len": 2376,
+   "parts": [
+    [
+     0,
+     "⚡ ঝলক"
+    ],
+    [
+     12,
+     "শুরু"
+    ],
+    [
+     47,
+     "মধ্যরাতের ট্রাঙ্ক"
+    ],
+    [
+     175,
+     "কুয়াশাপুরের স্মৃতি"
+    ],
+    [
+     276,
+     "কুয়াশাপুর প্ল্যাটফর্ম"
+    ],
+    [
+     359,
+     "নিবারণবাবুর সতর্কবার্তা"
+    ],
+    [
+     454,
+     "পোড়ো মেলাতলার কুয়াশা"
+    ],
+    [
+     586,
+     "রহস্যময় বীরেনদা"
+    ],
+    [
+     691,
+     "একাত্তরের অভিশপ্ত খাতা"
+    ],
+    [
+     802,
+     "চার নম্বর রিভার ট্র্যাক"
+    ],
+    [
+     978,
+     "প্রেত ট্রেনের আগমন"
+    ],
+    [
+     1101,
+     "রক্তাক্ত রেজিস্টার"
+    ],
+    [
+     1204,
+     "ছায়াহীন প্রহরী"
+    ],
+    [
+     1303,
+     "অতৃপ্ত আত্মাদের টিকিট"
+    ],
+    [
+     1420,
+     "বরফের সাঁড়াশি"
+    ],
+    [
+     1562,
+     "কঙ্কালের খাঁচা"
+    ],
+    [
+     1679,
+     "একশো সাতটি অন্তিম নিপ"
+    ],
+    [
+     1955,
+     "তিরিশ বছর পরের সত্য"
+    ],
+    [
+     2207,
+     "শেষ টিকিট ও মুক্তি"
+    ]
+   ]
+  },
+  "hook_style": "voice",
+  "diary": "লোকবিশ্বাস অনুযায়ী, কালবৈশাখী ঝড়ের রাতে উত্তর কলকাতার পুরনো মেসবাড়ি ও জনমানবহীন রেলস্টেশনের মতো নিঃসঙ্গ স্থানগুলিতে অদৃশ্য আত্মারা ঘুরে বেড়ায় এবং অতীতের অমীমাংসিত ঘটনার পুনরাবৃত্তি ঘটে।",
+  "district": "kolkata",
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-08-14.mp4"
  }
 ]

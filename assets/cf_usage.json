@@ -15,17 +15,17 @@
   }
  },
  "2026-12-08": {
-  "requests": 125,
-  "ok": 123,
+  "requests": 126,
+  "ok": 124,
   "errors": {
    "quota": 2
   },
   "models": {
-   "flux-2-klein-4b": 2,
+   "flux-2-klein-4b": 3,
    "agnes": 123
   },
   "accounts": {
-   "1": 1,
+   "1": 2,
    "2": 1,
    "agnes": 123
   }
