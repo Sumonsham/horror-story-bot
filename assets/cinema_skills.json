@@ -10,9 +10,9 @@
    "source_title": "Japanese horror",
    "url": "https://en.wikipedia.org/wiki/Japanese_horror",
    "day": "2026-12-08",
-   "used": 3,
+   "used": 4,
    "score": 0.0,
-   "last_used": "2026-12-09@14"
+   "last_used": "2026-12-09@20"
   },
   {
    "id": "1c61710c85",
@@ -24,9 +24,9 @@
    "source_title": "Japanese horror",
    "url": "https://en.wikipedia.org/wiki/Japanese_horror",
    "day": "2026-12-08",
-   "used": 3,
+   "used": 4,
    "score": 0.0,
-   "last_used": "2026-12-09@14"
+   "last_used": "2026-12-09@20"
   },
   {
    "id": "e89e4c9abf",
@@ -38,9 +38,9 @@
    "source_title": "Japanese horror",
    "url": "https://en.wikipedia.org/wiki/Japanese_horror",
    "day": "2026-12-08",
-   "used": 3,
+   "used": 4,
    "score": 0.0,
-   "last_used": "2026-12-09@14"
+   "last_used": "2026-12-09@20"
   }
  ],
  "days": {
@@ -71,6 +71,11 @@
    "1c61710c85"
   ],
   "2026-12-09@14": [
+   "e89e4c9abf",
+   "9814c489e9",
+   "1c61710c85"
+  ],
+  "2026-12-09@20": [
    "e89e4c9abf",
    "9814c489e9",
    "1c61710c85"
