@@ -10424,13 +10424,7 @@
   "date": "2026-12-07T08:31+00:00",
   "lang": "bn",
   "slot": "2026-12-07@14",
-  "pending_comments": [
-   {
-    "id": "1744232634083166",
-    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1866820430991800",
-    "after": 1796704500.0
-   }
-  ],
+  "pending_comments": [],
   "source": null,
   "idea_used": null,
   "trend_used": "An isolated tea stall in rural Sylhet where a late-night tea vendor receives continuous orders on his broken landline from the village burning ghat.",
@@ -10567,6 +10561,12 @@
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
    "checked": "2026-12-08T04:33+00:00"
+  },
+  "title_test": {
+   "result": "swapped",
+   "views_before": 1,
+   "at": "2026-12-08T10:34+00:00",
+   "thumb": true
   }
  },
  {
@@ -10739,18 +10739,23 @@
   "diary": "লোকবিশ্বাস অনুযায়ী, কালনার মতো প্রাচীন রাজবাড়ি ও দেবোত্তর সম্পত্তির সঙ্গে বহু পুরনো গুপ্তধন এবং অভিশপ্ত অন্ধকূপের গল্প জড়িত থাকে। অনেক ক্ষেত্রে এই সমস্ত গোপন স্থান ঘিরে রহস্যময় নিখোঁজ হওয়ার জনশ্রুতি শোনা যায়।",
   "tagline": "প্রতি অমাবস্যায় দেবোত্তর এস্টেটে কেন নামে রক্তচক্ষু ছায়া?",
   "district": "bardhaman_p",
-  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-07-20.mp4"
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-07-20.mp4",
+  "stats": {
+   "likes": 1,
+   "comments": 2,
+   "views": 31,
+   "length_s": 1224,
+   "yt_views": 0,
+   "yt_avg_s": 0,
+   "yt_avg_pct": 0,
+   "checked": "2026-12-08T10:34+00:00"
+  }
  },
  {
   "date": "2026-12-08T08:31+00:00",
   "lang": "bn",
   "slot": "2026-12-08@14",
   "pending_comments": [
-   {
-    "id": "1711618386977463",
-    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1901432657532017",
-    "after": 1796719500.0
-   },
    {
     "id": "1186032980652312",
     "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1901432657532017",
@@ -10901,5 +10906,178 @@
   "diary": "লোকবিশ্বাস অনুযায়ী, কালবৈশাখী ঝড়ের রাতে উত্তর কলকাতার পুরনো মেসবাড়ি ও জনমানবহীন রেলস্টেশনের মতো নিঃসঙ্গ স্থানগুলিতে অদৃশ্য আত্মারা ঘুরে বেড়ায় এবং অতীতের অমীমাংসিত ঘটনার পুনরাবৃত্তি ঘটে।",
   "district": "kolkata",
   "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-08-14.mp4"
+ },
+ {
+  "date": "2026-12-08T14:31+00:00",
+  "lang": "bn",
+  "slot": "2026-12-08@20",
+  "pending_comments": [
+   {
+    "id": "1779941753077196",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: ডেইলি হরর স্টোরি",
+    "after": 1796741100.0
+   },
+   {
+    "id": "1163681386212635",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: ডেইলি হরর স্টোরি",
+    "after": 1796812500.0
+   }
+  ],
+  "source": null,
+  "idea_used": null,
+  "trend_used": null,
+  "len_arm": null,
+  "listener_score": 6.0,
+  "fresh": {
+   "opening": "a power cut in the middle of something",
+   "telling": "a doctor / teacher / postman telling his strangest case",
+   "ghost": "a folk spirit of Bengal true to its lore (nishi, shakchunni, brahmadaitya, petni, mechho bhoot, gechho bhoot, ...)",
+   "twist": "the narrator himself is part of it",
+   "setting": "a coal-belt mining town",
+   "fear": "a puzzle the hero must solve",
+   "shape": "frame",
+   "details": [
+    "a heavy bakelite mine-dispatcher's telephone handle wrapped securely in a strip of greasy ",
+    "the dull, rhythmic thud of damp pit-props groaning under shifting subterranean strata in t",
+    "the heavy, acrid smell of burning low-grade slack coal mixed with the sour tang of stagnan",
+    "the local coal-town belief that leaving an open miner's lunch-tin on the slag heap invites",
+    "an everyday railway-colony habit of dusting slate-gray coal dust off window sills with tor"
+   ]
+  },
+  "style_pick": {
+   "sample": "style_sample_1.mp3",
+   "why": "সাধারণ মিল (বৈচিত্র্যের জন্য)",
+   "also": null
+  },
+  "discovery_id": null,
+  "story_class": null,
+  "true_sources": null,
+  "crossover": null,
+  "opening": "question",
+  "category": "karna",
+  "question_post": null,
+  "title_b": "তিন নম্বর পিটের নিশির ডাক ও রক্তে লেখা বন্ধ খাতা 📜",
+  "theme": "the darkest Amavasya night in a village where no lamp may be lit",
+  "format": "two friends telling ghost stories at night, and one story becomes real",
+  "part": 0,
+  "continues": false,
+  "series_id": null,
+  "title": "অমাবস্যার স্পেশাল: রানীগঞ্জের তিন নম্বর পিট: অগ্রহায়ণের অন্ধকার অমাবস্যা ও বন্ধ খাতার রহস্য 🕯️",
+  "festival": null,
+  "summary": "১৯৭৪ সালের অগ্রহায়ণের এক ঝড়ো রাতে রানীগঞ্জের ৩ নম্বর পিটের ডেসপ্যাচ অফিসে একা বসে ছিল ভূতত্ত্বের ছাত্র সুভাষ। হঠাৎ বেজে উঠল তারকাটা টেলিফোন! পঁয়ষট্টি সালের সেই ভয়াবহ দুর্ঘটনার অন্ধকার রহস্য কি আজ রাতে নতুন কোনো শিকার চায়? শেষ পর্যন্ত সুভাষ কি ফিরতে পারবে?",
+  "sequel_of": null,
+  "best_comment_id": null,
+  "special": "amavasya",
+  "viewer_story_id": null,
+  "classic_id": null,
+  "episode_summary": null,
+  "karna_origin": null,
+  "hidden": 4,
+  "mystery_answer": 0,
+  "facebook_error": "Facebook upload failed 3 times",
+  "youtube": "yfnQrR4VjUA",
+  "fb_reel": "1779941753077196",
+  "fb_story": "1708450320896703",
+  "fb_reel2": "1163681386212635",
+  "yt_short": "a6_utomk6us",
+  "thumb_src": "bot",
+  "timeline": {
+   "len": 1382,
+   "parts": [
+    [
+     0,
+     "⚡ ঝলক"
+    ],
+    [
+     9,
+     "শুরু"
+    ],
+    [
+     51,
+     "কাটা তারের রহস্য"
+    ],
+    [
+     164,
+     "হ্যারিকেন ও অমাবস্যা"
+    ],
+    [
+     275,
+     "পঁয়ষট্টি সালের দেনা"
+    ],
+    [
+     363,
+     "কাচে ছাইয়ের সই"
+    ],
+    [
+     456,
+     "খোলা টিফিনের অভিশাপ"
+    ],
+    [
+     526,
+     "পিট থ্রির নিশি"
+    ],
+    [
+     607,
+     "কাচে ভেজা হাতের ছাপ"
+    ],
+    [
+     680,
+     "উনিশ শো পঁয়ষট্টির খাতা"
+    ],
+    [
+     714,
+     "হাতের ছাপের গোপন রহস্য"
+    ],
+    [
+     751,
+     "মাটির নিচের পাতাল কম্পন"
+    ],
+    [
+     827,
+     "বাইরে থেকে রুদ্ধ দুয়ার"
+    ],
+    [
+     895,
+     "ভাসমান রিসিভার ও মাধ্যাকর্ষণ উল্টানো"
+    ],
+    [
+     959,
+     "জমাট বাঁধা বরফ আঙুল"
+    ],
+    [
+     1018,
+     "কয়লার কাদার ছায়ামূর্তি"
+    ],
+    [
+     1079,
+     "রক্তে লেখা শেষ স্বাক্ষর"
+    ],
+    [
+     1144,
+     "ছাইয়ে জমাট বাঁধা হাত"
+    ],
+    [
+     1223,
+     "17"
+    ],
+    [
+     1275,
+     "18"
+    ]
+   ]
+  },
+  "hook_style": "voice",
+  "diary": "লোকবিশ্বাস অনুযায়ী, কয়লাখনি অঞ্চলের অন্ধকারে খনিতে প্রাণ হারানো শ্রমিকদের অতৃপ্ত আত্মারা অনেক সময় গভীর রাতে নানা অলৌকিক শব্দের মাধ্যমে নিজেদের উপস্থিতি জানান দেয়।",
+  "district": "bardhaman_w",
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-08-20.mp4"
+ },
+ {
+  "date": "2026-12-08T14:32+00:00",
+  "lang": "bn",
+  "kind": "old_short",
+  "from_video": "SylYfIkIUIM",
+  "title": "তারানাথ তান্ত্রিক #2: মধুসুন্দরী দেবীর আবির্ভাব 🕯️ 😱 #shorts",
+  "youtube": "QO5y8SzDcvY",
+  "facebook": null
  }
 ]
