@@ -2796,7 +2796,7 @@
    "yt_views": 1,
    "yt_avg_s": 418,
    "yt_avg_pct": 39.7,
-   "checked": "2026-12-05T12:49+00:00"
+   "checked": "2026-12-09T04:43+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -3354,7 +3354,7 @@
    "yt_views": 1,
    "yt_avg_s": 30,
    "yt_avg_pct": 0.3,
-   "checked": "2026-12-05T12:49+00:00"
+   "checked": "2026-12-09T04:43+00:00"
   }
  },
  {
@@ -3372,7 +3372,7 @@
    "yt_views": 17,
    "yt_avg_s": 25,
    "yt_avg_pct": 106.1,
-   "checked": "2026-12-05T12:49+00:00"
+   "checked": "2026-12-09T04:43+00:00"
   }
  },
  {
@@ -3556,7 +3556,7 @@
    "yt_views": 3,
    "yt_avg_s": 23,
    "yt_avg_pct": 1.8,
-   "checked": "2026-12-05T12:49+00:00"
+   "checked": "2026-12-09T04:43+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -3728,7 +3728,7 @@
    "yt_views": 1,
    "yt_avg_s": 190,
    "yt_avg_pct": 15.4,
-   "checked": "2026-12-05T12:49+00:00"
+   "checked": "2026-12-09T04:43+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -3752,7 +3752,7 @@
    "yt_views": 5,
    "yt_avg_s": 4,
    "yt_avg_pct": 22.5,
-   "checked": "2026-12-05T12:49+00:00"
+   "checked": "2026-12-09T04:43+00:00"
   }
  },
  {
@@ -3916,7 +3916,7 @@
    "yt_views": 2,
    "yt_avg_s": 318,
    "yt_avg_pct": 29.8,
-   "checked": "2026-12-05T12:49+00:00"
+   "checked": "2026-12-09T04:43+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -4399,13 +4399,13 @@
   "stats": {
    "likes": 1,
    "comments": 2,
-   "views": 157,
+   "views": 158,
    "length_s": 1901,
    "yt_views": 157,
    "yt_avg_s": 177,
    "yt_avg_pct": 9.3,
    "yt_drop_at": 3,
-   "checked": "2026-12-05T12:49+00:00"
+   "checked": "2026-12-09T04:43+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -4612,7 +4612,7 @@
    "yt_views": 11,
    "yt_avg_s": 45,
    "yt_avg_pct": 4.2,
-   "checked": "2026-12-05T12:49+00:00"
+   "checked": "2026-12-09T04:43+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -4761,7 +4761,7 @@
    "yt_views": 1,
    "yt_avg_s": 29,
    "yt_avg_pct": 3.4,
-   "checked": "2026-12-05T12:49+00:00"
+   "checked": "2026-12-09T04:43+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -5477,7 +5477,7 @@
    "yt_views": 1,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-05T12:49+00:00"
+   "checked": "2026-12-09T04:43+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -5632,7 +5632,7 @@
    "yt_views": 1,
    "yt_avg_s": 29,
    "yt_avg_pct": 2.3,
-   "checked": "2026-12-05T12:49+00:00"
+   "checked": "2026-12-09T04:43+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -6744,13 +6744,13 @@
   "stats": {
    "likes": 1,
    "comments": 2,
-   "views": 218,
+   "views": 251,
    "length_s": 903,
-   "yt_views": 192,
-   "yt_avg_s": 122,
-   "yt_avg_pct": 13.6,
+   "yt_views": 238,
+   "yt_avg_s": 109,
+   "yt_avg_pct": 12.2,
    "yt_drop_at": 5,
-   "checked": "2026-12-05T12:49+00:00"
+   "checked": "2026-12-09T04:43+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -7801,12 +7801,12 @@
   "stats": {
    "likes": 1,
    "comments": 2,
-   "views": 5,
+   "views": 9,
    "length_s": 1054,
-   "yt_views": 5,
-   "yt_avg_s": 142,
-   "yt_avg_pct": 13.6,
-   "checked": "2026-12-05T12:49+00:00"
+   "yt_views": 6,
+   "yt_avg_s": 101,
+   "yt_avg_pct": 9.6,
+   "checked": "2026-12-09T04:43+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -7947,12 +7947,12 @@
   "stats": {
    "likes": 1,
    "comments": 2,
-   "views": 8,
+   "views": 10,
    "length_s": 1231,
-   "yt_views": 7,
-   "yt_avg_s": 64,
-   "yt_avg_pct": 5.2,
-   "checked": "2026-12-05T12:49+00:00"
+   "yt_views": 8,
+   "yt_avg_s": 115,
+   "yt_avg_pct": 9.4,
+   "checked": "2026-12-09T04:43+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -8872,7 +8872,7 @@
    "yt_views": 0,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-05T12:49+00:00"
+   "checked": "2026-12-09T04:43+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -8903,7 +8903,7 @@
    "yt_views": 1,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-05T12:49+00:00"
+   "checked": "2026-12-09T04:43+00:00"
   }
  },
  {
@@ -9777,7 +9777,7 @@
    "yt_views": 0,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-05T12:49+00:00"
+   "checked": "2026-12-09T04:43+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -10743,6 +10743,10 @@
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
    "checked": "2026-12-08T10:34+00:00"
+  },
+  "title_test": {
+   "result": "kept",
+   "views": 38
   }
  },
  {
@@ -10893,7 +10897,17 @@
   "hook_style": "voice",
   "diary": "লোকবিশ্বাস অনুযায়ী, কালবৈশাখী ঝড়ের রাতে উত্তর কলকাতার পুরনো মেসবাড়ি ও জনমানবহীন রেলস্টেশনের মতো নিঃসঙ্গ স্থানগুলিতে অদৃশ্য আত্মারা ঘুরে বেড়ায় এবং অতীতের অমীমাংসিত ঘটনার পুনরাবৃত্তি ঘটে।",
   "district": "kolkata",
-  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-08-14.mp4"
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-08-14.mp4",
+  "stats": {
+   "likes": 1,
+   "comments": 2,
+   "views": 2,
+   "length_s": 2376,
+   "yt_views": 0,
+   "yt_avg_s": 0,
+   "yt_avg_pct": 0,
+   "checked": "2026-12-09T04:43+00:00"
+  }
  },
  {
   "date": "2026-12-08T14:31+00:00",
@@ -11062,5 +11076,146 @@
   "title": "তারানাথ তান্ত্রিক #2: মধুসুন্দরী দেবীর আবির্ভাব 🕯️ 😱 #shorts",
   "youtube": "QO5y8SzDcvY",
   "facebook": null
+ },
+ {
+  "date": "2026-12-09T08:31+00:00",
+  "lang": "bn",
+  "slot": "2026-12-09@14",
+  "pending_comments": [
+   {
+    "id": "1487356636862096",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1730967258458156",
+    "after": 1796805900.0
+   },
+   {
+    "id": "1788021692263179",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1730967258458156",
+    "after": 1796877300.0
+   }
+  ],
+  "source": null,
+  "idea_used": null,
+  "trend_used": "A lone fisherman on the Sundarbans river finds a floating cradle at midnight, but the baby inside has glowing red eyes and demands his daily catch.",
+  "len_arm": null,
+  "listener_score": 6.0,
+  "fresh": {
+   "opening": "a smell that should not be there",
+   "telling": "two friends taking turns to tell what each saw",
+   "ghost": "a vengeful spirit of an old injustice",
+   "twist": "a quiet twist in the last line that changes everything before it",
+   "setting": "a Kolkata para in the 1970s",
+   "fear": "a puzzle the hero must solve",
+   "shape": "witness",
+   "details": [
+    "the fine, abrasive grit of powdered brick dust mixed with the smell of scorched starch ris",
+    "the faint, rhythmic 'clack-clack' of a celluloid shuttlecock feather stuck and shivering a",
+    "the local superstition that keeping a cracked clay inkpot on the windowsill prevents the '",
+    "an everyday practice of wedging a thin, dried areca-nut leaf between the door frame and th",
+    "the lingering, ozonic smell of a wet, discarded carbon-paper sheet baking under a dying tu"
+   ],
+   "universe": true
+  },
+  "style_pick": {
+   "sample": "style_sample_3.mp3",
+   "why": "horror",
+   "also": null
+  },
+  "discovery_id": "202612090102-x",
+  "story_class": "fiction",
+  "true_sources": null,
+  "crossover": null,
+  "opening": "question",
+  "category": "nodi",
+  "question_post": null,
+  "title_b": "কালিন্দী নদীর অভিশাপ: খাঁড়ির বুক থেকে কী উঠে এল? ⚠️",
+  "theme": "A lone fisherman on the Sundarbans river finds a floating cradle at midnight, but the baby inside has glowing red eyes and demands his daily catch.",
+  "format": "two friends taking turns to tell what each saw",
+  "part": 0,
+  "continues": false,
+  "series_id": null,
+  "title": "কুয়াশাপুরের দক্ষিণের খাঁড়ি: মাঝরাতে ভেসে আসা সেই দোলনা কার? 🌊",
+  "festival": null,
+  "summary": "কালিন্দী নদীর কুয়াশাঘেরা দক্ষিণের খাঁড়ি বেয়ে মাঝরাতে ভেসে আসে এক পুরোনো সেগুন কাঠের দোলনা। চায়ের দোকানের ঝাঁপ ঠেলে ভেতরে ঢোকে পোড়া কার্বন কাগজের ঝাঁঝালো গন্ধ আর নদীর কালো কাদা। একাত্তরের কোন ভয়ঙ্কর গোপন পাপের প্রতিশোধ নিতে ফিরে এসেছে অতল জলের সেই অবোধ শিশু?",
+  "sequel_of": null,
+  "best_comment_id": null,
+  "special": "",
+  "viewer_story_id": null,
+  "classic_id": null,
+  "episode_summary": null,
+  "karna_origin": null,
+  "hidden": 0,
+  "mystery_answer": 0,
+  "facebook": "1730967258458156",
+  "youtube": "46QJmdjR7ps",
+  "fb_reel": "1487356636862096",
+  "fb_story": "2636477760166102",
+  "fb_reel2": "1788021692263179",
+  "yt_short": "7vkCWDUVrcA",
+  "thumb_src": "bot",
+  "timeline": {
+   "len": 1388,
+   "parts": [
+    [
+     20,
+     "⚡ ঝলক"
+    ],
+    [
+     27,
+     "শুরু"
+    ],
+    [
+     50,
+     "মাঝরাতের দোলনা"
+    ],
+    [
+     171,
+     "খাঁড়ির ভেজা দলিল"
+    ],
+    [
+     290,
+     "চৌকাঠে কাদার পদধ্বনি"
+    ],
+    [
+     393,
+     "রক্তবর্ণ দৃষ্টি"
+    ],
+    [
+     483,
+     "বিমলেন্দুর দলিল"
+    ],
+    [
+     560,
+     "ভাঙা কালির দোয়াত"
+    ],
+    [
+     637,
+     "ঘরের ভেতর প্রবেশ"
+    ],
+    [
+     754,
+     "পাপের স্বীকারোক্তি"
+    ],
+    [
+     840,
+     "প্রায়শ্চিত্তের অগ্নিশিখা"
+    ],
+    [
+     921,
+     "সত্যের দহন"
+    ],
+    [
+     1019,
+     "নদীর ডাক"
+    ],
+    [
+     1167,
+     "ভোরের আলো"
+    ]
+   ]
+  },
+  "hook_style": "voice",
+  "diary": "লোকবিশ্বাস অনুযায়ী, নদীপথে অকালে প্রাণ হারানো বা সৎকারের সুযোগ না পাওয়া অতৃপ্ত আত্মারা অনেক সময় নানা ছদ্মবেশে বা তাদের ব্যবহার্য নিছক বস্তুর আকৃতিতে ফিরে আসে বলে মানুষ মনে করে। এই ধরনের প্রচলিত ধারণাই কালিন্দী নদীর খাঁড়ির রহস্যময় দোলনাটির পেছনের লোকজ আবহকে ফুটিয়ে তুলেছে।",
+  "district": "malda",
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-09-14.mp4"
  }
 ]
