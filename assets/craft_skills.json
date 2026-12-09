@@ -25,7 +25,7 @@
    "url": "https://en.wikipedia.org/wiki/Bhoota_(supernatural)",
    "day": "2026-12-08",
    "used": 4,
-   "score": 0.0,
+   "score": 1.0,
    "last_used": "2026-12-09@20"
   },
   {
@@ -39,8 +39,47 @@
    "url": "https://en.wikipedia.org/wiki/Bhoota_(supernatural)",
    "day": "2026-12-08",
    "used": 2,
-   "score": 0.0,
+   "score": 1.0,
    "last_used": "2026-12-09@14"
+  },
+  {
+   "id": "a173d5ff26",
+   "kind": "opening",
+   "name": "Mid-Crisis Auditory Plunge",
+   "how": "Open the audio track directly inside a moment of violent flight, frantic hiding, or active supernatural siege rather than beginning with a mundane daily routine. Immerse the listener immediately in high-stakes physiological sounds—such as ragged hyperventilation, footsteps pounding on wet mud, or desperate barricading—compelling them to deduce the threat through the protagonist's survival panic. Withhold all names, origins, and explanations until the immediate physical danger temporarily subside",
+   "check": "The audio story starts in the middle of active terror or panic without any preliminary character introduction, establishing setting, or exposition during the first two minutes.",
+   "source": "wikipedia",
+   "source_title": "In mediās rēs",
+   "url": "https://en.wikipedia.org/wiki/In_medias_res",
+   "day": "2026-12-10",
+   "used": 0,
+   "score": 0.0
+  },
+  {
+   "id": "0b79f1bab9",
+   "kind": "structure",
+   "name": "Sanctuary Confession Flashback Framing",
+   "how": "Position the survivor in a precarious, temporary haven recounting an impossible encounter to an unwitting or skeptical listener. Use the speaker's halting, trauma-ridden spoken voice in the present timeline as an audio anchor that repeatedly cues transitions into dramatized chronological flashbacks of the haunting. Let the present conversation build tension by showing that the haven is far less secure than the listener initially assumed.",
+   "check": "The overarching narrative is framed by a dialogue in a safe zone where chronological past encounters are revealed gradually through voice-over flashbacks.",
+   "source": "wikipedia",
+   "source_title": "In mediās rēs",
+   "url": "https://en.wikipedia.org/wiki/In_medias_res",
+   "day": "2026-12-10",
+   "used": 0,
+   "score": 0.0
+  },
+  {
+   "id": "149ef2eab1",
+   "kind": "suspense",
+   "name": "Consequence-First Mystery Inversion",
+   "how": "Showcase the horrific end state or the irreversible mutilation of the protagonist at the very start of the tale before showing what caused it. Shift the listener's focus away from whether the character will survive toward the dread of uncovering which specific taboo or supernatural entity engineered this exact fate. Layer every prior interaction with tragic irony because the audience already knows the inescapable doom awaiting the characters.",
+   "check": "The irreversible horrific outcome is revealed in the opening scene, making the rest of the plot an investigation into the chain of errors that produced it.",
+   "source": "wikipedia",
+   "source_title": "In mediās rēs",
+   "url": "https://en.wikipedia.org/wiki/In_medias_res",
+   "day": "2026-12-10",
+   "used": 0,
+   "score": 0.0
   }
  ],
  "days": {
@@ -57,6 +96,12 @@
   "2026-12-09": {
    "sources": [],
    "new": 0
+  },
+  "2026-12-10": {
+   "sources": [
+    "wikipedia"
+   ],
+   "new": 3
   }
  },
  "uses": {
@@ -77,9 +122,14 @@
    "194344fbe6"
   ]
  },
- "credited": [],
+ "credited": [
+  "2026-12-08@14",
+  "2026-12-08@20"
+ ],
  "studied": [
   "wiki:Bhoot (ghost)",
-  "writer:E. F. Benson"
+  "writer:E. F. Benson",
+  "writer:Saki (The Open Window)",
+  "wiki:In medias res"
  ]
 }
