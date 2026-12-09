@@ -8625,12 +8625,27 @@ def render_clips(jobs):
             from concurrent.futures import ProcessPoolExecutor
             pool = ProcessPoolExecutor(max_workers=workers, mp_context=mp.get_context("fork"))
             futs = [pool.submit(_clip_job, j) for j in jobs]
-            for k, f in enumerate(futs):
-                f.result(timeout=900)                 # one clip never takes 15 minutes - if it does, it is stuck
-                if (k + 1) % 5 == 0 or k + 1 == len(jobs):
-                    log(f"  clips: {k + 1}/{len(jobs)} ({(time.time() - t0) / 60:.1f} min, {workers} at once)")
+            # (10 Dec 2026) a long acting clip can take > 15 min - that is not 'stuck'. Stuck = NO clip finished for
+            # CLIP_STALL_MIN (40) minutes, or GitHub's 6-hour limit near; then only the UNFINISHED clips go simple.
+            from concurrent.futures import wait as _fwait, FIRST_COMPLETED
+            stall = float(env("CLIP_STALL_MIN") or 40) * 60
+            pending, k = set(futs), 0
+            while pending:
+                budget = max(60.0, (job_minutes_left() - 25 - len(pending) * 0.6) * 60)
+                done_, pending = _fwait(pending, timeout=min(stall, budget), return_when=FIRST_COMPLETED)
+                if not done_:
+                    raise TimeoutError(f"no clip finished for {min(stall, budget) / 60:.0f} min")
+                for f in done_:
+                    try:
+                        f.result()
+                    except Exception as e1:          # one broken clip is made again below, the others stay full
+                        log("  one clip failed in parallel (made again alone):", str(e1)[:120] or type(e1).__name__)
+                    k += 1
+                    if k % 5 == 0 or k == len(jobs):
+                        log(f"  clips: {k}/{len(jobs)} ({(time.time() - t0) / 60:.1f} min, {workers} at once)")
             pool.shutdown(wait=True)
-            return
+            if all(os.path.exists(j[2]) and os.path.getsize(j[2]) >= 1000 for j in jobs):
+                return
         except Exception as e:
             log("  parallel clips failed - the rest one by one with simple motion:", str(e)[:150] or type(e).__name__)
             try:
@@ -16870,6 +16885,12 @@ def main():
                     log(f"  thumbnail: the town's name '{gen_}' put in front of the title (big, gold)")
         except Exception as e_:
             log("  thumbnail place name skipped:", str(e_)[:100])
+    try:                                             # (owner, 10 Dec 2026) the hook line ABOVE the title
+        import thumb_story as TS
+        extras.THUMB_HOOK["text"] = TS.hook_line(story, title, "horror", log) if dsg else ""
+    except Exception as e_:
+        extras.THUMB_HOOK["text"] = ""
+        log("  thumbnail hook line skipped:", str(e_)[:100])
     if THUMB_LOOP_:                                  # (5 Dec 2026) story-aware: picture -> exact title -> quality
         try:                                         # check -> a better picture if needed (at most 3 pictures)
             import thumb_story as TS

@@ -4993,7 +4993,10 @@ def _fx_line(img, xy, text, font, top, bottom, stroke, sw, depth, ext, glow, glo
     return out.convert("RGB")
 
 
-def title_poster(base_img, title, out, kind, small="", portrait=False, fallback_font=None, design=None):
+THUMB_HOOK = {"text": ""}       # (owner, 10 Dec 2026) the hook line, written ABOVE the title (thumb_story.hook_line)
+
+
+def title_poster(base_img, title, out, kind, small="", portrait=False, fallback_font=None, design=None, hook=None):
     """Your thumbnail: the picture + ONLY the Bengali title, huge, on the side away from the ghost / characters
     (blood-red and glowing white for horror, yellow-white or blood-red for a real incident, bright colourful 3D
     letters with a thick white outline for cartoons). small = an optional little line (part number / true story).
@@ -5001,7 +5004,8 @@ def title_poster(base_img, title, out, kind, small="", portrait=False, fallback_
     if design:
         import thumb_director
         return thumb_director.render(base_img, title, out, design, small=small, tall=portrait,
-                                     fallback_font=fallback_font)
+                                     fallback_font=fallback_font,
+                                     hook=THUMB_HOOK.get("text", "") if hook is None else hook)
     from PIL import ImageEnhance
     W_, H_ = (1080, 1920) if portrait else (1280, 720)
     src = Image.open(base_img).convert("RGB")

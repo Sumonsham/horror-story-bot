@@ -384,3 +384,13 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   `generate` (or `generate+N` = up to N remakes) -> the workflow sets HORROR_WALK_GENERATE=1 for that run. Walking
   pose pictures use Cloudflare only (never Agnes - it takes no reference picture). Production (HORROR_WALK_GENERATE=1)
   uses the same strict generator for new poses (HORROR_WALK_RETRIES, default 0).
+- Hook line + fixes (owner, 10 Dec 2026: "Thumbnail e hook line ta likhen tar niche likhben golper title"): both bots'
+  thumbnails (thumb_director.render hook=, via extras.THUMB_HOOK) carry the HOOK LINE on top (bright white, smaller)
+  and the story's title under it. `thumb_story.hook_line`: Gemini copywriter writes 5 hooks from THIS story + a
+  5-viewer panel scores them (off-story / dishonest dropped; no title repeat, no 'সত্য ঘটনা', no like/subscribe, no
+  gore / suicide words, no emoji); fallback = the writer's thumbnail_text / tagline (whole clause only).
+  THUMB_HOOK=0 off. Same thumb_story.py / thumb_director.py in both repos. Also: the owner-voice install step ran
+  never (`vars.OWNER_CLONE != '0'` is false for an UNSET variable) -> `format('{0}', vars.OWNER_CLONE) != '0'`;
+  render_clips no longer drops ALL clips to simple motion when one long acting clip passes 15 min (stall = no clip
+  finished for CLIP_STALL_MIN 40 min; a failed clip is made again alone); cartoon character Short: beats of
+  characters not in the Short are dropped (crashed with 'acts').

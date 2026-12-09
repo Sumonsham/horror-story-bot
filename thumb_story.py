@@ -388,7 +388,7 @@ QC_ASK = """You are the {role}. This is a finished YouTube thumbnail for the sto
 What the story is about: subject = {subject}; best scene = {scene}; place = {place}; mystery = {mystery}.
 Score it 1-10 on each point: {points}.
 {rules}
-The title on it must be exactly "{title}" (correct Bengali letters) - any misspelling: title_readability <= 3.
+The title on it must be exactly "{title}" (correct Bengali letters) - any misspelling: title_readability <= 3.{hook_note}
 Answer ONLY JSON: {{"scores": {{...}}, "problems": ["..."], "fix": "how to change the PICTURE prompt (no text) to
 fix the biggest problem, one sentence", "gore": false, "wrong_style": false}}"""
 
@@ -427,7 +427,9 @@ def check(img_path, title, bp, bot, log=print, tall=False):
         rep["note"] = "technical checks only"
         return rep
     pts = QC_POINTS["horror" if horror else "cartoon"]
-    js = _ask_json(QC_ASK.format(
+    title = re.sub("[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F\u200d]+", "", str(title)).strip()   # emoji are
+    js = _ask_json(QC_ASK.format(                                           # never drawn - not 'missing'
+
         role=("horror film poster designer and YouTube thumbnail specialist" if horror else
               "2D cartoon art director and YouTube thumbnail specialist for a family channel"),
         title=str(title).replace('"', "'"), subject=bp.get("subject", ""), scene=(bp.get("scene") or {}).get("what", ""),
@@ -435,7 +437,9 @@ def check(img_path, title, bp, bot, log=print, tall=False):
         rules=("Any visible blood, gore, wound, dead body or mutilation: blood_free = 1 and gore = true. A generic ghost "
                "picture that does not show THIS story: story_accuracy <= 4." if horror else
                "Photorealistic or 3D / Pixar-looking art: wrong_style = true and professional_quality <= 3. A man with "
-               "feminine features, a woman with a moustache or a child drawn as an adult: character_appeal <= 3.")),
+               "feminine features, a woman with a moustache or a child drawn as an adult: character_appeal <= 3."),
+        hook_note=(f'\nABOVE the title a smaller hook line is written on purpose: "{LAST_HOOK[0]}" - judge its letters '
+                   'too, it is not extra clutter.' if LAST_HOOK[0] else "")),
         key, image=img_path)
     if not js:
         rep["score"] = 0.0 if rep["problems"] else 7.0
@@ -544,3 +548,88 @@ def ledger(assets_dir, slot, rep, design_tokens=""):
     with open(p, "w", encoding="utf-8") as f:
         json.dump(rows[-300:], f, ensure_ascii=False, indent=0)
     return p
+
+
+# ------------------------------------------------------------------------------------------------ 7. the hook line
+# (owner, 10 Dec 2026: "Thumbnail e hook line ta likhen tar niche likhben golper title") - a copywriter writes 5
+# hooks from THIS story and a 5-viewer panel scores them; the best goes ABOVE the title (thumb_director.render).
+HOOK_ASK = """You are two people. FIRST a YouTube thumbnail copywriter for a {chan}. Read the COMPLETE story and
+its exact title, then write 5 different HOOK LINES in {lang} for the thumbnail. The hook is written ABOVE the title.
+Rules for every hook: {words} words; it comes from THIS story (its place, its object, its moment, its question);
+it ADDS to the title - never repeats the title's words; it makes a viewer NEED to know what happened, but never
+tells the ending or the twist; honest - nothing that does not happen in the story; no 'true story' / 'সত্য ঘটনা'
+claim; no like / subscribe / comment ask; no emoji; no quotes; {safety}
+THEN a panel of 5 ordinary {aud} viewers scrolling on a phone: score every hook 1-10 for curiosity, clarity in
+one glance, fits the story, honesty.
+Exact title: {title}
+STORY:
+{text}
+Answer ONLY JSON: {{"hooks": [{{"text": "...", "curiosity": 0, "clarity": 0, "fits": 0, "honesty": 0}}]}}"""
+
+HOOK_BAN = r"(?i)সত্য ঘটনা|সত্যি ঘটনা|true story|লাইক|সাবস্ক্রাইব|কমেন্ট|শেয়ার|subscribe|like|comment|share|" \
+           r"আত্মহত্যা|ফাঁসি|গলায় দড়ি|রক্ত|খুন|suicide|hang|blood|murder|kill"
+
+
+def _hook_ok(h, title, bot):
+    h = re.sub(r"\s+", " ", str(h or "")).strip(" \"'“”-–—:|")
+    if not h or re.search(HOOK_BAN, h):
+        return ""
+    n = len(h.split())
+    if n < 2 or n > (8 if bot == "horror" else 9) or len(h) > 60:
+        return ""
+    wd = lambda x: [w for w in re.split(r"[\s,:;।!?|\-–—…]+", _norm(x)) if len(w) >= 3]
+    tw, hw = set(wd(title)), wd(h)
+    if hw and sum(w in tw for w in hw) / len(hw) > 0.5:      # mostly the title again
+        return ""
+    return h
+
+
+LAST_HOOK = [""]                 # the hook of the thumbnail being made (the quality check knows it is meant)
+
+
+def hook_line(story, title, bot="horror", log=print):
+    """-> the hook line for the thumbnail ('' = none). Cached in story['_thumb_hook']. THUMB_HOOK=0 = off."""
+    if os.environ.get("THUMB_HOOK") == "0":
+        return ""
+    if story.get("_thumb_hook") is not None:
+        LAST_HOOK[0] = story["_thumb_hook"]
+        return story["_thumb_hook"]
+    lang = "Hindi" if re.search(r"[ऀ-ॿ]", str(title)) else "Bengali"
+    best, src = "", "story"
+    key = os.environ.get("GEMINI_API_KEY")
+    if key and os.environ.get("MOCK") != "1":
+        horror = bot == "horror"
+        js = _ask_json(HOOK_ASK.format(
+            chan="Bengali horror story channel" if horror else "Bengali children's cartoon channel (made for kids)",
+            lang=lang, words="3-7" if horror else "3-8", aud="Bengali horror-story" if horror else "Bengali family",
+            safety=("psychological fear only: no blood, gore, death of a person shown, suicide or hanging words" if
+                    horror else "warm, playful and wonder-filled: nothing frightening, mean or unsafe for children"),
+            title=str(title).replace('"', "'"), text=safe(story_text(story, 16000), bot)), key)
+        scored = []
+        for h in (js or {}).get("hooks") or []:
+            t = _hook_ok((h or {}).get("text"), title, bot)
+            if not t:
+                continue
+            try:
+                v = [float(h.get(k_, 5)) for k_ in ("curiosity", "clarity", "fits", "honesty")]
+            except (TypeError, ValueError):
+                v = [5.0] * 4
+            if min(v[2], v[3]) < 6:                            # off-story or dishonest = never
+                continue
+            scored.append((v[0] * 0.35 + v[1] * 0.25 + v[2] * 0.25 + v[3] * 0.15, t))
+        if scored:
+            scored.sort(reverse=True)
+            best, src = scored[0][1], f"gemini panel {scored[0][0]:.1f}/10 of {len(scored)}"
+    if not best:                                              # the writer's own words, if they fit
+        for k_ in ("thumbnail_text", "tagline", "hook"):
+            t = str(story.get(k_) or "").strip()
+            if len(t.split()) > 8:                         # only a whole clause, never a sentence cut mid-way
+                t = next((c.strip() for c in re.split(r"[,;।!?—–]|\s(?:আর|কিন্তু|তবু|তারপর)\s", t)
+                          if 3 <= len(c.split()) <= 8), "")
+            t = _hook_ok(t, title, bot)
+            if t:
+                best, src = t, k_
+                break
+    story["_thumb_hook"] = LAST_HOOK[0] = best
+    log(f"  thumbnail hook line: '{best}' ({src})" if best else "  thumbnail hook line: none found")
+    return best

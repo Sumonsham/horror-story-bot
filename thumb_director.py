@@ -358,6 +358,16 @@ def _place_clause(t):
 
 
 # ------------------------------------------------------------------------------------------------ the picture
+EMOJI = re.compile("[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F\u200d]+")
+
+
+def clean_hook(t):
+    """the hook as it can be written on the picture: no emoji (the fonts cannot draw them), no quotes, one line"""
+    t = EMOJI.sub("", str(t or ""))
+    t = re.sub(r"[\"“”‘’'«»]", "", t)
+    return re.sub(r"\s+", " ", t).strip(" -–—:|")
+
+
 def _hue(rgb):
     import colorsys
     return colorsys.rgb_to_hsv(*[c / 255.0 for c in rgb])[0]
@@ -468,8 +478,9 @@ def _shade(img, box, dark, strength=150):
     return Image.composite(Image.new("RGB", (W, H), dark), img, m)
 
 
-def render(base_img, title, out, d, small="", tall=False, fallback_font=None):
-    """the picture + the TITLE in this design's own look (16:9 1280x720, or tall 1080x1920)"""
+def render(base_img, title, out, d, small="", tall=False, fallback_font=None, hook=""):
+    """the picture + the TITLE in this design's own look (16:9 1280x720, or tall 1080x1920).
+    hook = (owner, 10 Dec 2026) the hook line, written ABOVE the title (smaller, bright white), the title under it"""
     import extras as X
     from PIL import ImageEnhance
     W, H = (1080, 1920) if tall else (1280, 720)
@@ -496,10 +507,40 @@ def render(base_img, title, out, d, small="", tall=False, fallback_font=None):
     if len(re.sub(r"[\W_]", "", text)) < 0.7 * len(re.sub(r"[\W_]", "", X.no_tofu(raw))):
         raise RuntimeError("the title font cannot write this title")
     box, align = _zone(d, W, H, tall)
+    hook_t = re.sub(r"\s{2,}", " ", X.fit_glyphs(clean_hook(hook), fpath)).strip() if hook else ""
+    if hook_t and len(re.sub(r"[\W_]", "", hook_t)) < 2:
+        hook_t = ""
+    if hook_t and align == "split":                            # a hook needs the title right under it: no split
+        box, align = _zone(dict(d, layout="top"), W, H, tall)
     bx, by, bw, bh = box
+    shade_box = box
     split = align == "split"
     if split:
         bw, bh = int(W * 0.60), int(H * 0.40)
+    hook_rows, hook_size, hook_h = [], 0, 0
+    if hook_t:                                                 # the hook takes the top of the box, the title the rest
+        probe0 = ImageDraw.Draw(img)
+        room = int(bh * (0.30 if tall else 0.34))
+        hsz = 0
+        for n in (1, 2):
+            rows_ = X._title_lines(hook_t, n) if n > 1 else [hook_t]
+            sz = 130 if tall else 96
+            while sz >= 26:
+                fz, _q = tf(sz)
+                hh_ = sum(fz.getbbox(l)[3] - fz.getbbox(l)[1] for l in rows_) + sz * 0.3 * len(rows_)
+                if max(probe0.textlength(l, font=fz) for l in rows_) <= bw and hh_ <= room:
+                    break
+                sz -= 4
+            if sz > hsz * 1.1:
+                hook_rows, hsz = rows_, sz
+        hook_size = hsz
+        fz, _q = tf(hook_size)
+        hook_h = int(sum(fz.getbbox(l)[3] - fz.getbbox(l)[1] for l in hook_rows) + hook_size * 0.3 * len(hook_rows))
+        need = hook_h + int(hook_size * 0.25)
+        if tall and by - need >= int(H * 0.03):                # a tall picture has room above: the title keeps its box
+            shade_box = (bx, by - need, bw, bh + need)
+        else:
+            by, bh = by + need, bh - need
     probe = ImageDraw.Draw(img)
     best = None
     for n in ((2,) if split else (1, 2, 3)):
@@ -592,12 +633,23 @@ def render(base_img, title, out, d, small="", tall=False, fallback_font=None):
     if fx in ("stamp_box",) or (d["layout"] == "band" and not tall) or (tall and d.get("tall_layout") == "middle"):
         pass
     else:
-        img = _shade(img, (bx, by, bw, bh) if not split else (bx, by, W - 2 * bx, H - 2 * by), dark,
+        img = _shade(img, shade_box if not split else (bx, by, W - 2 * bx, H - 2 * by), dark,
                      150 if horror else 70)
     hs = [rowbb(r)[1] - rowbb(r)[0] for r in rows]
     total = sum(hs) + int(size * 0.22) * (len(rows) - 1) + 2 * sw
     y = by + max(0, (bh - total - (int(size * 0.5) if small else 0)) // 2) if not split else by
     band = (d["layout"] == "band" and not tall) or (tall and d.get("tall_layout") == "middle")
+    if hook_rows:                                              # the hook, right above the title
+        fz, _q = tf(hook_size)
+        hsw = max(3, hook_size // 9)
+        yh = y - int(hook_size * 0.25) - hook_h
+        for ln in hook_rows:
+            bb = fz.getbbox(ln)
+            tw_ = probe.textlength(ln, font=fz)
+            xh = bx if align == "left" else (bx + bw - tw_ if align == "right" else (W - tw_) / 2)
+            img = X._fx_line(img, (xh, yh - bb[1]), ln, fz, (255, 255, 255), light, (8, 8, 12), hsw,
+                             max(2, hook_size // 18), tuple(c // 2 for c in dark), main, max(8, hook_size // 6))
+            yh += (bb[3] - bb[1]) + int(hook_size * 0.3)
     if band or fx == "stamp_box":                                  # the solid block behind the words
         bw_ = max(roww(r) for r in rows) + 2 * sw + size * 0.5
         bx_ = bx if align == "left" else (bx + bw - bw_ if align == "right" else (W - bw_) / 2)
