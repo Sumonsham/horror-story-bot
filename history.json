@@ -4888,7 +4888,7 @@
    "yt_views": 2,
    "yt_avg_s": 759,
    "yt_avg_pct": 72.2,
-   "checked": "2026-12-06T06:27+00:00"
+   "checked": "2026-12-09T10:33+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -4910,7 +4910,7 @@
    "yt_views": 2,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-06T06:27+00:00"
+   "checked": "2026-12-09T10:33+00:00"
   }
  },
  {
@@ -5773,7 +5773,7 @@
    "yt_views": 1,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-06T06:27+00:00"
+   "checked": "2026-12-09T10:33+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -5945,7 +5945,7 @@
    "yt_views": 3,
    "yt_avg_s": 3,
    "yt_avg_pct": 0.2,
-   "checked": "2026-12-06T06:27+00:00"
+   "checked": "2026-12-09T10:33+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -6899,13 +6899,13 @@
   "stats": {
    "likes": 1,
    "comments": 2,
-   "views": 155,
+   "views": 197,
    "length_s": 1045,
-   "yt_views": 134,
-   "yt_avg_s": 34,
-   "yt_avg_pct": 3.3,
-   "yt_drop_at": 3,
-   "checked": "2026-12-06T06:27+00:00"
+   "yt_views": 171,
+   "yt_avg_s": 42,
+   "yt_avg_pct": 4.1,
+   "yt_drop_at": 4,
+   "checked": "2026-12-09T10:33+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -7047,13 +7047,13 @@
   "stats": {
    "likes": 0,
    "comments": 2,
-   "views": 122,
+   "views": 150,
    "length_s": 1046,
-   "yt_views": 113,
-   "yt_avg_s": 100,
-   "yt_avg_pct": 9.6,
+   "yt_views": 137,
+   "yt_avg_s": 98,
+   "yt_avg_pct": 9.4,
    "yt_drop_at": 3,
-   "checked": "2026-12-06T06:27+00:00"
+   "checked": "2026-12-09T10:33+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -8106,10 +8106,7 @@
    "comments": 2,
    "views": 2,
    "length_s": 1340,
-   "yt_views": 2,
-   "yt_avg_s": 308,
-   "yt_avg_pct": 23.0,
-   "checked": "2026-12-06T06:27+00:00"
+   "checked": "2026-12-09T10:33+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -9051,10 +9048,10 @@
    "comments": 2,
    "views": 1,
    "length_s": 1193,
-   "yt_views": 0,
+   "yt_views": 1,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-06T06:27+00:00"
+   "checked": "2026-12-09T10:33+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -9200,7 +9197,7 @@
    "yt_views": 1,
    "yt_avg_s": 333,
    "yt_avg_pct": 38.4,
-   "checked": "2026-12-06T10:33+00:00"
+   "checked": "2026-12-09T10:33+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -9949,12 +9946,12 @@
   "stats": {
    "likes": 0,
    "comments": 2,
-   "views": 2,
+   "views": 4,
    "length_s": 1666,
-   "yt_views": 0,
-   "yt_avg_s": 0,
-   "yt_avg_pct": 0,
-   "checked": "2026-12-06T06:27+00:00"
+   "yt_views": 3,
+   "yt_avg_s": 14,
+   "yt_avg_pct": 0.9,
+   "checked": "2026-12-09T10:33+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -10907,6 +10904,10 @@
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
    "checked": "2026-12-09T04:43+00:00"
+  },
+  "title_test": {
+   "result": "kept",
+   "views": 2
   }
  },
  {
@@ -11066,7 +11067,16 @@
   "hook_style": "voice",
   "diary": "লোকবিশ্বাস অনুযায়ী, কয়লাখনি অঞ্চলের অন্ধকারে খনিতে প্রাণ হারানো শ্রমিকদের অতৃপ্ত আত্মারা অনেক সময় গভীর রাতে নানা অলৌকিক শব্দের মাধ্যমে নিজেদের উপস্থিতি জানান দেয়।",
   "district": "bardhaman_w",
-  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-08-20.mp4"
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-08-20.mp4",
+  "stats": {
+   "likes": 0,
+   "comments": 1,
+   "views": 11,
+   "yt_views": 0,
+   "yt_avg_s": 0,
+   "yt_avg_pct": 0,
+   "checked": "2026-12-09T10:33+00:00"
+  }
  },
  {
   "date": "2026-12-08T14:32+00:00",
@@ -11075,18 +11085,22 @@
   "from_video": "SylYfIkIUIM",
   "title": "তারানাথ তান্ত্রিক #2: মধুসুন্দরী দেবীর আবির্ভাব 🕯️ 😱 #shorts",
   "youtube": "QO5y8SzDcvY",
-  "facebook": null
+  "facebook": null,
+  "stats": {
+   "likes": 0,
+   "comments": 0,
+   "views": 1,
+   "yt_views": 0,
+   "yt_avg_s": 0,
+   "yt_avg_pct": 0,
+   "checked": "2026-12-09T10:33+00:00"
+  }
  },
  {
   "date": "2026-12-09T08:31+00:00",
   "lang": "bn",
   "slot": "2026-12-09@14",
   "pending_comments": [
-   {
-    "id": "1487356636862096",
-    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1730967258458156",
-    "after": 1796805900.0
-   },
    {
     "id": "1788021692263179",
     "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1730967258458156",
@@ -11217,5 +11231,158 @@
   "diary": "লোকবিশ্বাস অনুযায়ী, নদীপথে অকালে প্রাণ হারানো বা সৎকারের সুযোগ না পাওয়া অতৃপ্ত আত্মারা অনেক সময় নানা ছদ্মবেশে বা তাদের ব্যবহার্য নিছক বস্তুর আকৃতিতে ফিরে আসে বলে মানুষ মনে করে। এই ধরনের প্রচলিত ধারণাই কালিন্দী নদীর খাঁড়ির রহস্যময় দোলনাটির পেছনের লোকজ আবহকে ফুটিয়ে তুলেছে।",
   "district": "malda",
   "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-09-14.mp4"
+ },
+ {
+  "date": "2026-12-09T14:31+00:00",
+  "lang": "bn",
+  "slot": "2026-12-09@20",
+  "pending_comments": [
+   {
+    "id": "1641344477744582",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1859781828554016",
+    "after": 1796827500.0
+   },
+   {
+    "id": "2606167576550717",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1859781828554016",
+    "after": 1796898900.0
+   }
+  ],
+  "source": null,
+  "idea_used": null,
+  "trend_used": "An isolated cremation ground beside the Hooghly river at midnight, a cynical young doctor and a desperate grieving mother, hooked when a clay pot starts weeping",
+  "len_arm": null,
+  "listener_score": 7.0,
+  "fresh": {
+   "opening": "a smell that should not be there",
+   "telling": "two friends taking turns to tell what each saw",
+   "ghost": "a ghost who does not know it is dead",
+   "twist": "the place, not the ghost, is the trap",
+   "setting": "a small-town hospital night shift",
+   "fear": "a journey that cannot be turned back",
+   "shape": "witness",
+   "details": [
+    "a heavy enamel hospital-chart board clipped with a bent brass paper-fastener that clicks r",
+    "the dry, rattling sound of dried saline-iv bag plastic tubing curling tightly inside an em",
+    "the distinct, pungent smell of carbolic floor-disinfectant mixed with the metallic reek of",
+    "the local mofussil belief that leaving an unlit hurricane lamp on the dispensary porch inv",
+    "an everyday district-hospital habit of propping open heavy teak medicine-cupboard doors wi"
+   ]
+  },
+  "style_pick": {
+   "sample": "style_sample_2.mp3",
+   "why": "isolated, story",
+   "also": "style_sample_1.mp3"
+  },
+  "discovery_id": null,
+  "story_class": null,
+  "true_sources": null,
+  "crossover": null,
+  "opening": "question",
+  "category": "tantrik",
+  "question_post": null,
+  "title_b": "হুগলী হাসপাতালের রাত ১২টার অশুভ ডাক 🩸",
+  "theme": "An isolated cremation ground beside the Hooghly river at midnight, a cynical young doctor and a desperate grieving mother, hooked when a clay pot starts weeping",
+  "format": "Taranath Tantrik telling his own true experience to Kishori, in first person",
+  "part": 0,
+  "continues": false,
+  "series_id": null,
+  "title": "তারানাথ তান্ত্রিক #6: চার নম্বর ওয়ার্ডের ভাঙা ক্লিপ 🏥",
+  "festival": null,
+  "summary": "হুগলী নদীর পাড়ে অবস্থিত পুরনো সরকারি হাসপাতালের পরিত্যক্ত ৪ নম্বর ওয়ার্ডে একাত্তরের বন্যায় তলিয়ে গিয়েছিলেন নার্স মন্দিরা দেবী। আজও কি তিনি অসম্পূর্ণ রেজিস্ট্রি খাতা সই করাতে ফিরে আসেন? শুনুন মাঝরাতের এই হাড়হিম করা সত্যের রূপরেখা।",
+  "sequel_of": null,
+  "best_comment_id": null,
+  "special": "taranath",
+  "viewer_story_id": null,
+  "classic_id": null,
+  "episode_summary": null,
+  "karna_origin": null,
+  "hidden": 3,
+  "mystery_answer": 0,
+  "facebook": "1859781828554016",
+  "youtube": "AiPwifTS98I",
+  "fb_reel": "1641344477744582",
+  "fb_story": "2164368277611573",
+  "fb_reel2": "2606167576550717",
+  "yt_short": "lgUeh2WAvbc",
+  "thumb_src": "bot",
+  "timeline": {
+   "len": 1480,
+   "parts": [
+    [
+     20,
+     "⚡ ঝলক"
+    ],
+    [
+     33,
+     "শুরু"
+    ],
+    [
+     62,
+     "রেকর্ড রুমের বয়ান"
+    ],
+    [
+     169,
+     "ডিসপেনসারির রাত"
+    ],
+    [
+     262,
+     "চার নম্বর ওয়ার্ডের নকশা"
+    ],
+    [
+     362,
+     "মন্দিরার অভিশাপ"
+    ],
+    [
+     498,
+     "সিস্টার মন্দিরার উপস্থিতি"
+    ],
+    [
+     605,
+     "বন্ধ করিডোর"
+    ],
+    [
+     681,
+     "জলজ কবর"
+    ],
+    [
+     752,
+     "বারো নম্বর বেড"
+    ],
+    [
+     857,
+     "চার নম্বর ওয়ার্ডের ভৌতিক রহস্য"
+    ],
+    [
+     940,
+     "ভাসমান কাচের খাঁচা"
+    ],
+    [
+     1020,
+     "মৃত্যুর সাথে সই"
+    ],
+    [
+     1124,
+     "স্লুইস গেটের বিপর্যয়"
+    ],
+    [
+     1188,
+     "থানার গোপন তথ্য"
+    ],
+    [
+     1255,
+     "কুয়াশাচ্ছন্ন স্টেশন"
+    ],
+    [
+     1341,
+     "অমর অভিশাপ"
+    ]
+   ]
+  },
+  "hook_style": "voice",
+  "diary": "লোকবিশ্বাস অনুযায়ী, নদীর কাছাকাছি বা জলমগ্ন স্থানে আকস্মিক মৃত মানুষের আত্মারা অপূর্ণ ইচ্ছা বা কাজের টানে নির্দিষ্ট জায়গায় ফিরে আসে বলে মনে করা হয়। গ্রামীণ বাংলার সংস্কৃতিতে এই ধরনের অতৃপ্ত আত্মা সংক্রান্ত নানা প্রচলিত কাহিনী ও জনশ্রুতি রয়েছে।",
+  "tagline": "পাঁচটা দশকের অসম্পূর্ণ নাইট-ডিউটির রক্তহিম রহস্য",
+  "district": "hooghly",
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-09-20.mp4"
  }
 ]
