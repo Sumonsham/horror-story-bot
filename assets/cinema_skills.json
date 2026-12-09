@@ -24,9 +24,9 @@
    "source_title": "Japanese horror",
    "url": "https://en.wikipedia.org/wiki/Japanese_horror",
    "day": "2026-12-08",
-   "used": 5,
+   "used": 6,
    "score": 0.0,
-   "last_used": "2026-12-10@14"
+   "last_used": "2026-12-10@20"
   },
   {
    "id": "e89e4c9abf",
@@ -52,8 +52,9 @@
    "source_title": "Rule of thirds",
    "url": "https://en.wikipedia.org/wiki/Rule_of_thirds",
    "day": "2026-12-10",
-   "used": 0,
-   "score": 0.0
+   "used": 1,
+   "score": 0.0,
+   "last_used": "2026-12-10@20"
   },
   {
    "id": "a2824ba43c",
@@ -65,9 +66,9 @@
    "source_title": "Rule of thirds",
    "url": "https://en.wikipedia.org/wiki/Rule_of_thirds",
    "day": "2026-12-10",
-   "used": 1,
+   "used": 2,
    "score": 0.0,
-   "last_used": "2026-12-10@14"
+   "last_used": "2026-12-10@20"
   },
   {
    "id": "3990e88fef",
@@ -130,6 +131,11 @@
   "2026-12-10@14": [
    "a2824ba43c",
    "3990e88fef",
+   "1c61710c85"
+  ],
+  "2026-12-10@20": [
+   "a2824ba43c",
+   "c3c882e5a4",
    "1c61710c85"
   ]
  },
