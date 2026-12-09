@@ -24,9 +24,9 @@
    "source_title": "Japanese horror",
    "url": "https://en.wikipedia.org/wiki/Japanese_horror",
    "day": "2026-12-08",
-   "used": 4,
+   "used": 5,
    "score": 0.0,
-   "last_used": "2026-12-09@20"
+   "last_used": "2026-12-10@14"
   },
   {
    "id": "e89e4c9abf",
@@ -41,6 +41,47 @@
    "used": 4,
    "score": 0.0,
    "last_used": "2026-12-09@20"
+  },
+  {
+   "id": "c3c882e5a4",
+   "kind": "composition",
+   "name": "Negative Space Lead Room Bias",
+   "how": "Position the subject along an outer vertical third line, orienting their gaze or movement across the frame into the empty remaining two-thirds. This expansive void before the subject creates visual vulnerability and dread about what might emerge from the unseen space.",
+   "check": "The subject's vertical center of mass rests on a vertical third line, leaving roughly double the frame width unoccupied in the direction they face.",
+   "source": "wikipedia",
+   "source_title": "Rule of thirds",
+   "url": "https://en.wikipedia.org/wiki/Rule_of_thirds",
+   "day": "2026-12-10",
+   "used": 0,
+   "score": 0.0
+  },
+  {
+   "id": "a2824ba43c",
+   "kind": "lighting",
+   "name": "Hierarchical Unequal Source Lighting",
+   "how": "Light the scene with a single dominant key source while keeping all secondary or motivated rim lights distinctly weaker in both intensity and physical area. Never balance two separate practical or key lights equally, ensuring that light gradations unambiguously guide the viewer's eye.",
+   "check": "A waveform or luminance monitor shows one primary light region significantly surpassing all other ambient or secondary sources in brightness and coverage.",
+   "source": "wikipedia",
+   "source_title": "Rule of thirds",
+   "url": "https://en.wikipedia.org/wiki/Rule_of_thirds",
+   "day": "2026-12-10",
+   "used": 1,
+   "score": 0.0,
+   "last_used": "2026-12-10@14"
+  },
+  {
+   "id": "3990e88fef",
+   "kind": "colour",
+   "name": "Asymmetric Two-To-One Thermal Ratio",
+   "how": "Grade the frame so that cold tones occupy approximately two-thirds of the environment while warm, motivated illumination claims only the remaining one-third. This deliberate imbalance forces the warm practical light to function as an isolated visual refuge against cold environmental shadows.",
+   "check": "Vectorscope analysis and color distribution show cold hues covering roughly double the image surface area relative to warm accent tones.",
+   "source": "wikipedia",
+   "source_title": "Rule of thirds",
+   "url": "https://en.wikipedia.org/wiki/Rule_of_thirds",
+   "day": "2026-12-10",
+   "used": 1,
+   "score": 0.0,
+   "last_used": "2026-12-10@14"
   }
  ],
  "days": {
@@ -57,6 +98,12 @@
   "2026-12-09": {
    "sources": [],
    "new": 0
+  },
+  "2026-12-10": {
+   "sources": [
+    "wikipedia"
+   ],
+   "new": 3
   }
  },
  "uses": {
@@ -79,10 +126,17 @@
    "e89e4c9abf",
    "9814c489e9",
    "1c61710c85"
+  ],
+  "2026-12-10@14": [
+   "a2824ba43c",
+   "3990e88fef",
+   "1c61710c85"
   ]
  },
  "studied": [
   "wiki:J-horror",
-  "writer:Pixar's colour scripts"
+  "writer:Pixar's colour scripts",
+  "writer:Studio Ghibli (Hayao Miyazaki)",
+  "wiki:Rule of thirds"
  ]
 }
