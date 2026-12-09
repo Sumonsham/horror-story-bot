@@ -52,9 +52,9 @@
    "source_title": "In mediās rēs",
    "url": "https://en.wikipedia.org/wiki/In_medias_res",
    "day": "2026-12-10",
-   "used": 1,
+   "used": 2,
    "score": 0.0,
-   "last_used": "2026-12-10@14"
+   "last_used": "2026-12-10@20"
   },
   {
    "id": "0b79f1bab9",
@@ -66,9 +66,9 @@
    "source_title": "In mediās rēs",
    "url": "https://en.wikipedia.org/wiki/In_medias_res",
    "day": "2026-12-10",
-   "used": 1,
+   "used": 2,
    "score": 0.0,
-   "last_used": "2026-12-10@14"
+   "last_used": "2026-12-10@20"
   },
   {
    "id": "149ef2eab1",
@@ -80,9 +80,9 @@
    "source_title": "In mediās rēs",
    "url": "https://en.wikipedia.org/wiki/In_medias_res",
    "day": "2026-12-10",
-   "used": 1,
+   "used": 2,
    "score": 0.0,
-   "last_used": "2026-12-10@14"
+   "last_used": "2026-12-10@20"
   }
  ],
  "days": {
@@ -125,6 +125,11 @@
    "194344fbe6"
   ],
   "2026-12-10@14": [
+   "0b79f1bab9",
+   "a173d5ff26",
+   "149ef2eab1"
+  ],
+  "2026-12-10@20": [
    "0b79f1bab9",
    "a173d5ff26",
    "149ef2eab1"
