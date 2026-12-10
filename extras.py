@@ -4419,6 +4419,7 @@ def voice_minutes(default=45):
 
 
 PENDING = []          # comments that can only be posted once the scheduled video is live
+_PROC_T0 = time.time()                         # the bot's start (the job's clock: JOB_LIMIT_MINUTES)
 
 
 def wait_for_publish():
@@ -4433,6 +4434,13 @@ def wait_for_publish():
         return True
     # public repositories: GitHub minutes are free, so we wait (up to 4 hours) and comment the moment it is live.
     # Secret WAIT_FOR_LIVE = 0 (e.g. for a private repository): don't wait, the next run posts the comments.
+    # (10 Dec 2026) never wait past GitHub's job limit: the cartoon's 1 PM run waited 125 min, was cancelled at
+    # 320 min and 'Remember this story' never ran -> the posted video was reported as missing. Keep 25 min spare.
+    room = float(env("JOB_LIMIT_MINUTES") or 350) * 60 - (time.time() - _PROC_T0) - 25 * 60
+    if left > 300 and left > room:
+        log(f"  the video goes live in {left / 60:.0f} min but the run has only {max(0, room) / 60:.0f} min left - "
+            "its comments will be posted by the next run")
+        return False
     if left <= 300 or (env("WAIT_FOR_LIVE") != "0" and left <= 4 * 3600):
         log(f"  waiting {left / 60:.0f} min until the video is live, then comments")
         time.sleep(left)
