@@ -10116,10 +10116,10 @@
    "comments": 2,
    "views": 4,
    "length_s": 2090,
-   "yt_views": 0,
-   "yt_avg_s": 0,
-   "yt_avg_pct": 0,
-   "checked": "2026-12-07T04:32+00:00"
+   "yt_views": 4,
+   "yt_avg_s": 23,
+   "yt_avg_pct": 1.1,
+   "checked": "2026-12-10T04:33+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -11071,6 +11071,10 @@
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
    "checked": "2026-12-09T10:33+00:00"
+  },
+  "title_test": {
+   "result": "kept",
+   "views": 10
   }
  },
  {
@@ -11225,7 +11229,17 @@
   "hook_style": "voice",
   "diary": "লোকবিশ্বাস অনুযায়ী, নদীপথে অকালে প্রাণ হারানো বা সৎকারের সুযোগ না পাওয়া অতৃপ্ত আত্মারা অনেক সময় নানা ছদ্মবেশে বা তাদের ব্যবহার্য নিছক বস্তুর আকৃতিতে ফিরে আসে বলে মানুষ মনে করে। এই ধরনের প্রচলিত ধারণাই কালিন্দী নদীর খাঁড়ির রহস্যময় দোলনাটির পেছনের লোকজ আবহকে ফুটিয়ে তুলেছে।",
   "district": "malda",
-  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-09-14.mp4"
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-09-14.mp4",
+  "stats": {
+   "likes": 1,
+   "comments": 2,
+   "views": 0,
+   "length_s": 1388,
+   "yt_views": 0,
+   "yt_avg_s": 0,
+   "yt_avg_pct": 0,
+   "checked": "2026-12-10T04:33+00:00"
+  }
  },
  {
   "date": "2026-12-09T14:31+00:00",
@@ -11374,5 +11388,169 @@
   "tagline": "পাঁচটা দশকের অসম্পূর্ণ নাইট-ডিউটির রক্তহিম রহস্য",
   "district": "hooghly",
   "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-09-20.mp4"
+ },
+ {
+  "date": "2026-12-10T08:31+00:00",
+  "lang": "bn",
+  "slot": "2026-12-10@14",
+  "pending_comments": [
+   {
+    "id": "1131709073010044",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1155287150809737",
+    "after": 1796892300.0
+   },
+   {
+    "id": "2298379091076638",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1155287150809737",
+    "after": 1796963700.0
+   }
+  ],
+  "source": null,
+  "idea_used": null,
+  "trend_used": "A grand wedding feast hosted near a dense banyan forest where the extra catering food mysteriously feeds an invisible crowd of hungry village spirits until dawn",
+  "len_arm": null,
+  "listener_score": 7.0,
+  "fresh": {
+   "opening": "a telegram / letter / old diary page read aloud",
+   "telling": "a confession told to a priest or a stranger",
+   "ghost": "a ghost who only wants to be remembered",
+   "twist": "the curse was a promise never kept",
+   "setting": "a boarding school",
+   "fear": "a race against time",
+   "shape": "survival",
+   "details": [
+    "a heavy vulcanite inkwell stopper with a tiny notched grip that rattles softly when the do",
+    "the dry, rattling sound of dried palm-frond midribs scraping against the iron dorm window ",
+    "the sharp, alkaline scent of damp wool school-jerseys mixed with the warm, yeasty smell of",
+    "the old Kurseong hill-school custom of tying a blue wool thread around a desk-leg to bind ",
+    "an everyday boarding-routine habit of stuffing crumpled carbon-paper sheets into the hollo"
+   ]
+  },
+  "style_pick": {
+   "sample": "style_sample_3.mp3",
+   "why": "horror, night, spirits",
+   "also": "style_sample_1.mp3"
+  },
+  "discovery_id": "202612100100-x",
+  "story_class": "fiction",
+  "true_sources": null,
+  "crossover": null,
+  "opening": "place",
+  "category": "biye",
+  "question_post": null,
+  "title_b": "ডাউহিলের হিমশীতল কামরায় কে ডাকছে? ❄️",
+  "theme": "A grand wedding feast hosted near a dense banyan forest where the extra catering food mysteriously feeds an invisible crowd of hungry village spirits until dawn",
+  "format": "a confession told to a priest or a stranger",
+  "part": 0,
+  "continues": false,
+  "series_id": null,
+  "title": "কার্শিয়াং লুপের শেষ কামরা | ডাউহিলের সেই অভিশপ্ত টেলিগ্রাম 🚂",
+  "festival": null,
+  "summary": "কার্শিয়াংয়ের কুয়াশাচ্ছন্ন ডাউহিল লুপে বিকল হওয়া ট্রেনের শেষ কামরা। পঞ্চাশ বছর আগের এক না-মেটানো ঋণ আর নীল সুতোর অভিশাপ তাড়া করে ফিরছে সুবীর সেনকে। ঘড়ির কাঁটা কি বারোটা ছোঁয়ার আগেই শেষ হবে সব? নাকি বরফে জমে যাবে তিনটি প্রাণ?",
+  "sequel_of": null,
+  "best_comment_id": null,
+  "special": "",
+  "viewer_story_id": null,
+  "classic_id": null,
+  "episode_summary": null,
+  "karna_origin": null,
+  "hidden": 3,
+  "mystery_answer": 0,
+  "facebook": "1155287150809737",
+  "youtube": "x2_hjU_IOQ4",
+  "fb_reel": "1131709073010044",
+  "fb_story": "1758289012486108",
+  "fb_reel2": "2298379091076638",
+  "yt_short": "vMmNe3lIzLQ",
+  "thumb_src": "bot",
+  "timeline": {
+   "len": 1920,
+   "parts": [
+    [
+     20,
+     "⚡ ঝলক"
+    ],
+    [
+     28,
+     "শুরু"
+    ],
+    [
+     55,
+     "অভিশপ্ত ডাউহিল লুপ"
+    ],
+    [
+     175,
+     "হিমাক্ত নিস্তব্ধতা"
+    ],
+    [
+     299,
+     "পুরোনো বোর্ডিংয়ের গন্ধ"
+    ],
+    [
+     396,
+     "চুয়াত্তরের টেলিগ্রাম"
+    ],
+    [
+     493,
+     "উল্টো পায়ের ছাপ"
+    ],
+    [
+     610,
+     "ভাঙা কাচের হুংকার"
+    ],
+    [
+     719,
+     "নীল সুতোর শপথ"
+    ],
+    [
+     790,
+     "মুছে যাওয়া কার্বন কালি"
+    ],
+    [
+     922,
+     "পাপের স্বীকারোক্তি"
+    ],
+    [
+     1052,
+     "ধোঁয়াহীন আগুন"
+    ],
+    [
+     1149,
+     "ভাঙা ক্রুশ"
+    ],
+    [
+     1248,
+     "হারিয়ে যাওয়া নাম"
+    ],
+    [
+     1334,
+     "শেষ মুহূর্ত"
+    ],
+    [
+     1410,
+     "বারোটার ঘণ্টা"
+    ],
+    [
+     1495,
+     "হিমালয়ের কান্না"
+    ],
+    [
+     1588,
+     "মুক্তির সুতো"
+    ],
+    [
+     1693,
+     "ভোরের প্রথম আলো"
+    ],
+    [
+     1773,
+     "নামের অবিনশ্বর স্মৃতি"
+    ]
+   ]
+  },
+  "hook_style": "voice",
+  "diary": "লোকবিশ্বাস অনুযায়ী, ডাউহিলের কুয়াশাচ্ছন্ন পাইন বনে এক মাথা কাটা শিশুর আত্মা ঘুরে বেড়ায় এবং অনেক সময় শীতের রাতে বনের পথচারীরা অদ্ভুত ছায়া বা কান্নার আওয়াজ শুনতে পান বলে স্থানীয় মানুষের মুখে প্রচলিত আছে।",
+  "district": "darjeeling",
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-10-14.mp4"
  }
 ]
