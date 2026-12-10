@@ -3333,7 +3333,7 @@
    "yt_views": 4,
    "yt_avg_s": 2,
    "yt_avg_pct": 0.2,
-   "checked": "2026-12-07T10:33+00:00"
+   "checked": "2026-12-10T10:33+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -4101,7 +4101,7 @@
    "yt_views": 0,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-07T10:33+00:00"
+   "checked": "2026-12-10T10:33+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -5043,7 +5043,7 @@
    "yt_views": 4,
    "yt_avg_s": 19,
    "yt_avg_pct": 2.3,
-   "checked": "2026-12-07T10:33+00:00"
+   "checked": "2026-12-10T10:33+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -5193,7 +5193,7 @@
    "yt_views": 0,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-07T10:33+00:00"
+   "checked": "2026-12-10T10:33+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -6150,12 +6150,13 @@
   "stats": {
    "likes": 2,
    "comments": 2,
-   "views": 30,
+   "views": 37,
    "length_s": 1752,
-   "yt_views": 28,
-   "yt_avg_s": 127,
-   "yt_avg_pct": 7.3,
-   "checked": "2026-12-07T10:33+00:00"
+   "yt_views": 31,
+   "yt_avg_s": 118,
+   "yt_avg_pct": 6.8,
+   "yt_drop_at": 4,
+   "checked": "2026-12-10T10:33+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -6408,13 +6409,13 @@
   "stats": {
    "likes": 1,
    "comments": 2,
-   "views": 48,
+   "views": 51,
    "length_s": 1310,
-   "yt_views": 47,
-   "yt_avg_s": 98,
-   "yt_avg_pct": 7.5,
+   "yt_views": 49,
+   "yt_avg_s": 96,
+   "yt_avg_pct": 7.3,
    "yt_drop_at": 3,
-   "checked": "2026-12-07T10:33+00:00"
+   "checked": "2026-12-10T10:33+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -7204,13 +7205,13 @@
   "stats": {
    "likes": 1,
    "comments": 1,
-   "views": 99,
+   "views": 115,
    "length_s": 1099,
-   "yt_views": 82,
-   "yt_avg_s": 33,
-   "yt_avg_pct": 3.0,
+   "yt_views": 101,
+   "yt_avg_s": 30,
+   "yt_avg_pct": 2.8,
    "yt_drop_at": 3,
-   "checked": "2026-12-07T10:33+00:00"
+   "checked": "2026-12-10T10:33+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -7235,7 +7236,7 @@
    "yt_avg_s": 19,
    "yt_avg_pct": 42.7,
    "yt_drop_at": 17,
-   "checked": "2026-12-07T10:33+00:00"
+   "checked": "2026-12-10T10:33+00:00"
   }
  },
  {
@@ -7373,7 +7374,7 @@
    "likes": 0,
    "comments": 0,
    "views": 0,
-   "checked": "2026-12-07T10:33+00:00"
+   "checked": "2026-12-10T10:33+00:00"
   }
  },
  {
@@ -7513,13 +7514,13 @@
   "stats": {
    "likes": 1,
    "comments": 2,
-   "views": 73,
+   "views": 111,
    "length_s": 1013,
-   "yt_views": 52,
-   "yt_avg_s": 96,
-   "yt_avg_pct": 9.5,
+   "yt_views": 86,
+   "yt_avg_s": 89,
+   "yt_avg_pct": 8.9,
    "yt_drop_at": 3,
-   "checked": "2026-12-07T10:33+00:00"
+   "checked": "2026-12-10T10:33+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -8224,9 +8225,9 @@
    "views": 1,
    "length_s": 784,
    "yt_views": 1,
-   "yt_avg_s": 40,
-   "yt_avg_pct": 5.1,
-   "checked": "2026-12-07T10:33+00:00"
+   "yt_avg_s": 0,
+   "yt_avg_pct": 0,
+   "checked": "2026-12-10T10:33+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -8383,9 +8384,9 @@
    "views": 1,
    "length_s": 770,
    "yt_views": 1,
-   "yt_avg_s": 323,
-   "yt_avg_pct": 42.0,
-   "checked": "2026-12-07T10:33+00:00"
+   "yt_avg_s": 0,
+   "yt_avg_pct": 0,
+   "checked": "2026-12-10T10:33+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -9336,7 +9337,7 @@
    "yt_views": 1,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-07T10:33+00:00"
+   "checked": "2026-12-10T10:33+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -10281,12 +10282,9 @@
   "stats": {
    "likes": 0,
    "comments": 2,
-   "views": 2,
+   "views": 1,
    "length_s": 1736,
-   "yt_views": 0,
-   "yt_avg_s": 0,
-   "yt_avg_pct": 0,
-   "checked": "2026-12-07T10:33+00:00"
+   "checked": "2026-12-10T10:33+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -10405,12 +10403,12 @@
   "stats": {
    "likes": 1,
    "comments": 2,
-   "views": 2,
+   "views": 3,
    "length_s": 1434,
-   "yt_views": 0,
-   "yt_avg_s": 0,
-   "yt_avg_pct": 0,
-   "checked": "2026-12-07T10:33+00:00"
+   "yt_views": 3,
+   "yt_avg_s": 584,
+   "yt_avg_pct": 40.7,
+   "checked": "2026-12-10T10:33+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -11233,6 +11231,12 @@
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
    "checked": "2026-12-10T04:33+00:00"
+  },
+  "title_test": {
+   "result": "swapped",
+   "views_before": 0,
+   "at": "2026-12-10T10:34+00:00",
+   "thumb": true
   }
  },
  {
@@ -11381,7 +11385,17 @@
   "diary": "লোকবিশ্বাস অনুযায়ী, নদীর কাছাকাছি বা জলমগ্ন স্থানে আকস্মিক মৃত মানুষের আত্মারা অপূর্ণ ইচ্ছা বা কাজের টানে নির্দিষ্ট জায়গায় ফিরে আসে বলে মনে করা হয়। গ্রামীণ বাংলার সংস্কৃতিতে এই ধরনের অতৃপ্ত আত্মা সংক্রান্ত নানা প্রচলিত কাহিনী ও জনশ্রুতি রয়েছে।",
   "tagline": "পাঁচটা দশকের অসম্পূর্ণ নাইট-ডিউটির রক্তহিম রহস্য",
   "district": "hooghly",
-  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-09-20.mp4"
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-09-20.mp4",
+  "stats": {
+   "likes": 0,
+   "comments": 2,
+   "views": 0,
+   "length_s": 1480,
+   "yt_views": 0,
+   "yt_avg_s": 0,
+   "yt_avg_pct": 0,
+   "checked": "2026-12-10T10:33+00:00"
+  }
  },
  {
   "date": "2026-12-10T08:31+00:00",
@@ -11541,5 +11555,175 @@
   "diary": "লোকবিশ্বাস অনুযায়ী, ডাউহিলের কুয়াশাচ্ছন্ন পাইন বনে এক মাথা কাটা শিশুর আত্মা ঘুরে বেড়ায় এবং অনেক সময় শীতের রাতে বনের পথচারীরা অদ্ভুত ছায়া বা কান্নার আওয়াজ শুনতে পান বলে স্থানীয় মানুষের মুখে প্রচলিত আছে।",
   "district": "darjeeling",
   "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-10-14.mp4"
+ },
+ {
+  "date": "2026-12-10T14:31+00:00",
+  "lang": "bn",
+  "slot": "2026-12-10@20",
+  "pending_comments": [
+   {
+    "id": "1008396682343319",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1165246089700781",
+    "after": 1796913900.0
+   },
+   {
+    "id": "1033079053171263",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1165246089700781",
+    "after": 1796985300.0
+   }
+  ],
+  "source": null,
+  "idea_used": null,
+  "trend_used": "Four college students stranded at a deserted midnight platform in rural Bengal where the ticket counter clerk has been dead for twenty years.",
+  "len_arm": null,
+  "listener_score": 7.0,
+  "fresh": {
+   "opening": "a telegram / letter / old diary page read aloud",
+   "telling": "a confession told to a priest or a stranger",
+   "ghost": "a ghost who does not know it is dead",
+   "twist": "the place, not the ghost, is the trap",
+   "setting": "a boarding school",
+   "fear": "a journey that cannot be turned back",
+   "shape": "survival",
+   "details": [
+    "a heavy iron dormitory-bell clapper bound tightly with a strip of frayed red flannel that ",
+    "the dry, rustling sound of dried sal-leaves sweeping across the asphalt courtyard during a",
+    "the distinct, bitter smell of damp horsehair mattress stuffing mixed with the sharp tang o",
+    "the local hill-school custom of tying a blue woollen garter around a dormitory bedpost to ",
+    "an everyday boarding-routine habit of scrubbing wooden ink-wells with coarse brick-dust an"
+   ]
+  },
+  "style_pick": {
+   "sample": "style_sample_2.mp3",
+   "why": "horror",
+   "also": null
+  },
+  "discovery_id": null,
+  "story_class": null,
+  "true_sources": null,
+  "crossover": null,
+  "opening": "place",
+  "category": "notun",
+  "question_post": null,
+  "title_b": "সেন্ট জুডস একাডেমির বাহান্ন সালের অভিশপ্ত রাত 🏫",
+  "theme": "Four college students stranded at a deserted midnight platform in rural Bengal where the ticket counter clerk has been dead for twenty years.",
+  "format": "old guard Anadi Bose remembers one passenger from one last-local night",
+  "part": 0,
+  "continues": false,
+  "series_id": null,
+  "title": "শেষ লোকাল #2: কার্শিয়াং কনফেশনাল ও ডাউহিলের সেই শেষ ঘণ্টা",
+  "festival": null,
+  "summary": "কার্শিয়াংয়ের পাহাড়ে বরফঝড়ের রাতে সেন্ট জুডস একাডেমিতে আটকা পড়েছিলেন ল্যান্ড সার্ভেয়ার মনোরঞ্জনবাবু। কিন্তু সেখানে তাঁর সঙ্গে দেখা হলো ১৫ বছরের এক মৃত হেড প্রিফেক্ট জুলিয়ানের! সত্তোর বছর আগে ঘটে যাওয়া সেই ভয়াবহ তুষারঝড়ের অভিশাপ কি আজও থামেনি?",
+  "sequel_of": null,
+  "best_comment_id": null,
+  "special": "local",
+  "viewer_story_id": null,
+  "classic_id": null,
+  "episode_summary": null,
+  "karna_origin": null,
+  "hidden": 3,
+  "mystery_answer": 0,
+  "facebook": "1165246089700781",
+  "youtube": "Iv9cu9iVeaY",
+  "fb_reel": "1008396682343319",
+  "fb_story": "1175286995203749",
+  "fb_reel2": "1033079053171263",
+  "yt_short": "VLMuamveU14",
+  "thumb_src": "bot",
+  "timeline": {
+   "len": 1765,
+   "parts": [
+    [
+     0,
+     "⚡ ঝলক"
+    ],
+    [
+     6,
+     "শুরু"
+    ],
+    [
+     42,
+     "গোপন জবানবন্দি"
+    ],
+    [
+     161,
+     "ডাউহিলের অন্ধকার বাইপাস"
+    ],
+    [
+     249,
+     "রহস্যময় প্রিফেক্ট"
+    ],
+    [
+     341,
+     "পথ রুদ্ধ"
+    ],
+    [
+     415,
+     "অদ্ভুত কাজ"
+    ],
+    [
+     508,
+     "নীল পশমি ফিতে"
+    ],
+    [
+     606,
+     "ছায়াহীন উপস্থিতি"
+    ],
+    [
+     703,
+     "স্মারক ফলক"
+    ],
+    [
+     778,
+     "সত্যের মুখোমুখি"
+    ],
+    [
+     904,
+     "জাগ্রত অভিশাপ"
+    ],
+    [
+     987,
+     "সংকুচিত প্রাচীর"
+    ],
+    [
+     1061,
+     "অভিশপ্ত ঘণ্টা"
+    ],
+    [
+     1142,
+     "নীল সুতোর বাঁধন"
+    ],
+    [
+     1249,
+     "আঁধার সুড়ঙ্গ"
+    ],
+    [
+     1322,
+     "ভোরের আলোয় কঙ্কাল"
+    ],
+    [
+     1416,
+     "কনফেশনালের ভয়ঙ্কর রহস্য"
+    ],
+    [
+     1492,
+     "অভিশপ্ত নীল সুতো"
+    ]
+   ]
+  },
+  "hook_style": "voice",
+  "diary": "লোকবিশ্বাস অনুযায়ী, কার্শিয়াংয়ের ডাউহিল এলাকার কুয়াশাচ্ছন্ন পাইন বনে এবং পুরনো ব্রিটিশ আমলের স্কুলগুলিতে নানা রকম অলৌকিক ছায়া ও রহস্যময় পথচারীর দেখা মেলে। স্থানীয় মানুষের মুখে প্রচলিত আছে যে, শীতের রাতে বা নির্জন পাহাড়ে অতীতের কোনো ট্র্যাজেডির স্মৃতি আজও পরিবেশের মধ্যে প্রতিধ্বনিত হয়।",
+  "tagline": "ডাউহিলের পরিত্যক্ত স্কুলে এখনো কে ঘণ্টা বাজায়?",
+  "district": "darjeeling",
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-10-20.mp4"
+ },
+ {
+  "date": "2026-12-10T14:32+00:00",
+  "lang": "bn",
+  "kind": "old_short",
+  "from_video": "nCbXlr5ET1o",
+  "title": "টালিগঞ্জের শেষ মেট্রো ও কার্তিক অমাবস্যার প্রেতযান 🚇 😱 #shorts",
+  "youtube": "SJe6giLpUiE",
+  "facebook": null
  }
 ]
