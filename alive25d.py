@@ -76,6 +76,9 @@ def prepare(L, seed=1, night=True, wind=0.45, length=900.0):
         try:
             from tvtoon import ambient as AM
             out["amb"] = AM.Ambient(seed, 22.0 if night else 16.0, True, None, wind, length)
+            # (owner, 10 Dec 2026: "pakhi ghoreo urche") birds / bats only where the painting has open sky
+            if not AM.open_sky(cv2.cvtColor(bg, cv2.COLOR_BGR2RGB), "", {"place": L.get("place", "")}):
+                out["amb"] = None
         except Exception:
             out["amb"] = None
     except Exception:

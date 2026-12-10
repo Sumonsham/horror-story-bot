@@ -394,3 +394,13 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   render_clips no longer drops ALL clips to simple motion when one long acting clip passes 15 min (stall = no clip
   finished for CLIP_STALL_MIN 40 min; a failed clip is made again alone); cartoon character Short: beats of
   characters not in the Short are dropped (crashed with 'acts').
+- Birds + casting + sound fixes (owner, 10 Dec 2026 evening: "pakhi ghoreo urche ... meyer gola but chele te
+  bolche"): birds / bats / butterflies fly only under OPEN SKY (`tvtoon/ambient.open_sky`: indoor kinds / words =
+  never; the painting's top quarter must be >= 30% sky with >= 12% real blue / night-blue - a white wall or red
+  curtain is not sky; tvtoon scene + horror alive25d, `L["place"]` from the clip meta). CASTING CHECKER
+  (`tvtoon/prep.costume_wrong` + `audit_library`): a woman is never drawn in a man's dhoti-kurta / shirt (Ahalya,
+  Ma Kali read as men with a woman's voice), a youth / god >= 15 never in a small boy's t-shirt + shorts (Lakshmana,
+  Arjuna, Vishnu were); new designs that break it are redrawn; `_base`: a young man / god = dhoti-kurta grown body, a
+  woman = saree unless salwar / modern words. 14 wrong library characters taken out (4 redrawn now, the rest at the
+  next asset run). Freesound: SOUND_BAN on names + tags in both bots ('Hush Rachel Orgasm' had been used in a kids'
+  cartoon); the cartoon's sound must also NAME what was asked.

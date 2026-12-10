@@ -172,6 +172,7 @@ class Scene:
                         self._depth = _DP.surface(_DP.depth(_arr[:, :, :3]))
                 except Exception:
                     self._depth = None
+                self._open_sky = _open_sky(_arr[:, :, :3], loc, spec)   # (10 Dec 2026) birds only under a real sky
                 self._live = None
                 try:                                   # (5 Dec 2026) the painting's leaves sway, its water ripples
                     from tvtoon import livebg as _LB
@@ -208,6 +209,8 @@ class Scene:
             from tvtoon import ambient as _AM
             if not _AM.on() or self.sky:
                 return None
+            if not hasattr(self, "_open_sky"):                 # (10 Dec 2026) a drawn place: indoors = no birds
+                self._open_sky = _open_sky(None, self.spec.get("location"), self.spec)
             hr = self.world.hour(0.0) if self.world is not None else float(self.spec.get("hour", 12.0))
             wat = None
             lv = getattr(self, "_live", None) or {}
@@ -915,7 +918,8 @@ class Scene:
                 except Exception:
                     self._depth = None
             sh = self.shot_at(t)
-            if _amb and (sh or {}).get("type") not in ("close", "ecu", "reaction", "ots"):
+            if _amb and (sh or {}).get("type") not in ("close", "ecu", "reaction", "ots") and \
+                    getattr(self, "_open_sky", True):
                 try:
                     ctx.save()
                     ctx.identity_matrix()
@@ -1587,3 +1591,9 @@ def render(spec, out_path, work_dir=None, log=print, chunk_sec=10.0):
     with open(os.path.splitext(out_path)[0] + "_status.json", "w", encoding="utf-8") as f:
         json.dump(status, f, ensure_ascii=False, indent=1, default=float)
     return status, sc
+
+
+
+def _open_sky(rgb, loc, spec):
+    from tvtoon import ambient as _AM
+    return _AM.open_sky(rgb, loc, spec)

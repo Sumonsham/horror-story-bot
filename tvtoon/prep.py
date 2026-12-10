@@ -271,6 +271,11 @@ DEMON = ("demon", "sorcerer", "wizard", "witch", "monster", "rakshas", "rakshasa
          "evil spirit", "দানব", "রাক্ষস", "জাদুকর", "ডাইনি", "দৈত্য", "दानव", "राक्षस", "जादूगर", "डायन", "दैत्य")
 ROYAL_F = ("princess", "queen", "rani", "rajkumari", "gown", "lehenga", "ghagra", "royal dress", "silk dress", "রাজকন্যা",
            "রানি", "राजकुमारी", "रानी", "लहंगा")
+MODERN_WORDS = ("school", "college", "office", "jeans", "t-shirt", "tshirt", "hoodie", "phone", "uniform", "city girl",
+                "modern", "skirt", "স্কুল", "কলেজ", "জিন্স", "স্কার্ট", "स्कूल", "कॉलेज")
+MYTH_WORDS = ("god", "goddess", "lord ", "deva", "devi", "rishi", "sage", "muni", "avatar", "ramayan", "mahabharat",
+              "krishna", "vishnu", "shiva", "indra", "prince", "king", "warrior", "ঠাকুর", "দেব", "দেবী", "ঋষি", "মুনি",
+              "রামায়ণ", "মহাভারত", "রাজকুমার", "देव", "ऋषि", "रामायण", "महाभारत")
 KURTA_WORDS = ("dhoti", "kurta", "panjabi", "punjabi", "fatua", "lungi", "robe", "ধুতি", "পাঞ্জাবি", "লুঙ্গি", "धोती", "कुर्ता") \
     + SADHU + PRIEST
 
@@ -287,6 +292,16 @@ class AssetBuilder:
     # -------------------------------------------------------------- the brief -> a design
     def _base(self, b, look):
         g, age = b["gender"], self._age(b)
+        modern = any(w in look for w in MODERN_WORDS)
+        myth = any(w in f" {look} {str(b.get('name', '')).lower()} {str(b.get('story', '')).lower()} " for w in MYTH_WORDS)
+        if g == "male" and age == "young" and not modern and not any(
+                w in look for w in SHIRT_WORDS + ("t-shirt", "tshirt", "t shirt", "টি-শার্ট", "टी-शर्ट")):
+            return "bhattacharya"                          # (10 Dec 2026) a young man / prince / god: dhoti-kurta,
+        if g == "male" and age == "adult" and myth and not modern:   # grown body - never a boy in t-shirt + shorts
+            return "bhattacharya"
+        if g == "female" and age in ("young", "adult") and not modern and not any(
+                w in look for w in ("salwar", "kurti", "kameez", "সালোয়ার", "सलवार")):
+            return "parul"                                 # (10 Dec 2026) a woman wears a saree unless told otherwise
         if g == "male":
             if any(w in look for w in KURTA_WORDS + ("robe", "king", "raja", "prince", "emperor") + DEMON):
                 return {"old": "nibaran_dadu", "adult": "bhattacharya", "young": "sayan", "child": "bappa"}[age] \
@@ -546,6 +561,9 @@ class AssetBuilder:
                         s = self._apply_look(s, b, look)
                         CH.SPECS[cid] = s
                     ok, px = self._check(cid)
+                    if ok and b["kind"] != "animal" and costume_wrong(s, b):
+                        self.log(f"  [Casting checker] {b['name']}: {costume_wrong(s, b)} - drawn again")
+                        ok = False
                     dist = self._distance(s, cid) if b["kind"] != "animal" else 99
                     if ok and (best is None or dist > best[0]):
                         best = (dist, copy.deepcopy(s), px)
@@ -592,6 +610,49 @@ class AssetBuilder:
             rows.append(SC.Scene(sp).render_frame(1.0))
         cv2.imwrite(path, np.vstack(rows))
         return path
+
+
+def costume_wrong(spec, brief):
+    """(owner, 10 Dec 2026: "meyer gola but chele te bolche") the CASTING CHECKER: a drawn character must look like
+    who the story says it is - a woman never in a man's dhoti-kurta (she read as a man with a woman's voice), a
+    youth or a god (>= 15) never in a small boy's t-shirt and shorts, a man never in a saree / frock. -> reason or ''"""
+    g = str((brief or {}).get("gender") or spec.get("gender") or "").lower()
+    look = str((brief or {}).get("look") or "").lower()
+    ct = str((spec.get("costume") or {}).get("type") or "")
+    try:
+        age = int(spec.get("age") or 30)
+    except (TypeError, ValueError):
+        age = 30
+    if spec.get("animal") or not ct:
+        return ""
+    if g == "female" and ct in ("kurta_dhoti", "shirt_trousers") and not any(
+            w in look for w in ("salwar", "kurti", "kameez", "shirt", "trousers", "jeans", "uniform", "সালোয়ার")):
+        return f"a woman drawn in a man's {ct}"
+    if g == "male" and ct in ("saree", "frock"):
+        return f"a man drawn in a {ct}"
+    if ct == "tshirt_shorts" and age >= 15 and not any(w in look for w in ("t-shirt", "tshirt", "shorts")):
+        return "a grown youth drawn in a small boy's t-shirt and shorts"
+    return ""
+
+
+def audit_library(log=print):
+    """the casting checker over the saved library: a wrongly dressed character is taken out, so the next asset run
+    draws it again with the right body and clothes (the owner's standing approval covers new tvtoon characters)"""
+    lib = _read_lib()
+    bad = {}
+    for cid, e in list((lib.get("characters") or {}).items()):
+        why = costume_wrong(e.get("spec") or {}, e.get("brief") or {})
+        if why:
+            bad[cid] = why
+            lib["characters"].pop(cid)
+    if bad:
+        with open(LIB_FILE, "w", encoding="utf-8") as f:
+            json.dump(lib, f, ensure_ascii=False, indent=1)
+        for cid in bad:
+            CH.SPECS.pop(cid, None)
+        log(f"  [Casting checker] {len(bad)} character(s) will be drawn again: "
+            + "; ".join(f"{k} ({v})" for k, v in list(bad.items())[:12]))
+    return bad
 
 
 # ===================================================================================================== the night run

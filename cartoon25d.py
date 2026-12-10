@@ -884,6 +884,7 @@ def render_scene(
             if k != cur_k:
                 cur_k, frame_in_shot = k, 0
             L = split_25d_layers(img, W, H, cutout_fn=cutout_fn)
+            L["place"] = " ".join([str(meta.get("place", ""))] + [str(a_) for a_ in (meta.get("actions") or [])])[:600]
             t_norm = min(1.0, max(0.0, (sec - st) / max(en - st, 0.1)))
 
             mouth, emo, shape, speaking, verb, spk_now = 0.0, "", "a", False, "idle", ""

@@ -158,3 +158,41 @@ class Ambient:
             ctx.set_source_rgba(0.1, 0.08, 0.06, 0.9)
             ctx.rectangle(x - 1.2 * k, y - 4 * k, 2.4 * k, 9 * k)
             ctx.fill()
+
+
+INDOOR_KINDS = ("hall", "bedroom", "kitchen", "office", "hospital", "studio", "flat", "shed", "room", "classroom",
+                "shop", "court", "palace", "temple_in", "cave", "hut_in", "store", "library", "school")
+INDOOR_WORDS = ("room", "inside", "indoor", "interior", "hall", "court room", "courtroom", "throne", "chamber",
+                "kitchen", "bedroom", "classroom", "cave", "corridor", "ঘরের ভেতর", "ঘরের ভিতর", "ভিতরে", "ভেতরে", "রান্নাঘর",
+                "দরবার", "রাজসভা", "সভাঘর", "শোবার ঘর", "ক্লাসঘর", "গুহা", "কামরা", "অন্দর", "কক্ষ", "मंदिर के अंदर",
+                "कमरे", "अंदर", "दरबार")
+
+
+def open_sky(rgb, loc, spec):
+    """(owner, 10 Dec 2026: "pakhi ghoreo urche, sob jaigai urche") is there open sky in this painting? Birds, bats
+    and butterflies fly only then. Indoors by the place's kind / words = never; otherwise the painting's top band must
+    really be sky (blue / clouds by day, a dark blue sky at night) - a ceiling, a wall or a roof inside is not."""
+    try:
+        w_ = spec.get("world") or {}
+        kind = str(w_.get("kind") or "").lower()
+        if loc in ("ghar",) or kind in INDOOR_KINDS or any(k_ in kind for k_ in ("room", "hall", "inside")):
+            return False
+        txt = " ".join(str(x) for x in (w_.get("text"), w_.get("place"), spec.get("place"), loc)).lower()
+        if any(wd in txt for wd in INDOOR_WORDS) and not any(o in txt for o in ("courtyard", "উঠোন", "আঙিনা",
+                                                                             "veranda", "বারান্দা", "garden")):
+            return False
+        if rgb is None:                                         # a drawn (not painted) place: its kind decides
+            return loc not in ("ghar", "room") and not str(loc or "").startswith(("room", "interior"))
+        import cv2
+        top = np.ascontiguousarray(rgb[: max(8, int(rgb.shape[0] * 0.25))])
+        hsv = cv2.cvtColor(top, cv2.COLOR_RGB2HSV)
+        h, s_, v = hsv[..., 0].astype(int), hsv[..., 1].astype(int), hsv[..., 2].astype(int)
+        r, b = top[..., 0].astype(int), top[..., 2].astype(int)
+        blue = (h >= 85) & (h <= 130) & (s_ >= 35) & (v >= 110)
+        cloud = (s_ < 35) & (v >= 205)
+        night = (v < 95) & (b > r + 6)
+        dusk = (v >= 190) & (s_ >= 40) & ((h <= 25) | (h >= 140))            # a bright orange / pink evening sky
+        coloured = float((blue | night).mean())                            # a white wall / red curtain is no sky
+        return float((blue | cloud | night | dusk).mean()) >= 0.30 and coloured >= 0.12
+    except Exception:
+        return True
