@@ -59,5 +59,23 @@
    "1": 82,
    "2": 72
   }
+ },
+ "2026-12-11": {
+  "requests": 143,
+  "ok": 138,
+  "errors": {
+   "quota": 2,
+   "safety": 3
+  },
+  "models": {
+   "flux-2-klein-4b": 49,
+   "flux-1-schnell": 1,
+   "agnes": 93
+  },
+  "accounts": {
+   "1": 1,
+   "2": 49,
+   "agnes": 93
+  }
  }
 }

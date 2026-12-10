@@ -117,7 +117,7 @@
  },
  "kanai": {
   "motif": "low cello drone",
-  "stories": 1
+  "stories": 3
  },
  "tirtho": {
   "motif": "single piano note reverb",
@@ -297,6 +297,30 @@
  },
  "julian edwards": {
   "motif": "low tanpura drone",
+  "stories": 1
+ },
+ "subrata": {
+  "motif": "soft eerie music box melody",
+  "stories": 1
+ },
+ "paresh": {
+  "motif": "single piano note reverb",
+  "stories": 1
+ },
+ "bhabesh": {
+  "motif": "dark sitar drone",
+  "stories": 1
+ },
+ "constable paresh ghorai": {
+  "motif": "glass wind chimes",
+  "stories": 1
+ },
+ "aniket banerjee": {
+  "motif": "low tanpura drone",
+  "stories": 1
+ },
+ "dinabandhu sardar": {
+  "motif": "gentle santoor melody",
   "stories": 1
  }
 }
