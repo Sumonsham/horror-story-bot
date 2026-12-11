@@ -425,3 +425,14 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   insightTrafficSourceType) + Facebook video_insights; saved in `assets/episode_metrics.json`; `learn` compares groups
   only with >= 5 episodes each -> max 3 notes in brain.json `growth_notes` (brain.rule adds them to every brief) +
   Bengali lines in the daily report. Impressions / CTR are not in the API - never claimed. GROWTH_REPORT=0 off.
+- Freshness desk (owner, 11 Dec 2026: "golper style sob somoy unique hobe ... kono kichui tei jeno ek rokom na lage
+  ... sob golpoi ek rokom lagche"): `freshness.py`. Found: Kurseong 3x in 2 days, the same constable + boatman in
+  both stories of one day, every story midnight + winter fog / storm (the real December weather was forced into every
+  story), door knock, police outpost, brass object, 'সেই / শেষ / অভিশপ্ত / কুয়াশা' titles, 'আজও ... ভেসে আসে'
+  endings. Now every horror story's brief (after story_variety, part 1, not classic) gets a STRICT block: its own
+  time + weather (14), world (16), opening device (14), ending device (12) - date/slot pick, never one of the last 6;
+  NOT the last 6 stories' towns / names (series + Kuyashapur universe exempt), NOT the elements found in 2+ of the
+  last 8 (ELEMENTS regexes), NOT the repeated title words, no echo ending after a recent one. Reads story DNA +
+  history + the other story written the same night. The real-weather line runs only with FRESHNESS=0 or
+  WEATHER_STORY=1. After writing: the 1st AD's `FR.stale` score >= 3 -> written again once. Story keeps
+  `_fresh_desk`; DNA keeps `_fresh` (rotation memory). FRESHNESS=0 off.

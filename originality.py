@@ -94,6 +94,7 @@ def dna(story, key=""):
         "ghost_kind": _ghost_kind(story),
         "place": _clean(story.get("setting"))[:200],
         "shape": {k: shape.get(k) for k in ("form", "haunting", "ending") if shape.get(k)},
+        "_fresh": {k: v for k, v in (story.get("_fresh_desk") or {}).items() if k != "banned"},
     }
 
 

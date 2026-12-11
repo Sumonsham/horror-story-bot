@@ -3889,6 +3889,8 @@ def write_whole_story(lang, theme, history, fmt, extra_rules, classic=False, end
     story["scenes"] = out_scenes
     if STATE.get("doctor_best"):                      # (for the 1st assistant director's morning check)
         story["_doctor"] = STATE.pop("doctor_best")
+    if STATE.get("fresh_desk"):                       # (11 Dec 2026) the freshness desk's choices + what was banned
+        story["_fresh_desk"] = STATE["fresh_desk"]
     story.setdefault("summary", str(story.get("description") or "")[:600])
     names = {str(c.get("name", "")).lower() for c in story.get("characters") or [] if isinstance(c, dict)}
     for s in story["scenes"]:                         # a speaker the details forgot: the storyteller's voice
@@ -10688,6 +10690,12 @@ def choose_and_write(slot_hour, history):
                         "that belong to it (naturally, never forced).\n")
         log(f"Today: {belief} | {month}" + (f" | {moon}" if moon else ""))
     wx = extras.weather_now(lang) if not MOCK else None
+    try:                                              # (11 Dec 2026) the real December fog went into EVERY story -
+        import freshness as _FR                       # the freshness desk now chooses each story's own weather
+        if _FR.on() and env("WEATHER_STORY") != "1":
+            wx = None
+    except Exception:
+        pass
     if wx and special != "classic":
         extra_rules += f"\nTODAY'S REAL WEATHER: {wx}. Set the story in this weather and let the listener feel it.\n"
         log("Weather:", wx)
@@ -10780,6 +10788,27 @@ def choose_and_write(slot_hour, history):
                 log("  story shape: " + b_[b_.find(":") + 1:][:160])
         except Exception as e:
             log("  story variety skipped:", str(e)[:100])
+        STATE.pop("fresh_desk", None)
+        try:                                         # (owner, 11 Dec 2026: "kono kichui tei jeno ek rokom na lage")
+            import freshness as FR
+            import originality as ORG
+            if FR.on():
+                key_now = SLOT or f"{dt.datetime.now(extras.IST).date().isoformat()}@{slot_hour}"
+                db_ = ORG.load()
+                for k_o, pl_o in sorted(_jload(PLANS_FILE, {}).items())[-4:]:   # the story written this same night
+                    if k_o != key_now and isinstance(pl_o, dict) and pl_o.get("story") and \
+                            not any(x.get("key") == k_o for x in db_):
+                        db_.append(ORG.dna(pl_o["story"], k_o))
+                fb_, ch_ = FR.brief(key_now, db_, history, universe=bool((STATE.get("fresh") or {}).get("universe")),
+                                    series=bool(special) or (part or 0) > 1)
+                if fb_:
+                    extra_rules += fb_
+                    STATE["fresh_desk"] = ch_
+                    log(f"  freshness desk: {ch_['weather'][:50]} | {ch_['world'][:40]} | opens: {ch_['opening']} | "
+                        f"banned {len(ch_['banned']['places'])} places, {len(ch_['banned']['names'])} names, "
+                        f"elements {ch_['banned']['elements']}")
+        except Exception as e:
+            log("  freshness desk skipped:", str(e)[:100])
         try:                                         # (owner, 6 Dec 2026, strict) the craft school's skills
             import craft_school as CS
             cpath_ = os.path.join(ASSETS, "craft_skills.json")
@@ -12686,6 +12715,15 @@ def cartoon_prep_run():
                             f"(closest '{str(orep_.get('closest'))[:50]}')")
                         if orep_["verdict"] == "repeat" and not pl_.get("ad_redone"):
                             weak_.append(key)
+                        else:                            # (11 Dec 2026) the freshness desk's after-check
+                            import freshness as FR
+                            fd_ = st_.get("_fresh_desk") or {}
+                            sc_, why_ = FR.stale(st_, fd_.get("banned"),
+                                                 universe="কুয়াশাপুর" in str(st_.get("title", "")),
+                                                 series=bool(re.search(r"#\s*\d|পর্ব", str(st_.get("title", "")))))
+                            log(f"  freshness {key}: {sc_} {why_}")
+                            if FR.on() and sc_ >= 3 and not pl_.get("ad_redone"):
+                                weak_.append(key)
                     except Exception as e_o:
                         log("  originality check skipped:", str(e_o)[:100])
                 slots_.append({"name": SLOT_BN[h], "story": st_})
