@@ -412,3 +412,10 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   `horror_grade` (deep blacks, cold tint, less colour, vignette round the subject; dark pictures lifted only to 72,
   HORROR_GRADE=0 off); a 'ভূতের গল্প' badge in a free corner (HORROR_BADGE=0 / HORROR_BADGE_TEXT); the quality
   check scores reads_as_horror_at_a_glance (<= 4 -> score <= 5.5 -> a new picture).
+- ULTIMATE MASTER PROMPT (owner, 11 Dec 2026, "eta ager sathe add korun r push korun"): audit in
+  `PRODUCTION_SYSTEM.md` (every module -> its file, honest limits). New: `originality.py` (local story DNA ledger
+  `assets/story_dna.json`: summary / opening / ending / reveal / lines / ghost / names / concept; "repeat" -> the 1st
+  AD writes the story again once; posted self + series people ignored; ORIGINALITY=0 off) and three thumbnail
+  concepts (`thumb_story.CONCEPTS`: A main, B = the second thumbnail's OWN picture when > 20% picture budget is left
+  (THUMB_CONCEPT_B=0 = mirrored), C = prompt in work/thumbnail_concepts.json). Backup branch
+  `backup-before-ultimate-2026-12-11`.

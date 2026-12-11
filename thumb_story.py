@@ -646,3 +646,43 @@ def hook_line(story, title, bot="horror", log=print):
     story["_thumb_hook"] = LAST_HOOK[0] = best
     log(f"  thumbnail hook line: '{best}' ({src})" if best else "  thumbnail hook line: none found")
     return best
+
+
+# ------------------------------------------------------------------------------------------------ 8. three concepts
+# (owner's ULTIMATE MASTER PROMPT, 11 Dec 2026, section 7): three genuinely different creative directions per story -
+# A = the main thumbnail (cinematic supernatural), B = the second thumbnail the thumbnail tester swaps in for a weak
+# video (its OWN picture, no longer the first one mirrored), C = kept as a ready prompt for a later test.
+CONCEPTS = {
+    "A": ("CINEMATIC SUPERNATURAL", "the supernatural subject itself is the hero of the picture: big, close, its face "
+          "clearly visible, atmospheric low-key light, deep shadows, fog, cinematic composition"),
+    "B": ("PSYCHOLOGICAL FEAR", "the HUMAN face is the hero: an extreme close-up of the story's main character frozen "
+          "in fear (wide eyes, held breath), lit by one cold light; ONE unsettling detail from the story is wrong in the "
+          "frame behind them (a pale shape, a hand, eyes in the dark) - the ghost only half seen"),
+    "C": ("MYSTERY AND CURIOSITY", "the story's place at night with ONE mysterious silhouette or a hidden visual clue "
+          "(the story's key object, a door ajar, a light where none should be), strong sense of mystery, nobody's face "
+          "fully shown, deep shadow and mist"),
+}
+
+
+def concept_prompt(base_prompt, key, b=None):
+    """the picture prompt turned towards concept A / B / C (the story facts stay; only the creative direction
+    changes); 1990 letters at most"""
+    name, how = CONCEPTS[key]
+    facts = ""
+    if b:
+        facts = " ".join(x for x in (
+            f"The story's main person: {b.get('others')}." if b.get("others") else "",
+            f"Key object: {b.get('object')}." if b.get("object") else "",
+            f"Place: {b.get('place')}." if b.get("place") else "") if x)
+    head = f"THUMBNAIL CONCEPT {key} - {name}: {how}. {facts} "
+    return (head + str(base_prompt))[:1990]
+
+
+def concepts_note(base_prompt, b, path, log=print):
+    """all three concept prompts saved next to the video (work/thumbnail_concepts.json) for the owner / later tests"""
+    try:
+        out = {k: {"name": v[0], "prompt": concept_prompt(base_prompt, k, b)} for k, v in CONCEPTS.items()}
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(out, f, ensure_ascii=False, indent=1)
+    except Exception as e:
+        log("  thumbnail concepts note skipped:", str(e)[:80])

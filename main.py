@@ -12678,6 +12678,16 @@ def cartoon_prep_run():
                 low_ = float(((st_ or {}).get("_doctor") or {}).get("low") or 10)
                 if st_ and low_ < float(env("AD_REWRITE_BELOW") or 6) and env("AD_REWRITE") != "0" and not pl_.get("ad_redone"):
                     weak_.append(key)
+                elif st_ and env("AD_REWRITE") != "0":   # (11 Dec 2026) the originality desk: a story that repeats
+                    try:                                 # an earlier one (summary / ending / reveal / lines /
+                        import originality as ORG        # concept) is written again ONCE before production
+                        orep_ = ORG.check(st_, key, load_history()) if ORG.on() else {"verdict": "original"}
+                        log(f"  originality {key}: {orep_['verdict']} {orep_.get('reasons') or ''} "
+                            f"(closest '{str(orep_.get('closest'))[:50]}')")
+                        if orep_["verdict"] == "repeat" and not pl_.get("ad_redone"):
+                            weak_.append(key)
+                    except Exception as e_o:
+                        log("  originality check skipped:", str(e_o)[:100])
                 slots_.append({"name": SLOT_BN[h], "story": st_})
             for key in weak_:                         # a story the doctor could not lift to 6: written once more
                 try:
@@ -12695,6 +12705,16 @@ def cartoon_prep_run():
                         save_plan(key, pl_)
                 except Exception as e_w:
                     log("  1st AD rewrite note:", str(e_w)[:120])
+            try:                                     # every final story leaves its DNA for the next checks
+                import originality as ORG
+                for h in (NOON, EVENING):
+                    k_ = f"{day.isoformat()}@{h}"
+                    st2_ = (load_plan(k_) or {}).get("story")
+                    if st2_ and ORG.on():
+                        ORG.record(st2_, k_)
+                push_now([ORG.DNA_FILE], f"story DNA for {day.isoformat()}")
+            except Exception as e_d:
+                log("  story DNA not saved:", str(e_d)[:100])
             ad_lines, miss_ = CRW.first_ad(slots_, ASSETS, "ভূতের গল্প", extras.tts_budget_left(TTS_USAGE), log=log)
             if miss_ and env("ASSETS_WRITE_MISSING") != "0":
                 write_tomorrow(load_history(), day=day)
@@ -16923,8 +16943,24 @@ def main():
             extras.title_poster(thumb_base, tw, os.path.join(WORK, "thumbnail_portrait.jpg"), tkind, small=small,
                                 portrait=True, fallback_font=FONT, design=dsg)
             try:                                     # a SECOND thumbnail (used only if the video gets few views):
-                mir = os.path.join(WORK, "thumb_base_b.jpg")   # the picture mirrored, the title's own words
-                Image.open(thumb_base).convert("RGB").transpose(Image.FLIP_LEFT_RIGHT).save(mir, quality=92)
+                mir = os.path.join(WORK, "thumb_base_b.jpg")   # (11 Dec 2026) its OWN picture - concept B
+                own_b = False
+                try:
+                    import thumb_story as TS
+                    import prodreport as PR
+                    b_bits = story.get("_thumb_bits") or {}
+                    TS.concepts_note(t_prompt, b_bits, os.path.join(WORK, "thumbnail_concepts.json"), log)
+                    room_ = PR.budget() - PR.used_today()
+                    if env("THUMB_CONCEPT_B") != "0" and room_ > PR.budget() * 0.2 and not MOCK:
+                        own_b = make_image(cast, TS.concept_prompt(t_prompt, "B", b_bits), "",
+                                           [n for n in (hero, gname) if n], mir, seed + 104729)
+                        own_b = bool(own_b) and os.path.exists(mir)
+                        log("  second thumbnail: concept B (psychological fear), its own picture" if own_b else
+                            "  second thumbnail: concept B picture failed - the first picture mirrored")
+                except Exception as e_:
+                    log("  concept B skipped:", str(e_)[:100])
+                if not own_b:                            # no picture budget left: the old mirrored picture
+                    Image.open(thumb_base).convert("RGB").transpose(Image.FLIP_LEFT_RIGHT).save(mir, quality=92)
                 tb_title = re.sub(r"\s*\|.*$", "", str(story.get("title_b") or "")).strip() or own
                 tb_title = tb_title if tb_title != tw else own
                 dsg_b = None

@@ -35,3 +35,10 @@ def test_render_with_hook(tmp_path):
 
 def test_clean_hook():
     assert TD.clean_hook('"কে ডাকে?" 👻') == "কে ডাকে?"
+
+
+def test_three_concepts_differ():
+    base = "Wide landscape 16:9 thumbnail picture of the story."
+    ps = {k: TS.concept_prompt(base, k, {"others": "Aniket", "object": "a brass tally", "place": "a river"}) for k in "ABC"}
+    assert len(set(ps.values())) == 3 and all(len(p) <= 1990 for p in ps.values())
+    assert "PSYCHOLOGICAL FEAR" in ps["B"] and "MYSTERY" in ps["C"]
