@@ -265,7 +265,7 @@
  },
  "haripada": {
   "motif": "soft ghostly choir",
-  "stories": 1
+  "stories": 2
  },
  "mandira": {
   "motif": "soft eerie music box melody",
@@ -321,6 +321,30 @@
  },
  "dinabandhu sardar": {
   "motif": "gentle santoor melody",
+  "stories": 1
+ },
+ "tirthankar": {
+  "motif": "low cello drone",
+  "stories": 1
+ },
+ "debotosh": {
+  "motif": "distant temple bell",
+  "stories": 1
+ },
+ "the pulse-counter entity": {
+  "motif": "soft ghostly choir",
+  "stories": 1
+ },
+ "anindo": {
+  "motif": "eerie flute melody",
+  "stories": 1
+ },
+ "samar": {
+  "motif": "gentle santoor melody",
+  "stories": 1
+ },
+ "bikash": {
+  "motif": "slow harmonium chord",
   "stories": 1
  }
 }

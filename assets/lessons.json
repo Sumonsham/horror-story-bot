@@ -1,25 +1,25 @@
 {
  "horror_bn": {
-  "made": "2026-12-09T01:03+00:00",
+  "made": "2026-12-12T01:01+00:00",
   "lessons": [
-   "Prioritize 'first-person' narratives or 'listener letter' formats over third-person radio dramas, as they feel more authentic and personal.",
-   "Tighten the first 60 seconds; data shows a significant drop-off in chapters labeled 'The Call' or 'The Setup' (0:30-1:00 mark).",
-   "Focus on 'real-world' settings like hospitals, railway stations, or local landmarks rather than abstract or classic literary adaptations.",
-   "Keep stories concise; high-performing videos (like the Ninggha coal mine story) suggest that grounded, investigative-style horror keeps retention higher.",
-   "Endings must provide a clear, unsettling resolution or a direct question to the audience to drive engagement, as open-ended stories show lower completion rates."
+   "Reduce the intro length: Most viewers drop off within the first 30-45 seconds, so start the horror element immediately.",
+   "Prioritize Shorts: Short-form content has significantly higher retention (42.7%+) compared to long-form videos.",
+   "Tighten Chapter Openings: The first chapter is the most critical; ensure the hook is established before the 30-second mark.",
+   "Focus on 'Sotti' (True) and 'Tantrik' categories: These themes show higher engagement potential than abstract or classic literary adaptations.",
+   "Maintain consistent pacing: Avoid slow, descriptive build-ups in the first minute; jump straight into the conflict or the 'haunted' incident."
   ],
   "titles": [
-   "Use 'Question-based' hooks that force the viewer to imagine themselves in the situation (e.g., 'Who was standing behind the glass?').",
-   "Include specific, evocative locations in the title (e.g., 'Ranaghat Hospital', 'Begunkodor Station') to build immediate local curiosity.",
-   "Avoid overly poetic or abstract titles; direct, slightly alarming titles with emojis perform significantly better in click-through rates."
+   "Use specific locations: Titles mentioning recognizable places (e.g., Raniganj, Ranaghat) perform better than generic ones.",
+   "Incorporate high-stakes emojis: Titles with 💀, 🩸, or 👻 emojis in the thumbnail/title text show better click-through rates.",
+   "Frame as a question: Titles that pose a direct question to the viewer (e.g., 'What happened at...?' or 'Who is standing there?') drive more curiosity."
   ],
   "requests": [
-   "Viewers want to be asked 'What would you do?' in specific, high-stakes scenarios.",
-   "Interest in stories involving 'haunted technology' like disconnected telephones or old tape recorders.",
-   "Requests for stories set in specific, recognizable local districts or 'haunted' public transport.",
-   "Engagement with moral dilemmas within the story, such as whether a character's revenge was justified.",
-   "Preference for 'investigative' horror where a protagonist explores a place rather than just hearing a story.",
-   "Desire for more 'real-life' mystery cases that feel like they could happen in the viewer's own neighborhood."
+   "Stories involving haunted hospital wards and mysterious sounds in pipes.",
+   "Narratives exploring the moral ambiguity of ghosts (protector vs. evil spirit).",
+   "Encounters in desolate, fog-covered riverbanks or isolated chars.",
+   "Betrayal-themed horror stories set in railway stations.",
+   "Interactive storytelling where the audience is asked how they would react in the protagonist's situation.",
+   "Local folklore-based horror involving specific districts in Bengal."
   ]
  }
 }
