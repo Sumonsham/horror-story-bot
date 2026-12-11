@@ -27,19 +27,20 @@ import re
 from PIL import Image, ImageDraw, ImageFilter, ImageStat
 
 # ------------------------------------------------------------------------------------------------ the choices
-H_STYLES = [
-    "ultra-realistic cinematic horror film still, shallow depth of field, anamorphic lens",
-    "dark hand-painted oil painting, thick brush strokes, old haunted-mansion mural feeling",
-    "graphic-novel ink illustration, heavy black shadows, halftone dots, bold contour lines",
-    "vintage 1970s hand-painted Indian horror film poster, painted brush texture, aged paper grain",
-    "eerie moonlit infrared photograph, silver-white foliage, heavy film grain",
-    "found-footage night-vision camera frame, green phosphor tint, faint VHS scan lines",
-    "atmospheric watercolour with ink bleeds and misty washes",
-    "neon-noir: deep shadows cut by electric cyan and violet light",
-    "woodcut / linocut print look, bold carved lines, limited two-tone colours",
-    "high-end 3D render, volumetric fog, ray-traced moonlight, cinematic depth",
-    "candle-lit chiaroscuro like a Baroque painting, warm golden light against deep black",
-    "layered paper-cut silhouette diorama, backlit, deep layered shadows",
+H_STYLES = [          # (owner, 11 Dec 2026: "horror story seta toh manush bujhtei parche na") - every style is a
+    # DARK, low-key horror look; variety stays in camera / colour / letters, never at the cost of the genre
+    "ultra-realistic cinematic horror film still, low-key lighting, shallow depth of field, anamorphic lens",
+    "dark hand-painted horror film poster, deep black shadows, oil paint texture, single cold light",
+    "photoreal night scene, harsh torch beam in total darkness, heavy film grain",
+    "vintage 1970s Indian horror film poster, painted, deep black background, sickly pale light on faces",
+    "eerie moonlit night photograph, silver light, deep black shadows, heavy grain",
+    "found-footage night-vision camera frame, green phosphor glow, VHS noise, total darkness around",
+    "dark high-end 3D render, volumetric fog, ray-traced moonlight, black shadows",
+    "candle-lit chiaroscuro, one small flame against crushing black darkness",
+    "cold blue cinematic horror still, mist, deep shadow, high contrast",
+    "dark digital matte painting, gothic Bengal night, fog banks, cold rim light",
+    "realistic horror movie key art, backlit silhouette, smoke, deep black",
+    "grainy black-and-white horror photograph with one cold blue tint, deep shadows",
 ]
 C_STYLES = [
     "glossy 3D animated feature-film look, soft global illumination",
@@ -55,18 +56,18 @@ C_STYLES = [
     "gouache poster art, matte colours, crisp edges",
     "cel-shaded animation look, crisp shadows, bright highlights",
 ]
-H_CAMERAS = [
-    "an extreme close-up of the ghost's eyes and face filling the frame",
-    "a low angle looking up at the ghost towering above",
-    "over the shoulder of a frightened person, the ghost facing them",
-    "a wide shot: the ghost's silhouette standing in a doorway, light behind it",
-    "a dutch-tilted medium shot, the ghost leaning into the frame",
-    "a top-down view from the ceiling, the ghost looking up at the camera",
-    "the ghost seen as a reflection in a mirror or dark water",
-    "seen through a window from outside: a face pressed behind the glass",
-    "the ghost standing right behind an unaware person",
-    "a pale hand reaching out of the darkness towards the viewer, the ghost's face behind it",
-    "a medium close-up, the ghost lit from below by a lantern",
+H_CAMERAS = [         # the GHOST is always big and its face readable (owner, 11 Dec 2026)
+    "an extreme close-up of the ghost's face filling half the frame, eyes on the viewer",
+    "a low angle looking up at the ghost towering above, its face lit from below",
+    "over the shoulder of a frightened person, the ghost's face big and close behind them",
+    "the ghost's pale face emerging from total darkness right next to a terrified person's face",
+    "a dutch-tilted medium close-up, the ghost leaning into the frame towards the viewer",
+    "the ghost's face in a mirror / window right behind a frightened person",
+    "the ghost standing right behind an unaware person, its face much bigger and closer",
+    "a pale hand reaching towards the viewer, the ghost's face big behind it",
+    "a medium close-up, the ghost lit from below by a lantern, a frightened face at the frame edge",
+    "split frame: a terrified human face on one side, the ghost's face on the other",
+    "the ghost's face pressed against the glass, a frightened person inside in the foreground",
 ]
 C_CAMERAS = [
     "a big expressive close-up of the main character's face",
@@ -82,20 +83,20 @@ C_CAMERAS = [
     "a cosy medium shot with warm eye contact to the viewer",
 ]
 # name, words for the picture, light colour, main colour, dark colour (the title), - none of them red
-H_PALETTES = [
-    ("moonlight", "silver-white moonlight, ice blue and deep navy", (240, 248, 255), (150, 205, 255), (8, 18, 40)),
-    ("toxic", "acid green glow against pitch black", (225, 255, 190), (120, 235, 60), (5, 20, 5)),
-    ("candle gold", "candle gold and amber light against black", (255, 240, 180), (245, 185, 40), (30, 18, 0)),
-    ("violet-cyan", "violet shadows with electric cyan highlights", (220, 250, 255), (150, 110, 255), (20, 5, 45)),
-    ("teal-amber", "teal shadows and warm amber highlights", (255, 225, 160), (40, 200, 190), (0, 30, 35)),
-    ("bone-indigo", "bone white and deep indigo", (250, 245, 230), (210, 200, 175), (20, 15, 60)),
-    ("emerald", "emerald green and pale gold", (250, 240, 180), (40, 190, 120), (0, 35, 20)),
-    ("frost", "frosty white and pale cyan mist", (255, 255, 255), (170, 235, 245), (10, 30, 40)),
-    ("sulfur", "sulfur yellow light and charcoal grey", (255, 250, 170), (235, 215, 40), (25, 25, 25)),
-    ("ultraviolet", "ultraviolet purple and electric blue", (235, 225, 255), (120, 80, 255), (10, 5, 40)),
-    ("sepia-cyan", "old sepia tones with a cold cyan glow", (240, 255, 255), (90, 215, 230), (40, 25, 10)),
-    ("orange-teal", "burnt orange and deep teal", (255, 225, 170), (245, 150, 40), (0, 40, 45)),
-    ("lime-purple", "lime green and dark purple", (240, 255, 200), (170, 240, 60), (35, 0, 45)),
+H_PALETTES = [        # dark horror sets only - no sunny yellow / bright green pictures, never red
+    ("moonlight", "silver-white moonlight, ice blue and deep navy darkness", (240, 248, 255), (150, 205, 255), (8, 18, 40)),
+    ("toxic", "sickly green glow in pitch black", (225, 255, 190), (120, 235, 60), (5, 20, 5)),
+    ("candle", "one small candle flame of amber light against total black", (255, 240, 180), (245, 185, 40), (30, 18, 0)),
+    ("violet-cyan", "deep violet shadows with cold cyan highlights", (220, 250, 255), (150, 110, 255), (20, 5, 45)),
+    ("teal", "dark teal shadows, a cold pale light on faces", (225, 255, 250), (40, 200, 190), (0, 30, 35)),
+    ("bone-indigo", "bone white faces in deep indigo darkness", (250, 245, 230), (210, 200, 175), (20, 15, 60)),
+    ("grave green", "dark graveyard green and pale grey mist", (235, 250, 225), (110, 200, 120), (0, 30, 15)),
+    ("frost", "frosty white mist and pale cyan in black", (255, 255, 255), (170, 235, 245), (10, 30, 40)),
+    ("ash", "ash grey, charcoal black and one cold white light", (245, 245, 245), (190, 200, 210), (18, 18, 22)),
+    ("ultraviolet", "ultraviolet purple glow in blackness", (235, 225, 255), (120, 80, 255), (10, 5, 40)),
+    ("sepia-cyan", "old sepia darkness with a cold cyan glow", (240, 255, 255), (90, 215, 230), (40, 25, 10)),
+    ("deep sea", "drowned deep-blue darkness, cold aqua light", (225, 245, 255), (60, 170, 230), (0, 15, 35)),
+    ("lantern", "a weak yellow lantern pool in blue-black night", (255, 245, 200), (240, 200, 90), (5, 10, 30)),
 ]
 C_PALETTES = [
     ("sunny", "sunshine yellow and sky blue", (255, 250, 200), (255, 210, 30), (20, 60, 140)),
@@ -293,6 +294,7 @@ def image_prompt(d, bits, tall=False):
     parts = [
         f"{'Tall portrait 9:16' if tall else 'Wide landscape 16:9'} thumbnail picture. Art style: {d['style']}"
         + (f" - {TS.HORROR_STYLE if horror else TS.CARTOON_STYLE}." if TS and story_aware else "."),
+        (TS.HORROR_GENRE if horror and TS and os.environ.get("HORROR_GENRE") != "0" else ""),   # never cut off
         f"Shot: {d['camera']}.",
         f"{'The supernatural subject' if horror else 'Main subject'}: {subj}.",
         f"The ONE scene from the story: {cut(bits.get('moment'), 300)}." if bits.get("moment") else "",
@@ -359,6 +361,59 @@ def _place_clause(t):
 
 # ------------------------------------------------------------------------------------------------ the picture
 EMOJI = re.compile("[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F\u200d]+")
+
+
+def horror_grade(img, sx=0.5):
+    """the horror look a viewer reads in one glance: deep blacks, a cold tint, a bit less colour, strong contrast and a
+    heavy vignette that leaves the subject (the ghost's face) in the light"""
+    import numpy as np
+    a = np.asarray(img.convert("RGB")).astype(np.float32) / 255.0
+    h, w = a.shape[:2]
+    lum = a.mean(axis=2, keepdims=True)
+    a = lum + (a - lum) * 0.82                                  # less colour
+    a = np.clip((a - 0.5) * 1.28 + 0.47, 0, 1)                  # contrast, blacks pushed down
+    a = a * np.array([0.93, 0.98, 1.06], np.float32)            # cold
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    r = np.sqrt(((xx / w - sx) / 0.62) ** 2 + ((yy / h - 0.42) / 0.75) ** 2)
+    vig = np.clip(1.08 - 0.62 * r ** 1.6, 0.30, 1.08)[..., None]
+    a = np.clip(a * vig, 0, 1)
+    return Image.fromarray((a * 255).astype(np.uint8))
+
+
+def genre_badge(img, title_box, tall=False, text="ভূতের গল্প", font_path=None):
+    """a small 'ভূতের গল্প' badge in the free top corner: anyone scrolling knows at once it is a horror story
+    (HORROR_BADGE=0 off; HORROR_BADGE_TEXT = other words)"""
+    W, H = img.size
+    sz = 76 if tall else 48
+    try:
+        from PIL import ImageFont
+        f = ImageFont.truetype(font_path, sz, layout_engine=ImageFont.Layout.RAQM) if font_path else None
+    except Exception:
+        f = None
+    if f is None:
+        return img
+    d = ImageDraw.Draw(img)
+    tw = d.textlength(text, font=f)
+    bb = f.getbbox(text)
+    pw, ph = int(tw + sz * 1.1), int((bb[3] - bb[1]) + sz * 0.75)
+    m = int(sz * 0.6)
+    bx, by, bw, bh = title_box
+    hit = lambda x_, y_: not (x_ + pw < bx - 10 or x_ > bx + bw + 10 or y_ + ph < by - 10 or y_ > by + bh + 10)
+    spots = [(m, m), (W - m - pw, m), (m, H - m - ph), (W - m - pw, H - m - ph)]
+    free = [p_ for p_ in spots if not hit(*p_)]
+    if not free:
+        return img                                           # never on top of the title
+    x, y = free[0]
+    glow = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    gd = ImageDraw.Draw(glow)
+    gd.rounded_rectangle([x - 4, y - 4, x + pw + 4, y + ph + 4], radius=ph // 2 + 4, fill=(170, 235, 245, 150))
+    glow = glow.filter(ImageFilter.GaussianBlur(8))
+    img = Image.alpha_composite(img.convert("RGBA"), glow)
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle([x, y, x + pw, y + ph], radius=ph // 2, fill=(6, 8, 12, 235), outline=(200, 240, 248, 255),
+                        width=max(2, sz // 14))
+    d.text((x + (pw - tw) / 2, y + (ph - (bb[3] - bb[1])) / 2 - bb[1]), text, font=f, fill=(245, 245, 240))
+    return img.convert("RGB")
 
 
 def clean_hook(t):
@@ -488,11 +543,16 @@ def render(base_img, title, out, d, small="", tall=False, fallback_font=None, ho
     img = _cover(src, W, H, SUBJECT_X.get(d["subject"], 0.5) if tall else 0.5)
     img = de_red(img, d["main"])                               # no red, ever
     lum = ImageStat.Stat(img.convert("L")).mean[0]
-    if lum < 95:                                               # dark pictures fail on a phone: lift them
-        g = max(0.55, min(1.0, math.log(105 / 255) / math.log(max(lum, 8) / 255)))
+    hgrade = d["bot"] == "horror" and os.environ.get("HORROR_GRADE") != "0"
+    target = 72 if hgrade else 105                             # horror stays LOW-KEY (owner, 11 Dec 2026)
+    if lum < target - 10:                                      # too dark fails on a phone: lift a little
+        g = max(0.55, min(1.0, math.log(target / 255) / math.log(max(lum, 8) / 255)))
         img = img.point(lambda v: int(255 * ((v / 255) ** g)))
-    img = ImageEnhance.Contrast(img).enhance(1.15)
-    img = ImageEnhance.Color(img).enhance(1.15)
+    if hgrade:
+        img = horror_grade(img, SUBJECT_X.get(d["subject"], 0.5) if not tall else 0.5)
+    else:
+        img = ImageEnhance.Contrast(img).enhance(1.15)
+        img = ImageEnhance.Color(img).enhance(1.15)
     img = ImageEnhance.Sharpness(img).enhance(1.35)
     img = _frame(img, d)
     horror = d["bot"] == "horror"
@@ -713,5 +773,10 @@ def render(base_img, title, out, d, small="", tall=False, fallback_font=None, ho
         dd = ImageDraw.Draw(img)
         dd.rounded_rectangle([x - pad, yy, x + tw + pad, yy + (sb[3] - sb[1]) + 2 * pad], radius=pad, fill=main)
         dd.text((x, yy + pad - sb[1]), st, font=sf, fill=dark)
+    if horror and os.environ.get("HORROR_BADGE") != "0":      # (owner, 11 Dec 2026) the genre in one glance
+        try:
+            img = genre_badge(img, shade_box, tall, os.environ.get("HORROR_BADGE_TEXT") or "ভূতের গল্প", fpath)
+        except Exception:
+            pass
     img.save(out, quality=95)
     return out

@@ -46,8 +46,8 @@ WEIGHTS = {
                 "title_fit": 0.05},
 }
 QC_POINTS = {
-    "horror": ["story_accuracy", "subject_clarity", "fear_suspense", "curiosity", "title_readability",
-               "mobile_readability", "composition", "originality", "blood_free", "professional_quality"],
+    "horror": ["story_accuracy", "subject_clarity", "fear_suspense", "reads_as_horror_at_a_glance", "curiosity",
+               "title_readability", "mobile_readability", "composition", "blood_free", "professional_quality"],
     "cartoon": ["story_relevance", "character_appeal", "curiosity", "emotion", "title_readability", "colour_harmony",
                 "composition", "originality", "mobile_visibility", "professional_quality"],
 }
@@ -64,8 +64,15 @@ NEG = {
 CARTOON_STYLE = ("original 2D vector Bengali TV-cartoon frame: clean bold consistent outlines, smooth flat colours with "
                  "ONE soft cel-shading layer, expressive cartoon faces with large appealing eyes, natural body "
                  "proportions, clear silhouettes, detailed but uncluttered background, bright balanced light")
-HORROR_STYLE = ("premium Bengali supernatural horror film poster, cinematic illustration, dramatic light, deep "
-                "shadows, atmospheric fog, strong depth, rich but controlled colour grading")
+HORROR_STYLE = ("premium Bengali supernatural horror film poster, cinematic, LOW-KEY lighting, deep black shadows, "
+                "atmospheric fog, strong depth, cold controlled colour grading")
+# (owner, 11 Dec 2026: "horror story seta toh manush bujhtei parche na ... dekhei manush click kore") - the genre
+# must be read in ONE glance on a phone, before any word is read
+HORROR_GENRE = ("MUST READ AS HORROR IN ONE GLANCE: the ghost as the story tells it is BIG (a third of the frame) and "
+                "close, its FACE clearly visible and unmistakably supernatural (deathly pale skin, dark hollow eyes "
+                "with a faint cold glow, unnatural stillness), staring at the viewer; a terrified human "
+                "face close by; low-key light, most of the frame deep black shadow, one cold light on the faces, mist, "
+                "high contrast. No daylight, no cheerful colours, no comic style, no small distant ghost.")
 
 # gore -> atmosphere (the master prompt's replacement strategies; the owner's NO-RED rule kept)
 GORE = [
@@ -435,7 +442,9 @@ def check(img_path, title, bp, bot, log=print, tall=False):
         title=str(title).replace('"', "'"), subject=bp.get("subject", ""), scene=(bp.get("scene") or {}).get("what", ""),
         place=bp.get("place", ""), mystery=bp.get("mystery", ""), points=", ".join(pts),
         rules=("Any visible blood, gore, wound, dead body or mutilation: blood_free = 1 and gore = true. A generic ghost "
-               "picture that does not show THIS story: story_accuracy <= 4." if horror else
+               "picture that does not show THIS story: story_accuracy <= 4. No clearly visible big ghost face, a bright / "
+               "cheerful / comic look, or a picture a stranger would not instantly call HORROR: "
+               "reads_as_horror_at_a_glance <= 4." if horror else
                "Photorealistic or 3D / Pixar-looking art: wrong_style = true and professional_quality <= 3. A man with "
                "feminine features, a woman with a moustache or a child drawn as an adult: character_appeal <= 3."),
         hook_note=(f'\nABOVE the title a smaller hook line is written on purpose: "{LAST_HOOK[0]}" - judge its letters '
@@ -458,6 +467,10 @@ def check(img_path, title, bp, bot, log=print, tall=False):
     if js.get("gore") or (horror and sc.get("blood_free", 10) <= 3):
         rep["problems"].insert(0, "gore / blood visible")
         rep["score"] = min(rep["score"], 3.0)
+    if horror and sc.get("reads_as_horror_at_a_glance", 10) <= 4:      # (owner, 11 Dec 2026) -> a new picture
+        rep["problems"].insert(0, "does not read as horror at a glance (no big ghost face / too bright)")
+        rep["score"] = min(rep["score"], 5.5)
+        rep["fix"] = rep["fix"] or "make the ghost's pale face big and close in deep darkness, one cold light"
     if js.get("wrong_style"):
         rep["problems"].insert(0, "not the 2D cartoon style")
         rep["score"] = min(rep["score"], 4.0)

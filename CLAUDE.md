@@ -404,3 +404,11 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   woman = saree unless salwar / modern words. 14 wrong library characters taken out (4 redrawn now, the rest at the
   next asset run). Freesound: SOUND_BAN on names + tags in both bots ('Hush Rachel Orgasm' had been used in a kids'
   cartoon); the cartoon's sound must also NAME what was asked.
+- Horror thumbnails that read as HORROR (owner, 11 Dec 2026: "horror story seta toh manush bujhtei parche na ...
+  dekhei manush click kore"): thumb_director H_STYLES / H_CAMERAS / H_PALETTES are now all dark, ghost-dominant
+  (no sunny yellow / comic / watercolour looks; the ghost's face big in every camera); `thumb_story.HORROR_GENRE`
+  goes right after the style in every horror picture prompt (never cut by the 1990 limit): the ghost big and close,
+  its face clearly supernatural, a terrified face near, low-key light, one cold light, mist (HORROR_GENRE=0 off);
+  `horror_grade` (deep blacks, cold tint, less colour, vignette round the subject; dark pictures lifted only to 72,
+  HORROR_GRADE=0 off); a 'ভূতের গল্প' badge in a free corner (HORROR_BADGE=0 / HORROR_BADGE_TEXT); the quality
+  check scores reads_as_horror_at_a_glance (<= 4 -> score <= 5.5 -> a new picture).

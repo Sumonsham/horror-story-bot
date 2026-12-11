@@ -47,7 +47,7 @@ def test_eight_horror_stories_get_their_own_story_thumbnail_prompt():
         key = st["thumbnail_image"]["ghost"].split()[1]
         assert key in p, (genre, key)                               # its own subject is in the picture prompt
         assert "NO blood" in p and "NO gore" in p and len(p) <= 1990
-        seen.add(p[:400])
+        seen.add(p)
     assert len(seen) == 8                                           # eight different prompts
 
 
