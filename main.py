@@ -14763,6 +14763,7 @@ def daily_monitor(history):
             yh_ = extras.yt_token() if env("YT_REFRESH_TOKEN") else None
             for got_ in (
                     _AP.retention_lessons(history, ASSETS, yh_, "Bengali horror story", key_, mods_, log=log),
+_GR_daily(history, yh_),
                     _AP.second_chance(history, ASSETS, yh_, env("FB_PAGE_TOKEN") or None, "Bengali horror story",
                                       "Bengali", key_, mods_, log=log),
                     _AP.find_gaps(ASSETS, ["bhuter golpo", "ভূতের গল্প"], "bn", yh_, key_, mods_, log=log)):
@@ -18807,6 +18808,17 @@ try:                                                 # owner 30 Nov 2026: the po
 except Exception as _e:
     print("autopilot not loaded:", _e)
 
+
+def _GR_daily(history, yh_):
+    """(11 Dec 2026) the growth desk: episode reports from the platforms' own numbers + cautious lessons"""
+    try:
+        import growth_report as GR
+        return GR.daily(history, ASSETS, yh_, env("FB_PAGE_TOKEN") or None, log=log)
+    except Exception as e:
+        log("  growth desk skipped:", str(e)[:100])
+        return None
+
+
 if __name__ == "__main__":
     import atexit
     import traceback as _tb
@@ -18829,3 +18841,4 @@ if __name__ == "__main__":
             pass
         raise
     day_report()
+

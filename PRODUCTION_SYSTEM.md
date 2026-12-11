@@ -22,7 +22,7 @@ used: Gemini (story, voices, checks; daily limits), Cloudflare Workers AI (pictu
 | Title & metadata | `honest_meta`, policy officer (`autopilot.py`), `monetize_gate.check_words`, chapters, hashtags | working |
 | Video quality control | `episode_ledger.py` QC gate (decode, black, frozen, frame rate, sound drop-outs), `tvtoon/inspect_ai.py`, `picture_inspector`, `monetize_gate.py` | working |
 | Publishing | `post_to_youtube` / `post_to_facebook` (`main.py`, `extras.py`), scheduled publishAt, Reels, Story, duplicate guard (`slot_done`, `reel_ledger.json`) | working |
-| Analytics | `brain.py` (best / weakest videos, retention `drop_lessons`), line timelines + YouTube retention (`autopilot.py`), thumbnail tester (CTR 48 h), second chance titles, weekly / monthly reports | partial: traffic-source split not collected yet |
+| Analytics | `brain.py` (best / weakest videos, retention `drop_lessons`), line timelines + YouTube retention (`autopilot.py`), thumbnail tester (CTR 48 h), second chance titles, weekly / monthly reports + `growth_report.py` **(new)**: per-episode reports from the platforms' own numbers (views, watch minutes, average %, subscribers, opening at 25 %, biggest drop, TRAFFIC SOURCES; Facebook views / average watch), `assets/episode_metrics.json`, cautious lessons only with >= 5 episodes a group -> `brain.json` growth_notes -> the next brief | working (new); impressions / CTR are not in the YouTube Analytics API, so never claimed |
 | Next-episode optimisation | `brain.rule()` and craft skills in every brief, `credit_from_history`, directors' meeting rules | working |
 | Content calendar | cron-job.org dispatch (02:00 write, 10:00 / 16:00 video runs IST), night assets, 1st AD, self-heal (`autopilot.heal_plan`) | working |
 
@@ -35,6 +35,8 @@ used: Gemini (story, voices, checks; daily limits), Cloudflare Workers AI (pictu
   mirrored; `THUMB_CONCEPT_B=0` = always mirrored); C mystery = a ready prompt in `work/thumbnail_concepts.json`.
 * Horror genre look (dark styles, ghost-dominant cameras, `HORROR_GENRE` prompt rule, `horror_grade`, 'ভূতের গল্প'
   badge, QC point reads_as_horror_at_a_glance).
+
+* `growth_report.py` - the growth desk (both repos): daily episode reports + lessons; `GROWTH_REPORT=0` off.
 
 ## Honest limits
 * Blender / EEVEE is not used: the GitHub CPU runners and the 6-hour job limit make a Blender render of a 15-25 min

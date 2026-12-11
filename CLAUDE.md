@@ -419,3 +419,9 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   concepts (`thumb_story.CONCEPTS`: A main, B = the second thumbnail's OWN picture when > 20% picture budget is left
   (THUMB_CONCEPT_B=0 = mirrored), C = prompt in work/thumbnail_concepts.json). Backup branch
   `backup-before-ultimate-2026-12-11`.
+- Growth desk (owner, 11 Dec 2026 "Sob kore din"): `growth_report.py` (same file in both repos) in the daily monitor
+  next to retention_lessons: videos 3-14 days old get ONE episode report from YouTube Analytics (views, watch
+  minutes, avg duration / %, subscribers, % still watching at 25 %, biggest drop, traffic sources by
+  insightTrafficSourceType) + Facebook video_insights; saved in `assets/episode_metrics.json`; `learn` compares groups
+  only with >= 5 episodes each -> max 3 notes in brain.json `growth_notes` (brain.rule adds them to every brief) +
+  Bengali lines in the daily report. Impressions / CTR are not in the API - never claimed. GROWTH_REPORT=0 off.

@@ -364,6 +364,9 @@ def rule(assets_dir, today_topics=()):
     if mem.get("drop_lessons"):                   # (autopilot: where viewers leave, line by line)
         out.append("Where OUR viewers leave (YouTube's retention laid over our own lines) - avoid this: "
                    + " ".join(f"- {r}" for r in mem["drop_lessons"]))
+    if mem.get("growth_notes"):                   # (11 Dec 2026, growth_report: the platforms' own numbers, >= 5 a group)
+        out.append("What OUR numbers show (patterns from enough episodes, not rules): "
+                   + " ".join(f"- {r}" for r in mem["growth_notes"]))
     gaps = [g for g in mem.get("gaps") or [] if g.get("offered", 0) < 2]
     if gaps:
         g = gaps[0]
