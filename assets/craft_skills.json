@@ -52,9 +52,9 @@
    "source_title": "In mediās rēs",
    "url": "https://en.wikipedia.org/wiki/In_medias_res",
    "day": "2026-12-10",
-   "used": 4,
+   "used": 5,
    "score": -0.8,
-   "last_used": "2026-12-11@20"
+   "last_used": "2026-12-12@14"
   },
   {
    "id": "0b79f1bab9",
@@ -94,8 +94,9 @@
    "source_title": "Kishōtenketsu",
    "url": "https://en.wikipedia.org/wiki/Kishōtenketsu",
    "day": "2026-12-12",
-   "used": 0,
-   "score": 0.0
+   "used": 1,
+   "score": 0.0,
+   "last_used": "2026-12-12@14"
   },
   {
    "id": "0d0cb60b8a",
@@ -107,8 +108,9 @@
    "source_title": "Kishōtenketsu",
    "url": "https://en.wikipedia.org/wiki/Kishōtenketsu",
    "day": "2026-12-12",
-   "used": 0,
-   "score": 0.0
+   "used": 1,
+   "score": 0.0,
+   "last_used": "2026-12-12@14"
   },
   {
    "id": "9427d34e15",
@@ -120,8 +122,9 @@
    "source_title": "Kishōtenketsu",
    "url": "https://en.wikipedia.org/wiki/Kishōtenketsu",
    "day": "2026-12-12",
-   "used": 0,
-   "score": 0.0
+   "used": 1,
+   "score": 0.0,
+   "last_used": "2026-12-12@14"
   }
  ],
  "days": {
@@ -192,6 +195,12 @@
    "0b79f1bab9",
    "a173d5ff26",
    "149ef2eab1"
+  ],
+  "2026-12-12@14": [
+   "375453fbb6",
+   "a173d5ff26",
+   "0d0cb60b8a",
+   "9427d34e15"
   ]
  },
  "credited": [
