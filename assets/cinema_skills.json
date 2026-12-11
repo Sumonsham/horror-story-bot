@@ -24,9 +24,9 @@
    "source_title": "Japanese horror",
    "url": "https://en.wikipedia.org/wiki/Japanese_horror",
    "day": "2026-12-08",
-   "used": 8,
+   "used": 9,
    "score": 0.0,
-   "last_used": "2026-12-11@20"
+   "last_used": "2026-12-12@14"
   },
   {
    "id": "e89e4c9abf",
@@ -83,6 +83,34 @@
    "used": 2,
    "score": 0.0,
    "last_used": "2026-12-11@20"
+  },
+  {
+   "id": "f006fc1b24",
+   "kind": "composition",
+   "name": "Backlit Profile Contour Framing",
+   "how": "Position the camera at a strict ninety-degree profile angle relative to the subject while placing a powerful light source directly behind them. Extinguish all frontal ambient light so the facial features disappear, leaving only the distinct structural outline of the brow, nose, and jawline against the illuminated background.",
+   "check": "The subject shows zero interior facial detail and is recognized solely by a crisp black profile outline set against a bright backdrop.",
+   "source": "wikipedia",
+   "source_title": "Silhouette",
+   "url": "https://en.wikipedia.org/wiki/Silhouette",
+   "day": "2026-12-12",
+   "used": 1,
+   "score": 0.0,
+   "last_used": "2026-12-12@14"
+  },
+  {
+   "id": "71c63768cd",
+   "kind": "lighting",
+   "name": "Portal Backlight Figure Flattening",
+   "how": "Place a subject within an illuminated architectural frame like a doorway or window and expose the camera exclusively for the intense rear light source. Ensure zero fill light reaches the camera-facing side of the subject, collapsing all internal surface texture into a solid black geometric shape.",
+   "check": "The subject appears as a featureless, flat black mass positioned inside a brightly lit frame with no visible clothing or skin detail.",
+   "source": "wikipedia",
+   "source_title": "Silhouette",
+   "url": "https://en.wikipedia.org/wiki/Silhouette",
+   "day": "2026-12-12",
+   "used": 1,
+   "score": 0.0,
+   "last_used": "2026-12-12@14"
   }
  ],
  "days": {
@@ -109,6 +137,12 @@
   "2026-12-11": {
    "sources": [],
    "new": 0
+  },
+  "2026-12-12": {
+   "sources": [
+    "wikipedia"
+   ],
+   "new": 2
   }
  },
  "uses": {
@@ -151,12 +185,19 @@
    "a2824ba43c",
    "3990e88fef",
    "1c61710c85"
+  ],
+  "2026-12-12@14": [
+   "71c63768cd",
+   "f006fc1b24",
+   "1c61710c85"
   ]
  },
  "studied": [
   "wiki:J-horror",
   "writer:Pixar's colour scripts",
   "writer:Studio Ghibli (Hayao Miyazaki)",
-  "wiki:Rule of thirds"
+  "wiki:Rule of thirds",
+  "wiki:Silhouette",
+  "writer:Roger Deakins"
  ]
 }
