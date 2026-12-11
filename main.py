@@ -10047,15 +10047,24 @@ def true_web_story(history, lang):
                   "\"10-16 sentences in English, in time order: exactly what the sources say - the place's history, what "
                   "happened, what people report, the local belief (no real private person's name)\"} - or "
                   "{\"found\": false} if nothing reliable exists.")
-        for model in gemini_models(key)[:3]:
-            if model in TEXT_DAY_OUT:
+        # (11 Dec 2026: every night for a week all three models answered 429 on the FIRST key - Google Search
+        #  grounding has its own small free quota. Now every key is tried, each model once; the 429 reason is logged)
+        for key_, model in [(k_, m_) for k_ in _gem_text_keys() for m_ in gemini_models(k_)[:3]] or [(key, None)]:
+            if model is None or model in TEXT_DAY_OUT or (key_, model) in SEARCH_OUT:
                 continue
             try:
-                r = requests.post(f"{GEMINI_BASE}/models/{model}:generateContent", headers={"x-goog-api-key": key},
+                r = requests.post(f"{GEMINI_BASE}/models/{model}:generateContent", headers={"x-goog-api-key": key_},
                                   json={"contents": [{"parts": [{"text": prompt}]}], "tools": [{"google_search": {}}],
                                         "generationConfig": {"temperature": 0.3}}, timeout=180)
                 if not r.ok:
-                    log(f"  true-story search: {model} {r.status_code}")
+                    why_ = ""
+                    try:
+                        why_ = str((r.json().get("error") or {}).get("message", ""))[:140]
+                    except Exception:
+                        pass
+                    log(f"  true-story search: {model} (key {_gem_text_keys().index(key_) + 1}) {r.status_code} {why_}")
+                    if r.status_code == 429:
+                        SEARCH_OUT.add((key_, model))
                     continue
                 cand = r.json()["candidates"][0]
                 txt = "".join(p_.get("text", "") for p_ in cand["content"]["parts"])
@@ -10083,8 +10092,33 @@ def true_web_story(history, lang):
                 log(f"  TRUE STORY from the web: {ans.get('title_en')} - {ans.get('place')} ({len(srcs)} source(s))")
                 return ans
             break                                     # (this district: nothing reliable - the next one)
+        if len(SEARCH_OUT) >= 3 * max(1, len(_gem_text_keys())):
+            break                                     # (Search is out on every key today: our own research below)
+    try:                                              # (11 Dec 2026) OUR OWN RESEARCH, no Search quota needed:
+        import web_research as WR                     # Wikipedia + news pages fetched by the bot, Gemini only reads
+        for d in order[:4]:                           # the fetched text (a normal request)
+            dn = DISTRICT[d][2] if len(DISTRICT[d]) > 2 else d
+            avoid = [u.get("title_en", "") for u in used if u.get("d") == d][-12:]
+            ans = WR.reported_account(dn, avoid, lambda p_: _gem_call(p_, json_mode=True, temp=0.3, rounds=1),
+                                      log=log)
+            if ans:
+                ans.update(district=d)
+                used.append({"d": d, "title_en": ans.get("title_en", ""), "place": ans.get("place", ""),
+                             "date": dt.datetime.now(extras.IST).date().isoformat(), "sources": ans["sources"][:5],
+                             "how": "own research"})
+                data["used"] = used[-300:]
+                _jsave(TRUE_WEB_FILE, data)
+                push_now([TRUE_WEB_FILE], "reported account found by our own research")
+                log(f"  TRUE STORY (own research): {ans.get('title_en')} - {ans.get('place')} "
+                    f"({len(ans['sources'])} source(s))")
+                return ans
+    except Exception as e:
+        log("  own research skipped:", str(e)[:120])
     log("  no reliable true account found on the web today - our own story instead (no 'true' label)")
     return None
+
+
+SEARCH_OUT = set()          # (key, model) pairs whose Google Search grounding answered 429 this run
 
 
 # ===================== V8: AUTO_DISCOVER (discovery.py) =====================

@@ -436,3 +436,11 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   history + the other story written the same night. The real-weather line runs only with FRESHNESS=0 or
   WEATHER_STORY=1. After writing: the 1st AD's `FR.stale` score >= 3 -> written again once. Story keeps
   `_fresh_desk`; DNA keeps `_fresh` (rotation memory). FRESHNESS=0 off.
+- Story collection check (owner, 11 Dec 2026: "golpo collect korar logic ta ki ache? seta ki kaaj korche?"): the
+  write-run logs of 4-11 Dec show the 8 PM reported-account search (`true_web_story`), the source-story search and
+  the discovery research ALL got 429 from Google Search grounding every night (first key only, 3 models) -> no
+  reported account all week; AUTO_DISCOVER's free pool (Google News RSS, Trends, Wikipedia: ~186 topics) still works.
+  Fix: the search now tries every key (_gem_text_keys) x 3 models, logs Google's 429 message, remembers (key, model)
+  in SEARCH_OUT; then OUR OWN RESEARCH `web_research.py` (no Search quota): Wikipedia en + bn extracts and news
+  headlines fetched by the bot, Gemini (normal request via _gem_call) only reads them; accepted only when the place it
+  names appears in the sources it cites and it is not already used; sources -> description as before.
