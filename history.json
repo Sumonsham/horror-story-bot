@@ -5338,7 +5338,7 @@
    "yt_views": 3,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-08T04:33+00:00"
+   "checked": "2026-12-11T04:34+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -6575,13 +6575,13 @@
   "stats": {
    "likes": 3,
    "comments": 2,
-   "views": 43,
+   "views": 52,
    "length_s": 1023,
-   "yt_views": 34,
-   "yt_avg_s": 27,
-   "yt_avg_pct": 2.7,
+   "yt_views": 48,
+   "yt_avg_s": 64,
+   "yt_avg_pct": 6.3,
    "yt_drop_at": 6,
-   "checked": "2026-12-08T04:33+00:00"
+   "checked": "2026-12-11T04:34+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -6605,7 +6605,7 @@
    "yt_views": 3,
    "yt_avg_s": 16,
    "yt_avg_pct": 36.1,
-   "checked": "2026-12-08T04:33+00:00"
+   "checked": "2026-12-11T04:34+00:00"
   }
  },
  {
@@ -7648,7 +7648,7 @@
    "yt_views": 1,
    "yt_avg_s": 303,
    "yt_avg_pct": 25.5,
-   "checked": "2026-12-08T04:33+00:00"
+   "checked": "2026-12-11T04:34+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -8534,7 +8534,7 @@
    "yt_views": 1,
    "yt_avg_s": 172,
    "yt_avg_pct": 19.7,
-   "checked": "2026-12-08T04:33+00:00"
+   "checked": "2026-12-11T04:34+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -8671,13 +8671,13 @@
   "stats": {
    "likes": 1,
    "comments": 2,
-   "views": 24,
+   "views": 25,
    "length_s": 1086,
-   "yt_views": 20,
-   "yt_avg_s": 49,
-   "yt_avg_pct": 4.6,
+   "yt_views": 25,
+   "yt_avg_s": 120,
+   "yt_avg_pct": 11.1,
    "yt_drop_at": 5,
-   "checked": "2026-12-08T04:33+00:00"
+   "checked": "2026-12-11T04:34+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -9471,10 +9471,10 @@
    "comments": 2,
    "views": 1,
    "length_s": 1390,
-   "yt_views": 2,
-   "yt_avg_s": 50,
-   "yt_avg_pct": 3.6,
-   "checked": "2026-12-08T04:33+00:00"
+   "yt_views": 1,
+   "yt_avg_s": 0,
+   "yt_avg_pct": 0,
+   "checked": "2026-12-11T04:34+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -9498,7 +9498,7 @@
    "yt_views": 38,
    "yt_avg_s": 23,
    "yt_avg_pct": 50.7,
-   "checked": "2026-12-08T04:33+00:00"
+   "checked": "2026-12-11T04:34+00:00"
   }
  },
  {
@@ -9618,10 +9618,10 @@
    "comments": 2,
    "views": 1,
    "length_s": 1158,
-   "yt_views": 2,
-   "yt_avg_s": 211,
-   "yt_avg_pct": 18.2,
-   "checked": "2026-12-08T04:33+00:00"
+   "yt_views": 1,
+   "yt_avg_s": 0,
+   "yt_avg_pct": 0,
+   "checked": "2026-12-11T04:34+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -10552,10 +10552,10 @@
    "comments": 2,
    "views": 1,
    "length_s": 1886,
-   "yt_views": 0,
-   "yt_avg_s": 0,
-   "yt_avg_pct": 0,
-   "checked": "2026-12-08T04:33+00:00"
+   "yt_views": 1,
+   "yt_avg_s": 83,
+   "yt_avg_pct": 4.4,
+   "checked": "2026-12-11T04:34+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -11389,6 +11389,12 @@
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
    "checked": "2026-12-10T10:33+00:00"
+  },
+  "title_test": {
+   "result": "swapped",
+   "views_before": 0,
+   "at": "2026-12-11T04:35+00:00",
+   "thumb": true
   }
  },
  {
@@ -11548,7 +11554,17 @@
   "hook_style": "voice",
   "diary": "লোকবিশ্বাস অনুযায়ী, ডাউহিলের কুয়াশাচ্ছন্ন পাইন বনে এক মাথা কাটা শিশুর আত্মা ঘুরে বেড়ায় এবং অনেক সময় শীতের রাতে বনের পথচারীরা অদ্ভুত ছায়া বা কান্নার আওয়াজ শুনতে পান বলে স্থানীয় মানুষের মুখে প্রচলিত আছে।",
   "district": "darjeeling",
-  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-10-14.mp4"
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-10-14.mp4",
+  "stats": {
+   "likes": 1,
+   "comments": 2,
+   "views": 1,
+   "length_s": 1920,
+   "yt_views": 0,
+   "yt_avg_s": 0,
+   "yt_avg_pct": 0,
+   "checked": "2026-12-11T04:34+00:00"
+  }
  },
  {
   "date": "2026-12-10T14:31+00:00",
@@ -11714,5 +11730,157 @@
   "title": "টালিগঞ্জের শেষ মেট্রো ও কার্তিক অমাবস্যার প্রেতযান 🚇 😱 #shorts",
   "youtube": "SJe6giLpUiE",
   "facebook": null
+ },
+ {
+  "date": "2026-12-11T08:31+00:00",
+  "lang": "bn",
+  "slot": "2026-12-11@14",
+  "pending_comments": [
+   {
+    "id": "4692509494341886",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1875280316813944",
+    "after": 1796978700.0
+   },
+   {
+    "id": "1563342452285799",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1875280316813944",
+    "after": 1797050100.0
+   }
+  ],
+  "source": null,
+  "idea_used": null,
+  "trend_used": "Three friends trekking through the misty hills of Darjeeling realize their local guide has no reflection in their phone cameras.",
+  "len_arm": null,
+  "listener_score": 6.6,
+  "fresh": {
+   "opening": "a police constable writing his report",
+   "telling": "third-person radio drama",
+   "ghost": "a guardian spirit misunderstood as evil",
+   "twist": "the helper was the ghost all along",
+   "setting": "a river island (char) or ferry ghat",
+   "fear": "a race against time",
+   "shape": "classic",
+   "details": [
+    "a heavy brass ferry-ticket puncher with a notched jaw that clicks double when squeezed aga",
+    "the sharp, metallic scent of heated engine diesel mixed with the sweet, suffocating odor o",
+    "the local river-island belief that floating an empty earthen cooking-pot downstream at mid",
+    "an everyday boatman's habit of wiping grease from the wooden tiller using handfuls of crus",
+    "the dull, rhythmic thud of water-logged bamboo fence poles knocking endlessly against the "
+   ]
+  },
+  "style_pick": {
+   "sample": "style_sample_1.mp3",
+   "why": "homestay, mountain, with",
+   "also": null
+  },
+  "discovery_id": "202612110100-x",
+  "story_class": "fiction",
+  "true_sources": null,
+  "crossover": null,
+  "opening": "place",
+  "category": "pahar",
+  "question_post": null,
+  "title_b": "চার নম্বর চরের ভৌতিক টিকিটমাস্টার 🌊",
+  "theme": "Three friends trekking through the misty hills of Darjeeling realize their local guide has no reflection in their phone cameras.",
+  "format": "third-person radio drama",
+  "part": 0,
+  "continues": false,
+  "series_id": null,
+  "title": "মুড়িগঙ্গা চরের টিকিটমাস্টার 🎟️",
+  "festival": null,
+  "summary": "কার্তিক অমাবস্যার রাতে মুড়িগঙ্গার ভাঙনকবলিত চার নম্বর চরে সরকারি সার্ভে করতে গিয়েছিলেন সুব্রতবাবু। কিন্তু তিন বছর আগে মানচিত্র থেকে মুছে যাওয়া সেই পরিত্যক্ত বালির চরে কে দাঁড়িয়ে আছে পুরোনো পেতলের টিকিট পাঞ্চার হাতে? কেনই বা জোর করে ধরিয়ে দেওয়া হলো সেই অদ্ভুত টিকিট?",
+  "sequel_of": null,
+  "best_comment_id": null,
+  "special": "",
+  "viewer_story_id": null,
+  "classic_id": null,
+  "episode_summary": null,
+  "karna_origin": null,
+  "hidden": 4,
+  "mystery_answer": 0,
+  "facebook": "1875280316813944",
+  "youtube": "0r3xKOLUA0A",
+  "fb_reel": "4692509494341886",
+  "fb_story": "997676216356287",
+  "fb_reel2": "1563342452285799",
+  "yt_short": "64m79-YbK2U",
+  "thumb_src": "bot",
+  "timeline": {
+   "len": 1709,
+   "parts": [
+    [
+     0,
+     "⚡ ঝলক"
+    ],
+    [
+     11,
+     "শুরু"
+    ],
+    [
+     43,
+     "দুর্যোগের রাত"
+    ],
+    [
+     149,
+     "থানায় আশ্রয়"
+    ],
+    [
+     268,
+     "চার নম্বর চর"
+    ],
+    [
+     372,
+     "প্রলয়ঙ্কর ঝড়"
+    ],
+    [
+     487,
+     "পরিত্যক্ত স্বাস্থ্যকেন্দ্র"
+    ],
+    [
+     576,
+     "অশরীরীর আবির্ভাব"
+    ],
+    [
+     713,
+     "নদী পারের টিকিট"
+    ],
+    [
+     794,
+     "চোরাবালির গ্রাস"
+    ],
+    [
+     896,
+     "নদীর শূন্য বুক"
+    ],
+    [
+     984,
+     "বরফশীতল উদ্ধার"
+    ],
+    [
+     1085,
+     "কুয়াশার টিকিটমাস্টার"
+    ],
+    [
+     1178,
+     "প্রলয়ঙ্কর বান"
+    ],
+    [
+     1260,
+     "নথির সত্য"
+    ],
+    [
+     1375,
+     "অনন্ত প্রহরী"
+    ],
+    [
+     1496,
+     "গাঙের ওপারে প্রতিধ্বনি"
+    ]
+   ]
+  },
+  "hook_style": "sound",
+  "diary": "লোকবিশ্বাস অনুযায়ী, সুন্দরবন ও তার সংলগ্ন নদী-হাওড়ের ভাঙনকবলিত চরে অপঘাতে মৃত মানুষেরা এবং বিশেষ করে যারা আকস্মিক জলমগ্নতায় প্রাণ হারিয়েছেন, তাদের অতৃপ্ত আত্মারা মাঝেমধ্যে নদীর তীরে বা চরের অন্ধকারে ঘুরে বেড়ায়।",
+  "district": "s24",
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-11-14.mp4"
  }
 ]
