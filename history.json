@@ -10730,14 +10730,15 @@
   "district": "bardhaman_p",
   "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-07-20.mp4",
   "stats": {
-   "likes": 1,
+   "likes": 2,
    "comments": 2,
-   "views": 31,
+   "views": 38,
    "length_s": 1224,
-   "yt_views": 0,
-   "yt_avg_s": 0,
-   "yt_avg_pct": 0,
-   "checked": "2026-12-08T10:34+00:00"
+   "yt_views": 40,
+   "yt_avg_s": 178,
+   "yt_avg_pct": 14.6,
+   "yt_drop_at": 3,
+   "checked": "2026-12-11T10:34+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -11558,13 +11559,23 @@
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
    "checked": "2026-12-11T04:34+00:00"
+  },
+  "title_test": {
+   "result": "kept",
+   "views": 1
   }
  },
  {
   "date": "2026-12-10T14:31+00:00",
   "lang": "bn",
   "slot": "2026-12-10@20",
-  "pending_comments": [],
+  "pending_comments": [
+   {
+    "id": "1033079053171263",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1165246089700781",
+    "after": 1796985300.0
+   }
+  ],
   "source": null,
   "idea_used": null,
   "trend_used": "Four college students stranded at a deserted midnight platform in rural Bengal where the ticket counter clerk has been dead for twenty years.",
@@ -11708,7 +11719,17 @@
   "diary": "লোকবিশ্বাস অনুযায়ী, কার্শিয়াংয়ের ডাউহিল এলাকার কুয়াশাচ্ছন্ন পাইন বনে এবং পুরনো ব্রিটিশ আমলের স্কুলগুলিতে নানা রকম অলৌকিক ছায়া ও রহস্যময় পথচারীর দেখা মেলে। স্থানীয় মানুষের মুখে প্রচলিত আছে যে, শীতের রাতে বা নির্জন পাহাড়ে অতীতের কোনো ট্র্যাজেডির স্মৃতি আজও পরিবেশের মধ্যে প্রতিধ্বনিত হয়।",
   "tagline": "ডাউহিলের পরিত্যক্ত স্কুলে এখনো কে ঘণ্টা বাজায়?",
   "district": "darjeeling",
-  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-10-20.mp4"
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-10-20.mp4",
+  "stats": {
+   "likes": 0,
+   "comments": 2,
+   "views": 0,
+   "length_s": 1765,
+   "yt_views": 0,
+   "yt_avg_s": 0,
+   "yt_avg_pct": 0,
+   "checked": "2026-12-11T10:34+00:00"
+  }
  },
  {
   "date": "2026-12-10T14:32+00:00",
@@ -11717,7 +11738,16 @@
   "from_video": "nCbXlr5ET1o",
   "title": "টালিগঞ্জের শেষ মেট্রো ও কার্তিক অমাবস্যার প্রেতযান 🚇 😱 #shorts",
   "youtube": "SJe6giLpUiE",
-  "facebook": null
+  "facebook": null,
+  "stats": {
+   "likes": 0,
+   "comments": 0,
+   "views": 1,
+   "yt_views": 0,
+   "yt_avg_s": 0,
+   "yt_avg_pct": 0,
+   "checked": "2026-12-11T10:34+00:00"
+  }
  },
  {
   "date": "2026-12-11T08:31+00:00",
@@ -11865,5 +11895,170 @@
   "diary": "লোকবিশ্বাস অনুযায়ী, সুন্দরবন ও তার সংলগ্ন নদী-হাওড়ের ভাঙনকবলিত চরে অপঘাতে মৃত মানুষেরা এবং বিশেষ করে যারা আকস্মিক জলমগ্নতায় প্রাণ হারিয়েছেন, তাদের অতৃপ্ত আত্মারা মাঝেমধ্যে নদীর তীরে বা চরের অন্ধকারে ঘুরে বেড়ায়।",
   "district": "s24",
   "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-11-14.mp4"
+ },
+ {
+  "date": "2026-12-11T14:31+00:00",
+  "lang": "bn",
+  "slot": "2026-12-11@20",
+  "pending_comments": [
+   {
+    "id": "1473276674956827",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=2075219796495716",
+    "after": 1797000300.0
+   },
+   {
+    "id": "2209135093006290",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=2075219796495716",
+    "after": 1797071700.0
+   }
+  ],
+  "source": null,
+  "idea_used": "an abandoned British-era sanatorium on a foggy hilltop near Kurseong, with secrets locked in its closed rooms",
+  "trend_used": null,
+  "len_arm": null,
+  "listener_score": 7.0,
+  "fresh": {
+   "opening": "a police constable writing his report",
+   "telling": "third-person radio drama",
+   "ghost": "a guardian spirit misunderstood as evil",
+   "twist": "the helper was the ghost all along",
+   "setting": "a river island (char) or ferry ghat",
+   "fear": "a family secret coming out",
+   "shape": "classic",
+   "details": [
+    "a heavy cast-iron hand-tally counter with a jammed digit-wheel that clicks backward when t",
+    "the sharp, sour smell of fermenting date-palm sap mixed with the damp, fishy reek of rotti",
+    "the muffled, hollow thud of a long bamboo pole striking the wet wooden hull of a hidden ca",
+    "the local river-dredger belief that casting a handful of parched flattened rice into the e",
+    "an everyday char-village habit of weighting down loose thatch-roof corners with discarded "
+   ],
+   "universe": true
+  },
+  "style_pick": {
+   "sample": "style_sample_3.mp3",
+   "why": "ghost, horror, psychological",
+   "also": null
+  },
+  "discovery_id": null,
+  "story_class": null,
+  "true_sources": null,
+  "crossover": null,
+  "opening": "place",
+  "category": "manosik",
+  "question_post": null,
+  "title_b": "কুয়াশাপুরের মরা গাঙে মাঝরাতে কার কান্না ভেসে আসে? 🌊",
+  "theme": "an abandoned British-era sanatorium on a foggy hilltop near Kurseong, with secrets locked in its closed rooms",
+  "format": "third-person radio drama",
+  "part": 0,
+  "continues": false,
+  "series_id": null,
+  "title": "কার্শিয়াং সনাতোরিয়ামের পিতল-ফলক ও কুয়াশাপুরের ঘূর্ণি 🪔 | River Outpost Mystery",
+  "festival": null,
+  "summary": "অঘ্রাণ মাসের কনকনে মাঝরাতে কুয়াশাপুরের রিভার আউটপোস্টে আছড়ে পড়ল কাদামাখা এক যুবক। তার হাতে ধরা বাহাত্তর বছর আগে ডুবে যাওয়া ডেথ-বার্জের এক অলৌকিক ট্যালি-কাউন্টার! কী গোপন পাপ লুকিয়ে ছিল নদীগর্ভে?",
+  "sequel_of": null,
+  "best_comment_id": null,
+  "special": "",
+  "viewer_story_id": null,
+  "classic_id": null,
+  "episode_summary": null,
+  "karna_origin": null,
+  "hidden": 4,
+  "mystery_answer": 0,
+  "facebook": "2075219796495716",
+  "youtube": "IzWBr140uOw",
+  "fb_reel": "1473276674956827",
+  "fb_story": "1940808516886205",
+  "fb_reel2": "2209135093006290",
+  "yt_short": "Qb_GHzwFAOo",
+  "thumb_src": "bot",
+  "timeline": {
+   "len": 1626,
+   "parts": [
+    [
+     0,
+     "⚡ ঝলক"
+    ],
+    [
+     6,
+     "শুরু"
+    ],
+    [
+     43,
+     "ঝড়ের রাতের আগমন"
+    ],
+    [
+     175,
+     "ভয়ংকর স্বীকারোক্তি"
+    ],
+    [
+     246,
+     "কুয়াশাপুরের ফেরিঘাট"
+    ],
+    [
+     359,
+     "রহস্যময় স্যানাটোরিয়াম ফলক"
+    ],
+    [
+     478,
+     "একাকী দ্বীপে বন্দি"
+    ],
+    [
+     568,
+     "উল্টো ঘূর্ণির ট্যালি-কাউন্টার"
+    ],
+    [
+     652,
+     "কালো জলের রহস্য"
+    ],
+    [
+     722,
+     "নদীর তলদেশের অভিশাপ"
+    ],
+    [
+     802,
+     "রহস্যময় রেজিস্টার খাতা"
+    ],
+    [
+     925,
+     "প্রপিতামহের অন্ধকার অতীত"
+    ],
+    [
+     1013,
+     "অদৃশ্য কাশির শব্দ"
+    ],
+    [
+     1069,
+     "অশরীরী ছোঁয়া"
+    ],
+    [
+     1140,
+     "ভয়াল নদীর ঘূর্ণি"
+    ],
+    [
+     1195,
+     "অতলে অতিপ্রাকৃতিক হাত"
+    ],
+    [
+     1243,
+     "সলিলসমাধির পাহারাদার"
+    ],
+    [
+     1300,
+     "মুক্তি ও শোধ"
+    ],
+    [
+     1391,
+     "সত্যের মুখোমুখি"
+    ],
+    [
+     1471,
+     "ঋণ শোধ"
+    ]
+   ]
+  },
+  "hook_style": "voice",
+  "diary": "লোকবিশ্বাস অনুযায়ী, নদীগর্ভে ডুবে যাওয়া কোনো পুরনো নৌযান বা তার ধ্বংসাবশেষের সাথে অনেক সময়ই অশুভ শক্তির যোগসূত্র থাকে বলে মনে করা হয়। বাংলার গ্রামীণ জনপদে নদীর বাঁকে বা চরে ঘূর্ণি তৈরি হওয়াকে অনেক সময় অতৃপ্ত আত্মার উপস্থিতির সাথে সম্পর্কিত করে দেখার চল রয়েছে।",
+  "district": "darjeeling",
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-11-20.mp4"
  }
 ]
