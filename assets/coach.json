@@ -1,5 +1,5 @@
 {
- "day": "2026-12-11",
+ "day": "2026-12-12",
  "counts": {
   "2026-11-13": {
    "yt": 4,
@@ -116,6 +116,10 @@
   "2026-12-11": {
    "yt": 14,
    "fb": 13668
+  },
+  "2026-12-12": {
+   "yt": 14,
+   "fb": 13666
   }
  },
  "openings": {
@@ -132,7 +136,8 @@
   ],
   "question": [
    50.0,
-   69.0
+   69.0,
+   60.0
   ]
  },
  "rules": {
@@ -141,11 +146,11 @@
  "last_report": {
   "lines": [
    "▶️ YouTube: 14 subscriber (+0 আজ, +2 এই সপ্তাহে)",
-   "📘 Facebook: 13668 follower (+0 আজ, +14 এই সপ্তাহে)",
+   "📘 Facebook: 13666 follower (-2 আজ, +12 এই সপ্তাহে)",
    "⏱️ ৩০ সেকেন্ড পরেও দেখছেন: প্রশ্ন 60% | ভয়ের ঝলক 55%",
    "📺 গড়ে ভিডিওর 7% দেখা হচ্ছে",
    "📉 বেশিরভাগ লোক চলে যান ভিডিওর ~3%-এ",
-   "🏆 সেরা: চরের অভিশপ্ত জমিদার বাড়ি (👁 111)"
+   "🏆 সেরা: ভৈরব ঠাকুরের কেস #4: কালনার দেবোত্তর এস্টেট ও সেই (👁 38)"
   ],
   "did": [
    "গল্পের শুরু বেশিরভাগ সময় 'প্রশ্ন' ধাঁচে হবে - এতে সবচেয়ে বেশি লোক থেকে যাচ্ছেন",
@@ -154,34 +159,35 @@
   "todo": []
  },
  "doctor": {
-  "day": "2026-12-11",
+  "day": "2026-12-12",
   "rows": 20,
   "rules": [
-   "Drop fake serial tags, episode numbers (#5, পর্ব ২), and repetitive fantasy place names like 'কুয়াশাপুর' from titles.",
-   "Cut all ambient intro silence or sound-effects; start human voice narration within the first 3 seconds.",
-   "Keep full audio drama length between 12 to 18 minutes until average view duration crosses 8 minutes.",
-   "Write click-worthy titles focusing on a relatable, realistic Bengali horror premise under 55 characters."
+   "Cut video length strictly to 12-18 minutes until audience retention improves past 30%.",
+   "Hook listeners within the first 15 seconds using a direct spoken teaser instead of slow ambient sound.",
+   "Reduce upload frequency to 3-4 well-produced long videos per week instead of two heavy uploads per day.",
+   "Make titles concise under 50 characters, removing repetitive buzzwords like 'কুয়াশাপুরের' or excessive emojis.",
+   "Ensure theme and title match perfectly; avoid tagging classic wedding themes under railway loop titles."
   ],
   "more": [
    "classic",
-   "sotti",
-   "tantrik"
+   "rohoshyo",
+   "lokkotha"
   ],
   "fewer": [
-   "jayga",
-   "digital",
-   "office",
-   "karna"
+   "karna",
+   "notun",
+   "biye",
+   "tantrik"
   ],
   "diagnosis_bn": [
-   "ইউটিউবে অর্গানিক ভিউ একদমই নেই বললেই চলে, সর্বোচ্চ ভিউ মাত্র ৪ (মর্গের খাতা #2) এবং বেশিরভাগ লং ভিডিওতে ০ থেকে ১ ভিউ।",
-   "অডিয়েন্স রিটেনশন অত্যন্ত দুর্বল; 'কুয়াশাপুরের অভিশপ্ত ক্যাসেট' ভিডিওতে গড়ে মাত্র ১৪ সেকেন্ড (০.৯%) দেখে দর্শকরা বের হয়ে গেছেন।",
-   "শুধুমাত্র পরিচিত সাহিত্যভিত্তিক ক্লাসিক গল্প 'মণিহারা' তুলনামূলক ভালো রিটেনশন পেয়েছে (৫৮৪ সেকেন্ড বা ৪০.৭%)।",
-   "টাইটেলগুলোতে অতিরিক্ত কাল্পনিক ও জটিল নাম ('কুয়াশাপুর', পর্ব নম্বর, সিরিজের ট্যাগ) ব্যবহারের কারণে সাধারণ সার্চ বা ব্রাউজ ফিচার থেকে কোনো ক্লিক আসছে না।"
+   "অধিকাংশ দীর্ঘ ভিডিওতে ভিউ ০ থেকে ৪-এর মধ্যে আটকে আছে, অর্থাৎ অর্গানিক ইম্প্রেশন বা রিচ প্রায় শূন্য।",
+   "'মণিহারা' গল্পটিতে সর্বোচ্চ ৪০.৭% ওয়াচ-টাইম (৫৮৪ সেকেন্ড) দেখা গেছে, যা স্পষ্ট করে যে পরিচিত ক্লাসিক সাহিত্য দর্শকরা দীর্ঘক্ষণ শুনছেন।",
+   "'ভৈরব ঠাকুরের কেস #4' ভিডিওটি সর্বোচ্চ ৩৮টি ভিউ পেলেও মাত্র ৩% সময়েই দর্শকরা ভিডিও ছেড়ে চলে গেছেন (yt_drop_at_pct: 3)।",
+   "দিনে দুটি করে ২০-৪০ মিনিটের বড় অডিও ড্রামা আপলোড করা হচ্ছে, কিন্তু দর্শক এনগেজমেন্ট না থাকায় ইউটিউব অ্যালগরিদম ভিডিও পুশ করছে না।"
   ],
   "policy_bn": [
-   "একই ধাঁচের থাম্বনেইল, যান্ত্রিক এআই ভয়েস এবং রোবটিক টাইটেল বারবার ব্যবহারে ইউটিউবের 'Repetitive / Inauthentic Content' নীতিতে পড়ার তীব্র ঝুঁকি রয়েছে।",
-   "ভিডিওতে ব্যবহৃত এআই অডিও বা এআই ভিজ্যুয়ালের ক্ষেত্রে ইউটিউবের নতুন 'Altered or synthetic content' লেবেল না দিলে পলিসি ভায়োলেশন হতে পারে।"
+   "প্রতিদিন একাধিক স্বয়ংক্রিয় দীর্ঘ ভিডিও প্রকাশ করলে ইউটিউবের 'mass-produced or repetitive content' পলিসিতে চ্যানেল ফ্ল্যাগ হতে পারে।",
+   "টাইটেল এবং ভেতরের থিমের অমিল থাকলে (যেমন বিয়ের গল্পে রেল কামরার টাইটেল) মেটাডেটা মিসলিডিং হিসেবে চিহ্নিত হতে পারে।"
   ],
   "data_enough": true
  }
