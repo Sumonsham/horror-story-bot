@@ -53,7 +53,7 @@
    "url": "https://en.wikipedia.org/wiki/In_medias_res",
    "day": "2026-12-10",
    "used": 4,
-   "score": 0.0,
+   "score": -0.8,
    "last_used": "2026-12-11@20"
   },
   {
@@ -67,7 +67,7 @@
    "url": "https://en.wikipedia.org/wiki/In_medias_res",
    "day": "2026-12-10",
    "used": 4,
-   "score": 0.0,
+   "score": -0.8,
    "last_used": "2026-12-11@20"
   },
   {
@@ -81,8 +81,47 @@
    "url": "https://en.wikipedia.org/wiki/In_medias_res",
    "day": "2026-12-10",
    "used": 3,
-   "score": 0.0,
+   "score": -0.8,
    "last_used": "2026-12-11@20"
+  },
+  {
+   "id": "375453fbb6",
+   "kind": "structure",
+   "name": "Third-Quarter Paradigm Rupture",
+   "how": "Build the first half of the audio narrative around an ordinary, low-tension domestic routine or solitary errand without an active antagonist. In the third quarter of the runtime, introduce an abrupt, untelegraphed shift in reality that fundamentally alters the nature of the situation and converts the piece into dread. Use this sudden transformation as the story's peak crux rather than escalating a conventional hero-versus-monster confrontation.",
+   "check": "The script maintains a mundane, non-combative scenario until roughly two-thirds through, where a single event or reveal completely redefines the genre and atmosphere.",
+   "source": "wikipedia",
+   "source_title": "Kishōtenketsu",
+   "url": "https://en.wikipedia.org/wiki/Kishōtenketsu",
+   "day": "2026-12-12",
+   "used": 0,
+   "score": 0.0
+  },
+  {
+   "id": "0d0cb60b8a",
+   "kind": "atmosphere",
+   "name": "Conflict-Free Sensory Immersion",
+   "how": "Advance the story's developmental phase through the patient accumulation of ambient audio cues, everyday duties, and environmental textures rather than rising friction or danger. Immerse the listener in comfortable acoustic rhythms—such as pouring tea, sweeping a verandah, or the steady murmur of distant rain—so the reality feels entirely grounded and secure. This absence of active threat lowers the audience's guard, maximizing the acoustic shock of the eventual supernatural turn.",
+   "check": "The section between the opening premise and the narrative turn contains no antagonistic opposition, relying purely on atmospheric details and procedural actions.",
+   "source": "wikipedia",
+   "source_title": "Kishōtenketsu",
+   "url": "https://en.wikipedia.org/wiki/Kishōtenketsu",
+   "day": "2026-12-12",
+   "used": 0,
+   "score": 0.0
+  },
+  {
+   "id": "9427d34e15",
+   "kind": "ending",
+   "name": "Swift Reflective Coda",
+   "how": "Conclude the horror tale almost immediately following the terrifying rupture instead of staging an extended physical chase or battle. Have the narrator deliver a brief, quiet observation that links the chilling final truth directly back to the innocuous image or setting introduced at the very beginning. This sudden departure avoids adrenaline depletion and forces the listener to dwell on the lingering philosophical horror.",
+   "check": "The narrative wraps up in a concise closing passage shortly after the climactic revelation, featuring a direct thematic callback to the opening lines.",
+   "source": "wikipedia",
+   "source_title": "Kishōtenketsu",
+   "url": "https://en.wikipedia.org/wiki/Kishōtenketsu",
+   "day": "2026-12-12",
+   "used": 0,
+   "score": 0.0
   }
  ],
  "days": {
@@ -109,6 +148,12 @@
   "2026-12-11": {
    "sources": [],
    "new": 0
+  },
+  "2026-12-12": {
+   "sources": [
+    "wikipedia"
+   ],
+   "new": 3
   }
  },
  "uses": {
@@ -153,12 +198,16 @@
   "2026-12-08@14",
   "2026-12-08@20",
   "2026-12-09@14",
-  "2026-12-09@20"
+  "2026-12-09@20",
+  "2026-12-10@14",
+  "2026-12-10@20"
  ],
  "studied": [
   "wiki:Bhoot (ghost)",
   "writer:E. F. Benson",
   "writer:Saki (The Open Window)",
-  "wiki:In medias res"
+  "wiki:In medias res",
+  "wiki:Kishōtenketsu",
+  "writer:W. W. Jacobs (The Monkey's Paw)"
  ]
 }
