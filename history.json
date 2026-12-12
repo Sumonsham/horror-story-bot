@@ -11724,6 +11724,10 @@
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
    "checked": "2026-12-11T10:34+00:00"
+  },
+  "title_test": {
+   "result": "kept",
+   "views": 1
   }
  },
  {
@@ -11889,7 +11893,17 @@
   "hook_style": "sound",
   "diary": "লোকবিশ্বাস অনুযায়ী, সুন্দরবন ও তার সংলগ্ন নদী-হাওড়ের ভাঙনকবলিত চরে অপঘাতে মৃত মানুষেরা এবং বিশেষ করে যারা আকস্মিক জলমগ্নতায় প্রাণ হারিয়েছেন, তাদের অতৃপ্ত আত্মারা মাঝেমধ্যে নদীর তীরে বা চরের অন্ধকারে ঘুরে বেড়ায়।",
   "district": "s24",
-  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-11-14.mp4"
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-11-14.mp4",
+  "stats": {
+   "likes": 0,
+   "comments": 2,
+   "views": 0,
+   "length_s": 1709,
+   "yt_views": 0,
+   "yt_avg_s": 0,
+   "yt_avg_pct": 0,
+   "checked": "2026-12-12T04:34+00:00"
+  }
  },
  {
   "date": "2026-12-11T14:31+00:00",
@@ -12050,5 +12064,172 @@
   "diary": "লোকবিশ্বাস অনুযায়ী, নদীগর্ভে ডুবে যাওয়া কোনো পুরনো নৌযান বা তার ধ্বংসাবশেষের সাথে অনেক সময়ই অশুভ শক্তির যোগসূত্র থাকে বলে মনে করা হয়। বাংলার গ্রামীণ জনপদে নদীর বাঁকে বা চরে ঘূর্ণি তৈরি হওয়াকে অনেক সময় অতৃপ্ত আত্মার উপস্থিতির সাথে সম্পর্কিত করে দেখার চল রয়েছে।",
   "district": "darjeeling",
   "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-11-20.mp4"
+ },
+ {
+  "date": "2026-12-12T08:31+00:00",
+  "lang": "bn",
+  "slot": "2026-12-12@14",
+  "pending_comments": [
+   {
+    "id": "1878567170055774",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1501003785504638",
+    "after": 1797065100.0
+   },
+   {
+    "id": "1002819415821227",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1501003785504638",
+    "after": 1797136500.0
+   }
+  ],
+  "source": null,
+  "idea_used": null,
+  "trend_used": "An abandoned missionary children's asylum in rural Purulia where a deaf night-guard hears children playing marbles under his cot at exactly 3 AM.",
+  "len_arm": null,
+  "listener_score": 6.0,
+  "fresh": {
+   "opening": "an ordinary morning that goes subtly wrong",
+   "telling": "first person, the one who lived it, years later",
+   "ghost": "a spirit that imitates the voices of the living",
+   "twist": "the ghost was protecting them",
+   "setting": "a railway junction at night",
+   "fear": "a family secret coming out",
+   "shape": "object",
+   "details": [
+    "a heavy nickel-plated station-master's pocket-watch with a jammed second-hand that stutter",
+    "the sharp, crackling sound of wet eucalyptus leaves snapping beneath heavy iron carriage f",
+    "the heavy, pungent smell of burning mustard-oil mosquito coils mixed with the dry, baked-d",
+    "the local junction belief that leaving an empty brass tea-kettle upside down on the platfo",
+    "an everyday rural-commuter habit of wrapping boiled sweet potatoes in old Bengali broadshe"
+   ]
+  },
+  "style_pick": {
+   "sample": "style_sample_2.mp3",
+   "why": "horror",
+   "also": null
+  },
+  "discovery_id": "202612120100-x",
+  "story_class": "inspired",
+  "true_sources": [
+   {
+    "title": "List of tourist attractions in Kolkata",
+    "url": "https://en.wikipedia.org/wiki/List_of_tourist_attractions_in_Kolkata",
+    "site": "en.wikipedia.org",
+    "credible": true
+   }
+  ],
+  "crossover": null,
+  "opening": "place",
+  "category": "hospital",
+  "question_post": null,
+  "title_b": "হাসপাতালের অভিশপ্ত নাড়ি-ঘড়ি কার প্রাণ চায়? ⏳",
+  "theme": "a real reported haunting: The Haunting of the Victoria Memorial's Nike",
+  "format": "first person, the one who lived it, years later",
+  "part": 0,
+  "continues": false,
+  "series_id": null,
+  "title": "চুঁচুড়া সদর হাসপাতালের নিকেলের ঘড়ি",
+  "festival": null,
+  "summary": "১৯৭৮ সালের এক কালবৈশাখীর রাতে চুঁচুড়া সদর হাসপাতালের জীর্ণ উইংয়ে আটকে পড়ে তীর্থঙ্কর। বাবার রেখে যাওয়া সিন্দুক থেকে পাওয়া পুরোনো নিকেলের নাড়ি-ঘড়িটা হঠাৎ উল্টোপথে ঘুরতে শুরু করে। হাসপাতালের অন্ধকারে কি লুকিয়ে আছে কোনো রক্তপিপাসু ঘাতক, নাকি পঁয়ত্রিশ বছর আগের জীবন্ত সমাধিস্থ এক নারী চিকিৎসকের অতৃপ্ত আত্মা?",
+  "sequel_of": null,
+  "best_comment_id": null,
+  "special": "",
+  "viewer_story_id": null,
+  "classic_id": null,
+  "episode_summary": null,
+  "karna_origin": null,
+  "hidden": 4,
+  "mystery_answer": 0,
+  "facebook": "1501003785504638",
+  "youtube": "77lZVV5cr8g",
+  "fb_reel": "1878567170055774",
+  "fb_story": "29895392763427622",
+  "fb_reel2": "1002819415821227",
+  "yt_short": "jpFSwa101U4",
+  "thumb_src": "bot_repaired",
+  "timeline": {
+   "len": 1811,
+   "parts": [
+    [
+     0,
+     "⚡ ঝলক"
+    ],
+    [
+     13,
+     "শুরু"
+    ],
+    [
+     47,
+     "অন্ধকার উইংয়ের আতঙ্ক"
+    ],
+    [
+     135,
+     "নিকেলের নাড়ি-ঘড়ি"
+    ],
+    [
+     198,
+     "দেবতোষের মরণফাঁদ"
+    ],
+    [
+     320,
+     "উল্টো কাঁটার ঘূর্ণি"
+    ],
+    [
+     420,
+     "ডাক্তার সেনগুপ্তের অভিশাপ"
+    ],
+    [
+     521,
+     "নীল আঙুলের ছাপ"
+    ],
+    [
+     627,
+     "অতলে নিক্ষেপ"
+    ],
+    [
+     703,
+     "ফিরে আসা ঘাতক"
+    ],
+    [
+     793,
+     "অতীতের বিভীষিকা"
+    ],
+    [
+     933,
+     "মায়াবী আর্তনাদ"
+    ],
+    [
+     1048,
+     "মৃত্যুর মায়াজাল"
+    ],
+    [
+     1113,
+     "রুদ্ধ করিডোর"
+    ],
+    [
+     1198,
+     "অদৃশ্য প্রাচীর"
+    ],
+    [
+     1285,
+     "অতল খাদ"
+    ],
+    [
+     1370,
+     "নীল অগ্নির বিচার"
+    ],
+    [
+     1469,
+     "প্রায়শ্চিত্তের প্রভাত"
+    ],
+    [
+     1567,
+     "প্রায়শ্চিত্তের আলো"
+    ]
+   ]
+  },
+  "hook_style": "voice",
+  "diary": "লোকবিশ্বাস অনুযায়ী, প্রাচীন ঔপনিবেশিক আমলের অবহেলিত হাসপাতাল বা পরিত্যক্ত চুনোপলস্তরা ভাঙা ভবনে অশরীরী ছায়া ও অদ্ভুত ঘটনার উপস্থিতি লক্ষ্য করা যায়। বহু পুরনো ঘড়ি বা প্রাচীন নিকেলের বস্তুর সাথেও অতীতে ঘটে যাওয়া কোনো ট্র্যাজেডির স্মৃতির সংযোগ থাকে বলে প্রচলিত আছে।",
+  "district": "kolkata",
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-12-14.mp4"
  }
 ]
