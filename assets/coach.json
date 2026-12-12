@@ -1,5 +1,5 @@
 {
- "day": "2026-12-12",
+ "day": "2026-12-13",
  "counts": {
   "2026-11-13": {
    "yt": 4,
@@ -120,6 +120,10 @@
   "2026-12-12": {
    "yt": 14,
    "fb": 13666
+  },
+  "2026-12-13": {
+   "yt": 14,
+   "fb": 13663
   }
  },
  "openings": {
@@ -146,10 +150,9 @@
  "last_report": {
   "lines": [
    "▶️ YouTube: 14 subscriber (+0 আজ, +2 এই সপ্তাহে)",
-   "📘 Facebook: 13666 follower (-2 আজ, +12 এই সপ্তাহে)",
+   "📘 Facebook: 13663 follower (-3 আজ, +8 এই সপ্তাহে)",
    "⏱️ ৩০ সেকেন্ড পরেও দেখছেন: প্রশ্ন 60% | ভয়ের ঝলক 55%",
    "📺 গড়ে ভিডিওর 7% দেখা হচ্ছে",
-   "📉 বেশিরভাগ লোক চলে যান ভিডিওর ~3%-এ",
    "🏆 সেরা: ভৈরব ঠাকুরের কেস #4: কালনার দেবোত্তর এস্টেট ও সেই (👁 38)"
   ],
   "did": [
@@ -159,35 +162,36 @@
   "todo": []
  },
  "doctor": {
-  "day": "2026-12-12",
+  "day": "2026-12-13",
   "rows": 20,
   "rules": [
-   "Cut video length strictly to 12-18 minutes until audience retention improves past 30%.",
-   "Hook listeners within the first 15 seconds using a direct spoken teaser instead of slow ambient sound.",
-   "Reduce upload frequency to 3-4 well-produced long videos per week instead of two heavy uploads per day.",
-   "Make titles concise under 50 characters, removing repetitive buzzwords like 'কুয়াশাপুরের' or excessive emojis.",
-   "Ensure theme and title match perfectly; avoid tagging classic wedding themes under railway loop titles."
+   "Cut upload frequency to 1 video every 2 days instead of twice a day to stop triggering spam filters.",
+   "Hook listeners within the first 15 seconds with a gripping mystery scene before playing any channel intro or slow narration.",
+   "Keep full audio story length strictly between 15 to 20 minutes until average retention crosses 30%.",
+   "Stop stuffing titles with repetitive place names like 'কুয়াশাপুর' or 'কার্শিয়াং' across completely different themes.",
+   "Ensure title matches the actual story premise directly (e.g., avoid labelling a boarding school horror with village river names)."
   ],
   "more": [
    "classic",
    "rohoshyo",
-   "lokkotha"
+   "karna"
   ],
   "fewer": [
-   "karna",
-   "notun",
    "biye",
-   "tantrik"
+   "pahar",
+   "manosik",
+   "digital"
   ],
   "diagnosis_bn": [
-   "অধিকাংশ দীর্ঘ ভিডিওতে ভিউ ০ থেকে ৪-এর মধ্যে আটকে আছে, অর্থাৎ অর্গানিক ইম্প্রেশন বা রিচ প্রায় শূন্য।",
-   "'মণিহারা' গল্পটিতে সর্বোচ্চ ৪০.৭% ওয়াচ-টাইম (৫৮৪ সেকেন্ড) দেখা গেছে, যা স্পষ্ট করে যে পরিচিত ক্লাসিক সাহিত্য দর্শকরা দীর্ঘক্ষণ শুনছেন।",
-   "'ভৈরব ঠাকুরের কেস #4' ভিডিওটি সর্বোচ্চ ৩৮টি ভিউ পেলেও মাত্র ৩% সময়েই দর্শকরা ভিডিও ছেড়ে চলে গেছেন (yt_drop_at_pct: 3)।",
-   "দিনে দুটি করে ২০-৪০ মিনিটের বড় অডিও ড্রামা আপলোড করা হচ্ছে, কিন্তু দর্শক এনগেজমেন্ট না থাকায় ইউটিউব অ্যালগরিদম ভিডিও পুশ করছে না।"
+   "অধিকাংশ ভিডিওতেই ভিউ ০ থেকে ৪ এর মধ্যে আটকে আছে, অর্থাৎ নতুন দর্শকের কাছে ভিডিও পৌঁছাচ্ছেই না।",
+   "রবীন্দ্রনাথ ঠাকুরের 'মণিহারা' গল্পে সর্বোচ্চ ৪০.৭% রিটেনশন (৫৮৪ সেকেন্ড) এসেছে, যা প্রমাণ করে দর্শক পরিচিত সাহিত্যধর্মী বা পোক্ত গল্প পছন্দ করছেন।",
+   "তদন্তধর্মী বা রহস্য সিরিজ 'ভৈরব ঠাকুর' সর্বোচ্চ ৪০টি ইউটিউব ভিউ পেলেও শুরুর ৩%-তেই মারাত্মক অডিয়েন্স ড্রপ হয়েছে।",
+   "প্রতিটি ভিডিওতে ভিউ ০-১ হলেও ঠিক ২টি করে কমেন্ট দেখা যাচ্ছে, যা ফেক বা বট এনগেজমেন্টের মতো সন্দেহজনক সংকেত দিচ্ছে।",
+   "দৈনিক দুটো করে ২০-৩০ মিনিটের বড় অডিও ড্রামা আপলোড করা হচ্ছে, কিন্তু দর্শক না থাকায় অ্যালগরিদম এটিকে স্প্যাম ধরে ইমপ্রেশন বন্ধ করে দিয়েছে।"
   ],
   "policy_bn": [
-   "প্রতিদিন একাধিক স্বয়ংক্রিয় দীর্ঘ ভিডিও প্রকাশ করলে ইউটিউবের 'mass-produced or repetitive content' পলিসিতে চ্যানেল ফ্ল্যাগ হতে পারে।",
-   "টাইটেল এবং ভেতরের থিমের অমিল থাকলে (যেমন বিয়ের গল্পে রেল কামরার টাইটেল) মেটাডেটা মিসলিডিং হিসেবে চিহ্নিত হতে পারে।"
+   "প্রতিটি ভিডিওতে ভিউ না থাকা সত্ত্বেও অবিকল ২টি করে কমেন্ট ইউটিউবের 'Fake Engagement' পলিসির আওতায় পড়তে পারে।",
+   "টাইটেল ও বর্ণনায় অতিরিক্ত কি-ওয়ার্ড স্টাফিং এবং দিনে ২টি করে স্বয়ংক্রিয় ধাঁচের অডিও আপলোড 'Repetitive/Inauthentic Content' ঝুঁকি বাড়ায়।"
   ],
   "data_enough": true
  }
