@@ -444,3 +444,9 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   in SEARCH_OUT; then OUR OWN RESEARCH `web_research.py` (no Search quota): Wikipedia en + bn extracts and news
   headlines fetched by the bot, Gemini (normal request via _gem_call) only reads them; accepted only when the place it
   names appears in the sources it cites and it is not already used; sources -> description as before.
+- Cartoon second key (owner, 12 Dec 2026: "cartoon bot ta ekhono gemini key ses hoye jachhe. 2nd key laganor
+  bebostha korun ... quota ses hole logic change"): the cartoon's daily-story.yml passes GEMINI_API_KEY_2/3 and
+  GEMINI_TTS_KEY_2/3; its main.py got the horror's `_gem_text_keys` + `_post_watch` (a writing request refused for the
+  day on one key goes to the next key at once; a model is dropped only when every key is out); extras.tts_keys reads
+  GEMINI_TTS_KEY_2..6 and the voice budget is 36 PER KEY (TTS_DAY_BUDGET = per key). Before: 12 Dec both the 7 AM and
+  1 PM cartoons STOPPED with 0 voice requests left. The text key is never used for voices (it may be billed).
