@@ -4401,11 +4401,11 @@
    "comments": 2,
    "views": 158,
    "length_s": 1901,
-   "yt_views": 157,
-   "yt_avg_s": 177,
-   "yt_avg_pct": 9.3,
+   "yt_views": 158,
+   "yt_avg_s": 189,
+   "yt_avg_pct": 10.0,
    "yt_drop_at": 3,
-   "checked": "2026-12-09T04:43+00:00"
+   "checked": "2026-12-12T10:34+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -4612,7 +4612,7 @@
    "yt_views": 11,
    "yt_avg_s": 45,
    "yt_avg_pct": 4.2,
-   "checked": "2026-12-09T04:43+00:00"
+   "checked": "2026-12-12T10:34+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -4761,7 +4761,7 @@
    "yt_views": 1,
    "yt_avg_s": 29,
    "yt_avg_pct": 3.4,
-   "checked": "2026-12-09T04:43+00:00"
+   "checked": "2026-12-12T10:34+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -4888,7 +4888,7 @@
    "yt_views": 2,
    "yt_avg_s": 759,
    "yt_avg_pct": 72.2,
-   "checked": "2026-12-09T10:33+00:00"
+   "checked": "2026-12-12T10:34+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -4910,7 +4910,7 @@
    "yt_views": 2,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-09T10:33+00:00"
+   "checked": "2026-12-12T10:34+00:00"
   }
  },
  {
@@ -5477,7 +5477,7 @@
    "yt_views": 1,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-09T04:43+00:00"
+   "checked": "2026-12-12T10:34+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -5632,7 +5632,7 @@
    "yt_views": 1,
    "yt_avg_s": 29,
    "yt_avg_pct": 2.3,
-   "checked": "2026-12-09T04:43+00:00"
+   "checked": "2026-12-12T10:34+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -5773,7 +5773,7 @@
    "yt_views": 1,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-09T10:33+00:00"
+   "checked": "2026-12-12T10:34+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -5945,7 +5945,7 @@
    "yt_views": 3,
    "yt_avg_s": 3,
    "yt_avg_pct": 0.2,
-   "checked": "2026-12-09T10:33+00:00"
+   "checked": "2026-12-12T10:34+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -6745,13 +6745,13 @@
   "stats": {
    "likes": 1,
    "comments": 2,
-   "views": 251,
+   "views": 279,
    "length_s": 903,
-   "yt_views": 238,
-   "yt_avg_s": 109,
-   "yt_avg_pct": 12.2,
+   "yt_views": 265,
+   "yt_avg_s": 118,
+   "yt_avg_pct": 13.1,
    "yt_drop_at": 5,
-   "checked": "2026-12-09T04:43+00:00"
+   "checked": "2026-12-12T10:34+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -6900,13 +6900,13 @@
   "stats": {
    "likes": 1,
    "comments": 2,
-   "views": 197,
+   "views": 222,
    "length_s": 1045,
-   "yt_views": 171,
-   "yt_avg_s": 42,
-   "yt_avg_pct": 4.1,
+   "yt_views": 207,
+   "yt_avg_s": 53,
+   "yt_avg_pct": 5.1,
    "yt_drop_at": 4,
-   "checked": "2026-12-09T10:33+00:00"
+   "checked": "2026-12-12T10:34+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -7048,13 +7048,13 @@
   "stats": {
    "likes": 0,
    "comments": 2,
-   "views": 150,
+   "views": 163,
    "length_s": 1046,
-   "yt_views": 137,
-   "yt_avg_s": 98,
-   "yt_avg_pct": 9.4,
+   "yt_views": 155,
+   "yt_avg_s": 102,
+   "yt_avg_pct": 9.8,
    "yt_drop_at": 3,
-   "checked": "2026-12-09T10:33+00:00"
+   "checked": "2026-12-12T10:34+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -7804,10 +7804,10 @@
    "comments": 2,
    "views": 9,
    "length_s": 1054,
-   "yt_views": 6,
-   "yt_avg_s": 101,
-   "yt_avg_pct": 9.6,
-   "checked": "2026-12-09T04:43+00:00"
+   "yt_views": 9,
+   "yt_avg_s": 402,
+   "yt_avg_pct": 38.1,
+   "checked": "2026-12-12T10:34+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -7950,10 +7950,10 @@
    "comments": 2,
    "views": 10,
    "length_s": 1231,
-   "yt_views": 8,
-   "yt_avg_s": 115,
-   "yt_avg_pct": 9.4,
-   "checked": "2026-12-09T04:43+00:00"
+   "yt_views": 10,
+   "yt_avg_s": 135,
+   "yt_avg_pct": 11.0,
+   "checked": "2026-12-12T10:34+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -8107,7 +8107,10 @@
    "comments": 2,
    "views": 2,
    "length_s": 1340,
-   "checked": "2026-12-09T10:33+00:00"
+   "yt_views": 2,
+   "yt_avg_s": 0,
+   "yt_avg_pct": 0,
+   "checked": "2026-12-12T10:34+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -8870,7 +8873,7 @@
    "yt_views": 0,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-09T04:43+00:00"
+   "checked": "2026-12-12T10:34+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -8901,7 +8904,7 @@
    "yt_views": 1,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-09T04:43+00:00"
+   "checked": "2026-12-12T10:34+00:00"
   }
  },
  {
@@ -9052,7 +9055,7 @@
    "yt_views": 1,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-09T10:33+00:00"
+   "checked": "2026-12-12T10:34+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -9198,7 +9201,7 @@
    "yt_views": 1,
    "yt_avg_s": 333,
    "yt_avg_pct": 38.4,
-   "checked": "2026-12-09T10:33+00:00"
+   "checked": "2026-12-12T10:34+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -9775,7 +9778,7 @@
    "yt_views": 0,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-09T04:43+00:00"
+   "checked": "2026-12-12T10:34+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -9949,10 +9952,10 @@
    "comments": 2,
    "views": 4,
    "length_s": 1666,
-   "yt_views": 3,
-   "yt_avg_s": 14,
-   "yt_avg_pct": 0.9,
-   "checked": "2026-12-09T10:33+00:00"
+   "yt_views": 4,
+   "yt_avg_s": 10,
+   "yt_avg_pct": 0.6,
+   "checked": "2026-12-12T10:34+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -10900,10 +10903,10 @@
    "comments": 2,
    "views": 2,
    "length_s": 2376,
-   "yt_views": 0,
-   "yt_avg_s": 0,
-   "yt_avg_pct": 0,
-   "checked": "2026-12-09T04:43+00:00"
+   "yt_views": 2,
+   "yt_avg_s": 29,
+   "yt_avg_pct": 1.3,
+   "checked": "2026-12-12T10:34+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -11065,11 +11068,11 @@
   "stats": {
    "likes": 0,
    "comments": 1,
-   "views": 11,
-   "yt_views": 0,
-   "yt_avg_s": 0,
-   "yt_avg_pct": 0,
-   "checked": "2026-12-09T10:33+00:00"
+   "views": 15,
+   "yt_views": 11,
+   "yt_avg_s": 80,
+   "yt_avg_pct": 5.8,
+   "checked": "2026-12-12T10:34+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -11088,11 +11091,11 @@
   "stats": {
    "likes": 0,
    "comments": 0,
-   "views": 1,
-   "yt_views": 0,
-   "yt_avg_s": 0,
-   "yt_avg_pct": 0,
-   "checked": "2026-12-09T10:33+00:00"
+   "views": 6,
+   "yt_views": 3,
+   "yt_avg_s": 33,
+   "yt_avg_pct": 73.8,
+   "checked": "2026-12-12T10:34+00:00"
   }
  },
  {
@@ -11897,13 +11900,25 @@
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
    "checked": "2026-12-12T04:34+00:00"
+  },
+  "title_test": {
+   "result": "swapped",
+   "views_before": 0,
+   "at": "2026-12-12T10:35+00:00",
+   "thumb": true
   }
  },
  {
   "date": "2026-12-11T14:31+00:00",
   "lang": "bn",
   "slot": "2026-12-11@20",
-  "pending_comments": [],
+  "pending_comments": [
+   {
+    "id": "2209135093006290",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=2075219796495716",
+    "after": 1797071700.0
+   }
+  ],
   "source": null,
   "idea_used": "an abandoned British-era sanatorium on a foggy hilltop near Kurseong, with secrets locked in its closed rooms",
   "trend_used": null,
@@ -12051,7 +12066,17 @@
   "hook_style": "voice",
   "diary": "লোকবিশ্বাস অনুযায়ী, নদীগর্ভে ডুবে যাওয়া কোনো পুরনো নৌযান বা তার ধ্বংসাবশেষের সাথে অনেক সময়ই অশুভ শক্তির যোগসূত্র থাকে বলে মনে করা হয়। বাংলার গ্রামীণ জনপদে নদীর বাঁকে বা চরে ঘূর্ণি তৈরি হওয়াকে অনেক সময় অতৃপ্ত আত্মার উপস্থিতির সাথে সম্পর্কিত করে দেখার চল রয়েছে।",
   "district": "darjeeling",
-  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-11-20.mp4"
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-11-20.mp4",
+  "stats": {
+   "likes": 0,
+   "comments": 2,
+   "views": 0,
+   "length_s": 1626,
+   "yt_views": 0,
+   "yt_avg_s": 0,
+   "yt_avg_pct": 0,
+   "checked": "2026-12-12T10:34+00:00"
+  }
  },
  {
   "date": "2026-12-12T08:31+00:00",
@@ -12214,5 +12239,150 @@
   "diary": "লোকবিশ্বাস অনুযায়ী, প্রাচীন ঔপনিবেশিক আমলের অবহেলিত হাসপাতাল বা পরিত্যক্ত চুনোপলস্তরা ভাঙা ভবনে অশরীরী ছায়া ও অদ্ভুত ঘটনার উপস্থিতি লক্ষ্য করা যায়। বহু পুরনো ঘড়ি বা প্রাচীন নিকেলের বস্তুর সাথেও অতীতে ঘটে যাওয়া কোনো ট্র্যাজেডির স্মৃতির সংযোগ থাকে বলে প্রচলিত আছে।",
   "district": "kolkata",
   "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-12-14.mp4"
+ },
+ {
+  "date": "2026-12-12T14:31+00:00",
+  "lang": "bn",
+  "slot": "2026-12-12@20",
+  "pending_comments": [
+   {
+    "id": "4651071905165576",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1112686821772490",
+    "after": 1797086700.0
+   },
+   {
+    "id": "1710182127353399",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1112686821772490",
+    "after": 1797158100.0
+   }
+  ],
+  "source": null,
+  "idea_used": null,
+  "trend_used": "A lone night-guard trapped inside an abandoned Dhaka jute mill hears heavy iron anklets echoing from the dark looms.",
+  "len_arm": null,
+  "listener_score": 4.0,
+  "fresh": {
+   "opening": "an ordinary morning that goes subtly wrong",
+   "telling": "first person, the one who lived it, years later",
+   "ghost": "a spirit that imitates the voices of the living",
+   "twist": "the ghost was protecting them",
+   "setting": "a railway junction at night",
+   "fear": "a family secret coming out",
+   "shape": "object",
+   "details": [
+    "a heavy bakelite station-clock pendulum wrapped in a frayed, moth-eaten woolen sweater tha",
+    "the persistent, rhythmic rasping of a dry jute-rope scrubbing against a limestone pillar d",
+    "the thick, cloying smell of scorched paraffin mixed with the sweet, decaying odor of crush",
+    "the local railway-junction belief that scattering a handful of burnt mustard seeds on the ",
+    "the everyday habit of stuffing torn strips of discarded platform-tickets into the cracks o"
+   ]
+  },
+  "style_pick": {
+   "sample": "style_sample_3.mp3",
+   "why": "horror, night",
+   "also": null
+  },
+  "discovery_id": null,
+  "story_class": null,
+  "true_sources": null,
+  "crossover": null,
+  "opening": "place",
+  "category": "notun",
+  "question_post": null,
+  "title_b": "অভিযোগ নাকি অভিশাপ? ফুলবাড়ির জুট মিলের রহস্য 😱",
+  "theme": "A lone night-guard trapped inside an abandoned Dhaka jute mill hears heavy iron anklets echoing from the dark looms.",
+  "format": "Riya and Tanmoy's team spends one night in a haunted place with their camera and recorder",
+  "part": 0,
+  "continues": false,
+  "series_id": null,
+  "title": "রাত-তদন্ত #3: ফুলবাড়ির পোড়ো তাঁতঘরের নূপুর 💀",
+  "festival": null,
+  "summary": "ফুলবাড়ির নদীপাড়ের পরিত্যক্ত জুট মিলের গুদামঘরে পাহারা দিতে এসে অণিন্দ্য মুখোমুখি হয় এক ভয়াবহ সত্যির। সমর কাকার চক্রান্ত আর চুয়ান্ন সালের নিখোঁজ চম্পা দির আত্মার নূপুরের শব্দে রাতে নেমে আসে মৃত্যুর ছায়া। শেষ পর্যন্ত কে বাঁচাবে অণিন্দ্যকে?",
+  "sequel_of": null,
+  "best_comment_id": null,
+  "special": "tadanta",
+  "viewer_story_id": null,
+  "classic_id": null,
+  "episode_summary": null,
+  "karna_origin": null,
+  "hidden": 4,
+  "mystery_answer": 0,
+  "facebook": "1112686821772490",
+  "youtube": "3U9DM7og1LE",
+  "fb_reel": "4651071905165576",
+  "fb_story": "1561782655784419",
+  "fb_reel2": "1710182127353399",
+  "yt_short": "KTuEiqFwhZY",
+  "thumb_src": "bot",
+  "timeline": {
+   "len": 1042,
+   "parts": [
+    [
+     0,
+     "⚡ ঝলক"
+    ],
+    [
+     10,
+     "শুরু"
+    ],
+    [
+     39,
+     "পুরনো সিন্দুকের রহস্য"
+    ],
+    [
+     188,
+     "বিষাক্ত আগুনের শিখা"
+    ],
+    [
+     249,
+     "চুনাপাথরের থামের শব্দ"
+    ],
+    [
+     323,
+     "শেষ খেয়ার বিদায়"
+    ],
+    [
+     391,
+     "চম্পার অতৃপ্ত আত্মা"
+    ],
+    [
+     444,
+     "মেঝের নিচে নূপুর"
+    ],
+    [
+     505,
+     "বিষাক্ত চায়ের গ্লাস"
+    ],
+    [
+     553,
+     "সত্যের উন্মেষ"
+    ],
+    [
+     613,
+     "অলৌকিক আত্মপ্রকাশ"
+    ],
+    [
+     708,
+     "পাপের শাস্তি"
+    ],
+    [
+     803,
+     "রক্ষণাবেক্ষণ ও সত্য"
+    ],
+    [
+     841,
+     "পুলিশের আগমন"
+    ],
+    [
+     912,
+     "অদৃশ্য রক্ষক"
+    ]
+   ]
+  },
+  "hook_style": "voice",
+  "diary": "লোকবিশ্বাস অনুযায়ী, নদীর ধারের পরিত্যক্ত বা পোড়ো কল-কারখানায় দীর্ঘকাল আগের কোনো অতৃপ্ত আত্মা বা মর্মান্তিক মৃত্যুর স্মৃতি লুকিয়ে থাকে, যা গভীর রাতে নানা শব্দ বা ঘটনার মধ্য দিয়ে প্রকাশিত হয়। গ্রামীণ বাংলায় এ ধরনের জনপদ বা জনশূন্য স্থান নিয়ে বহু ভীতি ও রহস্যজনক কাহিনীর প্রচলন রয়েছে।",
+  "tagline": "সেই রাতে বিষাক্ত চায়ের কাপে লুকিয়ে ছিল কোন রহস্য?",
+  "district": "medinipur_e",
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-12-20.mp4"
  }
 ]
