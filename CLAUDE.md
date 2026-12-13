@@ -450,3 +450,15 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   day on one key goes to the next key at once; a model is dropped only when every key is out); extras.tts_keys reads
   GEMINI_TTS_KEY_2..6 and the voice budget is 36 PER KEY (TTS_DAY_BUDGET = per key). Before: 12 Dec both the 7 AM and
   1 PM cartoons STOPPED with 0 voice requests left. The text key is never used for voices (it may be billed).
+- Cartoon becomes a PAINTED 2D cartoon (owner, 13 Dec 2026, after a Reel whose viewers left in the first second:
+  "Background, cartoon ektao valo hochhe na ... 2d new cartoon banan story wise daily toiri hobe"): the drawn tvtoon
+  puppets (square heads, sack bodies) did not match the good painted sets. Cartoon daily-story.yml: ANIM_MODE default
+  `painted` (repo variable ANIM_MODE=tvtoon = the puppets back), CARTOON_STYLE 2d, C25D_ACT/LOCK 1, C25D_KIDS 1, sks_act
+  cache. main.py: no puppets / tvtoon plan in painted mode -> the classic route paints every shot of the story with
+  the story's own cast sheet (new 2D ART_STYLE: hand-drawn feature-film look, natural proportions, same design in
+  every picture) -> each part gets `c25` meta and is rendered by the horror's `cartoon25d.render_scene` (copied with
+  depth25d / alive25d / act25d / lipsync_bn / walkcycle / vendor; same cartoon25d.py in both repos). C25D_KIDS=1 in
+  `detect_weather`: a bright day unless the story says night, mist only when named; C25D_FEAR / C25D_DIP default 0
+  there. Also: cartoon tags naming another series / hero are left out (the gate blocked the 12 Dec video for
+  'gopal bhar new episode' on a Gita story), and every finished cartoon leaves a QA sheet in assets/qa/cartoon_<hour>.jpg
+  (top row = the first 3 seconds).

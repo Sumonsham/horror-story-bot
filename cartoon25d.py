@@ -96,6 +96,11 @@ def detect_weather(place="", ambience=None, mood="creepy", texts=None):
         fog = 0.32
     day = any(w in hay for w in ("morning", "noon", "sunlight", "sunny", "daylight", "সকাল", "দুপুর", "সুबह", "दोपहर"))
     night = (not day) or any(w in hay for w in ("night", "midnight", "dark", "dusk", "evening", "রাত", "অন্ধকার", "সন্ধ্যা", "रात", "अँधेरा"))
+    if os.environ.get("C25D_KIDS") == "1":                      # (13 Dec 2026) the children's cartoon: a bright
+        haze = any(w in hay for w in ("fog", "mist", "smoke", "কুয়াশা", "ধোঁয়া", "कोहरा", "धुंध"))   # day unless the
+        fog = 0.28 if haze else 0.0                               # story says night; mist only when it is named
+        night = any(w in hay for w in ("night", "midnight", "rat ", "রাত", "रात", "অন্ধকার", "अँधेरा"))
+        embers = embers and not night
     return {
         "rain": rain and not indoor,
         "storm": storm,
