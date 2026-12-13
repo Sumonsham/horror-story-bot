@@ -53,7 +53,7 @@
    "url": "https://en.wikipedia.org/wiki/In_medias_res",
    "day": "2026-12-10",
    "used": 7,
-   "score": -1.6,
+   "score": -2.0,
    "last_used": "2026-12-13@14"
   },
   {
@@ -95,7 +95,7 @@
    "url": "https://en.wikipedia.org/wiki/Kishōtenketsu",
    "day": "2026-12-12",
    "used": 2,
-   "score": 0.0,
+   "score": -0.4,
    "last_used": "2026-12-12@20"
   },
   {
@@ -109,7 +109,7 @@
    "url": "https://en.wikipedia.org/wiki/Kishōtenketsu",
    "day": "2026-12-12",
    "used": 2,
-   "score": 0.0,
+   "score": -0.4,
    "last_used": "2026-12-12@20"
   },
   {
@@ -123,8 +123,47 @@
    "url": "https://en.wikipedia.org/wiki/Kishōtenketsu",
    "day": "2026-12-12",
    "used": 3,
-   "score": 0.0,
+   "score": -0.4,
    "last_used": "2026-12-13@14"
+  },
+  {
+   "id": "6901c665b7",
+   "kind": "structure",
+   "name": "Acute Peril Truncation Cut",
+   "how": "Conclude a narrative section or audio episode precisely at the apex of physical or supernatural threat rather than following through to its immediate consequence. Cut the narration mid-action—such as when a clawed hand wraps around an audio protagonist's ankle or a door splinters inward—leaving the listener with a sudden sharp silence or sudden musical cutoff. This forces the audience's mind to hold the unresolved horror across the transition until the next sequence begins.",
+   "check": "An editor can verify that the sequence terminates abruptly during a lethal confrontation or inescapable threat before revealing whether the protagonist survived or succumbed.",
+   "source": "wikipedia",
+   "source_title": "Cliffhanger",
+   "url": "https://en.wikipedia.org/wiki/Cliffhanger",
+   "day": "2026-12-14",
+   "used": 0,
+   "score": 0.0
+  },
+  {
+   "id": "8f9669494b",
+   "kind": "plot",
+   "name": "Dual Layered Jeopardy Handover",
+   "how": "Grant the protagonist a temporary, hard-won victory over an immediate monster or environmental trap to induce a brief sense of relief. Immediately follow that resolution with an unexpected sensory revelation that reveals an even larger, systemic horror awaiting them in the very place they retreated to. End the narrative segment on this newly escalated stakes threshold without providing an escape plan.",
+   "check": "An editor can confirm that the chapter resolves an acute tactical danger only to end moments later on a larger, unresolved revelation of existential peril.",
+   "source": "wikipedia",
+   "source_title": "Cliffhanger",
+   "url": "https://en.wikipedia.org/wiki/Cliffhanger",
+   "day": "2026-12-14",
+   "used": 0,
+   "score": 0.0
+  },
+  {
+   "id": "3d1db40b79",
+   "kind": "opening",
+   "name": "Augmented Vantage Crisis Resumption",
+   "how": "When opening an installment that follows a suspended moment of mortal dread, do not immediately play out the strike or escape. Instead, rewind the narrative timeline by several seconds to re-examine the suspended instant through an unseen acoustic detail or another character's spatial perspective. This technique re-immerses the listener into intense suspense while delivering a critical piece of narrative information before resolving the crisis.",
+   "check": "An editor can identify this technique if the opening paragraphs replay the prior scene's final moment with fresh sensory or contextual details before delivering the outcome.",
+   "source": "wikipedia",
+   "source_title": "Cliffhanger",
+   "url": "https://en.wikipedia.org/wiki/Cliffhanger",
+   "day": "2026-12-14",
+   "used": 0,
+   "score": 0.0
   }
  ],
  "days": {
@@ -161,6 +200,12 @@
   "2026-12-13": {
    "sources": [],
    "new": 0
+  },
+  "2026-12-14": {
+   "sources": [
+    "wikipedia"
+   ],
+   "new": 3
   }
  },
  "uses": {
@@ -227,7 +272,9 @@
   "2026-12-10@14",
   "2026-12-10@20",
   "2026-12-11@14",
-  "2026-12-11@20"
+  "2026-12-11@20",
+  "2026-12-12@14",
+  "2026-12-12@20"
  ],
  "studied": [
   "wiki:Bhoot (ghost)",
@@ -235,6 +282,8 @@
   "writer:Saki (The Open Window)",
   "wiki:In medias res",
   "wiki:Kishōtenketsu",
-  "writer:W. W. Jacobs (The Monkey's Paw)"
+  "writer:W. W. Jacobs (The Monkey's Paw)",
+  "writer:Ambrose Bierce",
+  "wiki:Cliffhanger"
  ]
 }
