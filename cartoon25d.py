@@ -139,6 +139,31 @@ def detect_motion(text="", action="", emotion="", speaker="", ghost_names=(), re
 
 
 # ------------------------------------------------------------------ audio envelope (pure WAV + ffmpeg fallback)
+def _scene_fade():
+    v = os.environ.get("C25D_SCENE_FADE")
+    if v is not None:
+        return v != "0"
+    return os.environ.get("C25D_KIDS", "0") != "1"
+
+
+def _nearest_fill(bgr, hole):
+    """fill the hole with the colour of the nearest painted pixel beside it, then soften only inside the hole -
+    a painted wall / sky / path stays its own clean colour behind the person (no blurred glow)"""
+    import cv2
+    src = ~hole
+    if not src.any():
+        return bgr
+    _, lab = cv2.distanceTransformWithLabels(hole.astype(np.uint8), cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL)
+    ys, xs = np.nonzero(src)
+    table = np.zeros((int(lab.max()) + 1, 3), np.uint8)
+    table[lab[ys, xs]] = bgr[ys, xs]
+    out = bgr.copy()
+    out[hole] = table[lab[hole]]
+    sm = cv2.GaussianBlur(out, (0, 0), 3.0)
+    out[hole] = sm[hole]
+    return out
+
+
 def voice_envelope(wav_path, fps):
     """Per-frame normalized speech loudness (0..1) from the scene's audio file."""
     if not wav_path or not os.path.exists(wav_path):
@@ -306,13 +331,22 @@ def split_25d_layers(img_path, W, H, cutout_fn=None):
         alpha = _clean_alpha(alpha)
         cov = float((alpha > 128).mean())
         if 0.025 <= cov <= 0.68:
-            hole = cv2.dilate((alpha > 36).astype(np.uint8) * 255, np.ones((27, 27), np.uint8))
-            sm_bgr = cv2.resize(bgr, (W // 2, H // 2), interpolation=cv2.INTER_AREA)
-            sm_hole = cv2.resize(hole, (W // 2, H // 2), interpolation=cv2.INTER_NEAREST)
-            inp = cv2.inpaint(sm_bgr, sm_hole, 9, cv2.INPAINT_TELEA)
-            bg_clean = cv2.resize(inp, (W, H), interpolation=cv2.INTER_CUBIC)
-            soft_hole = cv2.GaussianBlur(hole.astype(np.float32) / 255.0, (0, 0), 4.0)[..., None]
-            bg_clean = np.clip(bgr * (1.0 - soft_hole) + cv2.GaussianBlur(bg_clean, (0, 0), 2.5) * soft_hole, 0, 255).astype(np.uint8)
+            if os.environ.get("C25D_CLEAN_HOLE", "1") != "0":
+                # (14 Dec 2026, owner: "majhe majhe background er modhye boro cartoon er chaya") the old hole was 13 px
+                # wider than the person and filled with a blurred half-size smear - a pale person-shaped glow showed
+                # round him. Now: a tight hole, filled at full size with the nearest painted colours (crisp, no glow).
+                hole = cv2.dilate((alpha > 36).astype(np.uint8) * 255, np.ones((9, 9), np.uint8))
+                bg_clean = _nearest_fill(bgr, hole > 0)
+                soft_hole = cv2.GaussianBlur(hole.astype(np.float32) / 255.0, (0, 0), 1.5)[..., None]
+                bg_clean = np.clip(bgr * (1.0 - soft_hole) + bg_clean * soft_hole, 0, 255).astype(np.uint8)
+            else:
+                hole = cv2.dilate((alpha > 36).astype(np.uint8) * 255, np.ones((27, 27), np.uint8))
+                sm_bgr = cv2.resize(bgr, (W // 2, H // 2), interpolation=cv2.INTER_AREA)
+                sm_hole = cv2.resize(hole, (W // 2, H // 2), interpolation=cv2.INTER_NEAREST)
+                inp = cv2.inpaint(sm_bgr, sm_hole, 9, cv2.INPAINT_TELEA)
+                bg_clean = cv2.resize(inp, (W, H), interpolation=cv2.INTER_CUBIC)
+                soft_hole = cv2.GaussianBlur(hole.astype(np.float32) / 255.0, (0, 0), 4.0)[..., None]
+                bg_clean = np.clip(bgr * (1.0 - soft_hole) + cv2.GaussianBlur(bg_clean, (0, 0), 2.5) * soft_hole, 0, 255).astype(np.uint8)
 
             ys, xs = np.nonzero(alpha > 128)
             y0, y1 = int(ys.min()), int(ys.max())
@@ -871,8 +905,11 @@ def render_scene(
             "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
             "-i", audio, "-t", f"{dur + 0.06:.3f}",
             # (5 Dec 2026, Meta's numbers: viewers leave in the 1st second) the video's FIRST part never starts black
-            "-vf", ("" if idx == 0 and os.environ.get("FIRST_FRAME_BRIGHT") != "0" else "fade=t=in:st=0:d=0.4,")
-            + f"fade=t=out:st={max(0.0, dur - 0.4):.2f}:d=0.4,format=yuv420p",
+            # (14 Dec 2026, owner on the cartoon: a black flash between two places) the cartoon CUTS between places
+            # (C25D_SCENE_FADE=1 = the old dip to black; the horror keeps its dip)
+            "-vf", (("" if idx == 0 and os.environ.get("FIRST_FRAME_BRIGHT") != "0" else "fade=t=in:st=0:d=0.4,")
+                    + f"fade=t=out:st={max(0.0, dur - 0.4):.2f}:d=0.4,format=yuv420p") if _scene_fade() else
+            "format=yuv420p",
             "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-maxrate", "3800k", "-bufsize", "7600k",
             "-c:a", "aac", "-b:a", "160k", "-ar", str(SR), "-ac", "2", out,
         ],

@@ -22,6 +22,12 @@ def on(name="C25D_ALIVE"):
     return os.environ.get("C25D_ALIVE", "1") != "0" and os.environ.get(name, "1") != "0"
 
 
+def _clouds_on():
+    """drifting clouds: the cartoon (C25D_KIDS=1) by default, the horror only with C25D_CLOUDS=1"""
+    v = os.environ.get("C25D_CLOUDS")
+    return on() and (v == "1" if v is not None else os.environ.get("C25D_KIDS", "0") == "1")
+
+
 def prepare(L, seed=1, night=True, wind=0.45, length=900.0):
     """masks of the leaves and the water of this painting (once) -> L['alive']"""
     import cv2
@@ -64,6 +70,45 @@ def prepare(L, seed=1, night=True, wind=0.45, length=900.0):
             a = cv2.resize(cv2.GaussianBlur(keep.astype(np.float32), (0, 0), 3.0), (W, H))
             if float(a.mean()) >= 0.003:
                 out[name] = a.astype(np.float32)
+        # (14 Dec 2026, owner: "background animated korun sothik vabe jibonto") the CLOUDS drift: the open sky
+        # (blue / pale, joined to the top edge, not leaves) slides slowly sideways behind the trees and roofs
+        try:
+            if _clouds_on():
+                pale = ((s_ <= 60) & (v_ >= 150)).astype(np.uint8)
+                skyc = ((blue | pale) & (1 - leaf)).astype(np.uint8)
+                n2, lab2, st2, _ = cv2.connectedComponentsWithStats(skyc, 8)
+                sky = np.zeros_like(skyc)
+                for i in range(1, n2):
+                    if st2[i, cv2.CC_STAT_TOP] <= 0.03 * sh and st2[i, cv2.CC_STAT_AREA] >= 0.01 * sh * sw:
+                        sky[lab2 == i] = 1
+                sky[yy > 0.62] = 0
+                if L.get("has_fg") and "fg_a" in L:
+                    sky[cv2.resize(L["fg_a"], (sw, sh)) > 0.1] = 0
+                sky = cv2.erode(sky, np.ones((3, 3), np.uint8))
+                sky &= (lap < max(2.0, float(np.median(lap)) * 0.9)).astype(np.uint8)   # smooth sky, not fronds
+                sky = cv2.morphologyEx(sky, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
+                if sky.mean() >= 0.04:
+                    m = cv2.resize(cv2.GaussianBlur(sky.astype(np.float32), (0, 0), 2.0), (W, H))
+                    ys4 = np.nonzero(sky.any(1))[0]
+                    top_, bot_ = float(ys4.min()) / sh * H, float(ys4.max()) / sh * H
+                    # soft painted clouds (a few puffs each), drifting slowly, only over the open sky
+                    r = random.Random(seed + 5)
+                    cw, ch = int(W * 0.5), int(max(40, (bot_ - top_) * 0.5))
+                    clouds = []
+                    for k in range(3):
+                        c = np.zeros((ch, cw), np.float32)
+                        for j in range(r.randint(5, 9)):
+                            cx, cy = r.uniform(0.15, 0.85) * cw, r.uniform(0.45, 0.7) * ch
+                            rx, ry = r.uniform(0.07, 0.16) * cw, r.uniform(0.18, 0.32) * ch
+                            cv2.ellipse(c, (int(cx), int(cy)), (int(rx), int(ry)), 0, 0, 360, 1.0, -1, cv2.LINE_AA)
+                        c = cv2.GaussianBlur(c, (0, 0), 0.025 * cw)
+                        c = np.clip(c * 1.4, 0, 1)
+                        shade = np.linspace(1.0, 0.86, ch, dtype=np.float32)[:, None]   # lit top, soft grey belly
+                        clouds.append((c, shade, r.uniform(0, W * 1.6), top_ + r.uniform(0.0, 0.45) * (bot_ - top_),
+                                       r.uniform(0.75, 1.25), r.uniform(0.45, 0.7) * (0.35 if night else 1.0)))
+                    out["sky"] = (m.astype(np.float32), clouds, (7.0 + 8.0 * float(wind)) * H / 720.0)
+        except Exception:
+            out["sky"] = None
         if out["water"] is not None:
             ys, xs = np.nonzero(out["water"] > 0.85)
             if len(ys) > 40:
@@ -94,7 +139,7 @@ def background(L, sec):
     import cv2
     A = L.get("alive")
     bg = L["bg"]
-    if not A or not on() or (A["leaf"] is None and A["water"] is None):
+    if not A or not on() or (A["leaf"] is None and A["water"] is None and not A.get("sky")):
         return bg
     H, W = bg.shape[:2]
     px = H / 720.0
@@ -124,6 +169,24 @@ def background(L, sec):
     dx = cv2.resize(dx, (W, H), interpolation=cv2.INTER_LINEAR)
     dy = cv2.resize(dy, (W, H), interpolation=cv2.INTER_LINEAR)
     out = cv2.remap(bg, xx + dx, yy + dy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    if A.get("sky") and _clouds_on():
+        m, clouds, speed = A["sky"]
+        dt_ = out.dtype
+        o = out.astype(np.float32)
+        col = np.array([250, 250, 252], np.float32)
+        for (c, shade, x0, y0, sp, op) in clouds:
+            ch, cw = c.shape
+            period = W + cw
+            x = int(((x0 + sec * speed * sp) % period) - cw)
+            y = int(y0 - ch * 0.5)
+            xa, xb = max(0, x), min(W, x + cw)
+            ya, yb = max(0, y), min(H, y + ch)
+            if xa >= xb or ya >= yb:
+                continue
+            a_ = c[ya - y:yb - y, xa - x:xb - x] * op * m[ya:yb, xa:xb]
+            cc = col[None, None, :] * shade[ya - y:yb - y, :, None]
+            o[ya:yb, xa:xb] = o[ya:yb, xa:xb] * (1 - a_[..., None]) + cc * a_[..., None]
+        out = np.clip(o, 0, 255).astype(dt_) if dt_ == np.uint8 else o
     if A["water"] is not None and on("C25D_WATER"):
         wm = A["water"]
         if "wbox" not in A:                            # glints only inside the water's own box

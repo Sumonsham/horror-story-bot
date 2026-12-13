@@ -462,3 +462,16 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   there. Also: cartoon tags naming another series / hero are left out (the gate blocked the 12 Dec video for
   'gopal bhar new episode' on a Gita story), and every finished cartoon leaves a QA sheet in assets/qa/cartoon_<hour>.jpg
   (top row = the first 3 seconds).
+- Vector cartoon again + V4 look (owner, 14 Dec 2026: "victor character rakhte bollam. Sudhu aro morden r aro
+  realistic"; "body shape ... realistic, dress ... realistic indian traditional"; "background hatey aka ... jibonto";
+  "background er modhye boro cartoon er chaya"): the cartoon's ANIM_MODE default is `tvtoon` again (repo variable
+  ANIM_MODE=painted = the painted 2D cartoon). tvtoon STYLE V4 (TVTOON_STYLE_V4=0 = before): thinner lines, adults
+  ~6.6 heads, a man's kurta never wider at the hips than the chest with a straight hem, shoulders capped, a REAL
+  draped dhoti with the pleated kochi (puppet.body_parts), shade3d deeper relief + light from above + rim light. Kids
+  sets: hand-painted gouache style (paintbg.KIDS_STYLE, TVTOON_HANDPAINT=0 = old); a set with painted FACES in it
+  (paintbg.people, YuNet) is painted again with paintbg.NO_PEOPLE (cartoon main.py, PAINT_PEOPLE_CHECK=0 off).
+  Drifting clouds over the open sky (tvtoon/livebg TVTOON_CLOUDS=0; alive25d only with C25D_KIDS=1 or
+  C25D_CLOUDS=1). cartoon25d: the cut-out person's hole is filled tight with the nearest painted colours (the old
+  blurred 13 px fill showed as a pale person-shaped halo; C25D_CLEAN_HOLE=0 = old); kids mode CUTS between places
+  (C25D_SCENE_FADE=1 = the dip; the horror keeps its dip). Cartoon mode `tvtoon_demo` (nothing posted). The painted
+  puppet-rig experiment in the cartoon repo (paintrig.py, rigscene.py) was stopped by the owner - unused.

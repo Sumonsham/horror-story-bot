@@ -20,12 +20,19 @@ LINE = (0.16, 0.10, 0.08)
 # outer silhouette, a two-tone cel shadow on every part. TVTOON_STYLE_V3=0 = the look before.
 STYLE_V3 = os.getenv("TVTOON_STYLE_V3", "1") != "0"
 
+# (owner, 14 Dec 2026: "victor character ... aro morden r aro realistic") thinner modern lines, no sack bellies,
+# a deeper lit relief (shade3d) - TVTOON_STYLE_V4=0 = the 5 Dec look
+STYLE_V4 = os.getenv("TVTOON_STYLE_V4", "1") != "0"
+
+
 def real_k(spec):
     """owner 29 Nov 2026: 'the characters should look at least a little like real people' - grown-ups about 6 heads
     tall instead of a toy's 4.9, children a little less big-headed (TVTOON_REAL_PROP=0: the old toy proportions)"""
     if os.getenv("TVTOON_REAL_PROP", "1") == "0" or spec.get("animal") or spec.get("ghost_form"):
         return 1.0
     h = float(spec.get("heads") or 5)
+    if STYLE_V4:            # (14 Dec 2026, owner: "body shape gulo jeno realistic") grown-ups about 6.6 heads
+        return 1.32 if h >= 4.2 else 1.14 if h >= 3.0 else 1.0
     return 1.22 if h >= 4.2 else 1.10 if h >= 3.0 else 1.0
 
 
@@ -45,10 +52,12 @@ def proportions(spec):
     return {"H": H, "head_h": hh, "head_w": hh * spec["head"]["w"], "neck": neck, "leg": leg, "pelvis_up": pelvis_up,
             "torso": torso, "foot_h": foot_h, "thigh": thigh, "shin": shin,
             "uarm": arm * 0.43, "farm": arm * 0.37, "hand": arm * (0.205 if STYLE_V3 else 0.24),
-            "shoulder": hb * b["shoulder"], "shoulder_drop": torso * 0.13, "hip": hb * b["hip"],
+            "shoulder": hb * (min(b["shoulder"], 0.74) if (STYLE_V4 and b["shoulder"] > 0.74) else b["shoulder"]),
+            "shoulder_drop": torso * 0.13, "hip": hb * b["hip"],
             "waist": hb * b["waist"], "chest": hb * b.get("chest", b["shoulder"] * 0.95),
             "arm_r": hb * b.get("arm_r", 0.1), "leg_r": hb * b.get("leg_r", 0.13), "belly": b.get("belly", 0.0),
-            "stoop": b.get("stoop", 0.0), "lw": H * (0.0048 if STYLE_V3 else 0.0055) * spec.get("line_scale", 1.0)}
+            "stoop": b.get("stoop", 0.0),
+            "lw": H * ((0.0036 if STYLE_V4 else 0.0048) if STYLE_V3 else 0.0055) * spec.get("line_scale", 1.0)}
 
 
 # 29 Nov 2026 (owner: "they look like boxes - a real body structure"): limbs with their muscles - the shoulder /
@@ -899,8 +908,15 @@ def torso_pts(P, spec, C, hem):
     T = P["torso"]
     k = 1.0 - 0.10 * abs(C.body_turn)
     sh, ch, wa, hp = P["shoulder"] * k, P["chest"] * k, P["waist"] * k, P["hip"] * k
-    belly = P["belly"]
+    belly = min(P["belly"], 0.07) if STYLE_V4 else P["belly"]     # (V4: a round belly, never a sack)
     nw = P["head_w"] * 0.17
+    if STYLE_V4 and spec.get("gender") != "female" and not any(w in str(spec.get("category", ""))
+                                                                 for w in ("female", "girl", "woman")):
+        # (14 Dec 2026, owner: "body shape gulo jeno realistic") a man's kurta falls from the shoulders: never wider
+        # at the hips than at the chest, a straight hem (it read as a sack / a ball)
+        ch = min(ch, sh * 1.0)
+        wa = min(wa, sh * 0.93)
+        hp = min(hp, sh * 0.97)
     if os.getenv("TVTOON_SHAPE_V2", "1") != "0":
         # (owner 29 Nov 2026: 'no low-effort look') real shoulders that slope down from the neck instead of a flat box
         # top, and a round belly that is widest at the middle and tucks in at the hem (it looked like a sack)
@@ -912,6 +928,8 @@ def torso_pts(P, spec, C, hem):
                      (wa * waist_in * (1 + belly * 1.0), -0.38 * T), (ch * (1 + belly * 0.35), -0.60 * T),
                      (sh * 0.99, -T * 0.80), (sh * 0.92, -T * 0.90), (sh * 0.70, -T * 0.965), (nw * 1.55, -T * 1.02)]
             left = [(-x, y) for x, y in reversed(right)]
+            if STYLE_V4:                # a straight hem (two points on it), not a round bottom
+                return [(right[0][0] * 0.35, hem)] + right + [(0, -T * 1.0)] + left + [(-right[0][0] * 0.35, hem)]
             return right + [(0, -T * 1.0)] + left
         right = [(max(hp, wa) * (1.0 - 0.18 * min(1.0, belly * 4)), hem), (max(hp, wa * waist_in) * (1 + belly * 1.25), -0.14 * T),
                  (wa * waist_in * (1 + belly * 0.9), -0.36 * T), (ch * (1 + belly * 0.3), -0.60 * T), (sh * 0.99, -T * 0.80),
@@ -966,6 +984,56 @@ def body_parts(spec, P):
         def pel_paint(ctx, C):
             G.line(ctx, [(0, -P["pelvis_up"] * 0.6), (0, H * 0.04)], lw * 0.7, G.shade(C.col[gcol], 0.6))
         parts.append(Part("root", pel_sil, pel_paint))
+
+    if typ == "kurta_dhoti" and STYLE_V4:
+        # (owner, 14 Dec 2026: "dress jeno realistic indian traditional hoi") a real DHOTI: one loose cloth draped
+        # round both thighs down past the knees (not two tubes), the pleated front fold (kochi) hanging in the
+        # middle to the shins, soft folds - it follows the knees as the legs move
+        def dh_pts(C):
+            ka = C.local("root", *C.sk.joint(C.W, "shin_a", 0.0))
+            kb = C.local("root", *C.sk.joint(C.W, "shin_b", 0.0))
+            r = P["leg_r"]
+            hp = P["hip"] * 1.02
+            top = -P["pelvis_up"] * 1.1
+            lo_a, lo_b = ka[1] + P["shin"] * 0.18, kb[1] + P["shin"] * 0.18
+            mid_y = min(ka[1], kb[1]) - P["thigh"] * 0.12
+            sway = C.st.get("cloth", 0.0) * r * 0.6
+            l_, r_ = (ka, lo_a, -1) if ka[0] <= kb[0] else (kb, lo_b, -1), (kb, lo_b, 1) if ka[0] <= kb[0] else (ka, lo_a, 1)
+            (kl, yl, _), (kr, yr, _) = l_, r_
+            return [(-hp, top), (hp, top), (hp * 1.06, H * 0.05), (kr[0] + r * 1.75 + sway, yr - r * 0.2),
+                    (kr[0] + r * 1.2 + sway, yr + r * 0.25), (kr[0] - r * 0.9 + sway, yr + r * 0.1),
+                    ((kl[0] + kr[0]) / 2 + sway, mid_y), (kl[0] + r * 0.9 + sway, yl + r * 0.1),
+                    (kl[0] - r * 1.2 + sway, yl + r * 0.25), (kl[0] - r * 1.75 + sway, yl - r * 0.2),
+                    (-hp * 1.06, H * 0.05)]
+
+        def dh_sil(ctx, C):
+            ctx.new_path()
+            G.smooth(ctx, dh_pts(C), tension=0.32)
+
+        def dh_paint(ctx, C):
+            main = C.col["dhoti"]
+            pts = dh_pts(C)
+            shadow_side(ctx, lambda c: G.smooth(c, dh_pts(C), tension=0.32), G.shade(main, 0.86), -P["hip"] * 0.3, 0)
+            fold = G.shade(main, 0.72)
+            r = P["leg_r"]
+            for (kx, ky) in (pts[4], pts[8]):                  # the cloth gathers round each knee
+                G.line(ctx, [(kx * 0.55, H * 0.06), (kx * 0.92, ky - r * 1.2)], lw * 0.55, fold)
+                G.line(ctx, [(kx * 0.3, H * 0.09), (kx * 0.75, ky - r * 0.4)], lw * 0.45, fold)
+            # the kochi: the pleated front fold from the waist down the middle, its hem in a zigzag
+            cy0, cy1 = -P["pelvis_up"] * 0.6, pts[6][1] + P["shin"] * 0.75
+            w0, w1 = P["hip"] * 0.16, P["hip"] * 0.24
+            sw = C.st.get("cloth", 0.0) * r * 0.8
+            kp = [(-w0, cy0), (w0, cy0), (w1 + sw, cy1 - r * 0.3), (w1 * 0.5 + sw, cy1), (sw, cy1 - r * 0.35),
+                  (-w1 * 0.5 + sw, cy1), (-w1 + sw, cy1 - r * 0.3)]
+            ctx.new_path()
+            G.smooth(ctx, kp, tension=0.2)
+            fill(ctx, G.shade(main, 1.04), keep=True)
+            stroke(ctx, LINE, lw * 1.2)
+            for k in (-1, 0, 1):
+                G.line(ctx, [(k * w0 * 0.55, cy0 + r), (k * w1 * 0.6 + sw, cy1 - r * 0.5)], lw * 0.45, fold)
+            if C.col.get("border") is not None:                # a thin coloured border along the kochi's edge
+                G.line(ctx, [(w0, cy0), (w1 + sw, cy1 - r * 0.3)], lw * 0.9, C.col["border"])
+        parts.append(Part("root", dh_sil, dh_paint))
 
     if typ in ("saree", "frock"):
         def skirt_pts(C):
@@ -1035,8 +1103,8 @@ def body_parts(spec, P):
         pts = torso_pts(P, spec, C, hem)
         if typ == "kurta_dhoti":                       # the kurta flares to the knees (a big belly: it hangs straight)
             fl = (1.07 if P["belly"] < 0.05 else 1.02) if SHAPE_V2 else 1.18   # (a bell 1.18 read as a box)
-            pts[0] = (pts[0][0] * fl, pts[0][1])
-            pts[-1] = (pts[-1][0] * fl, pts[-1][1])
+            for i_ in ((0, 1, -1, -2) if STYLE_V4 else (0, -1)):
+                pts[i_] = (pts[i_][0] * fl, pts[i_][1])
         return pts
 
     def t_sil(ctx, C):

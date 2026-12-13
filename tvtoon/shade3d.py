@@ -56,10 +56,24 @@ def apply(arr, h_px, sun=-1.0, light=None, strength=1.0, bg=None):
     L = np.array([0.52 * float(sun), -0.62, 0.58], np.float32)
     L /= np.linalg.norm(L)
     diff = (-gx * L[0] - gy * L[1] + L[2]) * nz                                     # Lambert on the relief
-    st_ = float(strength)
+    # (owner, 14 Dec 2026: "victor character ... aro morden r aro realistic") STYLE V4: a deeper relief, the key
+    # light falling from above (lighter shoulders, a darker hem), a thin rim of light on the sun side
+    v4 = os.environ.get("TVTOON_STYLE_V4", "1") != "0"
+    st_ = float(strength) * (1.7 if v4 else 1.0)
     shade = 1.0 + st_ * 0.6 * (diff - L[2])                                         # flat middle = unchanged
     occ = 1.0 - st_ * 0.10 * (1.0 - q) ** 2                                          # soft shadow along the lines
-    k = big(np.clip(shade * occ, 0.72, 1.25).astype(np.float32))
+    kk_ = shade * occ
+    if v4:
+        yy_ = np.linspace(0.0, 1.0, kk_.shape[0], dtype=np.float32)[:, None]
+        kk_ = kk_ * (1.07 - 0.16 * yy_)                                              # light from above
+        # rim light: the outer edge on the sun's side (towards x = sun) lights up in a thin band
+        dO = cv2.distanceTransform((small(aa.astype(np.float32)) > 0.5).astype(np.uint8), cv2.DIST_L2, 3)
+        band = np.clip(1.0 - dO / max(1.5, 0.012 * float(h_px) / f), 0, 1)
+        side = np.clip(-gx * float(sun) * 6.0, 0, 1) if False else None
+        cx_ = np.linspace(-1.0, 1.0, kk_.shape[1], dtype=np.float32)[None, :]
+        towards = np.clip(cx_ * float(sun), 0, 1) ** 0.7
+        kk_ = kk_ + 0.30 * band * towards
+    k = big(np.clip(kk_, 0.66, 1.32).astype(np.float32))
     m = inside.astype(bool) & ~ink
     km = k[m][:, None]
     lc = np.array(light[:3] if light else (1.0, 0.97, 0.9), np.float32)[::-1]          # (BGR)

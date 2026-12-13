@@ -25,9 +25,16 @@ import re
 
 import numpy as np
 
-KIDS_STYLE = ("bright cheerful children's picture-book cartoon background painting, Indian Bengali setting, soft "
-              "clean outlines, warm friendly colours, gentle sunlight, simple readable shapes, flat ground, "
-              "family friendly, no text, no letters, no watermark")
+# (owner, 14 Dec 2026: "parle background hatey aka banan") a HAND-PAINTED look: visible brush strokes and paper,
+# like a traditional animated film's painted background (TVTOON_HANDPAINT=0 = the earlier picture-book style)
+KIDS_STYLE = (("hand-painted animation background art, traditional gouache and watercolour on paper with visible soft "
+               "brush strokes and paper grain, painted by a background artist for a modern 2D animated feature film, "
+               "Indian Bengali setting, rich natural light and soft shadows, layered depth with atmospheric haze, "
+               "warm friendly colours, flat ground, family friendly, no text, no letters, no watermark")
+              if __import__("os").environ.get("TVTOON_HANDPAINT", "1") != "0" else
+              ("bright cheerful children's picture-book cartoon background painting, Indian Bengali setting, soft "
+               "clean outlines, warm friendly colours, gentle sunlight, simple readable shapes, flat ground, "
+               "family friendly, no text, no letters, no watermark"))
 HORROR_STYLE = ("2.5D dark Bengali horror cartoon background illustration, crisp ink outlines, painted depth, cold "
                 "blue shadows with warm lamp light, eerie but not gory, no text, no letters, no watermark")
 
@@ -142,6 +149,22 @@ def usable(img):
     if s < 12:
         return False, "one flat colour"
     return True, "ok"
+
+
+def people(img):
+    """how many PAINTED faces a set painting has (owner, 14 Dec 2026: "background er modhye boro cartoon er chaya" -
+    a painted figure stood behind our animated characters). YuNet faces (act25d's cached model); the body detector
+    was not used - it 'found' a person in an empty court hall. 0 when the detector is not available."""
+    try:
+        import act25d as A
+        bgr = np.ascontiguousarray(np.asarray(img.convert("RGB"))[..., ::-1])
+        return len([f for f in A._yunet(bgr) if f[14] >= 0.75 and f[2] >= 0.025 * bgr.shape[1]])
+    except Exception:
+        return 0
+
+
+NO_PEOPLE = ("ABSOLUTELY EMPTY PLACE: there is NOBODY in this picture - no person, no figure, no silhouette, no "
+             "face, no statue of a person, no shadow of a person, no animal. ")
 
 
 def strip(img, out_w, out_h):

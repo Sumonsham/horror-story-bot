@@ -37,6 +37,28 @@ def build(rgb, feet=0.8):
     water[yy <= max(0.45, feet - 0.4)] = 0                  # water lies on the ground, below the horizon
     out = {"cover": {}}
     k = np.ones((5, 5), np.uint8)
+    # (owner, 14 Dec 2026: "background animated korun sothik vabe jibonto") the open sky gets drifting clouds
+    try:
+        g_ = cv2.cvtColor(small, cv2.COLOR_RGB2GRAY).astype(np.float32)
+        lap = cv2.GaussianBlur(np.abs(cv2.Laplacian(g_, cv2.CV_32F)), (0, 0), 4)
+        pale = ((S_ <= 60) & (V_ >= 150)).astype(np.uint8)
+        skyc = ((blue | pale) & (1 - leaf) & (lap < max(2.0, float(np.median(lap)) * 0.9))).astype(np.uint8)
+        n2, lab2, st2, _ = cv2.connectedComponentsWithStats(skyc, 8)
+        sky = np.zeros_like(skyc)
+        for i in range(1, n2):
+            if st2[i, cv2.CC_STAT_TOP] <= 0.03 * sh and st2[i, cv2.CC_STAT_AREA] >= 0.01 * sh * sw:
+                sky[lab2 == i] = 1
+        sky[yy > min(0.62, feet - 0.1)] = 0
+        sky = cv2.morphologyEx(sky, cv2.MORPH_OPEN, k)
+        if sky.mean() >= 0.04 and os.environ.get("TVTOON_CLOUDS", "1") != "0":
+            a = cv2.resize(cv2.GaussianBlur(sky.astype(np.float32), (0, 0), 2.0), (w, h))
+            a8 = np.ascontiguousarray((np.clip(a, 0, 1) * 255).astype(np.uint8))
+            stride = cairo.ImageSurface.format_stride_for_width(cairo.FORMAT_A8, w)
+            buf = np.zeros((h, stride), np.uint8)
+            buf[:, :w] = a8
+            out["sky"] = (cairo.ImageSurface.create_for_data(buf, cairo.FORMAT_A8, w, h, stride), buf)
+    except Exception:
+        out["sky"] = None
     for name, m in (("leaf", leaf), ("water", water)):
         m = cv2.morphologyEx(m, cv2.MORPH_OPEN, k)
         n, lab, stats, _ = cv2.connectedComponentsWithStats(m, 8)
@@ -124,7 +146,13 @@ def apply(surf, W, H, matrix, ox, oy, masks, t, wind=0.45, zoom=1.0):
             shimmer[y0:y1, x0:x1] += sh
         dx_all[y0:y1, x0:x1] += dx * mm
         dy_all[y0:y1, x0:x1] += dy * mm
+    if masks.get("sky"):
+        try:
+            _clouds(view, W, H, _screen_mask(masks["sky"][0], matrix, ox, oy, W, H), t, wind, masks)
+        except Exception:
+            masks["sky"] = None
     if box is None:
+        surf.mark_dirty()
         return
     y0, y1, x0, x1 = box
     pad = int(12 * px) + 2
@@ -140,6 +168,45 @@ def apply(surf, W, H, matrix, ox, oy, masks, t, wind=0.45, zoom=1.0):
         moved[..., :3] = np.clip(moved[..., :3].astype(np.float32) + s, 0, 255).astype(np.uint8)
     view[y0:y1, x0:x1] = moved
     surf.mark_dirty()
+
+
+def _clouds(view, W, H, m, t, wind, masks):
+    """soft painted clouds drifting over the open sky only (behind trees and roofs); view = cairo BGRA pixels"""
+    import cv2
+    import random
+    ys = np.nonzero(m.max(1) > 0.3)[0]
+    if len(ys) < 8:
+        return
+    top_, bot_ = float(ys.min()), float(ys.max())
+    if "_clouds" not in masks:
+        r = random.Random(11)
+        cw, ch = int(W * 0.42), int(max(40, (bot_ - top_) * 0.55))
+        cl = []
+        for k in range(3):
+            c = np.zeros((ch, cw), np.float32)
+            for j in range(r.randint(5, 9)):
+                cx, cy = r.uniform(0.15, 0.85) * cw, r.uniform(0.45, 0.7) * ch
+                rx, ry = r.uniform(0.07, 0.16) * cw, r.uniform(0.18, 0.32) * ch
+                cv2.ellipse(c, (int(cx), int(cy)), (int(rx), int(ry)), 0, 0, 360, 1.0, -1, cv2.LINE_AA)
+            c = np.clip(cv2.GaussianBlur(c, (0, 0), 0.025 * cw) * 1.4, 0, 1)
+            cl.append((c, np.linspace(1.0, 0.86, ch, dtype=np.float32)[:, None], r.uniform(0, W * 1.5),
+                       r.uniform(0.0, 0.5), r.uniform(0.75, 1.25), r.uniform(0.45, 0.65)))
+        masks["_clouds"] = cl
+    speed = (7.0 + 8.0 * float(wind)) * H / 720.0
+    col = np.array([252, 250, 250], np.float32)              # (B, G, R)
+    for (c, shade, x0, yf, sp, op) in masks["_clouds"]:
+        ch, cw = c.shape
+        x = int(((x0 + t * speed * sp) % (W + cw)) - cw)
+        y = int(top_ + yf * (bot_ - top_) - ch * 0.5)
+        xa, xb, ya, yb = max(0, x), min(W, x + cw), max(0, y), min(H, y + ch)
+        if xa >= xb or ya >= yb:
+            continue
+        a_ = (c[ya - y:yb - y, xa - x:xb - x] * op * m[ya:yb, xa:xb])[..., None]
+        if float(a_.max()) <= 0.01:
+            continue
+        cc = col[None, None, :] * shade[ya - y:yb - y, :, None]
+        reg = view[ya:yb, xa:xb, :3].astype(np.float32)
+        view[ya:yb, xa:xb, :3] = (reg * (1 - a_) + cc * a_).astype(np.uint8)
 
 
 WIND_WORDS = [  # (strength, words) - the first that matches the scene's own words wins
