@@ -3916,7 +3916,7 @@
    "yt_views": 2,
    "yt_avg_s": 318,
    "yt_avg_pct": 29.8,
-   "checked": "2026-12-09T04:43+00:00"
+   "checked": "2026-12-13T04:35+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -10123,7 +10123,7 @@
    "yt_views": 4,
    "yt_avg_s": 23,
    "yt_avg_pct": 1.1,
-   "checked": "2026-12-10T04:33+00:00"
+   "checked": "2026-12-13T04:35+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -11231,12 +11231,12 @@
   "stats": {
    "likes": 1,
    "comments": 2,
-   "views": 0,
+   "views": 1,
    "length_s": 1388,
-   "yt_views": 0,
-   "yt_avg_s": 0,
-   "yt_avg_pct": 0,
-   "checked": "2026-12-10T04:33+00:00"
+   "yt_views": 1,
+   "yt_avg_s": 27,
+   "yt_avg_pct": 1.9,
+   "checked": "2026-12-13T04:35+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -12078,6 +12078,10 @@
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
    "checked": "2026-12-12T10:34+00:00"
+  },
+  "title_test": {
+   "result": "kept",
+   "views": 1
   }
  },
  {
@@ -12240,7 +12244,17 @@
   "hook_style": "voice",
   "diary": "লোকবিশ্বাস অনুযায়ী, প্রাচীন ঔপনিবেশিক আমলের অবহেলিত হাসপাতাল বা পরিত্যক্ত চুনোপলস্তরা ভাঙা ভবনে অশরীরী ছায়া ও অদ্ভুত ঘটনার উপস্থিতি লক্ষ্য করা যায়। বহু পুরনো ঘড়ি বা প্রাচীন নিকেলের বস্তুর সাথেও অতীতে ঘটে যাওয়া কোনো ট্র্যাজেডির স্মৃতির সংযোগ থাকে বলে প্রচলিত আছে।",
   "district": "kolkata",
-  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-12-14.mp4"
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-12-14.mp4",
+  "stats": {
+   "likes": 0,
+   "comments": 2,
+   "views": 1,
+   "length_s": 1811,
+   "yt_views": 0,
+   "yt_avg_s": 0,
+   "yt_avg_pct": 0,
+   "checked": "2026-12-13T04:35+00:00"
+  }
  },
  {
   "date": "2026-12-12T14:31+00:00",
@@ -12381,5 +12395,176 @@
   "tagline": "সেই রাতে বিষাক্ত চায়ের কাপে লুকিয়ে ছিল কোন রহস্য?",
   "district": "medinipur_e",
   "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-12-20.mp4"
+ },
+ {
+  "date": "2026-12-13T08:31+00:00",
+  "lang": "bn",
+  "slot": "2026-12-13@14",
+  "pending_comments": [
+   {
+    "id": "2048559039152568",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1181967014804043",
+    "after": 1797151500.0
+   },
+   {
+    "id": "1814512526289358",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1181967014804043",
+    "after": 1797222900.0
+   }
+  ],
+  "source": null,
+  "idea_used": null,
+  "trend_used": "A newly married couple shifts to a rented apartment in Konnagor where a local entity takes over the groom's body every midnight, forcing the bride to investigat",
+  "len_arm": null,
+  "listener_score": 7.0,
+  "fresh": {
+   "opening": "a phone call at the wrong hour",
+   "telling": "a young reporter investigating, interviewing people",
+   "ghost": "a ghost who repeats its last day",
+   "twist": "the victim is the one who caused it",
+   "setting": "a mela / fair ground after closing",
+   "fear": "isolation - nobody believes the hero",
+   "shape": "legend",
+   "details": [
+    "a heavy brass lottery-drum crank handle wrapped with a greasy piece of indigo lungi cloth ",
+    "the persistent, wet clicking of a plastic pocket-watch gear rattling loose inside an aband",
+    "the heavy, greasy smell of melting tallow-candles mixed with the sharp, fermented scent of",
+    "the local mela superstition that driving an iron tent-peg into a shadow after midnight tra",
+    "an everyday rural-fair habit of plugging empty bamboo flute ends with balls of chewed tama"
+   ]
+  },
+  "style_pick": {
+   "sample": "style_sample_1.mp3",
+   "why": "person",
+   "also": null
+  },
+  "discovery_id": "202612130100-x",
+  "story_class": "inspired",
+  "true_sources": [
+   {
+    "title": "Alambazar Math",
+    "url": "https://en.wikipedia.org/wiki/Alambazar_Math",
+    "site": "en.wikipedia.org",
+    "credible": true
+   }
+  ],
+  "crossover": null,
+  "opening": "place",
+  "category": "sotti",
+  "question_post": null,
+  "title_b": "মধ্যরাতে পোড়ো মেলার লটারি ড্র ঘোরায় কে? 🎰",
+  "theme": "a real reported haunting: The Haunted House of Alambazar Math",
+  "format": "a young reporter investigating, interviewing people",
+  "part": 0,
+  "continues": false,
+  "series_id": null,
+  "title": "আলমবাজারের সেই পোড়ো মেলার লটারি চক্র 🎰 😱",
+  "festival": null,
+  "summary": "পনেরো বছর আগের অগ্নিকাণ্ডে ভস্মীভূত আলমবাজারের পোড়ো মেলায় কেন মাঝরাতে ঢুকল রেডিও জার্নালিস্ট অর্ক? বন্ধ লটারির কাঠের গুমটিতে কার পোড়া হাত ড্রাম ঘুরিয়ে টিকিট চাইল? শেষ পর্যন্ত ভোরের আলোয় সে কি ফিরতে পারল?",
+  "sequel_of": null,
+  "best_comment_id": null,
+  "special": "",
+  "viewer_story_id": null,
+  "classic_id": null,
+  "episode_summary": null,
+  "karna_origin": null,
+  "hidden": 3,
+  "mystery_answer": 0,
+  "facebook": "1181967014804043",
+  "youtube": "dqtNMIrISXw",
+  "fb_reel": "2048559039152568",
+  "fb_story": "1674934347344249",
+  "fb_reel2": "1814512526289358",
+  "yt_short": "RmLXb5dtMis",
+  "thumb_src": "bot",
+  "timeline": {
+   "len": 2508,
+   "parts": [
+    [
+     0,
+     "⚡ ঝলক"
+    ],
+    [
+     9,
+     "শুরু"
+    ],
+    [
+     42,
+     "পোড়ো মেলার মাঠে প্রবেশ"
+    ],
+    [
+     232,
+     "কাঁপতে থাকা মাটির ভাঁড়"
+    ],
+    [
+     309,
+     "লটারির মরচে ধরা সিল"
+    ],
+    [
+     485,
+     "রাতপাহারাদার তনয় মজুমদার"
+    ],
+    [
+     696,
+     "বাঁশের কঞ্চির সাবধানবাণী"
+    ],
+    [
+     816,
+     "ছায়ার বুকে লোহার পেরেক"
+    ],
+    [
+     990,
+     "ভ্যাকুয়ামের নিস্তব্ধতা"
+    ],
+    [
+     1089,
+     "পুরোনো কেস ডায়েরির সত্য"
+    ],
+    [
+     1241,
+     "ছায়ার লটারি"
+    ],
+    [
+     1353,
+     "শিকড়ে বাঁধা পা"
+    ],
+    [
+     1492,
+     "অনন্ত গোলকধাঁধা"
+    ],
+    [
+     1636,
+     "পোড়া ক্যাশিয়ার"
+    ],
+    [
+     1732,
+     "ড্র-এর খাঁচা"
+    ],
+    [
+     1823,
+     "লোহার সিলমোহর"
+    ],
+    [
+     1895,
+     "মুক্তি ও প্রতিদান"
+    ],
+    [
+     1979,
+     "পাপের শিকল"
+    ],
+    [
+     2107,
+     "শেষ বিচার"
+    ],
+    [
+     2205,
+     "সাতাত্তর সেকেন্ডের নিঃশ্বাস"
+    ]
+   ]
+  },
+  "hook_style": "voice",
+  "diary": "লোকবিশ্বাস অনুযায়ী, পোড়ো বাড়ি বা ধ্বংসপ্রাপ্ত নদীর ধারের মেলাপ্রাঙ্গণে নাকি অতৃপ্ত আত্মারা তাদের শেষ মুহূর্তের ব্যস্ততা বা পুরোনো অভ্যেসগুলোর পুনরাবৃত্তি করে।",
+  "district": "hooghly",
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-13-14.mp4"
  }
 ]
