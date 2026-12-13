@@ -11411,7 +11411,15 @@
    "views_before": 0,
    "at": "2026-12-11T04:35+00:00",
    "thumb": true
-  }
+  },
+  "second_chance": {
+   "day": "2026-12-14",
+   "old": "তারানাথ তান্ত্রিক #6: চার নম্বর ওয়ার্ডের ভাঙা ক্লিপ 🏥",
+   "new": "তারানাথ তান্ত্রিক #6: হাসপাতালের ৪ নম্বর ওয়ার্ডে কার ছায়া?",
+   "views_then": 0,
+   "ok": true
+  },
+  "hook_done": true
  },
  {
   "date": "2026-12-10T08:31+00:00",
@@ -12261,13 +12269,7 @@
   "date": "2026-12-12T14:31+00:00",
   "lang": "bn",
   "slot": "2026-12-12@20",
-  "pending_comments": [
-   {
-    "id": "1710182127353399",
-    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1112686821772490",
-    "after": 1797158100.0
-   }
-  ],
+  "pending_comments": [],
   "source": null,
   "idea_used": null,
   "trend_used": "A lone night-guard trapped inside an abandoned Dhaka jute mill hears heavy iron anklets echoing from the dark looms.",
@@ -12578,11 +12580,6 @@
   "lang": "bn",
   "slot": "2026-12-13@20",
   "pending_comments": [
-   {
-    "id": "2815262488876370",
-    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=2447518389115679",
-    "after": 1797173100.0
-   },
    {
     "id": "1904460873903480",
     "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=2447518389115679",

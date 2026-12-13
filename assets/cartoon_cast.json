@@ -9316,5 +9316,872 @@
    "missing_fields": [],
    "complete": false
   }
+ },
+ "e57b0b4aa201": {
+  "name": "Prabhat",
+  "look": "A weathered 58-year-old head mason with deep forehead creases, salt-and-pepper stubble, sunburnt skin, wearing a faded khaki shirt over an off-white cotton dhoti, carrying brass measuring tools.",
+  "design": {
+   "skin": [
+    110,
+    150,
+    196
+   ],
+   "skin_dark": [
+    80,
+    112,
+    150
+   ],
+   "hair": [
+    225,
+    228,
+    230
+   ],
+   "hair_style": "bald",
+   "beard": [
+    70,
+    92,
+    119
+   ],
+   "moustache": null,
+   "shirt": [
+    100,
+    150,
+    170
+   ],
+   "shirt_dark": [
+    78,
+    117,
+    132
+   ],
+   "lower": [
+    210,
+    222,
+    230
+   ],
+   "shawl": null,
+   "feet": [
+    40,
+    48,
+    60
+   ],
+   "height": 1.0,
+   "build": 1.05,
+   "beard_len": "short",
+   "hem": 22,
+   "sleeve": "elbow",
+   "dhoti": true
+  },
+  "evidence": [
+   "পুরুষ, বৃদ্ধ",
+   "beard: 'stubble'",
+   "shirt",
+   "dhoti",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "salt-and-pepper stubble",
+    "sunburnt skin",
+    "wearing a faded khaki shirt over an off-white cotton dhoti"
+   ],
+   "not_drawn": [
+    "deep forehead creases",
+    "carrying brass measuring tools"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "c33f38f85013": {
+  "name": "Gourio",
+  "look": "A grief-stricken 35-year-old mason's assistant with hollow haunted eyes, gaunt cheekbones, wearing a dusty blue sleeveless banian and check lungi, with a miniature conch tied to his waist cord.",
+  "design": {
+   "skin": [
+    98,
+    136,
+    182
+   ],
+   "skin_dark": [
+    70,
+    100,
+    138
+   ],
+   "hair": [
+    22,
+    22,
+    26
+   ],
+   "hair_style": "short",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    150,
+    96,
+    52
+   ],
+   "shirt_dark": [
+    112,
+    70,
+    38
+   ],
+   "lower": [
+    228,
+    230,
+    232
+   ],
+   "shawl": null,
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 1.0,
+   "build": 1.0,
+   "dhoti": true
+  },
+  "evidence": [
+   "পুরুষ, প্রাপ্তবয়স্ক",
+   "dhoti",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "hollow haunted eyes",
+    "check lungi"
+   ],
+   "not_drawn": [
+    "A grief-stricken 35-year-old mason's assistant",
+    "gaunt cheekbones",
+    "wearing a dusty blue sleeveless banian",
+    "a miniature conch tied to his waist cord"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "b9b48ae57d37": {
+  "name": "Indrani",
+  "look": "A stern 34-year-old estate trustee with sharp aristocratic features, styled hair pinned up, wearing an austere maroon handloom saree, silver-rimmed spectacles, and an expression of haughty rationalism.",
+  "design": {
+   "skin": [
+    110,
+    150,
+    196
+   ],
+   "skin_dark": [
+    80,
+    112,
+    150
+   ],
+   "hair": [
+    18,
+    18,
+    22
+   ],
+   "hair_style": "bun",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    40,
+    30,
+    110
+   ],
+   "shirt_dark": [
+    31,
+    23,
+    85
+   ],
+   "lower": [
+    40,
+    30,
+    110
+   ],
+   "shawl": [
+    70,
+    120,
+    190
+   ],
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 0.94,
+   "build": 0.9,
+   "sari": true,
+   "glasses": [
+    30,
+    30,
+    34
+   ]
+  },
+  "evidence": [
+   "মহিলা, প্রাপ্তবয়স্ক",
+   "glasses",
+   "saree (রং লেখা আছে)",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "styled hair pinned up",
+    "wearing an austere maroon handloom saree",
+    "silver-rimmed spectacles"
+   ],
+   "not_drawn": [
+    "sharp aristocratic features",
+    "an expression of haughty rationalism"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "255c9d1b289b": {
+  "name": "Haranath",
+  "look": "The translucent, ashen apparition and skeleton of a 13-year-old boy with sunken hollow eye sockets, desiccated grey skin draped over frail ribs, wearing shredded remnants of yellow silk.",
+  "design": {
+   "skin": [
+    196,
+    206,
+    214
+   ],
+   "skin_dark": [
+    156,
+    164,
+    171
+   ],
+   "hair": [
+    20,
+    20,
+    24
+   ],
+   "hair_style": "short",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    60,
+    190,
+    230
+   ],
+   "shirt_dark": [
+    46,
+    148,
+    179
+   ],
+   "lower": [
+    70,
+    60,
+    52
+   ],
+   "shawl": null,
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 0.72,
+   "build": 0.86,
+   "child": true,
+   "ghost": true,
+   "alpha": 0.78,
+   "float": 16.0,
+   "ink": [
+    60,
+    40,
+    50
+   ],
+   "glow_eyes": [
+    210,
+    240,
+    250
+   ],
+   "pale": true,
+   "mist": true
+  },
+  "evidence": [
+   "পুরুষ, তরুণ",
+   "child: smaller body, bigger head",
+   "ghost: see-through, floating, glowing eyes",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "skeleton of a 13-year-old boy",
+    "sunken hollow eye sockets",
+    "desiccated grey skin draped over frail ribs"
+   ],
+   "not_drawn": [
+    "ashen apparition",
+    "wearing shredded remnants of yellow silk"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "74f4cb51cbfe": {
+  "name": "Bhairab Thakur",
+  "look": "Tall broad-shouldered occult investigator in his late forties, sharp piercing eyes, short salt-and-pepper beard, wearing a rustic off-white tussar kurta, rudraksha mala, holding a brass-tipped walking cane.",
+  "design": {
+   "skin": [
+    98,
+    136,
+    182
+   ],
+   "skin_dark": [
+    70,
+    100,
+    138
+   ],
+   "hair": [
+    22,
+    22,
+    26
+   ],
+   "hair_style": "short",
+   "beard": [
+    22,
+    22,
+    26
+   ],
+   "moustache": null,
+   "shirt": [
+    210,
+    222,
+    230
+   ],
+   "shirt_dark": [
+    163,
+    173,
+    179
+   ],
+   "lower": [
+    60,
+    70,
+    82
+   ],
+   "shawl": null,
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 1.07,
+   "build": 1.0,
+   "beard_len": "short",
+   "hem": 52,
+   "sleeve": "long",
+   "beads": true
+  },
+  "evidence": [
+   "পুরুষ, প্রাপ্তবয়স্ক",
+   "beard: 'beard'",
+   "kurta",
+   "mala",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "sharp piercing eyes",
+    "short salt-and-pepper beard",
+    "wearing a rustic off-white tussar kurta",
+    "rudraksha mala"
+   ],
+   "not_drawn": [
+    "holding a brass-tipped walking cane"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "c9ff74151037": {
+  "name": "Paltu",
+  "look": "Lanky wide-eyed youth in his early twenties, perpetually anxious expression, unkempt black hair, wearing a striped half-sleeved cotton shirt and dark rolled-up trousers, clutching a canvas shoulder bag.",
+  "design": {
+   "skin": [
+    104,
+    142,
+    186
+   ],
+   "skin_dark": [
+    74,
+    104,
+    142
+   ],
+   "hair": [
+    22,
+    22,
+    26
+   ],
+   "hair_style": "messy",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    60,
+    120,
+    160
+   ],
+   "shirt_dark": [
+    44,
+    90,
+    120
+   ],
+   "lower": [
+    90,
+    90,
+    96
+   ],
+   "shawl": null,
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 0.97,
+   "build": 0.92,
+   "hem": 22,
+   "sleeve": "half",
+   "bag": [
+    70,
+    110,
+    140
+   ]
+  },
+  "evidence": [
+   "পুরুষ, তরুণ",
+   "hair: messy",
+   "hair colour: black",
+   "shirt",
+   "trousers",
+   "bag",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "unkempt black hair",
+    "wearing a striped half-sleeved cotton shirt",
+    "dark rolled-up trousers",
+    "clutching a canvas shoulder bag"
+   ],
+   "not_drawn": [
+    "perpetually anxious expression"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "648fe3367ead": {
+  "name": "Subimal Roy",
+  "look": "Pale-faced government auditor in his late thirties, round wire-rimmed spectacles smeared with rain, wet woollen tweed coat over formal shirt, desperately clutching a heavy leather seal briefcase, pulling the leather audit kit from his wet coat and touching the heavy brass government seal inside",
+  "design": {
+   "skin": [
+    196,
+    206,
+    214
+   ],
+   "skin_dark": [
+    152,
+    160,
+    166
+   ],
+   "hair": [
+    22,
+    22,
+    26
+   ],
+   "hair_style": "short",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    150,
+    96,
+    52
+   ],
+   "shirt_dark": [
+    112,
+    70,
+    38
+   ],
+   "lower": [
+    60,
+    70,
+    82
+   ],
+   "shawl": null,
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 1.0,
+   "build": 1.0,
+   "glasses": [
+    30,
+    30,
+    34
+   ],
+   "hem": 22,
+   "sleeve": "elbow"
+  },
+  "evidence": [
+   "পুরুষ, প্রাপ্তবয়স্ক",
+   "skin: 'pale'",
+   "glasses",
+   "shirt",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "round wire-rimmed spectacles smeared",
+    "wet woollen tweed coat over formal shirt"
+   ],
+   "not_drawn": [
+    "rain",
+    "desperately clutching a heavy leather seal briefcase",
+    "pulling the leather audit kit from his wet coat",
+    "touching the heavy brass government seal inside"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "25323b910639": {
+  "name": "Tarit Kanti Deb",
+  "look": "Nervous aristocratic trustee in his fifties, receding oily hair, sharp trembling jawline, drenched off-white silk panjabi and embroidered shawl, eyes bulging in guilt and panic, huddled against the heavy iron charity chest with fresh blood trickling down both ears onto the floor",
+  "design": {
+   "skin": [
+    98,
+    136,
+    182
+   ],
+   "skin_dark": [
+    70,
+    100,
+    138
+   ],
+   "hair": [
+    22,
+    22,
+    26
+   ],
+   "hair_style": "short",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    210,
+    222,
+    230
+   ],
+   "shirt_dark": [
+    163,
+    173,
+    179
+   ],
+   "lower": [
+    228,
+    230,
+    232
+   ],
+   "shawl": [
+    60,
+    70,
+    90
+   ],
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 1.0,
+   "build": 1.0,
+   "hem": 52,
+   "sleeve": "long"
+  },
+  "evidence": [
+   "পুরুষ, প্রাপ্তবয়স্ক",
+   "kurta",
+   "shawl",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "receding oily hair",
+    "drenched off-white silk panjabi",
+    "embroidered shawl",
+    "eyes bulging in guilt"
+   ],
+   "not_drawn": [
+    "sharp trembling jawline",
+    "panic",
+    "huddled against the heavy iron charity chest",
+    "fresh blood trickling down both ears onto the floor"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "c1427cf17f34": {
+  "name": "Niharika Sen",
+  "look": "Quick-witted archaeological chemist in her early thirties, athletic build, drenched maroon khadi saree with an olive field jacket over it, damp hair pinned back, spectacles, carrying survey maps, woolen shawl dripping wet, face ghostly pale, and hands trembling violently",
+  "design": {
+   "skin": [
+    196,
+    206,
+    214
+   ],
+   "skin_dark": [
+    152,
+    160,
+    166
+   ],
+   "hair": [
+    18,
+    18,
+    22
+   ],
+   "hair_style": "bun",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    40,
+    30,
+    110
+   ],
+   "shirt_dark": [
+    31,
+    23,
+    85
+   ],
+   "lower": [
+    40,
+    30,
+    110
+   ],
+   "shawl": [
+    60,
+    70,
+    90
+   ],
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 0.94,
+   "build": 0.9,
+   "sari": true,
+   "glasses": [
+    30,
+    30,
+    34
+   ]
+  },
+  "evidence": [
+   "মহিলা, প্রাপ্তবয়স্ক",
+   "skin: 'pale'",
+   "glasses",
+   "saree (রং লেখা আছে)",
+   "shawl",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "drenched maroon khadi saree",
+    "damp hair pinned back",
+    "spectacles",
+    "woolen shawl dripping wet",
+    "face ghostly pale"
+   ],
+   "not_drawn": [
+    "athletic build",
+    "an olive field jacket over it",
+    "carrying survey maps",
+    "hands trembling violently"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "724bb09e6222": {
+  "name": "Bhabani Pal",
+  "look": "Frail gaunt estate gatekeeper in his late sixties, weather-beaten wrinkled face, white stubble, wearing a torn cotton undershirt and tattered dhoti, severe rectangular bruises crushing his chest, writhing on the black courtyard stones with deep rectangular contusions resembling heavy palanquin shafts imprinted on his drenched chest garment",
+  "design": {
+   "skin": [
+    110,
+    150,
+    196
+   ],
+   "skin_dark": [
+    80,
+    112,
+    150
+   ],
+   "hair": [
+    225,
+    228,
+    230
+   ],
+   "hair_style": "bald",
+   "beard": [
+    161,
+    185,
+    211
+   ],
+   "moustache": null,
+   "shirt": [
+    228,
+    230,
+    232
+   ],
+   "shirt_dark": [
+    177,
+    179,
+    180
+   ],
+   "lower": [
+    228,
+    230,
+    232
+   ],
+   "shawl": null,
+   "feet": [
+    40,
+    48,
+    60
+   ],
+   "height": 1.0,
+   "build": 1.05,
+   "beard_len": "short",
+   "hem": 22,
+   "sleeve": "elbow",
+   "dhoti": true
+  },
+  "evidence": [
+   "পুরুষ, বৃদ্ধ",
+   "beard: 'white stubble'",
+   "shirt",
+   "dhoti",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "weather-beaten wrinkled face",
+    "white stubble",
+    "wearing a torn cotton undershirt",
+    "tattered dhoti",
+    "writhing on the black courtyard stones"
+   ],
+   "not_drawn": [
+    "severe rectangular bruises crushing his chest",
+    "deep rectangular contusions resembling heavy palanquin shafts imprinted on his drenched chest garment"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "0c0f71ce24b7": {
+  "name": "Kerani Kailash Ghosh",
+  "look": "Spectral 1920s clerk entity formed of cold clinging mist, charcoal-blurred smudged face devoid of distinct features, tattered bloodstained colonial dhoti, emaciated neck showing garrote marks, floating four-toed muddy footprints, a pair of bare footprints with only four toes, a skeletal hand reaching towards the table with its skinless wrist wrapped in a hundred-year-old faded silk ribbon",
+  "design": {
+   "skin": [
+    196,
+    206,
+    214
+   ],
+   "skin_dark": [
+    156,
+    164,
+    171
+   ],
+   "hair": [
+    22,
+    22,
+    26
+   ],
+   "hair_style": "short",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    150,
+    96,
+    52
+   ],
+   "shirt_dark": [
+    112,
+    70,
+    38
+   ],
+   "lower": [
+    228,
+    230,
+    232
+   ],
+   "shawl": null,
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 1.0,
+   "build": 1.0,
+   "dhoti": true,
+   "ghost": true,
+   "alpha": 0.78,
+   "float": 16.0,
+   "ink": [
+    60,
+    40,
+    50
+   ],
+   "glow_eyes": [
+    210,
+    240,
+    250
+   ],
+   "pale": true,
+   "mist": true
+  },
+  "evidence": [
+   "পুরুষ, প্রাপ্তবয়স্ক",
+   "dhoti",
+   "ghost: see-through, floating, glowing eyes",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "charcoal-blurred smudged face devoid of distinct features",
+    "tattered bloodstained colonial dhoti",
+    "its skinless wrist wrapped in a hundred-year-old faded silk ribbon"
+   ],
+   "not_drawn": [
+    "emaciated neck showing garrote marks",
+    "floating four-toed muddy footprints",
+    "a pair of bare footprints",
+    "only four toes",
+    "a skeletal hand reaching towards the table"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
  }
 }

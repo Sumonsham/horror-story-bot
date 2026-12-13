@@ -197,19 +197,19 @@
  },
  "subimal roy": {
   "motif": "gentle santoor melody",
-  "stories": 1
+  "stories": 2
  },
  "tarit kanti deb": {
   "motif": "single piano note reverb",
-  "stories": 1
+  "stories": 2
  },
  "niharika sen": {
   "motif": "soft eerie music box melody",
-  "stories": 1
+  "stories": 2
  },
  "bhabani pal": {
   "motif": "soft ghostly choir",
-  "stories": 1
+  "stories": 2
  },
  "sourav": {
   "motif": "eerie flute melody",
@@ -401,6 +401,30 @@
  },
  "stranger": {
   "motif": "eerie flute melody",
+  "stories": 1
+ },
+ "prabhat": {
+  "motif": "distant temple bell",
+  "stories": 1
+ },
+ "gourio": {
+  "motif": "bansuri flute soft",
+  "stories": 1
+ },
+ "indrani": {
+  "motif": "soft eerie music box melody",
+  "stories": 1
+ },
+ "haranath": {
+  "motif": "dark sitar drone",
+  "stories": 1
+ },
+ "paltu": {
+  "motif": "slow harmonium chord",
+  "stories": 1
+ },
+ "bhairab thakur": {
+  "motif": "single piano note reverb",
   "stories": 1
  }
 }

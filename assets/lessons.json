@@ -1,25 +1,24 @@
 {
  "horror_bn": {
-  "made": "2026-12-12T01:01+00:00",
+  "made": "2026-12-14T01:02+00:00",
   "lessons": [
-   "Reduce the intro length: Most viewers drop off within the first 30-45 seconds, so start the horror element immediately.",
-   "Prioritize Shorts: Short-form content has significantly higher retention (42.7%+) compared to long-form videos.",
-   "Tighten Chapter Openings: The first chapter is the most critical; ensure the hook is established before the 30-second mark.",
-   "Focus on 'Sotti' (True) and 'Tantrik' categories: These themes show higher engagement potential than abstract or classic literary adaptations.",
-   "Maintain consistent pacing: Avoid slow, descriptive build-ups in the first minute; jump straight into the conflict or the 'haunted' incident."
+   "Shorts perform better on retention; keep longer narrative videos under tighter pacing since viewers drop off early in chapters like the 0:30 mark.",
+   "First-person and localized rural or transit settings (like local trains and buses) hold viewer attention better than generic third-person radio dramas.",
+   "Openings need an immediate hook within the first 30 seconds to prevent early drop-offs identified in chapter drop data.",
+   "Stories featuring relatable professions (conductors, ticket masters, night guards) drive higher engagement than abstract historical pieces.",
+   "Endings should resolve with a moral dilemma or a haunting question that directly prompts community discussion in the comments."
   ],
   "titles": [
-   "Use specific locations: Titles mentioning recognizable places (e.g., Raniganj, Ranaghat) perform better than generic ones.",
-   "Incorporate high-stakes emojis: Titles with 💀, 🩸, or 👻 emojis in the thumbnail/title text show better click-through rates.",
-   "Frame as a question: Titles that pose a direct question to the viewer (e.g., 'What happened at...?' or 'Who is standing there?') drive more curiosity."
+   "Titles using specific localized landmarks, station names, or time markers (e.g., 'রাত ১২টার শেষ বাস') get higher click-through intent.",
+   "Swapping abstract titles for direct, high-stakes action phrases (e.g., 'ফোন বাজে' or 'ছায়াহীন কন্ডাক্টর') increases curiosity.",
+   "Adding relevant horror emojis (👻, 🚂, 🩸) alongside concise Bengali hooks improves visibility and immediate category recognition."
   ],
   "requests": [
-   "Stories involving haunted hospital wards and mysterious sounds in pipes.",
-   "Narratives exploring the moral ambiguity of ghosts (protector vs. evil spirit).",
-   "Encounters in desolate, fog-covered riverbanks or isolated chars.",
-   "Betrayal-themed horror stories set in railway stations.",
-   "Interactive storytelling where the audience is asked how they would react in the protagonist's situation.",
-   "Local folklore-based horror involving specific districts in Bengal."
+   "Protector spirits or complex entities like Kanaibabu who guard rather than just terrify",
+   "Fog-shrouded, deserted river islands (চর) and isolated rural locations",
+   "Moral dilemmas involving inherited family sins and past atonement",
+   "Characters dealing with eerie shadows, reflections, and cursed items like shadows with nails",
+   "Artifacts and curses granting grim wishes or supernatural power"
   ]
  }
 }

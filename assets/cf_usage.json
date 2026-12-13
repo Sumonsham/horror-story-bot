@@ -14,5 +14,21 @@
    "2": 1,
    "agnes": 131
   }
+ },
+ "2026-12-14": {
+  "requests": 142,
+  "ok": 138,
+  "errors": {
+   "quota": 1,
+   "safety": 3
+  },
+  "models": {
+   "flux-2-klein-4b": 141,
+   "flux-1-schnell": 1
+  },
+  "accounts": {
+   "1": 58,
+   "2": 84
+  }
  }
 }
