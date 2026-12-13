@@ -23,6 +23,34 @@ STYLE_V3 = os.getenv("TVTOON_STYLE_V3", "1") != "0"
 # (owner, 14 Dec 2026: "victor character ... aro morden r aro realistic") thinner modern lines, no sack bellies,
 # a deeper lit relief (shade3d) - TVTOON_STYLE_V4=0 = the 5 Dec look
 STYLE_V4 = os.getenv("TVTOON_STYLE_V4", "1") != "0"
+# (owner, 14 Dec 2026: a Bengali horror-cartoon video as the model - "dutor jonnoi") REAL FACES: smaller natural
+# eyes with a lid crease, a modelled nose (bridge + nostrils), thicker brows, stubble and smile lines on grown men,
+# no pink cheeks on men; village dress: sleeveless vest, gamchha on the head / round the waist, a checked lungi
+# (TVTOON_REAL_FACE=0 = the cartoon faces)
+REAL_FACE = os.getenv("TVTOON_REAL_FACE", "1") != "0"
+
+
+def _checks(ctx, x0, y0, x1, y1, base, step, lw):
+    """a woven check over the current clip: the gamchha's / lungi's own pattern"""
+    dark = G.shade(base, 0.62)
+    light = tuple(min(1.0, c * 0.6 + 0.4) for c in base)
+    k = 0
+    x = x0
+    while x < x1:
+        G.line(ctx, [(x, y0), (x, y1)], lw * (1.6 if k % 3 == 0 else 0.7), dark if k % 3 == 0 else light, smooth_it=False)
+        x += step
+        k += 1
+    y, k = y0, 0
+    while y < y1:
+        G.line(ctx, [(x0, y), (x1, y)], lw * (1.6 if k % 3 == 0 else 0.7), dark if k % 3 == 0 else light, smooth_it=False)
+        y += step
+        k += 1
+
+
+def _man(spec):
+    c = str(spec.get("category", ""))
+    return spec.get("gender") != "female" and not any(w in c for w in ("female", "girl", "woman", "boy", "child")) \
+        and not spec.get("animal") and float(spec.get("age") or 30) >= 16
 
 
 def real_k(spec):
@@ -149,6 +177,11 @@ HEAD_SHAPES = {   # x as a fraction of half head width, at y fractions of head h
 def head_points(P, spec, turn):
     hw, hh = P["head_w"] / 2, P["head_h"]
     s = HEAD_SHAPES[spec["head"]["shape"]]
+    if REAL_FACE and _man(spec):                    # a grown man's face: longer, a firmer jaw (the model video)
+        s = {k_: (0.55 * v + 0.45 * HEAD_SHAPES["long"][k_]) for k_, v in s.items()}
+        s["jaw"] = max(s["jaw"], 0.8)
+        s["chin"] = max(s["chin"], 0.42)
+        hw *= 0.94
     k = 1.0 - 0.06 * abs(turn)                          # a turned head is a little narrower
     sh = turn * hw * 0.06
     R_ = [(s["crown"], -0.94), (s["temple"], -0.70), (s["cheek"], -0.44), (s["jaw"], -0.18), (s["chin"], -0.04)]
@@ -175,6 +208,8 @@ def draw_eye(ctx, c, P, spec, face, cx, cy, side, squash):
     hh = P["head_h"]
     f = spec["face"]
     er = hh * f.get("eye_size", 0.075) * (1.08 if STYLE_V3 else 1.0)
+    if REAL_FACE and not f.get("child") and float(spec.get("age") or 30) >= 13:
+        er *= 0.88                                       # natural eyes (the big cartoon eyes looked like a toy)
     style = f.get("eye_style", "almond")
     ew = er * (1.32 if style == "almond" else 1.0 if style == "round" else 1.5 if style == "narrow" else 1.15) * squash
     eh = er * (0.9 if style == "almond" else 1.12 if style == "round" else 0.62 if style == "narrow" else 1.25)
@@ -202,6 +237,8 @@ def draw_eye(ctx, c, P, spec, face, cx, cy, side, squash):
     lx, ly = face.get("look", (0.0, 0.0))
     ix, iy = cx + lx * ew * 0.42, cy + ly * eh * 0.35 + eh * 0.05
     ir = eh * (0.74 if STYLE_V3 else 0.86) * (1.05 if style == "round" else 1.0) * (1.0 + 0.08 * f.get("child", 0))
+    if REAL_FACE:
+        ir *= 1.2                                       # a fuller dark iris (a real eye, not a dot)
     if wide > 0.5:
         ir *= 0.8
     ctx.new_path()
@@ -231,6 +268,9 @@ def draw_eye(ctx, c, P, spec, face, cx, cy, side, squash):
     G.smooth(ctx, [(cx - ew * 1.04, cy + eh * 0.05), (cx - ew * 0.55, min(top, cy) - eh * 0.25 * lid),
                    (cx + ew * 0.55, min(top, cy) - eh * 0.25 * lid), (cx + ew * 1.06, cy)], closed=False)
     stroke(ctx, LINE, lw * 1.35)
+    if REAL_FACE and lid > 0.3:                         # the lid crease above the eye
+        G.line(ctx, [(cx - ew * 0.75, min(top, cy) - eh * 0.55), (cx, min(top, cy) - eh * 0.78),
+                     (cx + ew * 0.85, min(top, cy) - eh * 0.5)], lw * 0.55, G.shade(spec["colours"]["skin"], 0.7))
     if STYLE_V3:                                        # v3: a short, light lower lid (no dark bag under the eye)
         G.line(ctx, [(cx - ew * 0.45, bot - eh * 0.08), (cx, bot + eh * 0.01), (cx + ew * 0.45, bot - eh * 0.08)], lw * 0.5,
                G.shade(spec["colours"]["skin"], 0.8))
@@ -261,7 +301,7 @@ def draw_brow(ctx, P, spec, face, cx, by, side, squash):
     inner = (cx - side * w * 0.8, y0 + din * u)
     mid = (cx + side * w * 0.05, y0 - curve * er * 0.32 + (din + dout) * u * 0.3)
     outer = (cx + side * w * 0.95, y0 + dout * u + er * 0.15)
-    th = hh * 0.028 * f.get("brow_thick", 1.0)
+    th = hh * 0.028 * f.get("brow_thick", 1.0) * (1.25 if REAL_FACE and _man(spec) else 1.0)
     G.line(ctx, [inner, mid, outer], th, G.rgb(f.get("brow_col", spec["colours"].get("hair", "#2a1a10"))))
 
 
@@ -289,6 +329,18 @@ def draw_nose(ctx, P, spec, nx, ny, turn):
                      (nx + 0.035 * sz, ny + 0.012 * sz), (nx + 0.06 * sz, ny - 0.03 * sz)], lw * 1.1, LINE)
         if not STYLE_V3:                                 # (v3: no pale stroke on the bridge - it read as a scratch)
             G.line(ctx, [(nx - 0.02 * sz, ny - 0.12 * sz), (nx - 0.03 * sz, ny - 0.06 * sz)], lw * 0.7, G.shade(LINE, 1.8))
+    if REAL_FACE and float(spec.get("age") or 30) >= 13 and not spec.get("animal"):
+        sh_ = G.shade(skin, 0.72)
+        # the bridge's shadow side, the wings of the nostrils and a soft shadow under the tip
+        G.line(ctx, [(nx - d * 0.035 * sz, ny - 0.19 * sz), (nx - d * 0.045 * sz, ny - 0.09 * sz),
+                     (nx - d * 0.06 * sz, ny - 0.02 * sz)], lw * 0.7, sh_)
+        for s_ in (-1, 1):
+            G.line(ctx, [(nx + s_ * 0.075 * sz, ny - 0.035 * sz), (nx + s_ * 0.085 * sz, ny - 0.005 * sz),
+                         (nx + s_ * 0.05 * sz, ny + 0.012 * sz)], lw * 0.8, G.shade(skin, 0.6))
+        ctx.new_path()
+        G.ellipse(ctx, nx, ny + 0.03 * sz, 0.05 * sz, 0.012 * sz)
+        ctx.set_source_rgba(*G.shade(skin, 0.7), 0.6)
+        ctx.fill()
 
 
 # mouth visemes: (width factor, open height, round, teeth top, teeth bottom, tongue)
@@ -419,12 +471,29 @@ def draw_face(ctx, C):
     L = feature_layout(P, spec, C.turn)
     hh, hw = P["head_h"], P["head_w"] / 2
     f = spec["face"]
-    if f.get("blush") or face.get("blush"):
+    if (f.get("blush") or face.get("blush")) and not (REAL_FACE and _man(spec)):
         for ex, ey, s, sq in L["eyes"]:
             ctx.new_path()
             G.ellipse(ctx, ex + s * hw * 0.12, ey + hh * 0.16, hw * 0.16 * sq, hh * 0.05)
             ctx.set_source_rgba(0.95, 0.45, 0.45, 0.30 + 0.25 * face.get("blush", 0))
             ctx.fill()
+    if REAL_FACE and _man(spec) and not f.get("beard"):
+        # stubble: a soft darker shade over the jaw and the upper lip (a grown man's face, not a doll's)
+        nx_, ny_ = L["nose"]
+        mx_, my_ = L["mouth"]
+        sc_ = G.shade(spec["colours"]["skin"], 0.78)
+        ctx.save()
+        ctx.new_path()
+        G.smooth(ctx, [(mx_ - hw * 0.62, my_ - hh * 0.10), (mx_ - hw * 0.3, ny_ + hh * 0.02), (mx_ + hw * 0.3, ny_ + hh * 0.02),
+                       (mx_ + hw * 0.62, my_ - hh * 0.10), (mx_ + hw * 0.5, my_ + hh * 0.1), (mx_, my_ + hh * 0.16),
+                       (mx_ - hw * 0.5, my_ + hh * 0.1)])
+        ctx.set_source_rgba(*sc_, 0.30 if f.get("stubble", 1) else 0.0)
+        ctx.fill()
+        ctx.restore()
+        if float(spec.get("age") or 30) >= 32 and not f.get("wrinkles"):
+            for s_ in (-1, 1):                              # the lines from the nose to the mouth
+                G.line(ctx, [(nx_ + s_ * hw * 0.16, ny_ - hh * 0.01), (mx_ + s_ * hw * 0.27, my_ - hh * 0.02)],
+                       P["lw"] * 0.5, G.shade(spec["colours"]["skin"], 0.68))
     if f.get("wrinkles"):
         lw = P["lw"] * 0.6
         wc = G.shade(spec["colours"]["skin"], 0.62)
@@ -454,7 +523,9 @@ def draw_face(ctx, C):
                        (mx, yy + hh * 0.005), (mx - w * 0.55, yy + hh * 0.025), (mx - w, yy + hh * 0.02), (mx - w * 0.5, yy - hh * 0.04)])
         fill(ctx, col)
         stroke(ctx, LINE, P["lw"] * 0.9)
-    if face.get("cheek", 0) > 0.05 and STYLE_V3:            # v3: a smile lifts soft round cheeks (no lines -
+    if face.get("cheek", 0) > 0.05 and STYLE_V3 and REAL_FACE and _man(spec):
+        pass                                                # (a grown man's smile: no pink cheeks)
+    elif face.get("cheek", 0) > 0.05 and STYLE_V3:            # v3: a smile lifts soft round cheeks (no lines -
         for ex, ey, s, sq in L["eyes"]:                     # the lines under the eyes read as tired bags)
             ctx.new_path()
             G.ellipse(ctx, ex + s * hw * 0.10, ey + hh * 0.15, hw * 0.15 * sq, hh * 0.045)
@@ -799,6 +870,26 @@ def headwear(spec, P, back, front):
     def T(C):
         return C.turn * hw * 0.1
 
+    if "gamchha_head" in acc:                             # a gamchha tied round the head (village men)
+        def g_sil(ctx, C):
+            t_ = T(C)
+            G.smooth(ctx, [(t_ - hw * 1.04, -hh * 0.78), (t_ - hw * 0.6, -hh * 0.90), (t_ + hw * 0.6, -hh * 0.90),
+                           (t_ + hw * 1.04, -hh * 0.78), (t_ + hw * 1.0, -hh * 0.67), (t_ + hw * 0.5, -hh * 0.76),
+                           (t_ - hw * 0.5, -hh * 0.76), (t_ - hw * 1.0, -hh * 0.67)], tension=0.35)
+
+        def g_paint(ctx, C):
+            gc = G.rgb(cols.get("gamchha_head", "#b8312f"))
+            ctx.save()
+            ctx.new_path()
+            g_sil(ctx, C)
+            ctx.clip()
+            _checks(ctx, T(C) - hw * 1.2, -hh * 1.0, T(C) + hw * 1.2, -hh * 0.6, gc, hh * 0.05, P["lw"] * 0.6)
+            ctx.restore()
+            ctx.new_path()                                   # the knot and a short tail at the side
+            G.ellipse(ctx, T(C) + hw * 0.98, -hh * 0.74, hw * 0.13, hh * 0.07)
+            fill(ctx, G.shade(gc, 0.85))
+            stroke(ctx, LINE, P["lw"] * 0.8)
+        front.append(Part("head", g_sil, g_paint))
     if "halo" in acc:                                     # a soft golden halo behind the head (no outline)
         def h_sil(ctx, C):
             ctx.arc(T(C), -hh * 0.62, hh * 0.95, 0, 2 * math.pi)
@@ -989,8 +1080,19 @@ def body_parts(spec, P):
         # (owner, 14 Dec 2026: "dress jeno realistic indian traditional hoi") a real DHOTI: one loose cloth draped
         # round both thighs down past the knees (not two tubes), the pleated front fold (kochi) hanging in the
         # middle to the shins, soft folds - it follows the knees as the legs move
+        lungi = cos.get("lower") == "lungi"
+
         def dh_pts(C):
             ka = C.local("root", *C.sk.joint(C.W, "shin_a", 0.0))
+            if lungi:                                       # a lungi: a straight checked tube to the mid-shin
+                kb_ = C.local("root", *C.sk.joint(C.W, "shin_b", 0.0))
+                r_ = P["leg_r"]
+                lo_ = max(ka[1], kb_[1]) + P["shin"] * 0.55
+                xl, xr = min(ka[0], kb_[0]) - r_ * 1.5, max(ka[0], kb_[0]) + r_ * 1.5
+                sw_ = C.st.get("cloth", 0.0) * r_ * 0.5
+                return [(-P["hip"] * 1.03, -P["pelvis_up"] * 1.1), (P["hip"] * 1.03, -P["pelvis_up"] * 1.1),
+                        (max(P["hip"] * 1.08, xr), H * 0.06), (xr + sw_, lo_ - r_ * 0.3), ((xl + xr) / 2 + sw_, lo_),
+                        (xl + sw_, lo_ - r_ * 0.3), (min(-P["hip"] * 1.08, xl), H * 0.06)]
             kb = C.local("root", *C.sk.joint(C.W, "shin_b", 0.0))
             r = P["leg_r"]
             hp = P["hip"] * 1.02
@@ -1008,11 +1110,22 @@ def body_parts(spec, P):
 
         def dh_sil(ctx, C):
             ctx.new_path()
-            G.smooth(ctx, dh_pts(C), tension=0.32)
+            G.smooth(ctx, dh_pts(C), tension=0.25 if lungi else 0.32)
 
         def dh_paint(ctx, C):
             main = C.col["dhoti"]
             pts = dh_pts(C)
+            if lungi:
+                ctx.save()
+                ctx.new_path()
+                G.smooth(ctx, pts, tension=0.25)
+                ctx.clip()
+                xs_ = [p_[0] for p_ in pts]
+                ys_ = [p_[1] for p_ in pts]
+                _checks(ctx, min(xs_), min(ys_), max(xs_), max(ys_), main, P["leg_r"] * 0.55, lw * 0.6)
+                ctx.restore()
+                G.line(ctx, [(-P["hip"] * 0.2, -P["pelvis_up"] * 0.9), (P["hip"] * 0.1, H * 0.06)], lw * 0.6, G.shade(main, 0.6))
+                return
             shadow_side(ctx, lambda c: G.smooth(c, dh_pts(C), tension=0.32), G.shade(main, 0.86), -P["hip"] * 0.3, 0)
             fold = G.shade(main, 0.72)
             r = P["leg_r"]
@@ -1094,6 +1207,8 @@ def body_parts(spec, P):
         parts.append(Part("root", sk_sil, sk_paint))
 
     kurta_len = H * (0.09 if (P["belly"] >= 0.05 and os.getenv("TVTOON_SHAPE_V2", "1") != "0") else 0.17)
+    if REAL_FACE and typ == "kurta_dhoti" and cos.get("sleeve") == "none":
+        kurta_len = -P["pelvis_up"] * 0.4             # a sleeveless vest (ganji) ends at the hips, not the knees
     hem = {"shirt_trousers": P["pelvis_up"] * 0.55, "tshirt_shorts": P["pelvis_up"] * 0.5, "kurta_dhoti": P["pelvis_up"] + kurta_len,
            "saree": (-P["torso"] * 0.24 if not spec["face"].get("wrinkles") else P["pelvis_up"] * 0.3), "frock": P["pelvis_up"] * 0.15}[typ]
     top_col = {"shirt_trousers": "shirt", "tshirt_shorts": "tshirt", "kurta_dhoti": "kurta", "saree": "blouse",
@@ -1224,6 +1339,43 @@ def body_parts(spec, P):
                                (sh * 0.9, -T * 0.45), (sh * 0.5, -T * 0.78), (-sh * 0.5, -T * 0.78), (-sh * 0.9, -T * 0.45)], tension=0.35)
             fill(ctx, C.col.get("shawl", G.rgb("#7a5230")))
             stroke(ctx, LINE, lw * 0.9)
+        if "gamchha_waist" in acc:                          # a gamchha tied round the waist, the knot in front
+            gc = C.col.get("gamchha_waist", C.col.get("gamchha", G.rgb("#2e9a6a")))
+            yb = -T * 0.10
+            wx = P["waist"] * 1.12
+            ctx.new_path()
+            G.smooth(ctx, [(-wx, yb - T * 0.05), (wx, yb - T * 0.05), (wx * 1.02, yb + T * 0.04), (-wx * 1.02, yb + T * 0.04)],
+                     tension=0.15)
+            fill(ctx, gc)
+            stroke(ctx, LINE, lw * 0.8)
+            ctx.new_path()                                   # the knot and its two hanging ends
+            G.ellipse(ctx, 0, yb, P["waist"] * 0.16, T * 0.055)
+            fill(ctx, G.shade(gc, 0.9))
+            stroke(ctx, LINE, lw * 0.8)
+            for s_ in (-1, 1):
+                ctx.new_path()
+                G.smooth(ctx, [(s_ * P["waist"] * 0.05, yb + T * 0.03), (s_ * P["waist"] * 0.2, yb + T * 0.03),
+                               (s_ * P["waist"] * 0.26, yb + T * 0.2), (s_ * P["waist"] * 0.1, yb + T * 0.22)], tension=0.2)
+                fill(ctx, gc)
+                stroke(ctx, LINE, lw * 0.7)
+        if "gamchha_neck" in acc:                           # a gamchha round the neck, both ends down the chest
+            gc = C.col.get("gamchha_neck", G.rgb("#b8312f"))
+            nw_ = P["head_w"] * 0.17
+            for s_ in (-1, 1):
+                ctx.save()
+                ctx.new_path()
+                G.smooth(ctx, [(s_ * nw_ * 1.2, -T * 1.03), (s_ * nw_ * 2.6, -T * 1.0), (s_ * sh * 0.52, -T * 0.62),
+                               (s_ * sh * 0.48, -T * 0.40), (s_ * sh * 0.22, -T * 0.40), (s_ * sh * 0.24, -T * 0.66),
+                               (s_ * nw_ * 0.9, -T * 0.94)], tension=0.25)
+                fill(ctx, gc)
+                ctx.clip()
+                _checks(ctx, -sh, -T * 1.1, sh, -T * 0.35, gc, T * 0.05, lw * 0.6)
+                ctx.restore()
+                ctx.new_path()
+                G.smooth(ctx, [(s_ * nw_ * 1.2, -T * 1.03), (s_ * nw_ * 2.6, -T * 1.0), (s_ * sh * 0.52, -T * 0.62),
+                               (s_ * sh * 0.48, -T * 0.40), (s_ * sh * 0.22, -T * 0.40), (s_ * sh * 0.24, -T * 0.66),
+                               (s_ * nw_ * 0.9, -T * 0.94)], tension=0.25)
+                stroke(ctx, LINE, lw * 0.8)
         if "torn" in acc:                                   # rags: a few tears and patches
             for k in range(3):
                 x_ = (-0.4 + 0.4 * k) * sh

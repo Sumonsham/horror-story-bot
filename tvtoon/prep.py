@@ -502,11 +502,39 @@ class AssetBuilder:
             cols["skin"] = "#8e5e40"
         if has("hunch", "stoop", "bent back", "কুঁজো", "कुबड़"):
             s["body"]["stoop"] = max(0.12, s["body"].get("stoop", 0) or 0)
-        if has("towel", "gamchha", "gamcha", "গামছা", "गमछा") and "shawl" not in acc:
+        real = os.environ.get("TVTOON_REAL_FACE", "1") != "0"
+        g_where = ("gamchha_head" if has("on his head", "round his head", "head band", "headband", "মাথায়", "सिर पर")
+                   else "gamchha_waist" if has("waist", "কোমরে", "कमर") else "gamchha_neck")
+        if has("towel", "gamchha", "gamcha", "গামছা", "गमछा") and "shawl" not in acc and not real:
             acc.append("shawl")
             cols["shawl"] = "#d8c8a0" if not has("red towel", "red gamchha") else COLOURS["red"]
+        elif has("towel", "gamchha", "gamcha", "গামছা", "गमछा") and real:
+            add(g_where)
+            cols[g_where] = COLOURS["red"] if has("red") else "#2e9a6a" if has("green") else "#c0392b"
         if has("lungi", "লুঙ্গি", "लुंगी") and s.get("costume", {}).get("type") == "kurta_dhoti" and not has("kurta", "shirt", "vest"):
             s["costume"]["sleeve"] = "none"
+        if has("lungi", "লুঙ্গি", "लुंगी") and s.get("costume", {}).get("type") == "kurta_dhoti" and real:
+            s["costume"]["lower"] = "lungi"
+            cols["dhoti"] = cols.get("lungi", "#3d6a8a" if not has("green lungi") else "#3d7a4a")
+        # (owner, 14 Dec 2026: "dress jeno realistic indian traditional") a village man is dressed like one: a
+        # sleeveless vest (ganji) over a dhoti or a lungi and a gamchha - unless the story names other clothes
+        VILLAGE = ("villager", "farmer", "peasant", "fisherman", "boatman", "labourer", "laborer", "rickshaw", "tea seller",
+                   "tea stall", "cowherd", "poor man", "গ্রামবাসী", "চাষি", "কৃষক", "জেলে", "মাঝি", "মজুর", "গরিব",
+                   "চা-ওয়ালা", "किसान", "मछुआरा", "मजदूर", "गांव वाला", "ग्रामीण")
+        if real and b["gender"] == "male" and self._age(b) != "child" and has(*VILLAGE) and \
+                s.get("costume", {}).get("type") == "kurta_dhoti" and not has("kurta", "shirt", "coat", "king", "raja",
+                                                                                "zamindar", *PRIEST, *SADHU):
+            s["costume"]["sleeve"] = "none"
+            if has("fisherman", "boatman", "labourer", "laborer", "জেলে", "মাঝি", "মজুর", "मछुआरा", "मजदूर"):
+                s["costume"]["lower"] = "lungi"
+                cols["dhoti"] = "#3d6a8a"
+            if not any(a in acc for a in ("gamchha_head", "gamchha_waist", "gamchha_neck", "turban")):
+                k_ = sum(map(ord, look)) % 3
+                g_ = ("gamchha_head", "gamchha_waist", "gamchha_neck")[k_]
+                add(g_)
+                cols.setdefault(g_, ("#b8312f", "#2e9a6a", "#c0392b")[k_])
+            cols["kurta"] = cols.get("kurta") if has("vest", "ganji", "গেঞ্জি") else \
+                ("#4d5a2c", "#2b3f73", "#efe9dc", "#5a3a2a")[sum(map(ord, look)) % 4]
         if has("fair", "ফর্সা", "गोरा", "गोरी") and not has(*DEMON):
             cols["skin"] = "#e0aa82"
         if has("wheat", "wheatish"):

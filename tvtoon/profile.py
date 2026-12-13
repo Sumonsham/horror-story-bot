@@ -17,6 +17,7 @@ walk, a run, a cycle ride and two people talking face to face FROM THE SIDE. Thi
 Coordinates: character units of puppet.proportions, feet on y = 0, facing +x (the scene mirrors for facing left).
 The animator puts st['side'] = {'d': +1/-1, 'mode': 'stand'|'walk'|'sit'|'pedal'|'ride', ...}."""
 import math
+import os
 
 import cairo
 
@@ -492,6 +493,8 @@ def _torso(ctx, pp, J, st, col, top, lw):
         hip = J["hip"]
         hd = P["hip"] * 1.2
         hem_y = hip[1] + P["thigh"] * 0.45
+        if spec["costume"].get("sleeve") == "none" and os.environ.get("TVTOON_REAL_FACE", "1") != "0":
+            hem_y = hip[1] + P["thigh"] * 0.08              # (14 Dec 2026) a sleeveless vest ends at the hips
         front = max(hip[0] + hd * 0.6, hip[0] + (kn[0] - hip[0]) * 0.55 + P["leg_r"] * 1.6)
         kp = [f(0.3, -0.5 * hd), f(0.3, 0.56 * hd), (front, hem_y - P["leg_r"] * 0.4), (front - P["leg_r"] * 0.2, hem_y + P["leg_r"] * 0.5),
               (hip[0] - hd * 0.66, hem_y + P["leg_r"] * 0.5), (hip[0] - hd * 0.62, hip[1])]

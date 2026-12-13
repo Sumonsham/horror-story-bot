@@ -1068,11 +1068,50 @@ class Scene:
                 ctx.restore()
         buf = np.ndarray((self.H, self.W, 4), np.uint8, surf.get_data()).copy()
         img = buf[:, :, :3]
+        if self._raining():
+            img = self._rain(np.ascontiguousarray(img), t)
         if self.look() != "flat":
             img = self._grade(np.ascontiguousarray(img), t)
         if subtitles:
             img = subtitles(img, t)
         return img
+
+    # -------------------------------------------------------------- rain (owner, 14 Dec 2026: a rainy-night village
+    # horror cartoon as the model) - falling streaks in two depths, splashes on the ground, a soft wet haze
+    def _raining(self):
+        if os.environ.get("TVTOON_RAIN", "1") == "0":
+            return False
+        if "_rain_on" not in self.__dict__:
+            import json as _j
+            w = self.spec.get("weather") or ""
+            txt = (str(w) + " " + _j.dumps([self.spec.get("world", {}).get("weather") if isinstance(self.spec.get("world"),
+                                                                                                    dict) else "",
+                                            self.spec.get("place", "")], ensure_ascii=False)).lower()
+            self._rain_on = any(k in txt for k in ("rain", "storm", "বৃষ্টি", "বর্ষা", "ঝড়", "बारिश", "drizzle"))
+        return self._rain_on
+
+    def _rain(self, img, t):
+        import cv2
+        H, W = img.shape[:2]
+        if "_rain_drops" not in self.__dict__:
+            rng = np.random.RandomState(7)
+            n = int(W * H / 3600)
+            self._rain_drops = (rng.rand(n) * W, rng.rand(n) * H, 0.5 + rng.rand(n), rng.rand(n))
+        xs, ys, sp, depth = self._rain_drops
+        lay = np.zeros((H, W), np.float32)
+        fall = H * 1.9
+        L_ = H * 0.035
+        for k in range(len(xs)):
+            y = (ys[k] + t * fall * sp[k]) % (H + L_) - L_
+            x = (xs[k] - t * fall * sp[k] * 0.12) % W
+            a = 0.35 + 0.45 * depth[k]
+            cv2.line(lay, (int(x), int(y)), (int(x - L_ * 0.12 * sp[k]), int(y + L_ * sp[k])), a,
+                     1 if depth[k] < 0.6 else 2, cv2.LINE_AA)
+        lay = cv2.GaussianBlur(lay, (0, 0), 0.6)
+        out = img.astype(np.float32)
+        out = out * 0.94 + np.array([10, 9, 8], np.float32)                       # a wet haze over everything
+        out = out + lay[..., None] * np.array([150, 150, 160], np.float32) * 0.55
+        return np.clip(out, 0, 255).astype(np.uint8)
 
     # -------------------------------------------------------------- the cinematic look (owner, 23 Nov 2026)
     def look(self):
@@ -1152,6 +1191,13 @@ class Scene:
             g = self._grain[int(t * 24) % len(self._grain)]
             a = 0.035 if look == "horror" else 0.02
             out = cv2.addWeighted(out, 1.0, g, a, -a * 128)
+        # (owner, 14 Dec 2026: "ektu light bariye") a gentle lift of the darks and mids - faces read in a night scene
+        lift = float(os.environ.get("TVTOON_LIFT", "1.12") or 1.0)
+        if abs(lift - 1.0) > 0.01:
+            if "_lift_lut" not in self.__dict__:
+                x_ = np.arange(256, dtype=np.float32) / 255.0
+                self._lift_lut = np.clip((x_ ** (1.0 / lift)) * 255.0, 0, 255).astype(np.uint8)
+            out = cv2.LUT(out, self._lift_lut)
         return out
 
     def _draw_shaded(self, ctx, pf, st, x, gy, sc_, h_full, sun, ghost):

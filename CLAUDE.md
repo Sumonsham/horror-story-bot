@@ -478,3 +478,13 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   3D look (owner, 14 Dec 2026: "vector character ke aro stylish, morden, realistic r 3d type kore din"):
   shade3d TVTOON_3D (=0 off) - rounder volumes, wrapped light, cool-tinted core shadow, soft specular sheen, back rim
   light, ambient occlusion along the edges, softer lines.
+  Model style (owner, 14 Dec 2026: sent a Bengali rainy-night village horror cartoon - "thik same vabe ... dutor
+  jonnoi", "reference video er charcter er moto same style er victor character"): TVTOON_REAL_FACE (=0 off) - natural
+  eyes with a lid crease and a fuller iris, a modelled nose, thicker brows, stubble + smile lines on grown men, no pink
+  cheeks on men, a longer face with a firm jaw; village dress: sleeveless vest (ganji, ends at the hips), gamchha
+  (`gamchha_head` / `gamchha_waist` / `gamchha_neck`, checked), `costume.lower = lungi` (checked); prep dresses village
+  men (farmer, fisherman, boatman, labourer, tea seller...) so unless the story names other clothes. shade3d matte +
+  brighter (faint sheen); scene TVTOON_LIFT (default 1.12, a gentle lift of the darks); rain streaks + wet haze when the
+  scene's weather / place says rain (TVTOON_RAIN=0 off). The HORROR production engine is still the painted 2.5D one -
+  the vector look for horror videos only after the owner approves the demo (ANIM_MODE + HORROR_VECTOR_LEGACY).
+

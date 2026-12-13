@@ -81,12 +81,14 @@ def apply(arr, h_px, sun=-1.0, light=None, strength=1.0, bg=None):
         # a soft specular sheen where the surface faces the light, ambient occlusion along the parts' edges
         lam = np.clip((diff + 0.25) / 1.25, 0, 1)                                     # wrapped Lambert 0..1
         yy_ = np.linspace(0.0, 1.0, lam.shape[0], dtype=np.float32)[:, None]
-        light_k = (0.58 + 0.62 * lam) * (1.06 - 0.14 * yy_)
-        occ3 = 1.0 - 0.28 * (1.0 - q) ** 3
+        # (owner, 14 Dec 2026: "ektu light bariye") brighter and MATTE like a painted TV cartoon: a softer core
+        # shadow, the sheen kept faint
+        light_k = (0.70 + 0.52 * lam) * (1.08 - 0.10 * yy_)
+        occ3 = 1.0 - 0.18 * (1.0 - q) ** 3
         Hv = L + np.array([0, 0, 1.0], np.float32)
         Hv /= np.linalg.norm(Hv)
         ndh = np.clip((-gx * Hv[0] - gy * Hv[1] + Hv[2]) * nz, 0, 1)
-        spec = (ndh ** 34) * 0.26
+        spec = (ndh ** 30) * 0.12
         dO = cv2.distanceTransform((small(aa.astype(np.float32)) > 0.5).astype(np.uint8), cv2.DIST_L2, 3)
         band = np.clip(1.0 - dO / max(1.5, 0.014 * float(h_px) / f), 0, 1)
         cx_ = np.linspace(-1.0, 1.0, lam.shape[1], dtype=np.float32)[None, :]
@@ -97,7 +99,7 @@ def apply(arr, h_px, sun=-1.0, light=None, strength=1.0, bg=None):
         rm = rgb[m]
         cool = np.array([120.0, 70.0, 60.0], np.float32)                               # (BGR) a violet-blue shade
         dark = np.clip(1.0 - K, 0, 1)
-        lit = rm * np.minimum(K, 1.0) * (1 - 0.35 * dark) + cool * 0.35 * dark * np.minimum(K, 1.0)
+        lit = rm * np.minimum(K, 1.0) * (1 - 0.25 * dark) + cool * 0.25 * dark * np.minimum(K, 1.0)
         lit += np.clip(K - 1.0, 0, None) * 0.9 * rm
         lit += (S_ + RIM) * 255.0 * lc
         rgb[m] = np.clip(lit, 0, 255)
