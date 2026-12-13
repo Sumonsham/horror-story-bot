@@ -475,3 +475,6 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   blurred 13 px fill showed as a pale person-shaped halo; C25D_CLEAN_HOLE=0 = old); kids mode CUTS between places
   (C25D_SCENE_FADE=1 = the dip; the horror keeps its dip). Cartoon mode `tvtoon_demo` (nothing posted). The painted
   puppet-rig experiment in the cartoon repo (paintrig.py, rigscene.py) was stopped by the owner - unused.
+  3D look (owner, 14 Dec 2026: "vector character ke aro stylish, morden, realistic r 3d type kore din"):
+  shade3d TVTOON_3D (=0 off) - rounder volumes, wrapped light, cool-tinted core shadow, soft specular sheen, back rim
+  light, ambient occlusion along the edges, softer lines.

@@ -46,7 +46,8 @@ def apply(arr, h_px, sun=-1.0, light=None, strength=1.0, bg=None):
 
     ins_s = (small(inside.astype(np.float32)) > 0.5).astype(np.uint8)
     dist = cv2.distanceTransform(ins_s, cv2.DIST_L2, 3)
-    R = max(4.0, 0.045 * float(h_px)) / f
+    td = os.environ.get("TVTOON_3D", "1") != "0"     # (owner, 14 Dec 2026: "3d type kore din") rounder volumes
+    R = max(4.0, (0.085 if td else 0.045) * float(h_px)) / f
     q = np.minimum(dist, R) / R
     hgt = np.sqrt(np.clip(1.0 - (1.0 - q) ** 2, 0, 1)) * R                         # a round pillow per area
     hgt = cv2.GaussianBlur(hgt, (0, 0), max(1.0, R * 0.12))
@@ -73,13 +74,39 @@ def apply(arr, h_px, sun=-1.0, light=None, strength=1.0, bg=None):
         cx_ = np.linspace(-1.0, 1.0, kk_.shape[1], dtype=np.float32)[None, :]
         towards = np.clip(cx_ * float(sun), 0, 1) ** 0.7
         kk_ = kk_ + 0.30 * band * towards
-    k = big(np.clip(kk_, 0.66, 1.32).astype(np.float32))
     m = inside.astype(bool) & ~ink
-    km = k[m][:, None]
     lc = np.array(light[:3] if light else (1.0, 0.97, 0.9), np.float32)[::-1]          # (BGR)
-    rm = rgb[m]
-    rgb[m] = np.clip(rm * np.minimum(km, 1.0) + np.clip(km - 1.0, 0, None) * (0.55 * 255.0) * lc *
-                     (0.5 + 0.5 * rm / 255.0), 0, 255)
+    if td:
+        # 3D LOOK: every part a lit volume - wrapped diffuse light, colour-tinted core shadow (cool, never grey),
+        # a soft specular sheen where the surface faces the light, ambient occlusion along the parts' edges
+        lam = np.clip((diff + 0.25) / 1.25, 0, 1)                                     # wrapped Lambert 0..1
+        yy_ = np.linspace(0.0, 1.0, lam.shape[0], dtype=np.float32)[:, None]
+        light_k = (0.58 + 0.62 * lam) * (1.06 - 0.14 * yy_)
+        occ3 = 1.0 - 0.28 * (1.0 - q) ** 3
+        Hv = L + np.array([0, 0, 1.0], np.float32)
+        Hv /= np.linalg.norm(Hv)
+        ndh = np.clip((-gx * Hv[0] - gy * Hv[1] + Hv[2]) * nz, 0, 1)
+        spec = (ndh ** 34) * 0.26
+        dO = cv2.distanceTransform((small(aa.astype(np.float32)) > 0.5).astype(np.uint8), cv2.DIST_L2, 3)
+        band = np.clip(1.0 - dO / max(1.5, 0.014 * float(h_px) / f), 0, 1)
+        cx_ = np.linspace(-1.0, 1.0, lam.shape[1], dtype=np.float32)[None, :]
+        rim = 0.38 * band * np.clip(-cx_ * float(sun), 0, 1) ** 0.6                  # back light on the far side
+        K = big((light_k * occ3).astype(np.float32))[m][:, None]
+        S_ = big(spec.astype(np.float32))[m][:, None]
+        RIM = big(rim.astype(np.float32))[m][:, None]
+        rm = rgb[m]
+        cool = np.array([120.0, 70.0, 60.0], np.float32)                               # (BGR) a violet-blue shade
+        dark = np.clip(1.0 - K, 0, 1)
+        lit = rm * np.minimum(K, 1.0) * (1 - 0.35 * dark) + cool * 0.35 * dark * np.minimum(K, 1.0)
+        lit += np.clip(K - 1.0, 0, None) * 0.9 * rm
+        lit += (S_ + RIM) * 255.0 * lc
+        rgb[m] = np.clip(lit, 0, 255)
+    else:
+        k = big(np.clip(kk_, 0.66, 1.32).astype(np.float32))
+        km = k[m][:, None]
+        rm = rgb[m]
+        rgb[m] = np.clip(rm * np.minimum(km, 1.0) + np.clip(km - 1.0, 0, None) * (0.55 * 255.0) * lc *
+                         (0.5 + 0.5 * rm / 255.0), 0, 255)
     if os.environ.get("TVTOON_SOFT_LINE", "1") != "0":       # the outlines take a deep shade of their own colour
         mf = small(m.astype(np.float32))                      # (painted-film line, not a black sticker edge)
         sg = max(1.0, kk * 1.6 / f)
@@ -87,7 +114,7 @@ def apply(arr, h_px, sun=-1.0, light=None, strength=1.0, bg=None):
         num = big(cv2.GaussianBlur(small(rgb * m[..., None]), (0, 0), sg))
         near = (den > 0.04) & edge
         tone = num[near] / den[near][:, None]
-        rgb[near] = 0.3 * rgb[near] + 0.7 * (tone * 0.34)
+        rgb[near] = 0.3 * rgb[near] + 0.7 * (tone * (0.46 if td else 0.34))   # (3D: a softer line)
     if bg is not None and os.environ.get("TVTOON_LIGHT_WRAP", "1") != "0":
         try:                                                  # the place's light wraps round the edge
             de = cv2.distanceTransform((aa > 0.5).astype(np.uint8), cv2.DIST_L2, 3)
