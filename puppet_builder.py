@@ -181,13 +181,9 @@ def _watershed_arm_partition(rgba, body_mask, free_arm_seed, side, torso_x, shou
         return None, "torso core seed is too small; refusing a guessed arm cut"
     markers[torso_seed] = 2
     markers[seed] = 3
-    # Keep only the connected free-arm seed component; props and detached specks are not arm seeds.
-    n, lab, stats, _ = cv2.connectedComponentsWithStats(seed.astype(np.uint8), 8)
-    if n > 2:
-        main = 1 + int(np.argmax(stats[1:, cv2.CC_STAT_AREA]))
-        seed = lab == main
-        markers[roi & (markers == 3)] = 0
-        markers[seed] = 3
+    # Preserve every source-connected hand/forearm pixel. The old largest-component
+    # filter discarded fingers and disconnected antialiased limb fragments, leaving
+    # only ~26% of the real arm seed. The caller already constrains this to the arm-side ROI.
     bgr = rgba[y0:y1, x0:x1, :3].copy()
     # Watershed uses the drawn ink/colour boundary between sleeve/skin and torso.
     cv2.watershed(bgr, markers)
