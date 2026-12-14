@@ -9,6 +9,7 @@ on:
       - "characters.py"
       - "tvtoon/studio.py"
       - "art_test.py"
+      - "main.py"
       - "tests/test_v9_contract.py"
       - "tests/test_art_test_contract.py"
       - ".github/workflows/v9-contract-tests.yml"
@@ -40,6 +41,7 @@ jobs:
             characters.py
             tvtoon/studio.py
             art_test.py
+            main.py
             tests/test_v9_contract.py
             tests/test_art_test_contract.py
           sparse-checkout-cone-mode: false
@@ -48,6 +50,6 @@ jobs:
         with:
           python-version: "3.12"
       - name: Compile V9 validator
-        run: python -m py_compile v9_contract.py characters.py tvtoon/studio.py art_test.py tests/test_v9_contract.py tests/test_art_test_contract.py
+        run: python -m py_compile v9_contract.py characters.py tvtoon/studio.py art_test.py main.py tests/test_v9_contract.py tests/test_art_test_contract.py
       - name: Run V9 contract tests
         run: python -m unittest discover -s tests -p "test_*contract.py" -v
