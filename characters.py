@@ -28,11 +28,16 @@ from PIL import Image, ImageFilter
 import silhouette
 
 PAINTED_2D_STYLE = (
-    "2D painted Bengali horror cartoon illustration, high-end animated TV series film art, "
-    "crisp dark hand-inked outlines, rich atmospheric cel-shading with painted depth, "
-    "dark moody low-key lighting, cold midnight blue and teal shadows with warm flickering amber lantern light, "
-    "expressive stylized Indian Bengali characters and authentic Bengal architecture, "
-    "no 3D render, no photorealism, no text, no letters, no watermark"
+    "original hand-crafted 2D Bengali horror television cartoon, polished frame-by-frame animation design, "
+    "strong readable silhouette and appealing stylised character proportions, expressive face with clear eye shapes, "
+    "individual eyebrows, shaped nose and mouth, carefully designed hair clumps and clothing folds, "
+    "confident clean dark ink contour with subtle line-weight variation, hand-painted colour fills, "
+    "two-to-three tone cel shadows plus soft painted bounce light, nuanced warm/cool colour separation, "
+    "small deliberate texture accents, consistent model-sheet construction, expressive acting readability, "
+    "authentic Bengali facial features, garments and period details when supported by the story, "
+    "cinematic horror staging without gore, "
+    "strictly 2D illustration / cel animation artwork, not 3D, not photoreal, not generic flat icon/vector art, "
+    "no text, no letters, no watermark"
 )
 
 BASE_SET = ("neutral", "talking", "blink", "fear", "shock")
@@ -47,8 +52,13 @@ EXPR_TEXT = {
     "angry": "serious stern expression, eyebrows furrowed down, jaw firm",
     "happy": "gentle subtle smile, eyes soft",
 }
-STUDIO = ("plain flat light-grey studio background (#b8b8b8), even soft frontal light, full body visible from head to feet, "
-          "standing, three-quarter view, arms naturally positioned, nothing else in the picture")
+STUDIO = (
+    "professional character model-sheet key art on a plain neutral light-grey studio background, "
+    "full body completely visible from hair to shoes with comfortable margins, three-quarter view, "
+    "relaxed readable neutral pose, hands separated from torso and fingers clearly drawn, "
+    "both legs and both feet visible, clean silhouette with no cropped anatomy, "
+    "soft even studio light that reveals the painted cel shading, no props, no scenery, no lettering"
+)
 
 PROP_STUDIO = ("plain flat light-grey studio background (#b8b8b8), even soft light, single isolated object centered "
                "with wide empty margins all around, NO people, NO hands, NO faces, NO background room or scenery, "
@@ -334,18 +344,31 @@ class Library:
     def _make(self, rec, expr, ref_path):
         b = rec["bible"]
         if expr == "reference":
-            prompt = f"{self.style}. Painted 2D character model sheet. {b['prompt']} {STUDIO}"
+            prompt = (
+                f"{self.style}. Create an ORIGINAL 2D animated-series character model sheet, not a photograph. "
+                f"Design the face, hair silhouette, costume shapes and body proportions as a memorable hand-drawn "
+                f"cartoon character. Keep the details clean and readable at medium shot. "
+                f"{b['prompt']} {STUDIO}"
+            )
         else:
             prompt = (
-                f"{self.style}. The EXACT SAME painted 2D character as in the reference image - identical face, hair, "
-                f"body and clothes - identical standing pose, framing and plain flat light-grey background. "
-                f"Only the facial expression changes: {EXPR_TEXT.get(expr, expr)}."
+                f"{self.style}. Re-draw the EXACT SAME original 2D cartoon character from the reference image: "
+                f"preserve facial construction, eye spacing, nose, jaw, hair silhouette, body proportions, "
+                f"costume pattern and every identifying detail. Keep the same camera angle, scale, pose, "
+                f"lighting and neutral studio background; do not redesign or beautify the character. "
+                f"Only change the facial expression: {EXPR_TEXT.get(expr, expr)}. "
+                f"Maintain clean ink contours and the same hand-painted cel-shading style."
             )
         for attempt in range(3):
             p_try = soften_prompt(prompt) if attempt >= 1 else prompt
             if attempt == 2:
-                p_try = (f"2D painted Bengali animated TV cartoon illustration, clean ink outlines, soft cel shading. "
-                         f"{soften_prompt(b['prompt'])} {EXPR_TEXT.get(expr, '') if expr != 'reference' else STUDIO}")
+                p_try = (
+                    f"Original hand-drawn 2D Bengali TV cartoon model sheet, strong clean ink outline, "
+                    f"expressive face, designed hair and costume shapes, layered cel shadows, "
+                    f"same character identity, no 3D, no photorealism. "
+                    f"{soften_prompt(b['prompt'])} "
+                    f"{EXPR_TEXT.get(expr, '') if expr != 'reference' else STUDIO}"
+                )
             try:
                 data = self.image_fn(p_try, ref_path, int(rec.get("seed", 1)) + attempt * 97, 576, 1024)
                 raw = self._local(f"_raw_{rec['id']}_{expr}.img")
