@@ -1,75 +1,92 @@
-name: V9 Private 2D Cartoon Preview
+name: V9 Original 2D Cartoon Character Preview
 
 on:
   workflow_dispatch:
     inputs:
-      target_branch:
-        description: "V9 preview source branch"
-        type: choice
+      story_file:
+        description: "Story file in studio/ (default: acceptance story)"
+        type: string
         required: true
-        options:
-          - "feature/pro-2d-horror-cartoon-v9"
-        default: "feature/pro-2d-horror-cartoon-v9"
-      resolution:
-        description: "Preview render resolution"
+        default: "studio/acceptance_story.txt"
+      voice:
+        description: "none = no TTS/API cost; test = Chirp (requires Google TTS key)"
         type: choice
         options:
-          - "1280x720"
-          - "1920x1080"
-        default: "1280x720"
-      fps:
-        description: "Frame rate"
-        type: choice
-        options:
-          - "24"
-          - "30"
-        default: "24"
+          - "none"
+          - "test"
+        default: "none"
+      portrait:
+        description: "Also render portrait 9:16 episode"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
 concurrency:
-  group: v9-private-cartoon-preview
+  group: v9-original-2d-preview
   cancel-in-progress: false
 
 jobs:
-  private-preview:
-    if: inputs.target_branch == 'feature/pro-2d-horror-cartoon-v9'
+  original-2d-preview:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 300
+    env:
+      ZERO_COST_MODE: "1"
+      TVTOON_AMBIENT: "1"
     steps:
-      - name: Checkout V9 upgrade branch only
+      - name: Checkout V9 cartoon engine only
         uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.target_branch }}
+          ref: feature/pro-2d-horror-cartoon-v9
+          fetch-depth: 1
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install FFmpeg
+
+      - name: Install free rendering dependencies
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y ffmpeg
-      - name: Install free Python dependencies
-        run: |
+          sudo apt-get install -y ffmpeg libcairo2-dev pkg-config libraqm0 fonts-dejavu-core
           python -m pip install --upgrade pip
-          python -m pip install numpy scipy opencv-python-headless pillow
-      - name: Render private 2D cartoon reference episode
-        env:
-          OMP_NUM_THREADS: "2"
-          OPENBLAS_NUM_THREADS: "2"
+          python -m pip install numpy scipy opencv-python-headless pillow pycairo fonttools requests
+
+      - name: Validate story path
+        id: story
+        shell: bash
         run: |
-          IFS=x read -r W H <<< "${{ inputs.resolution }}"
-          python animation_test.py "$W" "$H" "${{ inputs.fps }}"
-      - name: Upload private preview and QA report
+          STORY="${{ inputs.story_file }}"
+          case "$STORY" in
+            studio/*.txt) ;;
+            *) echo "Story must be a .txt file inside studio/"; exit 1 ;;
+          esac
+          test -f "$STORY" || { echo "Story file not found: $STORY"; exit 1; }
+          echo "file=$STORY" >> "$GITHUB_OUTPUT"
+          echo "name=$(basename "$STORY" .txt)" >> "$GITHUB_OUTPUT"
+
+      - name: Produce original 2D cartoon episode (no image API)
+        env:
+          GOOGLE_TTS_KEY: ${{ inputs.voice == 'test' && secrets.GOOGLE_TTS_KEY || '' }}
+          GEMINI_TTS_KEY: ""
+          GEMINI_API_KEY: ""
+        run: |
+          V=none
+          [ "${{ inputs.voice }}" = "test" ] && V=chirp
+          python -m tvtoon.studio "${{ steps.story.outputs.file }}" "output/v9_${{ steps.story.outputs.name }}" --voice "$V"
+          if [ "${{ inputs.portrait }}" = "true" ]; then
+            python -m tvtoon.studio "${{ steps.story.outputs.file }}" "output/v9_${{ steps.story.outputs.name }}_9x16" --voice "$V" --portrait
+          fi
+
+      - name: Upload episode, character sheets and QA
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: v9-private-cartoon-preview-${{ github.run_number }}
+          name: v9-original-2d-cartoon-${{ github.run_number }}
           path: |
-            work/anim_test/animation_test.mp4
-            work/anim_test/animation_test_9x16.mp4
-            work/anim_test/animation_report.json
-            work/anim_test/animation_plan.json
-          if-no-files-found: warn
+            output/**
+            !output/**/_work/**
+          if-no-files-found: error
           retention-days: 7
