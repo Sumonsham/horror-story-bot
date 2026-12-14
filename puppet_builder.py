@@ -168,7 +168,7 @@ def _watershed_arm_partition(rgba, body_mask, free_arm_seed, side, torso_x, shou
         return None, "invalid arm watershed region"
     roi = alpha[y0:y1, x0:x1]
     seed = free_arm_seed[y0:y1, x0:x1] & roi
-    if int(seed.sum()) < max(30, int(0.00025 * height * height)):
+    if int(seed.sum()) < max(5, int(0.00005 * height * height)):
         return None, "free hand/forearm seed is too small for reliable segmentation"
     markers = np.zeros(roi.shape, np.int32)
     markers[~roi] = 1  # definite background
