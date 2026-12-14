@@ -28,8 +28,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Checkout isolated upgrade branch
+      - name: Checkout only V9 test files
         uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            v9_contract.py
+            tests/test_v9_contract.py
+          sparse-checkout-cone-mode: false
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
