@@ -10183,5 +10183,641 @@
    "missing_fields": [],
    "complete": false
   }
+ },
+ "f0ec231a1884": {
+  "name": "Arka Dutta",
+  "look": "Mid-20s investigative journalist with intelligent sharp eyes, slight stubble, wearing a mud-splattered olive windbreaker jacket, rolled-up denim trousers, heavy waterproof field boots, carrying a vintage leather camera bag.",
+  "design": {
+   "skin": [
+    104,
+    142,
+    186
+   ],
+   "skin_dark": [
+    74,
+    104,
+    142
+   ],
+   "hair": [
+    20,
+    20,
+    24
+   ],
+   "hair_style": "short",
+   "beard": [
+    67,
+    88,
+    114
+   ],
+   "moustache": null,
+   "shirt": [
+    60,
+    120,
+    160
+   ],
+   "shirt_dark": [
+    44,
+    90,
+    120
+   ],
+   "lower": [
+    90,
+    90,
+    96
+   ],
+   "shawl": null,
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 0.97,
+   "build": 0.92,
+   "beard_len": "short",
+   "hem": 22,
+   "sleeve": "elbow",
+   "bag": [
+    70,
+    110,
+    140
+   ]
+  },
+  "evidence": [
+   "পুরুষ, তরুণ",
+   "beard: 'stubble'",
+   "upper",
+   "trousers",
+   "bag",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "intelligent sharp eyes",
+    "slight stubble",
+    "rolled-up denim trousers",
+    "carrying a vintage leather camera bag"
+   ],
+   "not_drawn": [
+    "wearing a mud-splattered olive windbreaker jacket",
+    "heavy waterproof field boots"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "d731e8261e83": {
+  "name": "Madhab Patra",
+  "look": "Late 60s veteran ferryman with deeply weathered sunburnt skin, white salt-and-pepper unkempt hair, trembling hands, wearing a knee-high folded faded blue lungi and an ochre cotton gamchha, Blue lungi rolled to his knees revealing river mud caked on his legs, Right foot frozen like ice, stiff as stone",
+  "design": {
+   "skin": [
+    110,
+    150,
+    196
+   ],
+   "skin_dark": [
+    80,
+    112,
+    150
+   ],
+   "hair": [
+    225,
+    228,
+    230
+   ],
+   "hair_style": "messy",
+   "beard": [
+    215,
+    218,
+    222
+   ],
+   "moustache": null,
+   "shirt": [
+    210,
+    214,
+    218
+   ],
+   "shirt_dark": [
+    170,
+    175,
+    180
+   ],
+   "lower": [
+    150,
+    96,
+    52
+   ],
+   "shawl": null,
+   "feet": [
+    40,
+    48,
+    60
+   ],
+   "height": 1.0,
+   "build": 1.05,
+   "dhoti": true
+  },
+  "evidence": [
+   "পুরুষ, বৃদ্ধ",
+   "hair: messy",
+   "dhoti"
+  ],
+  "source": "offline-rules",
+  "audit": {
+   "drawn": [
+    "deeply weathered sunburnt skin",
+    "white salt-and-pepper unkempt hair",
+    "wearing a knee-high folded faded blue lungi"
+   ],
+   "not_drawn": [
+    "trembling hands",
+    "an ochre cotton gamchha",
+    "stiff as stone"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "d1cc1b1dcd34": {
+  "name": "Haru-da",
+  "look": "Late 40s tea vendor with a round sweating face, oiled comb-over hair, wearing a striped half-sleeved cotton vest and checked lungi, holding a steaming brass kettle, Ash from the clay oven swirling in the storm, trembling alone in fear in a corner",
+  "design": {
+   "skin": [
+    98,
+    136,
+    182
+   ],
+   "skin_dark": [
+    70,
+    100,
+    138
+   ],
+   "hair": [
+    22,
+    22,
+    26
+   ],
+   "hair_style": "short",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    150,
+    96,
+    52
+   ],
+   "shirt_dark": [
+    112,
+    70,
+    38
+   ],
+   "lower": [
+    228,
+    230,
+    232
+   ],
+   "shawl": null,
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 1.0,
+   "build": 1.0,
+   "hem": 22,
+   "sleeve": "half",
+   "checks": true,
+   "dhoti": true
+  },
+  "evidence": [
+   "পুরুষ, প্রাপ্তবয়স্ক",
+   "upper + checks",
+   "dhoti",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "a round sweating face",
+    "oiled comb-over hair",
+    "wearing a striped half-sleeved cotton vest",
+    "checked lungi"
+   ],
+   "not_drawn": [
+    "holding a steaming brass kettle",
+    "trembling alone in fear in a corner"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "1f852cb769be": {
+  "name": "Mrinmoyee-di",
+  "look": "Early 50s town librarian with greying hair pinned in a neat bun, thick-rimmed spectacles, solemn intelligent face, draped in a modest beige cotton saree with brown borders, Tracing her fingers along the brass wick-trimmer placed under the green banker's lamp",
+  "design": {
+   "skin": [
+    110,
+    150,
+    196
+   ],
+   "skin_dark": [
+    80,
+    112,
+    150
+   ],
+   "hair": [
+    150,
+    154,
+    160
+   ],
+   "hair_style": "bun",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    60,
+    50,
+    160
+   ],
+   "shirt_dark": [
+    40,
+    34,
+    120
+   ],
+   "lower": [
+    60,
+    50,
+    160
+   ],
+   "shawl": [
+    70,
+    120,
+    190
+   ],
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 0.94,
+   "build": 0.9,
+   "sari": true,
+   "glasses": [
+    30,
+    30,
+    34
+   ],
+   "border": [
+    40,
+    70,
+    110
+   ]
+  },
+  "evidence": [
+   "মহিলা, প্রাপ্তবয়স্ক",
+   "hair: bun / braid",
+   "hair colour: grey",
+   "glasses",
+   "saree + border",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "greying hair pinned in a neat bun",
+    "thick-rimmed spectacles",
+    "solemn intelligent face",
+    "draped in a modest beige cotton saree",
+    "brown borders"
+   ],
+   "not_drawn": [
+    "Tracing her fingers along the brass wick-trimmer placed under the green banker's lamp"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "facc0c1cbb7e": {
+  "name": "The Drowned Child (Khuku)",
+  "look": "Six-year-old bloated ghostly child with dripping matted hair, chalk-pale bluish waterlogged skin, hollow dark eyes, wearing a mud-caked vintage relief frock, clutching sharp brass scissors with rigid icy fingers, Pale child with an ice-cold cruel smile on her face",
+  "design": {
+   "skin": [
+    196,
+    206,
+    214
+   ],
+   "skin_dark": [
+    156,
+    164,
+    171
+   ],
+   "hair": [
+    18,
+    18,
+    22
+   ],
+   "hair_style": "topknot",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    60,
+    50,
+    160
+   ],
+   "shirt_dark": [
+    40,
+    34,
+    120
+   ],
+   "lower": [
+    60,
+    50,
+    160
+   ],
+   "shawl": [
+    70,
+    120,
+    190
+   ],
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 0.72,
+   "build": 0.86,
+   "sari": true,
+   "child": true,
+   "ghost": true,
+   "alpha": 0.78,
+   "float": 16.0,
+   "ink": [
+    60,
+    40,
+    50
+   ],
+   "glow_eyes": [
+    210,
+    240,
+    250
+   ],
+   "pale": true,
+   "mist": true
+  },
+  "evidence": [
+   "মহিলা, তরুণ",
+   "skin: 'pale'",
+   "hair: matted, tied on top",
+   "child: smaller body, bigger head",
+   "ghost: see-through, floating, glowing eyes",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "dripping matted hair",
+    "chalk-pale bluish waterlogged skin",
+    "hollow dark eyes",
+    "an ice-cold cruel smile on her face"
+   ],
+   "not_drawn": [
+    "wearing a mud-caked vintage relief frock",
+    "clutching sharp brass scissors",
+    "rigid icy fingers"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "96b6b1e165cd": {
+  "name": "Nilay",
+  "look": "A 25-year-old Bengali man with medium skin, short black hair, wearing a wet brown jacket and damp trousers, holding a cassette tape recorder and a flashlight.",
+  "design": {
+   "skin": [
+    104,
+    142,
+    186
+   ],
+   "skin_dark": [
+    74,
+    104,
+    142
+   ],
+   "hair": [
+    22,
+    22,
+    26
+   ],
+   "hair_style": "short",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    40,
+    70,
+    110
+   ],
+   "shirt_dark": [
+    31,
+    54,
+    85
+   ],
+   "lower": [
+    40,
+    70,
+    110
+   ],
+   "shawl": null,
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 0.97,
+   "build": 0.92
+  },
+  "evidence": [
+   "পুরুষ, তরুণ",
+   "hair colour: black",
+   "trousers",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "medium skin",
+    "short black hair",
+    "damp trousers"
+   ],
+   "not_drawn": [
+    "wearing a wet brown jacket",
+    "holding a cassette tape recorder",
+    "a flashlight"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "aab4a0c6e87d": {
+  "name": "Gouranga",
+  "look": "A 45-year-old local dhaba owner with dark skin, messy graying hair, wearing a soiled vest and lungi, with a tense and fearful expression.",
+  "design": {
+   "skin": [
+    64,
+    94,
+    132
+   ],
+   "skin_dark": [
+    49,
+    73,
+    102
+   ],
+   "hair": [
+    150,
+    154,
+    160
+   ],
+   "hair_style": "messy",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    150,
+    96,
+    52
+   ],
+   "shirt_dark": [
+    112,
+    70,
+    38
+   ],
+   "lower": [
+    228,
+    230,
+    232
+   ],
+   "shawl": null,
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 1.0,
+   "build": 1.0,
+   "hem": 22,
+   "sleeve": "elbow",
+   "dhoti": true
+  },
+  "evidence": [
+   "পুরুষ, প্রাপ্তবয়স্ক",
+   "skin: 'dark skin'",
+   "hair: messy",
+   "hair colour: gray",
+   "upper",
+   "dhoti"
+  ],
+  "source": "offline-rules",
+  "audit": {
+   "drawn": [
+    "dark skin",
+    "messy graying hair",
+    "wearing a soiled vest",
+    "lungi"
+   ],
+   "not_drawn": [
+    "a tense",
+    "fearful expression"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "0535b4e58ad7": {
+  "name": "Haru",
+  "look": "A gaunt 40-year-old watchman with pale brownish skin, dull glazed eyes, wearing a short wet dhoti, with stiff backward-turned feet, Fingernails bluish and broken like rotten glass",
+  "design": {
+   "skin": [
+    196,
+    206,
+    214
+   ],
+   "skin_dark": [
+    156,
+    164,
+    171
+   ],
+   "hair": [
+    22,
+    22,
+    26
+   ],
+   "hair_style": "short",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    150,
+    96,
+    52
+   ],
+   "shirt_dark": [
+    112,
+    70,
+    38
+   ],
+   "lower": [
+    228,
+    230,
+    232
+   ],
+   "shawl": null,
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 0.92,
+   "build": 1.0,
+   "dhoti": true,
+   "ghost": true,
+   "alpha": 0.78,
+   "float": 16.0,
+   "ink": [
+    60,
+    40,
+    50
+   ],
+   "glow_eyes": [
+    210,
+    240,
+    250
+   ],
+   "pale": true,
+   "mist": true
+  },
+  "evidence": [
+   "পুরুষ, প্রাপ্তবয়স্ক",
+   "skin: 'pale'",
+   "dhoti",
+   "ghost: see-through, floating, glowing eyes",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "pale brownish skin",
+    "dull glazed eyes",
+    "wearing a short wet dhoti",
+    "stiff backward-turned feet"
+   ],
+   "not_drawn": [
+    "broken like rotten glass"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
  }
 }

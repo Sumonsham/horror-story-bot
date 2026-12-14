@@ -245,7 +245,7 @@
  },
  "haru-da": {
   "motif": "slow harmonium chord",
-  "stories": 1
+  "stories": 2
  },
  "sanatan mondal": {
   "motif": "low cello drone",
@@ -425,6 +425,34 @@
  },
  "bhairab thakur": {
   "motif": "single piano note reverb",
+  "stories": 1
+ },
+ "arka dutta": {
+  "motif": "glass wind chimes",
+  "stories": 1
+ },
+ "madhab patra": {
+  "motif": "low tanpura drone",
+  "stories": 1
+ },
+ "mrinmoyee-di": {
+  "motif": "low tanpura drone",
+  "stories": 1
+ },
+ "the drowned child (khuku)": {
+  "motif": "slow harmonium chord",
+  "stories": 1
+ },
+ "nilay": {
+  "motif": "bansuri flute soft",
+  "stories": 1
+ },
+ "gouranga": {
+  "motif": "low cello drone",
+  "stories": 1
+ },
+ "haru": {
+  "motif": "slow harmonium chord",
   "stories": 1
  }
 }
