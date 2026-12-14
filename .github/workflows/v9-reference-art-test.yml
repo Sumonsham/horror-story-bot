@@ -2,6 +2,10 @@ name: V9 Reference Art Test (No Publishing)
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/v9-reference-art-test.yml'
 
 permissions:
   contents: read
@@ -25,6 +29,42 @@ jobs:
       CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
       CF_ACCOUNT_ID_2: ${{ secrets.CF_ACCOUNT_ID_2 }}
       CF_API_TOKEN_2: ${{ secrets.CF_API_TOKEN_2 }}
+      CF_ACCOUNT_ID_3: ${{ secrets.CF_ACCOUNT_ID_3 }}
+      CF_API_TOKEN_3: ${{ secrets.CF_API_TOKEN_3 }}
+      CF_ACCOUNT_ID_4: ${{ secrets.CF_ACCOUNT_ID_4 }}
+      CF_API_TOKEN_4: ${{ secrets.CF_API_TOKEN_4 }}
+      CF_ACCOUNT_ID_5: ${{ secrets.CF_ACCOUNT_ID_5 }}
+      CF_API_TOKEN_5: ${{ secrets.CF_API_TOKEN_5 }}
+      CF_ACCOUNT_ID_6: ${{ secrets.CF_ACCOUNT_ID_6 }}
+      CF_API_TOKEN_6: ${{ secrets.CF_API_TOKEN_6 }}
+      CF_ACCOUNT_ID_7: ${{ secrets.CF_ACCOUNT_ID_7 }}
+      CF_API_TOKEN_7: ${{ secrets.CF_API_TOKEN_7 }}
+      CF_ACCOUNT_ID_8: ${{ secrets.CF_ACCOUNT_ID_8 }}
+      CF_API_TOKEN_8: ${{ secrets.CF_API_TOKEN_8 }}
+      CF_ACCOUNT_ID_9: ${{ secrets.CF_ACCOUNT_ID_9 }}
+      CF_API_TOKEN_9: ${{ secrets.CF_API_TOKEN_9 }}
+      CF_ACCOUNT_ID_10: ${{ secrets.CF_ACCOUNT_ID_10 }}
+      CF_API_TOKEN_10: ${{ secrets.CF_API_TOKEN_10 }}
+      CF_ACCOUNT_ID_11: ${{ secrets.CF_ACCOUNT_ID_11 }}
+      CF_API_TOKEN_11: ${{ secrets.CF_API_TOKEN_11 }}
+      CF_ACCOUNT_ID_12: ${{ secrets.CF_ACCOUNT_ID_12 }}
+      CF_API_TOKEN_12: ${{ secrets.CF_API_TOKEN_12 }}
+      CF_ACCOUNT_ID_13: ${{ secrets.CF_ACCOUNT_ID_13 }}
+      CF_API_TOKEN_13: ${{ secrets.CF_API_TOKEN_13 }}
+      CF_ACCOUNT_ID_14: ${{ secrets.CF_ACCOUNT_ID_14 }}
+      CF_API_TOKEN_14: ${{ secrets.CF_API_TOKEN_14 }}
+      CF_ACCOUNT_ID_15: ${{ secrets.CF_ACCOUNT_ID_15 }}
+      CF_API_TOKEN_15: ${{ secrets.CF_API_TOKEN_15 }}
+      CF_ACCOUNT_ID_16: ${{ secrets.CF_ACCOUNT_ID_16 }}
+      CF_API_TOKEN_16: ${{ secrets.CF_API_TOKEN_16 }}
+      CF_ACCOUNT_ID_17: ${{ secrets.CF_ACCOUNT_ID_17 }}
+      CF_API_TOKEN_17: ${{ secrets.CF_API_TOKEN_17 }}
+      CF_ACCOUNT_ID_18: ${{ secrets.CF_ACCOUNT_ID_18 }}
+      CF_API_TOKEN_18: ${{ secrets.CF_API_TOKEN_18 }}
+      CF_ACCOUNT_ID_19: ${{ secrets.CF_ACCOUNT_ID_19 }}
+      CF_API_TOKEN_19: ${{ secrets.CF_API_TOKEN_19 }}
+      CF_ACCOUNT_ID_20: ${{ secrets.CF_ACCOUNT_ID_20 }}
+      CF_API_TOKEN_20: ${{ secrets.CF_API_TOKEN_20 }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       OMP_NUM_THREADS: "2"
       OPENBLAS_NUM_THREADS: "2"
@@ -42,11 +82,22 @@ jobs:
             echo "::error::CF_ACCOUNT_ID and CF_API_TOKEN must be configured in repository Actions secrets."
             exit 1
           fi
-          echo "Primary Cloudflare credentials are present."
-          if [ -n "$CF_ACCOUNT_ID_2" ] && [ -n "$CF_API_TOKEN_2" ]; then
-            echo "Backup Cloudflare credentials are present."
-          else
-            echo "Backup Cloudflare account is not configured; the test will use the primary account only."
+          count=0
+          for n in $(seq 1 20); do
+            if [ "$n" -eq 1 ]; then suffix=""; else suffix="_$n"; fi
+            eval "account=\$CF_ACCOUNT_ID$suffix"
+            eval "token=\$CF_API_TOKEN$suffix"
+            if [ -n "$account" ] && [ -n "$token" ]; then
+              count=$((count + 1))
+            elif [ -n "$account" ] || [ -n "$token" ]; then
+              echo "::error::Cloudflare credential pair $n is incomplete."
+              exit 1
+            fi
+          done
+          echo "Cloudflare account pairs available to this test: $count"
+          if [ "$count" -lt 1 ]; then
+            echo "::error::No complete Cloudflare credential pairs found."
+            exit 1
           fi
 
       - name: Set up Python
