@@ -1,0 +1,15 @@
+স্টেশন নম্বর শূন্য
+
+@character|অরিন্দম|male|adult|A 32-year-old Bengali man with a long natural adult face, medium-brown skin, short side-parted black hair, a neat modest moustache, small almond-shaped dark eyes, strong straight eyebrows, a deep blue collared shirt with rolled sleeves, charcoal trousers and a worn brown shoulder bag. Lean realistic adult proportions, expressive but restrained face. Original Bengali 2D TV-cartoon design.
+@character|বাপি|male|adult|A 29-year-old Bengali man, slightly shorter and slimmer than Arindam, warm brown skin, wavy short black hair, clean-shaven, narrow oval face, small almond eyes, a faded mustard checked shirt and dark olive trousers. Distinct silhouette and nervous body language. Original Bengali 2D TV-cartoon design.
+@character|মাধবী|female|ghost|A Bengali woman appearing about 27, pale muted skin, long loose black hair, narrow expressive eyes, a simple aged off-white saree with a dark maroon border, no jewellery except tiny old earrings. Calm sorrowful expression, subtle supernatural stillness, elegant natural adult proportions. Original Bengali 2D TV-cartoon design.
+
+রাত সাড়ে এগারোটা। কুয়াশায় ঢাকা পরিত্যক্ত ছোট্ট রেলস্টেশন। নীলচে চাঁদের আলোয় ভেজা প্ল্যাটফর্ম, দূরে অন্ধকার গাছের সারি। বাতাসে সিগন্যালের লাল আলো দুলছে। অরিন্দম আর বাপি থমকে দাঁড়াল।
+
+অরিন্দম: বাপি, স্টেশনটা বন্ধ বলেছিল। তাহলে ওই আলো জ্বলছে কী করে?
+
+বাপি: ফিরে চল। ওই জানলার পাশে কেউ দাঁড়িয়ে আছে!
+
+মাধবী: এত বছর পর... কেউ কি আমার ট্রেনের অপেক্ষায় এসেছে?
+
+অরিন্দম ধীরে ঘুরে তাকায়। বাতাসে বাপির জামা আর অরিন্দমের চুল নড়ে ওঠে। প্ল্যাটফর্মের জলে লাল সিগন্যালের আলো কেঁপে ওঠে। দূরে ট্রেনের ক্ষীণ হুইসেল শোনা যায়।
