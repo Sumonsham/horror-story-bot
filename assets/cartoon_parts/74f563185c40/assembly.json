@@ -1,0 +1,171 @@
+{
+ "pass": true,
+ "problems": [],
+ "poses": {
+  "three_q_right": {
+   "pass": true,
+   "problems": [],
+   "identity": {
+    "costume_colour_de": 3.9,
+    "face_match": 1.0,
+    "face_covered": 0.985
+   }
+  },
+  "three_q_left": {
+   "pass": true,
+   "problems": [],
+   "identity": {
+    "costume_colour_de": 4.1,
+    "face_match": 1.0,
+    "face_covered": 0.985
+   }
+  },
+  "seated": {
+   "pass": true,
+   "problems": [],
+   "identity": {
+    "costume_colour_de": 4.1,
+    "face_match": 0.969,
+    "face_covered": 0.98
+   }
+  },
+  "talking": {
+   "pass": true,
+   "problems": [],
+   "identity": {
+    "costume_colour_de": 3.9,
+    "face_match": 0.969,
+    "face_covered": 0.985
+   }
+  },
+  "pointing": {
+   "pass": true,
+   "problems": [],
+   "identity": {
+    "costume_colour_de": 3.9,
+    "face_match": 1.0,
+    "face_covered": 0.98
+   }
+  },
+  "walking": {
+   "pass": true,
+   "problems": [],
+   "identity": {
+    "costume_colour_de": 4.0,
+    "face_match": 1.0,
+    "face_covered": 0.98
+   }
+  }
+ },
+ "metrics": {
+  "rebuild_iou": 0.974,
+  "head_found_in_parts": [],
+  "seat_height": 0.27,
+  "seated_height": 0.83,
+  "pointing_reach": 0.98
+ },
+ "fidelity": {
+  "pass": true,
+  "problems": [],
+  "parts": {
+   "head": {
+    "overlap": 1.0,
+    "centre_shift": 0.0,
+    "size_ratio": 1.0
+   },
+   "uarm_far": {
+    "overlap": 1.0,
+    "centre_shift": 0.0,
+    "size_ratio": 1.0
+   },
+   "farm_far": {
+    "overlap": 1.0,
+    "centre_shift": 0.0,
+    "size_ratio": 1.0
+   },
+   "uarm_near": {
+    "overlap": 1.0,
+    "centre_shift": 0.0,
+    "size_ratio": 1.0
+   },
+   "farm_near": {
+    "overlap": 1.0,
+    "centre_shift": 0.0,
+    "size_ratio": 1.0
+   },
+   "torso": {
+    "overlap": 1.0,
+    "centre_shift": 0.0,
+    "size_ratio": 1.0
+   },
+   "thigh_far": {
+    "overlap": 1.0,
+    "centre_shift": 0.0,
+    "size_ratio": 1.0
+   },
+   "shin_far": {
+    "overlap": 1.0,
+    "centre_shift": 0.0,
+    "size_ratio": 1.0
+   },
+   "thigh_near": {
+    "overlap": 1.0,
+    "centre_shift": 0.0,
+    "size_ratio": 1.0
+   },
+   "shin_near": {
+    "overlap": 1.0,
+    "centre_shift": 0.0,
+    "size_ratio": 1.0
+   }
+  },
+  "joint_error": {
+   "neck": 0.0,
+   "sh_n": 0.0,
+   "hip_n": 0.0,
+   "el_n": 0.0,
+   "kn_n": 0.0,
+   "sh_f": 0.0,
+   "hip_f": 0.0,
+   "el_f": 0.0,
+   "kn_f": 0.0
+  },
+  "proportions": {
+   "arm": {
+    "far": 0.33630142669999796,
+    "near": 0.32461840912394035
+   },
+   "leg": {
+    "far": 0.4781140350877193,
+    "near": 0.44741228070175443
+   },
+   "skirt": null
+  },
+  "head_fraction": 0.228
+ },
+ "walk_cycle": {
+  "pass": true,
+  "problems": [],
+  "max_foot_lift": 0.012,
+  "hip_bob": 0.0,
+  "foot_slide": 0.0,
+  "legs_take_turns": true,
+  "step_length_world": 62.1
+ },
+ "props": [],
+ "genuine_views": {
+  "three_quarter": true,
+  "three_quarter_mirrored": true,
+  "front": false,
+  "side_profile": false,
+  "back": false
+ },
+ "usable_for": "three-quarter views only (right and mirrored left)",
+ "limitations": [
+  "ONLY two genuine views exist: the three-quarter drawing (facing right) and its mirror (facing left). There is NO true front view and NO true side (profile) view - a single three-quarter picture cannot make them; narrowing it is not a view and is no longer done. Genuine front / side views need their own drawings of the SAME person (the separate AI head drawings of the first version changed the face - beards that the character does not have).",
+  "the face is the reference's own face in every direction; blinking and the mouth are drawn on it",
+  "a seated pose needs a seat in the scene (bench, stool, log, chowki); without one a 2.5D character stays standing",
+  "props are separate layers at their own place; the scene engine does not yet hand a prop to a character",
+  "a saree / long dress / ghost cloth has no separate legs: walking, the cloth sways and the feet under its hem glide with it - there are no visible separate steps"
+ ]
+}

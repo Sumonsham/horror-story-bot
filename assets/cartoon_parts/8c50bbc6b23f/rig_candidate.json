@@ -1,0 +1,173 @@
+{
+ "height_px": 890.0,
+ "top": 83.0,
+ "bottom": 972.0,
+ "neck": [
+  293.0,
+  263.0
+ ],
+ "hip": [
+  293.0,
+  545.0
+ ],
+ "shoulder_y": 335.0,
+ "torso_len": 282.0,
+ "head_h": 180.0,
+ "shoulders": {
+  "far": [
+   207.24630169528126,
+   342.0
+  ],
+  "near": [
+   400.6065647530183,
+   335.0
+  ]
+ },
+ "leg_hips": {},
+ "arm_free": {
+  "near": true,
+  "far": true
+ },
+ "no_legs": true,
+ "floats": false,
+ "layers": [
+  "hair_back",
+  "uarm_far",
+  "uarm_near",
+  "shin_far",
+  "thigh_far",
+  "shin_near",
+  "thigh_near",
+  "skirt_lo",
+  "skirt_up",
+  "torso",
+  "farm_far",
+  "head",
+  "farm_near"
+ ],
+ "legs_under_torso": true,
+ "method": "reference",
+ "builder": 3,
+ "head_fraction": 0.202,
+ "crotch": null,
+ "measures": {
+  "arm": {
+   "far": 0.3408256838607937,
+   "near": 0.32348899544262
+  },
+  "leg": {},
+  "skirt": 0.4797752808988764
+ },
+ "skirt_len": 427.0,
+ "waist": [
+  293.0,
+  545.0
+ ],
+ "parts": {
+  "head": {
+   "file": "part_head.png",
+   "pivot": [
+    100.0,
+    180.0
+   ],
+   "length": 180.0,
+   "rest": 180.0,
+   "origin": [
+    193,
+    83
+   ]
+  },
+  "uarm_far": {
+   "file": "part_uarm_far.png",
+   "pivot": [
+    74.24630169528126,
+    24.0
+   ],
+   "length": 134.26172115693768,
+   "rest": -20.871615845033517,
+   "origin": [
+    133,
+    318
+   ]
+  },
+  "farm_far": {
+   "file": "part_farm_far.png",
+   "pivot": [
+    102.41218637992833,
+    26.451612903225794
+   ],
+   "length": 109.56743373044189,
+   "rest": -31.631572622998704,
+   "origin": [
+    57,
+    441
+   ]
+  },
+  "uarm_near": {
+   "file": "part_uarm_near.png",
+   "pivot": [
+    26.60656475301829,
+    17.0
+   ],
+   "length": 130.8162505368924,
+   "rest": 3.443963703327437,
+   "origin": [
+    374,
+    318
+   ]
+  },
+  "farm_near": {
+   "file": "part_farm_near.png",
+   "pivot": [
+    21.464999999999975,
+    17.579999999999984
+   ],
+   "length": 105.7501569981125,
+   "rest": 29.320335986178126,
+   "origin": [
+    387,
+    448
+   ]
+  },
+  "torso": {
+   "file": "part_torso.png",
+   "pivot": [
+    130.0,
+    299.0
+   ],
+   "length": 282.0,
+   "rest": 180.0,
+   "origin": [
+    163,
+    246
+   ]
+  },
+  "skirt_up": {
+   "file": "part_skirt_up.png",
+   "pivot": [
+    109.0,
+    17.0
+   ],
+   "length": 213.01467085625816,
+   "rest": -0.6724547972113859,
+   "origin": [
+    184,
+    528
+   ]
+  },
+  "skirt_lo": {
+   "file": "part_skirt_lo.png",
+   "pivot": [
+    98.5,
+    88.0
+   ],
+   "length": 214.0,
+   "rest": 0.0,
+   "origin": [
+    192,
+    670
+   ]
+  }
+ },
+ "props": []
+}

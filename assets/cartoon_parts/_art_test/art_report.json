@@ -4,12 +4,7 @@
    "Hari": {
     "key": "74f563185c40",
     "status": "ready",
-    "problems": [
-     "the legs is cut by the picture edge",
-     "the hips are under the clothes - hip joint at the natural height - unusual",
-     "no gap between the legs - split at the middle - unusual",
-     "near arm is partly drawn over the body - it moves only a little (no ghost arm) - unusual"
-    ]
+    "problems": []
    },
    "Saraswati": {
     "key": "8c50bbc6b23f",
@@ -18,13 +13,14 @@
    },
    "Petni": {
     "key": "d2936292c9f0",
-    "status": "failed",
+    "status": "pending",
     "problems": [
-     "fabric pattern differs (detail 0.25x the reference)",
-     "the hips are under the clothes - hip joint at the natural height - unusual",
-     "no gap between the legs - split at the middle - unusual",
-     "near arm length 0.64 of the height is not natural",
-     "far arm length 0.64 of the height is not natural"
+     "far arm is 0.15 of the height - not a natural arm",
+     "assembled in the reference pose it does not match the drawing (overlap 0.81 < 0.88): a part is missing, misplaced or duplicated",
+     "fidelity: part 'skirt_up' is not where / as big as in the reference (overlap 0.71, moved 1.0 % of the height, size x0.99)",
+     "fidelity: part 'skirt_lo' is not where / as big as in the reference (overlap 0.57, moved 2.2 % of the height, size x1.00)",
+     "a face appears inside uarm_near, farm_near, torso (a duplicated person)",
+     "three_q_right: a gap at the joint(s) sh_n"
     ]
    },
    "Taranath": {
@@ -39,673 +35,212 @@
    },
    "Madhusundari": {
     "key": "0a313c6f5b4c",
-    "status": "partial",
-    "problems": []
+    "status": "pending",
+    "problems": [
+     "head is 0.09 of the height - not natural for this character",
+     "an object touches the near hand / forearm (something held) - the reference must show the body alone",
+     "far arm is 0.16 of the height - not a natural arm",
+     "fidelity: part 'skirt_lo' is not where / as big as in the reference (overlap 0.90, moved 0.9 % of the height, size x0.99)",
+     "a face appears inside farm_near (a duplicated person)",
+     "three_q_right: a gap at the joint(s) el_n, el_f"
+    ]
    }
   },
   "plates": {},
   "paused": true,
-  "made": 60
+  "made": 0
  },
  "assets": {
   "Hari": {
-   "body": {
+   "reference": {
     "height_over_width": 2.06,
     "fill_of_frame": 0.89,
     "touches_border": 0.0,
     "problems": [],
     "pass": true
    },
-   "torso": {
-    "kind": "torso",
-    "height_over_width": 1.38,
-    "touches_border": 0.0,
-    "consistency": {
-     "colour_de": 3.6,
-     "pattern_ratio": 0.71
-    },
-    "problems": [],
-    "pass": true
-   },
-   "arm": {
-    "kind": "arm",
-    "height_over_width": 4.88,
-    "touches_border": 0.007,
-    "consistency": {
-     "colour_de": 17.5,
-     "pattern_ratio": 0.63,
-     "skin_de": 5.6
-    },
-    "problems": [],
-    "pass": true
-   },
-   "legs": {
-    "kind": "legs",
-    "height_over_width": 1.73,
-    "touches_border": 0.091,
-    "consistency": {
-     "colour_de": 5.4,
-     "pattern_ratio": 0.75
-    },
-    "problems": [
-     "the legs is cut by the picture edge"
-    ],
-    "pass": false
-   },
-   "three_q": {
-    "view": "three_q",
-    "face_found": true,
-    "touches_border_top_sides": 0.0,
-    "same_colours_as_body": 0.88,
-    "problems": [],
+   "assembly": {
     "pass": true,
-    "consistency": {
-     "skin_de": 3.2,
-     "hair_de": 4.7
+    "problems": [],
+    "metrics": {
+     "rebuild_iou": 0.974,
+     "head_found_in_parts": [],
+     "seat_height": 0.27,
+     "seated_height": 0.83,
+     "pointing_reach": 0.98
     }
    },
-   "front": {
-    "view": "front",
-    "face_found": true,
-    "touches_border_top_sides": 0.0,
-    "same_colours_as_body": 0.78,
+   "notes": {
     "problems": [],
-    "pass": true,
-    "consistency": {
-     "skin_de": 4.0,
-     "hair_de": 7.7,
-     "identity_colour_de": 2.8,
-     "eye_spacing_ratio": 1.0
-    }
-   },
-   "profile": {
-    "view": "profile",
-    "face_found": true,
-    "touches_border_top_sides": 0.0,
-    "same_colours_as_body": 0.84,
-    "problems": [],
-    "pass": true,
-    "consistency": {
-     "skin_de": 3.1,
-     "hair_de": 4.5,
-     "identity_colour_de": 1.5
-    }
-   },
-   "scared": {
-    "view": "scared",
-    "face_found": true,
-    "touches_border_top_sides": 0.0,
-    "same_colours_as_body": 0.86,
-    "problems": [],
-    "pass": true,
-    "consistency": {
-     "skin_de": 6.1,
-     "hair_de": 5.9,
-     "identity_colour_de": 4.4,
-     "eye_spacing_ratio": 1.0
-    }
-   },
-   "rig_cut": {
-    "problems": [
-     "the hips are under the clothes - hip joint at the natural height - unusual",
-     "no gap between the legs - split at the middle - unusual",
-     "near arm is partly drawn over the body - it moves only a little (no ghost arm) - unusual"
-    ],
-    "height_over_width": 2.06,
-    "fill_of_frame": 0.89,
-    "touches_border": 0.0,
-    "head_fraction": 0.23,
-    "leg_near": 0.44,
-    "arm_near": 0.27,
-    "leg_far": 0.44,
-    "arm_far": 0.29,
-    "pass": true
+    "notes": [
+     "the ground shadow under the feet was left out"
+    ]
    }
   },
   "Saraswati": {
-   "body": {
+   "reference": {
     "height_over_width": 2.0,
     "fill_of_frame": 0.87,
     "touches_border": 0.0,
     "problems": [],
     "pass": true
    },
-   "torso": {
-    "kind": "torso",
-    "height_over_width": 1.22,
-    "touches_border": 0.0,
-    "consistency": {
-     "colour_de": 3.8,
-     "pattern_ratio": 0.85
-    },
-    "problems": [],
-    "pass": true
-   },
-   "arm": {
-    "kind": "arm",
-    "height_over_width": 5.48,
-    "touches_border": 0.0,
-    "consistency": {
-     "colour_de": 18.1,
-     "pattern_ratio": 0.97,
-     "skin_de": 3.9
-    },
-    "problems": [],
-    "pass": true
-   },
-   "skirt": {
-    "kind": "skirt",
-    "height_over_width": 1.76,
-    "touches_border": 0.0,
-    "consistency": {
-     "colour_de": 11.1,
-     "pattern_ratio": 0.86
-    },
-    "problems": [],
-    "pass": true
-   },
-   "pallu": {
-    "kind": "pallu",
-    "height_over_width": 2.57,
-    "touches_border": 0.0,
-    "consistency": {
-     "colour_de": 8.9,
-     "pattern_ratio": 1.62
-    },
-    "problems": [],
-    "pass": true
-   },
-   "three_q": {
-    "view": "three_q",
-    "face_found": true,
-    "touches_border_top_sides": 0.0,
-    "same_colours_as_body": 0.71,
-    "problems": [],
+   "assembly": {
     "pass": true,
-    "consistency": {
-     "skin_de": 1.8,
-     "hair_de": 4.4
+    "problems": [],
+    "metrics": {
+     "rebuild_iou": 0.976,
+     "head_found_in_parts": [],
+     "seat_height": 0.348,
+     "seated_height": 0.87,
+     "pointing_reach": 0.97
     }
    },
-   "front": {
-    "view": "front",
-    "face_found": true,
-    "touches_border_top_sides": 0.0,
-    "same_colours_as_body": 0.56,
+   "notes": {
     "problems": [],
-    "pass": true,
-    "consistency": {
-     "skin_de": 2.3,
-     "hair_de": 2.0,
-     "identity_colour_de": 7.8,
-     "eye_spacing_ratio": 0.99
-    }
-   },
-   "profile": {
-    "view": "profile",
-    "face_found": true,
-    "touches_border_top_sides": 0.0,
-    "same_colours_as_body": 0.66,
-    "problems": [],
-    "pass": true,
-    "consistency": {
-     "skin_de": 1.3,
-     "hair_de": 2.3,
-     "identity_colour_de": 5.9
-    }
-   },
-   "scared": {
-    "view": "scared",
-    "face_found": false,
-    "touches_border_top_sides": 0.0,
-    "same_colours_as_body": 0.48,
-    "problems": [],
-    "pass": true,
-    "consistency": {
-     "skin_de": 3.3,
-     "hair_de": 1.3,
-     "identity_colour_de": 8.7,
-     "eye_spacing_ratio": 0.95
-    }
-   },
-   "rig_rebuilt": {
-    "problems": [],
-    "height_over_width": 2.0,
-    "fill_of_frame": 0.87,
-    "touches_border": 0.0,
-    "head_fraction": 0.2,
-    "arm_near": 0.3,
-    "arm_far": 0.3,
-    "pass": true
+    "notes": [
+     "the far upper arm is covered by cloth in the drawing: the cloth stays with the body, the arm under it is drawn in its own colour",
+     "the near upper arm is covered by cloth in the drawing: the cloth stays with the body, the arm under it is drawn in its own colour"
+    ]
    }
   },
   "Petni": {
-   "body": {
+   "reference": {
     "height_over_width": 1.86,
     "fill_of_frame": 0.92,
     "touches_border": 0.0,
     "problems": [],
     "pass": true
    },
-   "torso": {
-    "kind": "torso",
-    "height_over_width": 1.66,
-    "touches_border": 0.0,
-    "consistency": {
-     "colour_de": 9.5,
-     "pattern_ratio": 0.54
-    },
-    "problems": [],
-    "pass": true
-   },
-   "arm": {
-    "kind": "arm",
-    "height_over_width": 6.24,
-    "touches_border": 0.0,
-    "consistency": {
-     "colour_de": 25.1,
-     "pattern_ratio": 0.84
-    },
-    "problems": [],
-    "pass": true
-   },
-   "skirt": {
-    "kind": "skirt",
-    "height_over_width": 1.98,
-    "touches_border": 0.0,
-    "consistency": {
-     "colour_de": 2.6,
-     "pattern_ratio": 0.25
-    },
+   "assembly": {
+    "pass": false,
     "problems": [
-     "fabric pattern differs (detail 0.25x the reference)"
+     "far arm is 0.15 of the height - not a natural arm",
+     "assembled in the reference pose it does not match the drawing (overlap 0.81 < 0.88): a part is missing, misplaced or duplicated",
+     "fidelity: part 'skirt_up' is not where / as big as in the reference (overlap 0.71, moved 1.0 % of the height, size x0.99)",
+     "fidelity: part 'skirt_lo' is not where / as big as in the reference (overlap 0.57, moved 2.2 % of the height, size x1.00)",
+     "a face appears inside uarm_near, farm_near, torso (a duplicated person)",
+     "three_q_right: a gap at the joint(s) sh_n",
+     "three_q_left: a gap at the joint(s) sh_n",
+     "talking: a gap at the joint(s) sh_n",
+     "pointing: 2 separate pieces (a floating or detached part)",
+     "pointing: a gap at the joint(s) sh_n",
+     "walking: a gap at the joint(s) sh_n"
     ],
-    "pass": false
-   },
-   "hair_back": {
-    "kind": "hair_back",
-    "height_over_width": 2.05,
-    "touches_border": 0.0,
-    "consistency": {
-     "hair_de": 7.0
-    },
-    "problems": [],
-    "pass": true
-   },
-   "three_q": {
-    "view": "three_q",
-    "face_found": true,
-    "touches_border_top_sides": 0.0,
-    "same_colours_as_body": 0.91,
-    "problems": [],
-    "pass": true,
-    "consistency": {
-     "hair_de": 3.7
+    "metrics": {
+     "rebuild_iou": 0.809,
+     "head_found_in_parts": [],
+     "pointing_reach": 0.85
     }
    },
-   "front": {
-    "view": "front",
-    "face_found": true,
-    "touches_border_top_sides": 0.0,
-    "same_colours_as_body": 0.7,
+   "notes": {
     "problems": [],
-    "pass": true,
-    "consistency": {
-     "hair_de": 3.7,
-     "identity_colour_de": 21.3,
-     "eye_spacing_ratio": 1.08
-    }
-   },
-   "profile": {
-    "view": "profile",
-    "face_found": true,
-    "touches_border_top_sides": 0.0,
-    "same_colours_as_body": 0.83,
-    "problems": [],
-    "pass": true,
-    "consistency": {
-     "hair_de": 5.6,
-     "identity_colour_de": 12.6
-    }
-   },
-   "scared": {
-    "view": "scared",
-    "face_found": true,
-    "touches_border_top_sides": 0.0,
-    "same_colours_as_body": 0.97,
-    "problems": [],
-    "pass": true,
-    "consistency": {
-     "hair_de": 6.1,
-     "identity_colour_de": 10.8,
-     "eye_spacing_ratio": 0.3
-    }
-   },
-   "rig_cut": {
-    "problems": [
-     "the hips are under the clothes - hip joint at the natural height - unusual",
-     "no gap between the legs - split at the middle - unusual",
-     "near arm length 0.64 of the height is not natural",
-     "far arm length 0.64 of the height is not natural"
-    ],
-    "height_over_width": 1.86,
-    "fill_of_frame": 0.92,
-    "touches_border": 0.0,
-    "head_fraction": 0.16,
-    "leg_near": 0.43,
-    "arm_near": 0.64,
-    "leg_far": 0.43,
-    "arm_far": 0.64,
-    "pass": false
+    "notes": [
+     "the ground shadow under the feet was left out"
+    ]
    }
   },
   "Taranath": {
-   "body": {
+   "reference": {
     "height_over_width": 1.74,
     "fill_of_frame": 0.91,
     "touches_border": 0.002,
     "problems": [],
     "pass": true
    },
-   "torso": {
-    "kind": "torso",
-    "height_over_width": 1.19,
-    "touches_border": 0.0,
-    "consistency": {
-     "colour_de": 5.2,
-     "pattern_ratio": 0.72
-    },
-    "problems": [],
-    "pass": true
-   },
-   "arm": {
-    "kind": "arm",
-    "height_over_width": 4.5,
-    "touches_border": 0.0,
-    "consistency": {
-     "colour_de": 7.9,
-     "pattern_ratio": 0.43,
-     "skin_de": 7.9
-    },
-    "problems": [],
-    "pass": true
-   },
-   "legs": {
-    "kind": "legs",
-    "height_over_width": 1.86,
-    "touches_border": 0.0,
-    "consistency": {
-     "colour_de": 6.8,
-     "pattern_ratio": 1.16
-    },
-    "problems": [],
-    "pass": true
-   },
-   "three_q": {
-    "view": "three_q",
-    "face_found": true,
-    "touches_border_top_sides": 0.0,
-    "same_colours_as_body": 0.57,
-    "problems": [],
+   "assembly": {
     "pass": true,
-    "consistency": {
-     "skin_de": 13.0,
-     "hair_de": 24.9
+    "problems": [],
+    "metrics": {
+     "rebuild_iou": 0.934,
+     "head_found_in_parts": [],
+     "seat_height": 0.304,
+     "seated_height": 0.84,
+     "pointing_reach": 0.98
     }
    },
-   "front": {
-    "view": "front",
-    "face_found": true,
-    "touches_border_top_sides": 0.0,
-    "same_colours_as_body": 0.53,
+   "notes": {
     "problems": [],
-    "pass": true,
-    "consistency": {
-     "skin_de": 13.8,
-     "hair_de": 18.2,
-     "identity_colour_de": 7.2,
-     "eye_spacing_ratio": 1.69
-    }
-   },
-   "profile": {
-    "view": "profile",
-    "face_found": true,
-    "touches_border_top_sides": 0.0,
-    "same_colours_as_body": 0.57,
-    "problems": [],
-    "pass": true,
-    "consistency": {
-     "skin_de": 12.1,
-     "hair_de": 19.4,
-     "identity_colour_de": 5.1
-    }
-   },
-   "scared": {
-    "view": "scared",
-    "face_found": true,
-    "touches_border_top_sides": 0.0,
-    "same_colours_as_body": 0.63,
-    "problems": [],
-    "pass": true,
-    "consistency": {
-     "skin_de": 12.5,
-     "hair_de": 12.1,
-     "identity_colour_de": 5.3,
-     "eye_spacing_ratio": 1.69
-    }
-   },
-   "rig_rebuilt": {
-    "problems": [],
-    "height_over_width": 1.74,
-    "fill_of_frame": 0.91,
-    "touches_border": 0.002,
-    "head_fraction": 0.22,
-    "leg_near": 0.44,
-    "arm_near": 0.3,
-    "leg_far": 0.45,
-    "arm_far": 0.3,
-    "pass": true
+    "notes": [
+     "the ground shadow under the feet was left out",
+     "a prop (an object, 277px high) was separated from the body - it is its own layer, never part of the body"
+    ]
    }
   },
   "Kishori": {
-   "body": {
+   "reference": {
     "height_over_width": 1.8,
     "fill_of_frame": 0.87,
     "touches_border": 0.0,
     "problems": [],
     "pass": true
    },
-   "torso": {
-    "kind": "torso",
-    "height_over_width": 1.09,
-    "touches_border": 0.0,
-    "consistency": {
-     "colour_de": 3.6,
-     "pattern_ratio": 0.34
-    },
-    "problems": [],
-    "pass": true
-   },
-   "arm": {
-    "kind": "arm",
-    "height_over_width": 3.12,
-    "touches_border": 0.0,
-    "consistency": {
-     "colour_de": 13.7,
-     "pattern_ratio": 2.41,
-     "skin_de": 2.5
-    },
-    "problems": [],
-    "pass": true
-   },
-   "legs": {
-    "kind": "legs",
-    "height_over_width": 2.61,
-    "touches_border": 0.0,
-    "consistency": {
-     "colour_de": 1.8,
-     "pattern_ratio": 0.84
-    },
-    "problems": [],
-    "pass": true
-   },
-   "three_q": {
-    "view": "three_q",
-    "face_found": true,
-    "touches_border_top_sides": 0.0,
-    "same_colours_as_body": 0.79,
-    "problems": [],
+   "assembly": {
     "pass": true,
-    "consistency": {
-     "skin_de": 2.0,
-     "hair_de": 6.2
+    "problems": [],
+    "metrics": {
+     "rebuild_iou": 0.954,
+     "head_found_in_parts": [],
+     "seat_height": 0.284,
+     "seated_height": 0.86,
+     "pointing_reach": 0.96
     }
    },
-   "front": {
-    "view": "front",
-    "face_found": true,
-    "touches_border_top_sides": 0.0,
-    "same_colours_as_body": 0.75,
+   "notes": {
     "problems": [],
-    "pass": true,
-    "consistency": {
-     "skin_de": 4.5,
-     "hair_de": 1.4,
-     "identity_colour_de": 24.1,
-     "eye_spacing_ratio": 1.0
-    }
-   },
-   "profile": {
-    "view": "profile",
-    "face_found": true,
-    "touches_border_top_sides": 0.0,
-    "same_colours_as_body": 0.73,
-    "problems": [],
-    "pass": true,
-    "consistency": {
-     "skin_de": 2.3,
-     "hair_de": 8.2,
-     "identity_colour_de": 25.7
-    }
-   },
-   "scared": {
-    "view": "scared",
-    "face_found": true,
-    "touches_border_top_sides": 0.0,
-    "same_colours_as_body": 0.81,
-    "problems": [],
-    "pass": true,
-    "consistency": {
-     "skin_de": 2.1,
-     "hair_de": 4.8,
-     "identity_colour_de": 14.6,
-     "eye_spacing_ratio": 1.0
-    }
-   },
-   "rig_rebuilt": {
-    "problems": [],
-    "height_over_width": 1.8,
-    "fill_of_frame": 0.87,
-    "touches_border": 0.0,
-    "head_fraction": 0.27,
-    "leg_near": 0.44,
-    "arm_near": 0.3,
-    "leg_far": 0.44,
-    "arm_far": 0.3,
-    "pass": true
+    "notes": [
+     "the ground shadow under the feet was left out"
+    ]
    }
   },
   "Madhusundari": {
-   "body": {
+   "reference": {
     "height_over_width": 1.88,
     "fill_of_frame": 0.88,
     "touches_border": 0.0,
     "problems": [],
     "pass": true
    },
-   "torso": {
-    "kind": "torso",
-    "height_over_width": 1.89,
-    "touches_border": 0.0,
-    "consistency": {
-     "colour_de": 15.3,
-     "pattern_ratio": 1.15
-    },
-    "problems": [],
-    "pass": true
-   },
-   "arm": {
-    "kind": "arm",
-    "height_over_width": 5.92,
-    "touches_border": 0.0,
-    "consistency": {
-     "colour_de": 9.2,
-     "pattern_ratio": 0.37
-    },
-    "problems": [],
-    "pass": true
-   },
-   "skirt": {
-    "kind": "skirt",
-    "height_over_width": 1.27,
-    "touches_border": 0.0,
-    "consistency": {
-     "colour_de": 5.4,
-     "pattern_ratio": 0.35
-    },
-    "problems": [],
-    "pass": true
-   },
-   "hair_back": {
-    "kind": "hair_back",
-    "height_over_width": 1.92,
-    "touches_border": 0.0,
-    "consistency": {
-     "hair_de": 6.4
-    },
-    "problems": [],
-    "pass": true
-   },
-   "three_q": {
-    "view": "three_q",
-    "face_found": true,
-    "touches_border_top_sides": 0.0,
-    "same_colours_as_body": 0.62,
-    "problems": [],
-    "pass": true,
-    "consistency": {
-     "hair_de": 7.0
+   "assembly": {
+    "pass": false,
+    "problems": [
+     "head is 0.09 of the height - not natural for this character",
+     "an object touches the near hand / forearm (something held) - the reference must show the body alone",
+     "far arm is 0.16 of the height - not a natural arm",
+     "fidelity: part 'skirt_lo' is not where / as big as in the reference (overlap 0.90, moved 0.9 % of the height, size x0.99)",
+     "a face appears inside farm_near (a duplicated person)",
+     "three_q_right: a gap at the joint(s) el_n, el_f",
+     "three_q_left: a gap at the joint(s) el_n, el_f",
+     "talking: a gap at the joint(s) el_n, el_f",
+     "pointing: a gap at the joint(s) el_n, el_f"
+    ],
+    "metrics": {
+     "rebuild_iou": 0.961,
+     "head_found_in_parts": [],
+     "pointing_reach": 0.99
     }
    },
-   "front": {
-    "view": "front",
-    "face_found": true,
-    "touches_border_top_sides": 0.0,
-    "same_colours_as_body": 0.84,
+   "notes": {
     "problems": [],
-    "pass": true,
-    "consistency": {
-     "hair_de": 6.7,
-     "identity_colour_de": 13.0,
-     "eye_spacing_ratio": 0.21
-    }
-   },
-   "profile": {
-    "view": "profile",
-    "face_found": true,
-    "touches_border_top_sides": 0.0,
-    "same_colours_as_body": 0.67,
-    "problems": [],
-    "pass": true,
-    "consistency": {
-     "hair_de": 6.7,
-     "identity_colour_de": 6.2
-    }
+    "notes": [
+     "the ground shadow under the feet was left out"
+    ]
    }
   }
  },
  "plate": null,
  "scenes": [
+  {
+   "id": "P1",
+   "drawn_by": {
+    "hari": "cutout",
+    "saraswati": "cutout"
+   },
+   "plate": null,
+   "quality": true,
+   "failed_checks": {},
+   "error": null
+  },
   {
    "id": "T1",
    "drawn_by": {
@@ -719,17 +254,14 @@
   },
   {
    "id": "T2",
-   "drawn_by": {
-    "taranath": "cutout",
-    "madhusundari": "code"
-   },
+   "drawn_by": null,
    "plate": null,
-   "quality": true,
+   "quality": null,
    "failed_checks": {},
-   "error": null
+   "error": "skipped - not ready: madhusundari"
   }
  ],
- "seconds": 461.8,
+ "seconds": 100.1,
  "sheet": "/home/runner/work/horror-story-bot/horror-story-bot/work/art_test/art_sheet.jpg",
  "poses": "/home/runner/work/horror-story-bot/horror-story-bot/work/art_test/art_poses.jpg",
  "video": "/home/runner/work/horror-story-bot/horror-story-bot/work/art_test/art_test.mp4",
@@ -799,11 +331,133 @@
   }
  },
  "rig_method": {
-  "Hari": "cut",
-  "Saraswati": "rebuilt",
+  "Hari": "reference",
+  "Saraswati": "reference",
   "Petni": null,
-  "Taranath": "rebuilt",
-  "Kishori": "rebuilt",
+  "Taranath": "reference",
+  "Kishori": "reference",
   "Madhusundari": null
+ },
+ "assembled_check": {
+  "Hari": {
+   "pass": true,
+   "problems": [],
+   "metrics": {
+    "rebuild_iou": 0.974,
+    "head_found_in_parts": [],
+    "seat_height": 0.27,
+    "seated_height": 0.83,
+    "pointing_reach": 0.98
+   }
+  },
+  "Saraswati": {
+   "pass": true,
+   "problems": [],
+   "metrics": {
+    "rebuild_iou": 0.976,
+    "head_found_in_parts": [],
+    "seat_height": 0.348,
+    "seated_height": 0.87,
+    "pointing_reach": 0.97
+   }
+  },
+  "Petni": {
+   "pass": false,
+   "problems": [
+    "far arm is 0.15 of the height - not a natural arm",
+    "assembled in the reference pose it does not match the drawing (overlap 0.81 < 0.88): a part is missing, misplaced or duplicated",
+    "fidelity: part 'skirt_up' is not where / as big as in the reference (overlap 0.71, moved 1.0 % of the height, size x0.99)",
+    "fidelity: part 'skirt_lo' is not where / as big as in the reference (overlap 0.57, moved 2.2 % of the height, size x1.00)",
+    "a face appears inside uarm_near, farm_near, torso (a duplicated person)",
+    "three_q_right: a gap at the joint(s) sh_n",
+    "three_q_left: a gap at the joint(s) sh_n",
+    "talking: a gap at the joint(s) sh_n",
+    "pointing: 2 separate pieces (a floating or detached part)",
+    "pointing: a gap at the joint(s) sh_n",
+    "walking: a gap at the joint(s) sh_n"
+   ],
+   "metrics": {
+    "rebuild_iou": 0.809,
+    "head_found_in_parts": [],
+    "pointing_reach": 0.85
+   }
+  },
+  "Taranath": {
+   "pass": true,
+   "problems": [],
+   "metrics": {
+    "rebuild_iou": 0.934,
+    "head_found_in_parts": [],
+    "seat_height": 0.304,
+    "seated_height": 0.84,
+    "pointing_reach": 0.98
+   }
+  },
+  "Kishori": {
+   "pass": true,
+   "problems": [],
+   "metrics": {
+    "rebuild_iou": 0.954,
+    "head_found_in_parts": [],
+    "seat_height": 0.284,
+    "seated_height": 0.86,
+    "pointing_reach": 0.96
+   }
+  },
+  "Madhusundari": {
+   "pass": false,
+   "problems": [
+    "head is 0.09 of the height - not natural for this character",
+    "an object touches the near hand / forearm (something held) - the reference must show the body alone",
+    "far arm is 0.16 of the height - not a natural arm",
+    "fidelity: part 'skirt_lo' is not where / as big as in the reference (overlap 0.90, moved 0.9 % of the height, size x0.99)",
+    "a face appears inside farm_near (a duplicated person)",
+    "three_q_right: a gap at the joint(s) el_n, el_f",
+    "three_q_left: a gap at the joint(s) el_n, el_f",
+    "talking: a gap at the joint(s) el_n, el_f",
+    "pointing: a gap at the joint(s) el_n, el_f"
+   ],
+   "metrics": {
+    "rebuild_iou": 0.961,
+    "head_found_in_parts": [],
+    "pointing_reach": 0.99
+   }
+  }
+ },
+ "rejected_references": {
+  "Hari": [],
+  "Saraswati": [],
+  "Petni": [
+   {
+    "attempt": 1,
+    "problems": [
+     "far arm is 0.15 of the height - not a natural arm",
+     "assembled in the reference pose it does not match the drawing (overlap 0.81 < 0.88): a part is missing, misplaced or duplicated",
+     "fidelity: part 'skirt_up' is not where / as big as in the reference (overlap 0.71, moved 1.0 % of the height, size x0.99)",
+     "fidelity: part 'skirt_lo' is not where / as big as in the reference (overlap 0.57, moved 2.2 % of the height, size x1.00)",
+     "a face appears inside uarm_near, farm_near, torso (a duplicated person)",
+     "three_q_right: a gap at the joint(s) sh_n",
+     "three_q_left: a gap at the joint(s) sh_n",
+     "talking: a gap at the joint(s) sh_n"
+    ]
+   }
+  ],
+  "Taranath": [],
+  "Kishori": [],
+  "Madhusundari": [
+   {
+    "attempt": 1,
+    "problems": [
+     "head is 0.09 of the height - not natural for this character",
+     "an object touches the near hand / forearm (something held) - the reference must show the body alone",
+     "far arm is 0.16 of the height - not a natural arm",
+     "fidelity: part 'skirt_lo' is not where / as big as in the reference (overlap 0.90, moved 0.9 % of the height, size x0.99)",
+     "a face appears inside farm_near (a duplicated person)",
+     "three_q_right: a gap at the joint(s) el_n, el_f",
+     "three_q_left: a gap at the joint(s) el_n, el_f",
+     "talking: a gap at the joint(s) el_n, el_f"
+    ]
+   }
+  ]
  }
 }
