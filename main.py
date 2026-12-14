@@ -4714,14 +4714,27 @@ PIC_W, PIC_H = 1024, 576        # 16:9; scaled up to 1280x720 for the video
 
 
 def cf_accounts():
-    """Cloudflare accounts: primary (CF_ACCOUNT_ID / CF_API_TOKEN) + backup (CF_ACCOUNT_ID_2 / CF_API_TOKEN_2)."""
+    """Load every numbered Cloudflare credential pair (base, _2 ... _20).
+    Missing pairs are skipped; incomplete pairs are reported without exposing values."""
     out = []
-    for suf in ("", "_2"):
-        a, t = env("CF_ACCOUNT_ID" + suf), env("CF_API_TOKEN" + suf)
-        if a and t:
-            out.append((a, t))
+    seen = set()
+    for number in range(1, 21):
+        suf = "" if number == 1 else f"_{number}"
+        account = env("CF_ACCOUNT_ID" + suf).strip()
+        token = env("CF_API_TOKEN" + suf).strip()
+        if not account and not token:
+            continue
+        if not account or not token:
+            log(f"  Cloudflare account slot {number} is incomplete (both CF_ACCOUNT_ID{suf} and CF_API_TOKEN{suf} are required)")
+            continue
+        if account in seen:
+            log(f"  Cloudflare account slot {number} duplicates an earlier account ID; skipping duplicate")
+            continue
+        seen.add(account)
+        out.append((account, token))
     if not out:
         need_env("CF_ACCOUNT_ID")
+    log(f"  Cloudflare image accounts configured: {len(out)}")
     return out
 
 
