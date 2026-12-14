@@ -89,11 +89,12 @@ jobs:
         run: |
           python - <<'PY'
           import json, pathlib, subprocess
-          root = pathlib.Path('output/v9_reference_20s')
+          root = pathlib.Path('output/v9_reference_20s_story')
           casting = json.loads((root / 'casting.json').read_text(encoding='utf-8'))
           registry = casting.get('registry', {})
           created = casting.get('created', [])
           reused = [name for name, item in registry.items() if item.get('library', True)]
+          print(f'Fresh cast check: created={created}; reused={reused}')
           if len(created) < 3 or reused:
               raise SystemExit(f'Fresh cast requirement failed: created={created}, reused={reused}')
           src = root / 'final_episode.mp4'
