@@ -34,6 +34,10 @@ class WatershedArmRigTests(unittest.TestCase):
         mask = rgba[..., 3] > 127
         free = np.zeros((h, w), bool)
         free[seed_box] = mask[seed_box]
+        # Mimic the real lower-arm seed: include the full free arm/hand below the torso gap.
+        yy, xx = np.indices((h, w))
+        side_region = (xx < 68) if side == "far" else (xx > 92)
+        free |= mask & side_region & (yy >= 75)
         return rgba, mask, free
 
     def test_left_arm_stays_outside_torso_and_reaches_shoulder(self):
