@@ -20,7 +20,7 @@ seven poses by assembly_qa before it may be called ready.
 import cv2
 import numpy as np
 
-VERSION = 3
+VERSION = 4
 ARM_MIN = 0.24          # shoulder -> fingertips, of the height (the real references measure 0.31-0.37)
 
 
@@ -32,6 +32,31 @@ def _runs(row):
 def _disc(shape, c, r):
     yy, xx = np.ogrid[:shape[0], :shape[1]]
     return (xx - c[0]) ** 2 + (yy - c[1]) ** 2 <= r * r
+
+
+def _retain_nearby_fragments(mask, max_gap, min_area=6):
+    """Keep detached anti-aliased hand/finger/cloth pixels only when they sit beside the main part.
+    Never keep remote props or a second face. The distance is measured in the source image."""
+    src = mask.astype(np.uint8)
+    n, labels, stats, _ = cv2.connectedComponentsWithStats(src, 8)
+    if n <= 2:
+        return src.astype(bool)
+    areas = stats[1:, cv2.CC_STAT_AREA]
+    main = 1 + int(np.argmax(areas))
+    core = labels == main
+    reach = cv2.dilate(core.astype(np.uint8), cv2.getStructuringElement(
+        cv2.MORPH_ELLIPSE, (2 * max(1, int(max_gap)) + 1, 2 * max(1, int(max_gap)) + 1)))
+    keep = core.copy()
+    for i in range(1, n):
+        if i == main or stats[i, cv2.CC_STAT_AREA] < min_area:
+            continue
+        comp = labels == i
+        if np.any(comp & reach.astype(bool)):
+            keep |= comp
+    # Close only pinholes/gaps of a few pixels; do not round away the silhouette.
+    k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3))
+    closed = cv2.morphologyEx(keep.astype(np.uint8), cv2.MORPH_CLOSE, k).astype(bool)
+    return closed & cv2.dilate(src, np.ones((3, 3), np.uint8)).astype(bool)
 
 
 def separate(rgba):
@@ -149,7 +174,7 @@ def _arm(m, gray, rows, side, cx, neck_y, top, bot, H, rgba=None):
     cand = [i for i in range(1, n) if st[i][1] <= gap_y + win and st[i][4] > 150]
     if not cand:
         return None, f"{side} arm not found"
-    low = lab == max(cand, key=lambda i: st[i][3] * 1000 + st[i][4])   # the longest piece hanging from that row
+    low = lab == max(cand, key=lambda i: st[i][3] * 1000 + st[i][4])   # the longest piece hanging from that row\n    # Preserve nearby disconnected palm/finger pixels instead of silently chopping the hand.\n    low = _retain_nearby_fragments(low, max(2, int(0.018 * H)), min_area=5)
     ly = np.where(low.any(axis=1))[0]
     py_, px_ = np.where(low)                                  # the limb's true width: across its own axis (a slanting
     pts = np.stack([px_, py_], 1).astype(np.float32)        # arm is wider row by row than it really is)
@@ -335,12 +360,11 @@ def build(rgba, plan=None):
             probs.append(f"part '{name}' is empty")
             return
         y0, y1, x0, x1 = ys_.min(), ys_.max() + 1, xs_.min(), xs_.max() + 1
-        n_, lab_, st_, _ = cv2.connectedComponentsWithStats(mask.astype(np.uint8), 8)
-        if n_ > 2:                                           # the part is ONE shape: loose fragments are dropped
-            big_ = st_[1:, 4].max()
-            mask = np.isin(lab_, [i for i in range(1, n_) if st_[i][4] >= 0.08 * big_])
-            ys_, xs_ = np.where(mask)
-            y0, y1, x0, x1 = ys_.min(), ys_.max() + 1, xs_.min(), xs_.max() + 1
+        # Do not discard small nearby components: those are often fingers, cuffs or shoe tips
+        # detached by transparent anti-aliasing. Remote components remain excluded.
+        mask = _retain_nearby_fragments(mask, max(2, int(0.018 * H)), min_area=5)
+        ys_, xs_ = np.where(mask)
+        y0, y1, x0, x1 = ys_.min(), ys_.max() + 1, xs_.min(), xs_.max() + 1
         spr = (rgba if src is None else src)[y0:y1, x0:x1].copy()
         spr[..., 3] = np.where(mask[y0:y1, x0:x1], spr[..., 3], 0).astype(np.uint8)
         dx, dy = end[0] - pivot[0], end[1] - pivot[1]
