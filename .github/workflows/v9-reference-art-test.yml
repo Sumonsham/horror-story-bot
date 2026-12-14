@@ -129,6 +129,36 @@ jobs:
         run: |
           python main.py
 
+      - name: Enforce character assembly and pose QA (a green render is not a visual pass)
+        if: success()
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          report_path = Path("work/art_test/art_report.json")
+          if not report_path.exists():
+              raise SystemExit("::error::Art QA report missing; refusing to mark the run successful.")
+          report = json.loads(report_path.read_text(encoding="utf-8"))
+          failures = []
+          for name, data in report.get("assets", {}).items():
+              reference = data.get("reference", {})
+              assembly = data.get("assembly", {})
+              if not reference.get("pass", False):
+                  failures.append(f"{name}: reference art failed")
+              if not assembly.get("pass", False):
+                  failures.append(f"{name}: assembly/pose QA failed")
+                  failures.extend(f"  - {problem}" for problem in assembly.get("problems", []))
+          if report.get("scenes") and any(scene.get("error") for scene in report["scenes"]):
+              failures.extend(f"{scene.get('id')}: {scene['error']}" for scene in report["scenes"] if scene.get("error"))
+          if failures:
+              print("::error::Visual QA failed:")
+              print("\\n".join(failures))
+              raise SystemExit(1)
+          print("All generated characters passed reference and assembly/pose QA.")
+          PY
+
       - name: Upload artwork, pose checks, video and diagnostic report
         if: always()
         uses: actions/upload-artifact@v4
