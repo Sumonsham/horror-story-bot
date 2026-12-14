@@ -10738,13 +10738,13 @@
   "stats": {
    "likes": 2,
    "comments": 2,
-   "views": 38,
+   "views": 42,
    "length_s": 1224,
-   "yt_views": 40,
-   "yt_avg_s": 178,
-   "yt_avg_pct": 14.6,
+   "yt_views": 38,
+   "yt_avg_s": 181,
+   "yt_avg_pct": 14.8,
    "yt_drop_at": 3,
-   "checked": "2026-12-11T10:34+00:00"
+   "checked": "2026-12-14T10:34+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -11740,12 +11740,12 @@
   "stats": {
    "likes": 0,
    "comments": 2,
-   "views": 0,
+   "views": 3,
    "length_s": 1765,
-   "yt_views": 0,
-   "yt_avg_s": 0,
-   "yt_avg_pct": 0,
-   "checked": "2026-12-11T10:34+00:00"
+   "yt_views": 2,
+   "yt_avg_s": 4,
+   "yt_avg_pct": 0.3,
+   "checked": "2026-12-14T10:34+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -11764,10 +11764,10 @@
    "likes": 0,
    "comments": 0,
    "views": 1,
-   "yt_views": 0,
+   "yt_views": 1,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-11T10:34+00:00"
+   "checked": "2026-12-14T10:34+00:00"
   }
  },
  {
@@ -12583,6 +12583,10 @@
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
    "checked": "2026-12-14T04:37+00:00"
+  },
+  "title_test": {
+   "result": "kept",
+   "views": 2
   }
  },
  {
@@ -12750,7 +12754,17 @@
   },
   "hook_style": "voice",
   "diary": "লোকবিশ্বাস অনুযায়ী, তান্ত্রিক সাধনায় সিদ্ধ কোনো বস্তু বা পশুপাখির অঙ্গ লোভীর হাতে এলে তা মানুষের জীবনে চরম বিপর্যয় ডেকে আনতে পারে। বহু পুরানো কাল থেকেই অলৌকিক শক্তির অধিকারী এমন বস্তু নিয়ে নানা সাবধানবাণী প্রচলিত আছে।",
-  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-13-20.mp4"
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-13-20.mp4",
+  "stats": {
+   "likes": 0,
+   "comments": 2,
+   "views": 3,
+   "length_s": 1715,
+   "yt_views": 0,
+   "yt_avg_s": 0,
+   "yt_avg_pct": 0,
+   "checked": "2026-12-14T10:34+00:00"
+  }
  },
  {
   "date": "2026-12-14T08:59+00:00",
@@ -12905,5 +12919,166 @@
   "hook_style": "voice",
   "diary": "লোকবিশ্বাস অনুযায়ী, বাংলার বহু পুরোনো জমিদারবাড়ি বা রাজবাড়ির বন্ধ ঘর কিংবা গোপন সুড়ঙ্গের ভেতরে মানুষ বা ধনসম্পদ আটকে রাখার মর্মান্তিক ইতিহাস জড়িয়ে থাকে। এই ধরনের লোকগাথায় বিশ্বাস করা হয় যে, অবহেলিত বা অভিশপ্ত ইটের গাঁথুনিতে অতৃপ্ত আত্মার দীর্ঘশ্বাস আজও লুকিয়ে থাকতে পারে।",
   "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-14-14.mp4"
+ },
+ {
+  "date": "2026-12-14T14:39+00:00",
+  "lang": "bn",
+  "slot": "2026-12-14@20",
+  "pending_comments": [
+   {
+    "id": "1186445640733607",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1874681677054504"
+   },
+   {
+    "id": "2047450315919935",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1874681677054504",
+    "after": 1797331430.015171
+   }
+  ],
+  "pub_off": 0,
+  "source": null,
+  "idea_used": null,
+  "trend_used": null,
+  "len_arm": null,
+  "listener_score": 5.0,
+  "fresh": {
+   "opening": "a wedding / puja day preparation",
+   "telling": "an elderly relative telling the family on a stormy night",
+   "ghost": "a ghost who only wants to be remembered",
+   "twist": "the curse was a promise never kept",
+   "setting": "a rajbari of a fallen zamindar family",
+   "fear": "slow dread - nothing seen until late",
+   "shape": "mind",
+   "details": [
+    "a heavy lead-weighted pendulum clock lens wrapped in a yellowing sheet of family ledger pa",
+    "the dry, fibrous tearing sound of peeling palm-leaf family genealogies stored in a rotting",
+    "the sharp, resinous smell of aged camphor cakes melting inside a locked silver wardrobe",
+    "the local zamindari belief that leaving an unlit hurricane lamp on the threshold of an emp",
+    "an everyday decaying-estate habit of wedging folded strips of torn court-fee stamps beneat"
+   ]
+  },
+  "style_pick": {
+   "sample": "style_sample_2.mp3",
+   "why": "ghost, horror, mystery",
+   "also": "style_sample_1.mp3"
+  },
+  "discovery_id": null,
+  "story_class": null,
+  "true_sources": null,
+  "crossover": null,
+  "opening": null,
+  "category": "rohoshyo",
+  "question_post": null,
+  "title_b": "মধ্যরাতে কালনার পোড়ো ভিটেয় কার পালকি নামে? ⚰️ | পর্ব 2",
+  "theme": "An abandoned tea garden bungalow in North Bengal where a British overseer's headless ghost plays a haunting piano melody at midnight, trapping any traveler who",
+  "format": "classic third-person radio-drama narration",
+  "part": 2,
+  "continues": false,
+  "series_id": "2026-12-07T10:36+00:00",
+  "title": "ভৈরব ঠাকুরের কেস #4: কালনার দেবোত্তর এস্টেট ও সেই নিখোঁজ অডিটর 🕯️ | পর্ব ২",
+  "festival": null,
+  "summary": "অম্বিকা কালনার শতবর্ষ প্রাচীন পোড়ো দেবাশ্রমে সরকারি অডিট করতে এসে ধুতরোর বিষের শিকার হন সুবিমল রায়। মধ্যরাতের ঝড়ে কড়িকাঠ কাঁপিয়ে নেমে আসে চার বেহারার রক্তহিম করা অদৃশ্য পালকি! একশো বছর আগের গোপন হত্যাকাণ্ডের হিসেব কি সরকারি সিলমোহরে মেটাতে পারবে ভৈরব ঠাকুর?",
+  "sequel_of": null,
+  "best_comment_id": null,
+  "special": "bhairab",
+  "viewer_story_id": null,
+  "classic_id": null,
+  "episode_summary": null,
+  "karna_origin": null,
+  "hidden": 0,
+  "mystery_answer": 0,
+  "facebook": "1874681677054504",
+  "youtube": "TDUXBb9qCJI",
+  "fb_reel": "1186445640733607",
+  "fb_story": "1655212179202074",
+  "fb_reel2": "2047450315919935",
+  "yt_short": "SNJ_2xDsVx8",
+  "thumb_src": "bot",
+  "timeline": {
+   "len": 1977,
+   "parts": [
+    [
+     0,
+     "⚡ ঝলক"
+    ],
+    [
+     10,
+     "শুরু"
+    ],
+    [
+     52,
+     "বিষাক্ত চায়ের ফাঁদ"
+    ],
+    [
+     191,
+     "পুরোনো মহাফেজখানা"
+    ],
+    [
+     315,
+     "ঊনপঞ্চাশ নম্বর পাতা"
+    ],
+    [
+     466,
+     "গুপ্ত পাতকুয়োর নকশা"
+    ],
+    [
+     595,
+     "অতৃপ্ত কলমের কম্পন"
+    ],
+    [
+     683,
+     "মধ্যরাতের অদৃশ্য পালকি"
+    ],
+    [
+     807,
+     "পাথরে পালকির দাগ"
+    ],
+    [
+     885,
+     "কড়িকাঠের পৈশাচিক হাসি"
+    ],
+    [
+     968,
+     "লোহার সিন্দুকের সত্য"
+    ],
+    [
+     1053,
+     "নীল শিখার বিচার"
+    ],
+    [
+     1134,
+     "অদৃশ্য পালকির ভর"
+    ],
+    [
+     1224,
+     "অতৃপ্ত প্রেতাত্মার পদচিহ্ন"
+    ],
+    [
+     1306,
+     "সত্যের অগ্নিপরীক্ষা"
+    ],
+    [
+     1394,
+     "মহাফেজখানার মুক্তি"
+    ],
+    [
+     1547,
+     "ভোরের প্রথম আলো"
+    ],
+    [
+     1635,
+     "পাতকুয়োর কঙ্কাল"
+    ],
+    [
+     1725,
+     "মুক্তির সকাল"
+    ]
+   ]
+  },
+  "hook_style": "voice",
+  "diary": "লোকবিশ্বাস অনুযায়ী, বাংলার বহু পুরোনো জমিদারবাড়ি বা পোড়ো দেবালয়ে একসময় গুপ্তধন বা গোপন অপরাধ চাপা দেওয়া হতো এবং সেখানে অতীতে ঘটে যাওয়া কোনো অমীমাংসিত ঘটনার ছায়া আজও পরিবেশকে ভারী করে তোলে বলে সাধারণ মানুষের মনে ধারণা রয়েছে।",
+  "tagline": "অভিশপ্ত পালকির নিচে কার কঙ্কাল লুকানো?",
+  "district": "bardhaman_p",
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-14-20.mp4"
  }
 ]
