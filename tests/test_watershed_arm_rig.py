@@ -23,10 +23,14 @@ class WatershedArmRigTests(unittest.TestCase):
             pts = np.array([[92, 47], [106, 47], [118, 65], [132, 90], [140, 100],
                             [130, 110], [117, 95], [103, 73], [92, 65]], np.int32)
             seed_box = (slice(82, 112), slice(118, 142))
-        cv2.fillPoly(rgba[..., 3], [pts], 255)
-        cv2.fillPoly(rgba[..., :3], [pts], (150, 185, 220))
+        alpha = rgba[..., 3].copy()
+        cv2.fillPoly(alpha, [pts], 255)
+        rgba[..., 3] = alpha
+        rgb = rgba[..., :3].copy()
+        cv2.fillPoly(rgb, [pts], (150, 185, 220))
         # ink boundary between arm and torso
-        cv2.line(rgba[..., :3], tuple(pts[0]), tuple(pts[-1]), (15, 15, 15), 2)
+        cv2.line(rgb, tuple(pts[0]), tuple(pts[-1]), (15, 15, 15), 2)
+        rgba[..., :3] = rgb
         mask = rgba[..., 3] > 127
         free = np.zeros((h, w), bool)
         free[seed_box] = mask[seed_box]
