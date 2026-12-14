@@ -385,7 +385,7 @@ class Scriptwriter(Agent):
                         "look": look.strip()}
                 continue
             clean_lines.append(raw)
-        story_body = "\\n".join(clean_lines)
+        story_body = "\n".join(clean_lines)
         for bi, b in enumerate(split_scenes(story_body)):
             lines = []
             for raw in b.splitlines():
