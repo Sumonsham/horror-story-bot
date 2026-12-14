@@ -281,6 +281,35 @@ def feed_note(kind, at=None):
         pass
 
 
+def reel_caption(text, limit=400, max_tags=5):
+    """(owner, 14 Dec 2026 - Meta's Creator assistant: "keep it between 10-400 characters and use fewer than 6
+    hashtags to help the system categorize it") a Reel caption of at most 400 letters with at most 5 hashtags (the
+    first ones kept, no repeats), cut at the end of a sentence. FB_CAPTION_TIDY=0 = as written."""
+    import re as _re
+    t = str(text or "").strip()
+    if env("FB_CAPTION_TIDY") == "0" or not t:
+        return t
+    tags, seen = [], set()
+    for m in _re.findall(r"#[^\s#]+", t):
+        k = m.lower()
+        if k not in seen:
+            seen.add(k)
+            tags.append(m)
+    body = _re.sub(r"#[^\s#]+", "", t)
+    body = _re.sub(r"[ \t]+\n", "\n", _re.sub(r"[ \t]{2,}", " ", body))
+    body = _re.sub(r"\n{3,}", "\n\n", body).strip()
+    tags = tags[:max_tags]
+    tail = (" ".join(tags)).strip()
+    room = limit - (len(tail) + 2 if tail else 0)
+    if len(body) > room:
+        cut = body[:room]
+        ends = [cut.rfind(x) for x in ("।", "!", "?", ".", "\n")]
+        e = max(ends)
+        body = (cut[:e + 1] if e >= room * 0.45 else cut[:room - 1].rsplit(" ", 1)[0] + "…").strip()
+    out = (body + ("\n\n" + tail if tail else "")).strip()
+    return out if len(out) >= 10 else t[:limit]
+
+
 def fb_post_reel(video, description, at=None, kind="reel"):
     """Publishes a Facebook Reel on the page. Returns the video id."""
     if not _dest_on("facebook"):
@@ -295,6 +324,7 @@ def fb_post_reel(video, description, at=None, kind="reel"):
         _MG, _ok = None, True
     if not _ok:
         raise RuntimeError("this Reel looks the same as one already posted - not posted again (Facebook originality)")
+    description = reel_caption(description)
     page, token = env("FB_PAGE_ID"), env("FB_PAGE_TOKEN")
     r = requests.post(f"{GRAPH}/{page}/video_reels", data={"upload_phase": "start", "access_token": token},
                       timeout=60).json()

@@ -62,6 +62,18 @@ C_PLACE = ["a village fair", "a river bank", "a school", "a king's court", "a fo
 C_HUMOUR = ["word-play", "a silly chase", "a clever riddle", "an animal's antics", "a funny disguise", "a mix-up of objects",
             "exaggeration", "a running gag", "a surprising helper"]
 C_END = ["a big laugh", "a warm hug", "a little song", "a surprise gift", "a clever last line", "everyone together"]
+# (owner, 14 Dec 2026 - Meta's Creator assistant for the cartoon page: the page's best topic is "Geek Community"
+# (+60.7 % views), a Reel tagged "Comedy" got 0.25x; everyday regional humour with simple characters works) - every
+# day the three episodes take the three angles in turn
+C_ANGLE = ["GADGET AND SCIENCE MAGIC (the page's best-watched kind): a clever machine, Robot Robi, a phone / screen / "
+           "computer that comes alive, a science trick that looks like magic, or a battle of wits against a digital "
+           "trickster demon (a 'Digital Mayasur' living in the screens) won with knowledge and kindness, never with "
+           "violence; real simple science the children can understand",
+           "EVERYDAY BENGALI HOME COMEDY: a moment every family knows (getting up on a cold winter morning, homework, a "
+           "power cut, haggling at the bazaar, a cycle puncture, guests arriving) made funny with natural spoken Kolkata "
+           "Bengali, simple characters and a situation that keeps getting worse in a funny way",
+           "FOLK MAGIC AND ADVENTURE: the classic Bengal fairy-tale world (kings, ghosts that are friendly, talking "
+           "animals, magic objects) with one surprising modern touch"]
 
 
 def _n(slot_key, hours):
@@ -82,7 +94,7 @@ def shape(bot, slot_key=None, hours=(14, 20)):
         return {"form": pick(H_FORM, 4), "ghost": pick(H_GHOST, 5), "place": pick(H_PLACE, 3), "time": pick(H_TIME, 5),
                 "hero": pick(H_HERO, 7), "turn": pick(H_TURN, 3), "tone": pick(H_TONE, 2)}
     return {"form": pick(C_FORM, 4), "theme": pick(C_THEME, 5), "place": pick(C_PLACE, 3), "humour": pick(C_HUMOUR, 2),
-            "end": pick(C_END, 5)}
+            "end": pick(C_END, 5), "angle": C_ANGLE[n % len(C_ANGLE)]}
 
 
 def brief(bot, slot_key=None, hours=(14, 20)):
@@ -99,4 +111,8 @@ def brief(bot, slot_key=None, hours=(14, 20)):
                 "opening, no copying any known story or film.")
     return ("THIS EPISODE'S OWN SHAPE (every episode must feel different): "
             f"{s['form']}; the value: {s['theme']}; the place: {s['place']}; the fun: {s['humour']}; the ending: "
-            f"{s['end']}. Original, with its own jokes and its own surprises - no template, no copying.")
+            f"{s['end']}. Original, with its own jokes and its own surprises - no template, no copying."
+            + (f" THIS EPISODE'S ANGLE (use it wherever the series / subject allows): {s['angle']}. THE FIRST 3 SECONDS: "
+               "the very first line already shows the most exciting or funniest moment of the episode (the gadget "
+               "going wrong, the battle of wits, the funny mishap) - never a slow greeting first."
+               if os.environ.get("CARTOON_ANGLE") != "0" else ""))
