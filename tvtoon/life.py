@@ -45,6 +45,8 @@ def plan(spec, length=600.0):
     h = _hour(spec)
     horror = spec.get("look") == "horror" or spec.get("horror")
     night = h >= 19.0 or h < 5.5
+    if horror and __import__("os").environ.get("TVTOON_HORROR_LIFE") != "1":
+        return [], []                    # (owner, 14 Dec 2026: "ohetuk kaaj hobe na" - no strangers in a horror story)
     if night and (horror or loc not in ("city_street", "station", "market")):
         return [], []
     world = spec.get("world") or {}

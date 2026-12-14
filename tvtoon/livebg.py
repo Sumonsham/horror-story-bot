@@ -59,6 +59,28 @@ def build(rgb, feet=0.8):
             out["sky"] = (cairo.ImageSurface.create_for_data(buf, cairo.FORMAT_A8, w, h, stride), buf)
     except Exception:
         out["sky"] = None
+    # (owner, 14 Dec 2026: "background tao reference video er moto ... all animated") the painting's LAMPS and lit
+    # windows: warm, very bright spots - their glow flickers like a flame / a lantern
+    try:
+        lamp = ((H_ >= 8) & (H_ <= 40) & (S_ >= 60) & (V_ >= 225)).astype(np.uint8)
+        n3, lab3, st3, _ = cv2.connectedComponentsWithStats(lamp, 8)
+        keep3 = np.zeros_like(lamp)
+        for i in range(1, n3):
+            ar = st3[i, cv2.CC_STAT_AREA]
+            if 0.00004 * sh * sw <= ar <= 0.03 * sh * sw:
+                keep3[lab3 == i] = 1
+        if keep3.any() and os.environ.get("TVTOON_LAMP_FLICKER", "1") != "0":
+            g3 = cv2.GaussianBlur(keep3.astype(np.float32), (0, 0), max(2.0, 0.012 * sw))
+            g3 = np.clip(g3 / max(1e-6, float(g3.max())), 0, 1)
+            a = cv2.resize(g3, (w, h))
+            a8 = np.ascontiguousarray((a * 255).astype(np.uint8))
+            stride = cairo.ImageSurface.format_stride_for_width(cairo.FORMAT_A8, w)
+            buf = np.zeros((h, stride), np.uint8)
+            buf[:, :w] = a8
+            out["lamp"] = (cairo.ImageSurface.create_for_data(buf, cairo.FORMAT_A8, w, h, stride), buf)
+    except Exception:
+        out["lamp"] = None
+    out["feet"] = float(feet)
     for name, m in (("leaf", leaf), ("water", water)):
         m = cv2.morphologyEx(m, cv2.MORPH_OPEN, k)
         n, lab, stats, _ = cv2.connectedComponentsWithStats(m, 8)
@@ -151,6 +173,22 @@ def apply(surf, W, H, matrix, ox, oy, masks, t, wind=0.45, zoom=1.0):
             _clouds(view, W, H, _screen_mask(masks["sky"][0], matrix, ox, oy, W, H), t, wind, masks)
         except Exception:
             masks["sky"] = None
+    if masks.get("lamp"):                              # a lamp's glow breathes and flickers
+        try:
+            lm = _screen_mask(masks["lamp"][0], matrix, ox, oy, W, H)
+            fl = 0.55 * math.sin(2 * math.pi * 1.7 * t) + 0.3 * math.sin(2 * math.pi * 4.3 * t + 1.1) + \
+                0.15 * math.sin(2 * math.pi * 9.1 * t + 2.3)
+            k_ = 34.0 * fl                                # brighter / dimmer by a little, around the flame
+            if abs(k_) > 0.5 and lm.max() > 0.05:
+                add = lm[..., None] * np.array([0.55, 0.85, 1.0], np.float32) * k_     # (B, G, R): a warm light
+                view[..., :3] = np.clip(view[..., :3].astype(np.float32) + add, 0, 255).astype(np.uint8)
+        except Exception:
+            masks["lamp"] = None
+    if masks.get("mist"):                              # a night mist drifting slowly along the ground
+        try:
+            _mist(view, W, H, matrix, ox, oy, t, wind, masks)
+        except Exception:
+            masks["mist"] = None
     if box is None:
         surf.mark_dirty()
         return
@@ -168,6 +206,36 @@ def apply(surf, W, H, matrix, ox, oy, masks, t, wind=0.45, zoom=1.0):
         moved[..., :3] = np.clip(moved[..., :3].astype(np.float32) + s, 0, 255).astype(np.uint8)
     view[y0:y1, x0:x1] = moved
     surf.mark_dirty()
+
+
+def _mist(view, W, H, matrix, ox, oy, t, wind, masks):
+    """two soft bands of mist drifting across the ground at different speeds (horror nights, misty scenes)"""
+    import cv2
+    import random
+    if "_mist_tex" not in masks:
+        r = random.Random(7)
+        tw, th = W * 2, max(30, int(H * 0.30))
+        tex = np.zeros((th, tw), np.float32)
+        for _ in range(26):
+            cx, cy = r.uniform(0, tw), r.uniform(0.35, 0.75) * th
+            cv2.ellipse(tex, (int(cx), int(cy)), (int(r.uniform(0.05, 0.14) * tw), int(r.uniform(0.12, 0.3) * th)),
+                        0, 0, 360, r.uniform(0.5, 1.0), -1, cv2.LINE_AA)
+        tex = np.clip(cv2.GaussianBlur(tex, (0, 0), 0.03 * tw), 0, 1)
+        tex *= np.sin(np.linspace(0, math.pi, th, dtype=np.float32))[:, None]
+        masks["_mist_tex"] = tex
+    tex = masks["_mist_tex"]
+    th, tw = tex.shape
+    y = int(H * 0.62)
+    col = np.array([222, 214, 205], np.float32)          # (B, G, R) a cold pale mist
+    for k, (sp, op, dy) in enumerate(((9.0, 0.20, 0), (15.0, 0.14, int(H * 0.08)))):
+        x = int((t * sp * (0.6 + float(wind)) * H / 720.0 + k * tw * 0.37) % (tw // 2))
+        part = tex[:, x:x + W]
+        if part.shape[1] < W:
+            continue
+        ya, yb = y + dy, min(H, y + dy + th)
+        a_ = part[:yb - ya, :, None] * op
+        reg = view[ya:yb, :W, :3].astype(np.float32)
+        view[ya:yb, :W, :3] = (reg * (1 - a_) + col * a_).astype(np.uint8)
 
 
 def _clouds(view, W, H, m, t, wind, masks):

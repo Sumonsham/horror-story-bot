@@ -564,4 +564,12 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   cover its top (no tube stuck on at the shoulder, TVTOON_ARM_BEHIND=0 off); necks wider (NECK_W 0.225/0.205); set
   prompts = flat 2D vector TV backgrounds (paintbg.FLAT_KIDS / FLAT_HORROR: clean flat shapes, soft gradients,
   moonlit blue night for horror) instead of gouache.
+  Faces / hair / dress + living backgrounds (owner, 14 Dec 2026 23:24-23:28: "Face, chul, dress same dekhte hobe na?";
+  "Background tao reference video er moto same hobe all animated. Ohetuk kaaj hobe na"): grown men's crop /
+  side_part hair = a full side-parted mass with a parting and a soft sheen (`hair_parts` ref_hair); a LINE nose with
+  nostril curls (TVTOON_REF_NOSE=shade = the shadow nose); a brown iris + black pupil in a white almond; arched
+  brows; no stubble pad; real shirt collars (long points on the chest), no fold lines on clothes. livebg: lamps / lit
+  windows in a painted set flicker (TVTOON_LAMP_FLICKER=0 off), a horror night outdoors or a misty / foggy place gets
+  two bands of drifting ground mist (TVTOON_MIST=0 off). life.py: no strangers in horror scenes
+  (TVTOON_HORROR_LIFE=1 = back).
 

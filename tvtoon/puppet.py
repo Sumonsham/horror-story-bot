@@ -282,7 +282,7 @@ def draw_eye(ctx, c, P, spec, face, cx, cy, side, squash):
     if REAL_FACE:
         ir *= 1.2                                       # a fuller dark iris (a real eye, not a dot)
     if ref_:
-        ir = eh * 1.02 * (0.85 if wide > 0.5 else 1.0)  # the iris fills the eye's height (no white ring round it)
+        ir = eh * 0.80 * (0.85 if wide > 0.5 else 1.0)  # a brown iris with a black pupil in a white almond
     if wide > 0.5:
         ir *= 0.8
     ctx.new_path()
@@ -351,7 +351,7 @@ def draw_brow(ctx, P, spec, face, cx, by, side, squash):
     if _ref(spec):                                       # thick, straight, set low over the eyes
         th *= 1.35 if _man(spec) else 1.05
         inner = (inner[0], inner[1] + er * 0.35)
-        mid = (mid[0], mid[1] + er * 0.45 + curve * er * 0.12)
+        mid = (mid[0], mid[1] + er * 0.30 - curve * er * 0.10)     # (an arched brow, tapering at the ends)
         outer = (outer[0] + side * w * 0.08, outer[1] + er * 0.40)
     G.line(ctx, [inner, mid, outer], th, G.rgb(f.get("brow_col", spec["colours"].get("hair", "#2a1a10"))))
 
@@ -362,6 +362,18 @@ def draw_nose(ctx, P, spec, nx, ny, turn):
     sz = hh * spec["face"].get("nose_size", 1.0)
     skin = G.rgb(spec["colours"]["skin"])
     d = 1 if turn >= 0 else -1
+    if _ref(spec) and os.getenv("TVTOON_REF_NOSE", "line") == "line":
+        # (the reference: a LINE nose - one thin line down the side of the bridge to the tip, the round tip and the
+        # two nostril curls)
+        sz *= 1.15
+        G.line(ctx, [(nx - d * 0.012 * sz, ny - 0.17 * sz), (nx - d * 0.035 * sz, ny - 0.10 * sz), (nx - d * 0.06 * sz, ny - 0.045 * sz)],
+               lw * 0.8, LINE)
+        G.line(ctx, [(nx - 0.085 * sz, ny - 0.03 * sz), (nx - 0.10 * sz, ny + 0.0 * sz), (nx - 0.07 * sz, ny + 0.018 * sz),
+                     (nx - 0.035 * sz, ny + 0.008 * sz)], lw * 1.0, LINE)
+        G.line(ctx, [(nx - 0.035 * sz, ny + 0.008 * sz), (nx, ny + 0.03 * sz), (nx + 0.035 * sz, ny + 0.008 * sz)], lw * 1.0, LINE)
+        G.line(ctx, [(nx + 0.035 * sz, ny + 0.008 * sz), (nx + 0.07 * sz, ny + 0.018 * sz), (nx + 0.10 * sz, ny + 0.0 * sz),
+                     (nx + 0.085 * sz, ny - 0.03 * sz)], lw * 1.0, LINE)
+        return
     if _ref(spec):                                       # a nose made of its shadow: the shadow side of the bridge,
         sz *= 1.12                                       # the nostril wings and a dark line under the tip
         ctx.save()
@@ -546,7 +558,7 @@ def draw_face(ctx, C):
             G.ellipse(ctx, ex + s * hw * 0.12, ey + hh * 0.16, hw * 0.16 * sq, hh * 0.05)
             ctx.set_source_rgba(0.95, 0.45, 0.45, 0.30 + 0.25 * face.get("blush", 0))
             ctx.fill()
-    if REAL_FACE and _man(spec) and not f.get("beard"):
+    if REAL_FACE and _man(spec) and not f.get("beard") and not _ref(spec):
         # stubble: a soft darker shade over the jaw and the upper lip (a grown man's face, not a doll's)
         nx_, ny_ = L["nose"]
         mx_, my_ = L["mouth"]
@@ -667,6 +679,9 @@ def hair_parts(spec, P):
     style = spec["hair"]["style"]
     hw, hh = P["head_w"] / 2, P["head_h"]
     col = G.rgb(spec["colours"]["hair"])
+    ref_hair = _ref(spec) and _man(spec) and style in ("crop", "side_part")
+    if ref_hair:                                    # (the reference cartoons: a full side-parted head of hair)
+        style = "side_part"
 
     def sw(C):
         return C.st.get("hair", (0.0, 0.0))
@@ -679,7 +694,28 @@ def hair_parts(spec, P):
                 (sh + hw * 0.88, -hh * (low + 0.06 + sides)), (sh, -hh * 0.82), (sh - hw * 0.88, -hh * (low + 0.06 + sides))]
 
     back, front = [], []
-    if style == "side_part":
+    if style == "side_part" and ref_hair:
+        # (owner, 14 Dec 2026: "face, chul, dress same dekhte hobe") the reference's hair: a full dark mass with
+        # volume on top, parted on one side, sideburns down to the ear, a soft sheen line
+        def f_sil(ctx, C):
+            sx, sy = sw(C)
+            t = C.turn * hw * 0.12
+            ctx.new_path()
+            G.smooth(ctx, [(t - hw * 1.04, -hh * 0.40), (t - hw * 1.08, -hh * 0.70), (t - hw * 0.95, -hh * 0.98),
+                           (t - hw * 0.55, -hh * 1.17), (t + hw * 0.15, -hh * 1.22), (t + hw * 0.78, -hh * 1.12),
+                           (t + hw * 1.08, -hh * 0.86), (t + hw * 1.06, -hh * 0.40), (t + hw * 0.93, -hh * 0.40),
+                           (t + hw * 0.90, -hh * 0.66), (t + hw * 0.62, -hh * 0.84), (t + hw * 0.05 + sx * hw * 0.06, -hh * 0.86),
+                           (t - hw * 0.40 + sx * hw * 0.10, -hh * 0.80), (t - hw * 0.62, -hh * 0.90), (t - hw * 0.88, -hh * 0.70),
+                           (t - hw * 0.92, -hh * 0.40)])
+
+        def f_paint(ctx, C):
+            t = C.turn * hw * 0.12
+            G.line(ctx, [(t - hw * 0.62, -hh * 0.92), (t - hw * 0.52, -hh * 1.06), (t - hw * 0.30, -hh * 1.15)], P["lw"] * 0.9,
+                   G.shade(col, 0.6))                    # the parting
+            G.line(ctx, [(t - hw * 0.1, -hh * 1.12), (t + hw * 0.45, -hh * 1.06), (t + hw * 0.8, -hh * 0.92)], P["lw"] * 0.7,
+                   tuple(min(1.0, c_ + 0.16) for c_ in col))      # (a soft sheen, not a white stroke)
+        front.append(Part("head", f_sil, f_paint))
+    elif style == "side_part":
         def f_sil(ctx, C):
             sx, sy = sw(C)
             t = C.turn * hw * 0.1
@@ -1314,14 +1350,14 @@ def body_parts(spec, P):
             G.smooth(ctx, t_pts(C), tension=0.45)
             fill(ctx, main, keep=False)
         shadow_side(ctx, lambda c: G.smooth(c, t_pts(C), tension=0.45), G.shade(main, 0.84), -P["shoulder"] * 0.18, 0)
-        if SHAPE_V2 and typ in ("shirt_trousers", "kurta_dhoti", "tshirt_shorts", "frock"):
+        if SHAPE_V2 and typ in ("shirt_trousers", "kurta_dhoti", "tshirt_shorts", "frock") and not _ref(spec):
             # cloth folds: from under each arm towards the waist, and a soft crease at the waist (cloth, not a box)
             fc = G.shade(main, 0.72)
             for sgn in (-1, 1):
                 G.line(ctx, [(sgn * P["chest"] * 0.80, -T * 0.70), (sgn * P["waist"] * 0.62, -T * 0.48),
                              (sgn * P["waist"] * 0.70, -T * 0.30)], lw * 0.55, fc)
                 G.line(ctx, [(sgn * P["waist"] * 0.25, -T * 0.20), (sgn * P["waist"] * 0.55, -T * 0.16)], lw * 0.45, fc)
-        nw = P["head_w"] * 0.17
+        nw = P["head_w"] * (0.24 if _ref(spec) else 0.17)   # (ref: the collar sits round the wider neck)
         if typ in ("shirt_trousers", "kurta_dhoti"):     # collar / placket / pocket / buttons
             G.line(ctx, [(-nw * 1.6, -T * 1.0), (0, -T * 0.82), (nw * 1.6, -T * 1.0)], lw * 0.9, LINE, smooth_it=False)
             if typ == "shirt_trousers":
@@ -1329,8 +1365,12 @@ def body_parts(spec, P):
                     ctx.new_path()
                     ctx.move_to(s * nw * 0.2, -T * 1.0)
                     ctx.line_to(s * nw * 1.7, -T * 1.04)
-                    ctx.line_to(s * nw * 1.45, -T * 0.90)
-                    ctx.line_to(s * nw * 0.15, -T * 0.86)
+                    if _ref(spec):                          # (a real shirt collar: long points lying on the chest)
+                        ctx.line_to(s * nw * 1.65, -T * 0.82)
+                        ctx.line_to(s * nw * 0.12, -T * 0.84)
+                    else:
+                        ctx.line_to(s * nw * 1.45, -T * 0.90)
+                        ctx.line_to(s * nw * 0.15, -T * 0.86)
                     ctx.close_path()
                     fill(ctx, G.shade(main, 1.18))
                     stroke(ctx, LINE, lw * 0.8)

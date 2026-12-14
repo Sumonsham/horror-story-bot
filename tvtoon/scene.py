@@ -181,6 +181,14 @@ class Scene:
                     from tvtoon import livebg as _LB
                     if _LB.on():
                         self._live = _LB.build(_arr[:, :, :3], (float(BG.GROUND) - self._bg_y0) / float(_bh))
+                        if self._live is not None and os.environ.get("TVTOON_MIST", "1") != "0":
+                            # (owner's reference, 14 Dec 2026: the background moves too) a horror night or a
+                            # misty / foggy place gets drifting ground mist
+                            import json as _json2
+                            _txt = _json2.dumps([spec.get("weather"), (spec.get("world") or {}).get("place"),
+                                                spec.get("place")], ensure_ascii=False).lower()
+                            self._live["mist"] = (self.look() == "horror" and not self._indoor()) or any(
+                                k_ in _txt for k_ in ("fog", "mist", "কুয়াশা", "কুয়াশা", "धुंध", "कोहरा"))
                         if self._live and self._live.get("water") and not self._water_named():
                             # (14 Dec 2026, the owner's 2 PM horror frames: white rings floating in the air and
                             # wavy walls - the blue-grey night painting was read as water) the painting's water
