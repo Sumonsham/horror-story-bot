@@ -5142,6 +5142,11 @@ def make_image(cast, action, place, names, path, seed):
 TV_JOBS = []
 
 
+def vector_horror():
+    """the horror story drawn by the vector cartoon (owner, 14 Dec 2026)"""
+    return env("ANIM_MODE") in ("tvtoon", "cartoon") and env("HORROR_VECTOR_LEGACY") == "1"
+
+
 def _tv_one(job):
     spec_, a, c, i = job[:4]
     from tvtoon import bot as tvbot
@@ -9840,7 +9845,11 @@ def morning_teasers(history):
             except Exception:
                 NOON_NEED[0] = 0
         try:
-            if cartoon25d_on():
+            if vector_horror():
+                # (14 Dec 2026) the vector cartoon paints its own empty sets in the video run - the realistic
+                # pre-made shots / painted assets would only spend Cloudflare credit and look different
+                log(f"  vector cartoon: no pre-made realistic pictures for {key}")
+            elif cartoon25d_on():
                 if not _cinematic_shots_missing(plan, key)["complete"]:
                     _build_plan_cinematic_shots(plan, key, max_new=int(env("PREP_MAX_IMAGES") or 40))
                     push_now([CINEMATIC_SHOTS_DIR], f"morning cinematic 2D shots for {key}")
@@ -12683,7 +12692,7 @@ def write_tomorrow(history, day=None):
                 log(f"  tomorrow's story for {key} not written now ({str(e)[:200]}) - the morning run writes it")
                 continue
         # Build & commit Realistic Cinematic Painted 2D shots right in the 2 AM write run (CF1 -> CF2 -> Agnes AI)
-        if plan and env("WRITE_BUILD_ASSETS") != "0":
+        if plan and env("WRITE_BUILD_ASSETS") != "0" and not vector_horror():
             try:
                 if cartoon25d_on():
                     log(f"=== 2 AM Realistic Cinematic 2D Shot Builder for {SLOT_BN[h]} ({key}) ===")
@@ -12753,6 +12762,9 @@ def cartoon_prep_run():
             log("  missing-story fallback write note:", str(e_w)[:160])
 
     # Step 2: Build ONLY missing realistic cinematic 2D shots (skipping any slot already posted today!)
+    if vector_horror():
+        log("  vector cartoon: its empty sets are painted in the video run - no realistic pictures made now")
+        return
     hist_now = load_history()
     saved, notes, skipped = [], [], 0
     use_cine = cartoon25d_on()

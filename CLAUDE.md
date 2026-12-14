@@ -507,4 +507,7 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   set from the place alone (no cast, no action words, wide eye-level view with open floor, 1344x768); the tvtoon parts
   are drawn after the voices loop side by side (`render_tv_parallel`, a process per core, max 4, longest first;
   a failed part = the classic way; TVTOON_PARALLEL=0 = one by one, TVTOON_WORKERS=n).
+  Vector horror = no realistic pre-made pictures (`vector_horror()`): the 2 AM write run, the 4 AM assets run and the
+  morning run no longer build the realistic cinematic shots / painted-2D assets (they spent up to ~70 Cloudflare
+  pictures a story and looked different from the cartoon); the video run paints its own empty sets.
 
