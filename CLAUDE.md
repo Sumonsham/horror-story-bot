@@ -611,3 +611,21 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   pedalling on the front saddle, passengers on the seat). carride: 'রিকশায় / টোটোতে / অটোতে / গাড়িতে উঠল' -> that
   vehicle comes, the person gets on, it goes; open vehicles bring a silent driver (seat 0); story.py ride scenes
   pick rickshaw / toto / auto from the place words.
+- Platform thumbnails (owner, 15 Dec 2026: the two thumbnail master prompts - "STORY-WISE CINEMATIC HORROR
+  THUMBNAIL GENERATION ENGINE" and "INTELLIGENT STORY-WISE CARTOON THUMBNAIL GENERATION ENGINE", "duto bot er
+  khetre use kore push korun"): `platform_thumbs.py` (same file in both repos) after the bot's own thumbnail:
+  Gemini reads the whole story (the horror prompt's 19 points / the cartoon prompt's 20 points + the cartoon's
+  character sheet) and writes 5 titles, 5 hooks, 3 phrases, 3 concepts with the prompts' scores -> the best are
+  chosen (bait / 'সত্য ঘটনা' / gore words never); THREE thumbnails: youtube_thumbnail.png (the bot's own 16:9, as made),
+  facebook_story.png and reels_cover.png (1080x1920, each its OWN picture from its own prompt - Cloudflare through
+  the bot's cf_request; the cartoon paints the place EMPTY and draws OUR vector cast in front, tvtoon/bot.poster now
+  frames tall covers with whole figures and animals at their own size). Titles are typeset by thumb_director.render
+  (Pillow + libraqm, glyph check; new tall zone 'reels' inside the profile grid's 3:4 crop). Quality per image:
+  exact size, decodes, not empty, not a duplicate (dhash), every title letter drawable, YuNet faces (advisory),
+  Gemini story score (thumb_story.check); a failed one is made once more; a failed picture is never reported as
+  made. Files: work/output/thumbnails/<slot>/ (horror) or work/output/cartoon_thumbnails/<slot>/ (cartoon) + the
+  prompts' JSON reports, uploaded in the run's artifact. Use: the Facebook Story cover = the Facebook film's tall
+  thumbnail (unless the owner sent his own); the Reels cover goes to the owner on Telegram (the Reels API takes no
+  cover - PLATFORM_THUMBS_TG=0 off). 2 extra pictures a video, only while > 25 % of the picture budget is left.
+  CLI: generate_thumbnails.py (horror) / generate_cartoon_thumbnails.py (cartoon) <story.json>. PLATFORM_THUMBS=0
+  off, PLATFORM_THUMBS_PICS=0 = reports only. tests/test_platform_thumbs.py.

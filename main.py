@@ -17215,6 +17215,7 @@ def main():
             mark_thumb_made(SLOT)
         except Exception as e:
             log("  your Telegram thumbnail skipped:", str(e)[:150])
+    platform_thumbnails(story, title, cast, seed)
 
     clean_title = re.sub(r"[^\w\sऀ-ॿঀ-৿,।!?-]", "", title).strip()
     page = env(f"PAGE_NAME_{lang.upper()}") or env("PAGE_NAME") or L["page_default"]
@@ -18356,6 +18357,49 @@ person makes - walks in, turns round to look behind, steps back, walks away down
 and it drives off, sits, stands up. One clear picture per sentence, in the order it happens. Fill each scene's
 "nature" and "blocking" for the animators. Never pile up weather the story does not need.
 """)
+
+
+def platform_thumbnails(story, title, cast, seed):
+    """(owner, 15 Dec 2026: the "STORY-WISE CINEMATIC HORROR THUMBNAIL GENERATION ENGINE" master prompt) three
+    platform thumbnails - YouTube 16:9 (the one just made), Facebook Story 9:16 and the Reels cover 9:16, each with its
+    own picture (platform_thumbs.py). The Facebook Story cover becomes the Facebook film's thumbnail (unless the owner
+    sent his own tall picture); the Reels cover goes to the owner on Telegram to set by hand (the Reels API takes no
+    cover). Two extra pictures only while > 25 % of the day's picture budget is left. PLATFORM_THUMBS=0 off."""
+    try:
+        import platform_thumbs as PT
+        if not PT.on() or DRY_RUN:
+            return None
+        thumb = os.path.join(WORK, "thumbnail.jpg")
+        try:
+            import prodreport as PR
+            room_ = PR.budget() - PR.used_today()
+            if room_ <= PR.budget() * 0.25 and not MOCK:
+                os.environ["PLATFORM_THUMBS_PICS"] = "0"
+                log("  platform thumbnails: picture budget low - analysis and reports only")
+        except Exception:
+            pass
+
+        def _pic(prompt, out, w, h, seed_, name):
+            if MOCK:
+                return mock_image(out, seed_)
+            save_picture(cf_request(CF_MODEL, prompt, None, w, h, seed=seed + seed_), out)
+            return True
+        res = PT.run(story, title, "horror", WORK, str(SLOT or dt.datetime.now(extras.IST).strftime("%Y-%m-%d@run")), _pic,
+                     youtube_path=thumb if os.path.exists(thumb) else None, design=story.get("_thumb_design"), log=log)
+        if res.get("facebook_story") and STATE.get("thumb_src") != "user":
+            Image.open(res["facebook_story"]).convert("RGB").save(os.path.join(WORK, "thumbnail_portrait.jpg"),
+                                                                 quality=94)
+            log("  Facebook film thumbnail = the Facebook Story cover (its own tall picture)")
+        if res.get("reels_cover"):
+            shutil.copy(res["reels_cover"], os.path.join(WORK, "reels_cover.png"))
+            if not MOCK and env("PLATFORM_THUMBS_TG") != "0":
+                extras.tg_send(env("TELEGRAM_CHAT_ID"), "🎬 আজকের Reels কভার (1080×1920) - চাইলে Reel-এর কভার হিসেবে "
+                               "দিতে পারেন।", photo=res["reels_cover"])
+        STATE["platform_thumbs"] = res.get("report", {}).get("made")
+        return res
+    except Exception as e:
+        log("  platform thumbnails skipped:", str(e)[:150])
+        return None
 
 
 def short_hook_words(story, title):

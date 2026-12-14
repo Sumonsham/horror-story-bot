@@ -512,7 +512,10 @@ def _zone(d, W, H, tall):
         return {"top": ((int(W * 0.06), int(H * 0.05), int(W * 0.88), int(H * 0.30)), "center"),
                 "bottom": ((int(W * 0.06), int(H * 0.64), int(W * 0.88), int(H * 0.30)), "center"),
                 "middle": ((int(W * 0.05), int(H * 0.40), int(W * 0.90), int(H * 0.22)), "center"),
-                "top_left": ((int(W * 0.06), int(H * 0.05), int(W * 0.80), int(H * 0.34)), "left")}[
+                "top_left": ((int(W * 0.06), int(H * 0.05), int(W * 0.80), int(H * 0.34)), "left"),
+                # (15 Dec 2026, platform_thumbs) a Reels cover: under the centred subject, inside the profile
+                # grid's 3:4 centre crop
+                "reels": ((int(W * 0.07), int(H * 0.60), int(W * 0.86), int(H * 0.21)), "center")}[
             d.get("tall_layout", "top")]
     lay = d["layout"]
     return {"left": ((int(W * 0.04), int(H * 0.08), int(W * 0.50), int(H * 0.80)), "left"),

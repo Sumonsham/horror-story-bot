@@ -427,6 +427,7 @@ jobs:
             work/production_report.md
             work/contact_sheet.jpg
             work/subs.ass
+            work/output/
             work/subs_v.ass
             work/voice_demo_*.mp3
             work/scene_manifest.json

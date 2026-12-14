@@ -475,14 +475,25 @@ def poster(ep, hero, second, out_jpg, W, H, moment="", subject="center", prefer=
            "sad": None}.get(mood)
     # (4 Dec 2026) subject = where the thumbnail director wants the people: the title takes the other side
     xs = {"right": (0.86, 0.64, 0.68), "left": (0.14, 0.36, 0.32)}.get(subject, (0.70, 0.33, 0.5))
+    if H > W:                                                    # tall: the two stand close together in the middle
+        xs = (0.70, 0.36, 0.5)
     people = [(s_id, W * xs[0], 0.86, "surprised" if mood != "sad" else "sad", None)] \
         if s_id and s_id != h_id else []
     people.append((h_id, W * (xs[1] if people else xs[2]), 1.0, mood, ges))
     for cid, x, k, emo, g in people:                             # (the second one first: the hero stands in front)
         pp = PP.make(CH.SPECS[cid]) if hasattr(PP, "make") else PP.Puppet(CH.SPECS[cid])
         st = SH.still_state(cid, pp, emo, g, 0.25 if x < W / 2 else -0.25)
-        sc = H * 1.05 * k / pp.P["H"]                            # knees-up: the faces big
-        SH.draw_still(ctx, pp, st, x, H * (1.0 + 0.30 * k), sc)
+        if H > W and (CH.SPECS[cid].get("animal")):             # an animal / bird at its own size, not a person's
+            from tvtoon import perch as _PC
+            bird_ = _PC.is_bird(CH.SPECS[cid])
+            sc = H * (0.13 if bird_ else 0.26) / pp.P["H"]
+            SH.draw_still(ctx, pp, st, x + (0.06 * W if bird_ else 0.0), H * (0.62 if bird_ else 0.965), sc)
+        elif H > W:                                             # (15 Dec 2026) a tall cover: the whole figure,
+            sc = H * 0.58 * k / pp.P["H"]                        # feet near the bottom, the face below the title
+            SH.draw_still(ctx, pp, st, x, H * (0.965 - 0.03 * (1 - k)), sc)
+        else:
+            sc = H * 1.05 * k / pp.P["H"]                        # knees-up: the faces big
+            SH.draw_still(ctx, pp, st, x, H * (1.0 + 0.30 * k), sc)
     surf.flush()
     out = np.ndarray((int(H), surf.get_stride() // 4, 4), np.uint8, surf.get_data())[:, :int(W), :3].copy()
     cv2.imwrite(out_jpg, out, [cv2.IMWRITE_JPEG_QUALITY, 93])
