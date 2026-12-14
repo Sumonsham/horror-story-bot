@@ -10,6 +10,7 @@ on:
       - "tvtoon/studio.py"
       - "art_test.py"
       - "tests/test_v9_contract.py"
+      - "tests/test_art_test_contract.py"
       - ".github/workflows/v9-contract-tests.yml"
   pull_request:
     branches:
@@ -40,6 +41,7 @@ jobs:
             tvtoon/studio.py
             art_test.py
             tests/test_v9_contract.py
+            tests/test_art_test_contract.py
           sparse-checkout-cone-mode: false
       - name: Set up Python
         uses: actions/setup-python@v5
