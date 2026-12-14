@@ -1,5 +1,5 @@
 name: V9 Reference Art Test (No Publishing)
-# Cutout regression rerun after body/hand silhouette preservation update.
+# Fresh isolated art QA after corrected left/right shoulder-to-hand cutout direction.
 
 on:
   workflow_dispatch:
