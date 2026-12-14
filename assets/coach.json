@@ -1,5 +1,5 @@
 {
- "day": "2026-12-14",
+ "day": "2026-12-15",
  "counts": {
   "2026-11-13": {
    "yt": 4,
@@ -128,6 +128,10 @@
   "2026-12-14": {
    "yt": 15,
    "fb": 13661
+  },
+  "2026-12-15": {
+   "yt": 15,
+   "fb": 13664
   }
  },
  "openings": {
@@ -153,11 +157,11 @@
  },
  "last_report": {
   "lines": [
-   "▶️ YouTube: 15 subscriber (+1 আজ, +3 এই সপ্তাহে)",
-   "📘 Facebook: 13661 follower (-2 আজ, +6 এই সপ্তাহে)",
+   "▶️ YouTube: 15 subscriber (+0 আজ, +3 এই সপ্তাহে)",
+   "📘 Facebook: 13664 follower (+3 আজ, -1 এই সপ্তাহে)",
    "⏱️ ৩০ সেকেন্ড পরেও দেখছেন: প্রশ্ন 60% | ভয়ের ঝলক 55%",
    "📺 গড়ে ভিডিওর 5% দেখা হচ্ছে",
-   "🏆 সেরা: ভৈরব ঠাকুরের কেস #4: কালনার দেবোত্তর এস্টেট ও সেই (👁 38)"
+   "🏆 সেরা: ভৈরব ঠাকুরের কেস #4: কালনার দেবোত্তর এস্টেট ও সেই (👁 42)"
   ],
   "did": [
    "গল্পের শুরু বেশিরভাগ সময় 'প্রশ্ন' ধাঁচে হবে - এতে সবচেয়ে বেশি লোক থেকে যাচ্ছেন",
@@ -166,35 +170,36 @@
   "todo": []
  },
  "doctor": {
-  "day": "2026-12-14",
+  "day": "2026-12-15",
   "rows": 20,
   "rules": [
-   "Reduce publishing frequency from two daily videos to 2-3 well-produced stories per week.",
-   "Hook the listener within the first 15 seconds using dialogue or immediate plot action, abandoning slow musical intros.",
-   "Keep story durations between 12 and 18 minutes until average view duration crosses 30%.",
-   "Stop repeating template keywords like 'কুয়াশাপুর' and 'অভিশপ্ত' across every title to avoid repetitive title patterns.",
-   "Ensure the story script strictly matches the title and theme instead of generating mismatched plotlines."
+   "Hook the listener within the first 15 seconds; eliminate slow musical build-ups or static voice greetings to prevent the immediate 3% drop-off.",
+   "Cut down runtime to 12-18 minutes instead of 30-40 minutes until audience retention stabilizes above 30%.",
+   "Ensure the story title and theme match accurately (e.g., avoid labelling Darjeeling trekking as Paharpur rail ticketmaster or wedding themes as trainLoop).",
+   "Use episodic character-driven titles like 'ভৈরব ঠাকুরের কেস' or well-known horror concepts rather than vague repetitive titles with 'কুয়াশাপুর'.",
+   "Stop uploading twice daily; publish one polished story every 2 days to prevent triggering YouTube/Facebook repetitive mass-production filters."
   ],
   "more": [
-   "classic",
    "rohoshyo",
+   "classic",
    "karna"
   ],
   "fewer": [
-   "notun",
-   "tantrik",
+   "pahar",
+   "manosik",
    "hospital",
-   "pahar"
+   "biye"
   ],
   "diagnosis_bn": [
-   "অধিকাংশ ভিডিওতেই দর্শক প্রথম ১০-৩০ সেকেন্ডের মধ্যে বের হয়ে যাচ্ছে (যেমন 'কুয়াশাপুরের ক্যাসেট'-এ গড় রিটেনশন মাত্র ০.৬% বা ১০ সেকেন্ড)।",
-   "দিনে ২টি করে ২৫-৪০ মিনিটের দীর্ঘ ভিডিও পোস্ট করা হলেও ভিউ নেমে শূন্যে ঠেকেছে (১০ থেকে ১২ ডিসেম্বরের ৭টি ভিডিওতেই ০-১ ভিউ)।",
-   "'মণিহারা' ক্লাসিক গল্পটিতে দর্শক ধরে রাখার হার ছিল সবচেয়ে বেশি (৪০.৭% রিটেনশন, ৫৮৪ সেকেন্ড)।",
-   "ধারাবাহিক রহস্যধর্মী গল্প 'ভৈরব ঠাকুর #4' সর্বোচ্চ ৪০টি ভিউ এবং ১৪.৬% রিটেনশন এনেছে।"
+   "অধিকাংশ ভিডিওতে ইউটিউব ভিউ শূন্য থেকে ৩ এর মধ্যে সীমাবদ্ধ, চ্যানেলটির স্বাভাবিক অর্গানিক রিচ এখনও তৈরি হয়নি।",
+   "দর্শকদের ধরে রাখার ক্ষমতা অত্যন্ত দুর্বল; যেমন 'কুয়াশার বাঁশি' ভিডিওতে গড় ওয়াচটাইম মাত্র ৮ সেকেন্ড (০.৫%) এবং 'শেষ লোকাল' ভিডিওতে মাত্র ৪ সেকেন্ড (০.৩%)।",
+   "'ভৈরব ঠাকুরের কেস' (সিরিজ ও রহস্য) সর্বোচ্চ ৩৮টি ইউটিউব ভিউ ও ১৮১ সেকেন্ড ওয়াচটাইম পেলেও ৩% সময়েই দর্শকরা ভিডিও ছেড়ে চলে যাচ্ছে (yt_drop_at_pct: 3)।",
+   "'মণিহারা' ক্লাসিক গল্পটিতে তুলনামূলক ভালো রিটেনশন এসেছে (৪০.৭% বা ৫৮৪ সেকেন্ড), কিন্তু নতুন অপ্রসিদ্ধ প্লটগুলোতে ক্লিক ও ওয়াচটাইম একদমই নেই।",
+   "দিনে ২টি করে ২০-৪০ মিনিটের বড় ভিডিও আপলোড করা হচ্ছে, কিন্তু দর্শক বা সাবস্ক্রাইবার না থাকায় অ্যালগরিদম ভিডিওগুলো পুশ করছে না।"
   ],
   "policy_bn": [
-   "দিনে একাধিক এআই বা স্বয়ংক্রিয় ধাঁচের দীর্ঘ ভিডিও দিলে ইউটিউবের 'Repetitive / Mass-produced content' নীতিতে মনিটাইজেশন আটকে যেতে পারে।",
-   "প্রতিটি ভিডিওতে একই ধাঁচের ২টি করে কমেন্ট এবং ভিউহীন পোস্ট ফেসবুকের 'Inauthentic engagement' অ্যালগরিদমে ফ্ল্যাগ হতে পারে।"
+   "দিনে একাধিক দীর্ঘ ভিডিও স্বয়ংক্রিয় ধাঁচে আপলোড করায় ইউটিউবের 'Repetitive / Mass-produced content' পলিসির আওতায় পড়ার বড় ঝুঁকি রয়েছে।",
+   "ভিডিওর ভেতরের গল্প (theme) এবং টাইটেল-থাম্বনেলের মধ্যে অমিল থাকলে তা 'Misleading Metadata' হিসেবে গণ্য হতে পারে।"
   ],
   "data_enough": true
  }
