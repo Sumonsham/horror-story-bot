@@ -258,7 +258,8 @@ def _enhance_tvtoon_episode(tv_ep, story):
 
     for i, sc in enumerate(tv_ep.get("scenes") or []):
         w = sc.setdefault("world", {})
-        w["_talk_view"] = "side"
+        w["_talk_view"] = "side" if env("TVTOON_REF_STYLE") == "0" else "front"   # (the owner's reference: people
+        #                                                     talk turned toward the camera, not in profile)
         s_raw = story_scenes[i] if i < len(story_scenes) else {}
         pspec = s_raw.get("production_spec") if isinstance(s_raw.get("production_spec"), dict) else {}
         w["_wind"] = max(0.95, float(pspec.get("hair_wind") or w.get("_wind", 0.4)))
@@ -16634,6 +16635,11 @@ def main():
         f"{dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30))):%Y-%m-%d %H:%M} IST for slot {SLOT} "
         f"(all clock times in this bot are India time, UTC+5:30)")
     extras.plan_publish(SLOT)
+    try:                                             # (owner, 14 Dec 2026) the last film's faults are cured now
+        import video_review as _VRn
+        _VRn.apply_next("horror", log)
+    except Exception as e:
+        log("  lessons from the last film skipped:", str(e)[:100])
     if env("MODE") == "compilation":
         try:                                         # v68: Sunday night - the week in numbers on Telegram
             weekly_report(history)
@@ -16897,7 +16903,7 @@ def main():
                         f"An EMPTY place with nobody in it, no figure, no silhouette, no hands, no body parts. "
                         f"{s.get('place', '')}. {story.get('setting', '')}.{_props_txt} Wide shot at eye level, the "
                         f"whole room or place seen from a distance, a clear open floor in the lower middle of the "
-                        f"picture. Style: {bg_style}."
+                        f"picture. Style: {bg_style}.{env('SET_PROMPT_NOTE') or ''}"
                     )[:1900]
                     if make_empty_set(bg_prompt, bg_25, seed + 700 + i):
                         # (14 Dec 2026) a painted face / dark figure in the set stood behind our characters:
@@ -17584,6 +17590,36 @@ def main():
     if integ_ and not integ_["ending_present"] and not MOCK:
         extras.note("গল্পের শেষ অংশ ভিডিওতে পাওয়া যায়নি - production_report দেখুন")
 
+    if not MOCK and env("VIDEO_REVIEW") != "0":       # (owner, 14 Dec 2026: "Nijey video dekhe tar por analysis
+        try:                                          # kore post korun") the director's last look at the whole film
+            import video_review as _VR
+            _pt, _sg = TIMELINE
+
+            def _moment(t_):
+                k_ = max([i_ for i_, st_ in enumerate(_pt or [0]) if st_ <= t_] or [0])
+                sc_ = scenes[min(k_, len(scenes) - 1)] if scenes else {}
+                ln_ = ""
+                for s_ in _sg or []:
+                    if s_[0] <= t_:
+                        ln_ = s_[3]
+                return sc_.get("place", ""), ln_
+            vrep_ = _VR.review(video, story, _moment, WORK, "horror", log=log)
+            if vrep_:
+                STATE["video_review"] = {k_: vrep_[k_] for k_ in ("score", "severe_share", "pass", "summary_bn")}
+                (extras.telegram if hasattr(extras, "telegram") else extras.note)(f"🎬 পোস্টের আগে পুরো ভিডিও দেখা হলো: {vrep_['score']:.0f}/10 - {vrep_['summary_bn']}")
+                if not vrep_["pass"]:
+                    msg_ = (f"ভিডিও গল্পের সঙ্গে মিলছে না ({vrep_['score']:.0f}/10, "
+                            f"{vrep_['severe_share']:.0%} ছবিতে বড় ভুল) - পোস্ট করা হলো না")
+                    _prod_report(title, video, "failed: " + msg_, failed="video_review")
+                    with open(os.path.join(HERE, "fail_reason.txt"), "w", encoding="utf-8") as f_:
+                        f_.write(msg_)
+                    raise SystemExit("director's last look failed - not posted")
+            else:
+                log("  director's last look skipped (no answer) - the other gates still decide")
+        except SystemExit:
+            raise
+        except Exception as e:
+            log("  director's last look skipped:", str(e)[:120])
     try:                                             # (5 Dec 2026) the MONETISATION GATE: every rule, or no release
         import monetize_gate as MG
         portrait_ = os.path.join(WORK, "thumbnail_portrait.jpg")

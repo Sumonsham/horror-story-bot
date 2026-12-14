@@ -266,6 +266,10 @@ class Perf:
         if tgt is not None and abs(tgt - x) > 5:                # turned to each other, like people really talk:
             near = abs(tgt - x) < 900                         # a deep three-quarter (body and head) toward the partner
             turn = (0.5 if linger else 0.72 if near else 0.55) * (1 if tgt > x else -1)
+            if os.getenv("TVTOON_REF_STYLE", "1") != "0" and not self.side_talk:
+                # (owner's reference cartoon, 14 Dec 2026) people talk turned toward the CAMERA - a light three-quarter
+                # toward the partner, never swung round to a profile
+                turn = (0.26 if linger else 0.34) * (1 if tgt > x else -1)
         mv = self.moving(t)
         if mv:
             turn = 0.6 if mv[3] > mv[2] else -0.6
@@ -286,6 +290,8 @@ class Perf:
             self.turn_s += self.turn_v * h_
         st["turn"] = max(-0.8, min(0.8, self.turn_s))
         side_d = (1.0 if self.turn_s > 0 else -1.0) if abs(self.turn_s) > 0.86 else None
+        if side_d is not None and want is None and os.getenv("TVTOON_REF_STYLE", "1") != "0" and not self.side_talk:
+            side_d = None                                       # (a spring's overshoot is no reason for a profile)
         if ride and want is not None:                          # on a seat from the first frame: no turning on the saddle
             self.turn_s, self.turn_v, side_d = want, 0.0, want
         st["head_turn"] = st["turn"]

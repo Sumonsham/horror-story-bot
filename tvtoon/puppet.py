@@ -28,6 +28,16 @@ STYLE_V4 = os.getenv("TVTOON_STYLE_V4", "1") != "0"
 # no pink cheeks on men; village dress: sleeveless vest, gamchha on the head / round the waist, a checked lungi
 # (TVTOON_REAL_FACE=0 = the cartoon faces)
 REAL_FACE = os.getenv("TVTOON_REAL_FACE", "1") != "0"
+# (owner, 14 Dec 2026: his reference cartoon "ভূত বন্ধু" - "chehara, mukh, body parts keno ei rokom hochhe na? etao
+# vector character") grown-up faces drawn the way that series draws them: smaller almond eyes under a heavy upper
+# lid, thick straight brows set low, a nose built from its shadow side and nostril wings, a moustache on most men, a
+# longer face, small ears. TVTOON_REF_STYLE=0 = the face before.
+REF_FACE = os.getenv("TVTOON_REF_STYLE", "1") != "0"
+
+
+def _ref(spec):
+    return REF_FACE and not spec.get("animal") and not spec.get("ghost_form") and not (spec.get("face") or {}).get("child") \
+        and float(spec.get("age") or 30) >= 16 and float(spec.get("heads") or 5) >= 4.2
 
 
 def _checks(ctx, x0, y0, x1, y1, base, step, lw):
@@ -69,6 +79,23 @@ def proportions(spec):
     hb = H / spec["heads"]                          # (the body's widths keep the drawn build)
     hh = hb / real_k(spec)                          # 29 Nov 2026: nearer real-life proportions (a smaller head)
     b = spec["body"]
+    if STYLE_V4 and float(spec.get("heads") or 5) >= 4.2 and not spec.get("animal") and not spec.get("ghost_form") \
+            and os.getenv("TVTOON_REAL_BODY", "1") != "0":
+        # (14 Dec 2026, the owner's 2 PM horror frames: a 34-year-old mason drawn as a short sack - legs 0.42, waist wider
+        # than the chest, belly 0.2) a grown-up's body is a grown-up's: long legs, a waist narrower than the chest,
+        # hips in proportion; a big belly only when the character is described as fat
+        b = dict(b)
+        fat = any(w in str(spec.get("look", "")) + str(spec.get("category", "")) + str(spec.get("desc", ""))
+                  for w in ("fat", "plump", "pot-bell", "মোটা", "ভুঁড়ি", "मोटा"))
+        fem = spec.get("gender") == "female" or any(w in str(spec.get("category", "")) for w in ("female", "girl", "woman"))
+        sh_ = float(b.get("shoulder", 0.7))
+        b["leg"] = max(float(b.get("leg", 0.46)), 0.47)
+        if not fat:
+            b["belly"] = min(float(b.get("belly", 0.0)), 0.04)
+            b["waist"] = min(float(b.get("waist", 0.6)), sh_ * (0.86 if fem else 0.84))
+            b["chest"] = min(float(b.get("chest", sh_ * 0.95)), sh_ * (1.0 if fem else 0.98))
+            b["hip"] = min(float(b.get("hip", 0.6)), sh_ * (1.08 if fem else 0.88))
+            b["arm_r"] = min(float(b.get("arm_r", 0.1)), 0.095)
     neck = H * b.get("neck", 0.035)
     leg = H * b.get("leg", 0.46)
     pelvis_up = H * 0.06
@@ -77,6 +104,10 @@ def proportions(spec):
     thigh = (leg - foot_h) * 0.52
     shin = (leg - foot_h) - thigh
     arm = b.get("arm", 0.42) * H
+    if _ref(spec) and os.getenv("TVTOON_REF_BODY", "1") != "0":
+        # (owner's reference, 14 Dec 2026) a grown-up's widths measured against a real body (about 6 heads), not the
+        # drawing's toy unit: slim shoulders, a slim waist, thin arms - the stocky barrel bodies are gone
+        hb = hb * min(1.0, float(spec["heads"]) / 5.8)
     return {"H": H, "head_h": hh, "head_w": hh * spec["head"]["w"], "neck": neck, "leg": leg, "pelvis_up": pelvis_up,
             "torso": torso, "foot_h": foot_h, "thigh": thigh, "shin": shin,
             "uarm": arm * 0.43, "farm": arm * 0.37, "hand": arm * (0.205 if STYLE_V3 else 0.24),
@@ -182,6 +213,9 @@ def head_points(P, spec, turn):
         s["jaw"] = max(s["jaw"], 0.8)
         s["chin"] = max(s["chin"], 0.42)
         hw *= 0.94
+    elif _ref(spec):                                # a grown woman: a little longer, an oval face
+        s = {k_: (0.7 * v + 0.3 * HEAD_SHAPES["long"][k_]) for k_, v in s.items()}
+        hw *= 0.96
     k = 1.0 - 0.06 * abs(turn)                          # a turned head is a little narrower
     sh = turn * hw * 0.06
     R_ = [(s["crown"], -0.94), (s["temple"], -0.70), (s["cheek"], -0.44), (s["jaw"], -0.18), (s["chin"], -0.04)]
@@ -210,9 +244,15 @@ def draw_eye(ctx, c, P, spec, face, cx, cy, side, squash):
     er = hh * f.get("eye_size", 0.075) * (1.08 if STYLE_V3 else 1.0)
     if REAL_FACE and not f.get("child") and float(spec.get("age") or 30) >= 13:
         er *= 0.88                                       # natural eyes (the big cartoon eyes looked like a toy)
+    ref_ = _ref(spec)
+    if ref_:
+        er *= 0.80
     style = f.get("eye_style", "almond")
     ew = er * (1.32 if style == "almond" else 1.0 if style == "round" else 1.5 if style == "narrow" else 1.15) * squash
     eh = er * (0.9 if style == "almond" else 1.12 if style == "round" else 0.62 if style == "narrow" else 1.25)
+    if ref_:                                            # (a narrow almond under a heavy lid)
+        eh *= 0.80
+        ew *= 1.08
     lid = max(0.0, min(1.0, face.get("lid", 1.0)))
     wide = face.get("wide", 0.0)
     eh *= 1.0 + 0.25 * wide
@@ -239,6 +279,8 @@ def draw_eye(ctx, c, P, spec, face, cx, cy, side, squash):
     ir = eh * (0.74 if STYLE_V3 else 0.86) * (1.05 if style == "round" else 1.0) * (1.0 + 0.08 * f.get("child", 0))
     if REAL_FACE:
         ir *= 1.2                                       # a fuller dark iris (a real eye, not a dot)
+    if ref_:
+        ir = eh * 1.02 * (0.85 if wide > 0.5 else 1.0)  # the iris fills the eye's height (no white ring round it)
     if wide > 0.5:
         ir *= 0.8
     ctx.new_path()
@@ -267,7 +309,9 @@ def draw_eye(ctx, c, P, spec, face, cx, cy, side, squash):
     ctx.new_path()                                      # the outline: a strong upper lid, a light lower lid
     G.smooth(ctx, [(cx - ew * 1.04, cy + eh * 0.05), (cx - ew * 0.55, min(top, cy) - eh * 0.25 * lid),
                    (cx + ew * 0.55, min(top, cy) - eh * 0.25 * lid), (cx + ew * 1.06, cy)], closed=False)
-    stroke(ctx, LINE, lw * 1.35)
+    stroke(ctx, LINE, lw * (2.1 if ref_ else 1.35))
+    if ref_ and lid > 0.3:                              # the heavy lid flicks out a little at the outer corner
+        G.line(ctx, [(cx + side * ew * 0.95, cy - eh * 0.02), (cx + side * ew * 1.22, cy + eh * 0.10)], lw * 1.4, LINE)
     if REAL_FACE and lid > 0.3:                         # the lid crease above the eye
         G.line(ctx, [(cx - ew * 0.75, min(top, cy) - eh * 0.55), (cx, min(top, cy) - eh * 0.78),
                      (cx + ew * 0.85, min(top, cy) - eh * 0.5)], lw * 0.55, G.shade(spec["colours"]["skin"], 0.7))
@@ -302,6 +346,11 @@ def draw_brow(ctx, P, spec, face, cx, by, side, squash):
     mid = (cx + side * w * 0.05, y0 - curve * er * 0.32 + (din + dout) * u * 0.3)
     outer = (cx + side * w * 0.95, y0 + dout * u + er * 0.15)
     th = hh * 0.028 * f.get("brow_thick", 1.0) * (1.25 if REAL_FACE and _man(spec) else 1.0)
+    if _ref(spec):                                       # thick, straight, set low over the eyes
+        th *= 1.35 if _man(spec) else 1.05
+        inner = (inner[0], inner[1] + er * 0.35)
+        mid = (mid[0], mid[1] + er * 0.45 + curve * er * 0.12)
+        outer = (outer[0] + side * w * 0.08, outer[1] + er * 0.40)
     G.line(ctx, [inner, mid, outer], th, G.rgb(f.get("brow_col", spec["colours"].get("hair", "#2a1a10"))))
 
 
@@ -311,6 +360,24 @@ def draw_nose(ctx, P, spec, nx, ny, turn):
     sz = hh * spec["face"].get("nose_size", 1.0)
     skin = G.rgb(spec["colours"]["skin"])
     d = 1 if turn >= 0 else -1
+    if _ref(spec):                                       # a nose made of its shadow: the shadow side of the bridge,
+        sz *= 1.12                                       # the nostril wings and a dark line under the tip
+        ctx.save()
+        ctx.new_path()
+        ctx.move_to(nx - d * 0.012 * sz, ny - 0.24 * sz)
+        ctx.curve_to(nx - d * 0.03 * sz, ny - 0.14 * sz, nx - d * 0.05 * sz, ny - 0.06 * sz, nx - d * 0.075 * sz, ny - 0.01 * sz)
+        ctx.line_to(nx - d * 0.02 * sz, ny + 0.012 * sz)
+        ctx.curve_to(nx - d * 0.012 * sz, ny - 0.08 * sz, nx + d * 0.004 * sz, ny - 0.16 * sz, nx + d * 0.004 * sz, ny - 0.24 * sz)
+        ctx.close_path()
+        ctx.set_source_rgba(*G.shade(skin, 0.66), 0.75)
+        ctx.fill()
+        ctx.restore()
+        for s_ in (-1, 1):
+            G.line(ctx, [(nx + s_ * 0.07 * sz, ny - 0.045 * sz), (nx + s_ * 0.082 * sz, ny - 0.008 * sz),
+                         (nx + s_ * 0.045 * sz, ny + 0.014 * sz)], lw * 1.0, G.shade(skin, 0.5))
+        G.line(ctx, [(nx - 0.03 * sz, ny + 0.014 * sz), (nx, ny + 0.02 * sz), (nx + 0.03 * sz, ny + 0.014 * sz)], lw * 0.9,
+               G.shade(skin, 0.45))
+        return
     if st == "button":
         G.line(ctx, [(nx - 0.045 * sz, ny - 0.02 * sz), (nx, ny + 0.015 * sz), (nx + 0.045 * sz, ny - 0.02 * sz)], lw * 1.1, LINE)
     elif st == "round":
@@ -413,7 +480,7 @@ def head_part(spec, P):
         ctx.new_path()
         G.smooth(ctx, head_points(P, spec, C.turn))
         hw, hh = P["head_w"] / 2, P["head_h"]
-        e = spec["head"].get("ear", 1.0)
+        e = spec["head"].get("ear", 1.0) * (0.72 if _ref(spec) else 1.0)
         for s in (-1, 1):                                # the ears
             vis = 1.0 - 0.6 * max(0.0, s * C.turn)          # the far ear hides behind the head as it turns
             if vis < 0.45:
@@ -428,7 +495,7 @@ def head_part(spec, P):
         G.smooth(ctx, head_points(P, spec, C.turn))
         shadow_side(ctx, lambda c: G.smooth(c, head_points(P, spec, C.turn)), G.shade(skin, 0.88),
                     -hw * 0.12 - C.turn * hw * 0.1, hh * 0.04)
-        e = spec["head"].get("ear", 1.0)
+        e = spec["head"].get("ear", 1.0) * (0.72 if _ref(spec) else 1.0)
         for s in (-1, 1):
             vis = 1.0 - 0.6 * max(0.0, s * C.turn)
             if vis < 0.45:
@@ -514,6 +581,9 @@ def draw_face(ctx, C):
     mx, my = L["mouth"]
     draw_mouth(ctx, P, spec, face, mx, my, C.turn)
     mo = spec["face"].get("moustache")
+    if not mo and _ref(spec) and _man(spec) and not f.get("beard") and not f.get("clean_shaven") and \
+            float(spec.get("age") or 30) >= 22 and (sum(map(ord, str(spec.get("id") or spec.get("name") or spec.get("colours") or ""))) % 5) != 0:
+        mo = "thick"                                      # (most grown men in the reference wear a moustache)
     if mo:
         col = G.rgb(spec["colours"].get("moustache", spec["colours"]["hair"]))
         w = hw * (0.42 if mo == "thick" else 0.5)

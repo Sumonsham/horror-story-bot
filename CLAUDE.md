@@ -538,4 +538,23 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   letters / 5 hashtags (extras.reel_caption, FB_CAPTION_TIDY=0 off); cartoon story_variety C_ANGLE (gadget/science
   magic, everyday Bengali home comedy, folk magic - one each a day, best moment in the first 3 seconds,
   CARTOON_ANGLE=0 off); daily 'তুমি হলে কী করতে?' moral picture (MORAL_Q=0 off); making-of Short Wed + Sun.
+- The owner's horror review + reference style (owner, 14 Dec 2026 evening, the 2 PM video: "golpo wise video hoyeche?
+  ... background thik hoyeche? ... nijey video dekhe tar por analysis kore post korun"; "vul kichu thakle next post e
+  seta thik kore"; reference "ভূত বন্ধু" frame by frame: "chehara, mukh, body parts ... etao vector character"):
+  (1) scene: no rain inside a room / hall (`Scene._indoor`, TVTOON_RAIN_INDOOR=1 = back); the painting's water moves
+  and pond rings appear only when the place names water and is outdoors (`_water_named`) - a blue-grey night painting
+  was read as water (white rings in the air, wavy walls). (2) `tvtoon/inspect_ai.py` also checks story / background
+  (painted people) / scale (cast on a table) / weather / cast; a bad background -> the part is redrawn on our own
+  drawn place. (3) `video_review.py` - the director's last look before posting: 16 frames of the whole film + the
+  story -> Gemini score + faults (Telegram to the owner, work/video_review.json); the film IS posted (only a broken
+  one, score <= VIDEO_REVIEW_MIN 1, is held) and its faults become LESSONS (`assets/video_lessons.json`) that the next
+  video run applies first (`apply_next`: INSPECT_BG_STRICT, TVTOON_RAIN/AMBIENT=0, TVTOON_SAFE_FRAMES, horror
+  TVTOON_LIFT=1.0, SET_PROMPT_NOTE in the next set prompts; an owner's repo variable always wins). VIDEO_REVIEW=0 /
+  VIDEO_LESSONS=0 off. (4) REFERENCE STYLE (TVTOON_REF_STYLE=0 = before): talk shown hips-up and big (medium =
+  H/(0.62 h)), people talk turned toward the camera (horror `_talk_view` front, a light 3/4 turn, no spring swing into
+  profile), grown-up faces (`puppet._ref`: almond eyes under a heavy lid, low thick brows, a nose built from its shadow
+  side + nostril wings, a moustache on most men, a longer face, small ears), slim adult bodies (widths measured
+  against ~6 heads, TVTOON_REF_BODY=0; legs >= 0.47, no sack belly unless described fat, TVTOON_REAL_BODY=0).
+  Honest state: closer to the reference but not the same - the reference's characters are an artist's hand-drawn
+  rigs; ours are drawn by code (arms still read as tubes at the shoulder).
 

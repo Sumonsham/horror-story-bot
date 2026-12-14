@@ -27,9 +27,18 @@ Report ONLY real, clearly visible faults:
 - "hand_face": a hand held over the mouth / face for a long time (more than a moment);
 - "float": a person walking on a wall, in the air, or across a door / furniture;
 - "broken": a broken, frozen, empty or garbled picture;
-- "lipsync": the clearly speaking person's mouth never moves.
-Answer ONLY JSON: {{"issues": [{{"kind": "frame|hand_face|float|broken|lipsync", "second": n, "how_bad": 1-3,
-"what": "short English"}}]}} - an empty list when the clip is fine. Do not report style choices."""
+- "lipsync": the clearly speaking person's mouth never moves;
+- "story": the picture clearly does not show what this scene is about (another kind of place, day for night, a
+  close-up of an object or furniture instead of the place, a happy bright picture in a frightening moment);
+- "background": a painted PERSON, a giant figure, hands or body parts in the background picture behind our drawn
+  cartoon people (they would look like two different worlds);
+- "scale": our cartoon people standing on a table / shelf / furniture, tiny next to the painted things, or far too
+  big for the place;
+- "weather": rain falling inside a room, white rings / circles floating in the air or on walls, wavy walls;
+- "cast": a person drawn clearly against the description (a woman drawn as a man, an adult drawn as a small child).
+Answer ONLY JSON: {{"issues": [{{"kind": "frame|hand_face|float|broken|lipsync|story|background|scale|weather|cast",
+"second": n, "how_bad": 1-3, "what": "short English"}}]}} - an empty list when the clip is fine. Do not report style
+choices."""
 
 
 def _proxy(path, out):
@@ -65,6 +74,9 @@ def inspect(path, info="", log=print):
         except Exception:
             continue
         iss = [i for i in (j.get("issues") or []) if isinstance(i, dict) and i.get("kind")]
-        severe = any(int(i.get("how_bad") or 1) >= 2 and i["kind"] in ("frame", "hand_face", "float", "broken") for i in iss)
-        return {"ok": not iss, "severe": severe, "issues": iss[:8]}
+        severe = any(int(i.get("how_bad") or 1) >= 2 and i["kind"] in ("frame", "hand_face", "float", "broken", "scale",
+                                                                       "weather") for i in iss)
+        lim_ = 1 if os.environ.get("INSPECT_BG_STRICT") == "1" else 2      # (video_review lessons: stricter)
+        bg_bad = any(int(i.get("how_bad") or 1) >= lim_ and i["kind"] in ("background", "story", "scale") for i in iss)
+        return {"ok": not iss, "severe": severe or bg_bad, "bg_bad": bg_bad, "issues": iss[:8]}
     return None
