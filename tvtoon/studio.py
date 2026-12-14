@@ -370,9 +370,23 @@ class Scriptwriter(Agent):
         self.log(f"  {len(sp['scenes'])} scenes, {sum(len(s['lines']) for s in sp['scenes'])} lines ({sp.get('method', 'rules')})")
 
     def _rules(self, text, a):
-        """offline: a given script is kept line for line; prose becomes narration, quoted speech becomes lines"""
+        """offline script parser; optional @character metadata gives story-specific original designs."""
         scenes, names = [], []
-        for bi, b in enumerate(split_scenes(text)):
+        character_designs = {}
+        clean_lines = []
+        for raw in text.splitlines():
+            raw = raw.strip()
+            if raw.startswith("@character|"):
+                fields = raw.split("|", 4)
+                if len(fields) == 5:
+                    _, nm, gender, age, look = fields
+                    character_designs[nm.strip()] = {"name": nm.strip(), "gender": gender.strip(),
+                        "age": age.strip(), "kind": "ghost" if "ghost" in look.lower() else "human",
+                        "look": look.strip()}
+                continue
+            clean_lines.append(raw)
+        story_body = "\\n".join(clean_lines)
+        for bi, b in enumerate(split_scenes(story_body)):
             lines = []
             for raw in b.splitlines():
                 raw = raw.strip()
@@ -408,7 +422,9 @@ class Scriptwriter(Agent):
             if cue_scene is not None:                       # a "woman" whose eyes turn red is the ghost: revealed there
                 kind = "ghost"
                 reveal[n] = cue_scene
-            chars.append({"name": n, "gender": _gender_of(n), "age": _age_of(n), "kind": kind})
+            meta = character_designs.get(n, {})
+            chars.append({"name": n, "gender": meta.get("gender", _gender_of(n)), "age": meta.get("age", _age_of(n)),
+                          "kind": meta.get("kind", kind), "look": meta.get("look", "")})
         return {"title": a.get("title"), "characters": chars, "scenes": scenes, "ghost_reveal": reveal, "method": "rules"}
 
     @staticmethod
@@ -455,13 +471,14 @@ class CharacterDirector(Agent):
             g = "female" if str(c.get("gender", "male")).lower().startswith("f") else "male"
             age = STY._age(c.get("age"))
             actor = None
-            if kind == "ghost" and not (g == "male" and name in reveal):
+            force_fresh = os.environ.get("TVTOON_FRESH_CAST", "0") == "1"
+            if not force_fresh and kind == "ghost" and not (g == "male" and name in reveal):
                 pool = [x for x in lib if x not in used and CH.profile(x)[0] == "ghost" and CH.profile(x)[1] == g]
                 actor = pool[0] if pool else None
-            elif kind == "ghost":                            # a man's ghost that first seems alive: a man of his age
+            elif not force_fresh and kind == "ghost":        # a man's ghost that first seems alive: a man of his age
                 pool = [x for x in lib if x not in used and CH.profile(x) == ("human", g, age)]
                 actor = (pool[0] + "__ghost") if pool else None
-            else:
+            elif not force_fresh:
                 pool = [x for x in lib if x not in used and CH.profile(x) == ("human", g, age)]
                 actor = pool[0] if pool else None
             if actor is None:                               # no library actor suits: a NEW supporting character
