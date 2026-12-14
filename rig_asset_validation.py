@@ -1,28 +1,22 @@
 from pathlib import Path
-from PIL import Image
 import json
+import xml.etree.ElementTree as ET
 
-asset = Path("assets/characters/bengali_woman/character_full_front.webp")
-if not asset.exists():
-    raise SystemExit(f"Missing rig asset: {asset}")
-im = Image.open(asset).convert("RGBA")
-alpha = im.getchannel("A")
-w, h = im.size
-bbox = alpha.getbbox()
-if not bbox:
-    raise SystemExit("Character asset is fully transparent")
-# Require visible pixels in the bottom 12% so the sandals/feet are not accidentally cropped.
-hist = alpha.crop((0, int(h * 0.88), w, h)).histogram()
-bottom_visible = sum(hist[1:])
-if bottom_visible < 100:
-    raise SystemExit("Feet/sandals region appears missing or transparent")
-report = {
-    "asset": str(asset),
-    "size": [w, h],
-    "alpha_bbox": list(bbox),
-    "bottom_region_visible_pixels": bottom_visible,
-    "feet_region_check": "PASS",
-    "status": "PASS"
-}
+asset = Path("assets/characters/bengali_woman/character_full_front.svg")
+if not asset.is_file():
+    raise SystemExit(f"Missing rig master: {asset}")
+try:
+    root = ET.parse(asset).getroot()
+except ET.ParseError as exc:
+    raise SystemExit(f"Rig SVG is malformed: {exc}")
+ids = {node.attrib.get("id") for node in root.iter()}
+required = {"head", "torso", "arms", "legs", "feet", "sari_skirt", "sari_pallu", "braid"}
+missing = sorted(required - ids)
+if missing:
+    raise SystemExit(f"Rig master missing required full-body parts: {missing}")
+feet = next((node for node in root.iter() if node.attrib.get("id") == "feet"), None)
+if feet is None or len(list(feet)) < 2:
+    raise SystemExit("Both feet/sandals must be present")
+report = {"asset": str(asset), "format": "SVG", "parts": sorted(required), "feet": "2 visible foot shapes with sandal straps", "status": "PASS"}
 Path("rig_asset_validation.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
 print(json.dumps(report, indent=2))

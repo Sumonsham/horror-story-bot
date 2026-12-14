@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="1200" viewBox="0 0 700 1200">
+<title>Bengali village woman full body rig master</title>
+<defs>
+ <linearGradient id="sari" x2="1" y2="1"><stop stop-color="#ffe16a"/><stop offset=".55" stop-color="#e6a927"/><stop offset="1" stop-color="#a96818"/></linearGradient>
+ <linearGradient id="skin" x2="0" y2="1"><stop stop-color="#d99a70"/><stop offset="1" stop-color="#9d5c43"/></linearGradient>
+ <linearGradient id="hair" x2="1" y2="1"><stop stop-color="#29202a"/><stop offset="1" stop-color="#08090e"/></linearGradient>
+</defs>
+<!-- rear braid and head hair -->
+<path id="braid" d="M405 170 C520 190 530 310 485 390 C460 430 510 465 480 515 C450 565 505 600 470 655 L430 650 C455 590 410 565 445 515 C470 475 420 445 450 395 C485 315 455 245 385 225Z" fill="url(#hair)" stroke="#08070a" stroke-width="12"/>
+<g id="legs">
+ <path d="M260 790 Q350 770 410 800 L400 1050 Q385 1090 340 1090 L315 850 L290 1090 Q250 1110 215 1080Z" fill="url(#skin)" stroke="#744333" stroke-width="9"/>
+ <path d="M220 1065 Q260 1080 300 1065 L295 1125 Q250 1145 205 1120Z" fill="#6f392b"/>
+ <path d="M335 1065 Q370 1080 405 1055 L430 1120 Q390 1145 340 1125Z" fill="#6f392b"/>
+ <g id="feet" fill="#b87959" stroke="#744333" stroke-width="9">
+  <path d="M205 1110 Q175 1125 160 1160 Q158 1180 190 1180 L290 1172 Q310 1160 288 1145 L250 1110Z"/>
+  <path d="M355 1110 Q340 1130 350 1150 Q365 1175 405 1177 L495 1180 Q525 1172 505 1150 L430 1110Z"/>
+ </g>
+ <g fill="none" stroke="#f0d6a0" stroke-width="12"><path d="M185 1150 L275 1160 M375 1150 L490 1160"/></g>
+</g>
+<!-- sari lower drape -->
+<path id="sari_skirt" d="M205 480 Q330 450 470 480 L525 950 Q420 1005 345 980 Q270 1010 160 955Z" fill="url(#sari)" stroke="#8f5918" stroke-width="13"/>
+<path d="M210 520 Q335 550 485 520 M185 900 Q330 940 505 900" fill="none" stroke="#fff0a1" stroke-width="16" opacity=".8"/>
+<path d="M220 570 L470 900 M180 700 L440 980" stroke="#bd7a1d" stroke-width="8" fill="none" opacity=".7"/>
+<!-- blouse and torso -->
+<path id="torso" d="M250 250 Q330 210 420 260 L480 510 Q350 570 205 510Z" fill="#76233a" stroke="#411525" stroke-width="14"/>
+<path d="M260 280 Q330 330 420 280" fill="none" stroke="#d88b91" stroke-width="10"/>
+<!-- arms -->
+<g id="arms" stroke="#744333" stroke-width="12" stroke-linecap="round">
+ <path d="M250 290 Q190 310 170 420 L135 585 Q130 620 160 630 Q190 625 195 590 L245 430Z" fill="url(#skin)"/>
+ <path d="M420 290 Q500 300 520 410 L555 570 Q560 610 530 625 Q500 625 492 590 L450 425Z" fill="url(#skin)"/>
+ <path d="M135 585 Q105 610 112 650 Q130 675 165 650 L190 610Z M520 585 Q550 610 545 650 Q525 675 495 650 L485 610Z" fill="url(#skin)"/>
+</g>
+<g fill="none" stroke="#e7bd54" stroke-width="13"><path d="M128 605 L185 620 M493 620 L550 605"/></g>
+<!-- neck and head -->
+<path d="M315 205 L315 270 L390 270 L390 205Z" fill="url(#skin)" stroke="#744333" stroke-width="9"/>
+<path id="head" d="M250 90 Q260 20 355 28 Q460 38 465 145 Q465 240 375 265 Q285 260 250 190Z" fill="url(#skin)" stroke="#744333" stroke-width="12"/>
+<path d="M240 130 Q225 35 335 20 Q455 5 485 105 Q435 70 395 75 Q320 65 270 145Z" fill="url(#hair)" stroke="#09090d" stroke-width="12"/>
+<path d="M270 165 Q300 145 330 165 M390 165 Q420 145 445 165" fill="none" stroke="#302027" stroke-width="10"/>
+<ellipse cx="315" cy="175" rx="9" ry="13" fill="#17121a"/><ellipse cx="420" cy="175" rx="9" ry="13" fill="#17121a"/>
+<path d="M365 175 Q350 205 370 210 M340 230 Q370 250 400 225" fill="none" stroke="#744333" stroke-width="8"/>
+<circle cx="365" cy="130" r="9" fill="#a51f39"/>
+<g fill="none" stroke="#e5bd62" stroke-width="9"><path d="M245 190 Q225 220 250 240 M455 190 Q480 220 455 240"/><path d="M290 270 Q350 300 420 270"/></g>
+<!-- sari pallu across chest -->
+<path id="sari_pallu" d="M430 255 Q490 300 480 470 L420 520 Q410 400 330 300 Q370 270 430 255Z" fill="url(#sari)" stroke="#8f5918" stroke-width="12"/>
+<path d="M432 285 Q465 355 450 465" fill="none" stroke="#fff0a1" stroke-width="12"/>
+</svg>
