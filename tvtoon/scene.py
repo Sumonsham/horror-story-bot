@@ -527,9 +527,14 @@ class Scene:
 
     # -------------------------------------------------------------- the acting between the story's own beats
     IDLE_MOODS = {  # look -> the small acts a character does by itself while no one asks it to do anything
-        "horror": ["look_back", "think", "glance", "arms_crossed", "nod", "step", "hold_breath", "look_back", "glance"],
-        "film": ["think", "glance", "arms_crossed", "nod", "step", "look_back", "hips"],
-        "kids": ["nod", "glance", "hips", "think", "step", "arms_crossed", "bounce"],
+        "horror": ["look_back", "think", "glance", "arms_crossed", "nod", "glance", "look_back", "glance"]
+        if REF_STYLE else ["look_back", "think", "glance", "arms_crossed", "nod", "step", "hold_breath", "look_back", "glance"],
+        "film": ["think", "glance", "arms_crossed", "nod", "look_back", "hips"]
+        if REF_STYLE else ["think", "glance", "arms_crossed", "nod", "step", "look_back", "hips"],
+        "kids": ["nod", "glance", "hips", "think", "arms_crossed"]
+        if REF_STYLE else ["nod", "glance", "hips", "think", "step", "arms_crossed", "bounce"],
+        # ((owner, 14 Dec 2026: "jokhon hete jabe tokhoni hete jabe") nobody takes a step or bounces unless the story
+        # says so; no frightened flinch out of nowhere)
     }
     # (owner 30 Nov 2026: "the characters keep putting a hand to the mouth - they must do STRICTLY what the story
     # says") by default the self-made acts are only the small natural ones of a living person - a glance, a nod,
@@ -969,7 +974,8 @@ class Scene:
                 cx, cy = p0[0] + (cx - p0[0]) * k, p0[1] + (cy - p0[1]) * k
                 z = math.exp(math.log(p0[2]) + (math.log(z) - math.log(p0[2])) * k)
         look = self.look()
-        if look != "flat" and idx is not None:             # CINEMATIC: a camera operator's hand - a slow, tiny drift
+        if look != "flat" and idx is not None and not REF_STYLE:   # CINEMATIC: a camera operator's hand - a slow drift
+            # ((owner's reference, 14 Dec 2026) a TV cartoon's camera is steady - the drift read as shaking)
             amp = (0.006 if look == "horror" else 0.0035) * self.W / z
             typ = self.shots[idx].get("type")
             if typ not in ("track",):
@@ -1059,7 +1065,11 @@ class Scene:
                     self._depth = None
             sh = self.shot_at(t)
             if _amb and (sh or {}).get("type") not in ("close", "ecu", "reaction", "ots") and \
-                    getattr(self, "_open_sky", True) and (z * 1080.0 / self.H <= 1.3 or os.getenv("TVTOON_FRAME_FIX") == "0"):
+                    getattr(self, "_open_sky", True) and (z * 1080.0 / self.H <= 1.3 or os.getenv("TVTOON_FRAME_FIX") == "0") \
+                    and not (REF_STYLE and (self.look() == "horror" or self._indoor() or
+                                            not str((sh or {}).get("type", "")).startswith(("establish", "wide")))):
+                # ((owner, 14 Dec 2026 23:39: "pakhi dokaner vitor diye ure jachhe") flocks only in an open, wide
+                # day shot - never in a horror night, never past a roof / a stall / a room, never in a close view)
                 # ((14 Dec 2026) not in a tight shot that shows only the ground: birds flew over the earth)
                 try:
                     ctx.save()

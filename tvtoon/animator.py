@@ -54,6 +54,8 @@ GESTURES = {
 TALK_CYCLE = ["explain", "pinch_explain", "rest", "explain_both", "chop", "offer", "rest", "explain"]
 
 
+CALM = os.getenv("TVTOON_CALM", "1") != "0" and os.getenv("TVTOON_REF_STYLE", "1") != "0"
+
 def gesture_weight(since, until, t_in=0.42, t_out=0.3):
     """pose-to-pose with ANTICIPATION (the arm first dips the other way), an OVERSHOOT past the pose and a settle
     (follow-through); a softer ease out. Can be < 0 or > 1 on purpose."""
@@ -298,17 +300,20 @@ class Perf:
         # ---- breathing, weight shift, idle head
         # (24 Nov 2026: the owner saw "the same standing pose" - the idle is now big enough to read on screen:
         # a visible breath in the chest and shoulders, the weight moving from foot to foot, the head never dead still)
+        # (owner, 14 Dec 2026 23:39: "Manush gulo kapche keno? Tara kapbe na") in the reference style a person stands
+        # still: only a quiet breath and a slow, small weight shift (TVTOON_CALM=0 = the bigger idle of 24 Nov)
+        ck = 0.3 if CALM else 1.0
         br = math.sin(2 * math.pi * t / 3.6 + self.rng.random() * 0.0)
-        rot["spine"] = D(1.5) * br + D(P.get("stoop", 0) * 40)
-        sway = math.sin(2 * math.pi * t / 7.3 + len(self.cid))
-        root_dx = sway * P["H"] * 0.009
-        root_dy = -abs(br) * P["H"] * 0.0025
-        rot["head"] = D(3.0) * math.sin(2 * math.pi * t / 4.1 + 1.3) + D(-P.get("stoop", 0) * 30)
-        rot["neck"] = D(1.4) * math.sin(2 * math.pi * t / 5.7)
+        rot["spine"] = D(1.5 * ck) * br + D(P.get("stoop", 0) * 40)
+        sway = math.sin(2 * math.pi * t / (7.3 if not CALM else 9.5) + len(self.cid))
+        root_dx = sway * P["H"] * 0.009 * ck
+        root_dy = -abs(br) * P["H"] * 0.0025 * ck
+        rot["head"] = D(3.0 * (0.4 if CALM else 1.0)) * math.sin(2 * math.pi * t / 4.1 + 1.3) + D(-P.get("stoop", 0) * 30)
+        rot["neck"] = D(1.4 * ck) * math.sin(2 * math.pi * t / 5.7)
         for s in ("a", "b"):
             sgn = 1 if s == "a" else -1
-            rot["uarm_" + s] = sgn * D(2.6) * br + sgn * D(1.5) * sway
-            rot["farm_" + s] = sgn * D(3.0) * (0.5 + 0.5 * math.sin(2 * math.pi * t / 5.1 + sgn))
+            rot["uarm_" + s] = sgn * D(2.6 * ck) * br + sgn * D(1.5 * ck) * sway
+            rot["farm_" + s] = sgn * D(3.0 * ck) * (0.5 + 0.5 * math.sin(2 * math.pi * t / 5.1 + sgn))
         # ---- emotion and face
         emo = self.emotion(t)
         speaking = sp is not None
@@ -321,7 +326,7 @@ class Perf:
             loud, hop = sp[3], sp[4]
             i = int((t - t0) / hop)
             lv = float(loud[min(len(loud) - 1, max(0, i))]) if len(loud) else 0.0
-            rot["head"] += D(3.2) * (lv - 0.5) * math.sin(2 * math.pi * (t - t0) * 0.9) + D(2.0) * lv
+            rot["head"] += (D(3.2) * (lv - 0.5) * math.sin(2 * math.pi * (t - t0) * 0.9) + D(2.0) * lv) * (0.55 if CALM else 1.0)
             fc["jaw"] = 0.25 * lv if v not in ("X", "MBP") else 0.0
             self._lv = lv
         # ---- reactions of a listener
@@ -588,7 +593,7 @@ class Perf:
             rot["spine"] = rot.get("spine", 0) - D(3)
             st["face"]["brow_asym"] = 0.25
         elif emo == "laughing":
-            b = abs(math.sin(2 * math.pi * 3.6 * t))
+            b = abs(math.sin(2 * math.pi * 3.6 * t)) * (0.5 if CALM else 1.0)
             dy += -0.006 * Hh * b                                   # the shoulders shake with laughter
             rot["spine"] = rot.get("spine", 0) - D(4) + D(2.5) * b
             rot["head"] = rot.get("head", 0) + D(3) * math.sin(2 * math.pi * 1.8 * t)
@@ -602,7 +607,10 @@ class Perf:
             if emo == "crying":
                 dy += 0.004 * Hh * math.sin(2 * math.pi * 2.6 * t) ** 2      # sobs
         elif emo == "scared":
-            dx += 0.0035 * Hh * math.sin(2 * math.pi * 9.0 * t)     # trembling
+            # trembling: (CALM) only a startle in the first moment, then the body is still - a frightened person
+            # stays frozen, it does not vibrate through the whole line
+            k_tr = max(0.0, 1.0 - since / 0.8) if CALM else 1.0
+            dx += 0.0035 * Hh * math.sin(2 * math.pi * 9.0 * t) * k_tr
             rot["spine"] = rot.get("spine", 0) - D(6)                # leaning back
             if since < 0.4:
                 st["squash"] = -0.05 * math.sin(math.pi * since / 0.4)
@@ -612,7 +620,7 @@ class Perf:
             st["hands"]["a"] = st["hands"]["b"] = "fist"
             st["face"]["brow_asym"] = 0.15
         elif emo == "happy":
-            dy -= 0.003 * Hh * abs(math.sin(2 * math.pi * 1.1 * t))  # a little bounce
+            dy -= 0.003 * Hh * abs(math.sin(2 * math.pi * 1.1 * t)) * (0.0 if CALM else 1.0)  # a little bounce
         return dx, dy
 
     def _apply_gesture(self, st, gd, w, t, P):

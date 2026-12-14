@@ -572,4 +572,9 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   windows in a painted set flicker (TVTOON_LAMP_FLICKER=0 off), a horror night outdoors or a misty / foggy place gets
   two bands of drifting ground mist (TVTOON_MIST=0 off). life.py: no strangers in horror scenes
   (TVTOON_HORROR_LIFE=1 = back).
+  Calm bodies (owner, 14 Dec 2026 23:39: "Manush gulo kapche keno? Tara kapbe na. Jokhon hete jabe tokhoni hete
+  jabe ... pakhi dokaner vitor diye ure jachhe"): animator CALM (TVTOON_CALM=0 = before): the idle breath / sway /
+  head / arm motion at 30-40 %, a frightened person trembles only in the first 0.8 s (a startle, then still), no
+  happy bounce, smaller talk nods; idle acts never 'step' / 'bounce' / 'hold_breath'; no camera-operator drift; sky
+  flocks only in an open wide day shot (never horror, indoors / under a roof, or a close view).
 
