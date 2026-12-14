@@ -578,3 +578,21 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   happy bounce, smaller talk nods; idle acts never 'step' / 'bounce' / 'hold_breath'; no camera-operator drift; sky
   flocks only in an open wide day shot (never horror, indoors / under a roof, or a close view).
 
+- Living hand-drawn backgrounds + Reel scripts (owner, 14 Dec 2026 23:50-23:51: "background hatey aka sketch2d ...
+  bisti, biddut chonkachhe, haoa, ghorer chal urche, dhulo urche, ratre chand utheche, keu gari te uthche, gari jachhe
+  ... golpo sei vabe likhben"; a "Reel Script Master Prompt" PDF for both bots). tvtoon: set prompts are hand-drawn 2D
+  layouts with ink outlines (`paintbg.SKETCH_*`, TVTOON_SKETCH=0 = flat TV prompt) and every loaded set gets
+  `paintbg.sketchify` (flat colour washes + an ink line in a deep shade of its own colour + faint grain).
+  `tvtoon/skyfx.py` reads the part's own words (`spec.part_text`, the scene's `world._nature`): lightning (a bolt in the
+  painting's sky behind trees/roofs + a cold blink; in a room only the blink), the moon (only a clear night, not in rain /
+  storm / indoors, never a second moon; 'চাঁদ উঠল' = it rises from behind the trees), dust low over the ground, straw /
+  thatch / leaves flying in a storm or 'চাল উড়ে গেল' (TVTOON_SKYFX / _LIGHTNING / _MOON / _DUST / _DEBRIS=0).
+  `tvtoon/carride.py` + vehicles 'car' (Ambassador shape, a driver in the front window): 'গাড়িতে উঠল' -> the car drives
+  in, stops beside that person, he gets in (seen in the back window), it drives out of the picture while the camera
+  stays on the place; 'গাড়ি চলে গেল' alone = a standing car drives off (TVTOON_CAR_RIDE=0). A wide shot no longer zooms
+  out after someone driving away. Writers (both bots): ANIMATION_DETAIL block + scene `nature.sky` / `moving` /
+  `blocking` (ANIM_DETAIL=0 off). `reel_script.py` (same in both repos): the PDF's method on OUR story - audience,
+  3 angles -> best, 3 text + 3 spoken hooks -> best, hook -> value -> payoff (no spoiler) -> ONE calm CTA (none for
+  made-for-kids), retention review, cover; used for the Reel caption (horror short_desc, cartoon reel_desc) and the big
+  words on top of the horror Reel / trailer (reel_words). No like / share / comment asks, no 'সত্য ঘটনা', nothing not in
+  the story. REEL_SCRIPT=0 = the old captions.

@@ -85,9 +85,11 @@ def _lights(ctx, x, y, d, on, length=520):
 
 # size factor: the drawings are made small; k brings each to its real size next to the people
 # (a bicycle is about as long as a man is tall, an auto a little taller than a man, a bus about 1.5x his height)
-SIZE_K = {"bus": 1.9, "tram": 1.9, "train": 1.9, "auto": 1.55, "toto": 1.55, "cycle": 1.85, "bike": 1.75}
+SIZE_K = {"car": 1.6, "bus": 1.9, "tram": 1.9, "train": 1.9, "auto": 1.55, "toto": 1.55, "cycle": 1.85, "bike": 1.75}
 
 SPEC = {   # length, height, wheel radius, wheel x positions (fraction from the back), colour
+    # (owner, 14 Dec 2026: "keu rastai jachhe toh se gari te uthche, gari jachhe") a car: the old Ambassador shape
+    "car": {"L": 1000, "H": 360, "r": 62, "wx": (0.17, 0.81), "col": "#f2f0e6", "col2": "#3b4a5a"},
     "bus": {"L": 1900, "H": 760, "r": 95, "wx": (0.18, 0.80), "col": "#d84315", "col2": "#fbc02d"},
     "tram": {"L": 1700, "H": 700, "r": 70, "wx": (0.15, 0.30, 0.70, 0.85), "col": "#1565c0", "col2": "#f5f5f0"},
     "train": {"L": 2300, "H": 720, "r": 70, "wx": (0.12, 0.24, 0.76, 0.88), "col": "#8d2a1e", "col2": "#f0c040"},
@@ -143,6 +145,8 @@ class Vehicle:
     def seat(self, k=0):
         """(dx from the vehicle's centre in its forward direction, seat height above the ground) in world px at scale 1"""
         L, H = self.sp["L"] * self.k, self.sp["H"] * self.k
+        if self.kind == "car":                              # k 0 = the driver (front window), k 1 = the back seat
+            return ((0.12 if k == 0 else -0.12) * L, 0.0)
         if self.kind in ("bus", "tram"):                    # passengers sit behind the windows, one per window
             Lr = self.sp["L"]
             step, first = (230, 60 + 95) if self.kind == "bus" else (205, 50 + 80)
@@ -248,7 +252,8 @@ class Vehicle:
         """the passenger windows of a bus / tram in world coordinates (x, y, w, h)"""
         L, H = self.sp["L"], self.sp["H"]
         x0 = -L / 2
-        loc = {"bus": [(x0 + 60 + i * 230, -H * 0.88, 190, H * 0.34) for i in range(7)],
+        loc = {"car": [(x0 + 0.27 * L, -H * 0.93, 0.21 * L, H * 0.3), (x0 + 0.52 * L, -H * 0.93, 0.2 * L, H * 0.3)],
+               "bus": [(x0 + 60 + i * 230, -H * 0.88, 190, H * 0.34) for i in range(7)],
                "tram": [(x0 + 50 + i * 205, -H * 0.86, 160, H * 0.32) for i in range(8)]}.get(self.kind, [])
         d = self.direction(t)
         k = scale * self.k
@@ -297,6 +302,50 @@ class Vehicle:
         _lights(ctx, x0 + L, -H * 0.27, 1, night, 700)
         self._wheels(ctx, ang)
         self._exhaust(ctx, x0 - 10, -r * 0.6, t, v)
+
+    def _car(self, ctx, t, ang, v, night):
+        """an Ambassador-like car (side view): a rounded body, the cabin with two windows, chrome, the boot behind"""
+        L, H, r = self.sp["L"], self.sp["H"], self.sp["r"]
+        x0 = -L / 2
+        ctx.new_path()                                       # the lower body: bonnet, doors, boot
+        G.smooth(ctx, [(x0 + 10, -r * 0.55), (x0, -H * 0.42), (x0 + 0.08 * L, -H * 0.55), (x0 + 0.24 * L, -H * 0.58),
+                       (x0 + 0.78 * L, -H * 0.58), (x0 + 0.95 * L, -H * 0.5), (x0 + L, -H * 0.36), (x0 + L - 8, -r * 0.55)],
+                 tension=0.25)
+        ctx.close_path()
+        _f(ctx, self.sp["col"])
+        _s(ctx, 4)
+        ctx.new_path()                                       # the cabin roof
+        G.smooth(ctx, [(x0 + 0.22 * L, -H * 0.58), (x0 + 0.3 * L, -H * 0.97), (x0 + 0.7 * L, -H), (x0 + 0.8 * L, -H * 0.58)],
+                 tension=0.3)
+        ctx.close_path()
+        _f(ctx, self.sp["col"])
+        _s(ctx, 4)
+        for (wx, wy, ww, wh) in ((x0 + 0.27 * L, -H * 0.93, 0.21 * L, H * 0.3), (x0 + 0.52 * L, -H * 0.93, 0.2 * L, H * 0.3)):
+            _rr(ctx, wx, wy, ww, wh, 12)
+            _f(ctx, (0.5 + 0.35 * night, 0.62 + 0.2 * night, 0.72 - 0.3 * night))
+            _s(ctx, 3)
+        ctx.save()                                           # the driver behind the front window (a quiet shape)
+        _rr(ctx, x0 + 0.52 * L, -H * 0.93, 0.2 * L, H * 0.3, 12)
+        ctx.clip()
+        ctx.new_path()
+        G.ellipse(ctx, x0 + 0.63 * L, -H * 0.8, 30, 36)
+        ctx.set_source_rgba(0.18, 0.14, 0.12, 0.85)
+        ctx.fill()
+        ctx.new_path()
+        G.ellipse(ctx, x0 + 0.62 * L, -H * 0.6, 62, 40)
+        ctx.fill()
+        ctx.restore()
+        G.line(ctx, [(x0 + 0.5 * L, -H * 0.58), (x0 + 0.5 * L, -r * 0.7)], 3, LINE, smooth_it=False)   # the door seam
+        G.line(ctx, [(x0 + 0.02 * L, -H * 0.4), (x0 + 0.98 * L, -H * 0.36)], 6, (0.78, 0.8, 0.82), smooth_it=False)
+        for hx in (0.42, 0.66):                              # door handles
+            G.line(ctx, [(x0 + hx * L, -H * 0.5), (x0 + hx * L + 34, -H * 0.5)], 5, (0.5, 0.5, 0.52), smooth_it=False)
+        ctx.new_path()                                       # the head lamp
+        ctx.arc(x0 + L - 26, -H * 0.43, 18, 0, 2 * math.pi)
+        _f(ctx, "#fff3b0" if night > 0.2 else "#e8e8e0")
+        _s(ctx, 2)
+        _lights(ctx, x0 + L, -H * 0.43, 1, night, 650)
+        self._wheels(ctx, ang)
+        self._exhaust(ctx, x0 - 10, -r * 0.5, t, v)
 
     def _tram(self, ctx, t, ang, v, night):
         L, H, r = self.sp["L"], self.sp["H"], self.sp["r"]

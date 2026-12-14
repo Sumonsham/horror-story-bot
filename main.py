@@ -4490,7 +4490,7 @@ Story rules:
   first shows itself, when the hero is trapped, at the final twist). On those lines put the ghost's name in
   "ghost_laugh" (the line can be the ghost's own words or the narrator describing the laugh, e.g. 'অন্ধকার চিরে
   ভেসে এল এক কর্কশ, তীব্র হাসি...'). The ghost's own lines may also contain হা-হা-হা / হি-হি-হি.
-{extras.STORY_CRAFT}{HORROR_HOOK}{extras.HORROR_DREAD}{extras.WRITING_RULES.get(lang, "")}{extras.VOICE_ACTING}
+{extras.STORY_CRAFT}{HORROR_HOOK}{extras.HORROR_DREAD}{extras.WRITING_RULES.get(lang, "")}{extras.VOICE_ACTING}{ANIMATION_DETAIL}
 
 Return ONLY JSON with exactly these keys:
 {{
@@ -4516,6 +4516,8 @@ Return ONLY JSON with exactly these keys:
     "characters": ["names VISIBLE in the picture"],
     "action": "ENGLISH: exactly what happens in this scene: who does what, poses, expressions, key objects",
     "place": "ENGLISH: where in the setting + lighting",
+    "nature": {{"time": "evening / night / dawn / day", "weather": "clear / cloudy / rain / storm / fog", "wind": "calm / breeze / strong / storm", "sky": "ENGLISH: what the sky does - 'the moon rises over the palms', 'lightning flashes', 'clouds race past', 'stars' or 'none (indoors)'", "moving": ["1-3 ENGLISH things that MOVE in this place by themselves or by the story, e.g. 'the thatch of the hut blows off in the storm', 'dust whirls on the road', 'a car stops, he gets in and it drives away', 'a lantern swings', 'the curtain flaps'"]}},
+    "blocking": "ENGLISH, for the animators: where each character starts, where they walk / turn / look, who gets into which vehicle, and who faces whom",
     "mood": "one of {MOODS}",
     "ambience": ["1-2 ENGLISH continuous background sounds that fit THIS place and moment, e.g. 'heavy rain on tin roof', 'night crickets in fields', 'wind howling through broken windows', 'old wall clock ticking', 'river flowing at night', 'distant temple bells'"],
     "lines": [{{"speaker": "narrator or a character name", "text": "{L['name']} text",
@@ -18344,6 +18346,18 @@ def _ghost_hook_card(path, ghost_img, hook, title=""):
     return path
 
 
+# (owner, 14 Dec 2026 23:50: "golpo sei vabe likhben jeno sob banar jonno detailing thake") the story is written so
+# the cartoon can be ANIMATED from its words: tvtoon acts every movement and every sky / weather event it names
+ANIMATION_DETAIL = ("" if env("ANIM_DETAIL") == "0" else """
+ANIMATION-READY WRITING (the video is animated FROM your words): in the narration, say plainly what the PLACE does
+when it matters - rain starts or stops, the wind rises, lightning flashes, thunder, the moon rises or hides behind
+clouds, dust blows on the road, the thatch of a roof is torn off, a lamp swings, a door bangs - and every MOVEMENT a
+person makes - walks in, turns round to look behind, steps back, walks away down the road, gets into a car / rickshaw
+and it drives off, sits, stands up. One clear picture per sentence, in the order it happens. Fill each scene's
+"nature" and "blocking" for the animators. Never pile up weather the story does not need.
+""")
+
+
 def short_hook_words(story, title):
     return (str(story.get("thumbnail_text") or "").strip() or str(story.get("tagline") or "").strip()
             or reel_words(story, title))
@@ -18549,6 +18563,13 @@ def reel_words(story, title):
         w = str(extras.thumb_words(story, title) or "").strip()
     except Exception:
         w = ""
+    try:                                   # (owner's Reel Script Master Prompt, 14 Dec 2026: the chosen text hook)
+        import reel_script
+        if reel_script.on() and isinstance(story, dict):
+            reel_script.make(story, title, "horror", False, log)
+            w = reel_script.top_words(story, title, w)
+    except Exception as e:
+        log("reel script skipped:", e)
     return w or re.sub(r"\s*\|.*$", "", title).strip()
 
 
@@ -18777,6 +18798,11 @@ def grow(video, story, title, lang, L, tags, results, history, page):
     if env("REEL_LINK_IN_CAPTION") != "1":
         short_desc = "\n\n".join(x for x in (reel_words(story, title), re.sub(r"\s*\|.*$", "", title).strip(),
                                               " ".join(tags[:3])) if x)
+        try:                                 # hook -> value -> payoff -> one CTA (Reel Script Master Prompt)
+            import reel_script
+            short_desc = reel_script.caption(story, title, tags, "horror", False, log) or short_desc
+        except Exception as e:
+            log("reel script caption skipped:", e)
 
     def link_comment(rid, after=None):
         if rid and env("REEL_LINK_IN_CAPTION") != "1":

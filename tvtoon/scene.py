@@ -147,6 +147,7 @@ class Scene:
                 _bw, _bh = int(BG.WORLD_W + 1400), int(BG.WORLD_H + 620)
                 _src = _PILImage.open(str(self._bg_image_path)).convert("RGB")
                 _src = _PB.vivid(_src, self.spec.get("horror") or str(self.spec.get("look", "")) == "horror")
+                _src = _PB.sketchify(_src)             # (14 Dec 2026) drawn like the characters, ink lines
                 self._bg_y0 = -400.0
                 if os.getenv("TVTOON_BG_LOCK", "1") != "0":
                     # 30 Nov 2026 (owner: "they walk on the walls, on the side walls, over the doors"): the painting
@@ -196,6 +197,12 @@ class Scene:
                             self._live["water"] = None
                 except Exception:
                     self._live = None
+                self._skyfx = None
+                try:                                   # (owner, 14 Dec 2026) lightning, the moon, dust, flying straw
+                    from tvtoon import skyfx as _SF
+                    self._skyfx = _SF.build(self, _arr[:, :, :3], -700, getattr(self, "_bg_y0", -400.0))
+                except Exception:
+                    self._skyfx = None
                 # Convert RGBA to Cairo ARGB32 (BGRA on little-endian)
                 _bgra = np.empty((_bh, _bw, 4), dtype=np.uint8)
                 _bgra[:, :, 0] = _arr[:, :, 2]
@@ -755,9 +762,12 @@ class Scene:
         u = (t - shot.get("t0", 0.0)) / max(0.5, shot.get("t1", t + 1) - shot.get("t0", 0.0))
         u = max(0.0, min(1.0, u))
         if typ in ("establish", "wide"):
-            xs = [self.perf[c].x_at(t) for c in self.order]
+            # (14 Dec 2026) someone driving away in a car is not kept in the picture by zooming out without end
+            here = [c for c in self.order if not ((self.riding(c, t) or [0, 0, None])[2] in self.vehicles
+                                                  and abs(self.vehicles[self.riding(c, t)[2]].speed(t)) > 30)] or self.order
+            xs = [self.perf[c].x_at(t) for c in here]
             lo, hi = min(xs) - 330, max(xs) + 330
-            tall = max(self.reach(c, t) for c in self.order)
+            tall = max(self.reach(c, t) for c in here)
             z = min(self.H * 0.62 / tall, self.W / max(1.0, hi - lo))
             z = max(z, 0.55 * self.H / 1080.0)
             cx = (lo + hi) / 2
@@ -1055,6 +1065,12 @@ class Scene:
                               self._base_wind + 0.5 * breeze, z)
                 except Exception:
                     self._live = None
+            if getattr(self, "_skyfx", None):         # the moon / a lightning bolt in the painting's own sky
+                try:
+                    from tvtoon import skyfx as _SF
+                    _SF.apply_bg(surf, self.W, self.H, pm, self._skyfx, t)
+                except Exception:
+                    self._skyfx = None
             _amb = self._ambient()                     # (6 Dec 2026) the place's own life: pond rings, birds
             if _amb is not None:
                 try:
@@ -1156,7 +1172,7 @@ class Scene:
                     for c in inside:
                         self._draw_person(ctx, c, t, sun)
                     self._draw_vehicle(ctx, cid, t, part="front")
-                elif v.kind in ("bus", "tram") and inside:     # faces in the windows (and leaning out if requested)
+                elif v.kind in ("bus", "tram", "car") and inside:   # faces in the windows (and leaning out if requested)
                     self._draw_vehicle(ctx, cid, t)
                     sc_v = self.vscale(cid)
                     rects = v.window_rects(v.x_at(t), self.vgy(cid), sc_v, t)
@@ -1245,6 +1261,12 @@ class Scene:
         img = buf[:, :, :3]
         if self._raining():
             img = self._rain(np.ascontiguousarray(img), t)
+        if getattr(self, "_skyfx", None):             # the lightning's light, dust, straw / thatch in the wind
+            try:
+                from tvtoon import skyfx as _SF
+                img = _SF.apply_front(np.ascontiguousarray(img), self._skyfx, t, float(getattr(self, "_base_wind", 0.6)))
+            except Exception:
+                self._skyfx = None
         if self.look() != "flat":
             img = self._grade(np.ascontiguousarray(img), t)
         if subtitles:

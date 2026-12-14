@@ -464,6 +464,8 @@ def episode_from_story(story, max_scenes=None, max_lines=None, aspect="16:9", ca
             world["_wind"] = w_
         if sc.get("blocking"):
             world["_blocking"] = str(sc["blocking"])[:300]
+        if nat_:                                            # (14 Dec 2026) the sky / weather / moving things the
+            world["_nature"] = " ".join(str(v) for v in nat_.values() if v)[:400]   # writer named -> skyfx
         scenes.append({"location": loc, "fps": 24, "aspect": aspect, "subtitles": True, "world": world,
                        "cast": cast_spec, "vehicles": vehicles, "beats": beats, "story_place": place})
     beh = {str(c.get("name", "")).strip().lower(): str(c.get("behaviour") or "")[:200]

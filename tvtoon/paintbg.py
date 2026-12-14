@@ -52,6 +52,21 @@ HORROR_STYLE = (("hand-painted Bengali horror cartoon background art, gouache on
                  "blue shadows with warm lamp light, eerie but not gory, no text, no letters, no watermark"))
 if _FLAT_TV:                       # (owner's SSOFTOONS-style reference: flat vector TV backgrounds, not gouache)
     KIDS_STYLE, HORROR_STYLE = FLAT_KIDS, FLAT_HORROR
+# (owner, 14 Dec 2026 23:50: "background hatey aka sketch2d hobe. Mone jeno hoi na pichune image background
+# bosiyeche") a HAND-DRAWN 2D background: the artist's ink outlines and flat colour washes, drawn like the characters
+# (the painting is also given the characters' own ink line by `sketchify`). TVTOON_SKETCH=0 = the flat TV prompt.
+SKETCH = __import__("os").environ.get("TVTOON_SKETCH", "1") != "0"
+SKETCH_KIDS = ("hand-drawn 2D animation background layout for a Bengali TV cartoon, drawn by a background artist: "
+               "clear dark ink outlines drawn by hand on every shape, flat colour washes inside the lines with simple "
+               "hand-coloured shading, a little visible pencil texture, cheerful natural colours, uncluttered, open "
+               "flat ground in the middle, family friendly, no text, no letters, no watermark")
+SKETCH_HORROR = ("hand-drawn 2D animation background layout for a Bengali horror TV cartoon, drawn by a background "
+                 "artist: clear dark ink outlines drawn by hand on every shape, flat colour washes inside the lines, "
+                 "moonlit blue night palette, dark trees, one warm lamp light where the place has a lamp, a little "
+                 "visible pencil texture, eerie but readable, uncluttered, open flat ground in the middle, no text, no "
+                 "letters, no watermark")
+if SKETCH:
+    KIDS_STYLE, HORROR_STYLE = SKETCH_KIDS, SKETCH_HORROR
 
 _DAY = [(8, "early morning, soft golden light"), (12, "bright morning sunlight"), (15, "sunny midday"),
         (17.5, "warm late afternoon light"), (19, "orange sunset sky"), (20.5, "blue evening dusk with lit lamps"),
@@ -188,6 +203,41 @@ def vivid(img, horror=False):
             b = cv2.cvtColor(hsv.astype(np.uint8), cv2.COLOR_HSV2BGR)
         from PIL import Image
         return Image.fromarray(cv2.cvtColor(b, cv2.COLOR_BGR2RGB))
+    except Exception:
+        return img
+
+
+def sketchify(img):
+    """(owner, 14 Dec 2026: the background must look hand-drawn like the characters, not a picture pasted behind them)
+    the painting's colours are flattened into washes and it gets an ink line of its own: the outlines of its shapes
+    in a deep shade of their own colour, about as thick as the characters' lines (TVTOON_SKETCH=0 = as painted)"""
+    if not SKETCH:
+        return img
+    try:
+        import cv2
+        from PIL import Image
+        a = cv2.cvtColor(np.asarray(img.convert("RGB")), cv2.COLOR_RGB2BGR)
+        H, W = a.shape[:2]
+        flat = a
+        for _ in range(2):                                   # flat colour washes (edges kept)
+            flat = cv2.bilateralFilter(flat, 9, 40, 9)
+        q = 24                                               # a few soft colour steps, like hand colouring
+        flat = (np.round(flat.astype(np.float32) / q) * q * 0.35 + flat.astype(np.float32) * 0.65).clip(0, 255).astype(np.uint8)
+        g = cv2.cvtColor(cv2.GaussianBlur(a, (0, 0), 1.2), cv2.COLOR_BGR2GRAY)
+        ed = cv2.Canny(g, 45, 110)
+        n, lab, st, _c = cv2.connectedComponentsWithStats(ed, connectivity=8)
+        keep = np.zeros(n, bool)
+        keep[1:] = st[1:, cv2.CC_STAT_AREA] >= max(18, int(H * W / 90000))   # no speckle, only real outlines
+        ed = (keep[lab] * 255).astype(np.uint8)
+        k = max(1, int(round(H / 700.0)))
+        ed = cv2.dilate(ed, np.ones((k, k), np.uint8))
+        line = cv2.GaussianBlur(ed.astype(np.float32) / 255.0, (0, 0), 0.7)[..., None] * 0.8
+        ink = (flat.astype(np.float32) * 0.32)                # a deep shade of the place's own colour, not black
+        out = flat.astype(np.float32) * (1 - line) + ink * line
+        rng = np.random.RandomState(3)                       # a faint paper / pencil grain
+        grain = cv2.GaussianBlur(rng.normal(0, 1, (H // 2, W // 2)).astype(np.float32), (0, 0), 0.8)
+        out += cv2.resize(grain, (W, H))[..., None] * 3.0
+        return Image.fromarray(cv2.cvtColor(out.clip(0, 255).astype(np.uint8), cv2.COLOR_BGR2RGB))
     except Exception:
         return img
 

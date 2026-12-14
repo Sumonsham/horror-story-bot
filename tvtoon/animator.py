@@ -583,7 +583,7 @@ class Perf:
             sd["mode"], sd["walk"] = "walk", st["walk"]
         elif ride:
             v = scene.vehicles[ride[2]]
-            if v.kind in ("bus", "tram", "train"):
+            if v.kind in ("bus", "tram", "train", "car"):
                 sd["mode"], sd["sit"] = "sit", (1.0, P["foot_h"] + P["shin"] + P["thigh"] * 0.34)
             else:
                 gy = scene.gy(self.cid)

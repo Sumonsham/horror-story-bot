@@ -77,6 +77,7 @@ def part_spec(ep, si, lines, subs, line_wavs, dur, W, H, fps):
     spec["phase"] = round(si / max(1, len(ep["scenes"]) - 1), 3)      # (the art director's colour script)
     anchors = _transform_anchor(base)
     texts = [str(ln.get("text", "")).strip() for ln in lines]
+    spec["part_text"] = " ".join(str(ln.get(x_, "")) for ln in lines for x_ in ("text", "en", "action"))[:6000]
     for actor, (mode, txt) in list(anchors.items()):          # a hook taken from after the change: already a ghost
         if txt in texts:
             continue
@@ -194,6 +195,17 @@ def part_spec(ep, si, lines, subs, line_wavs, dur, W, H, fps):
                 changed.add(a)
     beats.append({"pause": max(0.3, dur - end), "at": end})
     spec["beats"] = beats
+    try:                                                   # (14 Dec 2026) someone gets into a car and it drives off
+        from tvtoon import carride as CR
+        veh_, cb_ = CR.plan(spec, lines, subs, names, ids, dr.who_in)
+        if veh_:
+            spec["vehicles"] = list(spec.get("vehicles") or []) + [veh_]
+            for b_ in cb_:
+                if b_.get("car_board"):
+                    spec["beats"] = CR.tidy(spec["beats"], b_["who"], b_["at"])
+            spec["beats"] = spec["beats"] + cb_
+    except Exception:
+        pass
     try:                                                   # (14 Dec 2026) a bird flies up onto a branch (perch.py)
         from tvtoon import perch as PC
         pr_ = PC.plan(lines, subs, names, ids, dr.who_in, CH.get)
