@@ -5139,6 +5139,82 @@ def make_image(cast, action, place, names, path, seed):
     return False
 
 
+TV_JOBS = []
+
+
+def _tv_one(job):
+    spec_, a, c, i = job[:4]
+    from tvtoon import bot as tvbot
+    t0 = time.time()
+    try:
+        tvbot.render_part(spec_, a, c, W, H, FPS, SR, WORK, log)
+        ok = os.path.exists(c) and os.path.getsize(c) >= 1000
+        log(f"  cartoon scene {i + 1}: {spec_['location']}, {len(spec_['cast'])} people ({time.time() - t0:.0f} s)")
+        return i, ok, ""
+    except Exception as e:
+        return i, False, str(e)[:200]
+
+
+def render_tv_parallel(tv_jobs):
+    """the vector cartoon's parts drawn side by side (one process per core, the longest first); returns the classic
+    jobs of the parts that failed"""
+    import concurrent.futures as cf_
+    import multiprocessing as mp_
+    n = max(1, min(int(env("TVTOON_WORKERS") or 0) or (os.cpu_count() or 2), len(tv_jobs), 4))
+    order = sorted(tv_jobs, key=lambda j: -duration(j[1]))
+    log(f"Drawing {len(tv_jobs)} cartoon parts with {n} at a time")
+    res = {}
+    try:
+        with cf_.ProcessPoolExecutor(max_workers=n, mp_context=mp_.get_context("fork")) as ex:
+            futs = {ex.submit(_tv_one, j): j for j in order}
+            for f in cf_.as_completed(futs):
+                try:
+                    i, ok, err = f.result()
+                except Exception as e:
+                    i, ok, err = futs[f][3], False, str(e)[:200]
+                res[i] = (ok, err)
+    except Exception as e:
+        log("  parallel drawing stopped - the rest one by one:", str(e)[:160])
+        for j in order:
+            if j[3] not in res:
+                i, ok, err = _tv_one(j)
+                res[i] = (ok, err)
+    back = []
+    for j in tv_jobs:
+        ok, err = res.get(j[3], (False, "not drawn"))
+        if not ok:
+            log(f"  cartoon scene {j[3] + 1} failed ({err}) - this scene is made the classic way")
+            STATE.setdefault("tvtoon_qc", {"scenes": [], "failed": []})["failed"].append({"part": j[3] + 1, "error": err})
+            if os.path.exists(j[2]):
+                os.remove(j[2])
+            back.append(j[4])
+    return back
+
+
+def make_empty_set(prompt, path, seed):
+    """a set painting for the vector cartoon: the prompt alone (no cast sheet, no reference picture - those painted
+    the story's people into the set), 16:9 wide, the free models in turn; False when no picture could be made"""
+    global CF_QUOTA_OUT
+    if MOCK:
+        return mock_image(path, seed)
+    for k, (model, w_, h_) in enumerate(((CF_MODEL, 1344, 768), (CF_BACKUP, PIC_W, PIC_H))):
+        try:
+            save_picture(cf_request(model, prompt, None, w=w_, h=h_, seed=seed + 31 * k), path)
+            return True
+        except TypeError:
+            try:
+                save_picture(cf_request(model, prompt, None, seed=seed + 31 * k), path)
+                return True
+            except Exception as e:
+                log(f"  set picture ({model.split('/')[-1]}) failed: {str(e)[:160]}")
+        except Exception as e:
+            if any(x in str(e).lower() for x in ("allocation", "4006", "quota", "neurons")) and not extras.agnes_ok():
+                CF_QUOTA_OUT = True
+                return False
+            log(f"  set picture ({model.split('/')[-1]}) failed: {str(e)[:160]}")
+    return False
+
+
 PIC_RECHECK = {"n": 0}
 
 
@@ -8776,9 +8852,15 @@ def build_video(scene_parts, lang, out):
                 j_ok = [j for j, ln in enumerate(sp["lines"]) if str(ln.get("text", "")).strip()]
                 lw_ = [os.path.join(WORK, f"v_{i:02d}_{j:02d}.wav") for j in j_ok]
                 spec_ = tvbot.part_spec(tvbot._STATE["ep"], sp["tvtoon"], spoken, subs, lw_, duration(a), W, H, FPS)
-                tvbot.render_part(spec_, a, c, W, H, FPS, SR, WORK, log)
-                tv_done = os.path.exists(c) and os.path.getsize(c) >= 1000
-                log(f"  cartoon scene {i + 1}: {spec_['location']}, {len(spec_['cast'])} people")
+                if env("TVTOON_PARALLEL") != "0":
+                    # (14 Dec 2026: the 2 PM horror cartoon was still drawing after 4 hours - one part after the
+                    # other on one core) the parts are drawn together after this loop, one per core
+                    TV_JOBS.append((spec_, a, c, i, (segments, a, c, i, sp.get("mood", "creepy"), talk, comp_)))
+                    tv_done = True
+                else:
+                    tvbot.render_part(spec_, a, c, W, H, FPS, SR, WORK, log)
+                    tv_done = os.path.exists(c) and os.path.getsize(c) >= 1000
+                    log(f"  cartoon scene {i + 1}: {spec_['location']}, {len(spec_['cast'])} people")
                 qc_ = STATE.setdefault("tvtoon_qc", {"scenes": [], "failed": []})
                 qc_["scenes"].append({"part": i + 1, "location": spec_["location"], "people": [c_["id"] for c_ in spec_["cast"]],
                                       "story_actions": sum(1 for b_ in spec_["beats"] if b_.get("from_story")),
@@ -8793,6 +8875,9 @@ def build_video(scene_parts, lang, out):
         segs += [(t + s, du, nar, tx) for s, du, nar, tx in subs]
         clips.append(c)
         t += duration(a)
+    if TV_JOBS:
+        jobs += render_tv_parallel(TV_JOBS)          # a part that failed is made the classic way
+        TV_JOBS.clear()
     if any(len(jb) >= 7 and isinstance(jb[6], dict) and jb[6].get("cartoon25d") for jb in jobs):
         try:
             cutout_session()
@@ -16793,19 +16878,23 @@ def main():
                         bg_style = _PBh.HORROR_STYLE
                     _ps_props = ", ".join((s.get("production_spec") or {}).get("props") or [])
                     _props_txt = f" Key objects and details present: {_ps_props}." if _ps_props else ""
+                    # (14 Dec 2026: the owner's storyboard showed the story's PEOPLE painted into the sets behind our
+                    # vector cast - make_image() adds the cast sheet + its reference picture. The set is now painted
+                    # on its own: the place only, no action words, no cast, a wide eye-level view with open floor)
                     bg_prompt = (
-                        f"Empty background environment illustration only, NO people, NO characters, NO faces, NO figures. "
-                        f"{s.get('place', '')}. {story.get('setting', '')}.{_props_txt} {s.get('action', '')[:160]}. Style: {bg_style}."
-                    )
-                    if make_image(cast, bg_prompt, s.get("place", ""), [], bg_25, seed + 700 + i):
+                        f"An EMPTY place with nobody in it, no figure, no silhouette, no hands, no body parts. "
+                        f"{s.get('place', '')}. {story.get('setting', '')}.{_props_txt} Wide shot at eye level, the "
+                        f"whole room or place seen from a distance, a clear open floor in the lower middle of the "
+                        f"picture. Style: {bg_style}."
+                    )[:1900]
+                    if make_empty_set(bg_prompt, bg_25, seed + 700 + i):
                         # (14 Dec 2026) a painted face / dark figure in the set stood behind our characters:
                         # painted once more, empty (PAINT_PEOPLE_CHECK=0 = no check)
                         try:
                             from PIL import Image as _Im
                             if env("PAINT_PEOPLE_CHECK") != "0" and _PBh.people(_Im.open(bg_25)):
                                 log(f"    set {i + 1} has a painted person in it - painting it again, empty")
-                                make_image(cast, _PBh.NO_PEOPLE + bg_prompt, s.get("place", ""), [], bg_25,
-                                           seed + 750 + i)
+                                make_empty_set((_PBh.NO_PEOPLE + bg_prompt)[:2000], bg_25, seed + 750 + i)
                         except Exception:
                             pass
                         sc_tv.setdefault("world", {})["_bg_image"] = bg_25

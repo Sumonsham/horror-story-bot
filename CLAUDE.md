@@ -501,4 +501,10 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   draws the gamchha (head / waist / neck) and the checked lungi, a looser side dhoti; the scared gesture = one fist at
   the chest, the other hand drawn in (the two open hands held out looked odd in close shots); front dhoti closer to
   the legs (it read as a balloon skirt).
+  Horror vector fixes (owner, 14 Dec 2026 14:22, the 2 PM storyboard: "Horror bot e ei video ta toh hoi ni"): the
+  2 PM run was still drawing after 4 hours (tvtoon parts one after the other on one core) and its sets had the
+  story's PEOPLE painted in (make_image() adds the cast sheet + reference picture). Now: `make_empty_set` paints each
+  set from the place alone (no cast, no action words, wide eye-level view with open floor, 1344x768); the tvtoon parts
+  are drawn after the voices loop side by side (`render_tv_parallel`, a process per core, max 4, longest first;
+  a failed part = the classic way; TVTOON_PARALLEL=0 = one by one, TVTOON_WORKERS=n).
 
