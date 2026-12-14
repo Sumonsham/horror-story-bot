@@ -1,6 +1,19 @@
 name: V9 Private 2D Cartoon Preview
 
 on:
+  push:
+    branches:
+      - "feature/pro-2d-horror-cartoon-v9"
+    paths:
+      - ".github/workflows/v9-private-cartoon-preview.yml"
+      - "animation_test.py"
+      - "cartoon_rig.py"
+      - "animation_renderer.py"
+      - "scene_planner.py"
+      - "environment_animation.py"
+      - "cinematic_camera.py"
+      - "animation_quality_check.py"
+      - "lip_sync.py"
   workflow_dispatch:
     inputs:
       target_branch:
@@ -59,8 +72,10 @@ jobs:
           OMP_NUM_THREADS: "2"
           OPENBLAS_NUM_THREADS: "2"
         run: |
-          IFS=x read -r W H <<< "${{ inputs.resolution }}"
-          python animation_test.py "$W" "$H" "${{ inputs.fps }}"
+          RESOLUTION="${{ inputs.resolution || '1280x720' }}"
+          FPS="${{ inputs.fps || '24' }}"
+          IFS=x read -r W H <<< "$RESOLUTION"
+          python animation_test.py "$W" "$H" "$FPS"
       - name: Upload private preview and QA report
         if: always()
         uses: actions/upload-artifact@v4
