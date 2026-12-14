@@ -27,6 +27,14 @@ import numpy as np
 
 # (owner, 14 Dec 2026: "parle background hatey aka banan") a HAND-PAINTED look: visible brush strokes and paper,
 # like a traditional animated film's painted background (TVTOON_HANDPAINT=0 = the earlier picture-book style)
+_FLAT_TV = __import__("os").environ.get("TVTOON_FLAT_TV", "1") != "0"
+FLAT_KIDS = ("2D vector cartoon background for an Indian Bengali TV animation series, clean flat colour shapes with "
+             "soft simple gradients, simple shading, crisp clean edges, uncluttered, clear readable shapes, colourful "
+             "but natural, open flat ground in the middle, family friendly, no text, no letters, no watermark")
+FLAT_HORROR = ("2D vector cartoon background for a Bengali horror TV animation series, clean flat colour shapes with "
+               "soft gradients, deep moonlit blue night palette, dark silhouetted trees, one warm lamp light where the "
+               "place has a lamp, simple shading, crisp edges, uncluttered, eerie but readable, open flat ground in the "
+               "middle, no text, no letters, no watermark")
 KIDS_STYLE = (("hand-painted animation background art, traditional gouache and watercolour on paper with visible soft "
                "brush strokes and paper grain, painted by a background artist for a modern 2D animated feature film, "
                "Indian Bengali setting, VIVID SATURATED colours (deep greens, bright blue sky, warm earth, colourful "
@@ -42,6 +50,8 @@ HORROR_STYLE = (("hand-painted Bengali horror cartoon background art, gouache on
                 if __import__("os").environ.get("TVTOON_HANDPAINT", "1") != "0" else
                 ("2.5D dark Bengali horror cartoon background illustration, crisp ink outlines, painted depth, cold "
                  "blue shadows with warm lamp light, eerie but not gory, no text, no letters, no watermark"))
+if _FLAT_TV:                       # (owner's SSOFTOONS-style reference: flat vector TV backgrounds, not gouache)
+    KIDS_STYLE, HORROR_STYLE = FLAT_KIDS, FLAT_HORROR
 
 _DAY = [(8, "early morning, soft golden light"), (12, "bright morning sunlight"), (15, "sunny midday"),
         (17.5, "warm late afternoon light"), (19, "orange sunset sky"), (20.5, "blue evening dusk with lit lamps"),

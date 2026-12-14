@@ -846,6 +846,9 @@ class Scene:
         # big in the picture - head near the top, the frame's bottom at the hips; TVTOON_REF_STYLE=0 = knees up)
         z = (self.H / (h * 0.62) if ref_ else self.H / (h * 0.90)) if not portrait else self.W / 620.0
         mcy = gy - h * (0.75 if ref_ else 0.65)
+        if ref_ and os.getenv("TVTOON_FLAT_TV", "1") != "0" and not self.puppets[who].spec.get("animal"):
+            # (the SSOFTOONS-style reference: the talking person CHEST-UP - the head about a third of the picture)
+            z, mcy = self.H / (h * 0.50), gy - h * 0.80
         vw = self.W / z
         ff_ = os.getenv("TVTOON_FRAME_FIX", "1") != "0" and not portrait
         cx_ = sx + look * vw * (0.08 if ref_ else 0.12) + self._edge_shift(shot, look * vw * (0.08 if ref_ else 0.12), vw, who, t,

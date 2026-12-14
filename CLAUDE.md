@@ -557,4 +557,11 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   against ~6 heads, TVTOON_REF_BODY=0; legs >= 0.47, no sack belly unless described fat, TVTOON_REAL_BODY=0).
   Honest state: closer to the reference but not the same - the reference's characters are an artist's hand-drawn
   rigs; ours are drawn by code (arms still read as tubes at the shoulder).
+  FLAT TV LOOK (owner, 14 Dec 2026 23:15, a SSOFTOONS-style Bengali horror cartoon: "Ei rokom kore din"):
+  `tvtoon/__init__.py` sets TVTOON_SHADE3D=0 + TVTOON_LIGHT_WRAP=0 by default (flat colours, one cel shadow, crisp
+  dark lines; TVTOON_FLAT_TV=0 = the shaded 3D look); the talking single shot is CHEST-UP (medium = H/(0.50 h), the
+  head about a third of the picture); an arm whose hand is out at the side is drawn BEHIND the body so the clothes
+  cover its top (no tube stuck on at the shoulder, TVTOON_ARM_BEHIND=0 off); necks wider (NECK_W 0.225/0.205); set
+  prompts = flat 2D vector TV backgrounds (paintbg.FLAT_KIDS / FLAT_HORROR: clean flat shapes, soft gradients,
+  moonlit blue night for horror) instead of gouache.
 

@@ -125,6 +125,8 @@ SHAPE_V2 = os.getenv("TVTOON_SHAPE_V2", "1") != "0"
 MUSCLE = 0.14 if SHAPE_V2 else 0.0
 POLISH = os.getenv("TVTOON_POLISH", "1") != "0"
 NECK_W = (0.175, 0.16) if STYLE_V3 else (0.15, 0.14)
+if os.getenv("TVTOON_REF_STYLE", "1") != "0":
+    NECK_W = (0.225, 0.205)      # (the reference cartoons: a real neck, not a thin tube under the head)
 SCENE_LIGHT = None          # (r, g, b, strength) of the key light - the scene sets it for its hour
 
 
@@ -1800,7 +1802,7 @@ class Puppet:
         self.arms = {s: arm_parts(spec, self.P, s) for s in ("a", "b")}
         self.legs = {s: leg_parts(spec, self.P, s) for s in ("a", "b")}
 
-    def groups(self, st):
+    def groups(self, st, behind=()):
         turn = st.get("turn", 0.0)
         near = "a" if turn > 0.2 else "b" if turn < -0.2 else None
         far = None if near is None else ("b" if near == "a" else "a")
@@ -1812,9 +1814,12 @@ class Puppet:
             g += [("leg_" + far, self.legs[far]), ("leg_" + near, self.legs[near])]
         else:
             g += [("leg_a", self.legs["a"]), ("leg_b", self.legs["b"])]
+        for s in behind:                            # (an arm hanging at the side grows out from under the clothes)
+            if s not in over and ("arm_" + s) not in [n for n, _ in g]:
+                g.append(("arm_" + s, self.arms[s]))
         g.append(("body", [self.neck] + self.body))
         for s in (["a", "b"] if not far else [near] + ([far] if far in front_arms else [])):
-            if s not in over:
+            if s not in over and s not in behind:
                 g.append(("arm_" + s, self.arms[s]))
         g.append(("head", [self.head]))
         g.append(("hair_front", self.hair_front))
@@ -1835,7 +1840,22 @@ class Puppet:
         lw = P["lw"]
         m0 = ctx.get_matrix()                           # the camera
         torso_ = next((p for p in self.body if p.bone == "spine"), None)
-        for name, parts in self.groups(st):
+        behind = set()
+        if _ref(self.spec) and os.getenv("TVTOON_ARM_BEHIND", "1") != "0":
+            # (owner's reference, 14 Dec 2026: the arms looked like tubes stuck on at the shoulder) an arm whose hand
+            # is out at the side of the body is drawn BEHIND the body: the vest's armhole / the sleeve's seam covers
+            # its top, as on a real person; an arm reaching across the chest stays in front
+            try:
+                sx_ = W["spine"].transform_point(0, 0)[0]
+                for s_ in ("a", "b"):
+                    hx_ = W["hand_" + s_].transform_point(0, 0)[0]
+                    ux_ = W["uarm_" + s_].transform_point(0, P["uarm"])[0]
+                    lim_ = P["shoulder"] * scale * 0.70
+                    if abs(hx_ - sx_) > lim_ and abs(ux_ - sx_) > lim_ * 0.8:
+                        behind.add(s_)
+            except Exception:
+                behind = set()
+        for name, parts in self.groups(st, behind):
             if only and name not in only:
                 continue
             for p in parts:                         # pass 1: the outline of the whole group
