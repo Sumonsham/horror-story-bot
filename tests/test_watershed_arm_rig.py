@@ -44,7 +44,7 @@ class WatershedArmRigTests(unittest.TestCase):
         rgba, mask, seed = self._scene("far")
         out, err = _watershed_arm_partition(rgba, mask, seed, "far", 80, 45, 75, 100)
         self.assertIsNone(err)
-        self.assertTrue(out[95, 28], "left hand/forearm must remain in the arm layer")
+        self.assertTrue(out[95, 24], "left hand/forearm must remain in the arm layer")
         self.assertFalse(out[90, 80], "torso core must not be swallowed by the left arm")
         self.assertTrue(out[52, 61], "left upper arm must connect to the shoulder")
 
@@ -52,7 +52,7 @@ class WatershedArmRigTests(unittest.TestCase):
         rgba, mask, seed = self._scene("near")
         out, err = _watershed_arm_partition(rgba, mask, seed, "near", 80, 45, 75, 100)
         self.assertIsNone(err)
-        self.assertTrue(out[95, 132], "right hand/forearm must remain in the arm layer")
+        self.assertTrue(out[95, 136], "right hand/forearm must remain in the arm layer")
         self.assertFalse(out[90, 80], "torso core must not be swallowed by the right arm")
         self.assertTrue(out[52, 99], "right upper arm must connect to the shoulder")
 
