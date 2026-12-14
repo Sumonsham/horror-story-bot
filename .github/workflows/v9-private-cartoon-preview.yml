@@ -7,7 +7,7 @@ on:
         description: "Story file in studio/ (default: acceptance story)"
         type: string
         required: true
-        default: "studio/acceptance_story.txt"
+        default: "studio/reference_20s_story.txt"
       voice:
         description: "none = no TTS/API cost; test = Chirp (requires Google TTS key)"
         type: choice
@@ -35,6 +35,11 @@ jobs:
     env:
       ZERO_COST_MODE: "1"
       TVTOON_AMBIENT: "1"
+      TVTOON_FRESH_CAST: "1"
+      TVTOON_REAL_FACE: "1"
+      TVTOON_REF_STYLE: "1"
+      TVTOON_STYLE_V4: "1"
+      TVTOON_REAL_PROP: "1"
     steps:
       - name: Checkout V9 cartoon engine only
         uses: actions/checkout@v4
@@ -75,10 +80,33 @@ jobs:
         run: |
           V=none
           [ "${{ inputs.voice }}" = "test" ] && V=chirp
-          python -m tvtoon.studio "${{ steps.story.outputs.file }}" "output/v9_${{ steps.story.outputs.name }}" --voice "$V"
+          python -m tvtoon.studio "${{ steps.story.outputs.file }}" "output/v9_${{ steps.story.outputs.name }}" --voice "$V" --max-scenes 1
           if [ "${{ inputs.portrait }}" = "true" ]; then
             python -m tvtoon.studio "${{ steps.story.outputs.file }}" "output/v9_${{ steps.story.outputs.name }}_9x16" --voice "$V" --portrait
           fi
+
+      - name: Enforce fresh story-specific cast and make 20-second test clip
+        run: |
+          python - <<'PY'
+          import json, pathlib, subprocess
+          root = pathlib.Path('output/v9_reference_20s')
+          casting = json.loads((root / 'casting.json').read_text(encoding='utf-8'))
+          registry = casting.get('registry', {})
+          created = casting.get('created', [])
+          reused = [name for name, item in registry.items() if item.get('library', True)]
+          if len(created) < 3 or reused:
+              raise SystemExit(f'Fresh cast requirement failed: created={created}, reused={reused}')
+          src = root / 'final_episode.mp4'
+          if not src.exists():
+              raise SystemExit('final_episode.mp4 was not produced')
+          dst = root / 'reference_test_20s.mp4'
+          subprocess.run(['ffmpeg', '-y', '-i', str(src), '-t', '20', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-c:a', 'aac', '-movflags', '+faststart', str(dst)], check=True)
+          probe = subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'default=noprint_wrappers=1:nokey=1', str(dst)], text=True).strip()
+          duration = float(probe)
+          if not 18.0 <= duration <= 20.1:
+              raise SystemExit(f'20-second preview duration out of range: {duration:.2f}s')
+          print(f'Fresh characters: {created}; preview duration: {duration:.2f}s')
+          PY
 
       - name: Upload episode, character sheets and QA
         if: always()
