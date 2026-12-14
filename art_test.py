@@ -29,12 +29,12 @@ import story_test as ST  # noqa: E402
 OUT = os.path.join(HERE, "work", "art_test")
 ROOT = os.path.join(HERE, "assets", "cartoon_parts")
 SCENES = [
-    {"id": "P1", "place": "গ্রামের উঠোন, সন্ধ্যা", "cast": ["hari", "saraswati"],
-     "lines": [("s_1111_093554_4", 0, "hari", "saraswati"), ("s_1111_093554_4", 4, "hari", "saraswati")]},
-    {"id": "T1", "place": "তারানাথের কুটির, রাত", "cast": ["taranath", "kishori"],
-     "lines": [("s_1111_093554_4", 0, "taranath", "kishori"), ("s_1111_093554_4", 4, "taranath", "kishori")]},
-    {"id": "T2", "place": "তারানাথের কুটির, অমাবস্যার রাত", "cast": ["taranath", "madhusundari"], "present": ["taranath"],
-     "lines": [("s_1111_093344_0", 5, "narrator", None)]},
+    {"id": "N1", "place": "নির্জন বাংলার রেলস্টেশন, গভীর রাত", "cast": ["arindam_new", "madhabi_new"],
+     "lines": [("s_1111_093554_4", 0, "arindam_new", "madhabi_new"),
+               ("s_1112_032409_14", 0, "madhabi_new", "arindam_new")]},
+    {"id": "N2", "place": "শালবনের অন্ধকার রাস্তা, রাত", "cast": ["arindam_new", "chhaya_new"],
+     "lines": [("s_1111_093631_6", 0, "arindam_new", "chhaya_new"),
+               ("s_1111_093344_0", 5, "narrator", None)]},
 ]
 
 
@@ -72,13 +72,13 @@ def sheet(reg, keys, path):
     return path
 
 
-PLAN_CAST = [   # the test plan's characters (in this order; a paused run continues with the next one next time)
-    {"id": "hari", "name": "Hari", "name_local": "হরি", "gender": "male", "age": "adult", "kind": "human",
-     "look": "an ordinary Bengali man of about forty, short black hair, thick moustache, a light blue full-sleeve shirt and grey trousers, black sandals"},
-    {"id": "saraswati", "name": "Saraswati", "name_local": "সরস্বতী", "gender": "female", "age": "adult", "kind": "human",
-     "look": "a Bengali village woman of about thirty-five, black hair in a bun, a red bindi, a red cotton saree with a broad gold border worn in the Bengali style with the pallu over the left shoulder, a red blouse, gold bangles, bare feet"},
-    {"id": "petni", "name": "Petni", "name_local": "পেত্নী", "gender": "female", "age": "young", "kind": "ghost",
-     "look": "a female ghost (petni), very long open black hair falling to her waist, pale bluish skin, glowing white eyes, a torn old white saree, no feet visible"},
+PLAN_CAST = [   # fresh reference-style cast; intentionally unrelated to the legacy Hari/Victor character
+    {"id": "arindam_new", "name": "Arindam", "name_local": "অরিন্দম", "gender": "male", "age": "adult", "kind": "human",
+     "look": "a lean 29-year-old Bengali railway clerk, angular long face, wavy side-swept black hair, clean-shaven with NO moustache or beard, deep olive-green collared shirt with rolled sleeves, charcoal trousers, brown leather satchel across his chest, dark sandals"},
+    {"id": "madhabi_new", "name": "Madhabi", "name_local": "মাধবী", "gender": "female", "age": "adult", "kind": "human",
+     "look": "a 27-year-old Bengali woman with a heart-shaped face, long black braid over one shoulder, small red bindi, mustard-yellow saree with a narrow maroon border, maroon blouse, simple silver earrings and bangles, brown sandals"},
+    {"id": "chhaya_new", "name": "Chhaya", "name_local": "ছায়া", "gender": "female", "age": "old", "kind": "ghost",
+     "look": "an elderly Bengali female ghost with a narrow wrinkled face, loose silver-grey hair, pale ash-blue skin, deep-set eyes, faded indigo widow's saree, no jewellery, bare floating feet, eerie but non-gory"},
 ]
 def poses_sheet(reg, people, path):
     """the 7-pose assembled check of every character (the newest one; a failed one is shown with its reasons)"""
@@ -110,7 +110,7 @@ def run(image_fn, llm=None, log=print, budget=60, W=1280, H=720, fps=24):
     cast = ST.designed_cast(llm, log)
     import character_designer as CD_
     plan_people = [dict(c, design=CD_.design(c)[0]) for c in PLAN_CAST]
-    want = plan_people + [c for c in cast if c["id"] in ("taranath", "madhusundari", "kishori")]
+    want = plan_people  # never import the legacy show cast into this visual acceptance test
     recs = [{"name": c["name"], "look": c["look"], "design": c["design"]} for c in want]
     try:
         gen = CA.ensure_cast(recs, reg, image_fn, log=log, budget=budget, places=[("house_interior", {})])
@@ -125,7 +125,7 @@ def run(image_fn, llm=None, log=print, budget=60, W=1280, H=720, fps=24):
     ps = poses_sheet(reg, want, os.path.join(OUT, "art_poses.jpg"))
     ST.OUT = OUT
     scenes = []
-    everyone = cast + plan_people
+    everyone = plan_people  # the preview is deliberately isolated from all legacy character libraries
     ready = {c["id"] for c in everyone if CA.status_of(reg, {"name": c["name"], "look": c["look"]}) == "ready"}
     for sd in SCENES:
         missing = [cid for cid in sd["cast"] if cid not in ready]
