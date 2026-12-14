@@ -1,0 +1,90 @@
+name: V9 Reference Art Test (No Publishing)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: v9-reference-art-test
+  cancel-in-progress: false
+
+jobs:
+  reference-art-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      MODE: art_test
+      DRY_RUN: "1"
+      ANIM_MODE: cartoon25d
+      HORROR_VECTOR_LEGACY: "0"
+      ART_MODE: cutout
+      ART_MAX_IMAGES: "8"
+      CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+      CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+      CF_ACCOUNT_ID_2: ${{ secrets.CF_ACCOUNT_ID_2 }}
+      CF_API_TOKEN_2: ${{ secrets.CF_API_TOKEN_2 }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      OMP_NUM_THREADS: "2"
+      OPENBLAS_NUM_THREADS: "2"
+
+    steps:
+      - name: Checkout V9 feature branch
+        uses: actions/checkout@v4
+        with:
+          ref: feature/pro-2d-horror-cartoon-v9
+
+      - name: Verify required image credentials without printing secrets
+        shell: bash
+        run: |
+          if [ -z "$CF_ACCOUNT_ID" ] || [ -z "$CF_API_TOKEN" ]; then
+            echo "::error::CF_ACCOUNT_ID and CF_API_TOKEN must be configured in repository Actions secrets."
+            exit 1
+          fi
+          echo "Primary Cloudflare credentials are present."
+          if [ -n "$CF_ACCOUNT_ID_2" ] && [ -n "$CF_API_TOKEN_2" ]; then
+            echo "Backup Cloudflare credentials are present."
+          else
+            echo "Backup Cloudflare account is not configured; the test will use the primary account only."
+          fi
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install FFmpeg and Bengali text support
+        timeout-minutes: 10
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg fonts-noto-core libraqm0 libfribidi0
+
+      - name: Install the same runtime packages as the production renderer
+        timeout-minutes: 15
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install ephem fonttools requests pillow edge-tts gTTS numpy scipy opencv-python-headless "rembg[cpu]" espeakng-loader
+          sudo apt-get install -y libcairo2-dev pkg-config
+          python -m pip install pycairo
+
+      - name: Compile all reference-art modules
+        run: |
+          python -m py_compile main.py art_test.py art_director.py asset_plan.py cutout_assets.py puppet_builder.py assembly_qa.py story_test.py animation_renderer.py
+
+      - name: Run isolated reference-style art test (posting is disabled)
+        timeout-minutes: 75
+        run: |
+          python main.py
+
+      - name: Upload artwork, pose checks, video and diagnostic report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v9-reference-art-test-${{ github.run_number }}
+          path: |
+            work/art_test/
+            assets/cartoon_parts/_art_test/
+            assets/cartoon_parts/index.json
+          if-no-files-found: warn
+          retention-days: 7
