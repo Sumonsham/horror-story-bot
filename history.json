@@ -5338,7 +5338,7 @@
    "yt_views": 3,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-11T04:34+00:00"
+   "checked": "2026-12-14T04:37+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -6575,13 +6575,13 @@
   "stats": {
    "likes": 3,
    "comments": 2,
-   "views": 52,
+   "views": 53,
    "length_s": 1023,
-   "yt_views": 48,
-   "yt_avg_s": 64,
-   "yt_avg_pct": 6.3,
-   "yt_drop_at": 6,
-   "checked": "2026-12-11T04:34+00:00"
+   "yt_views": 53,
+   "yt_avg_s": 60,
+   "yt_avg_pct": 5.9,
+   "yt_drop_at": 4,
+   "checked": "2026-12-14T04:37+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -6605,7 +6605,7 @@
    "yt_views": 3,
    "yt_avg_s": 16,
    "yt_avg_pct": 36.1,
-   "checked": "2026-12-11T04:34+00:00"
+   "checked": "2026-12-14T04:37+00:00"
   }
  },
  {
@@ -7648,7 +7648,7 @@
    "yt_views": 1,
    "yt_avg_s": 303,
    "yt_avg_pct": 25.5,
-   "checked": "2026-12-11T04:34+00:00"
+   "checked": "2026-12-14T04:37+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -8537,7 +8537,7 @@
    "yt_views": 1,
    "yt_avg_s": 172,
    "yt_avg_pct": 19.7,
-   "checked": "2026-12-11T04:34+00:00"
+   "checked": "2026-12-14T04:37+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -8674,13 +8674,13 @@
   "stats": {
    "likes": 1,
    "comments": 2,
-   "views": 25,
+   "views": 31,
    "length_s": 1086,
    "yt_views": 25,
    "yt_avg_s": 120,
    "yt_avg_pct": 11.1,
    "yt_drop_at": 5,
-   "checked": "2026-12-11T04:34+00:00"
+   "checked": "2026-12-14T04:37+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -9472,12 +9472,12 @@
   "stats": {
    "likes": 2,
    "comments": 2,
-   "views": 1,
+   "views": 2,
    "length_s": 1390,
-   "yt_views": 1,
+   "yt_views": 2,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-11T04:34+00:00"
+   "checked": "2026-12-14T04:37+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -9501,7 +9501,7 @@
    "yt_views": 38,
    "yt_avg_s": 23,
    "yt_avg_pct": 50.7,
-   "checked": "2026-12-11T04:34+00:00"
+   "checked": "2026-12-14T04:37+00:00"
   }
  },
  {
@@ -9624,7 +9624,7 @@
    "yt_views": 1,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-11T04:34+00:00"
+   "checked": "2026-12-14T04:37+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -10561,7 +10561,7 @@
    "yt_views": 1,
    "yt_avg_s": 83,
    "yt_avg_pct": 4.4,
-   "checked": "2026-12-11T04:34+00:00"
+   "checked": "2026-12-14T04:37+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -11576,12 +11576,12 @@
   "stats": {
    "likes": 1,
    "comments": 2,
-   "views": 1,
+   "views": 2,
    "length_s": 1920,
-   "yt_views": 0,
-   "yt_avg_s": 0,
-   "yt_avg_pct": 0,
-   "checked": "2026-12-11T04:34+00:00"
+   "yt_views": 2,
+   "yt_avg_s": 82,
+   "yt_avg_pct": 4.3,
+   "checked": "2026-12-14T04:37+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -12407,6 +12407,12 @@
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
    "checked": "2026-12-13T10:34+00:00"
+  },
+  "title_test": {
+   "result": "swapped",
+   "views_before": 0,
+   "at": "2026-12-14T04:38+00:00",
+   "thumb": true
   }
  },
  {
@@ -12573,7 +12579,17 @@
   "hook_style": "voice",
   "diary": "লোকবিশ্বাস অনুযায়ী, পোড়ো বাড়ি বা ধ্বংসপ্রাপ্ত নদীর ধারের মেলাপ্রাঙ্গণে নাকি অতৃপ্ত আত্মারা তাদের শেষ মুহূর্তের ব্যস্ততা বা পুরোনো অভ্যেসগুলোর পুনরাবৃত্তি করে।",
   "district": "hooghly",
-  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-13-14.mp4"
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-13-14.mp4",
+  "stats": {
+   "likes": 0,
+   "comments": 2,
+   "views": 2,
+   "length_s": 2508,
+   "yt_views": 0,
+   "yt_avg_s": 0,
+   "yt_avg_pct": 0,
+   "checked": "2026-12-14T04:37+00:00"
+  }
  },
  {
   "date": "2026-12-13T14:31+00:00",
@@ -12741,5 +12757,163 @@
   "hook_style": "voice",
   "diary": "লোকবিশ্বাস অনুযায়ী, তান্ত্রিক সাধনায় সিদ্ধ কোনো বস্তু বা পশুপাখির অঙ্গ লোভীর হাতে এলে তা মানুষের জীবনে চরম বিপর্যয় ডেকে আনতে পারে। বহু পুরানো কাল থেকেই অলৌকিক শক্তির অধিকারী এমন বস্তু নিয়ে নানা সাবধানবাণী প্রচলিত আছে।",
   "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-13-20.mp4"
+ },
+ {
+  "date": "2026-12-14T08:59+00:00",
+  "lang": "bn",
+  "slot": "2026-12-14@14",
+  "pending_comments": [
+   {
+    "id": "4829532653945612",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=29207541102253278"
+   },
+   {
+    "id": "1031693183327345",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=29207541102253278",
+    "after": 1797310979.855177
+   }
+  ],
+  "source": null,
+  "idea_used": null,
+  "trend_used": "A mason working on the renovation of a locked, sealed heritage zamindar house in rural Bengal uncovers a bricked-up room that starts breathing.",
+  "len_arm": null,
+  "listener_score": 6.0,
+  "fresh": {
+   "opening": "a wedding / puja day preparation",
+   "telling": "an elderly relative telling the family on a stormy night",
+   "ghost": "a ghost who only wants to be remembered",
+   "twist": "the curse was a promise never kept",
+   "setting": "a rajbari of a fallen zamindar family",
+   "fear": "slow dread - nothing seen until late",
+   "shape": "mind",
+   "details": [
+    "a heavy iron chandelier counterweight wrapped in a frayed piece of hand-stitched velvet th",
+    "the persistent, metallic 'ping' of a loose decorative brass nail expanding and contracting",
+    "the thick, cloying smell of crushed tuberose petals rotting inside a water-logged porcelai",
+    "the local belief that hanging an unwashed, inverted ancestral silk dhoti on the eastern ar",
+    "the everyday habit of keeping a small, hollowed-out conch shell filled with dry jasmine se"
+   ]
+  },
+  "style_pick": {
+   "sample": "style_sample_3.mp3",
+   "why": "horror, night, room, train",
+   "also": null
+  },
+  "discovery_id": "202612140100-x",
+  "story_class": "fiction",
+  "true_sources": null,
+  "crossover": null,
+  "opening": "place",
+  "category": "shohor",
+  "question_post": null,
+  "title_b": "পোড়ো মহলের খাঁচায় বন্দি কার অতৃপ্ত আত্মা? 👻",
+  "theme": "A mason working on the renovation of a locked, sealed heritage zamindar house in rural Bengal uncovers a bricked-up room that starts breathing.",
+  "format": "an elderly relative telling the family on a stormy night",
+  "part": 0,
+  "continues": false,
+  "series_id": null,
+  "title": "নিশ্বাস নেওয়া দেওয়াল ও হরনাথের কঙ্কাল 🧱",
+  "festival": null,
+  "summary": "দেববর্মনদের শতবর্ষের পোড়ো রাজবাড়ির বন্ধ খিলান ভাঙতে গিয়ে রাজমিস্ত্রিরা এক হাড়হিম করা আতঙ্কের মুখোমুখি হয়। ফাটল ধরা ইটের খাঁজ থেকে বেরিয়ে আসতে থাকে জ্যান্ত মানুষের বুকভরে নিশ্বাস নেওয়ার শব্দ! কে আটকা পড়ে ছিল ওই অভিশপ্ত পাথরের কবরে?",
+  "sequel_of": null,
+  "best_comment_id": null,
+  "special": "",
+  "viewer_story_id": null,
+  "classic_id": null,
+  "episode_summary": null,
+  "karna_origin": null,
+  "hidden": 0,
+  "mystery_answer": 0,
+  "facebook": "29207541102253278",
+  "youtube": "w2zZJubF05Q",
+  "fb_reel": "4829532653945612",
+  "fb_story": "2539361593222302",
+  "fb_reel2": "1031693183327345",
+  "yt_short": "_FZjR1RSLm8",
+  "thumb_src": "bot",
+  "timeline": {
+   "len": 1888,
+   "parts": [
+    [
+     0,
+     "⚡ ঝলক"
+    ],
+    [
+     8,
+     "শুরু"
+    ],
+    [
+     39,
+     "রহস্যময় রেকর্ডিং"
+    ],
+    [
+     153,
+     "পোড়ো মহলের আঙিনা"
+    ],
+    [
+     225,
+     "অশৌচের ধুতি ও নীল খুরি"
+    ],
+    [
+     302,
+     "প্রথম আঘাত"
+    ],
+    [
+     400,
+     "খোদাই করা নাম"
+    ],
+    [
+     513,
+     "জীবন্ত ঘাম"
+    ],
+    [
+     614,
+     "দেওয়ালের ডাক"
+    ],
+    [
+     721,
+     "অদৃশ্য হাত ও পতন"
+    ],
+    [
+     843,
+     "অন্ধকারের আক্রোশ"
+    ],
+    [
+     953,
+     "রুদ্ধ কপাট"
+    ],
+    [
+     1029,
+     "কঙ্কালের আর্তনাদ"
+    ],
+    [
+     1118,
+     "অভিশপ্ত ইতিহাস"
+    ],
+    [
+     1205,
+     "তর্পণ ও প্রায়শ্চিত্ত"
+    ],
+    [
+     1321,
+     "মুক্তির নিশ্বাস"
+    ],
+    [
+     1432,
+     "ভোরের প্রায়শ্চিত্ত"
+    ],
+    [
+     1512,
+     "স্মৃতির আলপনা"
+    ],
+    [
+     1591,
+     "শেষ বার্তা"
+    ]
+   ]
+  },
+  "hook_style": "voice",
+  "diary": "লোকবিশ্বাস অনুযায়ী, বাংলার বহু পুরোনো জমিদারবাড়ি বা রাজবাড়ির বন্ধ ঘর কিংবা গোপন সুড়ঙ্গের ভেতরে মানুষ বা ধনসম্পদ আটকে রাখার মর্মান্তিক ইতিহাস জড়িয়ে থাকে। এই ধরনের লোকগাথায় বিশ্বাস করা হয় যে, অবহেলিত বা অভিশপ্ত ইটের গাঁথুনিতে অতৃপ্ত আত্মার দীর্ঘশ্বাস আজও লুকিয়ে থাকতে পারে।",
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-14-14.mp4"
  }
 ]
