@@ -26,6 +26,7 @@ def plan(story, category=""):
         _STATE["key"] = key
         ep = K.plan(story, category)                    # (the characters made at night come from the library)
         ep["look"] = os.environ.get("TVTOON_LOOK") or "kids"
+        ep["trend_anim"] = str((story.get("_trend") or {}).get("animation") or "")[:500]   # (trend_studio.py)
         _STATE["ep"] = ep
     return _STATE["ep"]
 

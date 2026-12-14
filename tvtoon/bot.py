@@ -121,7 +121,8 @@ def part_spec(ep, si, lines, subs, line_wavs, dur, W, H, fps):
         nm_ = {k_: (f"{v_} - acts like this: {beh_[k_]}" if beh_.get(k_) else v_) for k_, v_ in nm_.items()}
         ai = DA.ask([(str(ln.get("speaker", "")), str(ln.get("text", ""))) for ln in lines[:len(subs)]], nm_,
                     place=str((base.get("world") or {}).get("text") or base.get("place") or spec["location"])
-                    + (f" | staging: {(base.get('world') or {}).get('_blocking')}" if (base.get("world") or {}).get("_blocking") else ""),
+                    + (f" | staging: {(base.get('world') or {}).get('_blocking')}" if (base.get("world") or {}).get("_blocking") else "")
+                    + (f" | animate the way this week's most-watched cartoons do: {ep.get('trend_anim')}" if ep.get("trend_anim") else ""),
                     sky=sky,
                     cache_dir=os.environ.get("TVTOON_CACHE") or None)
     except Exception:

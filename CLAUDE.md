@@ -521,4 +521,21 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   'full' / 'two' shot of an animal no longer frames a bird as big as a person; the view stays inside the painted set
   (no dark band at the bottom); sky birds only in wider shots. On a painted set the drawn place's own foreground
   (bamboo poles, bushes) is no longer drawn in front of the people (TVTOON_PAINTED_FORE=1 = back).
+- Trend studio + best go-live time (owner, 14 Dec 2026: "Ebar theke amar moto noi. Youtube, facebook theke trending
+  story ... sei onusare video banaben"; "Kon time e better performance korbe sei onusare video post korte hobe"):
+  CARTOON `trend_studio.py` - each new episode (write run, per slot) is modelled on this week's most-watched Bengali
+  CARTOON on YouTube (extras.yt_trending + trends.json; live-action natok / songs / films left out; never the same video
+  twice, 3 slots = 3 videos): Gemini WATCHES it (first 6 min) -> blueprint (why watched, kind of story, structure,
+  character roles with look/clothes/manner, places, hook, humour, pacing, dialogue, HOW it is animated) -> the writer's
+  STRICT model + the animation notes to the tvtoon AI director (story['_trend'] -> ep['trend_anim']); originality
+  guard: Gemini compares with the video's own plot / names / lines - too close = written again once
+  (assets/trend_models.json, TREND_STUDIO=0 off; epics / series keep their subject and take only hook, pacing, humour,
+  animation). Facebook gives no API to see other pages' Reels and the bot never logs in - Facebook = our own numbers.
+  BOTH: `best_time.py` in extras.plan_publish - each slot goes live at -30 / 0 / +30 / +60 / +90 min, chosen by the
+  median plays of the page's own Reels that went live near that clock time (last 35 days, >= 3 Reels; else the
+  history's stats; one slot in three may try an unknown time to learn); history keeps 'pub_off';
+  assets/best_time.json; BEST_TIME=0 = the slot hour. Also (Meta Creator assistant advice): Reel captions max 400
+  letters / 5 hashtags (extras.reel_caption, FB_CAPTION_TIDY=0 off); cartoon story_variety C_ANGLE (gadget/science
+  magic, everyday Bengali home comedy, folk magic - one each a day, best moment in the first 3 seconds,
+  CARTOON_ANGLE=0 off); daily 'তুমি হলে কী করতে?' moral picture (MORAL_Q=0 off); making-of Short Wed + Sun.
 

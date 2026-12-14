@@ -4423,6 +4423,19 @@ def plan_publish(slot):
         day, hour = slot.split("@")
         y, m, d = (int(x) for x in day.split("-"))
         PUBLISH["at"] = dt.datetime(y, m, d, int(hour), 0, tzinfo=IST)
+        PUBLISH["off"] = 0
+        try:                                       # (owner, 14 Dec 2026) the minute that performs best (best_time.py)
+            import best_time as _BT
+            if _BT.on():
+                _here = os.path.dirname(os.path.abspath(__file__))
+                try:
+                    with open(os.path.join(_here, "history.json"), encoding="utf-8") as _f:
+                        _hist = json.load(_f)
+                except Exception:
+                    _hist = []
+                PUBLISH["at"], PUBLISH["off"] = _BT.plan(slot, _hist, os.path.join(_here, "assets"), log)
+        except Exception as _e:
+            log("  best time skipped:", str(_e)[:100])
         log(f"Will publish at {PUBLISH['at'].strftime('%d %b %H:%M')} India time")
     except Exception:
         PUBLISH["at"] = None

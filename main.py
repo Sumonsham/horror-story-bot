@@ -17719,6 +17719,7 @@ def main():
 
     history.append({"date": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"), "lang": lang, "slot": SLOT,
                     "pending_comments": list(extras.PENDING),
+                    "pub_off": extras.PUBLISH.get("off", 0),
                     "source": STATE.get("source_name") or (prev or {}).get("source") or None,
                     "idea_used": STATE.get("idea_used"),
                     "trend_used": STATE.get("trend_used"),
