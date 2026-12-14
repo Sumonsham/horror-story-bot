@@ -107,7 +107,6 @@ def run(image_fn, llm=None, log=print, budget=60, W=1280, H=720, fps=24):
     os.makedirs(OUT, exist_ok=True)
     t0 = time.time()
     reg = CA.Registry(ROOT)
-    cast = ST.designed_cast(llm, log)
     import character_designer as CD_
     plan_people = [dict(c, design=CD_.design(c)[0]) for c in PLAN_CAST]
     want = plan_people  # never import the legacy show cast into this visual acceptance test
