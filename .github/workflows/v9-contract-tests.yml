@@ -60,4 +60,7 @@ jobs:
       - name: Compile V9 validator
         run: python -m py_compile v9_contract.py characters.py tvtoon/studio.py art_test.py main.py puppet_builder.py tests/test_puppet_cutout.py tests/test_arm_cutout_direction.py tests/test_watershed_arm_rig.py tests/test_v9_contract.py tests/test_art_test_contract.py
       - name: Run V9 contract tests
-        run: python -m unittest discover -s tests -p "test_*contract.py" -v
+        run: |
+          python -m unittest discover -s tests -p "test_*rig*.py" -v
+          python -m unittest discover -s tests -p "test_puppet_cutout.py" -v
+          python -m unittest discover -s tests -p "test_*contract.py" -v
