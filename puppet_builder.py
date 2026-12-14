@@ -20,7 +20,7 @@ seven poses by assembly_qa before it may be called ready.
 import cv2
 import numpy as np
 
-VERSION = 4
+VERSION = 5
 ARM_MIN = 0.24          # shoulder -> fingertips, of the height (the real references measure 0.31-0.37)
 
 
@@ -151,7 +151,7 @@ def _arm(m, gray, rows, side, cx, neck_y, top, bot, H, rgba=None):
     following the drawn outline between arm and body. Returns the arm mask, the shoulder joint, the strip of the
     body that the upper arm covered (to be painted back on the torso) and the arm's width."""
     Hh, W = m.shape
-    sgn = 1 if side == "far" else -1                        # far = the left of the picture: inwards is +x
+    sgn = -1 if side == "far" else 1                        # outward from torso: far/left = -x, near/right = +x
     gap_y = None
     win = max(4, int(0.04 * H))
     for y in range(neck_y + int(0.03 * H), top + int(0.62 * H)):
@@ -221,11 +221,15 @@ def _arm(m, gray, rows, side, cx, neck_y, top, bot, H, rgba=None):
         t = (yv - yv.min()) / max(1.0, float(yv.max() - yv.min()))
         xi = xi * (1 - t ** 3) + gap_inner * (t ** 3)
         for y, a_, o_ in zip(yv, xi, xo):
-            x0, x1 = (int(o_), int(round(a_))) if side == "far" else (int(round(a_)), int(o_))
+            x0, x1 = (int(round(a_)), int(o_)) if side == "far" else (int(o_), int(round(a_)))
             if x1 > x0:
                 am[y, x0:x1 + 1] |= m[y, x0:x1 + 1]
-                s0, s1 = (int(round(a_)), int(round(a_ + 0.5 * aw))) if side == "far" else (int(round(a_ - 0.5 * aw)), int(round(a_)))
-                strip[y, max(0, s0):min(W, s1 + 1)] = True
+                # The arm overlaps the torso on its INNER edge. Paint that strip back onto
+                # the torso; never shift the arm cutout inward into the chest.
+                inward = -sgn
+                s0 = int(round(o_))
+                s1 = int(round(o_ + inward * 0.5 * aw))
+                strip[y, max(0, min(s0, s1)):min(W, max(s0, s1) + 1)] = True
                 strip[y, x0:x1 + 1] |= False
             outer_pts.append((o_, y))
     am = (cv2.morphologyEx(am.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((9, 3), np.uint8)).astype(bool) & m) | am
