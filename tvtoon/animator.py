@@ -52,9 +52,14 @@ GESTURES = {
     "spread_arms": {"a": (92, 104, 110, "spread"), "b": (92, 104, 110, "spread")},
 }
 TALK_CYCLE = ["explain", "pinch_explain", "rest", "explain_both", "chop", "offer", "rest", "explain"]
+# (owner, 15 Dec 2026: "stage e perform korche") people in a film talk with quiet hands: mostly at rest, now and then
+# a small open hand in front of the body - not the arms swung out to the side at an audience
+GESTURES["small_explain"] = {"a": (12, 46, 56, "open")}
+TALK_CYCLE_CINE = ["rest", "small_explain", "rest", "rest", "pinch_explain", "rest", "small_explain", "rest"]
 
 
 CALM = os.getenv("TVTOON_CALM", "1") != "0" and os.getenv("TVTOON_REF_STYLE", "1") != "0"
+CINE_TALK = os.getenv("TVTOON_CINE_TALK", "1") != "0"     # (owner, 15 Dec 2026) talk turned to each other, not the camera
 
 def gesture_weight(since, until, t_in=0.42, t_out=0.3):
     """pose-to-pose with ANTICIPATION (the arm first dips the other way), an OVERSHOOT past the pose and a settle
@@ -275,6 +280,11 @@ class Perf:
                 # (owner's reference cartoon, 14 Dec 2026) people talk turned toward the CAMERA - a light three-quarter
                 # toward the partner, never swung round to a profile
                 turn = (0.26 if linger else 0.34) * (1 if tgt > x else -1)
+                if CINE_TALK:
+                    # (owner, 15 Dec 2026 00:07: "Sobai samne dik e takiye kotha bola ... ei rokom noi. Puro
+                    # realistic hobe cinematic type") people who talk TO each other stand turned to each other
+                    # (a clear three-quarter, never the camera), like actors in a film
+                    turn = (0.52 if linger else 0.66 if near else 0.58) * (1 if tgt > x else -1)
         mv = self.moving(t)
         if mv:
             turn = 0.6 if mv[3] > mv[2] else -0.6
@@ -385,7 +395,8 @@ class Perf:
             if os.environ.get("TVTOON_TALK_HANDS") == "0":
                 gname = "explain" if (int(u / 2.4) % 2 == 0) else "rest"
             else:                                          # (2 Dec 2026) the talking hands vary like a person's do
-                gname = TALK_CYCLE[(int(u / 2.4) + len(self.cid) + int(sp[0] * 3)) % len(TALK_CYCLE)]
+                cyc_ = TALK_CYCLE_CINE if CINE_TALK else TALK_CYCLE
+                gname = cyc_[(int(u / 2.4) + len(self.cid) + int(sp[0] * 3)) % len(cyc_)]
             if sp[5] in ("surprised", "scared"):
                 gname = "scared" if sp[5] == "scared" else "raise_hand"
             if sp[5] == "laughing":
@@ -473,6 +484,12 @@ class Perf:
             self._side(st, t, scene, x, side_d, mv, ride, emo, P)
         elif any(b0 <= t < b1 for b0, b1 in self.backs):
             st["back"] = True                                      # the back view (no face, the back of the costume)
+        if CINE_TALK and side_d is None and not sp and not mv and not ride:
+            # (owner, 15 Dec 2026: "stage e perform korche") over the shoulder: the LISTENER is seen from behind in
+            # the foreground, the speaker faces him beyond - a real shot / reverse shot, not two people facing us
+            sh_ = scene.shot_at(t) if hasattr(scene, "shot_at") else None
+            if sh_ and sh_.get("type") == "ots" and sh_.get("to") == self.cid and sh_.get("who") != self.cid:
+                st["back"] = True
         for r0, r1 in self.recedes:                                # (owner, 14 Dec 2026: "dure hete jachhe")
             if r0 <= t < r1:
                 u_ = t - r0

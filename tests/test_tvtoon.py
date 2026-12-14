@@ -829,8 +829,14 @@ def test_audit_24nov_places_acting_and_no_heartbeat():
             "cast": [{"id": "sayan", "x": 1300}, {"id": "abhishek", "x": 1900}],
             "beats": [{"pause": 1.0}, {"narrate": "অনেকক্ষণ ধরে কথক গল্প বলে চলেছেন।", "at": 1.0},
                       {"pause": 20.0, "at": 2.0}]}
-    sc = SC.Scene(spec)
+    os.environ["TVTOON_CINE_TALK"] = "0"          # (15 Dec 2026: the cinematic default is calmer - only rare looks)
+    try:
+        sc = SC.Scene(spec)
+    finally:
+        os.environ.pop("TVTOON_CINE_TALK", None)
     idle = [x for x in sc.log if x.startswith("idle")]
     assert len(idle) >= 6, idle
+    calm = [x for x in SC.Scene(spec).log if x.startswith("idle")]
+    assert 1 <= len(calm) < len(idle), calm
     import main  # noqa: F401  (MOCK) - the fear meter is off unless FEAR_METER=1
     assert main.fear_meter([0.0, 10.0], ["creepy", "creepy"], 20.0) == []

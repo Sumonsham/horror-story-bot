@@ -360,7 +360,9 @@ class Scene:
                     shot = {"type": "close", "move": "push"}
                 elif os.getenv("TVTOON_CONV_WIDE", "1") != "0" and to and many and n_line % 4 == 2:
                     shot = {"type": "wide"}                    # (30 Nov 2026: now and then the whole group is seen)
-                elif to and n_line % 2 == 1:
+                elif to and (n_line % 2 == 1 or (os.getenv("TVTOON_CINE_TALK", "1") != "0" and n_line % 4 != 0)):
+                    # (owner, 15 Dec 2026 00:09: "audience er samne stage e perform korche") a talk is filmed
+                    # shot / reverse shot over the listener's shoulder - the side-by-side two-shot only now and then
                     shot = {"type": "ots", "to": to}
                 elif os.getenv("TVTOON_CONV_WIDE", "1") != "0" and to:
                     shot = {"type": "two", "to": to}           # (the one spoken to stays in the frame)
@@ -586,14 +588,16 @@ class Scene:
             busy = sorted((max(0.0, a), min(end, b)) for a, b in busy if b > 0)
             rng = _r.Random(hash(cid) % 9973 + int(end))
             free, t0 = [], 0.6
+            cine = os.environ.get("TVTOON_CINE_TALK", "1") != "0"   # (owner, 15 Dec 2026: "Nora chora ei rokom
+            gap_ = 6.5 if cine else 3.0                             # noi") a person stands still; only a rare look
             for a, b in busy + [(end, end)]:
-                if a - t0 > 3.0:
+                if a - t0 > gap_:
                     free.append((t0, a))
                 t0 = max(t0, b)
             ghost = spec_c.get("ghost") is not None and not any(c.get("id") == cid and c.get("disguise") for c in self.spec["cast"])
             sitting_at = lambda tt: pf.sit_amount(tt)[0] > 0.2 or any(r_[0] <= tt < r_[1] for r_ in getattr(pf, "rides", []))
             for a, b in free:
-                t = a + rng.uniform(0.8, 1.8)
+                t = a + (rng.uniform(2.5, 4.0) if cine else rng.uniform(0.8, 1.8))
                 last = None
                 while t + 1.6 < b - 0.4:
                     kind = rng.choice(menu)
@@ -638,7 +642,8 @@ class Scene:
                     else:                                # think (hand to chin), arms_crossed, hips
                         pf.gestures.append((t, t + sec, kind, None, None))
                     self.log.append(f"idle {cid} {kind} {t:.1f}")
-                    t += sec + (rng.uniform(1.0, 2.4) if moods_ is self.IDLE_MOODS else rng.uniform(2.5, 4.5))
+                    t += sec + (rng.uniform(6.0, 10.0) if cine else
+                                rng.uniform(1.0, 2.4) if moods_ is self.IDLE_MOODS else rng.uniform(2.5, 4.5))
 
     # -------------------------------------------------------------- queries used by the performances
     def x_of(self, cid, t):
@@ -1481,6 +1486,23 @@ class Scene:
                 ctx.paint_with_alpha(max(0.0, min(1.0, (1.0 - rc_) / 0.45)))
                 ctx.restore()
                 return
+            if st.get("back") and not st.get("_ots_done") and os.getenv("TVTOON_CINE_TALK", "1") != "0":
+                sh_ = self.shot_at(t)
+                if sh_ and sh_.get("type") == "ots" and sh_.get("to") == cid and sh_.get("who") in self.perf:
+                    # (owner, 15 Dec 2026) over the shoulder: the listener is NEAR the camera - bigger, pushed toward
+                    # the frame's edge, his back to us, a little soft (the speaker beyond is the sharp one)
+                    sx_ = self.perf[sh_["who"]].x_at(t)
+                    dir_ = -1.0 if sx_ > x else 1.0
+                    gy0_ = self.gy(cid)
+                    hh_ = pf.pp.P["H"] * self.cscale(cid)
+                    ctx.save()
+                    ctx.translate(x + dir_ * 0.22 * hh_, gy0_ + 0.18 * hh_)
+                    ctx.scale(1.32, 1.32)
+                    ctx.translate(-x, -gy0_)
+                    st2 = dict(st, _ots_done=True)
+                    self._draw_person(ctx, cid, t, sun, st=st2, x=x, lift=lift, shadow=False)
+                    ctx.restore()
+                    return
             if pf.side_talk and not self.riding(cid, t) and not pf.moves:
                 partner = self.dialogue_partner(cid, t)
                 if partner and partner in self.perf:

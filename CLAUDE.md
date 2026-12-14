@@ -596,3 +596,10 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   made-for-kids), retention review, cover; used for the Reel caption (horror short_desc, cartoon reel_desc) and the big
   words on top of the horror Reel / trailer (reel_words). No like / share / comment asks, no 'সত্য ঘটনা', nothing not in
   the story. REEL_SCRIPT=0 = the old captions.
+- Cinematic acting, not a stage (owner, 15 Dec 2026 00:07-00:09: "Sobai samne dik e takiye kotha bola, nora chora ei
+  rokom noi ... cinematic"; "audience er samne stage e perform korche"): TVTOON_CINE_TALK (=0 = the 14 Dec reference
+  look) - people who talk stand turned TO each other (a clear three-quarter, 0.52-0.66), the talk is filmed shot /
+  reverse shot OVER THE LISTENER'S SHOULDER (3 lines in 4; the listener seen from behind, bigger, near the frame edge
+  - scene._draw_person), the side-by-side two-shot only now and then; quiet talking hands (TALK_CYCLE_CINE: mostly at
+  rest, a small open hand in front of the body); idle acts only after 6.5 s of nothing, 6-10 s apart (only a look /
+  a nod).
