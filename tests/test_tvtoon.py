@@ -840,3 +840,24 @@ def test_audit_24nov_places_acting_and_no_heartbeat():
     assert 1 <= len(calm) < len(idle), calm
     import main  # noqa: F401  (MOCK) - the fear meter is off unless FEAR_METER=1
     assert main.fear_meter([0.0, 10.0], ["creepy", "creepy"], 20.0) == []
+
+
+def test_vehicles_real_size_15dec():
+    """owner, 15 Dec 2026: "gari, cycle, toto, rikshow, auto, bus sob kichu sothik size e ... jeno toy na mone hoi" -
+    every vehicle's height next to a 1.70 m man is its real height (+-15 %)"""
+    from tvtoon import scene as SC, carride as CR
+    real_h = {"car": 1.5, "bus": 3.1, "tram": 3.3, "auto": 1.7, "toto": 1.8, "rickshaw": 1.9}
+    sp = {"location": "village_road", "fps": 12, "size": [320, 180], "cast": [{"id": "haripada", "x": 1300}],
+          "vehicles": [{"id": k, "kind": k, "x": 2000} for k in real_h], "beats": [{"pause": 1}]}
+    sc = SC.Scene(sp)
+    man = sc.height("haripada")
+    for k, m in real_h.items():
+        v = sc.vehicles[k]
+        got = v.height() * sc.vscale(k) / man * 1.70
+        assert abs(got - m) / m < 0.15, (k, got, m)
+    assert CR.kind_of("হরিপদ রিকশায় উঠে বসল") == "rickshaw" and CR.kind_of("সে গাড়িতে উঠল") == "car"
+    lines = [{"speaker": "n", "text": "চুপচাপ।"}, {"speaker": "n", "text": "হরিপদ টোটোতে উঠে বসল।"}]
+    spec = {"location": "village_road", "cast": [{"id": "haripada", "x": 1300}]}
+    v, b = CR.plan(spec, lines, [(0.3, 3.5, True, ""), (3.9, 3.0, True, "")], {}, {"haripada"},
+                   lambda t: ["haripada"] if "হরিপদ" in t else [])
+    assert v["kind"] == "toto" and any(x.get("seat") == 0 for x in b) and len(spec["cast"]) == 2

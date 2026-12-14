@@ -603,3 +603,11 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   - scene._draw_person), the side-by-side two-shot only now and then; quiet talking hands (TALK_CYCLE_CINE: mostly at
   rest, a small open hand in front of the body); idle acts only after 6.5 s of nothing, 6-10 s apart (only a look /
   a nod).
+- Real vehicle sizes (owner, 15 Dec 2026 00:21: "gari, cycle, toto, rikshow, auto, bus sob kichu sothik size e ...
+  jeno toy na mone hoi"): vehicles.SIZE_K / SPEC give every vehicle its real height + length next to a 1.70 m man
+  (car 1.5 m, bus 3.1, tram 3.3, auto 1.7, toto 1.8, cycle-rickshaw 1.9 with the hood; bicycle / motorbike were already
+  right; buses / trams get as many windows as their length holds) - tests/test_tvtoon.py checks it
+  (TVTOON_REAL_VEHICLES=0 = the old sizes). New kind 'rickshaw' (cycle-rickshaw: hood, seat box, footboard, puller
+  pedalling on the front saddle, passengers on the seat). carride: 'রিকশায় / টোটোতে / অটোতে / গাড়িতে উঠল' -> that
+  vehicle comes, the person gets on, it goes; open vehicles bring a silent driver (seat 0); story.py ride scenes
+  pick rickshaw / toto / auto from the place words.

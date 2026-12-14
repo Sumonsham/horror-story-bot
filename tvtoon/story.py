@@ -316,7 +316,10 @@ def episode_from_story(story, max_scenes=None, max_lines=None, aspect="16:9", ca
         loc = place_of(place)
         ride_kind = None
         if loc == "ride":                                   # a scene IN an auto / toto / rickshaw: on the road
-            ride_kind = "auto" if any(w in place.lower() for w in ("auto", "অটো")) else "toto"
+            pl_ = place.lower()
+            ride_kind = ("auto" if any(w in pl_ for w in ("auto", "অটো")) else
+                         "toto" if any(w in pl_ for w in ("toto", "টোটো", "e-rickshaw")) else
+                         "rickshaw" if any(w in pl_ for w in ("rickshaw", "রিকশা", "রিক্সা", "रिक्शा")) else "toto")
             city = any(w in place.lower() for w in ("kolkata", "city", "street", "কলকাতা"))
             loc = "city_street" if city else "village_road"
         lines = [ln for ln in sc.get("lines", []) if (ln.get("text") or "").strip()][: max_lines or 999]

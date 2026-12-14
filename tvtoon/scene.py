@@ -1172,7 +1172,7 @@ class Scene:
             if kind == 0:
                 v = self.vehicles[cid]
                 inside = [c for c in self.order if (self.riding(c, t) or [0, 0, None])[2] == cid]
-                if v.kind in ("auto", "toto") and inside:     # people sit IN it: back, passengers, front
+                if v.kind in ("auto", "toto", "rickshaw") and inside:   # people sit IN it: back, passengers, front
                     self._draw_vehicle(ctx, cid, t)
                     for c in inside:
                         self._draw_person(ctx, c, t, sun)
