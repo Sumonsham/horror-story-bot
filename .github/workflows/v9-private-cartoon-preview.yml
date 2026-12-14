@@ -1,0 +1,68 @@
+name: V9 Private 2D Cartoon Preview
+
+on:
+  workflow_dispatch:
+    inputs:
+      resolution:
+        description: "Preview render resolution"
+        type: choice
+        options:
+          - "1280x720"
+          - "1920x1080"
+        default: "1280x720"
+      fps:
+        description: "Frame rate"
+        type: choice
+        options:
+          - "24"
+          - "30"
+        default: "24"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: v9-private-cartoon-preview
+  cancel-in-progress: false
+
+jobs:
+  private-preview:
+    if: github.ref == 'refs/heads/feature/pro-2d-horror-cartoon-v9'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Checkout V9 upgrade branch
+        uses: actions/checkout@v4
+        with:
+          ref: feature/pro-2d-horror-cartoon-v9
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+      - name: Install free Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install numpy scipy opencv-python-headless pillow
+      - name: Render private 2D cartoon reference episode
+        env:
+          OMP_NUM_THREADS: "2"
+          OPENBLAS_NUM_THREADS: "2"
+        run: |
+          IFS=x read -r W H <<< "${{ inputs.resolution }}"
+          python animation_test.py "$W" "$H" "${{ inputs.fps }}"
+      - name: Upload private preview and QA report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v9-private-cartoon-preview-${{ github.run_number }}
+          path: |
+            work/anim_test/animation_test.mp4
+            work/anim_test/animation_test_9x16.mp4
+            work/anim_test/animation_report.json
+            work/anim_test/animation_plan.json
+          if-no-files-found: warn
+          retention-days: 7
