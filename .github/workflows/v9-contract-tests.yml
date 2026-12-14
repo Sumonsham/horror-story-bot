@@ -34,6 +34,7 @@ jobs:
         with:
           sparse-checkout: |
             v9_contract.py
+            characters.py
             tests/test_v9_contract.py
           sparse-checkout-cone-mode: false
       - name: Set up Python
