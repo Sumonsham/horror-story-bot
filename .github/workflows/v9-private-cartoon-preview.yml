@@ -47,14 +47,14 @@ concurrency:
 
 jobs:
   private-preview:
-    if: inputs.target_branch == 'feature/pro-2d-horror-cartoon-v9'
+    if: github.event_name == 'push' || inputs.target_branch == 'feature/pro-2d-horror-cartoon-v9'
     runs-on: ubuntu-latest
     timeout-minutes: 180
     steps:
       - name: Checkout V9 upgrade branch only
         uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.target_branch }}
+          ref: ${{ inputs.target_branch || github.ref_name }}
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
