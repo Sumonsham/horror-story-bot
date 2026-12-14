@@ -1,0 +1,40 @@
+name: V9 Cartoon Contract Tests
+
+on:
+  push:
+    branches:
+      - feature/pro-2d-horror-cartoon-v9
+    paths:
+      - "v9_contract.py"
+      - "tests/test_v9_contract.py"
+      - ".github/workflows/v9-contract-tests.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "v9_contract.py"
+      - "tests/test_v9_contract.py"
+      - ".github/workflows/v9-contract-tests.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: v9-contract-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  contract-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout isolated upgrade branch
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile V9 validator
+        run: python -m py_compile v9_contract.py tests/test_v9_contract.py
+      - name: Run V9 contract tests
+        run: python -m unittest discover -s tests -p "test_v9_contract.py" -v
