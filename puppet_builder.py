@@ -20,7 +20,7 @@ seven poses by assembly_qa before it may be called ready.
 import cv2
 import numpy as np
 
-VERSION = 5
+VERSION = 6
 ARM_MIN = 0.24          # shoulder -> fingertips, of the height (the real references measure 0.31-0.37)
 
 
@@ -145,6 +145,75 @@ def _central(runs, cx):
     return min(runs, key=lambda r: min(abs(r[0] - cx), abs(r[1] - cx)))
 
 
+def _watershed_arm_partition(rgba, body_mask, free_arm_seed, side, torso_x, shoulder_y, gap_y, height):
+    """Segment one arm from torso using multi-label watershed, not row-by-row guessed cut lines.
+
+    Seeds come from the already-visible free forearm/hand and a conservative torso core.
+    The source drawing's colour/ink boundaries decide the separation. Ambiguous or tiny
+    results are rejected instead of inventing a hand/arm shape.
+    """
+    h, w = body_mask.shape
+    alpha = body_mask.astype(bool)
+    if rgba is None or not alpha.any() or not free_arm_seed.any():
+        return None, "missing source pixels for watershed arm segmentation"
+    # Crop work to the arm side to prevent the opposite arm from becoming a competing seed.
+    pad = max(12, int(0.18 * height))
+    xmid = int(round(torso_x))
+    if side == "far":
+        x0, x1 = max(0, xmid - int(0.34 * height) - pad), min(w, xmid + int(0.04 * height))
+    else:
+        x0, x1 = max(0, xmid - int(0.04 * height)), min(w, xmid + int(0.34 * height) + pad)
+    y0, y1 = max(0, shoulder_y - int(0.04 * height)), min(h, gap_y + int(0.08 * height))
+    if x1 <= x0 or y1 <= y0:
+        return None, "invalid arm watershed region"
+    roi = alpha[y0:y1, x0:x1]
+    seed = free_arm_seed[y0:y1, x0:x1] & roi
+    if int(seed.sum()) < max(30, int(0.00025 * height * height)):
+        return None, "free hand/forearm seed is too small for reliable segmentation"
+    markers = np.zeros(roi.shape, np.int32)
+    markers[~roi] = 1  # definite background
+    # A narrow, eroded centre-line core is definite torso; it deliberately avoids both sleeves.
+    yy, xx = np.ogrid[y0:y1, x0:x1]
+    torso_band = roi & (np.abs(xx - torso_x) <= max(3, int(0.055 * height))) \
+                 & (yy >= shoulder_y + int(0.02 * height)) & (yy <= gap_y)
+    torso_seed = cv2.erode(torso_band.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool)
+    if int(torso_seed.sum()) < 20:
+        return None, "torso core seed is too small; refusing a guessed arm cut"
+    markers[torso_seed] = 2
+    markers[seed] = 3
+    # Keep only the connected free-arm seed component; props and detached specks are not arm seeds.
+    n, lab, stats, _ = cv2.connectedComponentsWithStats(seed.astype(np.uint8), 8)
+    if n > 2:
+        main = 1 + int(np.argmax(stats[1:, cv2.CC_STAT_AREA]))
+        seed = lab == main
+        markers[roi & (markers == 3)] = 0
+        markers[seed] = 3
+    bgr = rgba[y0:y1, x0:x1, :3].copy()
+    # Watershed uses the drawn ink/colour boundary between sleeve/skin and torso.
+    cv2.watershed(bgr, markers)
+    part = (markers == 3) & roi
+    # Preserve the full free forearm/hand seed, even if watershed trims its antialiased edge.
+    part |= seed
+    # A limb must remain connected from the free segment towards the shoulder.
+    n, lab, stats, _ = cv2.connectedComponentsWithStats(part.astype(np.uint8), 8)
+    if n > 2:
+        touching = [i for i in range(1, n) if np.any((lab == i) & seed)]
+        if not touching:
+            return None, "watershed lost the free arm/hand seed"
+        part = np.isin(lab, touching)
+    out = np.zeros_like(alpha)
+    out[y0:y1, x0:x1] = part
+    ys, xs = np.where(out)
+    if len(ys) < 0.0015 * height * height:
+        return None, "watershed arm area is too small"
+    if ys.min() > shoulder_y + 0.12 * height:
+        return None, "watershed could not connect the arm to its shoulder"
+    # A real arm must reach from the free hand back to the shoulder zone, not just copy the hand.
+    if ys.max() - ys.min() < 0.12 * height:
+        return None, "watershed arm length is too short"
+    return out, None
+
+
 def _arm(m, gray, rows, side, cx, neck_y, top, bot, H, rgba=None):
     """one arm. Below the point where it leaves the body (a gap of background) it is its own shape; ABOVE it the upper
     arm lies against the body, so it is traced along the body's outer edge up to the shoulder, its inner edge
@@ -185,54 +254,26 @@ def _arm(m, gray, rows, side, cx, neck_y, top, bot, H, rgba=None):
     upper = along <= along.min() + 0.45 * span if np.mean(py_[along <= along.min() + 0.1 * span]) < np.mean(py_) else \
         along >= along.max() - 0.45 * span                  # (the forearm, not the hand)
     aw = float(np.clip(upper.sum() / max(1.0, 0.45 * span) * 1.05, 0.03 * H, 0.075 * H))
-    # the upper arm, row by row from the shoulder down to the gap
-    sh_y = int(neck_y + 0.065 * H)                          # (below the collar: the shoulder line stays on the torso)
-    am = low.copy()
-    strip = np.zeros(m.shape, bool)
-    inner_prev, outer_pts = None, []
-    first_in = np.where(low[ly.min()])[0]
-    gap_inner = float(first_in.max() if side == "far" else first_in.min())
-    xs_inner = []
-    for y in range(sh_y, gap_y):
-        c = _central(rows[y], cx)
-        if c is None:
-            continue
-        xo = c[0] if side == "far" else c[1]
-        lo_, hi_ = xo + sgn * 0.6 * aw, xo + sgn * 1.3 * aw
-        a_, b_ = int(min(lo_, hi_)), int(max(lo_, hi_))
-        a_, b_ = max(0, a_), min(W - 1, b_)
-        seg = gray[y, a_:b_ + 1].astype(np.float32) if b_ > a_ else None
-        if seg is not None and len(seg) and seg.min() < 85:   # the drawn line between the arm and the body (the one
-            want = xo + sgn * aw                              # nearest to where an arm of this width ends)
-            score = seg + 1.2 * np.abs(np.arange(a_, b_ + 1) - want)
-            xi = a_ + int(np.argmin(score))
-        else:
-            xi = int(xo + sgn * aw)
-        xs_inner.append((y, xi, xo))
-    if xs_inner:
-        yv0 = np.array([t[0] for t in xs_inner])
-        yv = np.arange(int(yv0.min()), int(yv0.max()) + 1)       # every row (a row the outline missed is filled in
-        xi = np.interp(yv, yv0, [t[1] for t in xs_inner]).astype(np.float32)   # between its neighbours - no torn arm)
-        xo = np.interp(yv, yv0, [t[2] for t in xs_inner]).astype(np.float32)
-        k = max(3, (len(xi) // 6) * 2 + 1)
-        xi = cv2.medianBlur(xi.reshape(-1, 1).astype(np.float32), 5).ravel() if len(xi) >= 5 else xi
-        xi = np.convolve(np.pad(xi, k // 2, mode="edge"), np.ones(k) / k, mode="valid")[:len(yv)]
-        # blend into the inner edge of the free part at the gap (no step)
-        t = (yv - yv.min()) / max(1.0, float(yv.max() - yv.min()))
-        xi = xi * (1 - t ** 3) + gap_inner * (t ** 3)
-        for y, a_, o_ in zip(yv, xi, xo):
-            x0, x1 = (int(round(a_)), int(o_)) if side == "far" else (int(o_), int(round(a_)))
-            if x1 > x0:
-                am[y, x0:x1 + 1] |= m[y, x0:x1 + 1]
-                # The arm overlaps the torso on its INNER edge. Paint that strip back onto
-                # the torso; never shift the arm cutout inward into the chest.
-                inward = -sgn
-                s0 = int(round(o_))
-                s1 = int(round(o_ + inward * 0.5 * aw))
-                strip[y, max(0, min(s0, s1)):min(W, max(s0, s1) + 1)] = True
-                strip[y, x0:x1 + 1] |= False
-            outer_pts.append((o_, y))
-    am = (cv2.morphologyEx(am.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((9, 3), np.uint8)).astype(bool) & m) | am
+    # NEW RIGGING: segment the whole upper arm with source-image watershed.
+    # Do not infer an arm edge from a fixed width around the torso; that was the cause of
+    # clipped left hands, floating right hands and triangular sleeve fragments.
+    sh_y = int(neck_y + 0.065 * H)
+    am, seg_error = _watershed_arm_partition(rgba, m, low, side, cx, sh_y, gap_y, H)
+    if seg_error:
+        return None, f"{side} arm segmentation rejected: {seg_error}"
+    # Round shoulder overlap prevents a notch when the arm rotates.
+    ys_a, xs_a = np.where(am)
+    top_band = ys_a <= ys_a.min() + max(3, int(0.07 * H))
+    J = (float(np.median(xs_a[top_band])), float(np.median(ys_a[top_band])))
+    aw = float(np.clip(np.percentile([np.count_nonzero(am[y]) for y in range(max(0, ys_a.min()), min(Hh, ys_a.min() + max(3, int(0.08 * H))))], 75),
+                       0.03 * H, 0.075 * H))
+    joint_radius = max(3, int(0.42 * aw))
+    am |= _disc(m.shape, J, joint_radius) & m
+    strip = _disc(m.shape, J, max(2, int(0.24 * aw))) & m
+    # Keep the arm mask within the source alpha and preserve small nearby finger pixels.
+    am = _retain_nearby_fragments(am & m, max(2, int(0.018 * H)), min_area=4)
+    cover = np.zeros(m.shape, bool)
+    skin = np.zeros(m.shape, bool)
     cover = np.zeros(m.shape, bool)
     skin = np.zeros(m.shape, bool)
     band = am & ~low
