@@ -510,4 +510,15 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   Vector horror = no realistic pre-made pictures (`vector_horror()`): the 2 AM write run, the 4 AM assets run and the
   morning run no longer build the realistic cinematic shots / painted-2D assets (they spent up to ~70 Cloudflare
   pictures a story and looked different from the cartoon); the video run paints its own empty sets.
+- Framing + a bird on the branch (owner, 14 Dec 2026, the 7 AM cartoon: "Pic ketey jachhe. Pakhi giye daal e bosche
+  na"): `tvtoon/perch.py` - the story's words put a bird on a branch ('ডালে বসল / ঝুলে দোল খাচ্ছে', the bird's own
+  'আমি ডালে ...'): it flies up (wings flapping) to the branch of OUR vector tree drawn beside it (trunk, limbs, lit leafy
+  crown, swaying) and sits or hangs upside down swinging; 'ডাল থেকে নেমে এল' = down; a bird's take-off on the ground
+  now goes up into the tree (it flew out of the top of the picture); the others look up at it (TVTOON_PERCH=0 off).
+  Framing (TVTOON_FRAME_FIX=0 = before): the camera frames a bird where it is (scene.gy_eff(t) / reach); a close /
+  medium shot never shows a body without its head (a taller person beside the subject) or an animal sliced by the
+  bottom edge - pushed out of the frame or a two-shot; over-the-shoulder only between people of similar height; a
+  'full' / 'two' shot of an animal no longer frames a bird as big as a person; the view stays inside the painted set
+  (no dark band at the bottom); sky birds only in wider shots. On a painted set the drawn place's own foreground
+  (bamboo poles, bushes) is no longer drawn in front of the people (TVTOON_PAINTED_FORE=1 = back).
 

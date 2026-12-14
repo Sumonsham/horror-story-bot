@@ -466,6 +466,12 @@ class Perf:
             FL.apply(self, st, t, P, scene)
         except Exception:
             pass
+        try:                                                       # (14 Dec 2026) a bird up on its branch
+            from tvtoon import perch as PC
+            PC.apply(self, st, t, P)
+            PC.look_up(self, st, t, scene, x)
+        except Exception:
+            pass
         gh = self.pp.spec.get("ghost")
         if gh:                                                     # a ghost floats and drifts up and down
             sc_ = getattr(self, "scale", 1.0)

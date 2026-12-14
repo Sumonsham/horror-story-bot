@@ -193,6 +193,13 @@ def part_spec(ep, si, lines, subs, line_wavs, dur, W, H, fps):
                 changed.add(a)
     beats.append({"pause": max(0.3, dur - end), "at": end})
     spec["beats"] = beats
+    try:                                                   # (14 Dec 2026) a bird flies up onto a branch (perch.py)
+        from tvtoon import perch as PC
+        pr_ = PC.plan(lines, subs, names, ids, dr.who_in, CH.get)
+        if pr_:
+            spec["perch"] = pr_
+    except Exception:
+        pass
     return spec
 
 

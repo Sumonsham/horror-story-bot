@@ -188,6 +188,7 @@ class Scene:
                 _bgra[:, :, 2] = _arr[:, :, 0]
                 _bgra[:, :, 3] = 255
                 self._bg_buf = np.ascontiguousarray(_bgra)
+                self._bg_h = float(_bh)
                 self.bg_surface = cairo.ImageSurface.create_for_data(
                     self._bg_buf, cairo.FORMAT_ARGB32, _bw, _bh, _bw * 4
                 )
@@ -199,6 +200,11 @@ class Scene:
         self.transforms = []
         self.log = []
         self.duration = self._plan()
+        try:                                                # (14 Dec 2026) a bird on the branch (perch.py)
+            from tvtoon import perch as _PC
+            _PC.setup(self)
+        except Exception:
+            self.trees = []
 
     def _ambient(self):
         """(6 Dec 2026) birds, pond rings, butterflies - made once per scene (ambient.py)"""
@@ -627,13 +633,24 @@ class Scene:
     def gy(self, cid):
         return BG.GROUND - 95.0 * self.depth.get(cid, 0.0)
 
-    def gy_eff(self, cid):
+    def gy_eff(self, cid, t=None):
         """the ground line the camera frames by: for a seated rider / sitter the body sits higher or lower than a
         standing one, so the 'ground' is moved so that the head is framed where it really is"""
+        up = self.perch_lift(cid, t)                       # (14 Dec 2026) a bird up on its branch is framed there
         hh = getattr(self.perf[cid], "hip_h", None)
         if hh is None:
-            return self.gy(cid) - getattr(self.perf[cid], "air_base", 0.0)   # (hovering in the sky: frame him there)
-        return self.gy(cid) - (hh - self.puppets[cid].P["leg"] * self.cscale(cid))
+            return self.gy(cid) - getattr(self.perf[cid], "air_base", 0.0) - up   # (hovering in the sky: frame him there)
+        return self.gy(cid) - (hh - self.puppets[cid].P["leg"] * self.cscale(cid)) - up
+
+    def perch_lift(self, cid, t):
+        if t is None or not getattr(self.perf[cid], "perch_ev", None):
+            return 0.0
+        from tvtoon import perch as _PC
+        return _PC.lift(self.perf[cid], t)
+
+    def reach(self, cid, t=None):
+        """how high above the ground the character reaches now (a bird on its branch reaches higher)"""
+        return self.height(cid) + self.perch_lift(cid, t)
 
     def height(self, cid):
         return self.puppets[cid].P["H"] * self.cscale(cid)
@@ -664,7 +681,9 @@ class Scene:
         who = shot.get("who") if shot.get("who") in self.perf else (self.current_speaker(t) or self.order[0])
         to = shot.get("to") if shot.get("to") in self.perf else None
         sx = self.perf[who].x_at(t)
-        h, gy = self.height(who), self.gy_eff(who)
+        if self.perch_lift(who, t) > 0:                       # (a bird up on its branch)
+            sx = getattr(self.perf[who], "perch_x", sx)
+        h, gy = self.height(who), self.gy_eff(who, t)
         look = 0.0
         if to:
             look = 1.0 if self.perf[to].x_at(t) > sx else -1.0
@@ -673,7 +692,7 @@ class Scene:
         if typ in ("establish", "wide"):
             xs = [self.perf[c].x_at(t) for c in self.order]
             lo, hi = min(xs) - 330, max(xs) + 330
-            tall = max(self.height(c) for c in self.order)
+            tall = max(self.reach(c, t) for c in self.order)
             z = min(self.H * 0.62 / tall, self.W / max(1.0, hi - lo))
             z = max(z, 0.55 * self.H / 1080.0)
             cx = (lo + hi) / 2
@@ -701,9 +720,15 @@ class Scene:
                 hh_ = max(hh_, h + (self.height(c) - h) * w_)
             z = self.H / (hh_ * 1.6) if not portrait else self.W / 760.0
             return cx, gy - (0.30 if portrait else 0.40) * self.H / z, z
+        if typ == "ots" and to and os.getenv("TVTOON_FRAME_FIX", "1") != "0":
+            # (14 Dec 2026, owner: "pic ketey jachhe") over the shoulder of someone much taller / shorter (a child,
+            # an animal, a bird on its branch) showed a body with its head cut off by the top of the picture
+            r_ = self.reach(who, t) / max(1.0, self.reach(to, t))
+            if not 0.85 <= r_ <= 1.18 or self.puppets[who].spec.get("animal") or self.puppets[to].spec.get("animal"):
+                return self.framing(dict(shot, type="two"), t)
         if typ in ("two", "ots") and to:
             ox = self.perf[to].x_at(t)
-            tall = max(h, self.height(to))
+            tall = max(self.reach(who, t), self.reach(to, t))
             if typ == "two":
                 cx = (sx + ox) / 2
                 span = abs(sx - ox) + 520
@@ -714,9 +739,9 @@ class Scene:
                                       and min(abs(self.perf[c].x_at(t) - sx), abs(self.perf[c].x_at(t) - ox)) < 760]
                     cx = (min(xs_) + max(xs_)) / 2
                     span = max(xs_) - min(xs_) + 520
-                    tall = max([tall] + [self.height(c) for c in self.order if c in talk_])
+                    tall = max([tall] + [self.reach(c, t) for c in self.order if c in talk_])
                 z = min(self.W / span, self.H / (tall * 1.55)) if not portrait else self.W / (span * 0.75)
-                return cx, min(gy, self.gy_eff(to)) - (0.30 if portrait else 0.40) * self.H / z, z
+                return cx, min(self.gy_eff(who), self.gy_eff(to)) - (0.30 if portrait else 0.40) * self.H / z, z
             # over the shoulder: the listener's shoulder fills one edge (foreground), the speaker sits on the
             # opposite third, framed from the waist up
             z = self.H / (tall * 0.95) if not portrait else self.W / 650.0
@@ -733,15 +758,27 @@ class Scene:
                     return self.framing(dict(shot, type="medium"), t)
                 cy = min(gy, self.gy_eff(to)) - tall * 0.60
             return cx, cy, z
-        if typ == "full":
+        if typ == "full" and not self.puppets[who].spec.get("animal"):
             z = self.H * 0.66 / h if not portrait else self.W / 760.0
             return sx + look * 60, gy - (0.30 if portrait else 0.42) * self.H / z, z
-        if typ in ("ecu", "close", "reaction", "medium") and self.puppets[who].spec.get("animal"):
+        if typ in ("ecu", "close", "reaction", "medium", "full", "two", "ots") and self.puppets[who].spec.get("animal"):
+            # ((14 Dec 2026) a 'full' / a two-shot with nobody to pair it with framed a bird as big as a person)
             # an animal: its head is not on top of a body like a person's - frame the whole animal, close
             z = self.H / (h * (1.45 if typ == "medium" else 1.2)) if not portrait else self.W / max(300.0, h * 1.3)
             if shot.get("move") == "push":
                 z *= 1.0 + 0.06 * G.ease(u)
-            return sx + look * 40, gy - h * 0.52, min(z, self.H / max(520.0, h * 2.2))
+            z = min(z, self.H / max(520.0, h * 2.2))
+            cy = gy - h * 0.52
+            if os.getenv("TVTOON_FRAME_FIX", "1") != "0" and not portrait:
+                # (14 Dec 2026) nobody beside the animal is shown as a headless body at the edge
+                vw = self.W / z
+                cx = sx + look * 40
+                cx += self._edge_shift(shot, look * 40, vw, who, t, top=cy - self.H / z / 2)
+                bl_ = self._edge_blocker_of(shot, vw, who)
+                if bl_ and not shot.get("_from_edge"):
+                    return self.framing(dict(shot, type="two", to=bl_, _from_edge=True), t)
+                return cx, cy, z
+            return sx + look * 40, cy, z
         if typ == "ecu":                                      # extreme close-up: the eyes
             hh = self.puppets[who].P["head_h"] * self.cscale(who)
             z = self.H / (hh * 1.2)
@@ -750,42 +787,59 @@ class Scene:
             hh = self.puppets[who].P["head_h"] * self.cscale(who)
             z = self.H / (hh * 2.75) if not portrait else self.W / (hh * 2.4)
             vw = self.W / z
-            cx = sx + look * vw * 0.10 + self._edge_shift(shot, look * vw * 0.10, vw, who, t)
             cy = gy - h + hh * 0.85                            # (room above a turban / crown)
+            ff_ = os.getenv("TVTOON_FRAME_FIX", "1") != "0" and not portrait
+            cx = sx + look * vw * 0.10 + self._edge_shift(shot, look * vw * 0.10, vw, who, t,
+                                                           top=(cy - self.H / z / 2) if ff_ else None)
+            bl_ = self._edge_blocker_of(shot, vw, who) if ff_ else None
+            if bl_ and not shot.get("_from_edge"):        # (14 Dec 2026) a headless body beside him: a two-shot
+                return self.framing(dict(shot, type="two", to=bl_, _from_edge=True), t)
             if shot.get("move") == "push":
                 z *= 1.0 + 0.07 * G.ease(u)
             return cx, cy, z
         # medium: from the knees / waist up - with room above the head (a turban / crown was cut by the frame top)
         z = self.H / (h * 0.90) if not portrait else self.W / 620.0
         vw = self.W / z
-        cx_ = sx + look * vw * 0.12 + self._edge_shift(shot, look * vw * 0.12, vw, who, t)
+        ff_ = os.getenv("TVTOON_FRAME_FIX", "1") != "0" and not portrait
+        cx_ = sx + look * vw * 0.12 + self._edge_shift(shot, look * vw * 0.12, vw, who, t,
+                                                        top=(gy - h * 0.65 - self.H / z / 2) if ff_ else None)
         bl_ = self._edge_blocker_of(shot, vw, who)
         if bl_ and not shot.get("_from_edge"):            # someone stands half in the frame: take both in a two-shot
             return self.framing(dict(shot, type="two", to=bl_, _from_edge=True), t)
         return cx_, gy - h * 0.65, z
 
-    def _edge_shift(self, shot, off, vw, who, t):
+    def _edge_shift(self, shot, off, vw, who, t, top=None):
         """the edge correction of a shot, measured ONCE at its first frame (so the camera never jumps inside it)"""
         t0 = shot.get("t0", t)
         key = (id(shot), round(vw, 1), who)
+        up_ = [c for c in self.order if getattr(self.perf[c], "perch_ev", None)]
+        if up_:                                        # (a bird going up / coming down changes what the frame holds)
+            ph_ = tuple(int(self.perch_lift(c, t) > 0.5 * getattr(self.perf[c], "perch_h", 1.0)) for c in up_)
+            key = key + ph_
+            if ph_ != tuple(int(self.perch_lift(c, t0) > 0.5 * getattr(self.perf[c], "perch_h", 1.0)) for c in up_):
+                t0 = t
         cache = self.__dict__.setdefault("_edge_cache", {})
         if key not in cache:
             x0 = self.perf[who].x_at(t0) + off
             self.__dict__["_edge_blocker"] = None
-            cache[key] = self._clear_edges(x0, vw, who, t0) - x0
+            cache[key] = self._clear_edges(x0, vw, who, t0, top=top) - x0
             cache[("blocker",) + key] = self.__dict__.get("_edge_blocker")
+        self.__dict__.setdefault("_edge_last", {})[(id(shot), round(vw, 1), who)] = ("blocker",) + key
         return cache[key]
 
     def _edge_blocker_of(self, shot, vw, who):
-        return self.__dict__.get("_edge_cache", {}).get(("blocker", id(shot), round(vw, 1), who))
+        return self.__dict__.get("_edge_cache", {}).get(self.__dict__.get("_edge_last", {}).get((id(shot), round(vw, 1), who)) or
+                                                        ("blocker", id(shot), round(vw, 1), who))
 
-    def _clear_edges(self, cx, vw, who, t):
+    def _clear_edges(self, cx, vw, who, t, top=None):
         """no one is sliced in half by the edge of a single shot (owner 29 Nov: it looked careless): a person
         standing ACROSS the frame edge is either taken fully out of the frame or fully into it - whichever needs the
         smaller camera move - while the subject stays inside the middle 70 %"""
         if os.getenv("TVTOON_CLEAR_EDGES") == "0":
             return cx
         sx = self.perf[who].x_at(t)
+        if self.perch_lift(who, t) > 0:
+            sx = getattr(self.perf[who], "perch_x", sx)
         for _ in range(2):
             moved = False
             for c in self.order:
@@ -793,6 +847,26 @@ class Scene:
                     continue
                 ox = self.perf[c].x_at(t)
                 half = 0.30 * self.height(c)                   # (half a person's width, arms and turban included)
+                up_ = self.perch_lift(c, t)
+                if up_ > 0:
+                    ox = getattr(self.perf[c], "perch_x", ox)
+                    half = max(half, 0.9 * self.height(c))
+                bot_ = top + vw * self.H / self.W if top is not None else None
+                low_cut = (bot_ is not None and self.puppets[c].spec.get("animal") and
+                           self.gy(c) - up_ > bot_ + 0.01 * vw and self.gy(c) - self.reach(c, t) < bot_ - 0.01 * vw)
+                if top is not None and (low_cut or (self.gy(c) - self.reach(c, t) < top - 0.02 * vw and
+                                                    self.gy(c) - up_ > top + 0.02 * vw)) and abs(ox - cx) < vw / 2 + half:
+                    # (an animal / a bird with only its head over the bottom edge of a medium shot: out too)
+                    # (14 Dec 2026, owner: "pic ketey jachhe") a taller person beside the subject showed as a body
+                    # with no head (his head above the top of a close / medium shot): out of the frame, or a two-shot
+                    sgn_ = 1.0 if ox >= cx else -1.0
+                    d = -sgn_ * (vw / 2 + half + 8 - abs(ox - cx))
+                    if abs((cx + d) - sx) <= vw * 0.38:
+                        cx += d
+                        moved = True
+                    else:
+                        self.__dict__["_edge_blocker"] = c
+                    continue
                 for edge, sgn in ((cx - vw / 2, -1), (cx + vw / 2, 1)):
                     inside = (edge - ox) * sgn                 # >0: how far the person's centre is inside the frame
                     if -half < inside < half * 1.6:            # cut by this edge
@@ -852,6 +926,13 @@ class Scene:
         # a tall (portrait) view is higher than the world picture: the sky and the ground are extended with flat
         # colour, so the camera keeps the people in the lower-middle of the frame instead of at the very bottom
         cy = min(max(cy, vh / 2 - 400), BG.WORLD_H + 150 - vh / 2) if vh < BG.WORLD_H else min(cy, BG.WORLD_H + vh * 0.12 - vh / 2)
+        if self.bg_surface is not None and getattr(self, "_bg_h", None) and os.getenv("TVTOON_FRAME_FIX", "1") != "0" \
+                and self.W >= self.H:
+            # (14 Dec 2026) a close shot low on the ground looked past the bottom of the painting: a dark band at the
+            # bottom of the picture. The view stays inside the painting (top and bottom)
+            b_ = self._bg_y0 + self._bg_h
+            if vh < self._bg_h:
+                cy = max(min(cy, b_ - vh / 2), self._bg_y0 + vh / 2)
         return cx, cy, z
 
     # -------------------------------------------------------------- render
@@ -920,7 +1001,8 @@ class Scene:
                     self._depth = None
             sh = self.shot_at(t)
             if _amb and (sh or {}).get("type") not in ("close", "ecu", "reaction", "ots") and \
-                    getattr(self, "_open_sky", True):
+                    getattr(self, "_open_sky", True) and (z * 1080.0 / self.H <= 1.3 or os.getenv("TVTOON_FRAME_FIX") == "0"):
+                # ((14 Dec 2026) not in a tight shot that shows only the ground: birds flew over the earth)
                 try:
                     ctx.save()
                     ctx.identity_matrix()
@@ -971,6 +1053,12 @@ class Scene:
             ctx.restore()
             ctx.set_matrix(m)
         sun = self.world.sun_dx(t) if self.world is not None else 0.0
+        for tr_ in getattr(self, "trees", None) or []:         # (14 Dec 2026) the tree a bird sits in (perch.py)
+            try:
+                from tvtoon import perch as _PC
+                _PC.draw_tree(ctx, tr_, self.gy(tr_["who"]), t, self.wind, self.look() == "horror")
+            except Exception:
+                pass
         items = [(self.depth[c], 1, i, c) for i, c in enumerate(self.order)]
         sh_ = self.shot_at(t)
         if self.life and (sh_ or {}).get("type") not in ("close", "ecu", "reaction", "ots"):
@@ -1047,7 +1135,16 @@ class Scene:
                                    self.world.hour(t) if self.world else 12.0)
             ctx.restore()
             ctx.set_matrix(m)
-        if self.world is not None:
+        if self.world is not None and self.bg_surface is not None and hasattr(self.world, "draw_weather") \
+                and os.getenv("TVTOON_PAINTED_FORE") != "1":
+            # (14 Dec 2026) on a painted set our drawn place's own foreground (bamboo poles, bushes, grass) stood in
+            # front of the people across the painting: only the weather and the light are kept
+            try:
+                from tvtoon import world as _WD
+                self.world.draw_weather(ctx, self.W, self.H, cam, t, _WD.tod_palette(self.world.hour(t))[2])
+            except Exception:
+                pass
+        elif self.world is not None:
             self.world.draw_front(ctx, self.W, self.H, cam, t)
         for t0_, t1_, who_ in self.transforms:                 # the screen at the moment of the change
             k = t - t0_
@@ -1290,9 +1387,15 @@ class Scene:
                 from tvtoon import flight as FL
                 FL.cloud_seat(ctx, x, gy - fy_, h_full * 0.5, t, self.world.hour(t) if self.world else 12.0,
                               self.look() == "horror")
+            if fy_ and getattr(pf, "perch_ev", None) and getattr(pf, "perch_x", None) is not None:
+                x = pf.perch_x                                 # (a bird up on its branch stays at the branch)
             ctx.save()
             if st.get("float_y"):                              # a ghost floating, a child jumping, a flight
                 ctx.translate(0, -st.get("float_y", 0.0))
+            if st.get("perch_rot"):                            # (14 Dec 2026) hanging from the branch by its feet
+                ctx.translate(x, gy)
+                ctx.rotate(st["perch_rot"])
+                ctx.translate(-x, -gy)
             if st.get("fly_tilt"):                             # the body laid forward into the flight
                 ctx.translate(x, gy - h_full * 0.5)
                 ctx.rotate(st["fly_tilt"])

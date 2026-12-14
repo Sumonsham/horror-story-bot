@@ -455,8 +455,9 @@ class Animal:
         dm = self.dims
         bl, bh, leg, hr = dm["bl"], dm["bh"], dm["leg"], dm["head"]
         ph = wk["phase"] if wk else 0.0
-        flying = bool(wk) and self.sp not in ("peacock",)
-        lift = (bh * 1.6 + math.sin(t * 3) * bh * 0.2) if flying else (abs(math.sin(2 * math.pi * ph)) * bh * 0.3 if wk else 0.0)
+        flying = (bool(wk) or bool(st.get("perch_fly"))) and self.sp not in ("peacock",)
+        lift = (bh * 1.6 + math.sin(t * 3) * bh * 0.2) if flying and not st.get("perch_fly") else (0.0 if flying else None)
+        lift = lift if lift is not None else (abs(math.sin(2 * math.pi * ph)) * bh * 0.3 if wk else 0.0)
         body, belly = self.col["body"], self.col["belly"]
         ctx.save()
         ctx.translate(0, -lift)
