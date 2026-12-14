@@ -20,7 +20,7 @@ seven poses by assembly_qa before it may be called ready.
 import cv2
 import numpy as np
 
-VERSION = 6
+VERSION = 7
 ARM_MIN = 0.24          # shoulder -> fingertips, of the height (the real references measure 0.31-0.37)
 
 
@@ -290,19 +290,7 @@ def _arm(m, gray, rows, side, cx, neck_y, top, bot, H, rgba=None):
                 own_ = np.zeros(m.shape, bool)               # ... but the arm's OWN skin / sleeve there goes with the arm
                 own_[bmask] = dist <= 30
                 skin = cv2.morphologyEx(own_.astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)).astype(bool)
-    # the shoulder joint: inside the top of the arm    # the shoulder joint: inside the top of the arm
-    # the shoulder joint: inside the top of the arm, about half an arm's width in from the outside
-    if outer_pts:
-        top_o = np.mean([p[0] for p in outer_pts[:max(1, len(outer_pts) // 6)]])
-    else:
-        top_o = float(np.where(low[ly.min()])[0].mean())
-    J = (float(top_o + sgn * 0.5 * aw), float(sh_y + 0.45 * aw))
-    if xs_inner:                                            # better: the MIDDLE of the upper arm at that height (half way
-        jy = int(round(J[1]))                               # between its outside and the line against the body)
-        if yv[0] <= jy <= yv[-1]:
-            i_ = jy - int(yv[0])
-            J = (float((xi[i_] + xo[i_]) / 2.0), float(jy))
-    # the arm's axis: from the shoulder to the far end of the hand
+    # J is the watershed-derived shoulder centre computed above.\n    # the arm's axis: from the shoulder to the far end of the hand
     ay, ax = np.where(am)
     d = np.stack([ax, ay], 1).astype(np.float32) - np.array(J, np.float32)
     far = d[np.argmax((d ** 2).sum(1))]
