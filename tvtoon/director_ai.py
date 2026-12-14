@@ -22,7 +22,7 @@ MOVES = ["enter", "leave", "run", "run_away", "approach", "walk", "sit", "stand"
 BODY = ["jump", "dance", "fall", "bow", "nod", "shake", "takeoff", "land", "cruise"]
 HANDS = ["namaste", "wave", "point", "point_up", "clap", "laugh", "think", "shrug", "bless", "give", "scared",
          "hand_chest", "offer", "stop", "chop", "count", "beckon", "head_scratch", "thumbs_up", "arms_crossed", "proud",
-         "reach", "pinch", "spread_arms", "look_back", "turn_away"]
+         "reach", "pinch", "spread_arms", "look_back", "turn_away", "turn_around"]
 VOCAB = MOVES + BODY + HANDS
 
 ASK = """You are the animation director of a Bengali 2D TV cartoon. The puppets can only do these actions:
@@ -31,14 +31,18 @@ BODY: {body}  (takeoff = leaps up into the sky and flies off the top of the pict
                cruise = flies along through the sky in the flying pose)
 HANDS: {hands}  (hand_chest = hand on own chest "I / me"; offer = open palm towards the listener; stop = raised palm;
                chop = hand chops the air for emphasis; count = counting on the fingers; beckon = "come here";
-               thumbs_up; pinch = fingers pinched while explaining; spread_arms = both arms wide "so big / all this")
+               thumbs_up; pinch = fingers pinched while explaining; spread_arms = both arms wide "so big / all this";
+               turn_around = turns the whole body round to look at something behind; look_back = a glance over the
+               shoulder; leave = walks away from the camera into the distance)
 Scene place: {place}{sky}
 People in the scene (id: name): {people}
 Lines (index, speaker, text):
 {lines}
 For every line, say what each person's BODY does, as a film director would stage it - only what the line says or
 clearly implies (an action told by the narrator; a natural hand gesture for a spoken line; a listener's reaction),
-at most 2 actions per person per line, nothing random. A spoken "I will fly" is NOT a flight. In the sky nobody sits
+at most 2 actions per person per line, nothing random. React to what is SAID in each line the way a real person
+would: a frightening line -> the listener steps back or is scared; a question -> think / shrug; a greeting ->
+namaste; a sound or a call from behind -> turn_around; nobody moves when the line gives no reason. A spoken "I will fly" is NOT a flight. In the sky nobody sits
 or walks (use cruise). Answer ONLY JSON: {{"lines": [{{"i": 0, "acts": [{{"who": "<id>", "do": "<action>"}}]}}]}}"""
 
 

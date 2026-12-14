@@ -105,6 +105,9 @@ class Perf:
         self.facing = []     # (t0, turn)
         self.lookbacks = []  # (t0, t1): looking back over the shoulder
         self.backs = []      # (t0, t1): standing with the back to us (29 Nov 2026: 'turns his back', 'মুখ ফিরিয়ে')
+        self.turnarounds = []   # (t0, t1): turns the WHOLE body round to look behind, and back (14 Dec 2026)
+        self.recedes = []       # (t0, t1): walks away from the camera into the distance (14 Dec 2026)
+        self.hidden = []        # (t0, t1): gone into the distance - not drawn
         self.acts = []       # (t0, t1, kind): jump / dance / nod / shake / bow / fall (actions.py, from the story)
         self.side_talk = False
         self.facing_side = None
@@ -470,6 +473,29 @@ class Perf:
             self._side(st, t, scene, x, side_d, mv, ride, emo, P)
         elif any(b0 <= t < b1 for b0, b1 in self.backs):
             st["back"] = True                                      # the back view (no face, the back of the costume)
+        for r0, r1 in self.recedes:                                # (owner, 14 Dec 2026: "dure hete jachhe")
+            if r0 <= t < r1:
+                u_ = t - r0
+                st["back"] = True
+                st["recede"] = max(0.0, min(1.0, u_ / max(0.5, r1 - r0)))
+                ph_ = 2 * math.pi * u_ / 0.95                      # the legs and arms of a walk seen from behind
+                for s_, sg in (("a", 1.0), ("b", -1.0)):
+                    rot["thigh_" + s_] = rot.get("thigh_" + s_, 0.0) + sg * D(7) * math.sin(ph_)
+                    rot["shin_" + s_] = rot.get("shin_" + s_, 0.0) + D(14) * max(0.0, sg * math.sin(ph_))
+                    rot["uarm_" + s_] = rot.get("uarm_" + s_, 0.0) - sg * D(9) * math.sin(ph_)
+                st["float_y"] = st.get("float_y", 0.0) + abs(math.sin(ph_)) * P["H"] * 0.008
+        for q0, q1 in self.turnarounds:                            # (owner: "ghure takano") the whole body turns round
+            if q0 <= t < q1:
+                u_, T_ = t - q0, q1 - q0
+                ed = min(0.45, T_ * 0.25)
+                if u_ < ed or u_ > T_ - ed:
+                    k_ = (u_ / ed) if u_ < ed else ((T_ - u_) / ed)
+                    st["turn"] = st["head_turn"] = 0.9 * max(0.0, min(1.0, k_)) * (1 if (len(self.cid) % 2) else -1)
+                    st.pop("side", None)
+                    st.pop("back", None)
+                else:
+                    st["back"] = True
+                    st.pop("side", None)
         self._acts(st, t, P)
         self._fingers(st, t, sp)
         try:                                                       # (2 Dec 2026) the air: hover, take-off, flight, landing

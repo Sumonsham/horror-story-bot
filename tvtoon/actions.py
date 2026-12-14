@@ -73,6 +73,10 @@ CUES = [
               "holding the lamp", "holding a lamp", "holds the lamp", "holds up", "with a lantern", "with his lantern",
               "with a torch", "with a small lantern", "লণ্ঠন হাতে", "টর্চ হাতে", "হ্যারিকেন হাতে", "প্রদীপ হাতে",
               "लालटेन लिए", "टॉर्च लिए"]),
+    ("turn_around", ["turned around", "turns around", "turned round", "turns round", "looked behind", "looks behind",
+                     "looked back over", "spun round", "spun around", "পেছন ফিরে তাকা", "পিছন ফিরে তাকা", "পেছনে তাকা",
+                     "পিছনে তাকা", "পিছু ফিরে তাকা", "ঘুরে তাকা", "ঘাড় ঘুরিয়ে পেছনে", "ঘুরে দাঁড়া", "पीछे मुड़",
+                     "मुड़कर देखा", "पलटकर देखा"]),
     ("turn_away", ["turns his back", "turned his back", "turns her back", "turned her back", "turns away", "turned away",
                    "faces away", "facing away", "with his back to", "with her back to", "পিঠ ফিরিয়ে", "মুখ ফিরিয়ে নি",
                    "উল্টো দিকে ফিরে", "मुँह फेर", "पीठ फेर", "पीठ करके"]),
@@ -295,6 +299,11 @@ class Director:
             self._dir = away
             if act == "hide":
                 out.append(("after", self._walk(a, self.x[a] + away * 520, "run")))
+            elif act == "leave" and __import__("os").environ.get("TVTOON_REF_STYLE", "1") != "0" and not self.sky \
+                    and not self.animal(a):
+                # (owner, 14 Dec 2026: "dure hete jachhe") goes AWAY from the camera into the distance, back to us
+                out.append(("after", {"who": a, "recede": 3.4}))
+                self.gone.add(a)
             else:
                 out.append(("after", self._walk(a, self.x[a] + away * 2000, "run" if act == "run_away" else "walk")))
                 self.gone.add(a)
@@ -493,6 +502,9 @@ class Director:
                     k = ACTS[x] if not (self.animal(a) and x == "bow") else "nod"
                     out.append(("during" if k in ("nod", "shake", "cruise") else "before", {"who": a, "act": k}))
                     self.log.append(f"{a}: {x}")
+                if x == "turn_around" and a not in self.fixed:  # (14 Dec 2026) the whole body turns round
+                    out.append(("during", {"who": a, "turn_around": 2.4}))
+                    self.log.append(f"{a}: turn_around")
                 if x == "turn_away" and a not in self.fixed:   # 29 Nov 2026: the back view
                     out.append(("during", {"who": a, "turn_away": 2.6}))
                     self.log.append(f"{a}: turn_away")

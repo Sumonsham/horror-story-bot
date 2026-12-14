@@ -468,6 +468,15 @@ class Scene:
                 t1 = t0 + float(b["turn_away"])
                 pf.backs.append((t0, t1))
                 shot = {"type": "medium"}
+            elif "turn_around" in b:                           # (14 Dec 2026) the whole body turns round to look behind
+                t1 = t0 + float(b["turn_around"])
+                pf.turnarounds.append((t0, t1))
+                shot = {"type": "medium"}
+            elif "recede" in b:                                # (14 Dec 2026) walks away into the distance
+                t1 = t0 + float(b["recede"])
+                pf.recedes.append((t0, t1))
+                pf.hidden.append([t1, 1e9])
+                shot = {"type": "wide", "who": b["who"]}
             elif "look_back" in b:                             # turn and look back over the shoulder
                 t1 = t0 + float(b["look_back"])
                 pf.lookbacks.append((t0, t1))
@@ -1425,8 +1434,31 @@ class Scene:
     def _draw_person(self, ctx, cid, t, sun, st=None, x=None, lift=0.0, shadow=True):
         if True:
             pf = self.perf[cid]
+            if any(h0 <= t < h1 for h0, h1 in getattr(pf, "hidden", ())):
+                return                                         # (gone into the distance)
             if st is None:
                 st, x = pf.state(t, self)
+            rc_ = st.get("recede")
+            if rc_ is not None:                                # (14 Dec 2026) walking away: smaller and higher up the
+                k_ = rc_ * rc_ * (3 - 2 * rc_)                  # picture (toward the horizon), fading at the end
+                s_ = 1.0 - 0.6 * k_
+                gy0_ = self.gy(cid)
+                hh_ = pf.pp.P["H"] * self.cscale(cid)
+                others_ = [self.perf[o].x_at(t) for o in self.order if o != cid]
+                dir_ = 1.0 if (not others_ or x >= sum(others_) / len(others_)) else -1.0
+                ctx.save()                                     # (away and to the side, down the path - not into a wall)
+                ctx.translate(x + dir_ * 0.65 * hh_ * k_, gy0_ - 0.36 * hh_ * k_)
+                ctx.scale(s_, s_)
+                ctx.translate(-x, -gy0_)
+                ctx.push_group()
+                st2 = dict(st)
+                st2.pop("recede", None)
+                self._draw_person(ctx, cid, t, sun, st=st2, x=x, lift=lift, shadow=shadow)
+                pat_ = ctx.pop_group()
+                ctx.set_source(pat_)
+                ctx.paint_with_alpha(max(0.0, min(1.0, (1.0 - rc_) / 0.45)))
+                ctx.restore()
+                return
             if pf.side_talk and not self.riding(cid, t) and not pf.moves:
                 partner = self.dialogue_partner(cid, t)
                 if partner and partner in self.perf:
