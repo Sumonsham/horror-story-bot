@@ -160,10 +160,10 @@ def _watershed_arm_partition(rgba, body_mask, free_arm_seed, side, torso_x, shou
     pad = max(12, int(0.18 * height))
     xmid = int(round(torso_x))
     if side == "far":
-        x0, x1 = max(0, xmid - int(0.34 * height) - pad), min(w, xmid + int(0.04 * height))
+        x0, x1 = max(0, xmid - int(0.75 * height) - pad), min(w, xmid + int(0.04 * height))
     else:
-        x0, x1 = max(0, xmid - int(0.04 * height)), min(w, xmid + int(0.34 * height) + pad)
-    y0, y1 = max(0, shoulder_y - int(0.04 * height)), min(h, gap_y + int(0.08 * height))
+        x0, x1 = max(0, xmid - int(0.04 * height)), min(w, xmid + int(0.75 * height) + pad)
+    y0, y1 = max(0, shoulder_y - int(0.04 * height)), min(h, gap_y + int(0.55 * height))
     if x1 <= x0 or y1 <= y0:
         return None, "invalid arm watershed region"
     roi = alpha[y0:y1, x0:x1]
