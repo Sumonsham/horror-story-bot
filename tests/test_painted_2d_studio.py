@@ -80,7 +80,7 @@ def test_cinematic_25d_defaults_and_render(tmp_path):
 
 def test_v4_workflow_zero_cut_voice_and_cinematic_prebuild(tmp_path):
     yml = open(os.path.join(ROOT, ".github/workflows/horror-story.yml"), encoding="utf-8").read()
-    assert "ANIM_MODE: ${{ vars.ANIM_MODE || 'cartoon25d' }}" in yml
+    assert "ANIM_MODE: ${{ vars.ANIM_MODE || 'tvtoon' }}" in yml          # (14 Dec 2026, the owner: the vector horror cartoon)
     assert "assets/cinematic_shots" in yml
     assert 'cron: "0 22 * * *"' in yml
     assert "espeakng-loader" in yml and "espeak-ng" in yml

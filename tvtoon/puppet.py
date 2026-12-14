@@ -1102,11 +1102,12 @@ def body_parts(spec, P):
             sway = C.st.get("cloth", 0.0) * r * 0.6
             l_, r_ = (ka, lo_a, -1) if ka[0] <= kb[0] else (kb, lo_b, -1), (kb, lo_b, 1) if ka[0] <= kb[0] else (ka, lo_a, 1)
             (kl, yl, _), (kr, yr, _) = l_, r_
-            return [(-hp, top), (hp, top), (hp * 1.06, H * 0.05), (kr[0] + r * 1.75 + sway, yr - r * 0.2),
-                    (kr[0] + r * 1.2 + sway, yr + r * 0.25), (kr[0] - r * 0.9 + sway, yr + r * 0.1),
-                    ((kl[0] + kr[0]) / 2 + sway, mid_y), (kl[0] + r * 0.9 + sway, yl + r * 0.1),
-                    (kl[0] - r * 1.2 + sway, yl + r * 0.25), (kl[0] - r * 1.75 + sway, yl - r * 0.2),
-                    (-hp * 1.06, H * 0.05)]
+            # (14 Dec 2026: the first drape read as a balloon skirt) closer to the legs, a clear gap between the knees
+            return [(-hp, top), (hp, top), (hp * 1.0, H * 0.05), (kr[0] + r * 1.3 + sway, yr - r * 0.2),
+                    (kr[0] + r * 1.0 + sway, yr + r * 0.25), (kr[0] - r * 0.8 + sway, yr + r * 0.1),
+                    ((kl[0] + kr[0]) / 2 + sway, mid_y - P["thigh"] * 0.18), (kl[0] + r * 0.8 + sway, yl + r * 0.1),
+                    (kl[0] - r * 1.0 + sway, yl + r * 0.25), (kl[0] - r * 1.3 + sway, yl - r * 0.2),
+                    (-hp * 1.0, H * 0.05)]
 
         def dh_sil(ctx, C):
             ctx.new_path()
@@ -1134,7 +1135,7 @@ def body_parts(spec, P):
                 G.line(ctx, [(kx * 0.3, H * 0.09), (kx * 0.75, ky - r * 0.4)], lw * 0.45, fold)
             # the kochi: the pleated front fold from the waist down the middle, its hem in a zigzag
             cy0, cy1 = -P["pelvis_up"] * 0.6, pts[6][1] + P["shin"] * 0.75
-            w0, w1 = P["hip"] * 0.16, P["hip"] * 0.24
+            w0, w1 = P["hip"] * 0.12, P["hip"] * 0.17
             sw = C.st.get("cloth", 0.0) * r * 0.8
             kp = [(-w0, cy0), (w0, cy0), (w1 + sw, cy1 - r * 0.3), (w1 * 0.5 + sw, cy1), (sw, cy1 - r * 0.35),
                   (-w1 * 0.5 + sw, cy1), (-w1 + sw, cy1 - r * 0.3)]

@@ -16788,6 +16788,9 @@ def main():
                         bg_style = _c25bg.CARTOON25D_STYLE
                     except Exception:
                         bg_style = ART_STYLE
+                    from tvtoon import paintbg as _PBh
+                    if env("TVTOON_HANDPAINT") != "0":       # (owner, 14 Dec 2026: "background hatey aka") hand-painted
+                        bg_style = _PBh.HORROR_STYLE
                     _ps_props = ", ".join((s.get("production_spec") or {}).get("props") or [])
                     _props_txt = f" Key objects and details present: {_ps_props}." if _ps_props else ""
                     bg_prompt = (
@@ -16795,6 +16798,16 @@ def main():
                         f"{s.get('place', '')}. {story.get('setting', '')}.{_props_txt} {s.get('action', '')[:160]}. Style: {bg_style}."
                     )
                     if make_image(cast, bg_prompt, s.get("place", ""), [], bg_25, seed + 700 + i):
+                        # (14 Dec 2026) a painted face / dark figure in the set stood behind our characters:
+                        # painted once more, empty (PAINT_PEOPLE_CHECK=0 = no check)
+                        try:
+                            from PIL import Image as _Im
+                            if env("PAINT_PEOPLE_CHECK") != "0" and _PBh.people(_Im.open(bg_25)):
+                                log(f"    set {i + 1} has a painted person in it - painting it again, empty")
+                                make_image(cast, _PBh.NO_PEOPLE + bg_prompt, s.get("place", ""), [], bg_25,
+                                           seed + 750 + i)
+                        except Exception:
+                            pass
                         sc_tv.setdefault("world", {})["_bg_image"] = bg_25
                 p_ = tvbot.still(tv_ep, i, os.path.join(WORK, f"tv_still_{i:02d}.jpg"), W, H)
                 shots_per_scene.append([p_] * max(1, len(lines)))

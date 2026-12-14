@@ -27,7 +27,9 @@ GESTURES = {
     "namaste": {"a": ("ik", -0.02, 0.38, -178, "flat"), "b": ("ik", -0.02, 0.38, -178, "flat")},
     "clap": {"a": ("ik", -0.02, 0.45, -175, "flat"), "b": ("ik", -0.02, 0.45, -175, "flat"), "clap": 3.0},
     "hips": {"a": ("ik", 0.92, 0.95, 60, "fist"), "b": ("ik", 0.92, 0.95, 60, "fist")},
-    "scared": {"a": ("ik", 0.95, 0.24, -150, "open"), "b": ("ik", 0.95, 0.24, -150, "open"), "over": True},   # (30 Nov: at the chest - never over the mouth)
+    # (14 Dec 2026: both open hands held out at the shoulders looked odd in a close shot) a frightened person
+    # clutches the chest with one hand, the other half-raised and drawn in
+    "scared": {"a": ("ik", 0.10, 0.30, -165, "fist"), "b": ("ik", 0.55, 0.42, -125, "open"), "over": True},
     "think": {"a": ("ik", 0.1, -0.14, -170, "fist"), "over": True},
     "belly_laugh": {"a": ("ik", 0.55, 0.92, -110, "open"), "b": ("ik", 0.55, 0.92, -110, "open")},
     # (24 Nov 2026, the owner's audit: more acting) holding a lantern / torch out, reaching for someone, a hand over

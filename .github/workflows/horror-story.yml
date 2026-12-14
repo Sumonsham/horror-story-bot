@@ -245,7 +245,10 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
           # 23 Nov 2026, the owner: "from now on the horror story comes out as a cartoon" -> tvtoon is the default.
           # (to go back: repo Settings > Variables, TVTOON_OFF = 1; then ANIM_MODE works as before)
-          ANIM_MODE: ${{ vars.ANIM_MODE || 'cartoon25d' }}
+          # 14 Dec 2026, the owner ("Ok ... sob complete kore push korun duto bot ei"): the horror story is drawn by
+          # the VECTOR cartoon (tvtoon, the model-video look) - repo variable ANIM_MODE=cartoon25d = the painted 2.5D
+          ANIM_MODE: ${{ vars.ANIM_MODE || 'tvtoon' }}
+          HORROR_VECTOR_LEGACY: ${{ vars.HORROR_VECTOR_LEGACY || '1' }}
           PREP_HOURS: ${{ vars.PREP_HOURS }}               # the 4 AM character-asset run: at most this many hours (empty = 5)
           TVTOON_LOOK: ${{ vars.TVTOON_LOOK }}             # empty = the cinematic film look; flat = the plain TV cartoon
           ANIM_QUALITY: ${{ vars.ANIM_QUALITY }}           # BALANCED (default) or FAST

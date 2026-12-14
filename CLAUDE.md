@@ -487,4 +487,18 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   brighter (faint sheen); scene TVTOON_LIFT (default 1.12, a gentle lift of the darks); rain streaks + wet haze when the
   scene's weather / place says rain (TVTOON_RAIN=0 off). The HORROR production engine is still the painted 2.5D one -
   the vector look for horror videos only after the owner approves the demo (ANIM_MODE + HORROR_VECTOR_LEGACY).
+  Completed + HORROR SWITCHED (owner, 14 Dec 2026 08:21: "Ok ... sob complete kore push korun duto bot ei"):
+  horror-story.yml ANIM_MODE default `tvtoon` + HORROR_VECTOR_LEGACY default 1 (repo variable ANIM_MODE=cartoon25d = the
+  painted 2.5D engine back). Horror tvtoon sets use paintbg.HORROR_STYLE (hand-painted, readable night) and get the
+  painted-people check. "Big shadow in the background" (owner's screenshot of the 7 AM cartoon): the cinema school's
+  'profile backlighting the SUBJECT' note made FLUX paint a huge dark figure into the set - set prompts now start
+  'An EMPTY place with nobody in it, no figure and no silhouette', `paintbg.set_cinema` drops cinema sentences about a
+  subject / person / silhouette / face, and `paintbg.silhouettes` (a dark, head-narrower-than-body blob in a bright
+  set; doors / windows = full rectangles skipped) counts in `paintbg.people` -> the set is painted again.
+  Colourful sets (owner: "background ta eto sada keno ... colorful korun"): `paintbg.vivid` on every loaded set
+  (haze taken off, CLAHE, colour x1.35; horror only CLAHE; TVTOON_VIVID=0 off); kids look by day: real contrast, no
+  lift toward white, colour x1.32 on the frame; KIDS_STYLE asks VIVID SATURATED colours, no haze. Also: profile view
+  draws the gamchha (head / waist / neck) and the checked lungi, a looser side dhoti; the scared gesture = one fist at
+  the chest, the other hand drawn in (the two open hands held out looked odd in close shots); front dhoti closer to
+  the legs (it read as a balloon skirt).
 

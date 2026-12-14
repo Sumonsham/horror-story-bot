@@ -144,6 +144,7 @@ class Scene:
                 from tvtoon import paintbg as _PB
                 _bw, _bh = int(BG.WORLD_W + 1400), int(BG.WORLD_H + 620)
                 _src = _PILImage.open(str(self._bg_image_path)).convert("RGB")
+                _src = _PB.vivid(_src, self.spec.get("horror") or str(self.spec.get("look", "")) == "horror")
                 self._bg_y0 = -400.0
                 if os.getenv("TVTOON_BG_LOCK", "1") != "0":
                     # 30 Nov 2026 (owner: "they walk on the walls, on the side walls, over the doors"): the painting
@@ -1141,7 +1142,10 @@ class Scene:
         x = np.arange(256, dtype=np.float32) / 255.0
         night = hour >= 19.5 or hour < 5.0
         dusk = 16.5 <= hour < 19.5 or 5.0 <= hour < 7.0
-        s_amt = {"horror": 0.14, "film": 0.1, "kids": 0.05}.get(look, 0.1)
+        # (owner, 14 Dec 2026: "background ta eto sada keno ... ektu colorful korun") the children's day picture
+        # gets real contrast; it is no longer lifted toward white
+        vivid = os.environ.get("TVTOON_VIVID", "1") != "0"
+        s_amt = {"horror": 0.14, "film": 0.1, "kids": 0.14 if vivid else 0.05}.get(look, 0.1)
         # brighter (owner, 24 Nov 2026): the picture is exposed up (more at night, so the faces are always seen);
         # TVTOON_BRIGHT scales it (1.0 = this, 1.2 = still brighter, 0.8 = darker)
         try:
@@ -1150,7 +1154,7 @@ class Scene:
             bk = 1.0
         # (28 Nov 2026: a children's night scene - the sweet shop at midnight - was nearly black: the kids' look
         # lifts the night much more; night stays blue, but the faces and the room are always clearly seen)
-        gain = 1.0 + bk * ({"horror": 0.16, "film": 0.12, "kids": 0.12}.get(look, 0.1)
+        gain = 1.0 + bk * ({"horror": 0.16, "film": 0.12, "kids": 0.0 if (vivid and not night) else 0.12}.get(look, 0.1)
                            + ((0.75 if look == "kids" else 0.22) if night else (0.25 if look == "kids" and dusk else 0.0)))
         xe = 1.0 - (1.0 - x) ** gain                                         # lifts darks and mids, keeps whites
         curve = xe + s_amt * (xe - 0.5) * (1 - np.abs(2 * xe - 1)) * 1.6      # contrast around the middle
@@ -1193,6 +1197,14 @@ class Scene:
             out = cv2.addWeighted(out, 1.0, g, a, -a * 128)
         # (owner, 14 Dec 2026: "ektu light bariye") a gentle lift of the darks and mids - faces read in a night scene
         lift = float(os.environ.get("TVTOON_LIFT", "1.12") or 1.0)
+        night_ = hour >= 19.5 or hour < 5.0
+        if look == "kids" and not night_:
+            lift = 1.0                                  # (a children's day picture is not lifted - it went pale)
+        if look == "kids" and os.environ.get("TVTOON_VIVID", "1") != "0":
+            # vivid colours: more saturation (the painted sets came out pale and milky)
+            hsv = cv2.cvtColor(out, cv2.COLOR_BGR2HSV).astype(np.float32)
+            hsv[..., 1] = np.clip(hsv[..., 1] * 1.32 + 6, 0, 255)
+            out = cv2.cvtColor(hsv.astype(np.uint8), cv2.COLOR_HSV2BGR)
         if abs(lift - 1.0) > 0.01:
             if "_lift_lut" not in self.__dict__:
                 x_ = np.arange(256, dtype=np.float32) / 255.0

@@ -29,14 +29,19 @@ import numpy as np
 # like a traditional animated film's painted background (TVTOON_HANDPAINT=0 = the earlier picture-book style)
 KIDS_STYLE = (("hand-painted animation background art, traditional gouache and watercolour on paper with visible soft "
                "brush strokes and paper grain, painted by a background artist for a modern 2D animated feature film, "
-               "Indian Bengali setting, rich natural light and soft shadows, layered depth with atmospheric haze, "
-               "warm friendly colours, flat ground, family friendly, no text, no letters, no watermark")
+               "Indian Bengali setting, VIVID SATURATED colours (deep greens, bright blue sky, warm earth, colourful "
+               "flowers), crisp clear details, rich natural light and soft shadows, layered depth, NO haze, NO mist, "
+               "not pale, flat ground, family friendly, no text, no letters, no watermark")
               if __import__("os").environ.get("TVTOON_HANDPAINT", "1") != "0" else
               ("bright cheerful children's picture-book cartoon background painting, Indian Bengali setting, soft "
                "clean outlines, warm friendly colours, gentle sunlight, simple readable shapes, flat ground, "
                "family friendly, no text, no letters, no watermark"))
-HORROR_STYLE = ("2.5D dark Bengali horror cartoon background illustration, crisp ink outlines, painted depth, cold "
-                "blue shadows with warm lamp light, eerie but not gory, no text, no letters, no watermark")
+HORROR_STYLE = (("hand-painted Bengali horror cartoon background art, gouache on paper with visible brush strokes, "
+                 "detailed rural Bengal setting, painted depth, cold blue night shadows with warm lamp light, readable "
+                 "(not pitch dark), eerie but not gory, no text, no letters, no watermark")
+                if __import__("os").environ.get("TVTOON_HANDPAINT", "1") != "0" else
+                ("2.5D dark Bengali horror cartoon background illustration, crisp ink outlines, painted depth, cold "
+                 "blue shadows with warm lamp light, eerie but not gory, no text, no letters, no watermark"))
 
 _DAY = [(8, "early morning, soft golden light"), (12, "bright morning sunlight"), (15, "sunny midday"),
         (17.5, "warm late afternoon light"), (19, "orange sunset sky"), (20.5, "blue evening dusk with lit lamps"),
@@ -151,6 +156,67 @@ def usable(img):
     return True, "ok"
 
 
+def vivid(img, horror=False):
+    """(owner, 14 Dec 2026: "background ta eto sada keno? kichu dekha jai na ... ektu colorful korun") a pale, milky
+    painting is cleared: the haze taken off (each channel's own dark level pulled down), local contrast (CLAHE on the
+    lightness) and stronger colour. Horror sets only get the local contrast. TVTOON_VIVID=0 = the painting as made."""
+    import os as _os
+    if _os.environ.get("TVTOON_VIVID", "1") == "0":
+        return img
+    try:
+        import cv2
+        a = cv2.cvtColor(np.asarray(img.convert("RGB")), cv2.COLOR_RGB2BGR).astype(np.float32)
+        if not horror:
+            lo = np.percentile(a.reshape(-1, 3), 1.5, axis=0)              # the haze: every colour lifted by it
+            a = np.clip((a - lo * 0.85) / (255.0 - lo * 0.85) * 255.0, 0, 255)
+        lab = cv2.cvtColor(a.astype(np.uint8), cv2.COLOR_BGR2LAB)
+        lab[..., 0] = cv2.createCLAHE(clipLimit=1.8 if not horror else 1.4, tileGridSize=(8, 8)).apply(lab[..., 0])
+        b = cv2.cvtColor(lab, cv2.COLOR_LAB2BGR)
+        if not horror:
+            hsv = cv2.cvtColor(b, cv2.COLOR_BGR2HSV).astype(np.float32)
+            hsv[..., 1] = np.clip(hsv[..., 1] * 1.35 + 8, 0, 255)
+            b = cv2.cvtColor(hsv.astype(np.uint8), cv2.COLOR_HSV2BGR)
+        from PIL import Image
+        return Image.fromarray(cv2.cvtColor(b, cv2.COLOR_BGR2RGB))
+    except Exception:
+        return img
+
+
+def silhouettes(img):
+    """dark person-shaped figures painted into a BRIGHT set (a backlit 'subject' - the 14 Dec 7 AM cartoon had a big
+    black figure standing in its temple painting; YuNet cannot see a face that is not drawn). 0 for a night picture."""
+    try:
+        import cv2
+        im_ = img.convert("RGB")
+        a = np.asarray(im_.resize((448, max(64, int(448 * im_.height / im_.width)))))
+        v = cv2.cvtColor(a, cv2.COLOR_RGB2HSV)[..., 2]
+        if float(v.mean()) < 95:
+            return 0
+        dark = (v < min(72.0, 0.42 * float(v.mean()))).astype(np.uint8)
+        dark = cv2.morphologyEx(dark, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+        n, lab, st, _ = cv2.connectedComponentsWithStats(dark, 8)
+        H, W = dark.shape
+        found = 0
+        for i in range(1, n):
+            x, y, w, h, area = st[i]
+            if area < 0.012 * H * W or h < 0.3 * H or not (1.3 <= h / max(1, w) <= 6.0):
+                continue
+            fill_ = area / float(w * h)
+            if fill_ < 0.45 or fill_ > 0.86:               # a door / window / shadowed doorway is a full rectangle
+                continue
+            blob = lab[y:y + h, x:x + w] == i
+            top_w = blob[:max(1, h // 5)].sum(1).mean()
+            mid_w = blob[int(h * 0.45):int(h * 0.65)].sum(1).mean()
+            if top_w > 0.95 * mid_w:                        # a figure: the head is narrower than the body
+                continue
+            if (x <= 1 or x + w >= W - 1) and area < 0.05 * H * W:          # a thin frame-edge trunk is not a figure
+                continue
+            found += 1
+        return found
+    except Exception:
+        return 0
+
+
 def people(img):
     """how many PAINTED faces a set painting has (owner, 14 Dec 2026: "background er modhye boro cartoon er chaya" -
     a painted figure stood behind our animated characters). YuNet faces (act25d's cached model); the body detector
@@ -158,9 +224,19 @@ def people(img):
     try:
         import act25d as A
         bgr = np.ascontiguousarray(np.asarray(img.convert("RGB"))[..., ::-1])
-        return len([f for f in A._yunet(bgr) if f[14] >= 0.75 and f[2] >= 0.025 * bgr.shape[1]])
+        return len([f for f in A._yunet(bgr) if f[14] >= 0.75 and f[2] >= 0.025 * bgr.shape[1]]) + silhouettes(img)
     except Exception:
-        return 0
+        return silhouettes(img)
+
+
+def set_cinema(note):
+    """a cinema-school note made fit for an EMPTY set: sentences about a subject / person / silhouette / face are
+    dropped (a 'backlit subject' note painted a big dark figure into the place)"""
+    import re as _re
+    keep = [x for x in _re.split(r"(?<=[.;])\s+", note or "")
+            if not _re.search(r"subject|person|people|figure|silhouette|character|actor|face|profile|portrait|"
+                              r"protagonist|hero|eyes|skin", x, _re.I)]
+    return " ".join(keep).strip()
 
 
 NO_PEOPLE = ("ABSOLUTELY EMPTY PLACE: there is NOBODY in this picture - no person, no figure, no silhouette, no "

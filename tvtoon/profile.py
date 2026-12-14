@@ -284,10 +284,13 @@ def draw(pp, ctx, st, x, y, scale):
     _leg(ctx, pp, J, "far", col, far_k, lw)
     _hair_hanging(ctx, pp, J, st, col, lw)
     _leg(ctx, pp, J, "near", col, 1.0, lw)
-    if typ in ("saree", "frock"):
+    lungi = typ == "kurta_dhoti" and spec["costume"].get("lower") == "lungi"
+    if typ in ("saree", "frock") or lungi:
         _skirt(ctx, pp, J, st, col, lw)
     _torso(ctx, pp, J, st, col, top, lw)
+    _gamchha_body(ctx, pp, J, st, col, lw)
     _head(ctx, pp, J, st, col, lw)
+    _gamchha_head(ctx, pp, J, st, col, lw)
     _over_cloth(ctx, pp, J, st, col, lw)
     _arm(ctx, pp, J, "near", col, top, 1.0, lw)
     if STYLE_V3:                                     # the arm grows out of the body: no seam at the shoulder
@@ -325,9 +328,10 @@ def _leg(ctx, pp, J, side, col, k, lw):
     elif typ == "kurta_dhoti":
         c = _sh(col["dhoti"], k)
         mid = (kn[0] + (an[0] - kn[0]) * 0.78, kn[1] + (an[1] - kn[1]) * 0.78)
+        wd = 1.3 if os.environ.get("TVTOON_STYLE_V4", "1") != "0" else 1.0   # (V4: a loose draped dhoti, not trousers)
         parts += [(lambda: _limb(ctx, kn, an, r * 0.8, r * 0.62), skin, None),
-                  (lambda: _limb(ctx, hip, kn, r * 1.55, r * 1.35), c, None),
-                  (lambda: _limb(ctx, kn, mid, r * 1.35, r * 1.2), c, None)]
+                  (lambda: _limb(ctx, hip, kn, r * 1.55 * wd, r * 1.35 * wd), c, None),
+                  (lambda: _limb(ctx, kn, mid, r * 1.35 * wd, r * 1.25 * wd), c, None)]
     elif typ == "tshirt_shorts":
         c = _sh(col["shorts"], k)
         mid = (hip[0] + (kn[0] - hip[0]) * 0.72, hip[1] + (kn[1] - hip[1]) * 0.72)
@@ -517,6 +521,41 @@ def _torso(ctx, pp, J, st, col, top, lw):
     _group(ctx, [p for p in parts if p[0] is not None], lw)
 
 
+def _gamchha_body(ctx, pp, J, st, col, lw):
+    """(14 Dec 2026) the gamchha round the waist / round the neck, seen from the side"""
+    P, spec = pp.P, pp.spec
+    acc = spec.get("accessories", [])
+    f, cd = J["on_spine"], J["cd"]
+    if "gamchha_waist" in acc:
+        c = col.get("gamchha_waist", col.get("gamchha", G.rgb("#2e9a6a")))
+        pts = [f(0.16, -0.62 * cd), f(0.16, 0.62 * cd), f(0.05, 0.64 * cd), f(0.05, -0.64 * cd)]
+        _group(ctx, [(lambda: G.smooth(ctx, pts, tension=0.2), c, None)], lw)
+        knot = [f(0.11, 0.6 * cd), f(0.11, 0.78 * cd), f(-0.08, 0.74 * cd), f(-0.06, 0.6 * cd)]
+        _group(ctx, [(lambda: G.smooth(ctx, knot, tension=0.25), G.shade(c, 0.92), None)], lw)
+    if "gamchha_neck" in acc:
+        c = col.get("gamchha_neck", G.rgb("#b8312f"))
+        pts = [f(0.99, 0.05 * cd), f(0.99, 0.42 * cd), f(0.62, 0.66 * cd), f(0.5, 0.6 * cd), f(0.9, 0.18 * cd)]
+        _group(ctx, [(lambda: G.smooth(ctx, pts, tension=0.3), c, None)], lw)
+
+
+def _gamchha_head(ctx, pp, J, st, col, lw):
+    if "gamchha_head" not in pp.spec.get("accessories", []):
+        return
+    _, _, (Dp, hh, ox) = head_profile(pp, st.get("face", {}))
+    c = col.get("gamchha_head", G.rgb("#b8312f"))
+    back = st["side"].get("head_back", 0.0) > 0.5
+    ctx.save()
+    _head_frame(ctx, J, pp, back)
+    pts = [(ox - 0.5 * Dp, -0.66 * hh), (ox - 0.47 * Dp, -0.84 * hh), (ox + 0.05 * Dp, -0.95 * hh), (ox + 0.4 * Dp, -0.86 * hh),
+           (ox + 0.44 * Dp, -0.72 * hh), (ox + 0.05 * Dp, -0.80 * hh), (ox - 0.3 * Dp, -0.7 * hh)]
+    _group(ctx, [(lambda: G.smooth(ctx, pts, tension=0.3), c, None)], lw)
+    ctx.new_path()                                         # the knot at the back of the head
+    G.ellipse(ctx, ox - 0.53 * Dp, -0.74 * hh, 0.08 * Dp, 0.07 * hh)
+    ctx.set_source_rgb(*G.shade(c, 0.85))
+    ctx.fill()
+    ctx.restore()
+
+
 def _skirt(ctx, pp, J, st, col, lw):
     """saree (to the ankles) or frock (to the knees), following the legs"""
     P, spec = pp.P, pp.spec
@@ -527,7 +566,8 @@ def _skirt(ctx, pp, J, st, col, lw):
     kn = [J["knee_near"], J["knee_far"]]
     an = [J["ankle_near"], J["ankle_far"]]
     seated = min(k[1] for k in kn) < hip[1] + P["thigh"] * 0.55
-    c = col["saree" if typ == "saree" else "frock"]
+    lungi = typ == "kurta_dhoti"
+    c = col["dhoti"] if lungi else col["saree" if typ == "saree" else "frock"]
     if seated:
         k = max(kn, key=lambda p: p[0])
         a = max(an, key=lambda p: p[0])
@@ -542,6 +582,10 @@ def _skirt(ctx, pp, J, st, col, lw):
             hy = max(a_[1] for a_ in an) - P["foot_h"] * 1.0
             fx = max(a_[0] for a_ in an) + r * 1.7
             bx = min(a_[0] for a_ in an) - r * 1.7
+        elif lungi:                                           # a lungi: to the mid-shin, loose round the legs
+            hy = max(a_[1] for a_ in an) - P["shin"] * 0.42
+            fx = max(k_[0] for k_ in kn) + r * 2.0
+            bx = min(k_[0] for k_ in kn) - r * 2.0
         else:
             hy = max(k_[1] for k_ in kn) + P["shin"] * 0.12
             fx = front_k[0] + r * 2.6
@@ -560,7 +604,12 @@ def _skirt(ctx, pp, J, st, col, lw):
         ctx.new_path()
         path()
         ctx.clip()
-        if typ == "saree":                                    # pleats and the border at the hem
+        if lungi:                                             # the lungi's woven check
+            from tvtoon.puppet import _checks
+            xs_ = [p_[0] for p_ in pts]
+            ys_ = [p_[1] for p_ in pts]
+            _checks(ctx, min(xs_), min(ys_), max(xs_), max(ys_), c, r * 0.55, P["lw"] * 0.6)
+        elif typ == "saree":                                    # pleats and the border at the hem
             for i in range(3):
                 u = 0.35 + 0.18 * i
                 p0 = f(0.38, (0.3 - 0.2 * i) * hd)
