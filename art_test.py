@@ -16,6 +16,7 @@ import json
 import os
 import sys
 import time
+import shutil
 
 import cv2
 import numpy as np
@@ -104,6 +105,8 @@ def poses_sheet(reg, people, path):
 
 
 def run(image_fn, llm=None, log=print, budget=60, W=1280, H=720, fps=24):
+    if os.path.isdir(OUT):
+        shutil.rmtree(OUT)  # never let an older run's images masquerade as this run's output
     os.makedirs(OUT, exist_ok=True)
     t0 = time.time()
     reg = CA.Registry(ROOT)
@@ -121,6 +124,15 @@ def run(image_fn, llm=None, log=print, budget=60, W=1280, H=720, fps=24):
         log(f"  ART TEST BLOCKED: {gen['blocker']}")
     keys = {c["name"]: CA.char_key({"name": c["name"], "look": c["look"]}) for c in want}
     sh = sheet(reg, keys, os.path.join(OUT, "art_sheet.jpg"))
+    if sh is None:
+        # A current-run placeholder is safer than accidentally uploading a stale contact sheet.
+        blank = np.full((len(want) * 220, 1100, 3), (54, 46, 45), np.uint8)
+        for i, c in enumerate(want):
+            cv2.putText(blank, c["name"], (20, i * 220 + 55), cv2.FONT_HERSHEY_SIMPLEX, 1.0, (0, 255, 255), 2)
+            cv2.putText(blank, "NO NEW ARTWORK - generation pending/paused", (20, i * 220 + 125),
+                        cv2.FONT_HERSHEY_SIMPLEX, 0.75, (255, 255, 255), 2)
+        cv2.imwrite(os.path.join(OUT, "art_sheet.jpg"), blank)
+        sh = os.path.join(OUT, "art_sheet.jpg")
     ps = poses_sheet(reg, want, os.path.join(OUT, "art_poses.jpg"))
     ST.OUT = OUT
     scenes = []
@@ -145,6 +157,10 @@ def run(image_fn, llm=None, log=print, budget=60, W=1280, H=720, fps=24):
             f.writelines(f"file '{os.path.abspath(v)}'\n" for v in vids)
         final = os.path.join(OUT, "art_test.mp4")
         os.system(f"ffmpeg -y -loglevel error -f concat -safe 0 -i '{lst}' -c copy -movflags +faststart '{final}'")
+    if gen.get("paused") and not gen.get("blocker"):
+        pauses = [reg.index["characters"].get(k, {}).get("paused") for k in keys.values()
+                  if reg.index["characters"].get(k, {}).get("paused")]
+        gen["blocker"] = pauses[0] if pauses else "Image generation paused; inspect the Cloudflare quota/authentication log."
     report = {"generation": gen, "assets": {n: reg.index["characters"].get(k, {}).get("qa") for n, k in keys.items()},
               "plate": reg.index["plates"].get("house_interior"),
               "scenes": [{"id": s.get("id"), "drawn_by": s.get("drawn_by"), "plate": s.get("plate"),
