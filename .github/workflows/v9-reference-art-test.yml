@@ -1,4 +1,5 @@
 name: V9 Reference Art Test (No Publishing)
+# Cutout regression rerun after body/hand silhouette preservation update.
 
 on:
   workflow_dispatch:
