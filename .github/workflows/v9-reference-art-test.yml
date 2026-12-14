@@ -84,7 +84,5 @@ jobs:
           name: v9-reference-art-test-${{ github.run_number }}
           path: |
             work/art_test/
-            assets/cartoon_parts/_art_test/
-            assets/cartoon_parts/index.json
           if-no-files-found: warn
           retention-days: 7
