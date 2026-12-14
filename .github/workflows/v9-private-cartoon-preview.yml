@@ -3,6 +3,13 @@ name: V9 Private 2D Cartoon Preview
 on:
   workflow_dispatch:
     inputs:
+      target_branch:
+        description: "V9 preview source branch"
+        type: choice
+        required: true
+        options:
+          - "feature/pro-2d-horror-cartoon-v9"
+        default: "feature/pro-2d-horror-cartoon-v9"
       resolution:
         description: "Preview render resolution"
         type: choice
@@ -27,14 +34,14 @@ concurrency:
 
 jobs:
   private-preview:
-    if: github.ref == 'refs/heads/feature/pro-2d-horror-cartoon-v9'
+    if: inputs.target_branch == 'feature/pro-2d-horror-cartoon-v9'
     runs-on: ubuntu-latest
     timeout-minutes: 180
     steps:
-      - name: Checkout V9 upgrade branch
+      - name: Checkout V9 upgrade branch only
         uses: actions/checkout@v4
         with:
-          ref: feature/pro-2d-horror-cartoon-v9
+          ref: ${{ inputs.target_branch }}
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
