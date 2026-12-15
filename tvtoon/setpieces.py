@@ -156,7 +156,7 @@ def plan(spec, place_text, part_text, cast_roles=None):
                 c["x"], c["z"] = sx, 0.42
     spec["setpiece"] = {"kind": "shop", "what": what, "seller": seller, "x": sx}
     spec["tea_stall"] = spec["setpiece"]                # (the older name, kept)
-    t0, end = 0.0, _end(spec)
+    t0, end = 0.0, (_end(spec) if not _rig_v2() else -99.0)   # (RIG V2: his hand is driven by IK instead)
     while t0 < end + 9:                                 # he reaches over to his work every 9 s
         st_ = t0 - (t0 + 2.0) % 9.0
         if st_ >= 0:
@@ -399,6 +399,17 @@ def draw_back(ctx, scene, t, night):
     ctx.restore()
 
 
+def seller_ik(scene, t, st):
+    """(RIG V2) the tea seller's hand grips the kettle's handle while he pours"""
+    if not _rig_v2() or scene.stall.get("what", "tea") != "tea":
+        return
+    g = _shop_g(scene, 0.06)
+    kx, ky, ang, hx, hy, grip = kettle_pose(g, t)
+    if grip > 0.01:                                     # (the fist closes round the handle: aim the wrist at it)
+        u = g["u"]
+        st["ik_world"] = {"b": (hx + float(os.environ.get("RIG_DX", "0")) * u, hy + float(os.environ.get("RIG_DY", "0.06")) * u, grip)}
+
+
 def draw_front(ctx, scene, t, night):
     """the counter with the shop's own goods, the front posts, the roof, the hanging things and the lantern - drawn
     after the seller, so the counter hides him from the waist down"""
@@ -469,18 +480,43 @@ def _sign(ctx, what, x, y, w, h, u, t, night):
 
 
 # what lies on each shop's counter
-def _goods_tea(ctx, g, t, night):
+def _rig_v2():
+    return os.environ.get("TVTOON_RIG_V2", "0") == "1"
+
+
+def kettle_pose(g, t):
+    """(kx, ky, ang, handle_x, handle_y, grip): the kettle's base, its tilt, the top of its handle and how firmly the
+    seller holds it (RIG V2: he lifts it off the oven, pours into the glass, puts it back)"""
     x0, w, u, cy = g["x0"], g["w"], g["u"], g["counter"]
-    ox = x0 + 0.8 * w
-    _oven(ctx, ox, cy, u, t, night)
+    ox = x0 + (0.72 if _rig_v2() else 0.8) * w
     pour = _pour_phase(t)
-    kx, ky, ang = ox, cy - 0.16 * u, 0.0
+    kx, ky, ang, grip = ox, cy - 0.16 * u, 0.0, 0.0
     if pour > 0:
         e = math.sin(math.pi * min(1.0, pour))
-        ky -= 0.07 * u * e
-        kx -= 0.03 * u * e
-        ang = -0.6 * e
-    _kettle(ctx, kx, ky, 0.085 * u, ang, night)
+        if _rig_v2():
+            e = G.ease(min(1.0, pour / 0.25)) if pour < 0.25 else (G.ease(min(1.0, (1.0 - pour) / 0.25)) if pour > 0.75 else 1.0)
+            kx -= 0.12 * u * e
+            ky -= 0.08 * u * e
+            ang = -0.62 * (G.ease(min(1.0, max(0.0, (pour - 0.25) / 0.15))) if pour < 0.75 else e)
+            grip = min(1.0, pour / 0.08, (1.0 - pour) / 0.08)
+        else:
+            ky -= 0.07 * u * e
+            kx -= 0.03 * u * e
+            ang = -0.6 * e
+    r = 0.07 * u
+    hx_l, hy_l = 0.0, -2.08 * r                          # the top of the handle in the kettle's own frame
+    hx = kx + hx_l * math.cos(ang) - hy_l * math.sin(ang)
+    hy = ky + hx_l * math.sin(ang) + hy_l * math.cos(ang)
+    return kx, ky, ang, hx, hy, grip
+
+
+def _goods_tea(ctx, g, t, night):
+    x0, w, u, cy = g["x0"], g["w"], g["u"], g["counter"]
+    ox = x0 + (0.72 if _rig_v2() else 0.8) * w
+    _oven(ctx, ox, cy, u, t, night)
+    pour = _pour_phase(t)
+    kx, ky, ang, _hx, _hy, _g = kettle_pose(g, t)
+    _kettle(ctx, kx, ky, (0.07 if _rig_v2() else 0.085) * u, ang, night)
     if 0.3 < pour < 0.75:                               # the stream of tea into the first glass
         sx_ = kx - 0.15 * u * math.cos(ang)
         sy_ = ky - 0.1 * u + 0.14 * u * math.sin(-ang)

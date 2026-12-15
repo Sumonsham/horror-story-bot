@@ -207,7 +207,7 @@ class Perf:
         """the facing (+1 / -1) when the TRUE SIDE VIEW is wanted (walking, riding, sitting sideways, talking face to
         face, looking back), else None"""
         tgt_talk = tgt
-        if mv and mv[4] == "fly":
+        if mv and mv[4] in ("fly", "shoved"):
             return None                                     # (a flight is drawn in the 3/4 view, laid forward)
         if mv:
             return 1.0 if mv[3] > mv[2] else -1.0
@@ -314,7 +314,9 @@ class Perf:
         if idle_turn is not None and tgt is None:
             turn = idle_turn
         mv = self.moving(t)
-        if mv:
+        if mv and mv[4] == "shoved":                          # (15 Dec 2026) thrown backwards: still facing the
+            turn = -0.5 if mv[3] > mv[2] else 0.5             # one who pushed, no walking steps
+        elif mv:
             turn = 0.6 if mv[3] > mv[2] else -0.6
         for t0, tv in self.facing:
             if t >= t0:
@@ -332,7 +334,8 @@ class Perf:
         else:
             for _i in range(2):
                 h_ = dt / 2
-                self.turn_v += (55.0 * (turn - self.turn_s) - 9.5 * self.turn_v) * h_
+                k_ = 30.0 if os.getenv("TVTOON_TURN_LEAD", "1") != "0" else 55.0   # (the body follows the head)
+                self.turn_v += (k_ * (turn - self.turn_s) - 9.5 * self.turn_v) * h_
                 self.turn_s += self.turn_v * h_
         st["turn"] = max(-0.8, min(0.8, self.turn_s))
         side_d = (1.0 if self.turn_s > 0 else -1.0) if abs(self.turn_s) > 0.86 else None
@@ -341,6 +344,28 @@ class Perf:
         if ride and want is not None:                          # on a seat from the first frame: no turning on the saddle
             self.turn_s, self.turn_v, side_d = want, 0.0, want
         st["head_turn"] = st["turn"]
+        if os.getenv("TVTOON_TURN_LEAD", "1") != "0":
+            # (15 Dec 2026, the Rive guide: "Turn - head leads; shoulders follow; torso/hips catch up") the head is a
+            # faster spring than the body: on a turn the head gets there first, the body follows; a blink on a big turn
+            if not hasattr(self, "hturn_s"):
+                self.hturn_s, self.hturn_v = turn, 0.0
+            if jump_:
+                self.hturn_s, self.hturn_v = turn, 0.0
+            else:
+                for _i in range(2):
+                    h_ = dt / 2
+                    self.hturn_v += (150.0 * (turn - self.hturn_s) - 18.0 * self.hturn_v) * h_
+                    self.hturn_s += self.hturn_v * h_
+                if abs(turn - getattr(self, "_turn_tgt", turn)) > 0.4:
+                    self.blinks.append(t + 0.02)               # people blink as they turn their head
+                self._turn_tgt = turn
+            st["head_turn"] = max(-0.8, min(0.8, self.hturn_s))
+        if os.getenv("TVTOON_ELDER_STOOP", "1") != "0" and float(self.pp.spec.get("age") or 0) >= 65 \
+                and not self.pp.spec.get("ghost"):
+            # (15 Dec 2026, the production blueprint: "Elderly - stooped posture option, slower gait") an old body
+            # leans a little forward from the upper back and lifts the chin to look ahead
+            st["rot"]["spine"] = st["rot"].get("spine", 0.0) + D(6)
+            st["rot"]["head"] = st["rot"].get("head", 0.0) - D(4)
         # ---- breathing, weight shift, idle head
         # (24 Nov 2026: the owner saw "the same standing pose" - the idle is now big enough to read on screen:
         # a visible breath in the chest and shoulders, the weight moving from foot to foot, the head never dead still)
@@ -463,6 +488,11 @@ class Perf:
         if mv and mv[4] == "fly":
             st["face_dir"] = 1.0 if mv[3] > mv[2] else -1.0
             root_dx = 0.0
+        elif mv and mv[4] == "shoved":                        # stumbling back: a hop and a short skid on the heels
+            u_ = (t - mv[0]) / max(1e-6, mv[1] - mv[0])
+            r0_ = st.get("root", (0.0, 0.0))
+            st["root"] = (r0_[0], r0_[1] - 0.03 * P["H"] * math.sin(math.pi * u_))
+            root_dx = 0.0
         elif mv:
             self._walk(st, t, mv, P)
             root_dx = 0.0
@@ -568,6 +598,11 @@ class Perf:
             from tvtoon import perch as PC
             PC.apply(self, st, t, P)
             PC.look_up(self, st, t, scene, x)
+        except Exception:
+            pass
+        try:                                                       # (15 Dec 2026) touching things and people
+            from tvtoon import interact as IX
+            IX.apply(self, st, t, scene, x)
         except Exception:
             pass
         gh = self.pp.spec.get("ghost")
@@ -778,7 +813,7 @@ def solve_legs(pp, st, W, x, ground_y, scale, t_world=None):
     sk = pp.sk
     wk = st.get("walk")
     sit = None
-    if not wk and not st.get("ik_arms"):
+    if not wk and not st.get("ik_arms") and not st.get("ik_world"):
         return W
     rot = st["rot"]
     if wk or sit:
@@ -816,6 +851,19 @@ def solve_legs(pp, st, W, x, ground_y, scale, t_world=None):
             rot["shin_" + side] = low - up
             rot["foot_" + side] = -low + root_ang * 0
     W = sk.solve(st, x, ground_y - P["leg"] * scale, scale)
+    if st.get("ik_world"):                              # (RIG V2) a hand to a point in the world: it grips the thing
+        sp_ang = R.world_angle(W["spine"])
+        for side, (tx, ty, w) in st["ik_world"].items():
+            sgn = -1 if side == "a" else 1
+            sh = W["uarm_" + side].transform_point(0, 0)
+            up, low = R.two_bone_ik(sh, (tx, ty), P["uarm"] * scale, P["farm"] * scale,
+                                    knee_x=-sgn if ty < sh[1] + P["uarm"] * scale else sgn)   # (the elbow hangs down)
+            rest_u, rest_f = sk.bones["uarm_" + side][3], sk.bones["farm_" + side][3]
+            cur_u, cur_f = rot.get("uarm_" + side, 0.0), rot.get("farm_" + side, 0.0)
+            rot["uarm_" + side] = cur_u * (1 - w) + (up - sp_ang - rest_u) * w
+            rot["farm_" + side] = cur_f * (1 - w) + (low - up - rest_f) * w
+            st.setdefault("hands", {})[side] = "fist" if w > 0.5 else st.get("hands", {}).get(side, "relax")
+        W = sk.solve(st, x, ground_y - P["leg"] * scale, scale)
     if st.get("ik_arms"):
         sp_ang = R.world_angle(W["spine"])
         T = P["torso"]
