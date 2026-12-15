@@ -835,9 +835,11 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   full story save ... part wise ... kono kichu baniye na ... proti din ratre"): cartoon repo `assets/series/bamakhepa.json`
   = his life from the sources (en + bn Wikipedia, Tarapith + Nigamananda Wikipedia, kalimandir.org, greenmesg.org and
   others listed in the file) as 14 parts in order (birth 22 Feb 1837 Atla ... passing 18 July 1911 Tarapith), each with
-  its facts, people, places and sources, + the whole life in Bengali (`full_story_bn`) + `left_out` (hemp, nudity, the
-  temptation story, the Nagen Panda patient, a wish to die - left out for a family channel, never changed; the
-  Maharani of Natore is not named because the sources disagree). `sadhak_series.py`: the 7 PM slot takes the next part
+  its facts, people, places and sources, + the whole life in Bengali (`full_story_bn`). ALL AGES (owner, 16 Dec 2026 01:13: "Channel ta choto, boro sobar"):
+  nothing is left out - hemp, going without clothes, the temptation story, the Nagen Panda patient and the hernia
+  patient's despair are TOLD by the narrator in calm words only, never drawn (he is always drawn in his waist cloth, no
+  blood); the series is not marked made-for-kids (made_for_kids() covers only the small children's kinds); the
+  Maharani of Natore is not named because the sources disagree. `sadhak_series.py`: the 7 PM slot takes the next part
   every night (parts counted from the POSTED history - a failed night is made again) until all 14 are out; it is a
   GOD_SERIES entry (faithful devotional rule, respectful Bengali, MYTH looks, sources in the description); the part's
   facts go into the writer's brief (team_story facts, make_story rule); no trend studio / craft school / season /
