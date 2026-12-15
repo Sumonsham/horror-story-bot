@@ -257,6 +257,7 @@ def draw(ctx, scene, cid, Wd, m_cam, t, st=None):
     if not obj or not isinstance(Wd, dict):
         return
     side = (st or {}).get("carry_side") or "a"
+    side = ((st or {}).get("ik_swapped") or {}).get(side, side)
     m = Wd.get("hand_" + side)
     if not isinstance(m, cairo.Matrix):
         return

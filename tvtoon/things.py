@@ -188,15 +188,28 @@ def apply(pf, st, t, scene, x):
         if st.get("side"):                                    # (a thing is used in the front / 3/4 view: hands on it)
             st["side"] = False
             st.pop("walk", None)
-        tgt_turn = (-s if k in ("door_open", "door_close", "knock") else s) * 0.35
+        if k in ("read", "write", "drum", "eat"):              # two-handed in front of the body: square to the camera
+            tgt_turn = 0.0
+        else:
+            tgt_turn = (-s if k in ("door_open", "door_close", "knock") else s) * 0.35
         st["turn"] = st.get("turn", 0.0) * (1 - w) + tgt_turn * w
+        free = {"door_open": sd, "door_close": sd, "knock": sd, "phone": od, "bell": od, "light": od, "cook": od,
+                "umbrella": od, "box": od, "eat": od, "money": od, "fire": od}.get(k)
+        if free:                                               # the free arm rests by the side (no talking gesture)
+            for b_ in ("uarm_", "farm_", "hand_"):
+                if b_ + free in rot:
+                    rot[b_ + free] *= (1.0 - w)
+            st.setdefault("hands", {})[free] = "relax"
         if k == "phone":                                       # the phone at the ear
             _ik(st, sd, x + s * 0.07 * H, gy - 0.88 * H, w)
             rot["head"] = rot.get("head", 0.0) + s * D(6) * w
-        elif k in ("read", "money"):
+        elif k == "money":                                     # the bundle in one hand at the chest, flicked
+            _ik(st, sd, x + s * 0.05 * H, gy - 0.64 * H + 0.006 * H * math.sin(v * 8), w)
+            rot["head"] = rot.get("head", 0.0) + D(12) * w
+        elif k == "read":
             bob = 0.008 * H * math.sin(v * 2.2)
-            for side_, dx in ((sd, 0.07), (od, -0.07)):
-                _ik(st, side_, x + s * dx * H, gy - 0.62 * H + bob, w, "open" if k == "read" else "fist")
+            for side_ in ("a", "b"):                           # each hand on its own side of the book (no crossing)
+                _ik(st, side_, x + (-1 if side_ == "a" else 1) * 0.1 * H, gy - 0.68 * H + bob, w, "open")
             rot["head"] = rot.get("head", 0.0) + D(12) * w      # (looking down at it)
         elif k == "write":
             line = (v * 1.6) % 1.0
@@ -253,9 +266,8 @@ def apply(pf, st, t, scene, x):
             ox = u["obj_x"]
             _ik(st, sd, ox - s * (0.04 - 0.05 * st_) * H, gy - 0.5 * H, w)
             rot["spine"] = rot.get("spine", 0.0) + s * D(10) * w
-        elif k == "fire":                                       # warming the hands over it
-            for side_, dy in ((sd, 0.0), (od, 0.04)):
-                _ik(st, side_, u["obj_x"] - s * 0.12 * H, gy - (0.55 + dy) * H, w * 0.8, "open")
+        elif k == "fire":                                       # warming a hand over it (the near hand)
+            _ik(st, sd, u["obj_x"] - s * 0.14 * H, gy - 0.52 * H, w * 0.8, "open")
         elif k == "umbrella":
             _ik(st, sd, x + s * 0.06 * H, gy - 0.78 * H, w)
 
@@ -339,6 +351,22 @@ def draw_door(ctx, x, gy, H, open_k, shake, lw, night=0.0):
             ctx.set_line_width(lw * 0.7)
             ctx.set_source_rgb(*WOOD_D)
             ctx.stroke()
+        ctx.new_path()                                          # one cel shadow down the hinge side of the leaf
+        ctx.move_to(x0, gy - h)
+        ctx.line_to(x0 + 0.22 * lw_, gy - h + 0.01 * H * open_k)
+        ctx.line_to(x0 + 0.22 * lw_, gy - 0.01 * H * open_k)
+        ctx.line_to(x0, gy)
+        ctx.close_path()
+        ctx.set_source_rgba(0, 0, 0, 0.16 + 0.2 * open_k)
+        ctx.fill()
+        ctx.new_path()                                          # the wood grain
+        for k in range(5):
+            gx = x0 + lw_ * (0.3 + 0.13 * k)
+            ctx.move_to(gx, gy - h + 0.05 * H)
+            ctx.curve_to(gx + 0.01 * H, gy - h * 0.6, gx - 0.01 * H, gy - h * 0.3, gx, gy - 0.05 * H)
+        ctx.set_line_width(lw * 0.3)
+        ctx.set_source_rgba(0.3, 0.18, 0.08, 0.35)
+        ctx.stroke()
         _ell(ctx, x0 + 0.85 * lw_, gy - 0.5 * H, 0.018 * H, 0.018 * H, (0.8, 0.65, 0.3), lw * 0.6)   # the iron ring
     else:
         _rect(ctx, x0, gy - h, w * 0.18, h, tuple(c * 0.7 for c in WOOD), lw)
@@ -392,6 +420,17 @@ def draw_chest(ctx, x, gy, H, lid_k, gold, lw, t):
     if lid_k > 0.05 and gold:
         _glow(ctx, x, gy - h, 0.35 * H * lid_k, (1.0, 0.85, 0.35), 0.55 * lid_k)
     _rect(ctx, x0, gy - h, w, h, (0.45, 0.26, 0.14), lw)
+    ctx.new_path()                                              # its shadow side and the planks
+    ctx.rectangle(x0 + w * 0.8, gy - h, w * 0.2, h)
+    ctx.set_source_rgba(0, 0, 0, 0.2)
+    ctx.fill()
+    for k in range(1, 4):
+        ctx.new_path()
+        ctx.move_to(x0, gy - h + k * h / 4)
+        ctx.line_to(x0 + w, gy - h + k * h / 4)
+        ctx.set_line_width(lw * 0.4)
+        ctx.set_source_rgba(0.2, 0.1, 0.05, 0.5)
+        ctx.stroke()
     for k in (0.25, 0.75):
         _rect(ctx, x0 + w * k - 0.012 * H, gy - h, 0.024 * H, h, (0.75, 0.62, 0.3), lw * 0.6)
     if lid_k > 0.05 and gold:                                   # coins inside
@@ -450,6 +489,21 @@ def draw_fire(ctx, x, gy, H, t, lw, k=1.0):
 def draw_oven(ctx, x, gy, H, t, lw, ladle=None):
     _poly(ctx, [(x - 0.17 * H, gy), (x + 0.17 * H, gy), (x + 0.14 * H, gy - 0.22 * H), (x - 0.14 * H, gy - 0.22 * H)],
           (0.68, 0.4, 0.24), lw)
+    ctx.new_path()                                              # the clay's shadow side and cracks
+    ctx.move_to(x + 0.08 * H, gy)
+    ctx.line_to(x + 0.17 * H, gy)
+    ctx.line_to(x + 0.14 * H, gy - 0.22 * H)
+    ctx.line_to(x + 0.07 * H, gy - 0.22 * H)
+    ctx.close_path()
+    ctx.set_source_rgba(0, 0, 0, 0.18)
+    ctx.fill()
+    for (a, b) in (((-0.1, -0.15), (-0.06, -0.1)), ((0.05, -0.18), (0.09, -0.13))):
+        ctx.new_path()
+        ctx.move_to(x + a[0] * H, gy + a[1] * H)
+        ctx.line_to(x + b[0] * H, gy + b[1] * H)
+        ctx.set_line_width(lw * 0.5)
+        ctx.set_source_rgba(0.3, 0.15, 0.08, 0.6)
+        ctx.stroke()
     _ell(ctx, x, gy - 0.07 * H, 0.06 * H, 0.04 * H, (0.15, 0.08, 0.05), lw)
     _flame(ctx, x, gy - 0.05 * H, 0.05 * H, t)
     _ell(ctx, x, gy - 0.3 * H, 0.15 * H, 0.1 * H, (0.25, 0.24, 0.24), lw)        # the pot
@@ -719,7 +773,7 @@ def foley_events(scene):
     return ev
 
 
-def draw_held(ctx, scene, cid, Wd, m_cam, t):
+def draw_held(ctx, scene, cid, Wd, m_cam, t, st=None):
     """what this person holds for a use (phone, book, pen, notes, open umbrella)"""
     if not on() or not isinstance(Wd, dict):
         return
@@ -730,7 +784,7 @@ def draw_held(ctx, scene, cid, Wd, m_cam, t):
         if v < 0.1 or v > u["sec"] + 0.4:
             continue
         sd = "b" if u["side"] > 0 else "a"
-        hand = sd if u["use"] != "read" else sd
+        hand = ((st or {}).get("ik_swapped") or {}).get(sd, sd)     # (the arm nearest the thing took it)
         m = Wd.get("hand_" + hand)
         if m is None:
             continue
@@ -739,6 +793,17 @@ def draw_held(ctx, scene, cid, Wd, m_cam, t):
         ctx.set_matrix(m.multiply(m_cam))
         ctx.translate(0, pp.P.get("hand", pp.P["head_h"] * 0.4) * 0.55)
         H = pp.P["H"]
+        if u["use"] in ("umbrella", "phone"):                  # upright in the world, whichever hand holds it
+            mh = Wd.get("hand_" + hand)
+            ctx.set_matrix(m_cam)
+            hx_, hy_ = mh.transform_point(0, pp.P.get("hand", 20) * 0.5)
+            Hw = pp.P["H"] * scene.cscale(cid)
+            ctx.translate(hx_, hy_)
+            if u["use"] == "phone":
+                ctx.rotate(-0.25 if hand == "b" else 0.25)
+            in_hand(ctx, u["use"], Hw, t, v, Hw * 0.003)
+            ctx.restore()
+            continue
         if u["use"] == "read":                                 # the open book / letter held upright in BOTH hands
             ma = Wd.get("hand_a")
             mb = Wd.get("hand_b")

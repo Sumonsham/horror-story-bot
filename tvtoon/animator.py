@@ -873,13 +873,36 @@ def solve_legs(pp, st, W, x, ground_y, scale, t_world=None):
             rot["shin_" + side] = low - up
             rot["foot_" + side] = -low + root_ang * 0
     W = sk.solve(st, x, ground_y - P["leg"] * scale, scale)
+    if st.get("ik_world") and len(st["ik_world"]) == 1:  # (15 Dec 2026) the hand NEAREST the target takes it:
+        (side0, (tx0, ty0, w0)), = st["ik_world"].items()   # a reach across the chest is done by the other arm
+        sa_ = W["uarm_a"].transform_point(0, 0)
+        sb_ = W["uarm_b"].transform_point(0, 0)
+        near_ = "a" if abs(tx0 - sa_[0]) < abs(tx0 - sb_[0]) else "b"
+        if near_ != side0 and abs(tx0 - x) > 0.04 * P["H"] * scale:
+            st["ik_world"] = {near_: (tx0, ty0, w0)}
+            st["ik_swapped"] = {side0: near_}
+            hs_ = st.setdefault("hands", {})
+            hs_[near_], hs_[side0] = hs_.get(side0, "fist"), "relax"
+            for b_ in ("uarm_", "farm_", "hand_"):
+                st["rot"].pop(b_ + side0, None)
     if st.get("ik_world"):                              # (RIG V2) a hand to a point in the world: it grips the thing
         sp_ang = R.world_angle(W["spine"])
         for side, (tx, ty, w) in st["ik_world"].items():
             sgn = -1 if side == "a" else 1
             sh = W["uarm_" + side].transform_point(0, 0)
-            up, low = R.two_bone_ik(sh, (tx, ty), P["uarm"] * scale, P["farm"] * scale,
-                                    knee_x=-sgn if ty < sh[1] + P["uarm"] * scale else sgn)   # (the elbow hangs down)
+            # (owner, 15 Dec 2026 21:16: "Haat er ei movement ta khub annoying" - the arms crossed in an X over the
+            # chest) of the two ways the arm can bend, take the one whose ELBOW hangs down and stays on its own
+            # side of the body, like a real arm (never across the chest)
+            l1_, l2_ = P["uarm"] * scale, P["farm"] * scale
+            out_ = 1.0 if sh[0] >= x else -1.0
+            best_ = None
+            for kx_ in (1.0, -1.0):
+                u_, lo_ = R.two_bone_ik(sh, (tx, ty), l1_, l2_, knee_x=kx_)
+                ex_, ey_ = sh[0] - math.sin(u_) * l1_, sh[1] + math.cos(u_) * l1_
+                score_ = (ey_ - sh[1]) + 1.2 * out_ * (ex_ - sh[0]) - (4.0 * l1_ if out_ * (ex_ - x) < 0 else 0.0)
+                if best_ is None or score_ > best_[0]:
+                    best_ = (score_, u_, lo_)
+            up, low = best_[1], best_[2]
             rest_u, rest_f = sk.bones["uarm_" + side][3], sk.bones["farm_" + side][3]
             cur_u, cur_f = rot.get("uarm_" + side, 0.0), rot.get("farm_" + side, 0.0)
             rot["uarm_" + side] = cur_u * (1 - w) + (up - sp_ang - rest_u) * w

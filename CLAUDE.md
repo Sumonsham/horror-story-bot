@@ -817,3 +817,10 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   bubbling, paper rustle, pen scratch, plate clinks, a sleeper's breath, the sip of tea); the open book / letter is held in
   BOTH hands (drawn between them); a person using a thing turns to it in the front / three-quarter view (never stuck in
   profile with no hands to hold it). Limit: the objects are drawn by code (simple shapes, pencil-finished).
+- Real arms, never an X over the chest (owner, 15 Dec 2026 21:16, a screenshot of crossed arms: "Haat er ei movement ta khub
+  annoying ... realistic movement korun"): `animator.solve_legs` (the hand-to-world IK every engine uses) now takes, of the
+  two ways an arm can bend, the one whose ELBOW hangs down and stays on its own side of the body (never across the chest);
+  a single reach is done by the arm NEAREST the target (`st["ik_swapped"]`, read by the things / tea / attribute drawings
+  so the object stays in the hand that holds it); things.py: a book / letter is held with the arms out at its two edges,
+  money in one hand at the chest, the fire warms the near hand, an umbrella and a phone are drawn upright in the world
+  whichever hand holds them, the free arm rests by the side during a one-handed use.

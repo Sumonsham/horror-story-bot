@@ -222,7 +222,7 @@ def draw_back(ctx, scene, cid, t, gy, lw):
     return True
 
 
-def draw_front(ctx, scene, cid, Wd, m_cam, t, gy, lw, night=0.0):
+def draw_front(ctx, scene, cid, Wd, m_cam, t, gy, lw, night=0.0, st=None):
     """the table with its glass (after the sitter), or the glass in his hand"""
     tb = _table_of(scene, cid)
     if not on():
@@ -237,7 +237,8 @@ def draw_front(ctx, scene, cid, Wd, m_cam, t, gy, lw, night=0.0):
             _steam(ctx, cx, cy - 0.06 * H, H, t)
     if own == "hand" and isinstance(Wd, dict):
         b = next((d for d in scene.drinks if d["who"] == cid and 0 <= t - d["t"] <= 3.9), None)
-        m = Wd.get("hand_" + ((b or {}).get("_side") or "b"))
+        sd_ = (b or {}).get("_side") or "b"
+        m = Wd.get("hand_" + (((st or {}).get("ik_swapped") or {}).get(sd_, sd_)))
         if m is not None:
             hx, hy = m.multiply(m_cam).transform_point(0, scene.perf[cid].pp.P.get("hand", 20) * 0.55)
             ctx.save()

@@ -1842,7 +1842,7 @@ class Scene:
             if getattr(self, "tables", None) or getattr(self, "drinks", None):
                 try:                                           # (15 Dec 2026) the table and its glass of tea
                     from tvtoon import furniture as _FU
-                    _FU.draw_front(ctx, self, cid, Wd, m_cam, t, gy, pf.pp.P["H"] * sc_ * 0.004, self._night(t))
+                    _FU.draw_front(ctx, self, cid, Wd, m_cam, t, gy, pf.pp.P["H"] * sc_ * 0.004, self._night(t), st)
                 except Exception:
                     pass
             if pf.pp.spec.get("carry"):                        # (15 Dec 2026) a god's own object (attributes.py)
@@ -1854,7 +1854,7 @@ class Scene:
             if getattr(self, "uses", None):                    # (15 Dec 2026) a phone, a book, a pen, an umbrella
                 try:
                     from tvtoon import things as _TH
-                    _TH.draw_held(ctx, self, cid, Wd, m_cam, t)
+                    _TH.draw_held(ctx, self, cid, Wd, m_cam, t, st)
                 except Exception:
                     pass
             if getattr(self, "ix_owner", None):                # (15 Dec 2026) what this hand holds now (interact.py)
