@@ -10819,5 +10819,471 @@
    "missing_fields": [],
    "complete": false
   }
+ },
+ "bda32c3ceeac": {
+  "name": "Subimal",
+  "look": "A 62-year-old veteran surgeon with thin silver hair, gold-rimmed glasses, pale wrinkled face, grey trousers, and a left hand transformed into dull grey coral limestone with sharp barnacle crusts, both arms now turned into solid moss-covered grey limestone and coral ridges up to his shoulders, heavy numb stone arms making clacking thuds on the floor without any blood falling",
+  "design": {
+   "skin": [
+    196,
+    206,
+    214
+   ],
+   "skin_dark": [
+    152,
+    160,
+    166
+   ],
+   "hair": [
+    225,
+    228,
+    230
+   ],
+   "hair_style": "short",
+   "beard": [
+    215,
+    218,
+    222
+   ],
+   "moustache": null,
+   "shirt": [
+    210,
+    214,
+    218
+   ],
+   "shirt_dark": [
+    170,
+    175,
+    180
+   ],
+   "lower": [
+    130,
+    132,
+    136
+   ],
+   "shawl": null,
+   "feet": [
+    40,
+    48,
+    60
+   ],
+   "height": 1.0,
+   "build": 0.86,
+   "glasses": [
+    40,
+    150,
+    190
+   ]
+  },
+  "evidence": [
+   "পুরুষ, বৃদ্ধ",
+   "skin: 'pale'",
+   "hair: short",
+   "hair colour: silver",
+   "glasses",
+   "trousers",
+   "build: thin"
+  ],
+  "source": "offline-rules",
+  "audit": {
+   "drawn": [
+    "thin silver hair",
+    "gold-rimmed glasses",
+    "pale wrinkled face",
+    "grey trousers"
+   ],
+   "not_drawn": [
+    "a left hand transformed into dull grey coral limestone",
+    "sharp barnacle crusts",
+    "both arms now turned into solid moss-covered grey limestone",
+    "coral ridges up to his shoulders",
+    "heavy numb stone arms making clacking thuds on the floor without any blood falling"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "37076120e016": {
+  "name": "Tanmay",
+  "look": "A 30-year-old corporate professional with neat black hair, sharp eyes, formal suit shirt, wearing an ancient silver medallion with an inverted compass around his neck, pale face full of horror, grey coral ridges and hard seashell encrustations sprouting from behind his ears and neck, tearing through his skin",
+  "design": {
+   "skin": [
+    196,
+    206,
+    214
+   ],
+   "skin_dark": [
+    152,
+    160,
+    166
+   ],
+   "hair": [
+    22,
+    22,
+    26
+   ],
+   "hair_style": "short",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    150,
+    96,
+    52
+   ],
+   "shirt_dark": [
+    112,
+    70,
+    38
+   ],
+   "lower": [
+    60,
+    70,
+    82
+   ],
+   "shawl": null,
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 1.0,
+   "build": 1.0,
+   "hem": 22,
+   "sleeve": "elbow"
+  },
+  "evidence": [
+   "পুরুষ, প্রাপ্তবয়স্ক",
+   "skin: 'pale'",
+   "hair colour: black",
+   "shirt"
+  ],
+  "source": "offline-rules",
+  "audit": {
+   "drawn": [
+    "neat black hair",
+    "sharp eyes",
+    "formal suit shirt",
+    "pale face full of horror",
+    "tearing through his skin"
+   ],
+   "not_drawn": [
+    "wearing an ancient silver medallion",
+    "an inverted compass around his neck",
+    "grey coral ridges",
+    "hard seashell encrustations sprouting from behind his ears",
+    "neck"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "2caa44eaf358": {
+  "name": "The Unspoken Bride",
+  "look": "A horrifying sea spirit dressed in a century-old rotted dark red silk Benarasi saree, hollow eyeless sockets dripping black slime, feet turned completely backward, and jaw extended downwards, draped in a century-old Benarasi saree blackened and rotted in saltwater, both feet turned entirely backward with heels pointed high to the front and long twisted toenails scraping the floor, hollow eyeless socket grooves dripping thick black water and wide jaw hanging down to the chest, flesh-rotted, moss-covered ice-cold hands reaching out to grab the locket",
+  "design": {
+   "skin": [
+    106,
+    144,
+    186
+   ],
+   "skin_dark": [
+    78,
+    108,
+    146
+   ],
+   "hair": [
+    200,
+    204,
+    210
+   ],
+   "hair_style": "bun",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    40,
+    40,
+    180
+   ],
+   "shirt_dark": [
+    31,
+    31,
+    140
+   ],
+   "lower": [
+    40,
+    40,
+    180
+   ],
+   "shawl": [
+    215,
+    218,
+    222
+   ],
+   "feet": [
+    40,
+    48,
+    60
+   ],
+   "height": 0.9,
+   "build": 0.88,
+   "sari": true,
+   "ghost": true,
+   "alpha": 0.78,
+   "float": 16.0,
+   "ink": [
+    60,
+    40,
+    50
+   ],
+   "glow_eyes": [
+    210,
+    240,
+    250
+   ],
+   "mist": true
+  },
+  "evidence": [
+   "মহিলা, বৃদ্ধ",
+   "saree (রং লেখা আছে)",
+   "ghost: see-through, floating, glowing eyes",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "hollow eyeless sockets dripping black slime",
+    "feet turned completely backward",
+    "draped in a century-old Benarasi saree blackened",
+    "both feet turned entirely backward"
+   ],
+   "not_drawn": [
+    "jaw extended downwards",
+    "rotted in saltwater",
+    "heels pointed high to the front",
+    "long twisted toenails scraping the floor",
+    "hollow eyeless socket grooves dripping thick black water",
+    "wide jaw hanging down to the chest",
+    "flesh-rotted",
+    "moss-covered ice-cold hands reaching out to grab the locket"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "a93424aea6d4": {
+  "name": "Taranath",
+  "look": "A lean 35-year-old Bengali practitioner of esoteric arts, sharp intense eyes, neat slicked black hair, wearing a saffron-dyed cotton dhoti and a faded khadi kurti with brass buttons.",
+  "design": {
+   "skin": [
+    98,
+    136,
+    182
+   ],
+   "skin_dark": [
+    70,
+    100,
+    138
+   ],
+   "hair": [
+    22,
+    22,
+    26
+   ],
+   "hair_style": "short",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    150,
+    96,
+    52
+   ],
+   "shirt_dark": [
+    112,
+    70,
+    38
+   ],
+   "lower": [
+    40,
+    130,
+    230
+   ],
+   "shawl": null,
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 1.0,
+   "build": 0.86,
+   "dhoti": true
+  },
+  "evidence": [
+   "পুরুষ, প্রাপ্তবয়স্ক",
+   "hair colour: black",
+   "dhoti",
+   "build: thin",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "sharp intense eyes",
+    "neat slicked black hair",
+    "wearing a saffron-dyed cotton dhoti"
+   ],
+   "not_drawn": [
+    "a faded khadi kurti",
+    "brass buttons"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "62179920ca78": {
+  "name": "Kishori",
+  "look": "A 22-year-old curious young man from Kolkata, slim frame, dark short hair, wearing a white cotton kurta and pajama, listening attentively with wide curious eyes.",
+  "design": {
+   "skin": [
+    104,
+    142,
+    186
+   ],
+   "skin_dark": [
+    74,
+    104,
+    142
+   ],
+   "hair": [
+    20,
+    20,
+    24
+   ],
+   "hair_style": "short",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    228,
+    230,
+    232
+   ],
+   "shirt_dark": [
+    177,
+    179,
+    180
+   ],
+   "lower": [
+    228,
+    230,
+    232
+   ],
+   "shawl": null,
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 0.97,
+   "build": 0.86,
+   "hem": 52,
+   "sleeve": "long"
+  },
+  "evidence": [
+   "পুরুষ, তরুণ",
+   "kurta",
+   "build: thin",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "slim frame",
+    "dark short hair",
+    "wearing a white cotton kurta",
+    "wide curious eyes"
+   ],
+   "not_drawn": [
+    "pajama"
+   ],
+   "not_appearance": [
+    "listening attentively"
+   ],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "b02a879e4c6a": {
+  "name": "Hemanta",
+  "look": "A 40-year-old construction site manager, stout build, sweating profusely, slick oiled hair, wearing a greasy silk shirt, terror-stricken face with deep dark circles under eyes.",
+  "design": {
+   "skin": [
+    98,
+    136,
+    182
+   ],
+   "skin_dark": [
+    70,
+    100,
+    138
+   ],
+   "hair": [
+    22,
+    22,
+    26
+   ],
+   "hair_style": "short",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    150,
+    96,
+    52
+   ],
+   "shirt_dark": [
+    112,
+    70,
+    38
+   ],
+   "lower": [
+    60,
+    70,
+    82
+   ],
+   "shawl": null,
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 1.0,
+   "build": 1.22,
+   "hem": 22,
+   "sleeve": "elbow"
+  },
+  "evidence": [
+   "পুরুষ, প্রাপ্তবয়স্ক",
+   "shirt",
+   "build: chubby",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "slick oiled hair",
+    "wearing a greasy silk shirt",
+    "terror-stricken face",
+    "deep dark circles under eyes"
+   ],
+   "not_drawn": [
+    "stout build",
+    "sweating profusely"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
  }
 }

@@ -1,24 +1,25 @@
 {
  "horror_bn": {
-  "made": "2026-12-14T01:02+00:00",
+  "made": "2026-12-16T01:16+00:00",
   "lessons": [
-   "Shorts perform better on retention; keep longer narrative videos under tighter pacing since viewers drop off early in chapters like the 0:30 mark.",
-   "First-person and localized rural or transit settings (like local trains and buses) hold viewer attention better than generic third-person radio dramas.",
-   "Openings need an immediate hook within the first 30 seconds to prevent early drop-offs identified in chapter drop data.",
-   "Stories featuring relatable professions (conductors, ticket masters, night guards) drive higher engagement than abstract historical pieces.",
-   "Endings should resolve with a moral dilemma or a haunting question that directly prompts community discussion in the comments."
+   "Shorter introductory hooks and faster chapter progression are necessary because drop-offs happen early in the first minute, particularly around the 0:30 to 0:50 mark.",
+   "Classic and literary ghost adaptations like Rabindranath Tagore's 'Monihara' retain viewer attention much better than generic original formats, achieving over 40% watch percentage.",
+   "Local transportation and late-night station settings ('Canning Line', 'Begunkodor') generate significantly higher organic initial viewership compared to hospital or random town settings.",
+   "Videos with explicit structural chapter drop-off data ('Shuru' at 0:36 and 0:41) need immediate tension-building dialogue right after the title card instead of slow ambient scene-setting.",
+   "Short-form video formats (YouTube Shorts) drastically outperform long narrative uploads in view counts and completion rates, indicating a shift in audience preference for bite-sized horror."
   ],
   "titles": [
-   "Titles using specific localized landmarks, station names, or time markers (e.g., 'রাত ১২টার শেষ বাস') get higher click-through intent.",
-   "Swapping abstract titles for direct, high-stakes action phrases (e.g., 'ফোন বাজে' or 'ছায়াহীন কন্ডাক্টর') increases curiosity.",
-   "Adding relevant horror emojis (👻, 🚂, 🩸) alongside concise Bengali hooks improves visibility and immediate category recognition."
+   "Titles utilizing specific local railway stations, famous historical landmarks, or recognized river lines (e.g., Canning, Begunkodor, Kalindi) get higher click-through intent.",
+   "Direct questions and emotional stakes in alternative titles ('title_b') successfully replaced underperforming hooks, though overall click volume remains low due to audience size.",
+   "Inclusion of high-contrast emojis (👻, 🚂, 💎) alongside localized eerie nouns improves visual scanning on mobile feeds."
   ],
   "requests": [
-   "Protector spirits or complex entities like Kanaibabu who guard rather than just terrify",
-   "Fog-shrouded, deserted river islands (চর) and isolated rural locations",
-   "Moral dilemmas involving inherited family sins and past atonement",
-   "Characters dealing with eerie shadows, reflections, and cursed items like shadows with nails",
-   "Artifacts and curses granting grim wishes or supernatural power"
+   "Stories featuring supernatural entities protecting or warning people from unexpected perils",
+   "Encounters with shadow-figures or spirits bound to personal shadows and reflections",
+   "Creepy artifacts or cursed wish-granting objects similar to monkey paws",
+   "Haunted architectural anomalies such as breathing walls or shifting rooms",
+   "Local river and water-body hauntings tied to lost voyagers",
+   "Late-night rural station and transit staff experiences"
   ]
  }
 }

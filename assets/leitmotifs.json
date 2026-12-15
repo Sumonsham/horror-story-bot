@@ -45,7 +45,7 @@
  },
  "kishori": {
   "motif": "soft ghostly choir",
-  "stories": 1
+  "stories": 2
  },
  "taranath tantrik": {
   "motif": "single piano note reverb",
@@ -113,7 +113,7 @@
  },
  "subimal": {
   "motif": "soft eerie music box melody",
-  "stories": 1
+  "stories": 2
  },
  "kanai": {
   "motif": "low cello drone",
@@ -453,6 +453,22 @@
  },
  "haru": {
   "motif": "slow harmonium chord",
+  "stories": 1
+ },
+ "tanmay": {
+  "motif": "soft ghostly choir",
+  "stories": 1
+ },
+ "the unspoken bride": {
+  "motif": "soft ghostly choir",
+  "stories": 1
+ },
+ "taranath": {
+  "motif": "slow harmonium chord",
+  "stories": 1
+ },
+ "hemanta": {
+  "motif": "eerie flute melody",
   "stories": 1
  }
 }
