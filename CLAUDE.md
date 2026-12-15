@@ -750,3 +750,17 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   with a fringe), `nehru_vest` (a sleeveless jacket over the kurta), `patched` (worn clothes). prep: a gamchha with no
   place named goes over the shoulder; 'jacket / koti / bundi' + kurta = nehru_vest; 'patched / তালি' = patched;
   village men may get the shoulder gamchha in the rotation.
+- EVERYTHING ON (owner, 15 Dec 2026 20:00: "All total chalu korun sob r push korun duto bot e"):
+  RIG V2 (TVTOON_RIG_V2, now default ON: no shadow split on bare arms, hand IK - the tea seller's fist on the kettle
+  handle) + `tvtoon/interact.py` (TVTOON_INTERACT) merged from the sample branch: give / pick up / put / push / hug /
+  kneel (+pray) / cry / laugh / ask / doubt with real contact (contact QA in scene.ix_qa), the head turns before the
+  body with a blink (TVTOON_TURN_LEAD), elders >= 65 stoop (TVTOON_ELDER_STOOP), a per-scene cast "patch" (new look).
+  The STORY now drives them (`actions.py` ix_* cues: ধাক্কা দিল / জড়িয়ে ধরল / হাঁটু গেড়ে / তুলে নিল / হাতে তুলে দিল /
+  সন্দেহ ...; "A pushed B" = only A acts; a spoken question = brows up; crying / laughing = the whole body) as scene beats
+  {"ix": {...}} -> scene._ix_beats -> interact.setup. `tvtoon/disguise.py` (TVTOON_DISGUISE): "সাধুর ছদ্মবেশে /
+  ভিখারি সেজে / জমিদারের বেশে / disguised as" -> that character's sadhu / beggar / rich look from that part on (same face
+  and body), until "ছদ্মবেশ খুলে / আসল রূপে" (bot.part_spec reads the earlier scenes too). Talk like the reference: the
+  speaker's open palm toward the listener in the talking-hands cycle (TVTOON_REF_TALK). setpieces: a street-food CART
+  ('foodcart': ঠেলা / ফুচকা / ঝালমুড়ি / পরোটার দোকান ...; wheels, striped canopy, stove + tawa + steam, pots, the vendor
+  behind it) and at a bus stop a bus drives in, stops, waits and goes on (TVTOON_BUS_STOP). Honest limits: the bus is
+  still drawn from the side (no three-quarter view); the palm-out gesture can touch a listener who stands very close.

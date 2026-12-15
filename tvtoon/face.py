@@ -23,6 +23,7 @@ EXPRESSIONS = {   # base face per emotion (mouth X = when not speaking)
     "surprised": {"brow": "surprised", "smile": 0.0, "wide": 1.0, "mouth": "O"},
     "scared": {"brow": "scared", "smile": -0.4, "wide": 0.8, "mouth": "E"},
     "thinking": {"brow": ("normal"), "smile": 0.0, "look": (0.6, -0.7), "lid": 0.85},
+    "suspicious": {"brow": "normal", "brow_asym": 0.9, "smile": -0.15, "lid": 0.78, "squint": 0.3},
     "crying": {"brow": "sad", "smile": -0.9, "lid": 0.35, "squint": 0.4, "tears": 1.0, "mouth": "WIDE", "look": (0.0, 0.6)},
 }
 

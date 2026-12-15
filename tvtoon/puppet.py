@@ -41,6 +41,10 @@ FACE_V5 = os.getenv("TVTOON_FACE_V5", "1") != "0"
 # blouse sleeve; new accessories: a gamchha over one shoulder, a sleeveless Nehru vest, patches on worn clothes.
 # TVTOON_DRESS_V6=0 = the dress before.
 DRESS_V6 = os.getenv("TVTOON_DRESS_V6", "1") != "0"
+# (owner, 15 Dec 2026 18:41, the Rigby2D reference) RIG V2: no shadow on bare arms (a shadow split between two parts
+# shows the joint when they turn - the owner's rigging course says the same) and the hand can be driven by IK to a
+# point in the world (a kettle's handle). ON since 15 Dec 2026 20:00 (owner: "sob chalu korun"), TVTOON_RIG_V2=0 = before.
+RIG_V2 = os.getenv("TVTOON_RIG_V2", "1") != "0"
 
 
 def _lift(col, k):
@@ -2197,7 +2201,8 @@ def arm_parts(spec, P, side):
     def ua_paint(ctx, C):
         skin = C.col["skin"]
         if sleeve in ("none",):
-            shadow_side(ctx, lambda c: G.capsule(c, P["uarm"], r * 1.12, r * 0.95, MUSCLE * r * 0.9), G.shade(skin, 0.86), inner * r * 0.45, 0)
+            if not RIG_V2:
+                shadow_side(ctx, lambda c: G.capsule(c, P["uarm"], r * 1.12, r * 0.95, MUSCLE * r * 0.9), G.shade(skin, 0.86), inner * r * 0.45, 0)
             return
         cover = {"short": 0.55, "half": 0.92, "full": 1.2, "puff": 0.0}[sleeve]
         col = C.col[scol]
@@ -2217,10 +2222,11 @@ def arm_parts(spec, P, side):
         ctx.new_path()
         ctx.rectangle(-r * 3, -r * 3, r * 6, r * 3 + P["uarm"] * cover)
         fill(ctx, col, keep=False)
-        ctx.new_path()
-        ctx.rectangle(-r * 3 if inner > 0 else r * 0.45, -r * 3, r * 2.55, P["uarm"] + r * 4)
-        ctx.set_source_rgba(0, 0, 0, 0.12)
-        ctx.fill()
+        if not RIG_V2:
+            ctx.new_path()
+            ctx.rectangle(-r * 3 if inner > 0 else r * 0.45, -r * 3, r * 2.55, P["uarm"] + r * 4)
+            ctx.set_source_rgba(0, 0, 0, 0.12)
+            ctx.fill()
         ctx.restore()
         if cover < 1.0 and DRESS_V6:
             _cuff(ctx, r * 1.15, P["uarm"] * cover, r, col, C, cos, lw)
@@ -2244,9 +2250,9 @@ def arm_parts(spec, P, side):
             ctx.restore()
             if DRESS_V6:
                 _cuff(ctx, r * 0.95, P["farm"] * 0.92, r, C.col[scol], C, cos, lw)
-            else:
+            elif not RIG_V2:
                 G.line(ctx, [(-r * 0.95, P["farm"] * 0.92), (r * 0.95, P["farm"] * 0.92)], lw * 0.9, LINE)
-        else:
+        elif not RIG_V2:
             shadow_side(ctx, lambda c: G.capsule(c, P["farm"], r * 0.95, r * 0.78, MUSCLE * r), G.shade(skin, 0.86), inner * r * 0.4, 0)
         if "bangles" in spec.get("accessories", []):
             for k in (0, 1):
@@ -2306,14 +2312,15 @@ def leg_parts(spec, P, side):
         def sh_sil(ctx, C):
             ctx.new_path()
             wide = DHOTI_W if typ == "kurta_dhoti" else 1.0
-            G.capsule(ctx, P["shin"], r * 0.92 * wide, r * 0.72 * (1.15 if typ == "shirt_trousers" else 1.0), MUSCLE * r * 0.8)
+            G.capsule(ctx, P["shin"] * C.st.get("len", {}).get("shin_" + side, 1.0), r * 0.92 * wide, r * 0.72 * (1.15 if typ == "shirt_trousers" else 1.0), MUSCLE * r * 0.8)
 
         def sh_paint(ctx, C):
             if gcol and typ != "tshirt_shorts":
                 ctx.save()
                 wide = DHOTI_W if typ == "kurta_dhoti" else 1.0
                 ctx.new_path()
-                G.capsule(ctx, P["shin"], r * 0.92 * wide, r * 0.72 * (1.15 if typ == "shirt_trousers" else 1.0), MUSCLE * r * 0.8)
+                G.capsule(ctx, P["shin"] * C.st.get("len", {}).get("shin_" + side, 1.0), r * 0.92 * wide,
+                          r * 0.72 * (1.15 if typ == "shirt_trousers" else 1.0), MUSCLE * r * 0.8)
                 ctx.clip()
                 cover = 0.97 if typ == "shirt_trousers" else 0.70
                 ctx.new_path()
@@ -2343,9 +2350,18 @@ def leg_parts(spec, P, side):
 
     def f_sil(ctx, C):
         ctx.new_path()
+        if C.st.get("kneel", 0.0) > 0.5:                 # kneeling: only the soles show behind the knees, toes down
+            fl = P["H"] * 0.075 * spec["body"].get("foot", 1.0)
+            G.ellipse(ctx, -inner * fl * 0.12, -fl * 0.38, fl * 0.26, fl * 0.44, inner * 0.25)
+            return
         G.smooth(ctx, f_pts(C), tension=0.45)
 
     def f_paint(ctx, C):
+        if C.st.get("kneel", 0.0) > 0.5:
+            fl = P["H"] * 0.075 * spec["body"].get("foot", 1.0)
+            G.line(ctx, [(-inner * fl * 0.12 - fl * 0.12, -fl * 0.62), (-inner * fl * 0.12 + fl * 0.12, -fl * 0.62)],
+                   P["lw"] * 0.6, G.shade(C.col["skin"], 0.7))
+            return
         shoe = spec["body"].get("shoe", "sandal")
         pts = f_pts(C)
         if shoe == "sandal":

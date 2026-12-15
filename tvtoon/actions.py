@@ -123,7 +123,25 @@ CUES = [
     ("shake", ["shook his head", "shook her head", "refused", "no no", "never!", "না না", "কক্ষনো না", "কখনো না", "নাহ",
                "नहीं नहीं", "कभी नहीं", "मना कर"]),
     ("proud", ["proudly", "boasted", "boast", "গর্ব", "অহংকার", "বড়াই", "घमंड", "गर्व", "शेखी"]),
+    # (owner, 15 Dec 2026 20:00) hands that really touch: interact.py
+    ("ix_push", ["pushed", "pushes", "shoved", "shoves", "ধাক্কা দিল", "ধাক্কা দিলেন", "ধাক্কা মারল", "ঠেলে দিল",
+                 "ঠেলে সরিয়ে", "धक्का दिया", "धक्का दे", "धकेल"]),
+    ("ix_hug", ["hugged", "hugs", "embraced", "embraces", "জড়িয়ে ধরল", "জড়িয়ে ধরলেন", "জড়িয়ে ধরে", "বুকে টেনে",
+                "বুকে জড়িয়ে", "আলিঙ্গন", "गले लगा", "गले लगाया", "गले लग", "बाहों में"]),
+    ("ix_kneel", ["knelt", "kneels", "kneeled", "on his knees", "on her knees", "হাঁটু গেড়ে", "হাঁটু মুড়ে", "নতজানু",
+                  "घुटनों के बल", "घुटने टेक"]),
+    ("ix_pickup", ["picked up", "picks up", "lifted the", "lifts the", "তুলে নিল", "তুলে নিলেন", "কুড়িয়ে নিল",
+                   "কুড়িয়ে", "মাটি থেকে তুলে", "उठा लिया", "उठा ली", "उठाया"]),
+    ("ix_give", ["handed", "hands him", "hands her", "gave him the", "gave her the", "হাতে দিল", "হাতে দিলেন", "হাতে তুলে দিল",
+                 "হাতে তুলে দিলেন", "এগিয়ে দিল", "এগিয়ে দিলেন", "থমা", "हाथ में दिया", "हाथ में दी", "थमाया", "थमा दिया",
+                 "पकड़ाया"]),
+    ("ix_doubt", ["suspicious", "suspiciously", "doubtful", "frowned in doubt", "সন্দেহ", "সন্দেহের চোখে", "ভুরু কুঁচকে",
+                  "शक", "संदेह", "भौंहें सिकोड़"]),
 ]
+IX_OBJ = [("bag", r"ব্যাগ|থলে|ঝোলা|পুঁটলি|bag|sack|bundle|थैला|झोला|पोटली"), ("pot", r"হাঁড়ি|কলসি|ঘটি|pot|pitcher|मटका|घड़ा|लोटा"),
+          ("book", r"বই|খাতা|চিঠি|book|letter|किताब|चिट्ठी"), ("box", r"বাক্স|কৌটো|box|chest|डिब्बा|संदूक"),
+          ("money", r"টাকা|পয়সা|নোট|money|coins|rupees|पैसे|रुपये|रुपए")]
+CUES = [c for c in CUES if c[0].startswith("ix_")] + [c for c in CUES if not c[0].startswith("ix_")]   # (the exact touch first)
 # orders SPOKEN to the listener
 ORDERS = [
     ("sit", ["sit down", "please sit", "take a seat", "বসো", "বসুন", "বস ", "বসে পড়ো", "बैठो", "बैठिए", "बैठ जाओ"]),
@@ -409,6 +427,13 @@ class Director:
                 acts = [a for a, _ in cues(cl, speech=speech)]
                 if not acts:
                     continue
+                ixs = [a for a in acts if a in ("ix_push", "ix_hug", "ix_give")]
+                if ixs and who and len(who) >= 2:          # "A pushed B": only A acts, B is the one touched
+                    add(who[0], ixs)
+                    plan.setdefault("_ixto", {})[who[0]] = who[1]
+                    acts = [a for a in acts if a not in ixs]
+                    if not acts:
+                        continue
                 if who and any(a in ("chase",) for a in acts) and len(who) >= 2:
                     add(who[0], ["chase"])
                     plan.setdefault("_chase", who[1])
@@ -499,6 +524,7 @@ class Director:
         out, gest, emo = [], None, None
         chase_target = plan.pop("_chase", None)
         orders_ = plan.pop("_orders", [])
+        self._ixto = plan.pop("_ixto", {})
         for a, acts in plan.items():
             if a not in self.x:
                 continue
@@ -516,6 +542,11 @@ class Director:
                     k = ACTS[x] if not (self.animal(a) and x == "bow") else "nod"
                     out.append(("during" if k in ("nod", "shake", "cruise") else "before", {"who": a, "act": k}))
                     self.log.append(f"{a}: {x}")
+                if x.startswith("ix_") and a not in self.fixed:   # (15 Dec 2026) interact.py
+                    ixb = self._ix(a, x, speaker, to)
+                    if ixb:
+                        out.append(("during", ixb))
+                        self.log.append(f"{a}: {x}")
                 if x == "turn_around" and a not in self.fixed:  # (14 Dec 2026) the whole body turns round
                     out.append(("during", {"who": a, "turn_around": 2.4}))
                     self.log.append(f"{a}: turn_around")
@@ -543,11 +574,51 @@ class Director:
             for when, b in self._move(lis, o_act):
                 out.append(("after", b))
                 self.log.append(f"{lis}: {o_act} (told)")
+        if speaker and IX_ON and "?" in str(ln.get("text", "")) + str(ln.get("en", "")) and speaker in self.x:
+            out.append(("during", {"who": speaker, "ix": {"kind": "ask", "who": speaker}, "sec": 1.4}))   # brows up
+        for a, acts in plan.items():                     # tears and laughter in the whole body
+            if IX_ON and a in self.x and not a.startswith("_"):
+                if "cry" in acts:
+                    out.append(("during", {"who": a, "ix": {"kind": "cry", "who": a, "sec": 4.0}, "sec": 4.0}))
+                elif "laugh" in acts:
+                    out.append(("during", {"who": a, "ix": {"kind": "laugh", "who": a, "sec": 2.5}, "sec": 2.5}))
         if speaker:
             self.spoken.add(speaker)
             if speaker in self.gone:                     # it speaks: it comes back into the picture first
                 out = self._move(speaker, "enter") + out
         return out, gest, emo
+
+
+IX_ON = __import__("os").environ.get("TVTOON_INTERACT", "1") != "0"
+
+
+def _director_ix(self, a, act, speaker, to):
+    """an interact.py beat for one story action: push / hug need the other one, give / pick up an object"""
+    if not IX_ON:
+        return None
+    kind = act[3:]
+    other = (getattr(self, "_ixto", {}) or {}).get(a) or (to if (a == speaker and to) else self.partner(a, to))
+    obj = next((o for o, rx in IX_OBJ if re.search(rx, getattr(self, "cur_text", ""), re.I)), "bag")
+    if kind in ("push", "hug") and (not other or other == a or other in self.fixed or a in self.sitting):
+        return None
+    if kind == "push":
+        return {"who": a, "ix": {"kind": "push", "who": a, "to": other}, "sec": 1.6}
+    if kind == "hug":
+        return {"who": a, "ix": {"kind": "hug", "a": a, "b": other, "sec": 3.0}, "sec": 3.0}
+    if kind == "kneel":
+        if a in self.sitting:
+            return None
+        return {"who": a, "ix": {"kind": "kneel", "who": a, "sec": 4.0, "pray": bool(re.search(
+            r"pray|প্রার্থনা|হাত জোড়|প্রণাম|प्रार्थना|हाथ जोड़", getattr(self, "cur_text", ""), re.I))}, "sec": 4.0}
+    if kind == "pickup":
+        return {"who": a, "ix": {"kind": "pickup", "who": a, "obj": obj}, "sec": 2.6}
+    if kind == "give":
+        if not other or other == a:
+            return None
+        return {"who": a, "ix": {"kind": "give", "from": a, "to": other, "obj": obj}, "sec": 2.4}
+    if kind == "doubt":
+        return {"who": a, "ix": {"kind": "doubt", "who": a, "sec": 3.0}, "sec": 3.0}
+    return None
 
 
 FLY_SWALLOWS = {"jump", "fly", "run", "walk", "approach", "enter", "leave", "run_away", "chase", "fall"}
@@ -607,6 +678,7 @@ def _director_merge_ai(self, plan, speaker):
 
 Director._flight = _director_flight
 Director._merge_ai = _director_merge_ai
+Director._ix = _director_ix
 
 
 def name_map(cast, extra=None):

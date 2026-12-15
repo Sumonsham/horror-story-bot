@@ -55,6 +55,12 @@ SHOPS = {   # kind: (place words, seller words)
     "fish": (r"মাছের দোকান|মাছের বাজার|মাছওয়ালা|মেছোবাজার|জেলেনি|fish stall|fish market|fish seller|fishmonger|मछली",
              r"মাছওয়ালা|fishmonger|fish seller|मछलीवाला"),
     "tailor": (r"দর্জির দোকান|দর্জির|(?<![a-z])tailor|दर्जी", r"দর্জি|tailor|दर्जी"),
+    # (owner, 15 Dec 2026 20:00, the reference video's paratha cart) a street-food cart on wheels with a striped
+    # canopy, a stove with a tawa / karai, steam, the food stacked on it and the vendor behind it
+    "foodcart": (r"ঠেলাগাড়ি|ঠেলায়|ঠেলার|ঠেলা(?![ঀ-৿])|ফুচকা|ঝালমুড়ি|তেলেভাজা|ঘুগনি|পরোটার দোকান|রোলের দোকান|চাটের দোকান|ভেলপুরি|"
+                 r"food cart|food stall|street food|thela|paratha stall|ठेला|ठेले|गोलगप्पे|पानीपूरी|पानी पूरी|चाट|"
+                 r"पराठे की दुकान|पराठे का ठेला",
+                 r"ফুচকাওয়ালা|ঝালমুড়িওয়ালা|ঠেলাওয়ালা|vendor|ठेलेवाला|ठेलावाला|चाटवाला"),
     "shop": (r"দোকানে|দোকানের সামনে|দোকানটা|দোকানঘর|গুমটি|(?<![a-z])(?:shop|stall|kiosk)(?![a-z])|दुकान",
              r"দোকানি|দোকানদার|shopkeeper|stall owner|दुकानदार"),
 }
@@ -77,6 +83,7 @@ SELLERS = ("ramu_chowkidar", "haripada", "bhattacharya", "abhishek", "ojha")
 INDOOR_LOCS = ("ghar", "sky", "boat", "train_inside", "bus_inside", "tram_inside")
 NAMES_EN = {"tea": "tea stall", "sweets": "sweet shop", "grocery": "grocery shop", "paan": "paan shop",
             "vegetables": "vegetable stall", "fish": "fish stall", "tailor": "tailor's shop", "shop": "small shop",
+            "foodcart": "street-food cart",
             "tubewell": "hand pump", "well": "well", "shrine": "small shrine", "busstop": "bus-stop shed",
             "lamppost": "street lamp", "haystack": "haystack", "cart": "bullock cart", "postbox": "post box",
             "bench": "bench"}
@@ -137,6 +144,10 @@ def plan(spec, place_text, part_text, cast_roles=None):
         w_ = spec.setdefault("world", {})
         w_["setpiece"] = what
         w_["tea_stall"] = True                          # (the drawn village road: people on the earthen yard)
+        try:
+            bus_plan(spec)
+        except Exception:
+            pass
         return spec["setpiece"]
     ids = {c["id"] for c in cast}
     seller = None
@@ -156,7 +167,7 @@ def plan(spec, place_text, part_text, cast_roles=None):
                 c["x"], c["z"] = sx, 0.42
     spec["setpiece"] = {"kind": "shop", "what": what, "seller": seller, "x": sx}
     spec["tea_stall"] = spec["setpiece"]                # (the older name, kept)
-    t0, end = 0.0, _end(spec)
+    t0, end = 0.0, (_end(spec) if not _rig_v2() else -99.0)   # (RIG V2: his hand is driven by IK instead)
     while t0 < end + 9:                                 # he reaches over to his work every 9 s
         st_ = t0 - (t0 + 2.0) % 9.0
         if st_ >= 0:
@@ -344,6 +355,11 @@ def draw_back(ctx, scene, t, night):
     g = _shop_g(scene, -0.04)
     x0, x1, w, u = g["x0"], g["x1"], g["w"], g["u"]
     back_gy = g["gy"] - 0.07 * u
+    if what == "foodcart":                              # an open cart: only the canopy's back poles
+        for px in (x0 + 0.08 * w, x1 - 0.08 * w):
+            G.line(ctx, [(px, back_gy - 0.25 * u), (px, g["top"] + 0.1 * u)], 0.02 * u, _dim((0.55, 0.42, 0.22), night),
+                   smooth_it=False)
+        return
     ctx.save()
     wall = [(x0 + 0.04 * w, back_gy), (x0 + 0.04 * w, g["beam"] + 0.02 * u), (x1 - 0.04 * w, g["beam"] + 0.02 * u),
             (x1 - 0.04 * w, back_gy)]
@@ -399,6 +415,17 @@ def draw_back(ctx, scene, t, night):
     ctx.restore()
 
 
+def seller_ik(scene, t, st):
+    """(RIG V2) the tea seller's hand grips the kettle's handle while he pours"""
+    if not _rig_v2() or scene.stall.get("what", "tea") != "tea":
+        return
+    g = _shop_g(scene, 0.06)
+    kx, ky, ang, hx, hy, grip = kettle_pose(g, t)
+    if grip > 0.01:                                     # (the fist closes round the handle: aim the wrist at it)
+        u = g["u"]
+        st["ik_world"] = {"b": (hx + float(os.environ.get("RIG_DX", "0")) * u, hy + float(os.environ.get("RIG_DY", "0.06")) * u, grip)}
+
+
 def draw_front(ctx, scene, t, night):
     """the counter with the shop's own goods, the front posts, the roof, the hanging things and the lantern - drawn
     after the seller, so the counter hides him from the waist down"""
@@ -406,6 +433,9 @@ def draw_front(ctx, scene, t, night):
     g = _shop_g(scene, 0.06)
     x0, x1, w, u, cy = g["x0"], g["x1"], g["w"], g["u"], g["counter"]
     wood, wood_d = _dim((0.62, 0.42, 0.22), night), _dim((0.45, 0.29, 0.14), night)
+    if what == "foodcart":
+        _foodcart_front(ctx, g, t, night)
+        return
     ctx.save()
     _rect(ctx, x0 + 0.02 * w, cy, w * 0.96, g["gy"] - cy, wood, 3)
     for i in range(1, 9):
@@ -468,19 +498,133 @@ def _sign(ctx, what, x, y, w, h, u, t, night):
             _rect(ctx, cx - 0.08 * u + k * 0.055 * u, cy - 0.04 * u, 0.045 * u, 0.08 * u, _dim(PACK[k], night), 1.5)
 
 
+def _wheel(ctx, x, y, r, t, night, spin=0.0):
+    _ell(ctx, x, y, r, r, _dim((0.3, 0.24, 0.18), night), 3)
+    _ell(ctx, x, y, r * 0.8, r * 0.8, _dim((0.55, 0.4, 0.22), night), 1.5)
+    for k in range(8):
+        a = spin + k * math.pi / 4
+        G.line(ctx, [(x, y), (x + r * 0.78 * math.cos(a), y + r * 0.78 * math.sin(a))], max(1.5, r * 0.07),
+               _dim((0.42, 0.3, 0.16), night), smooth_it=False)
+    _ell(ctx, x, y, r * 0.14, r * 0.14, _dim((0.25, 0.2, 0.15), night), 1.5)
+
+
+def _foodcart_front(ctx, g, t, night):
+    """the street-food cart (thela): a wooden box on two big spoked wheels, a striped canopy on thin poles, a stove
+    with a tawa (parathas / a karai of ghugni), steam, steel pots, a stack of food, a painted panel"""
+    x0, x1, w, u, gy = g["x0"], g["x1"], g["w"], g["u"], g["gy"]
+    cy = gy - 0.62 * u                                   # the cart's top
+    bx0, bx1 = x0 + 0.04 * w, x1 - 0.04 * w
+    ctx.save()
+    G.line(ctx, [(bx0 - 0.05 * u, cy + 0.08 * u), (bx0 - 0.35 * u, cy + 0.2 * u)], 0.025 * u, _dim((0.5, 0.35, 0.18), night))
+    _rect(ctx, bx0, cy, bx1 - bx0, 0.34 * u, _dim((0.66, 0.36, 0.16), night), 3)      # the box
+    _rect(ctx, bx0 + 0.04 * w, cy + 0.06 * u, (bx1 - bx0) - 0.08 * w, 0.22 * u, _dim((0.85, 0.62, 0.22), night), 2)
+    for k in range(4):                                   # the painted panel: plates of food (no words)
+        px = bx0 + 0.14 * w + k * 0.2 * w
+        _ell(ctx, px, cy + 0.17 * u, 0.06 * u, 0.05 * u, _dim((0.96, 0.92, 0.82), night), 1.5)
+        _ell(ctx, px, cy + 0.17 * u, 0.04 * u, 0.032 * u, _dim((0.85, 0.6, 0.25), night), 1)
+    _wheel(ctx, bx0 + 0.2 * w, gy - 0.16 * u, 0.16 * u, t, night)
+    _wheel(ctx, bx1 - 0.2 * w, gy - 0.16 * u, 0.16 * u, t, night)
+    _rect(ctx, bx0 - 0.01 * w, cy - 0.025 * u, (bx1 - bx0) + 0.02 * w, 0.035 * u, _dim((0.8, 0.8, 0.82), night), 2)
+    sx = bx0 + 0.28 * w                                  # the stove and its tawa
+    _rect(ctx, sx - 0.13 * u, cy - 0.09 * u, 0.26 * u, 0.07 * u, _dim((0.55, 0.57, 0.6), night), 2)
+    for k in range(5):
+        fx = sx - 0.08 * u + k * 0.04 * u
+        _ell(ctx, fx, cy - 0.1 * u, 0.012 * u, 0.02 * u + 0.006 * u * math.sin(t * 9 + k), (0.35, 0.55, 1.0), 0.5)
+    _ell(ctx, sx, cy - 0.13 * u, 0.16 * u, 0.035 * u, _dim((0.22, 0.2, 0.2), night), 2)
+    _ell(ctx, sx, cy - 0.14 * u, 0.1 * u, 0.02 * u, _dim((0.9, 0.72, 0.38), night), 1.5)   # a paratha on it
+    G.line(ctx, [(sx + 0.16 * u, cy - 0.13 * u), (sx + 0.3 * u, cy - 0.1 * u)], 0.015 * u, _dim((0.25, 0.22, 0.2), night))
+    _steam(ctx, sx, cy - 0.16 * u, u, t)
+    for i in range(4):                                   # steel pots of fillings
+        px = bx0 + 0.52 * w + i * 0.07 * w
+        _rect(ctx, px, cy - 0.11 * u, 0.055 * w, 0.09 * u, _dim((0.78, 0.8, 0.84), night), 1.5)
+        _ell(ctx, px + 0.0275 * w, cy - 0.11 * u, 0.0275 * w, 0.012 * u, _dim(PACK[i], night), 1)
+    for k in range(6):                                   # a stack of parathas / puris
+        _ell(ctx, bx1 - 0.12 * w, cy - 0.03 * u - k * 0.018 * u, 0.07 * u, 0.02 * u, _dim((0.88, 0.66, 0.32), night), 1)
+    for px in (bx0 + 0.02 * w, bx1 - 0.02 * w):          # the canopy's front poles
+        G.line(ctx, [(px, cy), (px, g["top"] + 0.12 * u)], 0.022 * u, _dim((0.55, 0.42, 0.22), night), smooth_it=False)
+    top, lo = g["top"] + 0.02 * u, g["top"] + 0.16 * u   # the striped canopy with a scalloped edge
+    cx0, cx1 = x0 - 0.06 * w, x1 + 0.06 * w
+    n = 12
+    for k in range(n):
+        a_, b_ = cx0 + (cx1 - cx0) * k / n, cx0 + (cx1 - cx0) * (k + 1) / n
+        _poly(ctx, [(a_ + 0.03 * w, top), (b_ + 0.03 * w, top), (b_, lo), (a_, lo)])
+        _f(ctx, _dim((0.16, 0.38, 0.72) if k % 2 else (0.92, 0.94, 0.96), night))
+        ctx.fill()
+        ctx.new_path()
+        ctx.arc((a_ + b_) / 2, lo, (b_ - a_) / 2, 0, math.pi)
+        _f(ctx, _dim((0.16, 0.38, 0.72) if k % 2 else (0.92, 0.94, 0.96), night))
+        ctx.fill()
+    _poly(ctx, [(cx0 + 0.03 * w, top), (cx1 + 0.03 * w, top), (cx1, lo), (cx0, lo)])
+    ctx.set_source_rgb(*LINE)
+    ctx.set_line_width(2.5)
+    ctx.stroke()
+    if night > 0.2:                                      # a bulb under the canopy at night
+        _glow(ctx, (x0 + x1) / 2, lo + 0.05 * u, 0.9 * u, (1.0, 0.85, 0.5), 0.4 * night)
+        _ell(ctx, (x0 + x1) / 2, lo + 0.04 * u, 0.025 * u, 0.03 * u, (1.0, 0.95, 0.7), 1)
+    ctx.restore()
+
+
+def bus_plan(spec):
+    """(owner, 15 Dec 2026 20:00) at a bus stop a bus comes in, stops at the stop, waits and goes on (its driver in
+    the cab) - unless the part already has its own vehicles. TVTOON_BUS_STOP=0 turns it off."""
+    sp = spec.get("setpiece") or {}
+    if os.environ.get("TVTOON_BUS_STOP", "1") == "0" or sp.get("what") != "busstop" or spec.get("vehicles"):
+        return
+    end = _end(spec)
+    if end < 8:
+        return
+    try:
+        from tvtoon import vehicles as VH
+        L = VH.Vehicle("p", "bus", 0.0, 0.5).length() * 0.62 * (1.0 - 0.22 * 0.5)
+    except Exception:
+        L = 2600.0
+    stop = float(sp.get("x", 1600)) + 200
+    t_in = min(2.5, end * 0.2)
+    spec["vehicles"] = [{"id": "stopbus", "kind": "bus", "x": round(stop - 4200 - L / 2), "z": 0.5}]
+    spec.setdefault("beats", []).extend([
+        {"vehicle": "stopbus", "drive_to": round(stop), "at": round(t_in, 2), "sec": 3.2, "background": True},
+        {"vehicle": "stopbus", "drive_to": round(stop + 5200 + L), "at": round(t_in + 3.2 + min(5.0, end * 0.3), 2),
+         "sec": 5.0, "background": True}])
+
+
 # what lies on each shop's counter
-def _goods_tea(ctx, g, t, night):
+def _rig_v2():
+    return os.environ.get("TVTOON_RIG_V2", "1") != "0"
+
+
+def kettle_pose(g, t):
+    """(kx, ky, ang, handle_x, handle_y, grip): the kettle's base, its tilt, the top of its handle and how firmly the
+    seller holds it (RIG V2: he lifts it off the oven, pours into the glass, puts it back)"""
     x0, w, u, cy = g["x0"], g["w"], g["u"], g["counter"]
-    ox = x0 + 0.8 * w
-    _oven(ctx, ox, cy, u, t, night)
+    ox = x0 + (0.72 if _rig_v2() else 0.8) * w
     pour = _pour_phase(t)
-    kx, ky, ang = ox, cy - 0.16 * u, 0.0
+    kx, ky, ang, grip = ox, cy - 0.16 * u, 0.0, 0.0
     if pour > 0:
         e = math.sin(math.pi * min(1.0, pour))
-        ky -= 0.07 * u * e
-        kx -= 0.03 * u * e
-        ang = -0.6 * e
-    _kettle(ctx, kx, ky, 0.085 * u, ang, night)
+        if _rig_v2():
+            e = G.ease(min(1.0, pour / 0.25)) if pour < 0.25 else (G.ease(min(1.0, (1.0 - pour) / 0.25)) if pour > 0.75 else 1.0)
+            kx -= 0.12 * u * e
+            ky -= 0.08 * u * e
+            ang = -0.62 * (G.ease(min(1.0, max(0.0, (pour - 0.25) / 0.15))) if pour < 0.75 else e)
+            grip = min(1.0, pour / 0.08, (1.0 - pour) / 0.08)
+        else:
+            ky -= 0.07 * u * e
+            kx -= 0.03 * u * e
+            ang = -0.6 * e
+    r = 0.07 * u
+    hx_l, hy_l = 0.0, -2.08 * r                          # the top of the handle in the kettle's own frame
+    hx = kx + hx_l * math.cos(ang) - hy_l * math.sin(ang)
+    hy = ky + hx_l * math.sin(ang) + hy_l * math.cos(ang)
+    return kx, ky, ang, hx, hy, grip
+
+
+def _goods_tea(ctx, g, t, night):
+    x0, w, u, cy = g["x0"], g["w"], g["u"], g["counter"]
+    ox = x0 + (0.72 if _rig_v2() else 0.8) * w
+    _oven(ctx, ox, cy, u, t, night)
+    pour = _pour_phase(t)
+    kx, ky, ang, _hx, _hy, _g = kettle_pose(g, t)
+    _kettle(ctx, kx, ky, (0.07 if _rig_v2() else 0.085) * u, ang, night)
     if 0.3 < pour < 0.75:                               # the stream of tea into the first glass
         sx_ = kx - 0.15 * u * math.cos(ang)
         sy_ = ky - 0.1 * u + 0.14 * u * math.sin(-ang)

@@ -62,6 +62,20 @@ def audio_len(path):
 
 REF_STYLE = os.getenv("TVTOON_REF_STYLE", "1") != "0"     # (owner's reference cartoon, 14 Dec 2026)
 
+def _patch_spec(spec, patch):
+    """a character's spec with this scene's changes (costume / accessories / colours / hair merged in)"""
+    import copy
+    out = copy.deepcopy(spec)
+    for k, v in (patch or {}).items():
+        if isinstance(v, dict) and isinstance(out.get(k), dict):
+            out[k].update(v)
+        elif k == "accessories_add":
+            out["accessories"] = list(out.get("accessories") or []) + list(v)
+        else:
+            out[k] = v
+    return out
+
+
 class Scene:
     def __init__(self, spec):
         from tvtoon import life as LF                      # the place's own people (life.py)
@@ -102,7 +116,10 @@ class Scene:
                 CH.SPECS[c["id"]] = c["spec"]
             disguised = bool(c.get("disguise")) and CH.get(c["id"]).get("ghost") is not None
             human_id = (c["id"][: -len("__ghost")] if c["id"].endswith("__ghost") else c["id"] + "__human")
-            pp = PP.make(CH.get(human_id if disguised else c["id"]))
+            base_ = CH.get(human_id if disguised else c["id"])
+            if c.get("patch"):                                 # (15 Dec 2026) this scene's own look of the character
+                base_ = _patch_spec(base_, c["patch"])         # (a disguise, a new costume: the same face and body)
+            pp = PP.make(base_)
             self.puppets[c["id"]] = pp
             pf = AN.Perf(c["id"], pp, float(c["x"]))
             if disguised:                                      # the ghost comes as an ordinary person first
@@ -243,6 +260,11 @@ class Scene:
             _SP.setup(self)
         except Exception:
             self.stall = self.thing = None
+        try:                                                # (15 Dec 2026) hands touch things and people (interact.py)
+            from tvtoon import interact as _IX
+            _IX.setup(self)
+        except Exception:
+            self.ix = []
 
     def _night(self, t):
         if self.world is not None:
@@ -387,6 +409,7 @@ class Scene:
         for pf_ in self.perf.values():                         # (2 Dec 2026) in the sky everyone is in the air
             pf_.sky = self.sky and not pf_.pp.spec.get("animal")
         auto = []                      # (t0, t1, shot) chosen by the story rules
+        self._ix_beats = []            # (15 Dec 2026) the story's touches, for interact.py
         n_line = 0
         to_end = []
         for bi, b in enumerate(self.spec["beats"]):
@@ -587,6 +610,10 @@ class Scene:
                         s_[1] = t0
                 t1 = t0 + 1.0
                 shot = {"type": "full"}
+            elif "ix" in b:                                    # (15 Dec 2026) a touch from the story (interact.py)
+                t1 = t0 + float(b.get("sec", 2.0))
+                self._ix_beats.append(dict(b["ix"], t=round(t0, 3)))
+                shot = {"type": "full" if b["ix"].get("kind") in ("push", "hug", "give", "pickup", "kneel") else "medium"}
             elif "gesture" in b:
                 t1 = t0 + float(b.get("sec", 2.0))
                 pf.gestures.append((t0, t1, b["gesture"], b.get("side"), None))
@@ -1282,6 +1309,12 @@ class Scene:
                 _PC.draw_tree(ctx, tr_, self.gy(tr_["who"]), t, self.wind, self.look() == "horror")
             except Exception:
                 pass
+        if getattr(self, "ix_owner", None):                    # (15 Dec 2026) things lying on the ground
+            try:
+                from tvtoon import interact as _IX
+                _IX.draw_ground(ctx, self, t)
+            except Exception:
+                pass
         if getattr(self, "thing", None):                       # (15 Dec 2026) a well, a shrine, a hand pump ...
             try:
                 from tvtoon import setpieces as _SP
@@ -1362,6 +1395,7 @@ class Scene:
                 from tvtoon import setpieces as _TS
                 n_ = self._night(t)
                 _TS.draw_back(ctx, self, t, n_)
+                _TS.seller_ik(self, t, st)
                 self._draw_person(ctx, cid, t, sun, st=st, x=x, shadow=False)
                 _TS.draw_front(ctx, self, t, n_)
                 continue
@@ -1736,6 +1770,12 @@ class Scene:
                     ctx.translate(0, pf.pp.P.get("hand", pf.pp.P["head_h"] * 0.4) * 0.75)
                     PRP.draw(ctx, held, pf.pp.P["head_h"] * 1.3, t, night=self.spec.get("look") in ("horror", "cinematic"))
                     ctx.restore()
+                except Exception:
+                    pass
+            if getattr(self, "ix_owner", None):                # (15 Dec 2026) what this hand holds now (interact.py)
+                try:
+                    from tvtoon import interact as _IX
+                    _IX.draw_held(ctx, self, cid, Wd, m_cam, t)
                 except Exception:
                     pass
             ctx.restore()

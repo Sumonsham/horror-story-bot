@@ -151,6 +151,14 @@ def part_spec(ep, si, lines, subs, line_wavs, dur, W, H, fps):
     except Exception:
         dr.outdoor = False
     dr.prepare(lines[:len(subs)], lambda ln_: (lambda a_: a_ if a_ in ids else None)(names.get(str(ln_.get("speaker", "")).lower())))
+    try:                                                   # (15 Dec 2026) a disguise / new look from the story
+        from tvtoon import disguise as DG
+        earlier_ = [str(b_.get("say") or b_.get("narrate") or "") for sc_ in ep["scenes"][:max(0, si)]
+                    for b_ in sc_.get("beats", [])]
+        DG.apply(spec, earlier_, [" ".join(str(ln_.get(x_, "")) for x_ in ("text", "en", "action")) for ln_ in lines],
+                 dr.who_in, CH.get)
+    except Exception:
+        pass
     changed = set()
     last = None
     end = 0.0

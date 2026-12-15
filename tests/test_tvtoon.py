@@ -947,3 +947,47 @@ def test_dress_v6_15dec():
             SC.Scene(sp).render_frame(0.5)
     finally:
         CH.SPECS["haripada"] = keep
+
+
+def test_all_on_15dec():
+    """owner, 15 Dec 2026 20:00 "sob chalu korun": rig v2 + touches from the story's words, disguise from the story,
+    the street-food cart, the bus at the bus stop, the open-palm talk"""
+    from tvtoon import actions as AC, disguise as DG, setpieces as SP, scene as SC, puppet as PU, characters as CH
+    assert PU.RIG_V2
+    cast = [{"id": "abhishek", "x": 1400}, {"id": "haripada", "x": 1700}]
+    names = {"রাজু": "abhishek", "হরিপদ": "haripada"}
+    dr = AC.Director(cast, names)
+    items, _g, _e = dr.line({"speaker": "narrator", "text": "রাজু হরিপদকে ধাক্কা দিল।"}, None)
+    ix = [b for _w, b in items if "ix" in b]
+    assert ix and ix[0]["ix"]["kind"] == "push" and ix[0]["ix"]["who"] == "abhishek" and ix[0]["ix"]["to"] == "haripada"
+    items, _g, _e = dr.line({"speaker": "narrator", "text": "হরিপদ রাজুকে জড়িয়ে ধরল।"}, None)
+    assert any(b.get("ix", {}).get("kind") == "hug" for _w, b in items)
+    items, _g, _e = dr.line({"speaker": "রাজু", "text": "তুমি কোথায় যাচ্ছ?"}, "abhishek", "haripada")
+    assert any(b.get("ix", {}).get("kind") == "ask" for _w, b in items)
+    # a beat list with the touches renders; the push really moves the other one back
+    beats = [{"pause": 1.0}] + AC.timed(dr.line({"speaker": "narrator", "text": "রাজু হরিপদকে ধাক্কা দিল।"}, None)[0], 1.0, 2.0) \
+        + [{"pause": 3.0, "at": 3.0}]
+    sp = {"location": "village_courtyard", "world": {"hours": [[0, 10]]}, "fps": 12, "size": [320, 180],
+          "cast": cast, "beats": beats}
+    S = SC.Scene(sp)
+    assert S.ix and S.perf["haripada"].x_at(5.0) > S.perf["haripada"].x_at(0.5) + 100
+    S.render_frame(2.0)
+    # disguise: from the story, kept until it comes off
+    who_in = lambda t: [a for n, a in names.items() if n in t]
+    assert DG.track(["রাজু সাধুর ছদ্মবেশে গ্রামে এল।"], who_in) == {"abhishek": "sadhu"}
+    assert DG.track(["রাজু সাধুর ছদ্মবেশে গ্রামে এল।", "রাজু ছদ্মবেশ খুলে ফেলল।"], who_in) == {}
+    sp2 = {"location": "village_courtyard", "world": {"hours": [[0, 10]]}, "fps": 12, "size": [320, 180],
+           "cast": [dict(c) for c in cast], "beats": [{"pause": 2}]}
+    DG.apply(sp2, [], ["রাজু ভিখারি সেজে বসে রইল।"], who_in, CH.get)
+    assert sp2["cast"][0].get("disguise_kind") == "beggar"
+    SC.Scene(sp2).render_frame(1.0)
+    # the food cart and the bus at the bus stop
+    assert SP.find("রাস্তার ধারে ফুচকার ঠেলা") == ("shop", "foodcart")
+    for place in ("ফুচকার ঠেলা", "বাস স্টপ"):
+        sp3 = {"location": "village_road", "world": {"hours": [[0, 10]]}, "fps": 12, "size": [320, 180],
+               "cast": [{"id": "sayan", "x": 1350}], "beats": [{"pause": 12, "at": 0}]}
+        SP.plan(sp3, place, "", {})
+        S3 = SC.Scene(sp3)
+        S3.render_frame(1.0)
+        if place == "বাস স্টপ":
+            assert sp3["vehicles"] and sp3["vehicles"][0]["kind"] == "bus"
