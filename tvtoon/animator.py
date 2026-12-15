@@ -778,7 +778,7 @@ def solve_legs(pp, st, W, x, ground_y, scale, t_world=None):
     sk = pp.sk
     wk = st.get("walk")
     sit = None
-    if not wk and not st.get("ik_arms"):
+    if not wk and not st.get("ik_arms") and not st.get("ik_world"):
         return W
     rot = st["rot"]
     if wk or sit:
@@ -816,6 +816,19 @@ def solve_legs(pp, st, W, x, ground_y, scale, t_world=None):
             rot["shin_" + side] = low - up
             rot["foot_" + side] = -low + root_ang * 0
     W = sk.solve(st, x, ground_y - P["leg"] * scale, scale)
+    if st.get("ik_world"):                              # (RIG V2) a hand to a point in the world: it grips the thing
+        sp_ang = R.world_angle(W["spine"])
+        for side, (tx, ty, w) in st["ik_world"].items():
+            sgn = -1 if side == "a" else 1
+            sh = W["uarm_" + side].transform_point(0, 0)
+            up, low = R.two_bone_ik(sh, (tx, ty), P["uarm"] * scale, P["farm"] * scale,
+                                    knee_x=-sgn if ty < sh[1] + P["uarm"] * scale else sgn)   # (the elbow hangs down)
+            rest_u, rest_f = sk.bones["uarm_" + side][3], sk.bones["farm_" + side][3]
+            cur_u, cur_f = rot.get("uarm_" + side, 0.0), rot.get("farm_" + side, 0.0)
+            rot["uarm_" + side] = cur_u * (1 - w) + (up - sp_ang - rest_u) * w
+            rot["farm_" + side] = cur_f * (1 - w) + (low - up - rest_f) * w
+            st.setdefault("hands", {})[side] = "fist" if w > 0.5 else st.get("hands", {}).get(side, "relax")
+        W = sk.solve(st, x, ground_y - P["leg"] * scale, scale)
     if st.get("ik_arms"):
         sp_ang = R.world_angle(W["spine"])
         T = P["torso"]

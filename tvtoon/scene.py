@@ -1362,6 +1362,7 @@ class Scene:
                 from tvtoon import setpieces as _TS
                 n_ = self._night(t)
                 _TS.draw_back(ctx, self, t, n_)
+                _TS.seller_ik(self, t, st)
                 self._draw_person(ctx, cid, t, sun, st=st, x=x, shadow=False)
                 _TS.draw_front(ctx, self, t, n_)
                 continue

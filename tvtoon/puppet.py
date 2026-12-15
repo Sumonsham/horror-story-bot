@@ -35,6 +35,10 @@ REAL_FACE = os.getenv("TVTOON_REAL_FACE", "1") != "0"
 # with tooth gaps, lower teeth on wide sounds, a shaded tongue with its groove; clothes with a soft cloth shading,
 # stitched seams and buttons that catch the light. TVTOON_FACE_V5=0 = before.
 FACE_V5 = os.getenv("TVTOON_FACE_V5", "1") != "0"
+# (owner, 15 Dec 2026 18:41, the Rigby2D reference) RIG V2: no shadow on bare arms (a shadow split between two parts
+# shows the joint when they turn - the owner's rigging course says the same) and the hand can be driven by IK to a
+# point in the world (a kettle's handle). TVTOON_RIG_V2=1 on (a sample for the owner first).
+RIG_V2 = os.getenv("TVTOON_RIG_V2", "0") == "1"
 
 
 def _lift(col, k):
@@ -1988,7 +1992,8 @@ def arm_parts(spec, P, side):
     def ua_paint(ctx, C):
         skin = C.col["skin"]
         if sleeve in ("none",):
-            shadow_side(ctx, lambda c: G.capsule(c, P["uarm"], r * 1.12, r * 0.95, MUSCLE * r * 0.9), G.shade(skin, 0.86), inner * r * 0.45, 0)
+            if not RIG_V2:
+                shadow_side(ctx, lambda c: G.capsule(c, P["uarm"], r * 1.12, r * 0.95, MUSCLE * r * 0.9), G.shade(skin, 0.86), inner * r * 0.45, 0)
             return
         cover = {"short": 0.55, "half": 0.92, "full": 1.2, "puff": 0.0}[sleeve]
         col = C.col[scol]
@@ -2008,10 +2013,11 @@ def arm_parts(spec, P, side):
         ctx.new_path()
         ctx.rectangle(-r * 3, -r * 3, r * 6, r * 3 + P["uarm"] * cover)
         fill(ctx, col, keep=False)
-        ctx.new_path()
-        ctx.rectangle(-r * 3 if inner > 0 else r * 0.45, -r * 3, r * 2.55, P["uarm"] + r * 4)
-        ctx.set_source_rgba(0, 0, 0, 0.12)
-        ctx.fill()
+        if not RIG_V2:
+            ctx.new_path()
+            ctx.rectangle(-r * 3 if inner > 0 else r * 0.45, -r * 3, r * 2.55, P["uarm"] + r * 4)
+            ctx.set_source_rgba(0, 0, 0, 0.12)
+            ctx.fill()
         ctx.restore()
         if cover < 1.0:
             G.line(ctx, [(-r * 1.15, P["uarm"] * cover), (0, P["uarm"] * cover + r * 0.15), (r * 1.15, P["uarm"] * cover)], lw * 0.9, LINE)
@@ -2032,7 +2038,7 @@ def arm_parts(spec, P, side):
             fill(ctx, C.col[scol], keep=False)
             ctx.restore()
             G.line(ctx, [(-r * 0.95, P["farm"] * 0.92), (r * 0.95, P["farm"] * 0.92)], lw * 0.9, LINE)
-        else:
+        elif not RIG_V2:
             shadow_side(ctx, lambda c: G.capsule(c, P["farm"], r * 0.95, r * 0.78, MUSCLE * r), G.shade(skin, 0.86), inner * r * 0.4, 0)
         if "bangles" in spec.get("accessories", []):
             for k in (0, 1):
