@@ -4888,7 +4888,7 @@
    "yt_views": 2,
    "yt_avg_s": 759,
    "yt_avg_pct": 72.2,
-   "checked": "2026-12-12T10:34+00:00"
+   "checked": "2026-12-15T10:35+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -4910,7 +4910,7 @@
    "yt_views": 2,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-12T10:34+00:00"
+   "checked": "2026-12-15T10:35+00:00"
   }
  },
  {
@@ -5477,7 +5477,7 @@
    "yt_views": 1,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-12T10:34+00:00"
+   "checked": "2026-12-15T10:35+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -5632,7 +5632,7 @@
    "yt_views": 1,
    "yt_avg_s": 29,
    "yt_avg_pct": 2.3,
-   "checked": "2026-12-12T10:34+00:00"
+   "checked": "2026-12-15T10:35+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -5773,7 +5773,7 @@
    "yt_views": 1,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-12T10:34+00:00"
+   "checked": "2026-12-15T10:35+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -5945,7 +5945,7 @@
    "yt_views": 3,
    "yt_avg_s": 3,
    "yt_avg_pct": 0.2,
-   "checked": "2026-12-12T10:34+00:00"
+   "checked": "2026-12-15T10:35+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -6747,11 +6747,11 @@
    "comments": 2,
    "views": 279,
    "length_s": 903,
-   "yt_views": 265,
-   "yt_avg_s": 118,
-   "yt_avg_pct": 13.1,
+   "yt_views": 279,
+   "yt_avg_s": 121,
+   "yt_avg_pct": 13.4,
    "yt_drop_at": 5,
-   "checked": "2026-12-12T10:34+00:00"
+   "checked": "2026-12-15T10:35+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -6900,13 +6900,13 @@
   "stats": {
    "likes": 1,
    "comments": 2,
-   "views": 222,
+   "views": 249,
    "length_s": 1045,
-   "yt_views": 207,
-   "yt_avg_s": 53,
-   "yt_avg_pct": 5.1,
+   "yt_views": 236,
+   "yt_avg_s": 50,
+   "yt_avg_pct": 4.8,
    "yt_drop_at": 4,
-   "checked": "2026-12-12T10:34+00:00"
+   "checked": "2026-12-15T10:35+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -7048,13 +7048,13 @@
   "stats": {
    "likes": 0,
    "comments": 2,
-   "views": 163,
+   "views": 168,
    "length_s": 1046,
-   "yt_views": 155,
-   "yt_avg_s": 102,
-   "yt_avg_pct": 9.8,
+   "yt_views": 166,
+   "yt_avg_s": 119,
+   "yt_avg_pct": 11.4,
    "yt_drop_at": 3,
-   "checked": "2026-12-12T10:34+00:00"
+   "checked": "2026-12-15T10:35+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -7802,12 +7802,12 @@
   "stats": {
    "likes": 1,
    "comments": 2,
-   "views": 9,
+   "views": 10,
    "length_s": 1054,
-   "yt_views": 9,
-   "yt_avg_s": 402,
-   "yt_avg_pct": 38.1,
-   "checked": "2026-12-12T10:34+00:00"
+   "yt_views": 10,
+   "yt_avg_s": 344,
+   "yt_avg_pct": 32.7,
+   "checked": "2026-12-15T10:35+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -7948,12 +7948,12 @@
   "stats": {
    "likes": 1,
    "comments": 2,
-   "views": 10,
+   "views": 12,
    "length_s": 1231,
-   "yt_views": 10,
-   "yt_avg_s": 135,
-   "yt_avg_pct": 11.0,
-   "checked": "2026-12-12T10:34+00:00"
+   "yt_views": 11,
+   "yt_avg_s": 115,
+   "yt_avg_pct": 9.4,
+   "checked": "2026-12-15T10:35+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -8110,7 +8110,7 @@
    "yt_views": 2,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-12T10:34+00:00"
+   "checked": "2026-12-15T10:35+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -8873,7 +8873,7 @@
    "yt_views": 0,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-12T10:34+00:00"
+   "checked": "2026-12-15T10:35+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -8904,7 +8904,7 @@
    "yt_views": 1,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-12T10:34+00:00"
+   "checked": "2026-12-15T10:35+00:00"
   }
  },
  {
@@ -9055,7 +9055,7 @@
    "yt_views": 1,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-12T10:34+00:00"
+   "checked": "2026-12-15T10:35+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -9201,7 +9201,7 @@
    "yt_views": 1,
    "yt_avg_s": 333,
    "yt_avg_pct": 38.4,
-   "checked": "2026-12-12T10:34+00:00"
+   "checked": "2026-12-15T10:35+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -9778,7 +9778,7 @@
    "yt_views": 0,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-12T10:34+00:00"
+   "checked": "2026-12-15T10:35+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -9950,12 +9950,12 @@
   "stats": {
    "likes": 0,
    "comments": 2,
-   "views": 4,
+   "views": 5,
    "length_s": 1666,
-   "yt_views": 4,
-   "yt_avg_s": 10,
-   "yt_avg_pct": 0.6,
-   "checked": "2026-12-12T10:34+00:00"
+   "yt_views": 5,
+   "yt_avg_s": 19,
+   "yt_avg_pct": 1.2,
+   "checked": "2026-12-15T10:35+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -10909,7 +10909,7 @@
    "yt_views": 2,
    "yt_avg_s": 29,
    "yt_avg_pct": 1.3,
-   "checked": "2026-12-12T10:34+00:00"
+   "checked": "2026-12-15T10:35+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -11072,11 +11072,12 @@
   "stats": {
    "likes": 0,
    "comments": 1,
-   "views": 15,
-   "yt_views": 11,
-   "yt_avg_s": 80,
-   "yt_avg_pct": 5.8,
-   "checked": "2026-12-12T10:34+00:00"
+   "views": 18,
+   "yt_views": 16,
+   "yt_avg_s": 133,
+   "yt_avg_pct": 9.7,
+   "yt_drop_at": 3,
+   "checked": "2026-12-15T10:35+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -11095,11 +11096,11 @@
   "stats": {
    "likes": 0,
    "comments": 0,
-   "views": 6,
-   "yt_views": 3,
-   "yt_avg_s": 33,
-   "yt_avg_pct": 73.8,
-   "checked": "2026-12-12T10:34+00:00"
+   "views": 7,
+   "yt_views": 6,
+   "yt_avg_s": 22,
+   "yt_avg_pct": 49.1,
+   "checked": "2026-12-15T10:35+00:00"
   }
  },
  {
@@ -11913,12 +11914,12 @@
   "stats": {
    "likes": 0,
    "comments": 2,
-   "views": 0,
+   "views": 1,
    "length_s": 1709,
    "yt_views": 0,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-12T04:34+00:00"
+   "checked": "2026-12-15T10:35+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -12090,12 +12091,12 @@
   "stats": {
    "likes": 0,
    "comments": 2,
-   "views": 0,
+   "views": 2,
    "length_s": 1626,
-   "yt_views": 0,
+   "yt_views": 1,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-12T10:34+00:00"
+   "checked": "2026-12-15T10:35+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -12775,13 +12776,7 @@
   "date": "2026-12-14T08:59+00:00",
   "lang": "bn",
   "slot": "2026-12-14@14",
-  "pending_comments": [
-   {
-    "id": "1031693183327345",
-    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=29207541102253278",
-    "after": 1797310979.855177
-   }
-  ],
+  "pending_comments": [],
   "source": null,
   "idea_used": null,
   "trend_used": "A mason working on the renovation of a locked, sealed heritage zamindar house in rural Bengal uncovers a bricked-up room that starts breathing.",
@@ -12923,7 +12918,21 @@
   },
   "hook_style": "voice",
   "diary": "লোকবিশ্বাস অনুযায়ী, বাংলার বহু পুরোনো জমিদারবাড়ি বা রাজবাড়ির বন্ধ ঘর কিংবা গোপন সুড়ঙ্গের ভেতরে মানুষ বা ধনসম্পদ আটকে রাখার মর্মান্তিক ইতিহাস জড়িয়ে থাকে। এই ধরনের লোকগাথায় বিশ্বাস করা হয় যে, অবহেলিত বা অভিশপ্ত ইটের গাঁথুনিতে অতৃপ্ত আত্মার দীর্ঘশ্বাস আজও লুকিয়ে থাকতে পারে।",
-  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-14-14.mp4"
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-14-14.mp4",
+  "stats": {
+   "likes": 0,
+   "comments": 2,
+   "views": 28,
+   "length_s": 1888,
+   "yt_views": 0,
+   "yt_avg_s": 0,
+   "yt_avg_pct": 0,
+   "checked": "2026-12-15T10:35+00:00"
+  },
+  "title_test": {
+   "result": "kept",
+   "views": 28
+  }
  },
  {
   "date": "2026-12-14T14:39+00:00",
@@ -13088,11 +13097,6 @@
   "slot": "2026-12-15@14",
   "pending_comments": [
    {
-    "id": "2778062785942836",
-    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=2345698776213468",
-    "after": 1797326100.0
-   },
-   {
     "id": "1481827707348971",
     "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=2345698776213468",
     "after": 1797397500.0
@@ -13244,5 +13248,180 @@
   "diary": "লোকবিশ্বাস অনুযায়ী, কালবৈশাখী ঝড়ের রাতে নদী বা ঘাটের জলে অপঘাতে মৃত মানুষের অতৃপ্ত আত্মা বিশেষ শক্তি লাভ করে এবং তীরের কোনো জীবন্ত মানুষকে আকর্ষণের চেষ্টা করে। এই ধরনের লোককাহিনিতে গ্রামীণ বাংলার নদীমাতৃক জনপদের প্রাচীন ট্র্যাজেডি ও জলের রহস্যময় হাতছানির নানা প্রচলিত বয়ান পাওয়া যায়।",
   "district": "hooghly",
   "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-15-14.mp4"
+ },
+ {
+  "date": "2026-12-15T14:29+00:00",
+  "lang": "bn",
+  "slot": "2026-12-15@20",
+  "pending_comments": [
+   {
+    "id": "27778828168482056",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1902391887868828",
+    "after": 1797345900.0
+   },
+   {
+    "id": "2262855314608502",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1902391887868828",
+    "after": 1797417300.0
+   }
+  ],
+  "pub_off": 0,
+  "source": null,
+  "idea_used": null,
+  "trend_used": "A remote bamboo grove near a dying river in rural Bengal where a solitary night-watchman hears the sound of heavy wet footsteps splashing through mud.",
+  "len_arm": null,
+  "listener_score": 6.0,
+  "fresh": {
+   "opening": "a sound heard in the dark before anything is explained",
+   "telling": "a young reporter investigating, interviewing people",
+   "ghost": "a child spirit looking for its mother",
+   "twist": "the 'cure' makes it worse",
+   "setting": "a monsoon village",
+   "fear": "a puzzle the hero must solve",
+   "shape": "investigation",
+   "details": [
+    "a heavy brass lantern-wick trimmer with a notched blade that clicks rhythmically when sque",
+    "the damp, earthy smell of rotting jute sacks mixed with the sharp, acidic tang of spilled ",
+    "the rhythmic, hollow slapping of wet banana-leaf stalks striking the mud-plastered plinth ",
+    "the local monsoon belief that placing an unlit clay oil-lamp upside-down on the village ba",
+    "an everyday riverside-village habit of wedging discarded tin fish-can lids between the spl"
+   ]
+  },
+  "style_pick": {
+   "sample": "style_sample_2.mp3",
+   "why": "remote",
+   "also": null
+  },
+  "discovery_id": null,
+  "story_class": null,
+  "true_sources": null,
+  "crossover": null,
+  "opening": "place",
+  "category": "karna",
+  "question_post": null,
+  "title_b": "তিন নম্বর স্লুইস গেটের রহস্যময় অন্ধকার 🌊 | পর্ব 1",
+  "theme": "a new Karna Pishachini case - its topic: A remote bamboo grove near a dying river in rural Bengal where a solitary night-watchman hears the sound of heavy wet footsteps splashing through mud.",
+  "format": "Bapi tells his uncle Nilkantha's case, with real dialogue between the characters",
+  "part": 1,
+  "continues": true,
+  "series_id": "2026-12-15T10:47+00:00",
+  "title": "কর্ণপিশাচিনী #6: ইছামতীর অভিশপ্ত স্লুইস গেট | কাদার পদশব্দ | পর্ব ১",
+  "festival": null,
+  "summary": "ইছামতীর চরে তিন নম্বর স্লুইস গেটে একের পর এক মানুষ নিখোঁজ হয়ে যাচ্ছে। নীলয় তার মেজকাকার সন্ধানে সেখানে গিয়ে পৌঁছায়। কিন্তু কাদার গভীরে অপেক্ষা করছে শতাব্দীর এক অভিশপ্ত পিশাচিনী! সে কি পারবে জ্যান্ত ফিরতে?",
+  "sequel_of": null,
+  "best_comment_id": null,
+  "special": "karna",
+  "viewer_story_id": null,
+  "classic_id": null,
+  "episode_summary": "",
+  "karna_origin": true,
+  "hidden": 0,
+  "mystery_answer": 0,
+  "facebook": "1902391887868828",
+  "youtube": "oLPT9AnsKd4",
+  "fb_reel": "27778828168482056",
+  "fb_story": "1714961600179346",
+  "fb_reel2": "2262855314608502",
+  "yt_short": "jIfX9rPbxlo",
+  "thumb_src": "bot",
+  "timeline": {
+   "len": 2123,
+   "parts": [
+    [
+     0,
+     "⚡ ঝলক"
+    ],
+    [
+     14,
+     "শুরু"
+    ],
+    [
+     61,
+     "ইছামতীর কাদার শব্দ"
+    ],
+    [
+     195,
+     "পুরোনো ডায়েরির সূত্র"
+    ],
+    [
+     335,
+     "ধাবার অশুভ সতর্কতা"
+    ],
+    [
+     482,
+     "বাঁশবনের গাছগাছালির রহস্য"
+    ],
+    [
+     590,
+     "স্লুইস ঘরের দরজা"
+    ],
+    [
+     673,
+     "হারু বাগদীর মুখোমুখি"
+    ],
+    [
+     783,
+     "নদীর অশুভ ঘূর্ণি"
+    ],
+    [
+     922,
+     "শিশুর পায়ের ছাপ"
+    ],
+    [
+     1061,
+     "মরচে ধরা কাঁচি"
+    ],
+    [
+     1156,
+     "দেয়ালের টিন ও অদৃশ্যের পদচিহ্ন"
+    ],
+    [
+     1263,
+     "পচা গন্ধ ও ছন্দের খেলা"
+    ],
+    [
+     1359,
+     "ভুলের যুক্তি ও চটচটে ড্রাম"
+    ],
+    [
+     1431,
+     "আইরনের ট্রাঙ্ক ও ১৯৮২ খাতা"
+    ],
+    [
+     1530,
+     "কর্ণপিশাচিনীর অভিশাপ"
+    ],
+    [
+     1625,
+     "ছাদের ছায়ামূর্তি"
+    ],
+    [
+     1708,
+     "অন্ধকার ও লাল আলো"
+    ],
+    [
+     1807,
+     "কাদার চাপ ও কান্না"
+    ],
+    [
+     1926,
+     "অভিশপ্ত গণ্ডি"
+    ]
+   ]
+  },
+  "hook_style": "sound",
+  "diary": "লোকবিশ্বাস অনুযায়ী, নদী বা জলাশয়ের গভীর কাদা ও চরাঞ্চলে অশরীরী আত্মার অস্তিত্ব থাকে বলে অনেকে মনে করেন। গ্রামীণ লোককথায় প্রায়ই এমন স্থানকে অলৌকিক শক্তির আধার হিসেবে বর্ণনা করা হয় যেখানে মানুষের যাতায়াত বিপজ্জনক বলে গণ্য করা হয়।",
+  "tagline": "কাদার গভীরে লুকিয়ে কার অভিশাপ?",
+  "district": "nadia",
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-15-20.mp4"
+ },
+ {
+  "date": "2026-12-15T14:31+00:00",
+  "lang": "bn",
+  "kind": "old_short",
+  "from_video": "_47PRv4Jxvs",
+  "title": "তারানাথ তান্ত্রিক #1: পুরোনো দেওয়ালের গোপন বন্দিনী 🕯️ 😱 #shorts",
+  "youtube": "enT9tsuIYGU",
+  "facebook": null
  }
 ]

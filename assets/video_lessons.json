@@ -5,5 +5,14 @@
   "score": 8.0,
   "faults": {},
   "notes": []
+ },
+ {
+  "at": "2026-12-15T14:22",
+  "kind": "horror",
+  "score": 8.0,
+  "faults": {
+   "weather": 1
+  },
+  "notes": []
  }
 ]
