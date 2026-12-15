@@ -1480,6 +1480,13 @@ def _muscles(ctx, P, C, skin, lw, k=0.6):
     m = G.shade(skin, 0.72)
     hl = _lift(skin, 0.18)
     w_ = lw * (0.6 + 0.5 * k)
+    if k < 0.15:                                   # (16 Dec 2026) an ordinary bare body: a soft chest line + the navel only
+        for s_ in (-1, 1):
+            G.line(ctx, [(s_ * sh * 0.14, -T * 0.68), (s_ * sh * 0.42, -T * 0.64), (s_ * sh * 0.58, -T * 0.7)], w_ * 0.7, m)
+        ctx.new_path()
+        G.ellipse(ctx, 0, -T * 0.16, lw * 0.8, lw * 1.0)
+        fill(ctx, m, keep=False)
+        return
     for s_ in (-1, 1):
         G.line(ctx, [(s_ * sh * 0.06, -T * 0.86), (s_ * sh * 0.22, -T * 0.66), (s_ * sh * 0.5, -T * 0.64),
                      (s_ * sh * 0.68, -T * 0.74)], w_, m)                                  # the pectoral's lower edge

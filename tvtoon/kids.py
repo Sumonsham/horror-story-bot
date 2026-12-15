@@ -264,8 +264,26 @@ _animal("vahana_nandi", "নন্দী", "cow", "white bull", colours={"body":
 CH.SPECS["vahana_nandi"]["animal"].update({"plain": True, "hump": True})
 _animal("vahana_owl", "পেঁচা", "owl", "white owl", colours={"body": "#f2f0ea"})
 _animal("vahana_airavata", "ঐরাবত", "elephant", "white elephant", colours={"body": "#f2f0ea"})
+# (owner, 16 Dec 2026) the series 'সাধক বামাক্ষ্যাপা' - the same look in every part (from the descriptions of his
+# photographs and the sources in the cartoon repo's assets/series/bamakhepa.json); Ma Tara of Tarapith - deep blue,
+# four arms, open hair, a sword and a blue lotus, a fierce yet motherly face
+_mk("bamakhepa", "ojha", "বামাক্ষ্যাপা", colours={"skin": "#6b4a32", "kurta": "#6b4a32", "dhoti": "#b5452a", "hair": "#1e1a18"},
+    costume={"type": "kurta_dhoti", "sleeve": "none", "bare": True}, hair="jata", acc=["rudraksha"],
+    face={"beard": 0.95, "brow_thick": 1.0}, drop=("tilak", "shawl", "glasses"),
+    body={"shoulder": 1.02, "belly": 0.18, "muscle": 0.0}, age=45, height=1.05)
+_mk("bama_balak", "tublu", "ছোট্ট বামা", colours={"skin": "#7a5638", "kurta": "#7a5638", "dhoti": "#f2efe6", "hair": "#1e1a18"},
+    costume={"type": "kurta_dhoti", "sleeve": "none", "bare": True}, hair="crop", acc=[], age=11,
+    body={"muscle": 0.0})
+_mk("kailashpati", "ojha", "কৈলাসপতি বাবা", colours={"skin": "#8a6040", "kurta": "#8a6040", "dhoti": "#e07a20", "hair": "#ecebe6"},
+    costume={"type": "kurta_dhoti", "sleeve": "none", "bare": True}, hair="jata", acc=["rudraksha", "vibhuti"],
+    face={"beard": 1.0}, drop=("tilak", "shawl", "glasses"), age=78, body={"muscle": 0.0, "belly": 0.0})
+_mk("tara", "kali", "মা তারা", colours={"skin": "#2f5fa8", "saree": "#c62828", "border": "#e0b030", "blouse": "#c62828",
+                                     "crown": "#e0b030"}, hair="open_long",
+    acc=DIV + ["mukut", "earrings", "bangles", "third_eye"], extra={"carry": "khadga", "carry_mode": "hand"})
+CH.SPECS["tara"].update({"arms": 4, "arm_objects": ["lotus", "khadga"]})
 GODS = ("hanuman", "rama", "sita", "lakshmana", "krishna", "radha", "balarama", "shiva", "parvati", "ganesha", "kartik",
-        "durga", "lakshmi", "saraswati", "narada", "vishnu", "kali", "indra", "ravana", "bhima", "arjuna", "karna")
+        "durga", "lakshmi", "saraswati", "narada", "vishnu", "kali", "indra", "ravana", "bhima", "arjuna", "karna",
+        "bamakhepa", "kailashpati", "tara")
 
 # ---------------------------------------------------------------- names in the stories -> our characters
 ALIASES = {
@@ -297,6 +315,10 @@ ALIASES = {
     "parvati": ["parvati", "পার্বতী", "पार्वती", "uma", "উমা"], "ganesha": ["ganesh", "গণেশ", "गणेश"], "kartik": ["kartik", "কার্তিক", "कार्तिक"],
     "durga": ["durga", "দুর্গা", "दुर्गा"], "lakshmi": ["lakshmi", "লক্ষ্মী", "लक्ष्मी"], "saraswati": ["saraswati", "সরস্বতী", "सरस्वती"],
     "narada": ["narad", "নারদ", "नारद"],
+    "bamakhepa": ["bamakhepa", "bamakhyapa", "bama khepa", "bamdev", "bamacharan", "bama", "বামাক্ষ্যাপা", "বামাখ্যাপা",
+                  "বামদেব", "বামাচরণ", "বামা", "बामाखेपा"],
+    "kailashpati": ["kailashpati", "kailaspati", "কৈলাসপতি", "কৈলাশপতি"],
+    "tara": ["ma tara", "mother tara", "মা তারা", "তারা মা", "माँ तारा"],
 }
 GOPAL_COURT = ("gopal", "raja", "mantri", "rani", "gopal_bou", "paharadar", "senapati", "rajvaidya", "pandit", "mahajan", "moyra",
                "bonik", "zamindar", "chashi", "gramer_bou")

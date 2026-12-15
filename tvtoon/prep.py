@@ -280,7 +280,8 @@ KURTA_WORDS = ("dhoti", "kurta", "panjabi", "punjabi", "fatua", "lungi", "robe",
     + SADHU + PRIEST
 
 
-UNMISTAKABLE_GODS = ("hanuman", "shiva", "ganesha", "durga", "kali", "vishnu", "narada", "ravana", "balarama", "indra")
+UNMISTAKABLE_GODS = ("hanuman", "shiva", "ganesha", "durga", "kali", "vishnu", "narada", "ravana", "balarama", "indra",
+                     "kailashpati", "tara")
 
 
 def deity_of(b):
@@ -296,12 +297,24 @@ def deity_of(b):
                                      "ভগবান", "ঠাকুর", "দেবতা", "দেবী", "প্রভু", "অবতার", "রামায়ণ", "মহাভারত", "भगवान",
                                      "देवता", "देवी", "प्रभु", "अवतार", "रामायण", "महाभारत", "mukut", "মুকুট", "मुकुट"))
     for cid in K.GODS:
-        if cid not in UNMISTAKABLE_GODS and not divine:     # Ram / Lakshmi / Sita ... are everyday names too
+        if cid == "bamakhepa":                              # (16 Dec 2026) 'বামা' alone only in his own story
+            if not (re.search(r"khepa|khyapa|ক্ষ্যাপা|খ্যাপা|বামদেব|বামাচরণ|bamdev|bamacharan", name) or
+                    re.search(r"tarapith|তারাপীঠ|atla|আটলা|sadhak|সাধক|ma tara|মা তারা|kailash|কৈলাস", ctx_ + name)):
+                continue
+        elif cid not in UNMISTAKABLE_GODS and not divine:   # Ram / Lakshmi / Sita ... are everyday names too
             continue
         for w in K.ALIASES.get(cid, []):
             w = str(w).lower()
             if re.search((r"(?<![a-z])" + re.escape(w) + r"(?![a-z])") if w.isascii() else
                          (r"(?<![ঀ-৿ऀ-ॿ])" + re.escape(w) + r"(?![ঀ-৿ऀ-ॿ])"), name):
+                if cid == "bamakhepa":                          # (16 Dec 2026) little Bama has his own look
+                    if re.search(r"little|young boy|child|ছোট্ট|ছোট বামা|বালক|শিশু", ctx_ + name):
+                        return "bama_balak"
+                    try:
+                        if int(float(str(b.get("age") or 30).split("-")[0].strip()[:3])) < 16:
+                            return "bama_balak"
+                    except Exception:
+                        pass
                 return cid
     return None
 

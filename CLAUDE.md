@@ -831,3 +831,19 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   TVTOON_SLEEP_UP=0 = the old front view on its side); a god's vahana WALKS AFTER the god (its moves copied 0.35 s later,
   one body-length behind; TVTOON_VAHANA_FOLLOW=0 off) and stands clear of him (gaps elephant 660 / lion 450 / bull 470 /
   peacock 290); Nandi is a plain white zebu bull with a hump (animal `plain` + `hump`). Still not drawn: Garuda, the swan.
+- CARTOON series 'সাধক বামাক্ষ্যাপা' (owner, 16 Dec 2026 00:26: "bama er jonmo theke mirttu porjonto ... internet theke ...
+  full story save ... part wise ... kono kichu baniye na ... proti din ratre"): cartoon repo `assets/series/bamakhepa.json`
+  = his life from the sources (en + bn Wikipedia, Tarapith + Nigamananda Wikipedia, kalimandir.org, greenmesg.org and
+  others listed in the file) as 14 parts in order (birth 22 Feb 1837 Atla ... passing 18 July 1911 Tarapith), each with
+  its facts, people, places and sources, + the whole life in Bengali (`full_story_bn`) + `left_out` (hemp, nudity, the
+  temptation story, the Nagen Panda patient, a wish to die - left out for a family channel, never changed; the
+  Maharani of Natore is not named because the sources disagree). `sadhak_series.py`: the 7 PM slot takes the next part
+  every night (parts counted from the POSTED history - a failed night is made again) until all 14 are out; it is a
+  GOD_SERIES entry (faithful devotional rule, respectful Bengali, MYTH looks, sources in the description); the part's
+  facts go into the writer's brief (team_story facts, make_story rule); no trend studio / craft school / season /
+  song / viewer-wish rules for it; beliefs are told as 'ভক্তরা বিশ্বাস করেন / লোকমুখে শোনা যায়', never 'সত্য ঘটনা'.
+  tvtoon kids.py fixed looks: `bamakhepa` (dark brown, black jata + beard, bare chest, rudraksha, red-ochre waist cloth),
+  `bama_balak` (the boy), `kailashpati` (white jata, saffron cloth), `tara` (Ma Tara: blue, four arms, sword + lotus);
+  prep.deity_of picks them by name ('বামা' alone only with Tarapith / Atla / sadhak words; a boy -> bama_balak); a bare
+  body with muscle < 0.15 gets no six-pack. Switch SADHAK_SERIES=0 (repo variable) = the kahani programme at 7 PM.
+  Real photographs are never put in the video (our own drawn characters from the descriptions).
