@@ -718,3 +718,26 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   a shop / thing place that would have been a room goes outdoors (village road / city street / courtyard); never inside
   a room / vehicle / sky / boat. Painted sets get `setpieces.paint_clause` (via paintbg.road_clause): paint the open
   ground, NOT the stall. TVTOON_SETPIECES=0 off (TVTOON_TEA_STALL=0 only the shops). Sample sheets sent to the owner.
+- CARTOON: the reference-script style + trending topics, no subject categories (owner, 15 Dec 2026 18:10, sent the
+  script of 'लालची ब्राह्मण (Lalchi Brahman) Hindi Kahaniya Animated Stories': "Script ta valo kore analysis korun, eta
+  amar cartoon story engine e implement korbo ... Ami je subject category bolechilam segulo r thakbe na. Internet,
+  google, facebook, youtube theke sob theke trending topic niye ei style script onujayi apni video banaben"): cartoon repo
+  `kahani_style.py` (KAHANI_STYLE=0 = the old programme, repo variable; KAHANI_TOPICS=0 = style without the trend).
+  STYLE (`REFERENCE`, `style_rule`): a family moral drama with grown-up everyday people, 12 beats (ordinary life + a
+  daydream -> the comic slap -> an unfair setback -> the low point in a humble room where an old ADVICE is planted ->
+  a scheme -> the disguise / new life -> it works -> the big temptation -> the two leads split -> greed grows ->
+  the consequence -> the advice pays off, return, sorry, hug; the moral shown, never preached), present-tense
+  narration that SHOWS the screen (where we are, each person's clothes / hair / glasses when first seen, what they
+  do), short quick dialogue, 5-8 side characters each with one scene, 5-8 places, archetype title ('লোভী ...').
+  TOPIC (`pick`): once a day the pool = Google Trends India daily RSS + Google News (bn + en-IN) + YouTube's most
+  watched story cartoons of the week (extras.yt_trending with `QUERIES` like 'bangla golpo cartoon', 'hindi kahaniya
+  cartoon'); Facebook has no API to see other pages (our own numbers only). Gemini chooses ONE trend per slot (the
+  day's 3 slots take 3 different ones) and writes the premise in the 12 beats - only the trend's SITUATION, never a
+  real person / tragedy / politics / religion / crime victim (`BAD_TOPIC` filter on the pool and the premise);
+  assets/kahani_topics.json. main.write_story: KAHANI on -> category 'kahani' for every slot (the weekly grid,
+  Gopal-at-noon, festival specials, epics, series, the 1 PM vote, the folk-tale web seed and the subject angles
+  (CARTOON_ANGLE) are skipped); the owner's own Telegram story and his plain-word orders still win (orders = a hint to
+  the topic pick); trend_studio studies a much-watched story cartoon LIKE the reference (its QUERIES) but gives only
+  hook / pacing / humour / animation (the 12 beats are fixed). No trend readable -> `FALLBACK` premises in the same
+  style. Honest limit: a disguise is written as the same character's new look, but the tvtoon cast keeps one costume
+  per character. tests/test_kahani.py.
