@@ -238,6 +238,11 @@ class Scene:
             _PC.setup(self)
         except Exception:
             self.trees = []
+        try:                                                # (15 Dec 2026) the place's own things (setpieces.py)
+            from tvtoon import setpieces as _SP
+            _SP.setup(self)
+        except Exception:
+            self.stall = self.thing = None
 
     def _night(self, t):
         if self.world is not None:
@@ -1277,6 +1282,12 @@ class Scene:
                 _PC.draw_tree(ctx, tr_, self.gy(tr_["who"]), t, self.wind, self.look() == "horror")
             except Exception:
                 pass
+        if getattr(self, "thing", None):                       # (15 Dec 2026) a well, a shrine, a hand pump ...
+            try:
+                from tvtoon import setpieces as _SP
+                _SP.draw_thing(ctx, self, t, self._night(t))
+            except Exception:
+                pass
         items = [(self.depth[c], 1, i, c) for i, c in enumerate(self.order)]
         sh_ = self.shot_at(t)
         if self.life and (sh_ or {}).get("type") not in ("close", "ecu", "reaction", "ots"):
@@ -1346,6 +1357,14 @@ class Scene:
                 v = self.vehicles[rd[2]]
                 if not v.open_ride() or v.kind in ("auto", "toto"):
                     continue                                   # drawn with the vehicle (in it / in its windows)
+            stall_ = getattr(self, "stall", None)
+            if stall_ and cid == stall_.get("seller"):         # (15 Dec 2026) the seller behind his counter
+                from tvtoon import setpieces as _TS
+                n_ = self._night(t)
+                _TS.draw_back(ctx, self, t, n_)
+                self._draw_person(ctx, cid, t, sun, st=st, x=x, shadow=False)
+                _TS.draw_front(ctx, self, t, n_)
+                continue
             self._draw_person(ctx, cid, t, sun, st=st, x=x)
         if sky_fx:
             ctx.save()
@@ -1670,7 +1689,11 @@ class Scene:
                 ctx.push_group()
             if cid in props and props[cid]["type"] == "mora":
                 pr = props[cid]
-                BG.mora(ctx, pr["x"], gy, pr["h"], pr["w"])
+                if getattr(self, "stall", None):             # (15 Dec 2026) at a shop: a long wooden bench
+                    from tvtoon import setpieces as _TS
+                    _TS.draw_bench(ctx, pr["x"], gy, pr["h"], pr["w"], self._night(t))
+                else:
+                    BG.mora(ctx, pr["x"], gy, pr["h"], pr["w"])
             if cid in props and props[cid]["type"] == "side_seat" and st.get("side", {}).get("mode") == "sit":
                 self._side_seat(ctx, cid, x, gy, sc_, st["side"]["d"])
             fy_ = st.get("float_y", 0.0)

@@ -224,6 +224,12 @@ def part_spec(ep, si, lines, subs, line_wavs, dur, W, H, fps):
             spec["beats"] = spec["beats"] + cb_
     except Exception:
         pass
+    try:                                                   # (15 Dec 2026) the place's own things: a shop with its
+        from tvtoon import setpieces as TST                # goods and seller, a well, a shrine ... (setpieces.py)
+        roles_ = {v.get("actor"): f"{v.get('shown', '')} {k} {v.get('behaviour', '')}" for k, v in (ep.get("cast") or {}).items()}
+        TST.plan(spec, base.get("story_place", ""), spec.get("part_text", ""), roles_)
+    except Exception:
+        pass
     try:                                                   # (14 Dec 2026) a bird flies up onto a branch (perch.py)
         from tvtoon import perch as PC
         pr_ = PC.plan(lines, subs, names, ids, dr.who_in, CH.get)

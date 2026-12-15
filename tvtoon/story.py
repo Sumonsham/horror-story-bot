@@ -201,6 +201,24 @@ def room_kind(text):
 
 
 def place_of(text, outdoor_guess=True):
+    loc = _place_of(text, outdoor_guess)
+    if loc == "ghar":                                       # (15 Dec 2026) a shrine, a hand pump, a bus stop ... stand
+        try:                                                # outdoors (setpieces.py), unless the words say inside
+            from tvtoon import setpieces as _SP
+            t = (text or "").lower()
+            f = _SP.find(t)
+            if f and f[0] == "shop" and not re.search(r"ভেতরে|ভিতরে|inside|indoor", t):
+                return "city_street" if _SP.CITY.search(t) else "village_road"   # a shop / stall stands by the road
+            if f and f[0] == "thing" and not re.search(r"ঘরে|ঘরের ভেতর|ভেতরে|ভিতরে|room|inside|indoor", t):
+                if f[1] in ("busstop", "lamppost", "postbox", "bench"):
+                    return "city_street" if _SP.CITY.search(t) else "village_road"
+                return "village_courtyard"
+        except Exception:
+            pass
+    return loc
+
+
+def _place_of(text, outdoor_guess=True):
     t = (text or "").lower()
     try:                                                    # (2 Dec 2026) the SKY is a place of its own (flight.py)
         from tvtoon import flight as _FL

@@ -683,9 +683,27 @@ class VillageRoad(WD.World):
     def __init__(self, spec=None):
         spec = dict(spec or {})
         spec.setdefault("hours", [[0, 17.3]])
+        self.tea = bool(spec.get("tea_stall"))
         super().__init__(spec)
 
     def static_layer(self, name, ctx):
+        tea = getattr(self, "tea", False)
+        if name == "road" and tea:                           # (15 Dec 2026) at a tea stall the people stand on the
+            ctx.new_path()                                   # earthen yard; the tarmac lies in front of their feet
+            ctx.rectangle(-1000, 740, 5400, WORLD_H + 200)
+            _fill(ctx, "#8a7a5a", keep=False)
+            for i in range(-1000, 4400, 90):
+                G.line(ctx, [(i, 900 + (i * 7) % 40), (i + 30, 898 + (i * 7) % 40)], 2, G.rgb("#7a6a4a"), smooth_it=False)
+            ctx.new_path()
+            ctx.rectangle(-1000, 1010, 5400, 200)
+            _fill(ctx, "#4a4a50", keep=False)
+            for i in range(-1000, 4400, 160):
+                ctx.new_path()
+                ctx.rectangle(i, 1070, 80, 8)
+                _fill(ctx, "#e8e2c8", keep=False)
+            return True
+        if name == "stall" and tea:                          # our own shop (setpieces.py) stands there instead
+            return True
         if name == "road":
             ctx.new_path()
             ctx.rectangle(-1000, 740, 5400, WORLD_H + 200)
@@ -742,7 +760,7 @@ class VillageRoad(WD.World):
         self._blit(ctx, "stall", W, H, cam)
         ctx.save()                                           # tea steam
         ctx.set_matrix(self.layer_matrix(W, H, cam, self.LAYERS["stall"]))
-        for k in range(5):
+        for k in range(0 if getattr(self, "tea", False) else 5):
             u = (t * 0.4 + k / 5.0) % 1.0
             ctx.new_path()
             G.ellipse(ctx, 1270 + 20 * math.sin(u * 6 + t), 590 - u * 140, 10 + u * 22, 8 + u * 16)

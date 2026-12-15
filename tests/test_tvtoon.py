@@ -905,3 +905,24 @@ def test_stand_zones_shift_15dec():
                                  "scenes": [{"place": "নদীর ঘাট", "lines": [{"speaker": "narrator", "text": "চুপচাপ।"}]}]})
     sc = (ep.get("scenes") or [{}])[0]
     assert ((sc.get("world") or {}).get("hours") or [[0, 21.5]])[0][1] >= 20
+
+
+def test_setpieces_15dec():
+    """owner, 15 Dec 2026: a tea stall is a real stall (kettle, cups, seller behind the counter, a bench) - and the
+    same for every kind of shop and village thing (setpieces.py)"""
+    from tvtoon import setpieces as SP, story as STY, scene as SC
+    assert SP.find("রাস্তার ধারে চায়ের দোকান") == ("shop", "tea")
+    assert SP.find("মনসার থানে") == ("thing", "shrine")
+    assert SP.find("থানার সামনে") is None and SP.find("workshop") is None
+    assert STY.place_of("চায়ের দোকান") == "village_road" and STY.place_of("Bus stop at night") == "village_road"
+    for place in ("চায়ের দোকান", "মিষ্টির দোকান", "মাছের বাজার", "টিউবওয়েল", "কুয়ো", "বাস স্টপ"):
+        sp = {"location": "village_road", "world": {"hours": [[0, 21.5]]}, "fps": 12, "size": [320, 180], "look": "horror",
+              "cast": [{"id": "sayan", "x": 1350}], "beats": [{"who": "sayan", "sit": True, "already": True}, {"pause": 2}]}
+        got = SP.plan(sp, place, "", {})
+        assert got, place
+        S = SC.Scene(sp)
+        assert (S.stall is not None) or (S.thing is not None), place
+        S.render_frame(0.5)
+    sp = {"location": "ghar", "cast": [], "beats": []}
+    assert SP.plan(sp, "চায়ের দোকান", "", {}) is None          # never inside a room
+    assert "do NOT paint" in SP.paint_clause("", "চায়ের দোকান")

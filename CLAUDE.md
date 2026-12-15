@@ -701,3 +701,20 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   `tvtoon/bot.plan` marks the story `_horror` -> `story.episode_from_story` starts every scene at night (21.5) unless
   the place / first lines name another time (before: a story whose title had no night word fell to 15.5 = afternoon).
   NOTE: the 15 Dec 2 PM run was dispatched at 10:00 IST, before the pencil push (~10:30), so it had no pencil finish.
+- Set pieces: a real tea stall and every kind of village thing (owner, 15 Dec 2026 14:26 on the 2 PM storyboard: "Sitting
+  thik nei. Rastar upore bose ache, chayer dokan mone hochhe na. Cha er dokan e cha thakbe, ketli thakbe, ekta lok cha
+  bikri korche thakbe"; 14:29: "Ei rokom python script baniye rakhun sob rokom element er jonno joto rokomer hoi"):
+  `tvtoon/setpieces.py` - when the scene's place names one, OUR vector set piece stands in it (drawn world or on top of
+  a painted set). SHOPS (tea, sweets, grocery, paan, vegetables, fish, tailor, any small shop): tin roof, bamboo posts,
+  woven back wall, the shop's own goods on the shelves / counter / front beam (tea: kettle on a glowing clay oven,
+  steam, glasses, clay cups, rusk jar, bananas; sweets: glass case of rosogolla / sandesh / jilipi, karai, doi pots;
+  grocery: open sacks, hand balance; ...), a hurricane lantern glowing at night, a tin sign with a picture of the goods,
+  and the SELLER behind the counter (a cast member whose role is the seller, else a silent extra; the counter hides him
+  from the waist down; every 9 s he reaches over - the tea kettle lifts and pours into a glass). The stall stands beside
+  the group so counter + seller stay in view; customers who sit get a long wooden BENCH (not a mora on the tarmac);
+  the drawn village road then puts people on the earthen yard with the tarmac in front of their feet. THINGS
+  (tubewell with a working handle and water, well with pulley, village shrine with flag + flickering lamp, bus-stop
+  shed with bench + sign, flickering lamp post with moths, haystack, bullock cart, post box, bench). `story.place_of`:
+  a shop / thing place that would have been a room goes outdoors (village road / city street / courtyard); never inside
+  a room / vehicle / sky / boat. Painted sets get `setpieces.paint_clause` (via paintbg.road_clause): paint the open
+  ground, NOT the stall. TVTOON_SETPIECES=0 off (TVTOON_TEA_STALL=0 only the shops). Sample sheets sent to the owner.

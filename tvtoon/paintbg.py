@@ -226,6 +226,13 @@ def road_clause(text, place=""):
     if __import__("os").environ.get("TVTOON_ROAD", "1") == "0":
         return ""
     t = f"{text} {place}".lower()
+    try:                                                # (15 Dec 2026) our own vector set piece stands there
+        from tvtoon import setpieces as _SP
+        c_ = _SP.paint_clause(text, place)
+        if c_:
+            return c_
+    except Exception:
+        pass
     if not (_re.search(_VEH_W, t) or _re.search(_ROAD_W, t) or _re.search(_FAR_W, t) or
             _re.search(r"হাঁট|হেঁটে|হাঁটছ|walk|चल", t)):
         return ""
