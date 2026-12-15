@@ -1,5 +1,5 @@
 {
- "day": "2026-12-15",
+ "day": "2026-12-16",
  "counts": {
   "2026-11-13": {
    "yt": 4,
@@ -132,6 +132,10 @@
   "2026-12-15": {
    "yt": 15,
    "fb": 13664
+  },
+  "2026-12-16": {
+   "yt": 15,
+   "fb": 13660
   }
  },
  "openings": {
@@ -157,10 +161,11 @@
  },
  "last_report": {
   "lines": [
-   "▶️ YouTube: 15 subscriber (+0 আজ, +3 এই সপ্তাহে)",
-   "📘 Facebook: 13664 follower (+3 আজ, -1 এই সপ্তাহে)",
+   "▶️ YouTube: 15 subscriber (+0 আজ, +1 এই সপ্তাহে)",
+   "📘 Facebook: 13660 follower (-4 আজ, -8 এই সপ্তাহে)",
    "⏱️ ৩০ সেকেন্ড পরেও দেখছেন: প্রশ্ন 60% | ভয়ের ঝলক 55%",
    "📺 গড়ে ভিডিওর 5% দেখা হচ্ছে",
+   "📉 বেশিরভাগ লোক চলে যান ভিডিওর ~3%-এ",
    "🏆 সেরা: ভৈরব ঠাকুরের কেস #4: কালনার দেবোত্তর এস্টেট ও সেই (👁 42)"
   ],
   "did": [
@@ -170,36 +175,36 @@
   "todo": []
  },
  "doctor": {
-  "day": "2026-12-15",
+  "day": "2026-12-16",
   "rows": 20,
   "rules": [
-   "Hook the listener within the first 15 seconds; eliminate slow musical build-ups or static voice greetings to prevent the immediate 3% drop-off.",
-   "Cut down runtime to 12-18 minutes instead of 30-40 minutes until audience retention stabilizes above 30%.",
-   "Ensure the story title and theme match accurately (e.g., avoid labelling Darjeeling trekking as Paharpur rail ticketmaster or wedding themes as trainLoop).",
-   "Use episodic character-driven titles like 'ভৈরব ঠাকুরের কেস' or well-known horror concepts rather than vague repetitive titles with 'কুয়াশাপুর'.",
-   "Stop uploading twice daily; publish one polished story every 2 days to prevent triggering YouTube/Facebook repetitive mass-production filters."
+   "Cut story length down to 10-15 minutes until average retention exceeds 30%.",
+   "Reduce upload frequency to 2-3 well-crafted videos per week instead of two automated uploads a day.",
+   "Add a high-stakes dramatic hook or sound bite in the first 15 seconds before the opening narration.",
+   "Ensure the title strictly matches the story theme (stop mixing Darjeeling/Kurseong titles with Sundarban/wedding plots).",
+   "Focus thumbnails on a single clear horrific focal point rather than cluttered text and repetitive train/mist templates."
   ],
   "more": [
    "rohoshyo",
-   "classic",
-   "karna"
+   "karna",
+   "shohor"
   ],
   "fewer": [
-   "pahar",
-   "manosik",
+   "office",
+   "nodi",
    "hospital",
    "biye"
   ],
   "diagnosis_bn": [
-   "অধিকাংশ ভিডিওতে ইউটিউব ভিউ শূন্য থেকে ৩ এর মধ্যে সীমাবদ্ধ, চ্যানেলটির স্বাভাবিক অর্গানিক রিচ এখনও তৈরি হয়নি।",
-   "দর্শকদের ধরে রাখার ক্ষমতা অত্যন্ত দুর্বল; যেমন 'কুয়াশার বাঁশি' ভিডিওতে গড় ওয়াচটাইম মাত্র ৮ সেকেন্ড (০.৫%) এবং 'শেষ লোকাল' ভিডিওতে মাত্র ৪ সেকেন্ড (০.৩%)।",
-   "'ভৈরব ঠাকুরের কেস' (সিরিজ ও রহস্য) সর্বোচ্চ ৩৮টি ইউটিউব ভিউ ও ১৮১ সেকেন্ড ওয়াচটাইম পেলেও ৩% সময়েই দর্শকরা ভিডিও ছেড়ে চলে যাচ্ছে (yt_drop_at_pct: 3)।",
-   "'মণিহারা' ক্লাসিক গল্পটিতে তুলনামূলক ভালো রিটেনশন এসেছে (৪০.৭% বা ৫৮৪ সেকেন্ড), কিন্তু নতুন অপ্রসিদ্ধ প্লটগুলোতে ক্লিক ও ওয়াচটাইম একদমই নেই।",
-   "দিনে ২টি করে ২০-৪০ মিনিটের বড় ভিডিও আপলোড করা হচ্ছে, কিন্তু দর্শক বা সাবস্ক্রাইবার না থাকায় অ্যালগরিদম ভিডিওগুলো পুশ করছে না।"
+   "ভিডিওর দৈর্ঘ্য ২০ থেকে ৪০ মিনিট হলেও গড় ওয়াচ-টাইম অত্যন্ত কম; যেমন ৩৯ মিনিটের ভিডিওতে দর্শকেরা মাত্র ২৯ সেকেন্ড (১.৩%) থেকেছেন।",
+   "দিনে ২টি করে বড় ভিডিও দেওয়া হচ্ছে, কিন্তু ১৫ জন সাবস্ক্রাইবারের চ্যানেলে অধিকাংশ ভিডিওতে ভিউ ০ থেকে ২-এর বেশি হচ্ছে না।",
+   "শুধুমাত্র 'ভৈরব ঠাকুর' (৩৮ ভিউ, ১৮১ সেকেন্ড) এবং 'অমাবস্যার স্পেশাল' (১৬ ভিউ, ১৩৩ সেকেন্ড) কিছুটা সাড়া পেয়েছে, বাকি বিষয়গুলো দর্শক দেখছেন না।",
+   "ভিডিও শুরুর ৩ শতাংশের মধ্যেই দর্শকেরা ড্রপ করছেন, অর্থাৎ শুরুর ভয়েস বা হুক দর্শকদের ধরে রাখতে পারছে না।",
+   "ফেসবুকে ১৩,৬৬০ ফলোয়ার থাকা সত্ত্বেও অর্গানিক ভিউ নেই বললেই চলে, কেবল একটি শহরের গল্পে ফেসবুকে ২৮টি ভিউ এসেছে।"
   ],
   "policy_bn": [
-   "দিনে একাধিক দীর্ঘ ভিডিও স্বয়ংক্রিয় ধাঁচে আপলোড করায় ইউটিউবের 'Repetitive / Mass-produced content' পলিসির আওতায় পড়ার বড় ঝুঁকি রয়েছে।",
-   "ভিডিওর ভেতরের গল্প (theme) এবং টাইটেল-থাম্বনেলের মধ্যে অমিল থাকলে তা 'Misleading Metadata' হিসেবে গণ্য হতে পারে।"
+   "প্রতিদিন দুটি করে দীর্ঘ অডিও আপলোড করায় ইউটিউব এটিকে 'Mass-produced or repetitive content' হিসেবে চিহ্নিত করে মনিটাইজেশন বাতিল করতে পারে।",
+   "গল্পের বিষয়ের সাথে থাম্বনেল বা শিরোনামের অসঙ্গতি থাকলে 'Misleading metadata' নীতির আওতায় পড়ার ঝুঁকি রয়েছে।"
   ],
   "data_enough": true
  }
