@@ -8,5 +8,10 @@
   "at": "14:30",
   "off": 30,
   "why": "most plays at +30 min (+30 min: 0 (3), +60 min: 0 (3), +90 min: 0 (3))"
+ },
+ "2026-12-15@20": {
+  "at": "20:00",
+  "off": 0,
+  "why": "most plays at +0 min (+0 min: 0 (3), +30 min: 0 (3), +60 min: 0 (3))"
  }
 }
