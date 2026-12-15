@@ -28,7 +28,7 @@ KIDS = {}
 
 
 def _mk(cid, base, name_bn, *, colours=None, hair=None, face=None, body=None, costume=None, acc=None, height=None, age=None,
-        category=None, heads=None, head=None, ghost=None, drop=()):
+        category=None, heads=None, head=None, ghost=None, drop=(), extra=None):
     s = copy.deepcopy(CH.SPECS[base])
     s.update({"name_bn": name_bn, "name_en": cid, "cast": "kids", "sample": False})
     s.pop("ghost", None)
@@ -56,6 +56,8 @@ def _mk(cid, base, name_bn, *, colours=None, hair=None, face=None, body=None, co
     if ghost:
         s["ghost"] = ghost
     s["face"]["ghost_eyes"] = bool(ghost)
+    if extra:                                     # (15 Dec 2026) e.g. a god's own object: {"carry": "gada"}
+        s.update(extra)
     KIDS[cid] = s
     CH.SPECS[cid] = s
     return s
@@ -157,37 +159,49 @@ _mk("jhilik", "kishori", "ঝিলিক", colours={"frock": "#f9c02a", "ribbon
 # ---------------------------------------------------------------- the gods and the epics (gentle, respectful)
 DIV = ["halo"]
 _mk("rama", "abhishek", "শ্রীরাম", colours={"skin": "#5a7ab8", "kurta": "#f0a030", "dhoti": "#f9d24a", "crown": "#e0b030", "lip": "#7a3a4a"},
-    costume={"type": "kurta_dhoti", "sleeve": "none"}, hair="open_long", acc=DIV + ["mukut", "tilak", "rudraksha"], height=1.06)
+    costume={"type": "kurta_dhoti", "sleeve": "none"}, hair="open_long", acc=DIV + ["mukut", "tilak", "kundala", "armlets",
+    "sacred_thread"], height=1.06, extra={"carry": "bow"})                  # (iconography: blue, bow and arrow, royal)
 _mk("sita", "riya", "সীতা", colours={"kurta": "#c62828", "dhoti": "#c62828", "crown": "#e0b030"}, costume={"type": "saree", "sleeve": "short"},
     acc=DIV + ["crown", "sindoor", "bindi", "bangles", "earrings"])
 CH.SPECS["sita"]["colours"].update({"saree": "#c62828", "border": "#e0b030", "blouse": "#e0b030"})
 _mk("lakshmana", "abhishek", "লক্ষ্মণ", colours={"kurta": "#e65100", "dhoti": "#f9d24a", "crown": "#e0b030"},
     costume={"type": "kurta_dhoti", "sleeve": "none"}, hair="open_long", acc=["crown", "tilak"], face={"nose": "pointed"}, height=1.02)
-_mk("hanuman", "ramu_chowkidar", "হনুমান", colours={"skin": "#d8642a", "kurta": "#c62828", "dhoti": "#c62828", "crown": "#e0b030",
-                                                   "muzzle": "#f2c89a", "hair": "#8a3a1a"},
-    costume={"type": "kurta_dhoti", "sleeve": "none"}, hair="crop", acc=DIV + ["crown", "vanara"], body={"shoulder": 0.95, "chest": 0.9},
-    face={"eye_style": "round", "nose": "broad"}, head={"shape": "round", "w": 0.88})
+# (owner, 15 Dec 2026 20:15: "hanuman ji er description apni net theke niye ...") HANUMAN from his iconography
+# (Wikipedia "Hanuman"; mahavidya.ca "Iconography of Hanuman"; the Hanuman Chalisa): the vanara face, a golden /
+# sindoor-red complexion, very muscular shoulders, arms and chest, a long tail raised like a flag, a loin cloth (a short
+# dhoti-langot), a golden crown, big earrings (kundala), armlets, the sacred thread, the golden gada - now on his
+# shoulder, now upright in his hand
+_mk("hanuman", "ramu_chowkidar", "হনুমান", colours={"skin": "#d2642e", "kurta": "#d2642e", "dhoti": "#d84315", "crown": "#e0b030",
+                                                   "muzzle": "#f2c89a", "hair": "#5a2a14", "tail": "#c85a28", "border": "#e0b030"},
+    costume={"type": "kurta_dhoti", "sleeve": "none", "bare": True, "lower": "langot"}, hair="crop",
+    acc=DIV + ["mukut", "vanara", "tail", "kundala", "armlets", "wristbands", "kamarbandh", "sacred_thread"],
+    body={"shoulder": 1.08, "chest": 1.0, "waist": 0.6, "hip": 0.62, "arm_r": 0.135, "leg_r": 0.16, "belly": 0.0,
+          "muscle": 0.9, "shoe": "none"},
+    face={"eye_style": "round", "nose": "broad", "beard": 0.0}, head={"shape": "round", "w": 0.88}, height=1.08,
+    extra={"carry": "gada", "carry_mode": "alternate"})
 _mk("ravana", "ramu_chowkidar", "রাবণ", colours={"kurta": "#3a1a4a", "dhoti": "#2a1a3a", "crown": "#e0b030", "moustache": "#1a1410"},
     costume={"type": "kurta_dhoti", "sleeve": "full"}, acc=["mukut"], height=1.15, body={"shoulder": 0.95, "belly": 0.1})
 _mk("dasharatha", "shibu_dadu", "রাজা দশরথ", colours={"kurta": "#b71c1c", "dhoti": "#f2e6c8", "crown": "#e0b030"},
     acc=["crown"], drop=("shawl",), body={"stoop": 0.0})
 _mk("krishna", "abhishek", "শ্রীকৃষ্ণ", colours={"skin": "#4a6ab0", "kurta": "#f9d24a", "dhoti": "#f9d24a", "crown": "#e0b030", "lip": "#7a3a4a"},
-    costume={"type": "kurta_dhoti", "sleeve": "none"}, hair="curly", acc=DIV + ["mukut", "peacock_feather", "rudraksha"], age=16,
-    face={"eye_style": "almond", "nose": "button"}, height=0.98)
+    costume={"type": "kurta_dhoti", "sleeve": "none"}, hair="curly", acc=DIV + ["mukut", "peacock_feather", "kundala", "armlets"],
+    age=16, face={"eye_style": "almond", "nose": "button"}, height=0.98, extra={"carry": "flute"})   # (blue, flute, peacock feather)
 _mk("radha", "riya", "রাধা", colours={"kurta": "#e91e63", "dhoti": "#e91e63", "crown": "#e0b030"}, costume={"type": "saree", "sleeve": "short"},
     acc=["crown", "bindi", "bangles", "earrings"])
 CH.SPECS["radha"]["colours"].update({"saree": "#e91e63", "border": "#e0b030", "blouse": "#f9d24a"})
 _mk("balarama", "ramu_chowkidar", "বলরাম", colours={"skin": "#f2d2b0", "kurta": "#1e5aa8", "dhoti": "#1e5aa8", "crown": "#e0b030"},
-    costume={"type": "kurta_dhoti", "sleeve": "none"}, acc=["crown"], body={"shoulder": 0.95})
+    costume={"type": "kurta_dhoti", "sleeve": "none"}, acc=["crown", "kundala"], body={"shoulder": 0.95},
+    extra={"carry": "plough"})                                                # (Balarama: fair, blue cloth, the plough)
 _mk("yashoda", F, "যশোদা মা", colours={"saree": "#f57c00", "border": "#c62828", "blouse": "#c62828"}, acc=["sindoor", "bindi", "bangles"])
 _mk("arjuna", "abhishek", "অর্জুন", colours={"kurta": "#f2efe6", "dhoti": "#e0b030", "crown": "#e0b030"}, costume={"type": "kurta_dhoti", "sleeve": "none"},
-    hair="open_long", acc=["crown"])
+    hair="open_long", acc=["crown", "kundala", "armlets"], extra={"carry": "bow"})           # (the Gandiva bow)
 _mk("bhishma", "shibu_dadu", "ভীষ্ম", colours={"kurta": "#f8f8f4", "dhoti": "#f8f8f4", "hair": "#f2f2ec", "beard": "#f2f2ec"},
     hair="open_long", face={"beard": 1.0}, drop=("shawl",), body={"stoop": 0.0}, height=1.06)
 _mk("yudhishthira", "ramu_chowkidar", "যুধিষ্ঠির", colours={"kurta": "#f2efe6", "dhoti": "#e0b030", "crown": "#e0b030", "beard": "#1a1410"},
     costume={"type": "kurta_dhoti", "sleeve": "half"}, acc=["crown"], face={"beard": 0.3})
 _mk("bhima", "ramu_chowkidar", "ভীম", colours={"kurta": "#e65100", "dhoti": "#e65100", "crown": "#e0b030", "moustache": "#1a1410"},
-    costume={"type": "kurta_dhoti", "sleeve": "none"}, acc=["crown"], body={"shoulder": 1.05, "chest": 1.0, "belly": 0.12}, height=1.12)
+    costume={"type": "kurta_dhoti", "sleeve": "none", "bare": True}, acc=["crown", "armlets", "kamarbandh"],
+    body={"shoulder": 1.1, "chest": 1.02, "belly": 0.1, "arm_r": 0.14, "muscle": 0.8}, height=1.12, extra={"carry": "gada"})
 _mk("draupadi", F, "দ্রৌপদী", colours={"saree": "#b71c1c", "border": "#e0b030", "blouse": "#e0b030", "skin": "#a8744e"},
     hair="open_long", acc=["crown", "bindi", "bangles"])
 _mk("karna", "abhishek", "কর্ণ", colours={"kurta": "#e0b030", "dhoti": "#b71c1c", "crown": "#e0b030"}, costume={"type": "kurta_dhoti", "sleeve": "half"},
@@ -195,22 +209,43 @@ _mk("karna", "abhishek", "কর্ণ", colours={"kurta": "#e0b030", "dhoti": "
 _mk("duryodhana", "ramu_chowkidar", "দুর্যোধন", colours={"kurta": "#4a1a6a", "dhoti": "#e0b030", "crown": "#e0b030", "moustache": "#1a1410"},
     costume={"type": "kurta_dhoti", "sleeve": "full"}, acc=["crown"])
 _mk("kunti", "mokkhoda", "কুন্তী", colours={"saree": "#f8f8f4", "border": "#e0b030", "blouse": "#f8f8f4"}, body={"stoop": 0.0}, age=55)
-_mk("shiva", "ojha", "মহাদেব", colours={"skin": "#7a9ab8", "kurta": "#f2efe6", "dhoti": "#e8a040", "hair": "#2a1a10"},
-    hair="jata", acc=DIV + ["rudraksha"], face={"beard": 0.0, "brow_thick": 1.0}, drop=("tilak",), body={"shoulder": 0.9})
+# Shiva (iconography: trishula, crescent moon, rudraksha, cobra, drum, tiger skin, vibhuti; the third eye; matted locks)
+_mk("shiva", "ojha", "মহাদেব", colours={"skin": "#7a9ab8", "kurta": "#7a9ab8", "dhoti": "#d9a441", "hair": "#2a1a10"},
+    costume={"type": "kurta_dhoti", "sleeve": "none", "bare": True, "pattern": "tiger"},
+    hair="jata", acc=DIV + ["rudraksha", "crescent_moon", "third_eye", "vibhuti", "snake_neck", "armlets"],
+    face={"beard": 0.0, "brow_thick": 1.0}, drop=("tilak", "shawl"), body={"shoulder": 0.95, "belly": 0.0, "muscle": 0.5},
+    extra={"carry": "trishul", "carry_mode": "hand"})
 _mk("parvati", F, "মা পার্বতী", colours={"saree": "#c62828", "border": "#e0b030", "blouse": "#e0b030", "crown": "#e0b030"},
     acc=DIV + ["crown", "sindoor", "bindi", "bangles", "earrings"])
 _mk("ganesha", "bhattacharya", "গণেশ", colours={"skin": "#e8a8a0", "kurta": "#f9d24a", "dhoti": "#c62828", "crown": "#e0b030"},
     hair="crop", acc=DIV + ["crown", "elephant_head"], body={"belly": 0.35}, height=0.9)
 _mk("kartik", "abhishek", "কার্তিক", colours={"kurta": "#f9d24a", "dhoti": "#c62828", "crown": "#e0b030"},
-    costume={"type": "kurta_dhoti", "sleeve": "none"}, acc=DIV + ["crown"], age=18)
+    costume={"type": "kurta_dhoti", "sleeve": "none"}, acc=DIV + ["crown", "kundala"], age=18,
+    extra={"carry": "vel"})                                                   # (Kartikeya / Murugan: the vel, the peacock)
 _mk("durga", F, "মা দুর্গা", colours={"saree": "#c62828", "border": "#e0b030", "blouse": "#e0b030", "crown": "#e0b030"},
-    hair="open_long", acc=DIV + ["mukut", "sindoor", "bindi", "bangles", "earrings"], height=0.98)
-_mk("lakshmi", F, "মা লক্ষ্মী", colours={"saree": "#f06292", "border": "#e0b030", "blouse": "#e0b030", "crown": "#e0b030"},
-    acc=DIV + ["crown", "bindi", "bangles", "earrings"])
+    hair="open_long", acc=DIV + ["mukut", "sindoor", "bindi", "bangles", "earrings"], height=0.98,
+    extra={"carry": "trishul", "carry_mode": "hand"})
+_mk("lakshmi", F, "মা লক্ষ্মী", colours={"saree": "#c62828", "border": "#e0b030", "blouse": "#e0b030", "crown": "#e0b030"},
+    acc=DIV + ["crown", "bindi", "bangles", "earrings"], extra={"carry": "lotus"})   # (iconography: the red lotus)
 _mk("saraswati", F, "মা সরস্বতী", colours={"saree": "#f8f8f4", "border": "#e0b030", "blouse": "#f9d24a", "crown": "#e0b030"},
-    acc=DIV + ["crown", "bindi", "earrings"])
+    acc=DIV + ["crown", "bindi", "earrings"], extra={"carry": "veena"})      # (iconography: white, the veena, the swan)
 _mk("narada", "shibu_dadu", "নারদ মুনি", colours={"kurta": "#f8f8f4", "dhoti": "#f57c00", "hair": "#e8e8e0"}, hair="tiki",
-    acc=["tilak", "rudraksha"], drop=("shawl",), face={"beard": 0.6})
+    acc=["tilak", "rudraksha"], drop=("shawl",), face={"beard": 0.6}, extra={"carry": "veena"})
+
+# more gods from the standard iconography (Wikipedia "Hindu iconography"; The Met "Recognizing the Gods"):
+# Vishnu - blue, the conch, the discus (chakra), the gada, the lotus, yellow cloth, a tall crown; Kali - dark blue-black
+# skin, loose hair, a sword; Indra - the king of the gods: the vajra, a crown, rich jewels
+_mk("vishnu", "abhishek", "বিষ্ণু", colours={"skin": "#4a6ab0", "kurta": "#4a6ab0", "dhoti": "#f9d24a", "crown": "#e0b030", "lip": "#7a3a4a"},
+    costume={"type": "kurta_dhoti", "sleeve": "none", "bare": True}, hair="open_long",
+    acc=DIV + ["mukut", "kundala", "armlets", "wristbands", "sacred_thread", "kamarbandh"], height=1.08,
+    body={"muscle": 0.3, "belly": 0.0}, extra={"carry": "chakra"})
+_mk("kali", F, "মা কালী", colours={"skin": "#2a3550", "saree": "#c62828", "border": "#e0b030", "blouse": "#c62828", "crown": "#e0b030"},
+    hair="open_long", acc=DIV + ["mukut", "earrings", "bangles", "third_eye"], extra={"carry": "khadga", "carry_mode": "hand"})
+_mk("indra", "abhishek", "ইন্দ্র", colours={"kurta": "#f2efe6", "dhoti": "#e0b030", "crown": "#e0b030"},
+    costume={"type": "kurta_dhoti", "sleeve": "none"}, acc=DIV + ["mukut", "kundala", "armlets", "jewel"], height=1.06,
+    extra={"carry": "vajra"})
+GODS = ("hanuman", "rama", "sita", "lakshmana", "krishna", "radha", "balarama", "shiva", "parvati", "ganesha", "kartik",
+        "durga", "lakshmi", "saraswati", "narada", "vishnu", "kali", "indra", "ravana", "bhima", "arjuna", "karna")
 
 # ---------------------------------------------------------------- names in the stories -> our characters
 ALIASES = {
@@ -231,7 +266,9 @@ ALIASES = {
     "didima": ["didima", "দিদিমা", "नानी"], "pupu": ["pupu", "পুপু", "पुपु"], "tatai": ["tatai", "তাতাই", "ताताई"],
     "robi": ["robi", "robot", "রবি", "रवि"], "jhilik": ["jhilik", "ঝিলিক", "झिलिक"],
     "rama": ["rama", "ram", "রাম", "राम", "রামচন্দ্র"], "sita": ["sita", "সীতা", "सीता"], "lakshmana": ["lakshman", "laxman", "লক্ষ্মণ", "लक्ष्मण"],
-    "hanuman": ["hanuman", "হনুমান", "हनुमान", "bajrang"], "ravana": ["ravan", "রাবণ", "रावण"], "dasharatha": ["dasharath", "dashrath", "দশরথ", "दशरथ"],
+    "hanuman": ["hanuman", "হনুমান", "हनुमान", "bajrang", "বজরংবলী", "পবনপুত্র", "बजरंगबली", "मारुति", "maruti"],
+    "vishnu": ["vishnu", "বিষ্ণু", "विष्णु", "narayan", "নারায়ণ", "नारायण"], "kali": ["kali", "কালী", "काली"],
+    "indra": ["indra", "ইন্দ্র", "इंद्र", "इन्द्र"], "ravana": ["ravan", "রাবণ", "रावण"], "dasharatha": ["dasharath", "dashrath", "দশরথ", "दशरथ"],
     "krishna": ["krishna", "kanha", "কৃষ্ণ", "कृष्ण", "কানাই", "कान्हा", "গোপাল ঠাকুর"], "radha": ["radha", "রাধা", "राधा"],
     "balarama": ["balaram", "বলরাম", "बलराम"], "yashoda": ["yashoda", "যশোদা", "यशोदा"], "arjuna": ["arjun", "অর্জুন", "अर्जुन"],
     "bhishma": ["bhishma", "ভীষ্ম", "भीष्म"], "yudhishthira": ["yudhishthir", "যুধিষ্ঠির", "युधिष्ठिर"], "bhima": ["bhima", "bheem", "ভীম", "भीम"],

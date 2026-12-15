@@ -790,9 +790,10 @@ def head_part(spec, P):
             ex = C.turn * hw * 0.06 + s * hw * (0.94 - 0.3 * max(0.0, -s * C.turn)) * (1 - 0.06 * abs(C.turn))
             G.line(ctx, [(ex - s * hw * 0.02, -hh * 0.52), (ex + s * hw * 0.05, -hh * 0.46), (ex - s * hw * 0.01, -hh * 0.39)],
                    P["lw"] * 0.7, G.shade(skin, 0.6))
-            if "earrings" in spec.get("accessories", []):
+            if "earrings" in spec.get("accessories", []) or "kundala" in spec.get("accessories", []):
+                big_ = 1.9 if "kundala" in spec.get("accessories", []) else 1.0   # (a god's big golden kundala)
                 ctx.new_path()
-                G.ellipse(ctx, ex, -hh * 0.31, hw * 0.05, hw * 0.05)
+                G.ellipse(ctx, ex, -hh * (0.31 if big_ == 1.0 else 0.27), hw * 0.05 * big_, hw * 0.05 * big_)
                 fill(ctx, G.rgb("#e6b422"))
                 stroke(ctx, LINE, P["lw"] * 0.6)
         if C.st.get("back"):                              # THE BACK VIEW: the back of the head, no face
@@ -953,6 +954,17 @@ def draw_face(ctx, C):
                 by_ = my + hh * (0.24 + 0.1 * f["beard"]) - abs(k_ / 4 - 0.5) * hh * 0.12
                 G.line(ctx, [(bx_, by_ - hh * 0.02), (bx_ + (k_ - 2) * hw * 0.02, by_ + hh * 0.035)], P["lw"] * 0.9, bcol)
     draw_mouth(ctx, P, spec, face, mx, my, C.turn)
+    acc_ = spec.get("accessories", [])
+    if "vibhuti" in acc_:                                 # Shiva's tripundra: three ash lines
+        for k_ in range(3):
+            yy_ = L["brow_y"] - hh * (0.08 + 0.045 * k_)
+            G.line(ctx, [(L["fx"] - hw * 0.42, yy_ + hh * 0.01), (L["fx"], yy_), (L["fx"] + hw * 0.42, yy_ + hh * 0.01)],
+                   P["lw"] * 1.3, (0.93, 0.93, 0.9))
+    if "third_eye" in acc_:                               # the third eye on the forehead (closed: a vertical slit)
+        ctx.new_path()
+        G.ellipse(ctx, L["fx"], L["brow_y"] - hh * 0.13, hw * 0.045, hh * 0.06)
+        fill(ctx, G.rgb("#c8102e"))
+        stroke(ctx, LINE, P["lw"] * 0.6)
     if "tilak" in spec.get("accessories", []):            # a red / sandal tilak on the forehead
         G.line(ctx, [(L["fx"], L["brow_y"] - hh * 0.02), (L["fx"], L["brow_y"] - hh * 0.16)], P["lw"] * 1.6,
                G.rgb(spec["colours"].get("tilak", "#c8102e")))
@@ -1245,6 +1257,13 @@ def hair_parts(spec, P):
             t = C.turn * hw * 0.1
             for k in (-0.2, 0.15):
                 G.line(ctx, [(t - hw * 0.35, -hh * (1.22 + k)), (t + hw * 0.35, -hh * (1.2 + k))], P["lw"] * 0.7, G.shade(col, 0.6))
+            if "crescent_moon" in spec.get("accessories", []):   # the crescent moon in Shiva's locks
+                ctx.new_path()
+                ctx.arc(t - hw * 0.42, -hh * 1.2, hw * 0.2, math.pi * 0.35, math.pi * 1.65)
+                ctx.arc_negative(t - hw * 0.36, -hh * 1.2, hw * 0.15, math.pi * 1.55, math.pi * 0.45)
+                ctx.close_path()
+                fill(ctx, (0.98, 0.97, 0.88))
+                stroke(ctx, LINE, P["lw"] * 0.6)
         back.append(Part("head", b_sil, b_paint))
 
         def f_sil(ctx, C):
@@ -1454,6 +1473,28 @@ def torso_pts(P, spec, C, hem):
     return right + [(0, -T * 1.0)] + left
 
 
+def _muscles(ctx, P, C, skin, lw, k=0.6):
+    """a bare, strong chest: pectorals, the breastbone, the six-pack, the obliques (in the skin's own shade)"""
+    T = P["torso"]
+    sh, wa = P["shoulder"], P["waist"]
+    m = G.shade(skin, 0.72)
+    hl = _lift(skin, 0.18)
+    w_ = lw * (0.6 + 0.5 * k)
+    for s_ in (-1, 1):
+        G.line(ctx, [(s_ * sh * 0.06, -T * 0.86), (s_ * sh * 0.22, -T * 0.66), (s_ * sh * 0.5, -T * 0.64),
+                     (s_ * sh * 0.68, -T * 0.74)], w_, m)                                  # the pectoral's lower edge
+        G.line(ctx, [(s_ * sh * 0.18, -T * 0.86), (s_ * sh * 0.45, -T * 0.82)], w_ * 0.8, hl)   # its light
+        for r_ in range(3):                                                                # the abdominal blocks
+            y_ = -T * (0.50 - 0.13 * r_)
+            G.line(ctx, [(s_ * wa * 0.08, y_), (s_ * wa * 0.24, y_ + T * 0.01), (s_ * wa * 0.34, y_ - T * 0.005)], w_ * 0.8, m)
+        G.line(ctx, [(s_ * wa * 0.62, -T * 0.58), (s_ * wa * 0.52, -T * 0.32), (s_ * wa * 0.36, -T * 0.08)], w_ * 0.8, m)
+    G.line(ctx, [(0, -T * 0.86), (0, -T * 0.62)], w_ * 0.7, m)
+    G.line(ctx, [(0, -T * 0.56), (0, -T * 0.16)], w_ * 0.6, m)
+    ctx.new_path()
+    G.ellipse(ctx, 0, -T * 0.1, lw * 0.9, lw * 1.2)
+    fill(ctx, m, keep=False)
+
+
 def _midriff(spec):
     """a bare midriff under a saree only when the character's own design asks for it (V6)"""
     return (not DRESS_V6) or bool((spec.get("costume") or {}).get("midriff"))
@@ -1605,6 +1646,26 @@ def _accessories_v6(ctx, P, C, spec, acc, main, hem, lw, typ):
             ctx.new_path()
             G.ellipse(ctx, -nw_ * 0.18, -T * (0.70 - 0.17 * k), lw * 0.9, lw * 0.9)
             fill(ctx, G.rgb("#c9b48a"))
+    if "snake_neck" in acc:                                 # a cobra round the neck, its hood raised over a shoulder
+        sc_ = G.rgb("#3a6a5a")
+        nw_ = P["head_w"] * 0.2
+        pts = [(-sh * 0.62, -T * 0.92), (-nw_ * 1.6, -T * 0.80), (0, -T * 0.76), (nw_ * 1.6, -T * 0.80), (sh * 0.55, -T * 0.92),
+               (sh * 0.70, -T * 1.06)]
+        G.line(ctx, pts, P["arm_r"] * 0.62, LINE)
+        G.line(ctx, pts, P["arm_r"] * 0.46, sc_)
+        for k_ in range(1, 5):                                 # scales
+            x_, y_ = pts[k_]
+            G.line(ctx, [(x_ - P["arm_r"] * 0.1, y_ - P["arm_r"] * 0.08), (x_ + P["arm_r"] * 0.1, y_ + P["arm_r"] * 0.08)],
+                   lw * 0.5, G.shade(sc_, 1.4))
+        hx_, hy_ = sh * 0.72, -T * 1.12
+        ctx.new_path()
+        G.ellipse(ctx, hx_, hy_, P["arm_r"] * 0.55, P["arm_r"] * 0.62)
+        fill(ctx, sc_)
+        stroke(ctx, LINE, lw * 0.8)
+        for s_ in (-1, 1):
+            ctx.new_path()
+            G.ellipse(ctx, hx_ + s_ * P["arm_r"] * 0.2, hy_ - P["arm_r"] * 0.1, P["arm_r"] * 0.07, P["arm_r"] * 0.07)
+            fill(ctx, (0.95, 0.85, 0.2), keep=False)
     if "patched" in acc:                                    # worn clothes: two square patches with stitches
         for (px, py, ang) in ((-sh * 0.45, -T * 0.42, 0.12), (sh * 0.35, -T * 0.15, -0.1)):
             ctx.save()
@@ -1712,6 +1773,8 @@ def body_parts(spec, P):
             hp = P["hip"] * 1.02
             top = -P["pelvis_up"] * 1.1
             lo_a, lo_b = ka[1] + P["shin"] * 0.18, kb[1] + P["shin"] * 0.18
+            if cos.get("lower") == "langot":                # (Hanuman's / a wrestler's short dhoti: above the knees)
+                lo_a, lo_b = ka[1] - P["thigh"] * 0.22, kb[1] - P["thigh"] * 0.22
             mid_y = min(ka[1], kb[1]) - P["thigh"] * 0.12
             sway = C.st.get("cloth", 0.0) * r * 0.6
             l_, r_ = (ka, lo_a, -1) if ka[0] <= kb[0] else (kb, lo_b, -1), (kb, lo_b, 1) if ka[0] <= kb[0] else (ka, lo_a, 1)
@@ -1742,13 +1805,25 @@ def body_parts(spec, P):
                 G.line(ctx, [(-P["hip"] * 0.2, -P["pelvis_up"] * 0.9), (P["hip"] * 0.1, H * 0.06)], lw * 0.6, G.shade(main, 0.6))
                 return
             shadow_side(ctx, lambda c: G.smooth(c, dh_pts(C), tension=0.32), G.shade(main, 0.86), -P["hip"] * 0.3, 0)
+            if cos.get("pattern") == "tiger":                # Shiva's tiger skin: dark wavy stripes
+                ctx.save()
+                ctx.new_path()
+                G.smooth(ctx, pts, tension=0.32)
+                ctx.clip()
+                xs_, ys_ = [p_[0] for p_ in pts], [p_[1] for p_ in pts]
+                for k_ in range(9):
+                    yy_ = min(ys_) + (max(ys_) - min(ys_)) * (k_ + 0.5) / 9
+                    G.line(ctx, [(min(xs_), yy_), (min(xs_) * 0.4, yy_ + P["leg_r"] * 0.35 * (-1) ** k_), (0, yy_),
+                                 (max(xs_) * 0.4, yy_ - P["leg_r"] * 0.35 * (-1) ** k_), (max(xs_), yy_)],
+                           P["leg_r"] * 0.22, (0.12, 0.08, 0.06))
+                ctx.restore()
             fold = G.shade(main, 0.72)
             r = P["leg_r"]
             for (kx, ky) in (pts[4], pts[8]):                  # the cloth gathers round each knee
                 G.line(ctx, [(kx * 0.55, H * 0.06), (kx * 0.92, ky - r * 1.2)], lw * 0.55, fold)
                 G.line(ctx, [(kx * 0.3, H * 0.09), (kx * 0.75, ky - r * 0.4)], lw * 0.45, fold)
             # the kochi: the pleated front fold from the waist down the middle, its hem in a zigzag
-            cy0, cy1 = -P["pelvis_up"] * 0.6, pts[6][1] + P["shin"] * 0.75
+            cy0, cy1 = -P["pelvis_up"] * 0.6, pts[6][1] + (P["thigh"] * 0.45 if cos.get("lower") == "langot" else P["shin"] * 0.75)
             w0, w1 = P["hip"] * 0.12, P["hip"] * 0.17
             sw = C.st.get("cloth", 0.0) * r * 0.8
             kp = [(-w0, cy0), (w0, cy0), (w1 + sw, cy1 - r * 0.3), (w1 * 0.5 + sw, cy1), (sw, cy1 - r * 0.35),
@@ -1761,6 +1836,17 @@ def body_parts(spec, P):
                 G.line(ctx, [(k * w0 * 0.55, cy0 + r), (k * w1 * 0.6 + sw, cy1 - r * 0.5)], lw * 0.45, fold)
             if C.col.get("border") is not None:                # a thin coloured border along the kochi's edge
                 G.line(ctx, [(w0, cy0), (w1 + sw, cy1 - r * 0.3)], lw * 0.9, C.col["border"])
+            if "kamarbandh" in spec.get("accessories", []):   # a golden waist sash with its knot
+                gold = G.rgb(spec["colours"].get("crown", "#e0b030"))
+                yb_ = -P["pelvis_up"] * 1.02
+                ctx.new_path()
+                G.smooth(ctx, [(-P["hip"] * 1.04, yb_ - H * 0.012), (P["hip"] * 1.04, yb_ - H * 0.012),
+                               (P["hip"] * 1.05, yb_ + H * 0.016), (-P["hip"] * 1.05, yb_ + H * 0.016)], tension=0.1)
+                fill(ctx, gold)
+                stroke(ctx, LINE, lw * 0.8)
+                for s_ in (-1, 1):
+                    G.line(ctx, [(s_ * P["hip"] * 0.15, yb_ + H * 0.01), (s_ * P["hip"] * 0.22 + sw, yb_ + H * 0.07)],
+                           lw * 2.2, G.shade(gold, 0.85))
         parts.append(Part("root", dh_sil, dh_paint))
 
     if typ in ("saree", "frock"):
@@ -1848,8 +1934,10 @@ def body_parts(spec, P):
             G.smooth(ctx, [(-P["waist"] * 0.98, -T * 0.24), (P["waist"] * 0.98, -T * 0.24), (P["waist"] * 1.02, -T * 0.06),
                            (-P["waist"] * 1.02, -T * 0.06)], tension=0.2)
 
+    bare = bool(cos.get("bare"))                         # (15 Dec 2026) a bare chest (Hanuman, Shiva, a wrestler)
+
     def t_paint(ctx, C):
-        main = C.col[top_col]
+        main = C.col["skin"] if bare else C.col[top_col]
         if typ == "saree" and not spec["face"].get("wrinkles") and _midriff(spec):
             ctx.new_path()
             G.smooth(ctx, [(-P["waist"] * 0.98, -T * 0.24), (P["waist"] * 0.98, -T * 0.24), (P["waist"] * 1.02, -T * 0.06),
@@ -1875,10 +1963,12 @@ def body_parts(spec, P):
             ctx.translate(bt_ * P["chest"] * 0.26, 0)
             ctx.scale(1 - 0.18 * abs(bt_), 1)
         nw = P["head_w"] * (0.24 if _ref(spec) else 0.17)   # (ref: the collar sits round the wider neck)
-        band_collar = DRESS_V6 and typ == "kurta_dhoti" and cos.get("sleeve") != "none"
+        band_collar = DRESS_V6 and typ == "kurta_dhoti" and cos.get("sleeve") != "none" and not bare
+        if bare:
+            _muscles(ctx, P, C, main, lw, float((spec.get("body") or {}).get("muscle", 0.6)))
         if band_collar:
             _kurta_v6(ctx, P, C, main, nw, hem, lw)
-        if typ in ("shirt_trousers", "kurta_dhoti"):     # collar / placket / pocket / buttons
+        if typ in ("shirt_trousers", "kurta_dhoti") and not bare:     # collar / placket / pocket / buttons
             if not band_collar:
                 G.line(ctx, [(-nw * 1.6, -T * 1.0), (0, -T * 0.82), (nw * 1.6, -T * 1.0)], lw * 0.9, LINE, smooth_it=False)
             if typ == "shirt_trousers":
@@ -2039,8 +2129,44 @@ def body_parts(spec, P):
     return neck, parts
 
 
+def _tail_part(spec, P):
+    """(15 Dec 2026, owner: "tar boro lej thakbe") Hanuman's long tail: out of the back of the hips, down, then
+    sweeping up behind him like a flag with a curl at the tip; it sways slowly and follows his turn"""
+    H, hip = P["H"], P["hip"]
+    col = G.rgb(spec["colours"].get("tail", spec["colours"].get("skin", "#c0632a")))
+
+    def pts(C):
+        back = -1.0 if C.body_turn >= 0 else 1.0
+        tt = C.st.get("t", 0.0)
+        out = []
+        base = [(0.45, -0.02), (1.5, 0.05), (2.5, -0.06), (3.0, -0.26), (2.7, -0.46), (3.0, -0.62), (3.45, -0.62),
+                (3.4, -0.52)]
+        for i, (bx, by) in enumerate(base):
+            sway = math.sin(tt * 1.2 + i * 0.55) * hip * 0.16 * (i / len(base))
+            out.append((back * (bx * hip + sway), by * H - P["pelvis_up"] * 0.2 + math.cos(tt * 0.9 + i) * H * 0.006 * i))
+        return out
+
+    def sil(ctx, C):
+        ctx.new_path()
+        ctx.rectangle(0, 0, 0.01, 0.01)
+
+    def paint(ctx, C):
+        p = pts(C)
+        n = len(p) - 1
+        w0 = max(P["arm_r"] * 1.3, P["hip"] * 0.4)
+        for k in range(n):                                   # the outline, then the fur colour, tapering
+            G.line(ctx, [p[k], p[k + 1]], w0 * (1.0 - 0.55 * k / n) + P["lw"] * 1.6, LINE)
+        for k in range(n):
+            G.line(ctx, [p[k], p[k + 1]], w0 * (1.0 - 0.55 * k / n), col)
+        G.line(ctx, p[-3:], w0 * 0.55, G.shade(col, 0.75))     # a darker tuft at the tip
+    return Part("root", sil, paint, outline=False)
+
+
 def back_cloth(spec, P):
-    """saree pallu hanging behind the shoulder (drawn behind everything)"""
+    """saree pallu hanging behind the shoulder (drawn behind everything); a tail"""
+    if "tail" in (spec.get("accessories") or []) and os.getenv("TVTOON_TAIL", "1") != "0":
+        rest = back_cloth(dict(spec, accessories=[a for a in spec["accessories"] if a != "tail"]), P)
+        return [_tail_part(spec, P)] + rest
     if spec["costume"]["type"] != "saree":
         return []
     T, H = P["torso"], P["H"]
@@ -2203,6 +2329,14 @@ def arm_parts(spec, P, side):
         if sleeve in ("none",):
             if not RIG_V2:
                 shadow_side(ctx, lambda c: G.capsule(c, P["uarm"], r * 1.12, r * 0.95, MUSCLE * r * 0.9), G.shade(skin, 0.86), inner * r * 0.45, 0)
+            if "armlets" in spec.get("accessories", []):   # a golden armlet (bajuband) high on the arm
+                gold = G.rgb(spec["colours"].get("crown", "#e0b030"))
+                y_ = P["uarm"] * 0.24
+                G.line(ctx, [(-r * 1.1, y_), (0, y_ + r * 0.12), (r * 1.1, y_)], r * 0.32, G.shade(gold, 0.7))
+                G.line(ctx, [(-r * 1.08, y_), (0, y_ + r * 0.12), (r * 1.08, y_)], r * 0.22, gold)
+                ctx.new_path()
+                G.ellipse(ctx, 0, y_ + r * 0.1, r * 0.2, r * 0.2)
+                fill(ctx, G.rgb("#c62828"))
             return
         cover = {"short": 0.55, "half": 0.92, "full": 1.2, "puff": 0.0}[sleeve]
         col = C.col[scol]
@@ -2254,6 +2388,11 @@ def arm_parts(spec, P, side):
                 G.line(ctx, [(-r * 0.95, P["farm"] * 0.92), (r * 0.95, P["farm"] * 0.92)], lw * 0.9, LINE)
         elif not RIG_V2:
             shadow_side(ctx, lambda c: G.capsule(c, P["farm"], r * 0.95, r * 0.78, MUSCLE * r), G.shade(skin, 0.86), inner * r * 0.4, 0)
+        if "wristbands" in spec.get("accessories", []):   # golden bands at the wrists
+            gold = G.rgb(spec["colours"].get("crown", "#e0b030"))
+            y_ = P["farm"] * 0.86
+            G.line(ctx, [(-r * 0.86, y_), (0, y_ + r * 0.1), (r * 0.86, y_)], r * 0.34, G.shade(gold, 0.7))
+            G.line(ctx, [(-r * 0.84, y_), (0, y_ + r * 0.1), (r * 0.84, y_)], r * 0.24, gold)
         if "bangles" in spec.get("accessories", []):
             for k in (0, 1):
                 y = P["farm"] * (0.8 + 0.08 * k)
@@ -2277,6 +2416,8 @@ def leg_parts(spec, P, side):
     inner = 1 if side == "a" else -1
     hidden = typ == "saree"                        # legs under a saree: only the feet show
     gcol = {"shirt_trousers": "trousers", "tshirt_shorts": "shorts", "kurta_dhoti": "dhoti"}.get(typ)
+    if cos.get("lower") == "langot":               # (15 Dec 2026) a short langot: bare, strong legs below it
+        gcol = None
     parts = []
     if not hidden:
         def th_sil(ctx, C):
@@ -2311,7 +2452,7 @@ def leg_parts(spec, P, side):
 
         def sh_sil(ctx, C):
             ctx.new_path()
-            wide = DHOTI_W if typ == "kurta_dhoti" else 1.0
+            wide = DHOTI_W if (typ == "kurta_dhoti" and gcol) else 1.0
             G.capsule(ctx, P["shin"] * C.st.get("len", {}).get("shin_" + side, 1.0), r * 0.92 * wide, r * 0.72 * (1.15 if typ == "shirt_trousers" else 1.0), MUSCLE * r * 0.8)
 
         def sh_paint(ctx, C):
@@ -2540,7 +2681,7 @@ class Puppet:
         if gname in ("hair_back", "hair_front"):
             return "hair"
         if gname == "back_cloth":
-            return "saree"
+            return "saree" if typ == "saree" else "skin"
         b = p.bone
         if b in ("head", "neck") or b.startswith("hand") or b.startswith("farm"):
             return "skin"

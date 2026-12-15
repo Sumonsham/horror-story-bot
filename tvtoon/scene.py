@@ -150,6 +150,11 @@ class Scene:
                              lane=v.get("lane"))
             veh.facing = float(v.get("facing", 1.0))
             self.vehicles[v["id"]] = veh
+        try:                                                   # (15 Dec 2026) a real character drives the bus
+            from tvtoon import cabdriver as _CD
+            _CD.attach(self)
+        except Exception:
+            pass
         if self.world is not None and hasattr(self.world, "draw_trains"):
             self.world.train_hook = self._draw_track_vehicles
         if (
@@ -1778,6 +1783,12 @@ class Scene:
                     ctx.translate(0, pf.pp.P.get("hand", pf.pp.P["head_h"] * 0.4) * 0.75)
                     PRP.draw(ctx, held, pf.pp.P["head_h"] * 1.3, t, night=self.spec.get("look") in ("horror", "cinematic"))
                     ctx.restore()
+                except Exception:
+                    pass
+            if pf.pp.spec.get("carry"):                        # (15 Dec 2026) a god's own object (attributes.py)
+                try:
+                    from tvtoon import attributes as _AT
+                    _AT.draw(ctx, self, cid, Wd, m_cam, t, st)
                 except Exception:
                     pass
             if getattr(self, "ix_owner", None):                # (15 Dec 2026) what this hand holds now (interact.py)

@@ -280,7 +280,21 @@ def draw(pp, ctx, st, x, y, scale):
     ctx.translate(x, y)
     ctx.scale(scale * d, scale)
     far_k = 0.80
+    if "tail" in spec.get("accessories", []) and os.environ.get("TVTOON_TAIL", "1") != "0":
+        _tail(ctx, pp, J, st, col, lw)                 # (15 Dec 2026) Hanuman's tail behind him
     _arm(ctx, pp, J, "far", col, top, far_k, lw)
+    if spec.get("carry"):                              # (15 Dec 2026) a god's own object, upright in the far hand (behind him)
+        try:
+            from tvtoon import attributes as AT
+            if AT.on():
+                wx, wy = J["wrist_far"]
+                ctx.save()
+                ctx.translate(wx, wy + P["head_h"] * 0.12)
+                ctx.rotate(-math.radians(10))
+                AT.draw_object(ctx, spec["carry"], P["H"] * AT.length_k(spec["carry"]), lw, st.get("t", 0.0))
+                ctx.restore()
+        except Exception:
+            pass
     _leg(ctx, pp, J, "far", col, far_k, lw)
     _hair_hanging(ctx, pp, J, st, col, lw)
     _leg(ctx, pp, J, "near", col, 1.0, lw)
@@ -310,6 +324,24 @@ def draw(pp, ctx, st, x, y, scale):
     return J
 
 
+def _tail(ctx, pp, J, st, col, lw):
+    """the long tail out of the back of the hips, sweeping up behind (profile: the back is -x)"""
+    P = pp.P
+    H, hip = P["H"], P["hip"]
+    hx, hy = J["hip"]
+    tt = st.get("t", 0.0)
+    c = G.rgb(pp.spec["colours"].get("tail", pp.spec["colours"].get("skin", "#c0632a")))
+    base = [(0.3, -0.02), (1.3, 0.05), (2.2, -0.06), (2.6, -0.26), (2.3, -0.46), (2.6, -0.62), (3.0, -0.62), (2.95, -0.52)]
+    p = [(hx - (bx * hip + math.sin(tt * 1.2 + i * 0.55) * hip * 0.16 * i / 8), hy + by * H) for i, (bx, by) in enumerate(base)]
+    w0 = max(P["arm_r"] * 1.3, P["hip"] * 0.4)
+    n = len(p) - 1
+    for k in range(n):
+        G.line(ctx, [p[k], p[k + 1]], w0 * (1.0 - 0.55 * k / n) + lw * 1.6, (0.16, 0.10, 0.08))
+    for k in range(n):
+        G.line(ctx, [p[k], p[k + 1]], w0 * (1.0 - 0.55 * k / n), c)
+    G.line(ctx, p[-3:], w0 * 0.5, G.shade(c, 0.75))
+
+
 def _sh(c, k):
     return G.shade(c, k) if k < 1 else c
 
@@ -325,6 +357,12 @@ def _leg(ctx, pp, J, side, col, k, lw):
         c = _sh(col["trousers"], k)
         parts += [(lambda: _limb(ctx, hip, kn, r * 1.25, r * 1.05), c, None),
                   (lambda: _limb(ctx, kn, an, r * 1.05, r * 0.85), c, None)]
+    elif typ == "kurta_dhoti" and spec["costume"].get("lower") == "langot":   # a short langot, bare legs
+        c = _sh(col["dhoti"], k)
+        mth = (hip[0] + (kn[0] - hip[0]) * 0.62, hip[1] + (kn[1] - hip[1]) * 0.62)
+        parts += [(lambda: _limb(ctx, hip, kn, r * 1.12, r * 0.95), skin, None),
+                  (lambda: _limb(ctx, kn, an, r * 0.92, r * 0.66), skin, None),
+                  (lambda: _limb(ctx, hip, mth, r * 1.5, r * 1.4), c, None)]
     elif typ == "kurta_dhoti":
         c = _sh(col["dhoti"], k)
         mid = (kn[0] + (an[0] - kn[0]) * 0.78, kn[1] + (an[1] - kn[1]) * 0.78)

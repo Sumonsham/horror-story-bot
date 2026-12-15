@@ -767,3 +767,22 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   headlights, grille, bumper, elliptical wheels); a listener closer than 330 px gets a small explaining hand instead of
   the palm held out (`Perf.near_talk`); a shot during a whole-body touch (push / hug / kneel / pick up / give / put) is
   never closer than a full shot.
+- Gods from their iconography + real drivers (owner, 15 Dec 2026 20:15-20:35: "hanuman ji er description apni net theke
+  niye ... boro lej, gym kora cehara, dhuti type langot, mathai mukut, haat e goda kokhono kandhe kokhono haat e ...
+  Kono god character apnar moto banaben na"; "Bus driver ta jeno originally character bose thake"; "driver stairing dhore
+  ... samner dik e takiye ... majhe majhe side diye takai bus darale"; "gari ta je dik e jachhe driver sei dik e"):
+  `tvtoon/kids.py` gods rebuilt from sourced iconography (Wikipedia "Hanuman" + "Hindu iconography", The Met
+  "Recognizing the Gods", mahavidya.ca "Iconography of Hanuman", the Hanuman Chalisa): HANUMAN = vanara face, sindoor /
+  golden complexion, bare muscular chest (`costume.bare` + `_muscles`), long raised tail (`tail`, front + profile,
+  sways), short langot (`costume.lower = langot`, bare legs, barefoot), mukut, kundala, armlets, wristbands, golden
+  kamarbandh, sacred thread, the GADA alternating 9 s on the shoulder / 7 s upright in the hand (`tvtoon/attributes.py`,
+  `carry` / `carry_mode`, IK arm). Others: Rama + Arjuna bow, Krishna flute, Shiva (bare, tiger-skin dhoti, crescent
+  moon, third eye, vibhuti, snake round the neck, trishul with damaru), Balarama plough, Bhima gada, Kartik vel, Durga
+  trishul, Lakshmi red saree + lotus, Saraswati + Narada veena; new Vishnu (chakra), Kali (khadga), Indra (vajra).
+  prep.AssetBuilder: a story's god (`deity_of`; ambiguous everyday names like Ram / Lakshmi only with a divine context)
+  is never designed freely - he gets that iconography. Switches TVTOON_ATTRIBUTES, TVTOON_TAIL. Honest limits: no extra
+  arms (Durga's ten, Vishnu's four), no ten heads for Ravana, no vahanas yet; the vanara face only in the front views.
+  `tvtoon/cabdriver.py` (TVTOON_CAB_DRIVER): a bus / car / tram / train driver is one of our puppets seen through the
+  windshield / front window, both hands on the steering wheel (ik_arms), facing the way the vehicle goes (the drawing
+  mirrors with its direction), a short side glance now and then (often while it stands at a stop, rarely while it runs).
+  Auto / toto / rickshaw drivers were already seated men at the handlebar, facing forward.

@@ -280,6 +280,32 @@ KURTA_WORDS = ("dhoti", "kurta", "panjabi", "punjabi", "fatua", "lungi", "robe",
     + SADHU + PRIEST
 
 
+UNMISTAKABLE_GODS = ("hanuman", "shiva", "ganesha", "durga", "kali", "vishnu", "narada", "ravana", "balarama", "indra")
+
+
+def deity_of(b):
+    """(owner, 15 Dec 2026: "Kono god character apnar moto banaben na") a god / epic figure the story names -> our
+    character drawn from that god's standard iconography (kids.py), or None"""
+    try:
+        from tvtoon import kids as K
+    except Exception:
+        return None
+    name = f" {str(b.get('name', ''))} {str(b.get('name_local', ''))} ".lower()
+    ctx_ = f" {b.get('look', '')} {b.get('kind', '')} {b.get('story', '')} {' '.join(b.get('doing') or [])} ".lower()
+    divine = any(w in ctx_ for w in ("god", "goddess", "lord ", "deity", "divine", "avatar", "ramayan", "mahabharat",
+                                     "ভগবান", "ঠাকুর", "দেবতা", "দেবী", "প্রভু", "অবতার", "রামায়ণ", "মহাভারত", "भगवान",
+                                     "देवता", "देवी", "प्रभु", "अवतार", "रामायण", "महाभारत", "mukut", "মুকুট", "मुकुट"))
+    for cid in K.GODS:
+        if cid not in UNMISTAKABLE_GODS and not divine:     # Ram / Lakshmi / Sita ... are everyday names too
+            continue
+        for w in K.ALIASES.get(cid, []):
+            w = str(w).lower()
+            if re.search((r"(?<![a-z])" + re.escape(w) + r"(?![a-z])") if w.isascii() else
+                         (r"(?<![ঀ-৿ऀ-ॿ])" + re.escape(w) + r"(?![ঀ-৿ऀ-ॿ])"), name):
+                return cid
+    return None
+
+
 class AssetBuilder:
     """makes a NEW permanent character from every brief - original (unlike every existing face), true to the
     story's words, drawn and checked in front and side view"""
@@ -589,7 +615,14 @@ class AssetBuilder:
             slug = re.sub(r"[^a-z0-9]+", "_", str(b["name"]).lower()).strip("_")[:16] or "x"
             cid = f"lib_{self.bot[:1]}_{slug}_{hashlib.sha1((b['name'] + '|' + b.get('look', '')).encode()).hexdigest()[:5]}"
             best = None
-            for k in range(self.TRIES):
+            god = deity_of(b) if b["kind"] != "animal" else None
+            if god:                                          # (owner, 15 Dec 2026) a god is never designed "my way":
+                s = copy.deepcopy(CH.get(god))               # his traditional iconography (tvtoon/kids.py, sourced)
+                s["name_bn"] = b["name_local"]
+                CH.SPECS[cid] = s
+                best = (99, copy.deepcopy(s), [0, 0])
+                self.log(f"  [Asset Builder] {b['name']} = the iconography of '{god}' (attributes.py sources)")
+            for k in range(0 if god else self.TRIES):
                 try:
                     if b["kind"] == "animal":
                         s = AM.make_spec(b["name_local"], b.get("species") or "dog", b.get("look", ""), b["gender"], self._age(b))

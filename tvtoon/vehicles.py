@@ -245,6 +245,7 @@ class Vehicle:
         lower body and wheels in front of their legs)"""
         d = self.direction(t)
         v = abs(self.speed(t))
+        self._t = t
         dist = self.x_at(t) / (scale * self.k) if scale else 0.0
         ctx.save()
         ctx.translate(x, gy)
@@ -310,6 +311,14 @@ class Vehicle:
         _f(ctx, (0.55 + 0.35 * night, 0.68 + 0.18 * night, 0.82 - 0.4 * night))
         _s(ctx, 3)
         u = 1000.0 / self.k
+        hook_ = getattr(self, "cab_hook", None)              # (owner, 20:29) a real driver, looking ahead
+        if hook_ and hook_(ctx, win, u, getattr(self, "_t", 0.0), "side"):
+            ctx.save()
+            _rr(ctx, wx, wy, ww, wh, 10)
+            ctx.set_source_rgba(0.85, 0.92, 1.0, 0.16)
+            ctx.fill()
+            ctx.restore()
+            return
         ctx.save()
         _rr(ctx, wx, wy, ww, wh, 10)
         ctx.clip()
@@ -475,7 +484,10 @@ class Vehicle:
         _rr(ctx, bx0, wy0, bx1 - bx0, wy1 - wy0, 12)
         _f(ctx, glass)
         _s(ctx, 4)
-        if self.needs_driver(t) or getattr(self, "driven", False):
+        hook = getattr(self, "cab_hook", None)               # (owner, 20:15) a real character at the wheel
+        drawn = bool(hook and not getattr(self, "driven", False) and hook(ctx, (bx0, wy0, bx1 - bx0, wy1 - wy0),
+                                                                            1000.0 / self.k, t, "front"))
+        if not drawn and (self.needs_driver(t) or getattr(self, "driven", False)):
             ctx.save()                                       # the driver behind the windshield
             _rr(ctx, bx0, wy0, bx1 - bx0, wy1 - wy0, 12)
             ctx.clip()
@@ -545,7 +557,10 @@ class Vehicle:
             _rr(ctx, wx, wy, ww, wh, 12)
             _f(ctx, (0.5 + 0.35 * night, 0.62 + 0.2 * night, 0.72 - 0.3 * night))
             _s(ctx, 3)
-        if not getattr(self, "driven", False):              # the driver behind the front window (a quiet shape)
+        hook_ = getattr(self, "cab_hook", None)              # (owner, 20:29) a real driver at the wheel
+        drew_ = bool(hook_ and not getattr(self, "driven", False) and
+                     hook_(ctx, (x0 + 0.52 * L, -H * 0.93, 0.2 * L, H * 0.3), 1000.0 / self.k, t, "side"))
+        if not getattr(self, "driven", False) and not drew_:  # the driver behind the front window (a quiet shape)
             ctx.save()                                       # (unless one of the story's people drives it)
             _rr(ctx, x0 + 0.52 * L, -H * 0.93, 0.2 * L, H * 0.3, 12)
             ctx.clip()

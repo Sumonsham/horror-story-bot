@@ -991,3 +991,28 @@ def test_all_on_15dec():
         S3.render_frame(1.0)
         if place == "বাস স্টপ":
             assert sp3["vehicles"] and sp3["vehicles"][0]["kind"] == "bus"
+
+
+def test_gods_and_drivers_15dec():
+    """owner, 15 Dec 2026 20:15 / 20:29: Hanuman and the gods from their iconography (tail, bare strong chest, langot,
+    crown, kundala, the gada on the shoulder / in the hand ...); a real driver at the wheel looking ahead"""
+    from tvtoon import kids, prep as PR, attributes as AT, cabdriver as CD, scene as SC, setpieces as SP, characters as CH
+    h = CH.get("hanuman")
+    assert h["carry"] == "gada" and "tail" in h["accessories"] and h["costume"].get("bare") and h["costume"]["lower"] == "langot"
+    assert AT.mode_at(h, 3.0) > 0.9 and AT.mode_at(h, 12.5) < 0.1          # on the shoulder, then in the hand
+    assert PR.deity_of({"name": "Hanuman", "name_local": "হনুমান"}) == "hanuman"
+    assert PR.deity_of({"name": "Ram", "name_local": "রাম"}) is None          # a man named Ram is not Lord Rama
+    for ids in (["hanuman"], ["shiva", "rama", "krishna"], ["vishnu", "kali", "indra"], ["lakshmi", "saraswati", "bhima"]):
+        sp = {"location": "village_courtyard", "world": {"hours": [[0, 10]]}, "fps": 12, "size": [320, 180],
+              "cast": [{"id": c, "x": 1300 + k * 300} for k, c in enumerate(ids)], "beats": [{"pause": 14, "at": 0}]}
+        S = SC.Scene(sp)
+        for t in (3.0, 12.5):
+            S.render_frame(t)
+    sp = {"location": "village_road", "world": {"hours": [[0, 10]]}, "fps": 12, "size": [320, 180],
+          "cast": [{"id": "abhishek", "x": 1400}], "beats": [{"pause": 12, "at": 0}]}
+    SP.plan(sp, "বাস স্টপ", "", {})
+    S = SC.Scene(sp)
+    assert all(getattr(v, "cab_hook", None) for v in S.vehicles.values())
+    S.render_frame(6.0)
+    v = S.vehicles["stopbus"]
+    assert CD.gaze(v, 6.0, "front")[0] != 999
