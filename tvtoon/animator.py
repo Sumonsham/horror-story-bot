@@ -612,6 +612,11 @@ class Perf:
             IX.apply(self, st, t, scene, x)
         except Exception:
             pass
+        try:                                                       # (15 Dec 2026) a glass of tea from the table
+            from tvtoon import furniture as FU
+            FU.apply(self, st, t, scene, x)
+        except Exception:
+            pass
         try:                                                       # (15 Dec 2026) a god's own object (attributes.py)
             from tvtoon import attributes as AT
             AT.apply(self, st, t, scene, x)

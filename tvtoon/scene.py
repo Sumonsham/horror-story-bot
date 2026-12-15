@@ -289,6 +289,11 @@ class Scene:
             _IX.setup(self)
         except Exception:
             self.ix = []
+        try:                                                # (15 Dec 2026) chairs, a table, a glass of tea
+            from tvtoon import furniture as _FU
+            _FU.setup(self)
+        except Exception:
+            self.tables, self.drinks = [], []
 
     def _night(self, t):
         if self.world is not None:
@@ -579,7 +584,8 @@ class Scene:
                 sc_ = self.cscale(who)
                 if not b.get("prop", True) and b.get("side", b.get("facing")):   # a real seat under a side sitter
                     self.props.append({"type": "side_seat", "behind": who, "h": seat_h})
-                if b.get("prop", True):                        # a mora; inside a vehicle the bench is the seat
+                if b.get("prop", True) and not (self.spec.get("chairs") and os.environ.get("TVTOON_FURNITURE", "1") != "0"):
+                    # a mora; inside a vehicle the bench is the seat (a part that names a chair: furniture.py's chair)
                     self.props.append({"type": "mora", "x": x, "h": seat_h * sc_, "w": pf.pp.P["hip"] * 2.6 * sc_, "t0": 0.0,
                                        "t1": 1e9, "behind": who})
                 already = b.get("already")                     # sitting from the start (no sitting-down move)
@@ -685,7 +691,7 @@ class Scene:
             auto = [(0.0, 4.0, {"type": "establish", "drone": True})] + rest_
         safe = bool(self.spec.get("safe"))                     # (30 Nov 2026) the inspector's second try
         body_ix = [(float(b_.get("t", 0)), float(b_.get("t", 0)) + 3.0) for b_ in self._ix_beats
-                   if b_.get("kind") in ("push", "hug", "kneel", "pickup", "give", "put")]
+                   if b_.get("kind") in ("push", "hug", "kneel", "pickup", "give", "put", "drink")]
         for t0, t1, sh in auto:
             sh.update(t0=t0, t1=t1)
             if body_ix and sh.get("type") in ("close", "ecu", "medium", "reaction", "ots") and \
@@ -1760,6 +1766,11 @@ class Scene:
                     _TS.draw_bench(ctx, pr["x"], gy, pr["h"], pr["w"], self._night(t))
                 else:
                     BG.mora(ctx, pr["x"], gy, pr["h"], pr["w"])
+            try:                                               # (15 Dec 2026) a real chair under the sitter
+                from tvtoon import furniture as _FU
+                _FU.draw_back(ctx, self, cid, t, gy, pf.pp.P["H"] * sc_ * 0.004)
+            except Exception:
+                pass
             if cid in props and props[cid]["type"] == "side_seat" and st.get("side", {}).get("mode") == "sit":
                 self._side_seat(ctx, cid, x, gy, sc_, st["side"]["d"])
             fy_ = st.get("float_y", 0.0)
@@ -1802,6 +1813,12 @@ class Scene:
                     ctx.translate(0, pf.pp.P.get("hand", pf.pp.P["head_h"] * 0.4) * 0.75)
                     PRP.draw(ctx, held, pf.pp.P["head_h"] * 1.3, t, night=self.spec.get("look") in ("horror", "cinematic"))
                     ctx.restore()
+                except Exception:
+                    pass
+            if getattr(self, "tables", None) or getattr(self, "drinks", None):
+                try:                                           # (15 Dec 2026) the table and its glass of tea
+                    from tvtoon import furniture as _FU
+                    _FU.draw_front(ctx, self, cid, Wd, m_cam, t, gy, pf.pp.P["H"] * sc_ * 0.004, self._night(t))
                 except Exception:
                     pass
             if pf.pp.spec.get("carry"):                        # (15 Dec 2026) a god's own object (attributes.py)

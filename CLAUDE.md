@@ -791,3 +791,12 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   windshield / front window, both hands on the steering wheel (ik_arms), facing the way the vehicle goes (the drawing
   mirrors with its direction), a short side glance now and then (often while it stands at a stop, rarely while it runs).
   Auto / toto / rickshaw drivers were already seated men at the handlebar, facing forward.
+- Our own drawn places + furniture in use (owner, 15 Dec 2026 20:46-20:47: "Background kokhono download hobe na, background
+  pensil sketch hobe ... jeta choto hoyar kotha character theke seta choto hobe. Jemon table, chair ... character ese
+  chair e bose table theke cha khabe"; "sob animation engine diye animation korte hobe"): the painted (Cloudflare) sets
+  are OFF in both bots - `HYBRID_25D_BG` now defaults to 0 in main.py and the workflows (repo variable HYBRID_25D_BG=1 =
+  painted sets back); every place is our drawn, animated world with the pencil finish. `tvtoon/furniture.py`
+  (TVTOON_FURNITURE): a part naming a chair seats its sitters on a real chair (seat at knee height, back to the shoulder
+  blades); a table (or tea) puts a table beside the sitter (top at 0.44 of his height, 0.55 H wide) with a glass of tea on
+  a saucer, steaming; "চা খেল / চায়ে চুমুক দিল / sipped / चाय पी" (actions ix_drink) = reach, pick up, to the mouth,
+  sip (head back, eyes half shut), put back, let go; the shot stays full while he does it.

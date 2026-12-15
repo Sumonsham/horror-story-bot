@@ -135,6 +135,8 @@ CUES = [
     ("ix_give", ["handed", "hands him", "hands her", "gave him the", "gave her the", "হাতে দিল", "হাতে দিলেন", "হাতে তুলে দিল",
                  "হাতে তুলে দিলেন", "এগিয়ে দিল", "এগিয়ে দিলেন", "থমা", "हाथ में दिया", "हाथ में दी", "थमाया", "थमा दिया",
                  "पकड़ाया"]),
+    ("ix_drink", ["চা খেল", "চা খেলেন", "চা খাচ্ছ", "চা খেতে খেতে", "চায়ে চুমুক", "চুমুক দিল", "চুমুক দিলেন", "sipped",
+                  "sips", "drank his tea", "drank her tea", "drank the tea", "drinks tea", "चाय पी", "चुस्की"]),
     ("ix_doubt", ["suspicious", "suspiciously", "doubtful", "frowned in doubt", "সন্দেহ", "সন্দেহের চোখে", "ভুরু কুঁচকে",
                   "शक", "संदेह", "भौंहें सिकोड़"]),
 ]
@@ -618,6 +620,8 @@ def _director_ix(self, a, act, speaker, to):
         return {"who": a, "ix": {"kind": "give", "from": a, "to": other, "obj": obj}, "sec": 2.4}
     if kind == "doubt":
         return {"who": a, "ix": {"kind": "doubt", "who": a, "sec": 3.0}, "sec": 3.0}
+    if kind == "drink":                                  # (furniture.py) to the glass, to the mouth, back
+        return {"who": a, "ix": {"kind": "drink", "who": a, "sec": 3.9}, "sec": 3.9}
     return None
 
 

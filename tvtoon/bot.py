@@ -151,6 +151,11 @@ def part_spec(ep, si, lines, subs, line_wavs, dur, W, H, fps):
     except Exception:
         dr.outdoor = False
     dr.prepare(lines[:len(subs)], lambda ln_: (lambda a_: a_ if a_ in ids else None)(names.get(str(ln_.get("speaker", "")).lower())))
+    try:                                                   # (15 Dec 2026) chairs / a table / tea from the words
+        from tvtoon import furniture as FU
+        FU.plan(spec, spec.get("part_text", ""))
+    except Exception:
+        pass
     try:                                                   # (15 Dec 2026) a disguise / new look from the story
         from tvtoon import disguise as DG
         earlier_ = [str(b_.get("say") or b_.get("narrate") or "") for sc_ in ep["scenes"][:max(0, si)]

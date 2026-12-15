@@ -1029,3 +1029,26 @@ def test_divine_forms_15dec():
     S = SC.Scene(sp)
     assert "vahana_lion" in S.perf and "vahana_mouse" in S.perf and S.perf["vahana_lion"].extra
     S.render_frame(1.0)
+
+
+def test_chair_table_tea_15dec():
+    """owner, 15 Dec 2026 20:46: a chair and a table at the right size for the character; he sits, picks the glass of
+    tea up from the table, sips, puts it back"""
+    from tvtoon import actions as AC, furniture as FU, scene as SC
+    cast = [{"id": "haripada", "x": 1400}, {"id": "abhishek", "x": 1900}]
+    dr = AC.Director(cast, {"হরিপদ": "haripada", "রাজু": "abhishek"})
+    beats = [{"pause": 0.5, "at": 0}]
+    for t0, tx in ((0.6, "হরিপদ চেয়ারে বসল।"), (2.5, "তারপর হরিপদ টেবিল থেকে চায়ে চুমুক দিল।")):
+        beats += AC.timed(dr.line({"speaker": "narrator", "text": tx}, None)[0], t0, 1.8)
+    beats.append({"pause": 6, "at": 3.0})
+    sp = {"location": "ghar", "world": {"hours": [[0, 10]]}, "fps": 12, "size": [320, 180], "cast": cast, "beats": beats}
+    FU.plan(sp, "হরিপদ চেয়ারে বসল। টেবিল থেকে চায়ে চুমুক দিল।")
+    assert sp.get("chairs") and sp.get("table")
+    S = SC.Scene(sp)
+    assert S.tables and S.drinks and not any(p_.get("type") == "mora" for p_ in S.props)
+    tb = S.tables[0]
+    assert abs(FU.cup_rest(S, tb)[1] - (S.gy("haripada") - 0.452 * tb["H"])) < 2       # the table top at 0.44 H
+    d0 = S.drinks[0]["t"]
+    assert FU.cup_owner(S, "haripada", d0 + 2.0) == "hand" and FU.cup_owner(S, "haripada", d0 + 4.5) == "table"
+    for t in (d0 + 0.3, d0 + 1.8, d0 + 3.6):
+        S.render_frame(t)

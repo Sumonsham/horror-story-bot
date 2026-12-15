@@ -16893,7 +16893,7 @@ def main():
             try:
                 sc_tv = tv_ep["scenes"][min(i, len(tv_ep["scenes"]) - 1)]
                 if (
-                    env("HYBRID_25D_BG") != "0"
+                    env("HYBRID_25D_BG") == "1"           # (owner, 15 Dec 2026 20:46: "Background kokhono download hobe na")
                     and not sc_tv.get("vehicles")
                     and sc_tv.get("location") not in ("boat", "train_inside", "bus_inside", "tram_inside")
                     and not CF_QUOTA_OUT
