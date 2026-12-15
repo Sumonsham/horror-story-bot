@@ -228,6 +228,64 @@ class Scene:
         except Exception:
             self.trees = []
 
+    def _night(self, t):
+        if self.world is not None:
+            try:
+                from tvtoon import world as WD
+                return max(0.0, min(1.0, (0.25 - WD.tod_palette(self.world.hour(t))[3]) / 0.5))
+            except Exception:
+                pass
+        return 1.0 if self.look() == "horror" else 0.0
+
+    HEADLIGHT_KINDS = {"car": 0.43, "bus": 0.27, "auto": 0.35, "toto": 0.35, "bike": 0.62, "tram": 0.3}
+
+    def _headlights(self, ctx, t, m):
+        """(owner, 15 Dec 2026: "garir light er chota gele perulo") at night a vehicle's headlights throw a warm
+        cone along the road ahead of it and a pool on the ground; whatever / whoever is inside the cone is lit as the
+        vehicle passes (drawn over the people, additive). TVTOON_HEADLIGHTS=0 off."""
+        if os.getenv("TVTOON_HEADLIGHTS", "1") == "0" or not self.vehicles:
+            return
+        night = self._night(t)
+        if night < 0.3:
+            return
+        for vid, v in self.vehicles.items():
+            ky = self.HEADLIGHT_KINDS.get(v.kind)
+            if ky is None or getattr(v, "lane", "") == "tracks":
+                continue
+            sc_ = self.vscale(vid) * v.k
+            d_ = v.direction(t)
+            L_ = v.sp["L"] * sc_
+            lx = v.x_at(t) + d_ * L_ / 2
+            gy_ = self.vgy(vid)
+            ly = gy_ - v.sp["H"] * sc_ * ky
+            reach = 1900.0 * self.vscale(vid) / SCALE
+            ctx.save()
+            ctx.set_matrix(m)
+            ctx.set_operator(cairo.OPERATOR_ADD)
+            g = cairo.LinearGradient(lx, ly, lx + d_ * reach, ly)
+            g.add_color_stop_rgba(0.0, 1.0, 0.92, 0.7, 0.42 * night)
+            g.add_color_stop_rgba(0.55, 1.0, 0.9, 0.65, 0.16 * night)
+            g.add_color_stop_rgba(1.0, 1.0, 0.9, 0.6, 0.0)
+            ctx.set_source(g)
+            ctx.move_to(lx, ly - 10)
+            ctx.line_to(lx + d_ * reach, ly - reach * 0.16)
+            ctx.line_to(lx + d_ * reach, gy_ + 40)
+            ctx.line_to(lx, gy_ - 4)
+            ctx.close_path()
+            ctx.fill()
+            rg = cairo.RadialGradient(lx + d_ * reach * 0.42, gy_ - 6, 10, lx + d_ * reach * 0.42, gy_ - 6, reach * 0.42)
+            rg.add_color_stop_rgba(0, 1.0, 0.9, 0.62, 0.30 * night)   # the pool of light on the road
+            rg.add_color_stop_rgba(1, 1.0, 0.9, 0.62, 0.0)
+            ctx.save()
+            ctx.translate(lx + d_ * reach * 0.42, gy_ - 6)
+            ctx.scale(1.0, 0.16)
+            ctx.translate(-(lx + d_ * reach * 0.42), -(gy_ - 6))
+            ctx.set_source(rg)
+            ctx.arc(lx + d_ * reach * 0.42, gy_ - 6, reach * 0.42, 0, 2 * math.pi)
+            ctx.fill()
+            ctx.restore()
+            ctx.restore()
+
     def _drone_ok(self):
         """a drone opening only over a painted OUTDOOR place (never in a room, the sky or a vehicle)"""
         if os.getenv("TVTOON_DRONE", "1") == "0" or self.bg_surface is None or not getattr(self, "_bg_h", None):
@@ -718,11 +776,22 @@ class Scene:
         if self.world is not None:
             from tvtoon import world as WD
             night = max(0.0, min(1.0, (0.25 - WD.tod_palette(self.world.hour(t))[3]) / 0.5))
+        elif self.look() == "horror":
+            night = self._night(t)
         ctx.save()
         if matrix is not None:
             ctx.set_matrix(matrix)
+        dim = 0.5 * night if os.getenv("TVTOON_VEHICLE_NIGHT", "1") != "0" else 0.0
+        if dim > 0.02:                                 # (15 Dec 2026) at night a vehicle's paint is in the dark too
+            ctx.push_group()
         v.draw(ctx, v.x_at(t), self.vgy(vid) if gy is None else gy, self.vscale(vid) if scale is None else scale, t, night,
                part=part)
+        if dim > 0.02:
+            pat_ = ctx.pop_group()
+            ctx.set_source(pat_)
+            ctx.paint()
+            ctx.set_source_rgba(0.04, 0.06, 0.13, dim)
+            ctx.mask(pat_)
         ctx.restore()
 
     def _draw_track_vehicles(self, ctx, W, H, cam, t, m, y):
@@ -1300,6 +1369,11 @@ class Scene:
                     ctx.set_source(g)
                     ctx.paint()
                 ctx.restore()
+        try:                                               # (owner, 15 Dec 2026) a passing car's headlights light
+            self._headlights(ctx, t, m)                    # the road and the people they sweep over
+        except Exception:
+            pass
+        surf.flush()
         buf = np.ndarray((self.H, self.W, 4), np.uint8, surf.get_data()).copy()
         img = buf[:, :, :3]
         if self._raining():
@@ -1310,6 +1384,12 @@ class Scene:
                 img = _SF.apply_front(np.ascontiguousarray(img), self._skyfx, t, float(getattr(self, "_base_wind", 0.6)))
             except Exception:
                 self._skyfx = None
+        try:                                           # (owner, 15 Dec 2026) the pencil-sketch finish
+            from tvtoon import pencil as _PN
+            if _PN.on(self.spec):
+                img = _PN.apply(np.ascontiguousarray(img))
+        except Exception:
+            pass
         if self.look() != "flat":
             img = self._grade(np.ascontiguousarray(img), t)
         if subtitles:

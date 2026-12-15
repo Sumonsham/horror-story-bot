@@ -665,3 +665,13 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   `outdoor` / `roadside`): outdoors, a first entrance with distance words (or on a road) is a walk FROM THE DISTANCE
   toward the camera - small and far up the road, growing, legs and arms swinging (beat `arrive`, animator
   `arrives`, scene `_draw_person`; TVTOON_ARRIVE_FAR=0 = the old walk-in from the side).
+- Night road scene (owner, 15 Dec 2026 10:13: "gramer ratrer scene, ekta lok ratre rastar side diye hetey jachhe,
+  paas diye gari peruchhe, garir light er chota gele perulo, paas er dhaan khet ratre haoai dulche ... pencil
+  sketch e"): scene `_headlights` - at night (`_night`: the world's hour, else horror = night) every car / bus / auto /
+  toto / bike / tram throws a warm cone along the road ahead + a pool of light on the ground, ADDED over the people,
+  so whoever it sweeps over is lit as it passes (TVTOON_HEADLIGHTS=0 off); vehicles' paint is darkened at night like
+  the place (TVTOON_VEHICLE_NIGHT=0 off). `tvtoon/pencil.py` - a PENCIL-SKETCH finish of the whole frame (colour-dodge
+  pencil lines, hatching that gets denser / crossed in the darks, paper grain, the tone kept in graphite so night stays
+  dark, 50 % of the scene's own colour as a thin wash): OFF by default - TVTOON_PENCIL=1 (repo variable) or the part's
+  spec 'pencil' turns it on; TVTOON_PENCIL_COLOR = colour kept. Demo files night_road_pencil.mp4 / night_road_color.mp4
+  were sent to the owner (drawn village_road world: road, paddy waving in the wind, palms, a tea stall).
