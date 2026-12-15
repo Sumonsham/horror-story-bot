@@ -66,9 +66,9 @@
    "source_title": "In mediās rēs",
    "url": "https://en.wikipedia.org/wiki/In_medias_res",
    "day": "2026-12-10",
-   "used": 4,
+   "used": 5,
    "score": -1.6,
-   "last_used": "2026-12-11@20"
+   "last_used": "2026-12-16@14"
   },
   {
    "id": "149ef2eab1",
@@ -80,9 +80,9 @@
    "source_title": "In mediās rēs",
    "url": "https://en.wikipedia.org/wiki/In_medias_res",
    "day": "2026-12-10",
-   "used": 3,
+   "used": 4,
    "score": -1.2,
-   "last_used": "2026-12-11@20"
+   "last_used": "2026-12-16@14"
   },
   {
    "id": "375453fbb6",
@@ -109,7 +109,7 @@
    "url": "https://en.wikipedia.org/wiki/Kishōtenketsu",
    "day": "2026-12-12",
    "used": 3,
-   "score": -0.4,
+   "score": 0.6,
    "last_used": "2026-12-14@14"
   },
   {
@@ -122,9 +122,9 @@
    "source_title": "Kishōtenketsu",
    "url": "https://en.wikipedia.org/wiki/Kishōtenketsu",
    "day": "2026-12-12",
-   "used": 6,
-   "score": -0.4,
-   "last_used": "2026-12-15@20"
+   "used": 7,
+   "score": 0.6,
+   "last_used": "2026-12-16@14"
   },
   {
    "id": "6901c665b7",
@@ -137,7 +137,7 @@
    "url": "https://en.wikipedia.org/wiki/Cliffhanger",
    "day": "2026-12-14",
    "used": 1,
-   "score": 0.0,
+   "score": 1.0,
    "last_used": "2026-12-14@14"
   },
   {
@@ -164,9 +164,9 @@
    "source_title": "Cliffhanger",
    "url": "https://en.wikipedia.org/wiki/Cliffhanger",
    "day": "2026-12-14",
-   "used": 3,
-   "score": 0.0,
-   "last_used": "2026-12-15@20"
+   "used": 4,
+   "score": 1.0,
+   "last_used": "2026-12-16@14"
   }
  ],
  "days": {
@@ -212,6 +212,12 @@
   },
   "2026-12-15": {
    "sources": [],
+   "new": 0
+  },
+  "2026-12-16": {
+   "sources": [
+    "wikipedia"
+   ],
    "new": 0
   }
  },
@@ -287,6 +293,12 @@
    "3d1db40b79",
    "194344fbe6",
    "9427d34e15"
+  ],
+  "2026-12-16@14": [
+   "0b79f1bab9",
+   "3d1db40b79",
+   "149ef2eab1",
+   "9427d34e15"
   ]
  },
  "credited": [
@@ -300,7 +312,8 @@
   "2026-12-11@20",
   "2026-12-12@14",
   "2026-12-12@20",
-  "2026-12-13@14"
+  "2026-12-13@14",
+  "2026-12-14@14"
  ],
  "studied": [
   "wiki:Bhoot (ghost)",
@@ -310,6 +323,8 @@
   "wiki:Kishōtenketsu",
   "writer:W. W. Jacobs (The Monkey's Paw)",
   "writer:Ambrose Bierce",
-  "wiki:Cliffhanger"
+  "wiki:Cliffhanger",
+  "wiki:Foreshadowing",
+  "writer:Algernon Blackwood"
  ]
 }
