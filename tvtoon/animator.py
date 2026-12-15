@@ -110,6 +110,7 @@ class Perf:
         self.speech = []     # (t0, t1, events, loudness, hop, emotion, to)
         self.emotions = []   # (t0, t1, emotion)
         self.gestures = []   # (t0, t1, name, side, target_x)
+        self.near_talk = []  # (15 Dec 2026) talk windows with the listener close by (no palm held out)
         self.looks = []      # (t0, t1, target_x or None)
         self.facing = []     # (t0, turn)
         self.lookbacks = []  # (t0, t1): looking back over the shoulder
@@ -457,6 +458,8 @@ class Perf:
             else:                                          # (2 Dec 2026) the talking hands vary like a person's do
                 cyc_ = TALK_CYCLE_CINE if CINE_TALK else TALK_CYCLE
                 gname = cyc_[(int(u / 2.4) + len(self.cid) + int(sp[0] * 3)) % len(cyc_)]
+            if gname == "offer" and any(a_ <= t <= b_ for a_, b_ in getattr(self, "near_talk", [])):
+                gname = "small_explain"                    # the listener stands too close for a palm held out
             if sp[5] in ("surprised", "scared"):
                 gname = "scared" if sp[5] == "scared" else "raise_hand"
             if sp[5] == "laughing":

@@ -85,6 +85,7 @@ def _lights(ctx, x, y, d, on, length=520):
 
 # size factor: the drawings are made small; k brings each to its real size next to the people
 # (a bicycle is about as long as a man is tall, an auto a little taller than a man, a bus about 1.5x his height)
+BUS_34 = __import__("os").environ.get("TVTOON_BUS_34", "1") != "0"   # (15 Dec 2026) the bus seen three-quarter
 SIZE_K = {"car": 1.6, "bus": 1.9, "tram": 1.9, "train": 1.9, "auto": 1.55, "toto": 1.55, "cycle": 1.85, "bike": 1.75}
 # (owner, 15 Dec 2026: "gari, cycle, toto, rikshow, auto, bus sob kichu sothik size e ... jeno toy na mone hoi") REAL
 # sizes next to a 1.70 m man (620 world px): Ambassador 4.3 x 1.5 m, bus ~3.1 m high, tram ~3.3 m, auto-rickshaw
@@ -293,6 +294,8 @@ class Vehicle:
 
     def _cab_driver(self, ctx, night):
         """the driver's head and shoulders behind the front cab window (bus / tram / locomotive)"""
+        if self.kind == "bus" and BUS_34:
+            return                                           # (the three-quarter bus draws him in its windshield)
         L, H = self.sp["L"], self.sp["H"]
         x0 = -L / 2
         if self.kind == "bus":
@@ -386,6 +389,8 @@ class Vehicle:
             ctx.fill()
 
     def _bus(self, ctx, t, ang, v, night):
+        if BUS_34:
+            return self._bus34(ctx, t, ang, v, night)
         L, H, r = self.sp["L"], self.sp["H"], self.sp["r"]
         x0 = -L / 2
         _rr(ctx, x0, -H, L, H - r * 0.6, 40)
@@ -408,6 +413,115 @@ class Vehicle:
         _s(ctx, 2)
         _lights(ctx, x0 + L, -H * 0.27, 1, night, 700)
         self._wheels(ctx, ang)
+        self._exhaust(ctx, x0 - 10, -r * 0.6, t, v)
+
+    def _bus34(self, ctx, t, ang, v, night):
+        """(owner, 15 Dec 2026, the reference video's bus) the bus seen three-quarter from the front: the long side
+        receding a little toward the back, the FRONT FACE on the leading end with its big windshield and the driver
+        behind it, the route board, headlights, grille and bumper; wheels as ellipses"""
+        L, H, r = self.sp["L"], self.sp["H"], self.sp["r"]
+        x0 = -L / 2
+        xf = x0 + L * 0.86                                   # where the side meets the front face
+        fw = L * 0.17                                        # the front face's width on screen
+        top_b, top_f = -H * 0.93, -H * 1.0                   # (the back is a little farther: a little smaller)
+        bot_b, bot_f = -r * 0.62, -r * 0.5
+        col, col2 = self.sp["col"], self.sp["col2"]
+        side = [(x0, top_b + 30), (x0 + 30, top_b), (xf, top_f), (xf, bot_f), (x0, bot_b)]
+        ctx.new_path()
+        G.smooth(ctx, side, tension=0.05)
+        ctx.close_path()
+        _f(ctx, col)
+        _s(ctx, 5)
+
+        def yl(x, yb, yf):                                   # a height that recedes along the side
+            u_ = (x - x0) / (xf - x0)
+            return yb + (yf - yb) * u_
+        ctx.new_path()                                       # the stripe
+        ctx.move_to(x0, yl(x0, -H * 0.40, -H * 0.43))
+        ctx.line_to(xf, -H * 0.43)
+        ctx.line_to(xf, -H * 0.32)
+        ctx.line_to(x0, yl(x0, -H * 0.30, -H * 0.32))
+        ctx.close_path()
+        _f(ctx, col2, keep=False)
+        glass = (0.55 + 0.4 * night, 0.7 + 0.15 * night, 0.85 - 0.4 * night)
+        for i in range(_nwin("bus", L)):                      # passenger windows (same places as window_rects)
+            wx = x0 + 60 + i * 230
+            if wx + 190 > xf - 170:
+                break
+            yt = yl(wx, -H * 0.84, -H * 0.88)
+            _rr(ctx, wx, yt, 190, H * 0.34, 14)
+            _f(ctx, glass)
+            _s(ctx, 3)
+        _rr(ctx, xf - 175, -H * 0.86, 140, H * 0.76, 12)     # the door by the front
+        _f(ctx, "#33393f")
+        _s(ctx, 3)
+        G.line(ctx, [(xf - 105, -H * 0.84), (xf - 105, -H * 0.14)], 3, (0.6, 0.65, 0.7), smooth_it=False)
+        # the front face (a little taller: it is nearer)
+        fx1 = xf + fw
+        face = [(xf, top_f), (fx1 - 20, top_f - 18), (fx1, top_f + 10), (fx1, bot_f + 8), (xf, bot_f)]
+        ctx.new_path()
+        G.smooth(ctx, face, tension=0.05)
+        ctx.close_path()
+        _f(ctx, G.shade(G.rgb(col) if isinstance(col, str) else col, 1.08))
+        _s(ctx, 5)
+        bx0, bx1 = xf + 18, fx1 - 18                        # the route board (no words)
+        _rr(ctx, bx0, top_f + 20, bx1 - bx0, H * 0.08, 6)
+        _f(ctx, "#1d1f22")
+        _s(ctx, 2)
+        ctx.new_path()
+        ctx.rectangle(bx0 + 12, top_f + 20 + H * 0.025, (bx1 - bx0) - 24, H * 0.03)
+        _f(ctx, (1.0, 0.75, 0.25) if night > 0.2 else (0.95, 0.6, 0.2), keep=False)
+        wy0, wy1 = top_f + 30 + H * 0.08, -H * 0.5           # the windshield, split in two
+        _rr(ctx, bx0, wy0, bx1 - bx0, wy1 - wy0, 12)
+        _f(ctx, glass)
+        _s(ctx, 4)
+        if self.needs_driver(t) or getattr(self, "driven", False):
+            ctx.save()                                       # the driver behind the windshield
+            _rr(ctx, bx0, wy0, bx1 - bx0, wy1 - wy0, 12)
+            ctx.clip()
+            u = 1000.0 / self.k
+            hx, hy = bx0 + (bx1 - bx0) * 0.32, wy0 + (wy1 - wy0) * 0.45
+            ctx.set_source_rgba(0.16, 0.12, 0.1, 0.85)
+            ctx.new_path()
+            G.ellipse(ctx, hx, hy, 0.065 * u, 0.08 * u)
+            ctx.fill()
+            ctx.new_path()
+            G.ellipse(ctx, hx, hy + 0.22 * u, 0.17 * u, 0.13 * u)
+            ctx.fill()
+            G.line(ctx, [(hx + 0.08 * u, hy + 0.2 * u), (hx + 0.2 * u, hy + 0.17 * u)], 0.03 * u, (0.12, 0.12, 0.12))  # wheel
+            ctx.restore()
+        ctx.save()
+        _rr(ctx, bx0, wy0, bx1 - bx0, wy1 - wy0, 12)
+        ctx.set_source_rgba(1, 1, 1, 0.18)
+        ctx.fill()
+        ctx.restore()
+        G.line(ctx, [((bx0 + bx1) / 2, wy0), ((bx0 + bx1) / 2, wy1)], 5, (0.2, 0.2, 0.22), smooth_it=False)
+        G.line(ctx, [(bx0 + 20, wy0 + 30), (bx0 + 70, wy0 + 10)], 4, (1, 1, 1), smooth_it=False)   # a glint
+        ctx.new_path()                                       # the stripe across the front
+        ctx.rectangle(xf, -H * 0.43, fw, H * 0.11)
+        _f(ctx, col2, keep=False)
+        gy0 = -H * 0.30                                      # grille, headlights, bumper
+        for k in range(4):
+            G.line(ctx, [(bx0 + 30, gy0 + k * 16), (bx1 - 30, gy0 + k * 16)], 5, (0.18, 0.18, 0.2), smooth_it=False)
+        for hx in (bx0 + 18, bx1 - 18):
+            ctx.new_path()
+            G.ellipse(ctx, hx, -H * 0.27, 22, 20)
+            _f(ctx, "#fff3b0" if night > 0.2 else "#f4f4f4")
+            _s(ctx, 2.5)
+        _lights(ctx, fx1, -H * 0.27, 1, night, 700)
+        _rr(ctx, xf - 6, bot_f - 22, fw + 16, 30, 8)
+        _f(ctx, (0.25, 0.26, 0.28))
+        _s(ctx, 2)
+        _rr(ctx, (bx0 + bx1) / 2 - 45, -H * 0.18, 90, 28, 4)  # a blank number plate
+        _f(ctx, (0.96, 0.96, 0.92))
+        _s(ctx, 2)
+        for wxf in self.sp["wx"]:                            # wheels: ellipses (seen at an angle), turning
+            cx_ = x0 + wxf * L
+            ctx.save()
+            ctx.translate(cx_, -r)
+            ctx.scale(0.82, 1.0)
+            wheel(ctx, 0, 0, r, ang, 0)
+            ctx.restore()
         self._exhaust(ctx, x0 - 10, -r * 0.6, t, v)
 
     def _car(self, ctx, t, ang, v, night):

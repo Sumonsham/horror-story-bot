@@ -762,5 +762,8 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   and body), until "ছদ্মবেশ খুলে / আসল রূপে" (bot.part_spec reads the earlier scenes too). Talk like the reference: the
   speaker's open palm toward the listener in the talking-hands cycle (TVTOON_REF_TALK). setpieces: a street-food CART
   ('foodcart': ঠেলা / ফুচকা / ঝালমুড়ি / পরোটার দোকান ...; wheels, striped canopy, stove + tawa + steam, pots, the vendor
-  behind it) and at a bus stop a bus drives in, stops, waits and goes on (TVTOON_BUS_STOP). Honest limits: the bus is
-  still drawn from the side (no three-quarter view); the palm-out gesture can touch a listener who stands very close.
+  behind it) and at a bus stop a bus drives in, stops, waits and goes on (TVTOON_BUS_STOP). Completed (owner, 20:11 "Ja baki ache sob complete korun"): the bus is drawn THREE-QUARTER from the front
+  (`vehicles._bus34`, TVTOON_BUS_34=0 = the side view: side receding, front face with windshield + driver, route board,
+  headlights, grille, bumper, elliptical wheels); a listener closer than 330 px gets a small explaining hand instead of
+  the palm held out (`Perf.near_talk`); a shot during a whole-body touch (push / hug / kneel / pick up / give / put) is
+  never closer than a full shot.

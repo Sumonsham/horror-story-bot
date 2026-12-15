@@ -449,6 +449,8 @@ class Scene:
                 if b.get("lean_out") and who:
                     self.lean_out.add(who)
                 pf.speech.append((t0, t1, ev, loud, hop, emo, to))
+                if to and to in self.perf and abs(self.perf[to].x_at(t0) - pf.x_at(t0)) < 330:
+                    pf.near_talk.append((t0, t1))              # (15 Dec 2026) too close for a palm held out
                 if emo != "neutral":
                     pf.emotions.append((t0, t1 + 0.6, emo))
                 if b.get("gesture"):
@@ -658,8 +660,14 @@ class Scene:
                 rest_.insert(0, (4.0, max(4.5, last_[1]), dict(last_[2])))
             auto = [(0.0, 4.0, {"type": "establish", "drone": True})] + rest_
         safe = bool(self.spec.get("safe"))                     # (30 Nov 2026) the inspector's second try
+        body_ix = [(float(b_.get("t", 0)), float(b_.get("t", 0)) + 3.0) for b_ in self._ix_beats
+                   if b_.get("kind") in ("push", "hug", "kneel", "pickup", "give", "put")]
         for t0, t1, sh in auto:
             sh.update(t0=t0, t1=t1)
+            if body_ix and sh.get("type") in ("close", "ecu", "medium", "reaction", "ots") and \
+                    any(a_ - 0.3 < t1 and t0 < b_ for a_, b_ in body_ix):
+                sh["type"] = "full"                            # (15 Dec 2026) a touch is seen with the whole body
+                sh.pop("move", None)
             if safe and sh.get("type") in ("close", "ecu", "ots", "medium", "full", "reaction"):
                 sh["type"] = "two" if sh.get("to") else "wide"   # everyone fully in the picture
                 sh.pop("move", None)
