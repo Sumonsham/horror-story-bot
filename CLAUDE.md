@@ -635,3 +635,9 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   ~50 px at 720p), 90 % opaque, top-right corner of: the main 16:9 film, the Facebook 9:16 film (on the picture's own
   corner) and the horror trailer / Reel clips (cartoon: portrait_source = Facebook film + Reels); the 'Like - Share'
   pill moves left of it. CHANNEL_LOGO=0 off, CHANNEL_LOGO_SIZE (share of the height), CHANNEL_LOGO_ALPHA.
+- Natural behaviour in every story (owner, 15 Dec 2026 08:39: "prottek golpe character normal behave korbe. Sudhu
+  sobai samne dariye samne takiye dialogue bolbe seta ekdom cholbe na ... cinematic"): with TVTOON_CINE_TALK on
+  (default) - under the narration nobody stands facing the camera: each person keeps a natural turn toward the
+  nearest person in the scene (alone: toward the middle of the place) (animator `idle_turn`); story.py stages the
+  scene's people like a film, not a line-up: closer together and at different depths (x -220 / +230 / -620 / +640,
+  z 0 / 0.16 / 0.06 / 0.24); talk = shot / reverse shot over the listener's shoulder (see above).

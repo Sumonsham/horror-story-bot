@@ -354,7 +354,14 @@ def episode_from_story(story, max_scenes=None, max_lines=None, aspect="16:9", ca
             elif ride_kind:
                 cast_spec.append({"id": actor, "x": 600, "z": 0.0, "name_bn": shown})
             else:
-                cast_spec.append({"id": actor, "x": 1600 + offs[k], "z": 0.45 if ghost else 0.05 * k, "name_bn": shown})
+                if os.environ.get("TVTOON_CINE_TALK", "1") != "0":
+                    # (owner, 15 Dec 2026) staged like a film, not a line-up on a stage: people who talk stand
+                    # closer, the second one a little deeper in the place (smaller, higher), the third nearer again
+                    cine_x = [-220, 230, -620, 640][k]
+                    cine_z = [0.0, 0.16, 0.06, 0.24][k]
+                    cast_spec.append({"id": actor, "x": 1600 + cine_x, "z": 0.45 if ghost else cine_z, "name_bn": shown})
+                else:
+                    cast_spec.append({"id": actor, "x": 1600 + offs[k], "z": 0.45 if ghost else 0.05 * k, "name_bn": shown})
             if sp in disguised:
                 cast_spec[-1]["disguise"] = True
             if CH.SPECS.get(actor, {}).get("cast") not in (None, "kids", "horror", "library") or actor.startswith(("ka_", "kp_", "new_")):

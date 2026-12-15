@@ -273,6 +273,21 @@ class Perf:
         elif tgt is not None:
             who_ = sp[6] if sp and sp[6] is not None else scene.current_speaker(t)
             self.last_tgt = (who_, t)
+        idle_turn = None
+        if tgt is None and CINE_TALK and not getattr(self, "extra", False) and not ride:
+            # (owner, 15 Dec 2026 08:39: "sudhu sobai samne dariye samne takiye ... cholbe na") under the narration
+            # people do not stand to attention facing the camera: each keeps a natural turn toward the nearest
+            # person in the scene (or, alone, toward the middle of the place)
+            others_ = [scene.x_of(o, t) for o in getattr(scene, "order", []) if o != self.cid
+                       and not (scene.riding(o, t) if hasattr(scene, "riding") else None)]
+            others_ = [o for o in others_ if o is not None and abs(o - x) < 1600]
+            if others_:
+                ox_ = min(others_, key=lambda o: abs(o - x))
+                if abs(ox_ - x) > 5:
+                    idle_turn = (0.42 if abs(ox_ - x) < 900 else 0.3) * (1 if ox_ > x else -1)
+            else:
+                cx_ = float(getattr(scene, "_stage_mid", 1600.0))
+                idle_turn = 0.24 * (1 if cx_ >= x else -1)
         if tgt is not None and abs(tgt - x) > 5:                # turned to each other, like people really talk:
             near = abs(tgt - x) < 900                         # a deep three-quarter (body and head) toward the partner
             turn = (0.5 if linger else 0.72 if near else 0.55) * (1 if tgt > x else -1)
@@ -285,6 +300,8 @@ class Perf:
                     # realistic hobe cinematic type") people who talk TO each other stand turned to each other
                     # (a clear three-quarter, never the camera), like actors in a film
                     turn = (0.52 if linger else 0.66 if near else 0.58) * (1 if tgt > x else -1)
+        if idle_turn is not None and tgt is None:
+            turn = idle_turn
         mv = self.moving(t)
         if mv:
             turn = 0.6 if mv[3] > mv[2] else -0.6
