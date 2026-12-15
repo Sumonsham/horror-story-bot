@@ -207,6 +207,9 @@ HEAD_SHAPES = {   # x as a fraction of half head width, at y fractions of head h
 }
 
 
+STRONG_34 = os.environ.get("TVTOON_STRONG_34", "1") != "0"   # (15 Dec 2026) a readable three-quarter face
+
+
 def head_points(P, spec, turn):
     hw, hh = P["head_w"] / 2, P["head_h"]
     s = HEAD_SHAPES[spec["head"]["shape"]]
@@ -221,6 +224,17 @@ def head_points(P, spec, turn):
     k = 1.0 - 0.06 * abs(turn)                          # a turned head is a little narrower
     sh = turn * hw * 0.06
     R_ = [(s["crown"], -0.94), (s["temple"], -0.70), (s["cheek"], -0.44), (s["jaw"], -0.18), (s["chin"], -0.04)]
+    if STRONG_34 and abs(turn) > 0.05:
+        # (owner, 15 Dec 2026: people must not seem to face the camera) a REAL three-quarter: the far cheek and jaw
+        # flatten away, the chin moves toward where the face looks, the near side stays full
+        a_ = abs(turn)
+        sh = turn * hw * 0.10
+        kn, kf = 1.0 - 0.02 * a_, 1.0 - 0.2 * a_
+        d_ = 1 if turn > 0 else -1
+        right = [(sh + x * hw * (kn if d_ > 0 else kf) + (turn * hw * 0.16 if y > -0.3 else 0.0), y * hh) for x, y in R_]
+        left = [(sh - x * hw * (kf if d_ > 0 else kn) + (turn * hw * 0.16 if y > -0.3 else 0.0), y * hh)
+                for x, y in reversed(R_)]
+        return [(sh, -s["top"] * hh)] + right + [(sh + turn * hw * 0.2, 0.0)] + left
     right = [(sh + x * hw * k, y * hh) for x, y in R_]
     left = [(sh - x * hw * k, y * hh) for x, y in reversed(R_)]
     return [(sh, -s["top"] * hh)] + right + [(sh, 0.0)] + left
@@ -229,9 +243,19 @@ def head_points(P, spec, turn):
 def feature_layout(P, spec, turn):
     hw, hh = P["head_w"] / 2, P["head_h"]
     f = spec["face"]
-    fx = turn * hw * 0.27
     ey = -hh * f.get("eye_y", 0.50)
     sp = hw * f.get("eye_spacing", 0.42)
+    if STRONG_34:                                       # (15 Dec 2026) a real three-quarter: the features move well
+        fx = turn * hw * 0.40                           # toward the look, the far eye closes in and narrows, the
+        a_ = abs(turn)                                  # nose sits out at the near cheek
+        sq_far = 1.0 - 0.42 * a_
+        if turn >= 0:
+            eyes = [(fx - sp * (1 - 0.32 * a_), ey, -1, sq_far), (fx + sp * (1 + 0.04 * a_), ey, 1, 1.0)]
+        else:
+            eyes = [(fx - sp * (1 + 0.04 * a_), ey, -1, 1.0), (fx + sp * (1 - 0.32 * a_), ey, 1, sq_far)]
+        return {"fx": fx, "eyes": eyes, "nose": (turn * hw * 0.58, -hh * f.get("nose_y", 0.33)),
+                "mouth": (turn * hw * 0.42, -hh * f.get("mouth_y", 0.17)), "brow_y": -hh * f.get("brow_y", 0.66)}
+    fx = turn * hw * 0.27
     near = 1.0 - 0.28 * max(0.0, -turn)                 # the eye on the far side gets narrower
     far = 1.0 - 0.28 * max(0.0, turn)
     return {"fx": fx, "eyes": [(fx - sp * (1 - 0.1 * turn), ey, -1, near if turn < 0 else far if turn > 0 else 1.0),
@@ -1357,6 +1381,14 @@ def body_parts(spec, P):
                 G.line(ctx, [(sgn * P["chest"] * 0.80, -T * 0.70), (sgn * P["waist"] * 0.62, -T * 0.48),
                              (sgn * P["waist"] * 0.70, -T * 0.30)], lw * 0.55, fc)
                 G.line(ctx, [(sgn * P["waist"] * 0.25, -T * 0.20), (sgn * P["waist"] * 0.55, -T * 0.16)], lw * 0.45, fc)
+        ctx.save()
+        bt_ = C.body_turn if STRONG_34 and abs(C.body_turn) > 0.05 and not C.st.get("back") else 0.0
+        if bt_:                                          # (15 Dec 2026) a three-quarter body: the front of the
+            ctx.new_path()                               # clothes (collar, placket, buttons, pocket) turns with it
+            G.smooth(ctx, t_pts(C), tension=0.45)
+            ctx.clip()
+            ctx.translate(bt_ * P["chest"] * 0.26, 0)
+            ctx.scale(1 - 0.18 * abs(bt_), 1)
         nw = P["head_w"] * (0.24 if _ref(spec) else 0.17)   # (ref: the collar sits round the wider neck)
         if typ in ("shirt_trousers", "kurta_dhoti"):     # collar / placket / pocket / buttons
             G.line(ctx, [(-nw * 1.6, -T * 1.0), (0, -T * 0.82), (nw * 1.6, -T * 1.0)], lw * 0.9, LINE, smooth_it=False)
@@ -1410,6 +1442,7 @@ def body_parts(spec, P):
                 G.ellipse(ctx, 0, -T * (0.72 - 0.16 * k), lw, lw)
                 fill(ctx, C.col.get("trim", (1, 1, 1)))
                 stroke(ctx, LINE, lw * 0.4)
+        ctx.restore()
         if typ == "saree":                                 # the pallu: a band from the right hip over the left shoulder
             sh = P["shoulder"]
 

@@ -647,3 +647,9 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   0.45. Fixed: the head-turn spring blew up when time JUMPED (a single still, a preview, a seek: turn values of
   10^11) - a jump > 0.12 s now settles the turn at once (production renders frame by frame, but stills / inspector
   frames / test sheets showed people facing front because of it). TVTOON_CINE_TURN scales the 3/4 turn (max 0.8).
+  Real three-quarter (owner, 15 Dec 2026 08:52: "sob kichu sompurno kore din final"): the 3/4 turn used to look
+  almost frontal (features moved 0.27 of the half-head width, the shirt front stayed dead centre). puppet
+  STRONG_34 (TVTOON_STRONG_34=0 = before): features move 0.40 / nose 0.58 / mouth 0.42 toward the look, the far
+  eye closes in and narrows, the far cheek + jaw flatten and the chin moves with the look (`head_points`); the
+  clothes' front (collar, placket, buttons, pocket) turns with the body (clipped to the torso). Honest limit kept:
+  the characters are drawn by code, not an artist's hand-made rigs.
