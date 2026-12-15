@@ -1016,3 +1016,16 @@ def test_gods_and_drivers_15dec():
     S.render_frame(6.0)
     v = S.vehicles["stopbus"]
     assert CD.gaze(v, 6.0, "front")[0] != 999
+
+
+def test_divine_forms_15dec():
+    """owner, 15 Dec 2026 20:39 "sob kichu sesh korun": Durga's ten arms + lion, Vishnu's four arms, Ravana's ten heads,
+    the vahanas beside their gods"""
+    from tvtoon import kids, scene as SC, characters as CH
+    assert CH.SPECS["durga"]["arms"] == 10 and CH.SPECS["ravana"]["heads_n"] == 10
+    sp = {"location": "village_courtyard", "world": {"hours": [[0, 10]]}, "fps": 12, "size": [320, 180],
+          "cast": [{"id": "durga", "x": 1300}, {"id": "ravana", "x": 1800}, {"id": "ganesha", "x": 2300}],
+          "beats": [{"pause": 4, "at": 0}]}
+    S = SC.Scene(sp)
+    assert "vahana_lion" in S.perf and "vahana_mouse" in S.perf and S.perf["vahana_lion"].extra
+    S.render_frame(1.0)

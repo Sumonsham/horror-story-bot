@@ -951,6 +951,14 @@ def _headwear_side(ctx, pp, st, col, lw, Dp, hh, ox):
                 ctx.fill()
         ctx.new_path()
         _group(ctx, [(lambda: (ctx.move_to(*pts[0]), [ctx.line_to(*p) for p in pts[1:]], ctx.close_path()), cc, det)], lw)
+    if "vanara" in acc:                                  # (15 Dec 2026) Hanuman's pale muzzle in profile too
+        mz = G.rgb(pp.spec["colours"].get("muzzle", "#f2c89a"))
+        _group(ctx, [(lambda: G.ellipse(ctx, ox + 0.36 * Dp, -0.28 * hh, 0.26 * Dp, 0.24 * hh), mz, None)], lw)
+        ctx.new_path()
+        G.ellipse(ctx, ox + 0.56 * Dp, -0.36 * hh, 0.045 * Dp, 0.035 * hh)
+        ctx.set_source_rgb(0.2, 0.12, 0.1)
+        ctx.fill()
+        G.line(ctx, [(ox + 0.4 * Dp, -0.18 * hh), (ox + 0.56 * Dp, -0.2 * hh)], lw * 1.2, (0.35, 0.18, 0.14))
     if "elephant_head" in acc:
         sw = math.sin(st["side"].get("t", 0.0) * 1.3) * 0.05 * Dp
         trunk = [(ox + 0.45 * Dp, -0.45 * hh), (ox + 0.62 * Dp, -0.2 * hh), (ox + 0.6 * Dp + sw, 0.15 * hh), (ox + 0.72 * Dp + sw, 0.32 * hh)]

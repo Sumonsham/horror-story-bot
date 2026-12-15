@@ -85,6 +85,23 @@ class Scene:
             lc, lb = [], []
         if lc:
             spec = dict(spec, cast=list(spec["cast"]) + lc, beats=list(spec["beats"]) + lb)
+        try:                                               # (15 Dec 2026) a god's vahana stands beside the god
+            vah = []
+            ids_ = {c["id"] for c in spec["cast"]}
+            if os.environ.get("TVTOON_VAHANA", "1") != "0" and spec.get("location") != "sky":
+                for c in spec["cast"]:
+                    v_ = (CH.SPECS.get(c["id"]) or {}).get("vahana")
+                    if v_ and v_ in CH.SPECS and v_ not in ids_:
+                        sp_v = (CH.SPECS[v_].get("animal") or {}).get("species")
+                        big = sp_v in ("lion", "cow", "elephant")
+                        gap_ = {"elephant": 520, "lion": 320, "cow": 340, "peacock": 240}.get(sp_v, 170)
+                        vah.append({"id": v_, "x": float(c.get("x", 1600)) - gap_,
+                                    "z": float(c.get("z", 0.0)) + (0.12 if big else 0.0), "vahana": True})
+                        ids_.add(v_)
+            if vah:
+                spec = dict(spec, cast=list(spec["cast"]) + vah)
+        except Exception:
+            pass
         self.life = [c["id"] for c in lc]
         self.spec = spec
         self.fps = int(spec.get("fps", 24))
@@ -136,6 +153,8 @@ class Scene:
             if c.get("facing") in ("left", "right"):                         # standing in profile from the start
                 pf.facing_side = -1.0 if c["facing"] == "left" else 1.0
             self.perf[c["id"]] = pf
+            if c.get("vahana"):
+                pf.extra = True                                # (drawn with the cast, never speaks / takes the camera)
             if c.get("extra"):
                 pf.extra = True                                # a passer-by: never speaks, never takes the camera
                 continue

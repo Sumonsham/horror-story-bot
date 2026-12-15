@@ -244,6 +244,25 @@ _mk("kali", F, "মা কালী", colours={"skin": "#2a3550", "saree": "#c62
 _mk("indra", "abhishek", "ইন্দ্র", colours={"kurta": "#f2efe6", "dhoti": "#e0b030", "crown": "#e0b030"},
     costume={"type": "kurta_dhoti", "sleeve": "none"}, acc=DIV + ["mukut", "kundala", "armlets", "jewel"], height=1.06,
     extra={"carry": "vajra"})
+# (owner, 15 Dec 2026 20:39 "sob kichu sesh korun") the iconography's extra arms, Ravana's ten heads, the vahanas
+# (The Met / Wikipedia: Durga and Parvati - the lion, Ganesha - the mouse, Kartikeya - the peacock, Shiva - the bull Nandi,
+# Lakshmi - the owl, Saraswati - the swan / peacock, Indra - the white elephant Airavata)
+CH.SPECS["durga"].update({"arms": 10, "arm_objects": ["khadga", "chakra", "bow", "lotus", "gada", "conch", "vajra", "vel"],
+                          "vahana": "vahana_lion"})
+CH.SPECS["vishnu"].update({"arms": 4, "arm_objects": ["chakra", "conch"]})
+CH.SPECS["ravana"].update({"heads_n": 10})
+CH.SPECS["ganesha"]["vahana"] = "vahana_mouse"
+CH.SPECS["kartik"]["vahana"] = "vahana_peacock"
+CH.SPECS["shiva"]["vahana"] = "vahana_nandi"
+CH.SPECS["lakshmi"]["vahana"] = "vahana_owl"
+CH.SPECS["saraswati"]["vahana"] = "vahana_peacock"
+CH.SPECS["indra"]["vahana"] = "vahana_airavata"
+_animal("vahana_lion", "সিংহ", "lion", "golden lion", colours={"body": "#d9a441"})
+_animal("vahana_mouse", "মূষিক", "mouse", "grey mouse")
+_animal("vahana_peacock", "ময়ূর", "peacock", "")
+_animal("vahana_nandi", "নন্দী", "cow", "white bull", colours={"body": "#f2f0ea"})
+_animal("vahana_owl", "পেঁচা", "owl", "white owl", colours={"body": "#f2f0ea"})
+_animal("vahana_airavata", "ঐরাবত", "elephant", "white elephant", colours={"body": "#f2f0ea"})
 GODS = ("hanuman", "rama", "sita", "lakshmana", "krishna", "radha", "balarama", "shiva", "parvati", "ganesha", "kartik",
         "durga", "lakshmi", "saraswati", "narada", "vishnu", "kali", "indra", "ravana", "bhima", "arjuna", "karna")
 

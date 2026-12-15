@@ -780,8 +780,13 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   moon, third eye, vibhuti, snake round the neck, trishul with damaru), Balarama plough, Bhima gada, Kartik vel, Durga
   trishul, Lakshmi red saree + lotus, Saraswati + Narada veena; new Vishnu (chakra), Kali (khadga), Indra (vajra).
   prep.AssetBuilder: a story's god (`deity_of`; ambiguous everyday names like Ram / Lakshmi only with a divine context)
-  is never designed freely - he gets that iconography. Switches TVTOON_ATTRIBUTES, TVTOON_TAIL. Honest limits: no extra
-  arms (Durga's ten, Vishnu's four), no ten heads for Ravana, no vahanas yet; the vanara face only in the front views.
+  is never designed freely - he gets that iconography. Switches TVTOON_ATTRIBUTES, TVTOON_TAIL. Completed 20:39 ("sob kichu
+  sesh korun"): extra arms from the iconography behind the body (`puppet._more_arms_part`: spec "arms" + "arm_objects";
+  Durga 10 with khadga / chakra / bow / lotus / gada / conch / vajra / vel, Vishnu 4 with chakra + conch), Ravana's ten
+  heads (`_more_heads_part`, spec "heads_n"), the vahanas standing beside their god (spec "vahana", scene adds them as
+  silent extras: Durga lion, Ganesha mouse, Kartik + Saraswati peacock, Shiva Nandi, Lakshmi owl, Indra white elephant;
+  TVTOON_VAHANA=0 off), the vanara muzzle in profile too (TVTOON_DIVINE_FORMS=0 = no extra arms / heads). Limits: the
+  extra arms / heads are front-view only; Vishnu's Garuda and Saraswati's swan are not drawn (no such animal yet).
   `tvtoon/cabdriver.py` (TVTOON_CAB_DRIVER): a bus / car / tram / train driver is one of our puppets seen through the
   windshield / front window, both hands on the steering wheel (ik_arms), facing the way the vehicle goes (the drawing
   mirrors with its direction), a short side glance now and then (often while it stands at a stop, rarely while it runs).

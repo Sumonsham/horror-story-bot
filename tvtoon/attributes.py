@@ -199,6 +199,19 @@ def _extra(ctx, obj, L, lw, t):
         _ell(ctx, 0, 0, L * 0.06, L * 0.06, (0.95, 0.9, 0.6), lw)
         ctx.restore()
         return True
+    if obj == "conch":                                      # Vishnu's shankha
+        ctx.new_path()
+        ctx.move_to(0, -L * 0.05)
+        ctx.curve_to(-L * 0.16, -L * 0.1, -L * 0.14, -L * 0.36, 0, -L * 0.42)
+        ctx.curve_to(L * 0.1, -L * 0.34, L * 0.12, -L * 0.12, 0, -L * 0.05)
+        ctx.set_source_rgb(0.97, 0.95, 0.9)
+        ctx.fill_preserve()
+        ctx.set_line_width(lw)
+        ctx.set_source_rgb(*LINE)
+        ctx.stroke()
+        for k in range(3):
+            _ln(ctx, [(-L * 0.08, -L * (0.14 + 0.08 * k)), (L * 0.06, -L * (0.12 + 0.08 * k))], lw * 0.5, (0.75, 0.7, 0.62))
+        return True
     if obj == "khadga":                                     # a curved sword
         _ln(ctx, [(0, L * 0.1), (0, -L * 0.1)], L * 0.05, GOLD)
         _ln(ctx, [(-L * 0.08, -L * 0.1), (L * 0.08, -L * 0.1)], L * 0.03, GOLD_D)

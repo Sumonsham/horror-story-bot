@@ -2162,8 +2162,117 @@ def _tail_part(spec, P):
     return Part("root", sil, paint, outline=False)
 
 
+def _more_arms_part(spec, P):
+    """(owner, 15 Dec 2026 20:39: "sob kichu sesh korun") a god's extra arms from the iconography - Durga's ten,
+    Vishnu's four - fanned out behind the two arms of the body, each hand with its own object, swaying a little"""
+    n = int(spec.get("arms", 2))
+    objs = list(spec.get("arm_objects") or [])
+    T, sh, r = P["torso"], P["shoulder"], P["arm_r"]
+    skin = G.rgb(spec["colours"].get("skin", "#c98b5e"))
+    gold = G.rgb(spec["colours"].get("crown", "#e0b030"))
+    per = max(1, (n - 2) // 2)
+
+    def sil(ctx, C):
+        ctx.new_path()
+        ctx.rectangle(0, 0, 0.01, 0.01)
+
+    def paint(ctx, C):
+        from tvtoon import attributes as AT
+        tt = C.st.get("t", 0.0)
+        k_obj = 0
+        for s_ in (-1, 1):
+            for i in range(per):
+                f = (i + 0.5) / per                              # fanned from high to low
+                a = math.radians(-70 + 110 * f) + 0.05 * math.sin(tt * 1.1 + i + s_)
+                sx, sy = s_ * sh * 0.78, -T * 0.9
+                ex = sx + s_ * math.cos(a) * P["uarm"] * 1.0
+                ey = sy + math.sin(a) * P["uarm"] * 1.0
+                b = a - math.radians(55)                         # the forearm raised
+                hx = ex + s_ * math.cos(b) * P["farm"]
+                hy = ey + math.sin(b) * P["farm"]
+                for w_, c_ in ((r * 2.0 + P["lw"] * 1.6, LINE), (r * 2.0, skin)):
+                    G.line(ctx, [(sx, sy), (ex, ey)], w_, c_)
+                for w_, c_ in ((r * 1.7 + P["lw"] * 1.6, LINE), (r * 1.7, skin)):
+                    G.line(ctx, [(ex, ey), (hx, hy)], w_, c_)
+                G.line(ctx, [(ex + (hx - ex) * 0.8, ey + (hy - ey) * 0.8 - r * 0.2),
+                             (ex + (hx - ex) * 0.8, ey + (hy - ey) * 0.8 + r * 0.2)], r * 1.9, gold)   # a bangle
+                ctx.new_path()
+                G.ellipse(ctx, hx, hy, r * 1.05, r * 1.05)
+                fill(ctx, skin)
+                stroke(ctx, LINE, P["lw"] * 0.8)
+                if objs:
+                    ctx.save()
+                    ctx.translate(hx, hy)
+                    ctx.rotate(s_ * 0.15)
+                    AT.draw_object(ctx, objs[k_obj % len(objs)], P["H"] * 0.3, P["lw"], tt)
+                    ctx.restore()
+                    k_obj += 1
+    return Part("spine", sil, paint, outline=False)
+
+
+def _more_heads_part(spec, P):
+    """Ravana's ten heads: nine more crowned heads in a row behind the main one, a little smaller"""
+    n = int(spec.get("heads_n", 1))
+    T, hw, hh = P["torso"], P["head_w"], P["head_h"]
+    skin = G.rgb(spec["colours"].get("skin", "#c98b5e"))
+    gold = G.rgb(spec["colours"].get("crown", "#e0b030"))
+    hair = G.rgb(spec["colours"].get("hair", "#1d1512"))
+    mo = G.rgb(spec["colours"].get("moustache", "#1a1410"))
+
+    def sil(ctx, C):
+        ctx.new_path()
+        ctx.rectangle(0, 0, 0.01, 0.01)
+
+    def paint(ctx, C):
+        cy = -T - P["neck"] * 1.4 - hh * 0.42
+        order = []
+        for k in range(1, n):
+            side = -1 if k % 2 else 1
+            order.append((side, (k + 1) // 2))
+        for side, j in sorted(order, key=lambda o: -o[1]):       # the far ones first
+            x = side * hw * 0.78 * j
+            y = cy + hh * 0.04 * j
+            k_ = 0.86 - 0.03 * j
+            ctx.new_path()
+            G.ellipse(ctx, x, y - hh * 0.2 * k_, hw * 0.5 * k_, hh * 0.3 * k_)
+            fill(ctx, hair)
+            ctx.new_path()
+            G.ellipse(ctx, x, y, hw * 0.46 * k_, hh * 0.5 * k_)
+            fill(ctx, skin)
+            stroke(ctx, LINE, P["lw"] * 0.8)
+            for e in (-1, 1):
+                ctx.new_path()
+                G.ellipse(ctx, x + e * hw * 0.17 * k_, y - hh * 0.06 * k_, hw * 0.06 * k_, hh * 0.045 * k_)
+                fill(ctx, (0.98, 0.98, 0.96))
+                ctx.new_path()
+                G.ellipse(ctx, x + e * hw * 0.17 * k_, y - hh * 0.06 * k_, hw * 0.03 * k_, hh * 0.03 * k_)
+                fill(ctx, LINE, keep=False)
+            G.line(ctx, [(x - hw * 0.2 * k_, y + hh * 0.17 * k_), (x, y + hh * 0.13 * k_), (x + hw * 0.2 * k_, y + hh * 0.17 * k_)],
+                   P["lw"] * 2.2, mo)
+            pts = [(x - hw * 0.44 * k_, y - hh * 0.38 * k_), (x - hw * 0.3 * k_, y - hh * 0.78 * k_), (x - hw * 0.12 * k_, y - hh * 0.55 * k_),
+                   (x, y - hh * 0.9 * k_), (x + hw * 0.12 * k_, y - hh * 0.55 * k_), (x + hw * 0.3 * k_, y - hh * 0.78 * k_),
+                   (x + hw * 0.44 * k_, y - hh * 0.38 * k_)]
+            ctx.new_path()
+            ctx.move_to(*pts[0])
+            for p_ in pts[1:]:
+                ctx.line_to(*p_)
+            ctx.close_path()
+            fill(ctx, gold)
+            stroke(ctx, LINE, P["lw"] * 0.7)
+    return Part("spine", sil, paint, outline=False)
+
+
 def back_cloth(spec, P):
-    """saree pallu hanging behind the shoulder (drawn behind everything); a tail"""
+    """saree pallu hanging behind the shoulder (drawn behind everything); a tail; a god's extra arms / heads"""
+    if os.getenv("TVTOON_DIVINE_FORMS", "1") != "0" and (int(spec.get("arms", 2)) > 2 or int(spec.get("heads_n", 1)) > 1) \
+            and not spec.get("_forms_done"):
+        rest = back_cloth(dict(spec, _forms_done=True), P)
+        extra = []
+        if int(spec.get("heads_n", 1)) > 1:
+            extra.append(_more_heads_part(spec, P))
+        if int(spec.get("arms", 2)) > 2:
+            extra.append(_more_arms_part(spec, P))
+        return extra + rest
     if "tail" in (spec.get("accessories") or []) and os.getenv("TVTOON_TAIL", "1") != "0":
         rest = back_cloth(dict(spec, accessories=[a for a in spec["accessories"] if a != "tail"]), P)
         return [_tail_part(spec, P)] + rest
