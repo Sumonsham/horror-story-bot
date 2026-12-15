@@ -1,0 +1,61 @@
+{
+ "pictures_used": 6,
+ "poses": [
+  {
+   "pose": "master",
+   "ok": true,
+   "size": [
+    832,
+    1248
+   ],
+   "reference": null
+  },
+  {
+   "pose": "front",
+   "ok": true,
+   "size": [
+    832,
+    1248
+   ],
+   "reference": "master"
+  },
+  {
+   "pose": "talk",
+   "ok": true,
+   "size": [
+    832,
+    1248
+   ],
+   "reference": "master"
+  },
+  {
+   "pose": "walk",
+   "ok": true,
+   "size": [
+    832,
+    1248
+   ],
+   "reference": "master"
+  },
+  {
+   "pose": "sit",
+   "ok": true,
+   "size": [
+    832,
+    1248
+   ],
+   "reference": "master"
+  },
+  {
+   "pose": "face",
+   "ok": true,
+   "size": [
+    1024,
+    1024
+   ],
+   "reference": "master"
+  }
+ ],
+ "approved": false,
+ "note": "test only - nothing posted, nothing approved"
+}
