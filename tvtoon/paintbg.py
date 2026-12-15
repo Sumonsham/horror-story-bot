@@ -226,10 +226,21 @@ def road_clause(text, place=""):
     if __import__("os").environ.get("TVTOON_ROAD", "1") == "0":
         return ""
     t = f"{text} {place}".lower()
-    if not (_re.search(_VEH_W, t) or _re.search(_ROAD_W, t) or _re.search(_FAR_W, t)):
+    if not (_re.search(_VEH_W, t) or _re.search(_ROAD_W, t) or _re.search(_FAR_W, t) or
+            _re.search(r"হাঁট|হেঁটে|হাঁটছ|walk|चल", t)):
         return ""
     if _re.search(r"ঘর|ঘরে|ঘরের|room|inside|indoor|হল ঘর|মন্দিরের ভেতর|ভিতরে|ভেতরে|कमरे", t) and not _re.search(_VEH_W, t):
         return ""
+    # (owner, 15 Dec 2026: "pukurer paas diye hete haoa sob alada alada hobe") the path that fits the words
+    if _re.search(r"পুকুর|দিঘি|দীঘি|ঘাট|নদীর ধার|খালের ধার|pond|lake|river bank|riverside|ghat|तालाब|नदी", t) and \
+            not _re.search(_VEH_W, t):
+        return (" A narrow earthen FOOTPATH runs along the bank of the pond / water right across the lower part of the "
+                "picture (grass and a few banana plants on the bank, the water beside it), so people walk ON the path "
+                "beside the water.")
+    if _re.search(r"আল |আলের|আল ধরে|খেতের|ক্ষেতের|ধানখেত|ধানক্ষেত|মাঠের মাঝ|field ridge|paddy|rice field|fields|मेड़|खेत", t) \
+            and not _re.search(_VEH_W, t):
+        return (" A raised earthen RIDGE PATH (aal) between the paddy fields runs across the lower part of the picture "
+                "into the distance, the green paddy on both sides, so people walk ON the ridge between the fields.")
     if _re.search(_CITY_W, t):
         return (" A clear CITY ROAD runs right across the lower part of the picture from the left edge to the right "
                 "edge (asphalt, a footpath, kerb, shops and lamp posts along it) and leads away into the distance, "

@@ -675,3 +675,8 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   dark, 50 % of the scene's own colour as a thin wash): OFF by default - TVTOON_PENCIL=1 (repo variable) or the part's
   spec 'pencil' turns it on; TVTOON_PENCIL_COLOR = colour kept. Demo files night_road_pencil.mp4 / night_road_color.mp4
   were sent to the owner (drawn village_road world: road, paddy waving in the wind, palms, a tea stall).
+- Pencil ON + own paths (owner, 15 Dec 2026 10:27: "sob kichu kore chalu kore din r push kore din duto repo te"):
+  `tvtoon/pencil.py` is ON by default in both bots (TVTOON_PENCIL=0 repo variable = off; ~40 ms a 720p frame).
+  `paintbg.road_clause` picks the path from the words: beside a pond / river ghat = an earthen footpath along the
+  bank; across the fields / 'আল' = a raised ridge path between the paddy; a vehicle = a village road (town words: a
+  city road); anyone walking outdoors = at least a path.

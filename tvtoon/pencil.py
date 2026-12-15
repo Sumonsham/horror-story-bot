@@ -2,7 +2,7 @@
 sketch e"). The finished frame becomes a graphite drawing on paper: the pencil's own outlines (a colour-dodge sketch
 of the picture), hatching that gets denser where the picture is dark (one direction, then crossed), a faint paper grain,
 and a thin wash of the scene's own colour left underneath (the cold night blue, a lamp's or a headlight's warm light)
-so it stays cinematic. Same in both bots. Switch: TVTOON_PENCIL=1 (or the part's spec 'pencil'); TVTOON_PENCIL_COLOR
+so it stays cinematic. Same in both bots. ON by default (owner, 15 Dec 2026 10:27); TVTOON_PENCIL=0 off; TVTOON_PENCIL_COLOR
 = how much colour is kept (default 0.5)."""
 import os
 
@@ -12,10 +12,12 @@ _CACHE = {}
 
 
 def on(spec=None):
+    """ON by default since the owner's order (15 Dec 2026 10:27: "sob kichu kore chalu kore din"); TVTOON_PENCIL=0
+    (repo variable) turns it off, a part's spec 'pencil': False too"""
     v = os.environ.get("TVTOON_PENCIL")
     if v is not None:
-        return v == "1"
-    return bool((spec or {}).get("pencil"))
+        return v != "0"
+    return (spec or {}).get("pencil", True) is not False
 
 
 def _hatch(H, W):
