@@ -578,6 +578,31 @@ class Director:
                 self.log.append(f"{lis}: {o_act} (told)")
         if speaker and IX_ON and "?" in str(ln.get("text", "")) + str(ln.get("en", "")) and speaker in self.x:
             out.append(("during", {"who": speaker, "ix": {"kind": "ask", "who": speaker}, "sec": 1.4}))   # brows up
+        try:                                             # (15 Dec 2026) the things of our stories in use (things.py)
+            from tvtoon import things as TH
+            srcs = [str(ln.get("action") or "")] + ([] if speaker else [str(ln.get("text", "")), str(ln.get("en", ""))])
+            if speaker and re.search(r"ফোন|phone|फोन", str(ln.get("text", "")) + str(ln.get("en", ""))) and \
+                    TH.RX["phone"].search(str(ln.get("text", "")) + " " + str(ln.get("en", ""))):
+                srcs.append("ফোনে বলল")                  # a line spoken on the phone
+            seen_ = set()
+            for src in srcs:
+                for cl in re.split(r"[.;!?।]", src):
+                    us = TH.cues(cl)
+                    if not us:
+                        continue
+                    who_ = [w_ for w_ in (self.who_in(cl) or ([speaker] if speaker else [])) if w_ in self.x] or \
+                        ([speaker] if speaker in self.x else [])
+                    if not who_ and not speaker and self.x:
+                        who_ = [next(iter(self.x))] if len(self.x) == 1 else []
+                    for u_ in us:
+                        if who_ and (who_[0], u_) not in seen_:
+                            seen_.add((who_[0], u_))
+                            dur = TH.USES[u_][1]
+                            out.append(("during", {"who": who_[0], "ix": {"kind": "use", "use": u_, "who": who_[0], "sec": dur},
+                                                   "sec": dur}))
+                            self.log.append(f"{who_[0]}: {u_}")
+        except Exception:
+            pass
         for a, acts in plan.items():                     # tears and laughter in the whole body
             if IX_ON and a in self.x and not a.startswith("_"):
                 if "cry" in acts:

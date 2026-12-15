@@ -1052,3 +1052,36 @@ def test_chair_table_tea_15dec():
     assert FU.cup_owner(S, "haripada", d0 + 2.0) == "hand" and FU.cup_owner(S, "haripada", d0 + 4.5) == "table"
     for t in (d0 + 0.3, d0 + 1.8, d0 + 3.6):
         S.render_frame(t)
+
+
+def test_things_in_use_15dec():
+    """owner, 15 Dec 2026 20:50: every thing our stories use has its own engine (phone, letter / book, writing, eating,
+    door open / close / knock, lamp lit / blown out, sleeping on a cot + waking, a chest opened, drum, bell, broom,
+    cooking, fire, counting money, an open umbrella) - driven by the story's words"""
+    from tvtoon import actions as AC, things as TH, scene as SC
+    names = {"হরিপদ": "haripada", "রাজু": "abhishek"}
+    lines = {"phone": "হরিপদ ফোনে কথা বলল।", "read": "হরিপদ চিঠি পড়ল।", "write": "হরিপদ ডায়েরিতে লিখছে।",
+             "eat": "হরিপদ ভাত খেল।", "door_open": "হরিপদ দরজা খুলল।", "knock": "হরিপদ দরজায় টোকা দিল।",
+             "light": "হরিপদ প্রদীপ জ্বালাল।", "sleep": "হরিপদ শুয়ে পড়ল।", "box": "হরিপদ সিন্দুক খুলল।",
+             "drum": "হরিপদ ঢোল বাজাল।", "bell": "হরিপদ ঘণ্টা বাজাল।", "sweep": "হরিপদ ঝাঁট দিচ্ছে।",
+             "cook": "হরিপদ রান্না করছে।", "fire": "হরিপদ আগুন জ্বালাল।", "money": "হরিপদ টাকা গুনছে।",
+             "umbrella": "হরিপদ ছাতা মাথায় দিল।"}
+    for use, tx in lines.items():
+        cast = [{"id": "haripada", "x": 1500}, {"id": "abhishek", "x": 2100}]
+        dr = AC.Director(cast, names)
+        items = dr.line({"speaker": "narrator", "text": tx}, None)[0]
+        assert any((b.get("ix") or {}).get("use") == use for _w, b in items), use
+        beats = [{"pause": 0.4, "at": 0}] + AC.timed(items, 0.5, 2.0) + [{"pause": 7, "at": 2.6}]
+        sp = {"location": "ghar", "world": {"hours": [[0, 10]]}, "fps": 12, "size": [320, 180], "cast": cast, "beats": beats,
+              "part_text": tx}
+        S = SC.Scene(sp)
+        assert any(u["use"] == use for u in S.uses), use
+        S.render_frame(2.5)
+    # asleep: the body lies down; "ঘুম ভাঙল" wakes him
+    cast = [{"id": "haripada", "x": 1500}]
+    dr = AC.Director(cast, names)
+    beats = [{"pause": 0.4, "at": 0}] + AC.timed(dr.line({"speaker": "narrator", "text": "হরিপদ ঘুমিয়ে পড়ল।"}, None)[0], 0.5, 2.0) \
+        + AC.timed(dr.line({"speaker": "narrator", "text": "হঠাৎ হরিপদর ঘুম ভাঙল।"}, None)[0], 6.0, 2.0) + [{"pause": 4, "at": 8}]
+    S = SC.Scene({"location": "ghar", "world": {"hours": [[0, 22]]}, "fps": 12, "size": [320, 180], "cast": cast, "beats": beats})
+    pf = S.perf["haripada"]
+    assert TH._sleep_amount(S, "haripada", 4.0)[0] > 0.9 and TH._sleep_amount(S, "haripada", 9.5)[0] < 0.05

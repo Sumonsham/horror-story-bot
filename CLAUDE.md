@@ -800,3 +800,16 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   blades); a table (or tea) puts a table beside the sitter (top at 0.44 of his height, 0.55 H wide) with a glass of tea on
   a saucer, steaming; "চা খেল / চায়ে চুমুক দিল / sipped / चाय पी" (actions ix_drink) = reach, pick up, to the mouth,
   sip (head back, eyes half shut), put back, let go; the shot stays full while he does it.
+- Every thing of our stories has its own engine (owner, 15 Dec 2026 20:50: "Amake keno egulo bolte hobe? ... reality
+  logic wise prottek tar engine banan joto rokom lage horror r cartoon story bot theke dekhe"): `tvtoon/things.py`
+  (TVTOON_THINGS, one off with TVTOON_THING_<USE>=0), built from what the two bots' own stories use most
+  (assets/script_drafts counted: doors 241, tea 205, eating 163, chests 126, books / diaries, phones 93, lamps lit / put
+  out 99, beds / blankets, fire, cooking pots, drums, bells, money, umbrellas, brooms). The story's narration / action
+  words (actions.py -> {"ix": {"kind": "use", ...}}) start each use, at real size for the person: phone at the ear,
+  letter / book read (pages turn), writing in a diary, eating rice from a plate (hand to plate and mouth), a DOOR beside
+  him that swings open / shut (dark inside) or is knocked (it shakes), a diya lit by the hand (flame catches, glow) / blown
+  out (smoke), SLEEP on a cot under a blanket (the scene lays the body down, eyes shut; "ঘুম ভাঙল" = he sits up), a chest
+  opened (lid on its hinge, gold glows when the story speaks of gold), a drum at the waist, a hanging bell pulled, a
+  broom swept (dust), cooking at a clay oven (pot steaming), a fire of sticks (flames, sparks, glow), notes counted, an
+  umbrella OPEN over the head. Honest limits: the objects are drawn by code (simple shapes, pencil-finished); a held book
+  follows one hand; no sounds of their own yet.

@@ -294,6 +294,11 @@ class Scene:
             _FU.setup(self)
         except Exception:
             self.tables, self.drinks = [], []
+        try:                                                # (15 Dec 2026) every thing of our stories in use
+            from tvtoon import things as _TH
+            _TH.setup(self)
+        except Exception:
+            self.uses = []
 
     def _night(self, t):
         if self.world is not None:
@@ -691,7 +696,7 @@ class Scene:
             auto = [(0.0, 4.0, {"type": "establish", "drone": True})] + rest_
         safe = bool(self.spec.get("safe"))                     # (30 Nov 2026) the inspector's second try
         body_ix = [(float(b_.get("t", 0)), float(b_.get("t", 0)) + 3.0) for b_ in self._ix_beats
-                   if b_.get("kind") in ("push", "hug", "kneel", "pickup", "give", "put", "drink")]
+                   if b_.get("kind") in ("push", "hug", "kneel", "pickup", "give", "put", "drink", "use")]
         for t0, t1, sh in auto:
             sh.update(t0=t0, t1=t1)
             if body_ix and sh.get("type") in ("close", "ecu", "medium", "reaction", "ots") and \
@@ -1353,6 +1358,12 @@ class Scene:
                 _IX.draw_ground(ctx, self, t)
             except Exception:
                 pass
+        if getattr(self, "uses", None):                        # (15 Dec 2026) a door, a cot, a chest, a fire ...
+            try:
+                from tvtoon import things as _TH
+                _TH.draw_world(ctx, self, t, layer="back")
+            except Exception:
+                pass
         if getattr(self, "thing", None):                       # (15 Dec 2026) a well, a shrine, a hand pump ...
             try:
                 from tvtoon import setpieces as _SP
@@ -1438,6 +1449,12 @@ class Scene:
                 _TS.draw_front(ctx, self, t, n_)
                 continue
             self._draw_person(ctx, cid, t, sun, st=st, x=x)
+        if getattr(self, "uses", None):                        # the blanket over a sleeper, a plate, a drum ...
+            try:
+                from tvtoon import things as _TH
+                _TH.draw_world(ctx, self, t, layer="front")
+            except Exception:
+                pass
         if sky_fx:
             ctx.save()
             self._skyfx.draw_front(ctx, self.W, self.H, cam, t, sky_fx[1], sky_fx[2],
@@ -1793,6 +1810,13 @@ class Scene:
                 ctx.translate(x, gy)
                 ctx.rotate(st["perch_rot"])
                 ctx.translate(-x, -gy)
+            if st.get("lie"):                                  # (15 Dec 2026) lying on the cot (things.py)
+                a_ = st["lie"]
+                hip_ = pf.pp.P["leg"] * sc_
+                bed_ = st.get("lie_bed_h", 0.24 * h_full) + 0.06 * h_full
+                ctx.translate(x, gy - hip_ + (hip_ - bed_ - pf.pp.P["torso"] * sc_ * 0.0) * a_)
+                ctx.rotate(st.get("lie_dir", 1.0) * math.pi / 2 * a_)
+                ctx.translate(-x, -(gy - hip_))
             if st.get("fly_tilt"):                             # the body laid forward into the flight
                 ctx.translate(x, gy - h_full * 0.5)
                 ctx.rotate(st["fly_tilt"])
@@ -1825,6 +1849,12 @@ class Scene:
                 try:
                     from tvtoon import attributes as _AT
                     _AT.draw(ctx, self, cid, Wd, m_cam, t, st)
+                except Exception:
+                    pass
+            if getattr(self, "uses", None):                    # (15 Dec 2026) a phone, a book, a pen, an umbrella
+                try:
+                    from tvtoon import things as _TH
+                    _TH.draw_held(ctx, self, cid, Wd, m_cam, t)
                 except Exception:
                     pass
             if getattr(self, "ix_owner", None):                # (15 Dec 2026) what this hand holds now (interact.py)

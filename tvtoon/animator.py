@@ -612,6 +612,11 @@ class Perf:
             IX.apply(self, st, t, scene, x)
         except Exception:
             pass
+        try:                                                       # (15 Dec 2026) a thing in use (things.py)
+            from tvtoon import things as TH
+            TH.apply(self, st, t, scene, x)
+        except Exception:
+            pass
         try:                                                       # (15 Dec 2026) a glass of tea from the table
             from tvtoon import furniture as FU
             FU.apply(self, st, t, scene, x)
