@@ -112,6 +112,7 @@ class Perf:
         self.backs = []      # (t0, t1): standing with the back to us (29 Nov 2026: 'turns his back', 'মুখ ফিরিয়ে')
         self.turnarounds = []   # (t0, t1): turns the WHOLE body round to look behind, and back (14 Dec 2026)
         self.recedes = []       # (t0, t1): walks away from the camera into the distance (14 Dec 2026)
+        self.arrives = []       # (t0, t1): comes walking from the distance toward the camera (15 Dec 2026)
         self.hidden = []        # (t0, t1): gone into the distance - not drawn
         self.acts = []       # (t0, t1, kind): jump / dance / nod / shake / bow / fall (actions.py, from the story)
         self.side_talk = False
@@ -529,6 +530,19 @@ class Perf:
                 for s_, sg in (("a", 1.0), ("b", -1.0)):
                     rot["thigh_" + s_] = rot.get("thigh_" + s_, 0.0) + sg * D(7) * math.sin(ph_)
                     rot["shin_" + s_] = rot.get("shin_" + s_, 0.0) + D(14) * max(0.0, sg * math.sin(ph_))
+                    rot["uarm_" + s_] = rot.get("uarm_" + s_, 0.0) - sg * D(9) * math.sin(ph_)
+                st["float_y"] = st.get("float_y", 0.0) + abs(math.sin(ph_)) * P["H"] * 0.008
+        for a0, a1 in self.arrives:                                # (owner, 15 Dec 2026: "dur theke asche")
+            if a0 <= t < a1:
+                u_ = t - a0
+                st["arrive"] = max(0.0, min(1.0, u_ / max(0.5, a1 - a0)))
+                st.pop("back", None)
+                st.pop("side", None)
+                st["turn"] = st["head_turn"] = 0.25 * (1 if len(self.cid) % 2 else -1)
+                ph_ = 2 * math.pi * u_ / 0.95                      # walking toward the camera: legs and arms swing
+                for s_, sg in (("a", 1.0), ("b", -1.0)):
+                    rot["thigh_" + s_] = rot.get("thigh_" + s_, 0.0) + sg * D(7) * math.sin(ph_)
+                    rot["shin_" + s_] = rot.get("shin_" + s_, 0.0) + D(14) * max(0.0, -sg * math.sin(ph_))
                     rot["uarm_" + s_] = rot.get("uarm_" + s_, 0.0) - sg * D(9) * math.sin(ph_)
                 st["float_y"] = st.get("float_y", 0.0) + abs(math.sin(ph_)) * P["H"] * 0.008
         for q0, q1 in self.turnarounds:                            # (owner: "ghure takano") the whole body turns round

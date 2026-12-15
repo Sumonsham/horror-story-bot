@@ -199,6 +199,10 @@ def orders(text):
     return [a for a, rx in _ORX if rx.search(str(text or ""))]
 
 
+FAR_RX = (r"দূর থেকে|দূরে|দূরের|এগিয়ে আস|এগিয়ে এল|হেঁটে আস|হেঁটে এল|রাস্তা দিয়ে|পথ দিয়ে|from afar|from a distance|"
+          r"in the distance|came walking|walking up the road|down the road|दूर से|चलते हुए आ")
+
+
 class Director:
     """one scene (or one part of the bot's video): where everyone is, who sits, who has gone; turns the story's
     words into beats"""
@@ -282,6 +286,15 @@ class Director:
             out.append(("before", dict(self._walk(a, x, "run" if act in ("run", "chase") else "walk"), enter=True)))
             if act in ("enter", "approach", "walk", "run"):
                 return out
+        if act == "enter" and getattr(self, "outdoor", False) and not self.sky and not animal \
+                and a not in self.spoken and a not in self.moved and a not in self.entered \
+                and __import__("os").environ.get("TVTOON_ARRIVE_FAR", "1") != "0" \
+                and (re.search(FAR_RX, getattr(self, "cur_text", "")) or getattr(self, "roadside", False)):
+            # (owner, 15 Dec 2026 10:10: "manusher rastai hete ... dur theke asche") outdoors the person comes walking
+            # FROM THE DISTANCE toward the camera (small and far up the road, growing as he comes) - not from the side
+            self.entered.add(a)
+            out.append(("before", {"who": a, "arrive": 3.2}))
+            return out
         if act == "enter":
             if a not in self.spoken and a not in self.moved and a not in self.entered:
                 side = self._side_of(a)
@@ -478,6 +491,7 @@ class Director:
         """the beats a story line asks for: [(when, beat)], plus (gesture, emotion) for the speaker's say beat.
         speaker = the actor who speaks the line (None: narration)"""
         plan = self.plan_of(ln, speaker, to)
+        self.cur_text = " ".join(str(ln.get(k_, "")) for k_ in ("text", "en", "action")).lower()
         self.k += 1
         self._flight(plan, ln, speaker)
         self._merge_ai(plan, speaker)

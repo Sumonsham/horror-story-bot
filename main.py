@@ -16916,7 +16916,8 @@ def main():
                         f"An EMPTY place with nobody in it, no figure, no silhouette, no hands, no body parts. "
                         f"{s.get('place', '')}. {story.get('setting', '')}.{_props_txt} Wide shot at eye level, the "
                         f"whole room or place seen from a distance, a clear open floor in the lower middle of the "
-                        f"picture. Style: {bg_style}.{env('SET_PROMPT_NOTE') or ''}"
+                        f"picture.{_PBh.road_clause(json.dumps(s, ensure_ascii=False)[:6000], s.get('place', ''))} "
+                        f"Style: {bg_style}.{env('SET_PROMPT_NOTE') or ''}"
                     )[:1900]
                     if make_empty_set(bg_prompt, bg_25, seed + 700 + i):
                         # (14 Dec 2026) a painted face / dark figure in the set stood behind our characters:

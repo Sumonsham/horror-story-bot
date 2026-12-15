@@ -13,6 +13,7 @@ hook) becomes a tvtoon cartoon scene, timed to the bot's own recorded lines:
 
 If anything fails for a scene, main.py makes that scene the classic way (nothing is lost)."""
 import copy
+import json
 import os
 import subprocess
 
@@ -75,6 +76,12 @@ def part_spec(ep, si, lines, subs, line_wavs, dur, W, H, fps):
     names = _names(ep)
     ids = {c["id"] for c in spec["cast"]}
     spec["phase"] = round(si / max(1, len(ep["scenes"]) - 1), 3)      # (the art director's colour script)
+    try:                                                   # (15 Dec 2026) a NEW place opens with a drone shot
+        prev_ = ep["scenes"][si - 1] if si > 0 else None
+        spec["new_place"] = prev_ is None or prev_.get("location") != base.get("location") or \
+            (prev_.get("world") or {}).get("place") != (base.get("world") or {}).get("place")
+    except Exception:
+        spec["new_place"] = si == 0
     anchors = _transform_anchor(base)
     texts = [str(ln.get("text", "")).strip() for ln in lines]
     spec["part_text"] = " ".join(str(ln.get(x_, "")) for ln in lines for x_ in ("text", "en", "action"))[:6000]
@@ -132,6 +139,15 @@ def part_spec(ep, si, lines, subs, line_wavs, dur, W, H, fps):
                      fixed=[b["who"] for b in beats if b.get("sit") or b.get("ride")],
                      still=base.get("location") == "boat" or (base.get("world", {}).get("kind") in ("palki", "hold")),
                      sky=sky, ai=ai)
+    try:                                                   # (15 Dec 2026) outdoors people can arrive from far
+        from tvtoon import paintbg as _PBo
+        _ind = base.get("location") in ("ghar", "zamindar_bari", "train_inside", "bus_inside", "tram_inside", "boat") or \
+            any(k_ in str((base.get("world") or {}).get("kind", "")).lower() for k_ in ("room", "hall", "inside"))
+        dr.outdoor = not _ind and not sky
+        dr.roadside = dr.outdoor and bool(_PBo.road_clause(json.dumps(base.get("world") or {}, ensure_ascii=False) + " " +
+                                                           " ".join(texts)[:3000]))
+    except Exception:
+        dr.outdoor = False
     dr.prepare(lines[:len(subs)], lambda ln_: (lambda a_: a_ if a_ in ids else None)(names.get(str(ln_.get("speaker", "")).lower())))
     changed = set()
     last = None

@@ -228,6 +228,17 @@ class Scene:
         except Exception:
             self.trees = []
 
+    def _drone_ok(self):
+        """a drone opening only over a painted OUTDOOR place (never in a room, the sky or a vehicle)"""
+        if os.getenv("TVTOON_DRONE", "1") == "0" or self.bg_surface is None or not getattr(self, "_bg_h", None):
+            return False
+        if getattr(self, "sky", False) or self.spec.get("location") in ("boat", "train_inside", "bus_inside", "tram_inside"):
+            return False
+        try:
+            return not self._indoor()
+        except Exception:
+            return False
+
     def _indoor(self):
         """(14 Dec 2026) the place is inside (a room, a hall, a corridor ...) by its kind / words / painting"""
         if "_indoor_v" not in self.__dict__:
@@ -481,6 +492,12 @@ class Scene:
                 t1 = t0 + float(b["turn_around"])
                 pf.turnarounds.append((t0, t1))
                 shot = {"type": "medium"}
+            elif "arrive" in b:                                # (15 Dec 2026) comes walking from the distance
+                t1 = t0 + float(b["arrive"])
+                pf.arrives.append((t0, t1))
+                if t0 > 0.05:
+                    pf.hidden.append([0.0, t0])
+                shot = {"type": "wide", "who": b["who"]}
             elif "recede" in b:                                # (14 Dec 2026) walks away into the distance
                 t1 = t0 + float(b["recede"])
                 pf.recedes.append((t0, t1))
@@ -529,6 +546,16 @@ class Scene:
             t0_, _t1, xa, xb = v.moves[-1]
             v.moves[-1] = (t0_, max(t, t0_ + 2.0) + 1.0, xa, xb)
         auto.sort(key=lambda r: r[0])
+        if self.spec.get("new_place") and auto and not any(sh.get("type") == "establish" for _a, _b, sh in auto[:1]) \
+                and self._drone_ok() and self.W >= self.H and t > 9.0:
+            # (owner, 15 Dec 2026 10:10) a new outdoor place opens with the drone shot (the first 4 s); the story's
+            # own first shot follows from there
+            first_ = [r for r in auto if r[0] < 4.0]
+            rest_ = [r for r in auto if r[0] >= 4.0]
+            if first_ and not any(r[0] == 4.0 for r in rest_):
+                last_ = first_[-1]
+                rest_.insert(0, (4.0, max(4.5, last_[1]), dict(last_[2])))
+            auto = [(0.0, 4.0, {"type": "establish", "drone": True})] + rest_
         safe = bool(self.spec.get("safe"))                     # (30 Nov 2026) the inspector's second try
         for t0, t1, sh in auto:
             sh.update(t0=t0, t1=t1)
@@ -786,6 +813,17 @@ class Scene:
                 cy = BG.GROUND - 0.40 * self.H / z
             if shot.get("move") == "pull":
                 z *= 1.06 - 0.06 * G.ease(u)
+            if typ == "establish" and not portrait and self._drone_ok():
+                # (owner, 15 Dec 2026 10:10: "drone shot ei gulo keno nei?") a new outdoor place opens like a drone
+                # shot: high and wide over the whole painted place, then gliding down and forward onto the people
+                dk = G.ease(min(1.0, max(0.0, (t - shot.get("t0", 0.0)) / 5.0)))
+                pw_ = BG.WORLD_W + 1400.0
+                z_lo = max(self.W / pw_ * 1.01, self.H / max(1.0, self._bg_h) * 1.01)
+                z0 = max(z_lo, z * 0.62)
+                cy0 = self._bg_y0 + 0.5 * self.H / z0
+                z = math.exp(math.log(z0) + (math.log(z) - math.log(z0)) * dk)
+                cy = cy0 + (cy - cy0) * dk
+                cx = cx - 380 * (1 - dk)
             return cx, cy, z
         if typ == "track":
             cx = self._smooth_x(who, t)
@@ -1465,6 +1503,26 @@ class Scene:
                 return                                         # (gone into the distance)
             if st is None:
                 st, x = pf.state(t, self)
+            ar_ = st.get("arrive")
+            if ar_ is not None:                                # (15 Dec 2026) coming from the distance: small and far
+                k_ = 1.0 - ar_ * ar_ * (3 - 2 * ar_)            # up the road, growing as he walks toward us
+                gy0_ = self.gy(cid)
+                hh_ = pf.pp.P["H"] * self.cscale(cid)
+                others_ = [self.perf[o].x_at(t) for o in self.order if o != cid]
+                dir_ = 1.0 if (not others_ or x >= sum(others_) / len(others_)) else -1.0
+                ctx.save()
+                ctx.translate(x + dir_ * 0.65 * hh_ * k_, gy0_ - 0.36 * hh_ * k_)
+                ctx.scale(1.0 - 0.6 * k_, 1.0 - 0.6 * k_)
+                ctx.translate(-x, -gy0_)
+                ctx.push_group()
+                st2 = dict(st)
+                st2.pop("arrive", None)
+                self._draw_person(ctx, cid, t, sun, st=st2, x=x, lift=lift, shadow=shadow)
+                pat_ = ctx.pop_group()
+                ctx.set_source(pat_)
+                ctx.paint_with_alpha(max(0.0, min(1.0, ar_ / 0.15)))
+                ctx.restore()
+                return
             rc_ = st.get("recede")
             if rc_ is not None:                                # (14 Dec 2026) walking away: smaller and higher up the
                 k_ = rc_ * rc_ * (3 - 2 * rc_)                  # picture (toward the horizon), fading at the end

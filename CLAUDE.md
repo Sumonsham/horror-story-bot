@@ -653,3 +653,15 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   eye closes in and narrows, the far cheek + jaw flatten and the chin moves with the look (`head_points`); the
   clothes' front (collar, placket, buttons, pocket) turns with the body (clipped to the torso). Honest limit kept:
   the characters are drawn by code, not an artist's hand-made rigs.
+- Production-house places (owner, 15 Dec 2026 10:10: "diner belai jhapsa keno ... prominent, high quality"; "bagan,
+  jomir majh khan theke gari peruchhe ... rasta thakbe, gram hole gramer rasta, sohor hole sohorer rasta"; "dur theke
+  asche ... drone shot ei gulo keno nei?"): (1) `paintbg.sketchify` by DAY keeps the painting sharp (no colour
+  flattening; unsharp mask + CLAHE, a light ink line; TVTOON_CRISP_DAY=0 = before), night keeps one gentle wash;
+  (2) `paintbg.road_clause` - a scene whose words have a vehicle / a road / someone walking along or coming from far
+  gets a VILLAGE ROAD or (town words) a CITY ROAD painted right across the lower picture into the distance, in both
+  bots' set prompts (TVTOON_ROAD=0 off); (3) DRONE opening (`scene._drone_ok`, `framing` establish): a part that
+  starts a NEW outdoor painted place (bot `spec.new_place`) opens for 4 s high and wide over the whole painting and
+  glides down / forward onto the people (TVTOON_DRONE=0 off); (4) ARRIVING FROM FAR (actions `FAR_RX`, Director
+  `outdoor` / `roadside`): outdoors, a first entrance with distance words (or on a road) is a walk FROM THE DISTANCE
+  toward the camera - small and far up the road, growing, legs and arms swinging (beat `arrive`, animator
+  `arrives`, scene `_draw_person`; TVTOON_ARRIVE_FAR=0 = the old walk-in from the side).

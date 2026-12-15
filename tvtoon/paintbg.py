@@ -207,6 +207,38 @@ def vivid(img, horror=False):
         return img
 
 
+CRISP_DAY = __import__("os").environ.get("TVTOON_CRISP_DAY", "1") != "0"
+
+# (owner, 15 Dec 2026 10:10: "bagan, jomir majh khan theke gari peruchhe ... gari jaoar jonno rasta thakbe, gram hole
+# gramer rasta, sohor hole sohorer rasta, manusher rastai hete chole jachhe") a scene with a vehicle or people walking
+# along / coming from far gets a ROAD painted across the picture where they move
+_VEH_W = (r"গাড়ি|গাড়ী|গাড়ি|ট্যাক্সি|ট্যাক্সি|বাস|রিকশা|রিক্সা|টোটো|অটো|সাইকেল|বাইক|মোটর|জিপ|ভ্যান|লরি|ট্রাক|"
+          r"\bcar\b|taxi|bus\b|rickshaw|toto|auto\b|bicycle|cycle\b|bike|motor|jeep|van\b|lorry|truck|"
+          r"गाड़ी|कार|बस|रिक्शा|ऑटो|साइकिल")
+_ROAD_W = r"রাস্তা|রাস্তায়|পথ|পথে|সড়ক|সড়ক|মেঠো|গলি|road|street|path|lane|highway|सड़क|रास्ता|गली"
+_FAR_W = r"দূর থেকে|দূরে|দূরের|এগিয়ে আস|হেঁটে আস|হেঁটে চল|হেঁটে যাচ্ছ|from afar|from a distance|in the distance|walking along|came walking|दूर से|चलते हुए"
+_CITY_W = r"শহর|কলকাতা|বাজার|মোড়|স্টেশন|city|town|market|kolkata|station|शहर|बाज़ार|बाजार"
+
+
+def road_clause(text, place=""):
+    """the sentence a set prompt gets when the scene's people drive / ride / walk along or come from far ('' = none)"""
+    import re as _re
+    if __import__("os").environ.get("TVTOON_ROAD", "1") == "0":
+        return ""
+    t = f"{text} {place}".lower()
+    if not (_re.search(_VEH_W, t) or _re.search(_ROAD_W, t) or _re.search(_FAR_W, t)):
+        return ""
+    if _re.search(r"ঘর|ঘরে|ঘরের|room|inside|indoor|হল ঘর|মন্দিরের ভেতর|ভিতরে|ভেতরে|कमरे", t) and not _re.search(_VEH_W, t):
+        return ""
+    if _re.search(_CITY_W, t):
+        return (" A clear CITY ROAD runs right across the lower part of the picture from the left edge to the right "
+                "edge (asphalt, a footpath, kerb, shops and lamp posts along it) and leads away into the distance, "
+                "so vehicles and people move ON the road.")
+    return (" A clear VILLAGE ROAD (a dry mud / brick path wide enough for a car or rickshaw) runs right across the "
+            "lower part of the picture from the left edge to the right edge and winds away into the distance between "
+            "the fields, trees and ponds, so vehicles and people move ON the road - never through a field or a garden.")
+
+
 def sketchify(img):
     """(owner, 14 Dec 2026: the background must look hand-drawn like the characters, not a picture pasted behind them)
     the painting's colours are flattened into washes and it gets an ink line of its own: the outlines of its shapes
@@ -218,11 +250,20 @@ def sketchify(img):
         from PIL import Image
         a = cv2.cvtColor(np.asarray(img.convert("RGB")), cv2.COLOR_RGB2BGR)
         H, W = a.shape[:2]
-        flat = a
-        for _ in range(2):                                   # flat colour washes (edges kept)
-            flat = cv2.bilateralFilter(flat, 9, 40, 9)
-        q = 24                                               # a few soft colour steps, like hand colouring
-        flat = (np.round(flat.astype(np.float32) / q) * q * 0.35 + flat.astype(np.float32) * 0.65).clip(0, 255).astype(np.uint8)
+        day = float(cv2.cvtColor(a, cv2.COLOR_BGR2HSV)[..., 2].mean()) >= 105
+        if day and CRISP_DAY:
+            # (owner, 15 Dec 2026 10:10: "diner belai jhapsa keno ... aro prominent, high quality") by day the
+            # painting stays SHARP: no colour flattening (it blurred the details), an unsharp mask for crisp edges and
+            # local contrast, then only a light ink line
+            soft = cv2.GaussianBlur(a, (0, 0), 1.4)
+            flat = cv2.addWeighted(a, 1.9, soft, -0.9, 0)
+            lab_ = cv2.cvtColor(flat, cv2.COLOR_BGR2LAB)
+            lab_[..., 0] = cv2.createCLAHE(clipLimit=1.8, tileGridSize=(8, 8)).apply(lab_[..., 0])
+            flat = cv2.cvtColor(lab_, cv2.COLOR_LAB2BGR)
+        else:
+            flat = cv2.bilateralFilter(a, 7, 30, 7)          # night: one gentle wash (edges kept)
+            q = 24                                           # a few soft colour steps, like hand colouring
+            flat = (np.round(flat.astype(np.float32) / q) * q * 0.25 + flat.astype(np.float32) * 0.75).clip(0, 255).astype(np.uint8)
         g = cv2.cvtColor(cv2.GaussianBlur(a, (0, 0), 1.2), cv2.COLOR_BGR2GRAY)
         ed = cv2.Canny(g, 45, 110)
         n, lab, st, _c = cv2.connectedComponentsWithStats(ed, connectivity=8)
@@ -231,12 +272,12 @@ def sketchify(img):
         ed = (keep[lab] * 255).astype(np.uint8)
         k = max(1, int(round(H / 700.0)))
         ed = cv2.dilate(ed, np.ones((k, k), np.uint8))
-        line = cv2.GaussianBlur(ed.astype(np.float32) / 255.0, (0, 0), 0.7)[..., None] * 0.8
+        line = cv2.GaussianBlur(ed.astype(np.float32) / 255.0, (0, 0), 0.6)[..., None] * (0.45 if day and CRISP_DAY else 0.7)
         ink = (flat.astype(np.float32) * 0.32)                # a deep shade of the place's own colour, not black
         out = flat.astype(np.float32) * (1 - line) + ink * line
         rng = np.random.RandomState(3)                       # a faint paper / pencil grain
         grain = cv2.GaussianBlur(rng.normal(0, 1, (H // 2, W // 2)).astype(np.float32), (0, 0), 0.8)
-        out += cv2.resize(grain, (W, H))[..., None] * 3.0
+        out += cv2.resize(grain, (W, H))[..., None] * (1.2 if day and CRISP_DAY else 2.5)
         return Image.fromarray(cv2.cvtColor(out.clip(0, 255).astype(np.uint8), cv2.COLOR_BGR2RGB))
     except Exception:
         return img
