@@ -629,3 +629,9 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   cover - PLATFORM_THUMBS_TG=0 off). 2 extra pictures a video, only while > 25 % of the picture budget is left.
   CLI: generate_thumbnails.py (horror) / generate_cartoon_thumbnails.py (cartoon) <story.json>. PLATFORM_THUMBS=0
   off, PLATFORM_THUMBS_PICS=0 = reports only. tests/test_platform_thumbs.py.
+- Channel logo (owner, 15 Dec 2026 08:05-08:09: "duto logo ... video er right corner e channel logo hisabe bose choto
+  kore"; "logo aro choto hobe"): `channel_logo.py` (same in both repos) + each repo's own `assets/channel_logo.png`
+  (the owner's picture cut round: horror 'Daily Horror Story', cartoon 'লিটল লুমি স্টোরিজ'). Small (7 % of the height,
+  ~50 px at 720p), 90 % opaque, top-right corner of: the main 16:9 film, the Facebook 9:16 film (on the picture's own
+  corner) and the horror trailer / Reel clips (cartoon: portrait_source = Facebook film + Reels); the 'Like - Share'
+  pill moves left of it. CHANNEL_LOGO=0 off, CHANNEL_LOGO_SIZE (share of the height), CHANNEL_LOGO_ALPHA.

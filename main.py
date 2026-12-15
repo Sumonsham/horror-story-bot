@@ -8955,10 +8955,15 @@ def build_video(scene_parts, lang, out):
             METERS[:] = []
             log("  fear meter skipped:", str(e)[:120])
         m_in, m_fc, m_lab = _meter_args(METERS, 5, "h", 24, 20)
-        pic = ["-i", "badge.png", "-i", "hp.png", "-i", "hook.png"] + m_in + ["-filter_complex",
-               f"[0:v]{vf}[b];[b][2:v]overlay=W-w-24:22:enable='{extras.badge_filter(total)}'[c];"
+        import channel_logo as CL                    # (owner, 15 Dec 2026) the channel's round logo, top right
+        lg_ = CL.make(WORK, H)
+        bx_ = (CL.size_for(H) + CL.margin(H) + 12) if lg_ else 0
+        lg_in, lg_fc, lg_lab = ((["-i", os.path.basename(lg_)], CL.overlay(m_lab, 5 + len(METERS), H), "lg")
+                                if lg_ else ([], "", m_lab))
+        pic = ["-i", "badge.png", "-i", "hp.png", "-i", "hook.png"] + m_in + lg_in + ["-filter_complex",
+               f"[0:v]{vf}[b];[b][2:v]overlay=W-w-24-{bx_}:22:enable='{extras.badge_filter(total)}'[c];"
                f"[c][3:v]overlay=(W-w)/2:H-h-110:enable='between(t,0.5,7)'[d];"
-               f"[d][4:v]overlay=0:0:enable='between(t,0,4.5)'[h]" + m_fc, "-map", f"[{m_lab}]"]
+               f"[d][4:v]overlay=0:0:enable='between(t,0,4.5)'[h]" + m_fc + lg_fc, "-map", f"[{lg_lab}]"]
     except Exception as e:
         log("  badge skipped:", str(e)[:120])
         pic = ["-vf", vf, "-map", "0:v"]
@@ -9126,6 +9131,12 @@ def make_portrait(segs, lang, total):
           f"[bg][fg]overlay=0:{FY}[m];[m][2:v]overlay=0:0[t];"
           f"[t]ass=subs_v.ass:fontsdir={os.path.dirname(FONT)}:shaping=complex[s]")
     m_in, m_fc, m_lab = _meter_args(METERS, 3, "s", 20, FY + 14)       # v70: the heartbeat line on the picture
+    import channel_logo as CL                        # (owner, 15 Dec 2026) the channel's round logo, top right
+    lg_ = CL.make(WORK, int(VH * 0.62), "channel_logo_v.png")
+    if lg_:
+        m_in = m_in + ["-i", os.path.basename(lg_)]
+        m_fc += CL.overlay(m_lab, 3 + len(METERS), int(VH * 0.62), top=FY)   # (the picture's own corner)
+        m_lab = "lg"
     fc += m_fc + f";[{m_lab}]format=yuv420p[v]"
     out_v = os.path.join(WORK, "facebook_9x16.mp4")
     r = subprocess.run(["ffmpeg", "-y", "-i", "joined.mp4", "-i", "full.wav", "-i", "top_v.png"] + m_in + ["-filter_complex", fc,
@@ -18455,11 +18466,13 @@ def _video_clip(video, st, dur, out, text=""):
             d.text(((VW - tw) / 2, y), r, font=f, fill=(255, 230, 0, 255), stroke_width=4, stroke_fill=(0, 0, 0, 255))
             y += int(sz * 1.3)
     img.save(cap)
+    import channel_logo as CL                        # (owner, 15 Dec 2026) the channel's round logo, top right
+    lg_ = CL.make(WORK, int(VH * 0.62), "channel_logo_v.png")
     fc = (f"[0:v]split[a][b];[a]scale=-2:{VH},crop={VW}:{VH},boxblur=22:2,eq=brightness=-0.3[bg];"
-          f"[b]scale={fw}:{fh},crop={VW}:{fh}[fg];[bg][fg]overlay=0:{(VH - fh) // 2}[m];[m][2:v]overlay=0:0,"
-          "format=yuv420p[v]")
+          f"[b]scale={fw}:{fh},crop={VW}:{fh}[fg];[bg][fg]overlay=0:{(VH - fh) // 2}[m];[m][2:v]overlay=0:0"
+          + ("[m2]" + CL.overlay("m2", 3, int(VH * 0.62), "m3", top=(VH - fh) // 2) + ";[m3]format=yuv420p[v]" if lg_ else ",format=yuv420p[v]"))
     run(["ffmpeg", "-y", "-ss", f"{st:.2f}", "-t", f"{dur:.2f}", "-i", src_v, "-ss", f"{st:.2f}", "-t", f"{dur:.2f}",
-         "-i", src_a, "-i", cap, "-filter_complex", fc, "-map", "[v]", "-map", "1:a", "-af", "afade=t=in:d=0.08",
+         "-i", src_a, "-i", cap] + (["-i", lg_] if lg_ else []) + ["-filter_complex", fc, "-map", "[v]", "-map", "1:a", "-af", "afade=t=in:d=0.08",
          "-r", str(FPS), "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-c:a", "aac", "-b:a", "160k",
          "-ar", "44100", "-ac", "2", "-t", f"{dur:.2f}", out])
     return out
