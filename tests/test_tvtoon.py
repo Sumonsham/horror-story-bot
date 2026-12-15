@@ -1110,3 +1110,26 @@ def test_sleeper_and_vahana_follow_15dec():
     assert S2.perf["vahana_nandi"].x_at(5.0) < S2.perf["shiva"].x_at(5.0) - 300
     assert CH.SPECS["vahana_nandi"]["animal"].get("plain")
     S2.render_frame(1.0)
+
+
+def test_tara_tongue_16dec():
+    """(16 Dec 2026) Ma Tara / Ma Kali: the tongue out when silent, the normal mouth while she speaks"""
+    import os
+    os.environ["MOCK"] = "1"
+    import cairo
+    import numpy as np
+    from tvtoon import kids, sheets as SH, characters as CH, puppet as PP  # noqa: F401
+    assert CH.SPECS["tara"]["face"].get("tongue_out") and CH.SPECS["kali"]["face"].get("tongue_out")
+
+    def reds(talk, mouth):
+        pp = PP.Puppet(CH.get("tara"))
+        st = SH.still_state("tara", pp, mouth=mouth)
+        st["face"]["talking"] = talk
+        surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, 600, 1400)
+        ctx = cairo.Context(surf)
+        ctx.set_source_rgb(1, 1, 1)
+        ctx.paint()
+        pp.draw(ctx, st, 300, 1380, 1.0, False)
+        a = np.ndarray((1400, 600, 4), np.uint8, surf.get_data())[..., :3].astype(int)   # BGRA
+        return int(((a[..., 2] > 180) & (a[..., 1] < 90) & (a[..., 0] > 50) & (a[..., 0] < 110)).sum())
+    assert reds(False, None) > reds(True, "X") + 200

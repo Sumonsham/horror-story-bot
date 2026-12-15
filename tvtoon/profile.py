@@ -810,6 +810,19 @@ def _face_side(ctx, pp, face, col, Dp, hh, ox, mouth, outline):
             ctx.fill()
         ctx.restore()
         G.line(ctx, [up, cor, lo], lw * 1.0, LINE)
+    elif f.get("tongue_out") and not face.get("talking") and os.environ.get("TVTOON_TONGUE") != "0":   # (16 Dec 2026) Ma Tara / Ma Kali in profile
+        G.line(ctx, [(up[0] - 0.005 * Dp, (up[1] + lo[1]) / 2), cor], lw * 1.1, LINE)
+        tx, ty = up[0], (up[1] + lo[1]) / 2
+        ctx.new_path()
+        ctx.move_to(tx - 0.02 * Dp, ty - lw)
+        ctx.curve_to(tx + 0.07 * Dp, ty + hh * 0.05, tx + 0.05 * Dp, ty + hh * 0.27, tx - 0.01 * Dp, ty + hh * 0.28)
+        ctx.curve_to(tx - 0.06 * Dp, ty + hh * 0.2, tx - 0.06 * Dp, ty + hh * 0.06, tx - 0.06 * Dp, ty + lw)
+        ctx.close_path()
+        ctx.set_source_rgb(*G.rgb("#d8394a"))
+        ctx.fill_preserve()
+        ctx.set_source_rgb(*G.shade(G.rgb("#d8394a"), 0.55))
+        ctx.set_line_width(lw * 0.9)
+        ctx.stroke()
     else:
         G.line(ctx, [(up[0] - 0.005 * Dp, (up[1] + lo[1]) / 2), cor], lw * (1.4 if mouth["vis"] == "MBP" else 1.1), LINE)
         if face.get("smile", 0.0) > 0.35:

@@ -392,6 +392,7 @@ class Perf:
         emo = self.emotion(t)
         speaking = sp is not None
         fc = FACE.expression(emo, speaking=speaking)
+        fc["talking"] = speaking                     # (16 Dec 2026) Ma Tara's tongue goes in only while she speaks
         # ---- speech: visemes from the real audio + talk beats on the loud syllables
         if sp:
             t0 = sp[0]

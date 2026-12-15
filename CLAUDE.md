@@ -847,3 +847,7 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   prep.deity_of picks them by name ('বামা' alone only with Tarapith / Atla / sadhak words; a boy -> bama_balak); a bare
   body with muscle < 0.15 gets no six-pack. Switch SADHAK_SERIES=0 (repo variable) = the kahani programme at 7 PM.
   Real photographs are never put in the video (our own drawn characters from the descriptions).
+  Ma Tara's tongue (owner, 16 Dec 2026 00:41: "Maa tara jiv bar kore thake ... kotha bolar por abar jiv bar kore
+  thakbe"; Wikipedia 'Tara (Mahavidya)': a lolling tongue, shared with Kali): spec face `tongue_out` (tara + kali) -
+  puppet `_tongue_out` / profile draw the tongue out whenever she is silent; while she speaks (animator face
+  `talking`) the normal talking mouth; never blood. TVTOON_TONGUE=0 off.

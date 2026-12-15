@@ -687,6 +687,42 @@ def _lips(ctx, P, spec, mx, my, mw, oh, rnd, cl, cr, top, bot, lip):
 
 
 def draw_mouth(ctx, P, spec, face, mx, my, turn):
+    _draw_mouth(ctx, P, spec, face, mx, my, turn)
+    if spec["face"].get("tongue_out") and os.environ.get("TVTOON_TONGUE") != "0" and \
+            not face.get("talking") and face.get("mouth", "X") in ("X", "MBP", None):
+        _tongue_out(ctx, P, spec, mx, my, turn)
+
+
+def _tongue_out(ctx, P, spec, mx, my, turn):
+    """(owner, 16 Dec 2026: "Maa tara jiv bar kore thake ... kotha bolar por abar jiv bar kore thakbe") the lolling
+    tongue of Ma Tara / Ma Kali (Wikipedia 'Tara (Mahavidya)': lolling tongue, shared with Kali) - out whenever she is
+    silent; while she speaks the mouth moves as usual (no blood, ever)"""
+    hh, lw = P["head_h"], P["lw"]
+    mw = hh * 0.24 * spec["face"].get("mouth_w", 1.0) * (1 - 0.15 * abs(turn))
+    tw, tl = mw * 0.30, hh * 0.27
+    ctx.new_path()                                     # the open lips round the tongue
+    G.ellipse(ctx, mx, my + lw * 0.6, mw * 0.42, mw * 0.16)
+    ctx.set_source_rgb(0.30, 0.06, 0.09)
+    ctx.fill()
+    col = G.rgb("#d8394a")
+    ctx.new_path()
+    ctx.move_to(mx - tw, my)
+    ctx.curve_to(mx - tw * 1.15, my + tl * 0.55, mx - tw * 0.8, my + tl, mx, my + tl)
+    ctx.curve_to(mx + tw * 0.8, my + tl, mx + tw * 1.15, my + tl * 0.55, mx + tw, my)
+    ctx.close_path()
+    ctx.set_source_rgb(*col)
+    ctx.fill_preserve()
+    ctx.set_source_rgb(*G.shade(col, 0.55))
+    ctx.set_line_width(lw * 0.9)
+    ctx.stroke()
+    G.line(ctx, [(mx, my + tl * 0.12), (mx, my + tl * 0.62)], lw * 0.7, G.shade(col, 0.7))   # its groove
+    ctx.new_path()
+    G.ellipse(ctx, mx - tw * 0.38, my + tl * 0.42, tw * 0.18, tl * 0.14)                  # a soft light on it
+    ctx.set_source_rgba(1, 1, 1, 0.22)
+    ctx.fill()
+
+
+def _draw_mouth(ctx, P, spec, face, mx, my, turn):
     hh, lw = P["head_h"], P["lw"]
     vis = face.get("mouth", "X")
     wf, oh, rnd, tt, tb, tongue = VISEMES.get(vis, VISEMES["X"])

@@ -281,6 +281,8 @@ _mk("tara", "kali", "মা তারা", colours={"skin": "#2f5fa8", "saree": 
                                      "crown": "#e0b030"}, hair="open_long",
     acc=DIV + ["mukut", "earrings", "bangles", "third_eye"], extra={"carry": "khadga", "carry_mode": "hand"})
 CH.SPECS["tara"].update({"arms": 4, "arm_objects": ["lotus", "khadga"]})
+for _g in ("tara", "kali"):                      # the lolling tongue (Wikipedia: Tara (Mahavidya), Kali)
+    CH.SPECS[_g]["face"]["tongue_out"] = True
 GODS = ("hanuman", "rama", "sita", "lakshmana", "krishna", "radha", "balarama", "shiva", "parvati", "ganesha", "kartik",
         "durga", "lakshmi", "saraswati", "narada", "vishnu", "kali", "indra", "ravana", "bhima", "arjuna", "karna",
         "bamakhepa", "kailashpati", "tara")
