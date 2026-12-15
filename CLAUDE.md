@@ -811,5 +811,9 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   out (smoke), SLEEP on a cot under a blanket (the scene lays the body down, eyes shut; "ঘুম ভাঙল" = he sits up), a chest
   opened (lid on its hinge, gold glows when the story speaks of gold), a drum at the waist, a hanging bell pulled, a
   broom swept (dust), cooking at a clay oven (pot steaming), a fire of sticks (flames, sparks, glow), notes counted, an
-  umbrella OPEN over the head. Honest limits: the objects are drawn by code (simple shapes, pencil-finished); a held book
-  follows one hand; no sounds of their own yet.
+  umbrella OPEN over the head. Completed 21:05 ("kichu baki rakhben na"): each thing
+  has its OWN SOUND in the foley track (`things.foley_events` -> scene.foley: door creak + slam, three knocks, the match
+  strike + flare, the blow, a chest's creak + coins, dhol strokes, a ringing bell, broom scratches, fire crackle, pot
+  bubbling, paper rustle, pen scratch, plate clinks, a sleeper's breath, the sip of tea); the open book / letter is held in
+  BOTH hands (drawn between them); a person using a thing turns to it in the front / three-quarter view (never stuck in
+  profile with no hands to hold it). Limit: the objects are drawn by code (simple shapes, pencil-finished).

@@ -2005,6 +2005,11 @@ class Scene:
         door = getattr(self.world, "door_t", None) if self.world is not None else None
         if door is not None and door < 1e8:
             ev.append((door, "door", 1.0))
+        try:                                                   # (15 Dec 2026) the things' own sounds (things.py)
+            from tvtoon import things as _TH
+            ev += _TH.foley_events(self)
+        except Exception:
+            pass
         dur = float(getattr(self, "duration", 0) or 0)
         return sorted(e for e in ev if e[0] >= 0 and (dur <= 0 or e[0] < dur))
 
@@ -2033,6 +2038,48 @@ class Scene:
                 snd = burst(260, 0.08, 40, 0.1 * g)
             elif kind == "clap":
                 snd = burst(60, 0.01, 2, 0.22 * g)
+            elif kind == "knock":                              # knuckles on wood
+                snd = burst(70, 0.02, 22, 0.45 * g)
+            elif kind == "match":                              # a match struck: a scrape and a flare
+                snd = burst(180, 0.06, 1, 0.18 * g)
+            elif kind == "whoosh":
+                snd = burst(380, 0.15, 60, 0.12 * g)
+            elif kind == "blow":
+                snd = burst(420, 0.2, 8, 0.12 * g)
+            elif kind in ("bell", "clink", "clink_soft"):      # a ringing metal tone, harmonics, a long decay
+                f0, dec, amp = {"bell": (880.0, 1.4, 0.22), "clink": (2400.0, 0.25, 0.12), "clink_soft": (1700.0, 0.15, 0.07)}[kind]
+                m = int(sr * dec * 2.5)
+                tt = np.arange(m) / sr
+                snd = (amp * g * (np.sin(2 * np.pi * f0 * tt) + 0.5 * np.sin(2 * np.pi * f0 * 2.76 * tt) +
+                                  0.25 * np.sin(2 * np.pi * f0 * 5.4 * tt)) * np.exp(-tt / dec)).astype(np.float32)
+            elif kind in ("drum", "drum_hi"):                  # a dhol stroke: a pitched thump
+                f0 = 95.0 if kind == "drum" else 170.0
+                m = int(sr * 0.35)
+                tt = np.arange(m) / sr
+                snd = (0.4 * g * np.sin(2 * np.pi * f0 * tt * (1 - 0.3 * tt)) * np.exp(-tt / 0.09)).astype(np.float32)
+                snd[:int(sr * 0.012)] += burst(12, 0.004, 2, 0.12 * g)[:int(sr * 0.012)]
+            elif kind == "sweep":                              # the broom's scratch
+                snd = burst(300, 0.12, 1, 0.07 * g)
+            elif kind == "crackle":
+                snd = burst(25, 0.006, 1, 0.12 * g)
+            elif kind == "bubble":
+                m = int(sr * 0.08)
+                tt = np.arange(m) / sr
+                snd = (0.05 * g * np.sin(2 * np.pi * (300 + 900 * tt / 0.08) * tt) * np.exp(-tt / 0.03)).astype(np.float32)
+            elif kind == "rustle":                             # paper
+                snd = burst(240, 0.08, 1, 0.06 * g)
+            elif kind == "scratch":                            # a pen on paper
+                snd = burst(160, 0.05, 1, 0.03 * g)
+            elif kind == "creak_short":
+                m = int(sr * 0.7)
+                tt = np.arange(m) / sr
+                f = 240 + 90 * tt
+                ph = 2 * np.pi * np.cumsum(f) / sr
+                snd = (0.08 * g * (2 * ((ph / (2 * np.pi)) % 1.0) - 1) * np.exp(-tt * 2.5)).astype(np.float32)
+            elif kind == "sip":
+                snd = burst(260, 0.1, 4, 0.06 * g)
+            elif kind == "breath":                             # a sleeper's slow breath
+                snd = burst(1400, 0.6, 80, 0.035 * g)
             elif kind == "door":                               # a slow wooden creak
                 m = int(sr * 1.6)
                 tt = np.arange(m) / sr

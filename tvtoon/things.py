@@ -185,6 +185,11 @@ def apply(pf, st, t, scene, x):
         w = _ramp(v, 0.0, 0.5) * (1.0 - _ramp(v, u["sec"], u["sec"] + 0.6))
         if w <= 0:
             continue
+        if st.get("side"):                                    # (a thing is used in the front / 3/4 view: hands on it)
+            st["side"] = False
+            st.pop("walk", None)
+        tgt_turn = (-s if k in ("door_open", "door_close", "knock") else s) * 0.35
+        st["turn"] = st.get("turn", 0.0) * (1 - w) + tgt_turn * w
         if k == "phone":                                       # the phone at the ear
             _ik(st, sd, x + s * 0.07 * H, gy - 0.88 * H, w)
             rot["head"] = rot.get("head", 0.0) + s * D(6) * w
@@ -628,6 +633,92 @@ def draw_world(ctx, scene, t, lw_k=0.004, layer="back"):
                          alpha=0.4, stroke=False)
 
 
+def foley_events(scene):
+    """the things' own sounds, on the frames where they happen: [(t, kind, gain)]"""
+    ev = []
+    if not on():
+        return ev
+    for u in getattr(scene, "uses", []) or []:
+        t0, k, sec = u["t"], u["use"], u["sec"]
+        if k == "door_open" or k == "door_close":
+            ev.append((t0 + 0.7, "door", 1.0))
+            if k == "door_close":
+                ev.append((t0 + 1.8, "thud", 0.7))
+        elif k == "knock":
+            for i in range(3):
+                ev.append((t0 + 0.15 + i * 0.6 / 1.0 * 0.5, "knock", 1.0))
+        elif k == "light":
+            ev.append((t0 + 1.0, "match", 1.0))
+            ev.append((t0 + 1.25, "whoosh", 0.6))
+        elif k == "blow_out":
+            ev.append((t0 + 0.7, "blow", 0.9))
+        elif k == "box":
+            ev.append((t0 + 1.0, "creak_short", 0.9))
+            if u.get("gold"):
+                for i in range(4):
+                    ev.append((t0 + 1.6 + 0.12 * i, "clink", 0.6))
+        elif k == "drum":
+            tt = t0 + 0.3
+            i = 0
+            while tt < t0 + sec:
+                ev.append((tt, "drum_hi" if i % 2 else "drum", 1.0))
+                tt += 0.19
+                i += 1
+        elif k == "bell":
+            tt = t0 + 0.5
+            while tt < t0 + sec - 0.5:
+                ev.append((tt, "bell", 1.0))
+                tt += 0.72
+        elif k == "sweep":
+            tt = t0 + 0.4
+            while tt < t0 + sec:
+                ev.append((tt, "sweep", 0.8))
+                tt += 0.625
+        elif k == "fire":
+            import random as _r
+            rr = _r.Random(int(t0 * 100))
+            tt = t0
+            while tt < t0 + sec + 6:
+                ev.append((tt, "crackle", 0.5 + 0.5 * rr.random()))
+                tt += 0.12 + 0.4 * rr.random()
+        elif k == "cook":
+            tt = t0
+            while tt < t0 + sec:
+                ev.append((tt, "bubble", 0.5))
+                tt += 0.33
+        elif k == "money":
+            tt = t0 + 0.4
+            while tt < t0 + sec:
+                ev.append((tt, "rustle", 0.6))
+                tt += 0.4
+        elif k == "read":
+            ev.append((t0 + 0.4, "rustle", 0.8))
+            tt = t0 + 2.6
+            while tt < t0 + sec:
+                ev.append((tt, "rustle", 0.6))
+                tt += 3.0
+        elif k == "write":
+            tt = t0 + 0.6
+            while tt < t0 + sec:
+                ev.append((tt, "scratch", 0.5))
+                tt += 0.3
+        elif k == "eat":
+            tt = t0 + 1.3
+            while tt < t0 + sec:
+                ev.append((tt, "clink_soft", 0.5))
+                tt += 2.2
+        elif k == "sleep":
+            tt = t0 + 2.0
+            end = min(u.get("until", t0 + 20), t0 + 30)
+            while tt < end:
+                ev.append((tt, "breath", 0.35))
+                tt += 3.8
+    for d in getattr(scene, "drinks", []) or []:                # (furniture.py) the sip of tea
+        ev.append((d["t"] + 1.45, "sip", 0.7))
+        ev.append((d["t"] + 3.3, "clink_soft", 0.6))
+    return ev
+
+
 def draw_held(ctx, scene, cid, Wd, m_cam, t):
     """what this person holds for a use (phone, book, pen, notes, open umbrella)"""
     if not on() or not isinstance(Wd, dict):
@@ -648,8 +739,19 @@ def draw_held(ctx, scene, cid, Wd, m_cam, t):
         ctx.set_matrix(m.multiply(m_cam))
         ctx.translate(0, pp.P.get("hand", pp.P["head_h"] * 0.4) * 0.55)
         H = pp.P["H"]
-        if u["use"] in ("read", "write"):                      # (the book / diary sits upright between the hands)
-            ctx.rotate(-ctx.get_matrix().xy * 0)
+        if u["use"] == "read":                                 # the open book / letter held upright in BOTH hands
+            ma = Wd.get("hand_a")
+            mb = Wd.get("hand_b")
+            if ma is not None and mb is not None:
+                ctx.set_matrix(m_cam)
+                pa = ma.transform_point(0, pp.P.get("hand", 20) * 0.5)
+                pb = mb.transform_point(0, pp.P.get("hand", 20) * 0.5)
+                cx_, cy_ = (pa[0] + pb[0]) / 2, (pa[1] + pb[1]) / 2
+                Hw = pp.P["H"] * scene.cscale(cid)
+                ctx.translate(cx_, cy_ - 0.05 * Hw)
+                in_hand(ctx, "read", Hw, t, v, Hw * 0.003)
+                ctx.restore()
+                continue
         in_hand(ctx, u["use"], H, t, v, pp.P["lw"] * 0.8, u.get("gold"))
         if u["use"] == "write":                                # the diary on the other palm
             m2 = Wd.get("hand_" + ("a" if sd == "b" else "b"))
