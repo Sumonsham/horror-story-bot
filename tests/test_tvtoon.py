@@ -926,3 +926,24 @@ def test_setpieces_15dec():
     sp = {"location": "ghar", "cast": [], "beats": []}
     assert SP.plan(sp, "চায়ের দোকান", "", {}) is None          # never inside a room
     assert "do NOT paint" in SP.paint_clause("", "চায়ের দোকান")
+
+
+def test_dress_v6_15dec():
+    """owner, 15 Dec 2026 19:48: better dress - kurta band collar + placket + slits, rolled cuffs, a saree whose
+    pallu covers the chest (dots, borders, pleats, no bare midriff), gamchha over the shoulder, Nehru vest, patches"""
+    import copy
+    from tvtoon import characters as CH, puppet as PU, scene as SC
+    assert PU.DRESS_V6 and not PU._midriff({"costume": {"type": "saree"}})
+    assert PU._midriff({"costume": {"type": "saree", "midriff": True}})
+    keep = copy.deepcopy(CH.SPECS["haripada"])
+    try:
+        CH.SPECS["haripada"].update({"costume": {"type": "kurta_dhoti", "sleeve": "half"},
+                                     "accessories": ["gamchha_shoulder", "patched", "nehru_vest"]})
+        CH.SPECS["haripada"]["colours"] = dict(keep["colours"], kurta="#efe4cc", dhoti="#f4f4f0")
+        for shot in ("full", "medium"):
+            sp = {"location": "village_courtyard", "world": {"hours": [[0, 10]]}, "fps": 12, "size": [320, 180],
+                  "cast": [{"id": "haripada", "x": 1500}, {"id": "parul", "x": 1760}],
+                  "beats": [{"pause": 2, "shot": shot, "who": "haripada"}]}
+            SC.Scene(sp).render_frame(0.5)
+    finally:
+        CH.SPECS["haripada"] = keep

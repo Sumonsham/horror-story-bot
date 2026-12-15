@@ -503,8 +503,11 @@ class AssetBuilder:
         if has("hunch", "stoop", "bent back", "কুঁজো", "कुबड़"):
             s["body"]["stoop"] = max(0.12, s["body"].get("stoop", 0) or 0)
         real = os.environ.get("TVTOON_REAL_FACE", "1") != "0"
+        v6 = os.environ.get("TVTOON_DRESS_V6", "1") != "0"
         g_where = ("gamchha_head" if has("on his head", "round his head", "head band", "headband", "মাথায়", "सिर पर")
-                   else "gamchha_waist" if has("waist", "কোমরে", "कमर") else "gamchha_neck")
+                   else "gamchha_waist" if has("waist", "কোমরে", "कमर")
+                   else "gamchha_neck" if (has("round his neck", "around his neck", "গলায়", "गले में") or not v6)
+                   else "gamchha_shoulder")                       # (V6) the reference look: over one shoulder
         if has("towel", "gamchha", "gamcha", "গামছা", "गमछा") and "shawl" not in acc and not real:
             acc.append("shawl")
             cols["shawl"] = "#d8c8a0" if not has("red towel", "red gamchha") else COLOURS["red"]
@@ -528,13 +531,22 @@ class AssetBuilder:
             if has("fisherman", "boatman", "labourer", "laborer", "জেলে", "মাঝি", "মজুর", "मछुआरा", "मजदूर"):
                 s["costume"]["lower"] = "lungi"
                 cols["dhoti"] = "#3d6a8a"
-            if not any(a in acc for a in ("gamchha_head", "gamchha_waist", "gamchha_neck", "turban")):
-                k_ = sum(map(ord, look)) % 3
-                g_ = ("gamchha_head", "gamchha_waist", "gamchha_neck")[k_]
+            if not any(a in acc for a in ("gamchha_head", "gamchha_waist", "gamchha_neck", "gamchha_shoulder", "turban")):
+                opts = ("gamchha_head", "gamchha_waist", "gamchha_neck") + (("gamchha_shoulder",) if v6 else ())
+                k_ = sum(map(ord, look)) % len(opts)
+                g_ = opts[k_]
                 add(g_)
-                cols.setdefault(g_, ("#b8312f", "#2e9a6a", "#c0392b")[k_])
+                cols.setdefault(g_, ("#b8312f", "#2e9a6a", "#c0392b", "#c8342c")[k_])
             cols["kurta"] = cols.get("kurta") if has("vest", "ganji", "গেঞ্জি") else \
                 ("#4d5a2c", "#2b3f73", "#efe9dc", "#5a3a2a")[sum(map(ord, look)) % 4]
+        # (owner, 15 Dec 2026: DRESS V6) a sleeveless jacket over the kurta; patched clothes for a poor man
+        if v6 and s.get("costume", {}).get("type") == "kurta_dhoti" and has(
+                "nehru jacket", "waistcoat", "jacket", "bundi", "koti", "কোটি", "জ্যাকেট", "बंडी", "जैकेट") \
+                and "nehru_vest" not in acc and s["costume"].get("sleeve") != "none":
+            add("nehru_vest")
+        if v6 and has("patched", "patches", "worn-out", "worn out", "shabby", "তালি", "তালিমারা", "পুরোনো জামা",
+                      "पैबंद", "फटे-पुराने") and "patched" not in acc:
+            add("patched")
         if has("fair", "ফর্সা", "गोरा", "गोरी") and not has(*DEMON):
             cols["skin"] = "#e0aa82"
         if has("wheat", "wheatish"):

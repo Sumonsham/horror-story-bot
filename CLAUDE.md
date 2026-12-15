@@ -741,3 +741,12 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   hook / pacing / humour / animation (the 12 beats are fixed). No trend readable -> `FALLBACK` premises in the same
   style. Honest limit: a disguise is written as the same character's new look, but the tvtoon cast keeps one costume
   per character. tests/test_kahani.py.
+- Dress V6 (owner, 15 Dec 2026 19:48, after the Hindi-kahani reference video; the Cloudflare cut-out rig test was
+  dropped by the owner - "Baad din" - and its test workflows removed): `tvtoon/puppet.py` DRESS_V6
+  (TVTOON_DRESS_V6=0 = before): a kurta with a round band collar, a buttoned placket and side slits; rolled sleeve
+  cuffs (a saree blouse's cuff in the border colour); a saree whose WIDE pallu covers the chest, the saree itself
+  wrapping the waist (no bare midriff unless the design says `costume.midriff`), a printed dot pattern, a border on
+  both pallu edges and fanned front pleats; new accessories `gamchha_shoulder` (a checked gamchha over one shoulder
+  with a fringe), `nehru_vest` (a sleeveless jacket over the kurta), `patched` (worn clothes). prep: a gamchha with no
+  place named goes over the shoulder; 'jacket / koti / bundi' + kurta = nehru_vest; 'patched / তালি' = patched;
+  village men may get the shoulder gamchha in the rotation.

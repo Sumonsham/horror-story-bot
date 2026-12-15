@@ -35,6 +35,12 @@ REAL_FACE = os.getenv("TVTOON_REAL_FACE", "1") != "0"
 # with tooth gaps, lower teeth on wide sounds, a shaded tongue with its groove; clothes with a soft cloth shading,
 # stitched seams and buttons that catch the light. TVTOON_FACE_V5=0 = before.
 FACE_V5 = os.getenv("TVTOON_FACE_V5", "1") != "0"
+# (owner, 15 Dec 2026 19:48, the Hindi-kahani reference video: "character er dress er unnoti korun") DRESS V6: a kurta
+# with a round band collar, a buttoned placket and side slits; rolled sleeve cuffs; a saree whose pallu covers the
+# chest (no bare midriff), with a printed dot pattern, a border on both pallu edges and fanned front pleats, a bordered
+# blouse sleeve; new accessories: a gamchha over one shoulder, a sleeveless Nehru vest, patches on worn clothes.
+# TVTOON_DRESS_V6=0 = the dress before.
+DRESS_V6 = os.getenv("TVTOON_DRESS_V6", "1") != "0"
 
 
 def _lift(col, k):
@@ -1444,6 +1450,198 @@ def torso_pts(P, spec, C, hem):
     return right + [(0, -T * 1.0)] + left
 
 
+def _midriff(spec):
+    """a bare midriff under a saree only when the character's own design asks for it (V6)"""
+    return (not DRESS_V6) or bool((spec.get("costume") or {}).get("midriff"))
+
+
+def _cuff(ctx, half, y, r, col, C, cos, lw):
+    """a rolled / turned-back sleeve cuff: a band a little lighter than the sleeve with its two edges"""
+    band = r * 0.55
+    border = C.col.get("border") if cos.get("type") == "saree" else None
+    ctx.save()
+    ctx.new_path()
+    ctx.rectangle(-half * 1.12, y - band, half * 2.24, band)
+    fill(ctx, border if border is not None else G.shade(col, 1.07), keep=False)
+    ctx.restore()
+    G.line(ctx, [(-half * 1.12, y - band), (0, y - band + r * 0.1), (half * 1.12, y - band)], lw * 0.7, G.shade(col, 0.55))
+    G.line(ctx, [(-half * 1.15, y), (0, y + r * 0.15), (half * 1.15, y)], lw * 0.9, LINE)
+
+
+def _kurta_v6(ctx, P, C, main, nw, hem, lw):
+    """a kurta: a round band collar, a placket with three buttons, side slits at the hem"""
+    T, H = P["torso"], P["H"]
+    up = [(-nw * 1.62, -T * 1.045), (0, -T * 0.985), (nw * 1.62, -T * 1.045)]
+    lo = [(nw * 1.72, -T * 0.975), (0, -T * 0.905), (-nw * 1.72, -T * 0.975)]
+    ctx.new_path()
+    G.smooth(ctx, up + lo, tension=0.35)
+    fill(ctx, G.shade(main, 1.05))
+    stroke(ctx, LINE, lw * 0.8)
+    pw = nw * 0.42                                          # the placket
+    ctx.new_path()
+    ctx.rectangle(-pw, -T * 0.905, pw * 2, T * 0.40)
+    fill(ctx, G.shade(main, 1.03))
+    stroke(ctx, G.shade(main, 0.58), lw * 0.6)
+    G.line(ctx, [(0, -T * 0.99), (0, -T * 0.905)], lw * 0.7, LINE)
+    for k in range(3):
+        by = -T * (0.84 - 0.12 * k)
+        ctx.new_path()
+        G.ellipse(ctx, 0, by, lw * 0.95, lw * 0.95)
+        fill(ctx, G.shade(main, 0.62))
+        if FACE_V5:
+            _button_shine(ctx, 0, by, lw * 0.95)
+    for sgn in (-1, 1):                                     # the side slits
+        x = sgn * P["hip"] * 0.97
+        G.line(ctx, [(x, hem - H * 0.10), (x * 1.01, hem)], lw * 0.75, LINE)
+        G.line(ctx, [(x - sgn * lw * 1.2, hem - H * 0.10), (x - sgn * lw * 1.4, hem - H * 0.005)], lw * 0.4, G.shade(main, 0.7))
+
+
+def _dots(ctx, x0, y0, x1, y1, col, step, rad):
+    ctx.set_source_rgb(*col)
+    y, k = y0, 0
+    while y < y1:
+        x = x0 + (step * 0.5 if k % 2 else 0)
+        while x < x1:
+            ctx.new_path()
+            ctx.arc(x, y, rad, 0, 2 * math.pi)
+            ctx.fill()
+            x += step
+        y += step * 0.86
+        k += 1
+
+
+def _saree_skirt_v6(ctx, P, C, pts, main, lw, H):
+    """(clipped to the saree skirt) a printed dot pattern and the pleats fanning out from the waist"""
+    dotc = C.col.get("print") or tuple(min(1.0, c * 0.55 + 0.45) for c in C.col["border"])
+    _dots(ctx, -P["hip"] * 3, -P["pelvis_up"] * 1.4, P["hip"] * 3, pts[5][1] - H * 0.05, dotc, P["hip"] * 0.24, lw * 0.9)
+    hy = pts[5][1]
+    sw = C.st.get("cloth", 0) * P["hip"] * 0.1
+    cx = P["waist"] * 0.25                                  # the pleats sit a little to one side of the middle
+    for k in range(-2, 3):
+        x0 = cx + k * P["hip"] * 0.045
+        x1 = cx + k * P["hip"] * 0.14 + sw
+        G.line(ctx, [(x0, -P["pelvis_up"] * 0.4), (x0 + (x1 - x0) * 0.5, H * 0.12), (x1, hy - H * 0.05)],
+               lw * 0.6, G.shade(main, 0.62))
+    ctx.new_path()                                          # the pleats' own shadow on one side
+    ctx.move_to(cx - P["hip"] * 0.09, -P["pelvis_up"] * 0.4)
+    ctx.line_to(cx - P["hip"] * 0.30 + sw, hy - H * 0.05)
+    ctx.line_to(cx - P["hip"] * 0.15 + sw, hy - H * 0.05)
+    ctx.line_to(cx - P["hip"] * 0.03, -P["pelvis_up"] * 0.4)
+    ctx.close_path()
+    ctx.set_source_rgba(0, 0, 0, 0.10)
+    ctx.fill()
+
+
+def _pallu_v6(ctx, P, C, lw, torso=None):
+    """the pallu: a WIDE band from the right waist up across the chest and over the left shoulder, a border along
+    both edges, the dot print; it covers the chest and the midriff like a real draped saree"""
+    T, H = P["torso"], P["H"]
+    sh, wa = P["shoulder"], P["waist"]
+    col, bord = C.col["saree"], C.col["border"]
+    band = [(wa * 1.12, -T * 0.02), (wa * 1.05, P["pelvis_up"] * 0.35), (-wa * 0.15, -T * 0.10), (-sh * 0.70, -T * 0.62),
+            (-sh * 1.06, -T * 0.97), (-sh * 0.55, -T * 1.07), (-sh * 0.05, -T * 0.86), (sh * 0.62, -T * 0.42)]
+
+    def path(c):
+        G.smooth(c, band, tension=0.35)
+    if torso is not None:                                   # below the blouse the saree itself wraps the waist
+        ctx.save()
+        ctx.new_path()
+        torso(ctx)
+        ctx.clip()
+        ctx.new_path()
+        ctx.rectangle(-5000, -T * 0.25, 10000, 5000)
+        fill(ctx, col, keep=False)
+        dotc0 = C.col.get("print") or tuple(min(1.0, c * 0.55 + 0.45) for c in bord)
+        _dots(ctx, -sh * 1.4, -T * 0.25, sh * 1.4, P["pelvis_up"] * 0.6, dotc0, P["hip"] * 0.24, lw * 0.9)
+        G.line(ctx, [(-5000, -T * 0.25), (5000, -T * 0.25)], lw * 0.7, G.shade(col, 0.6))
+        ctx.restore()
+    ctx.new_path()
+    path(ctx)
+    fill(ctx, col)
+    ctx.save()
+    ctx.new_path()
+    path(ctx)
+    ctx.clip()
+    dotc = C.col.get("print") or tuple(min(1.0, c * 0.55 + 0.45) for c in bord)
+    _dots(ctx, -sh * 1.4, -T * 1.15, sh * 1.4, P["pelvis_up"] * 0.5, dotc, P["hip"] * 0.24, lw * 0.9)
+    bw = H * 0.016                                          # borders along both long edges
+    G.line(ctx, [(wa * 1.10, P["pelvis_up"] * 0.30), (-wa * 0.12, -T * 0.08), (-sh * 0.72, -T * 0.60), (-sh * 1.06, -T * 0.96)],
+           bw, bord)
+    G.line(ctx, [(wa * 1.14, -T * 0.04), (sh * 0.60, -T * 0.44), (-sh * 0.06, -T * 0.88), (-sh * 0.55, -T * 1.08)],
+           bw, bord)
+    G.line(ctx, [(sh * 0.3, -T * 0.40), (-sh * 0.45, -T * 0.80)], lw * 0.6, G.shade(col, 0.68))   # one soft fold
+    G.line(ctx, [(wa * 0.6, -T * 0.10), (-sh * 0.2, -T * 0.55)], lw * 0.5, G.shade(col, 0.72))
+    ctx.restore()
+    ctx.new_path()
+    path(ctx)
+    stroke(ctx, LINE, lw * 0.9)
+
+
+def _accessories_v6(ctx, P, C, spec, acc, main, hem, lw, typ):
+    T, H = P["torso"], P["H"]
+    sh = P["shoulder"]
+    if "nehru_vest" in acc:                                 # a sleeveless jacket over the kurta, open in front
+        vc = C.col.get("vest", G.rgb("#3a3330"))
+        nw_ = P["head_w"] * 0.24
+        vh = min(hem, P["pelvis_up"] * 0.35)
+        for s_ in (-1, 1):
+            pts = [(s_ * nw_ * 1.5, -T * 1.03), (s_ * sh * 0.78, -T * 0.99), (s_ * sh * 1.02, -T * 0.86),
+                   (s_ * P["chest"] * 0.92, -T * 0.62), (s_ * P["waist"] * 1.05, -T * 0.2), (s_ * P["hip"] * 0.98, vh),
+                   (s_ * nw_ * 0.18, vh + H * 0.005), (s_ * nw_ * 0.18, -T * 0.78), (s_ * nw_ * 1.0, -T * 0.96)]
+            ctx.new_path()
+            G.smooth(ctx, pts, tension=0.18)
+            fill(ctx, vc)
+            stroke(ctx, LINE, lw * 0.9)
+            G.line(ctx, [(s_ * sh * 0.62, -T * 0.97), (s_ * P["chest"] * 0.55, -T * 0.55), (s_ * P["waist"] * 0.6, -T * 0.05)],
+                   lw * 0.5, G.shade(vc, 1.35))                # a seam that catches the light
+            ctx.new_path()                                    # a small pocket
+            ctx.rectangle(s_ * P["chest"] * 0.30 - P["chest"] * 0.14, -T * 0.32, P["chest"] * 0.28, lw * 1.3)
+            fill(ctx, G.shade(vc, 1.3), keep=False)
+        for k in range(4):
+            ctx.new_path()
+            G.ellipse(ctx, -nw_ * 0.18, -T * (0.70 - 0.17 * k), lw * 0.9, lw * 0.9)
+            fill(ctx, G.rgb("#c9b48a"))
+    if "patched" in acc:                                    # worn clothes: two square patches with stitches
+        for (px, py, ang) in ((-sh * 0.45, -T * 0.42, 0.12), (sh * 0.35, -T * 0.15, -0.1)):
+            ctx.save()
+            ctx.translate(px, py)
+            ctx.rotate(ang)
+            q = P["chest"] * 0.13
+            ctx.new_path()
+            ctx.rectangle(-q, -q * 0.85, q * 2, q * 1.7)
+            fill(ctx, G.shade(main, 0.88))
+            stroke(ctx, G.shade(main, 0.5), lw * 0.6)
+            ctx.set_dash([lw * 1.2, lw * 1.0])
+            ctx.new_path()
+            ctx.rectangle(-q * 0.78, -q * 0.65, q * 1.56, q * 1.3)
+            ctx.set_source_rgb(*G.shade(main, 0.5))
+            ctx.set_line_width(lw * 0.45)
+            ctx.stroke()
+            ctx.set_dash([])
+            ctx.restore()
+    if "gamchha_shoulder" in acc:                           # a checked gamchha over one shoulder, hanging in front
+        gc = C.col.get("gamchha_shoulder", C.col.get("gamchha", G.rgb("#c8342c")))
+        x0 = sh * 0.46
+        gw = sh * 0.46
+        sw_ = C.st.get("cloth", 0.0) * gw * 0.3
+        lo = T * 0.02
+        pts = [(x0 - gw * 0.55, -T * 1.06), (x0 + gw * 0.75, -T * 1.02), (x0 + gw * 0.58 + sw_, lo),
+               (x0 - gw * 0.42 + sw_, lo)]
+        ctx.save()
+        ctx.new_path()
+        G.smooth(ctx, pts, tension=0.12)
+        fill(ctx, gc, keep=True)
+        ctx.clip()
+        _checks(ctx, x0 - gw, -T * 1.1, x0 + gw, lo + T * 0.05, gc, gw * 0.3, lw * 0.6)
+        ctx.restore()
+        ctx.new_path()
+        G.smooth(ctx, pts, tension=0.12)
+        stroke(ctx, LINE, lw * 0.8)
+        for k in range(7):                                  # the fringe
+            fx = x0 - gw * 0.45 + sw_ + gw * (0.05 + 0.14 * k)
+            G.line(ctx, [(fx, lo), (fx + sw_ * 0.3, lo + T * 0.05)], lw * 0.55, G.shade(gc, 0.6))
+
+
 def body_parts(spec, P):
     """the body group: lower garment, skirt, torso (with costume details), neck"""
     cos = spec["costume"]
@@ -1601,7 +1799,9 @@ def body_parts(spec, P):
                 fill(ctx, C.col["border"], keep=False)
                 G.line(ctx, [(-5000, hy - H * 0.045), (5000, hy - H * 0.045)], lw * 0.7, G.shade(C.col["border"], 0.6))
                 G.line(ctx, [(-5000, hy - H * 0.028), (5000, hy - H * 0.028)], lw * 0.5, G.rgb("#f2c14e"))
-                for k in (-1, 0, 1):
+                if DRESS_V6:
+                    _saree_skirt_v6(ctx, P, C, pts, main, lw, H)
+                for k in ((-1, 0, 1) if not DRESS_V6 else ()):
                     x0 = P["waist"] * 0.2 + k * P["hip"] * 0.18
                     G.line(ctx, [(x0, H * 0.06), (x0 + k * P["hip"] * 0.15 + C.st.get("cloth", 0) * P["hip"] * 0.1, hy - H * 0.05)],
                            lw * 0.6, G.shade(main, 0.65))
@@ -1623,7 +1823,8 @@ def body_parts(spec, P):
     if REAL_FACE and typ == "kurta_dhoti" and cos.get("sleeve") == "none":
         kurta_len = -P["pelvis_up"] * 0.4             # a sleeveless vest (ganji) ends at the hips, not the knees
     hem = {"shirt_trousers": P["pelvis_up"] * 0.55, "tshirt_shorts": P["pelvis_up"] * 0.5, "kurta_dhoti": P["pelvis_up"] + kurta_len,
-           "saree": (-P["torso"] * 0.24 if not spec["face"].get("wrinkles") else P["pelvis_up"] * 0.3), "frock": P["pelvis_up"] * 0.15}[typ]
+           "saree": (-P["torso"] * 0.24 if not spec["face"].get("wrinkles") and not DRESS_V6 else P["pelvis_up"] * 0.3),
+           "frock": P["pelvis_up"] * 0.15}[typ]
     top_col = {"shirt_trousers": "shirt", "tshirt_shorts": "tshirt", "kurta_dhoti": "kurta", "saree": "blouse",
                "frock": "frock"}[typ]
 
@@ -1638,14 +1839,14 @@ def body_parts(spec, P):
     def t_sil(ctx, C):
         ctx.new_path()
         G.smooth(ctx, t_pts(C), tension=0.45)
-        if typ == "saree" and not spec["face"].get("wrinkles"):   # a small bare midriff (young women only)
+        if typ == "saree" and not spec["face"].get("wrinkles") and _midriff(spec):   # a small bare midriff
             ctx.new_sub_path()
             G.smooth(ctx, [(-P["waist"] * 0.98, -T * 0.24), (P["waist"] * 0.98, -T * 0.24), (P["waist"] * 1.02, -T * 0.06),
                            (-P["waist"] * 1.02, -T * 0.06)], tension=0.2)
 
     def t_paint(ctx, C):
         main = C.col[top_col]
-        if typ == "saree" and not spec["face"].get("wrinkles"):
+        if typ == "saree" and not spec["face"].get("wrinkles") and _midriff(spec):
             ctx.new_path()
             G.smooth(ctx, [(-P["waist"] * 0.98, -T * 0.24), (P["waist"] * 0.98, -T * 0.24), (P["waist"] * 1.02, -T * 0.06),
                            (-P["waist"] * 1.02, -T * 0.06)], tension=0.2)
@@ -1670,8 +1871,12 @@ def body_parts(spec, P):
             ctx.translate(bt_ * P["chest"] * 0.26, 0)
             ctx.scale(1 - 0.18 * abs(bt_), 1)
         nw = P["head_w"] * (0.24 if _ref(spec) else 0.17)   # (ref: the collar sits round the wider neck)
+        band_collar = DRESS_V6 and typ == "kurta_dhoti" and cos.get("sleeve") != "none"
+        if band_collar:
+            _kurta_v6(ctx, P, C, main, nw, hem, lw)
         if typ in ("shirt_trousers", "kurta_dhoti"):     # collar / placket / pocket / buttons
-            G.line(ctx, [(-nw * 1.6, -T * 1.0), (0, -T * 0.82), (nw * 1.6, -T * 1.0)], lw * 0.9, LINE, smooth_it=False)
+            if not band_collar:
+                G.line(ctx, [(-nw * 1.6, -T * 1.0), (0, -T * 0.82), (nw * 1.6, -T * 1.0)], lw * 0.9, LINE, smooth_it=False)
             if typ == "shirt_trousers":
                 for s in (-1, 1):                          # a shirt collar: two points down from the neck
                     ctx.new_path()
@@ -1705,7 +1910,7 @@ def body_parts(spec, P):
                 stroke(ctx, G.shade(main, 0.6), lw * 0.7)
                 if FACE_V5:                                # the pocket's stitching and its fold
                     _stitch(ctx, [(P["chest"] * 0.28, -T * 0.69), (P["chest"] * 0.60, -T * 0.69)], lw, main)
-            else:
+            elif not band_collar:
                 G.line(ctx, [(0, -T * 0.82), (0, -T * 0.45)], lw * 0.7, G.shade(main, 0.7))
                 if FACE_V5:
                     _stitch(ctx, [(nw * 0.5, -T * 0.82), (nw * 0.5, -T * 0.45), (-nw * 0.5, -T * 0.45),
@@ -1738,7 +1943,9 @@ def body_parts(spec, P):
                 fill(ctx, C.col.get("trim", (1, 1, 1)))
                 stroke(ctx, LINE, lw * 0.4)
         ctx.restore()
-        if typ == "saree":                                 # the pallu: a band from the right hip over the left shoulder
+        if typ == "saree" and DRESS_V6:
+            _pallu_v6(ctx, P, C, lw, lambda c: G.smooth(c, t_pts(C), tension=0.45))
+        elif typ == "saree":                               # the pallu: a band from the right hip over the left shoulder
             sh = P["shoulder"]
 
             def band(c):
@@ -1817,6 +2024,8 @@ def body_parts(spec, P):
                                (s_ * sh * 0.48, -T * 0.40), (s_ * sh * 0.22, -T * 0.40), (s_ * sh * 0.24, -T * 0.66),
                                (s_ * nw_ * 0.9, -T * 0.94)], tension=0.25)
                 stroke(ctx, LINE, lw * 0.8)
+        if DRESS_V6:
+            _accessories_v6(ctx, P, C, spec, acc, main, hem, lw, typ)
         if "torn" in acc:                                   # rags: a few tears and patches
             for k in range(3):
                 x_ = (-0.4 + 0.4 * k) * sh
@@ -2013,7 +2222,9 @@ def arm_parts(spec, P, side):
         ctx.set_source_rgba(0, 0, 0, 0.12)
         ctx.fill()
         ctx.restore()
-        if cover < 1.0:
+        if cover < 1.0 and DRESS_V6:
+            _cuff(ctx, r * 1.15, P["uarm"] * cover, r, col, C, cos, lw)
+        elif cover < 1.0:
             G.line(ctx, [(-r * 1.15, P["uarm"] * cover), (0, P["uarm"] * cover + r * 0.15), (r * 1.15, P["uarm"] * cover)], lw * 0.9, LINE)
 
     def fa_sil(ctx, C):
@@ -2031,7 +2242,10 @@ def arm_parts(spec, P, side):
             ctx.rectangle(-r * 3, -r * 3, r * 6, r * 3 + P["farm"] * 0.92)
             fill(ctx, C.col[scol], keep=False)
             ctx.restore()
-            G.line(ctx, [(-r * 0.95, P["farm"] * 0.92), (r * 0.95, P["farm"] * 0.92)], lw * 0.9, LINE)
+            if DRESS_V6:
+                _cuff(ctx, r * 0.95, P["farm"] * 0.92, r, C.col[scol], C, cos, lw)
+            else:
+                G.line(ctx, [(-r * 0.95, P["farm"] * 0.92), (r * 0.95, P["farm"] * 0.92)], lw * 0.9, LINE)
         else:
             shadow_side(ctx, lambda c: G.capsule(c, P["farm"], r * 0.95, r * 0.78, MUSCLE * r), G.shade(skin, 0.86), inner * r * 0.4, 0)
         if "bangles" in spec.get("accessories", []):
