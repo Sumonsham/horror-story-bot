@@ -66,9 +66,9 @@
    "source_title": "Rule of thirds",
    "url": "https://en.wikipedia.org/wiki/Rule_of_thirds",
    "day": "2026-12-10",
-   "used": 4,
+   "used": 5,
    "score": 0.0,
-   "last_used": "2026-12-11@20"
+   "last_used": "2026-12-15@14"
   },
   {
    "id": "3990e88fef",
@@ -94,9 +94,9 @@
    "source_title": "Silhouette",
    "url": "https://en.wikipedia.org/wiki/Silhouette",
    "day": "2026-12-12",
-   "used": 3,
+   "used": 4,
    "score": 0.0,
-   "last_used": "2026-12-13@20"
+   "last_used": "2026-12-15@14"
   },
   {
    "id": "71c63768cd",
@@ -122,8 +122,9 @@
    "source_title": "Foley (filmmaking)",
    "url": "https://en.wikipedia.org/wiki/Foley_(sound_design)",
    "day": "2026-12-14",
-   "used": 0,
-   "score": 0.0
+   "used": 1,
+   "score": 0.0,
+   "last_used": "2026-12-15@14"
   },
   {
    "id": "d74d923496",
@@ -194,6 +195,10 @@
     "wikipedia"
    ],
    "new": 3
+  },
+  "2026-12-15": {
+   "sources": [],
+   "new": 0
   }
  },
  "uses": {
@@ -266,6 +271,11 @@
    "71c63768cd",
    "3990e88fef",
    "546f72ed38"
+  ],
+  "2026-12-15@14": [
+   "a2824ba43c",
+   "f006fc1b24",
+   "4ffb461061"
   ]
  },
  "studied": [
