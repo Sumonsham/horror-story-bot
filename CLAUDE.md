@@ -823,4 +823,6 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   a single reach is done by the arm NEAREST the target (`st["ik_swapped"]`, read by the things / tea / attribute drawings
   so the object stays in the hand that holds it); things.py: a book / letter is held with the arms out at its two edges,
   money in one hand at the chest, the fire warms the near hand, an umbrella and a phone are drawn upright in the world
-  whichever hand holds them, the free arm rests by the side during a one-handed use.
+  whichever hand holds them, the free arm rests by the side during a one-handed use. A hand working in front of the body
+  (an IK target within ~1.3 shoulder widths of the body's middle) is drawn IN FRONT of the body - its forearm is never
+  hidden behind the chest (owner, 21:22: "Taka er posture tai ekta haat er samner portion ta dhaka geche").

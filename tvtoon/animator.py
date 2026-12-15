@@ -908,6 +908,10 @@ def solve_legs(pp, st, W, x, ground_y, scale, t_world=None):
             rot["uarm_" + side] = cur_u * (1 - w) + (up - sp_ang - rest_u) * w
             rot["farm_" + side] = cur_f * (1 - w) + (low - up - rest_f) * w
             st.setdefault("hands", {})[side] = "fist" if w > 0.5 else st.get("hands", {}).get(side, "relax")
+            if w > 0.3 and abs(tx - x) < P["shoulder"] * scale * 1.3:   # (owner, 21:22: "haat er samner portion ta
+                fa_ = set(st.get("front_arms") or set())                 # dhaka geche") a hand working in front of
+                fa_.add(side)                                            # the body is drawn IN FRONT of it, never
+                st["front_arms"] = fa_                                   # hidden behind the chest
         W = sk.solve(st, x, ground_y - P["leg"] * scale, scale)
     if st.get("ik_arms"):
         sp_ang = R.world_angle(W["spine"])
