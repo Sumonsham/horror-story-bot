@@ -28,7 +28,9 @@ def plan(story):
     key = (story.get("title"), len(story.get("scenes") or []))
     if _STATE.get("key") != key:
         _STATE["key"] = key
-        _STATE["ep"] = STY.episode_from_story(story)      # (the characters made at night come from the library)
+        # (the characters made at night come from the library; a horror story's scenes are night unless they say
+        # otherwise - owner, 15 Dec 2026: a scene of the 2 PM horror video was drawn on a sunny afternoon)
+        _STATE["ep"] = STY.episode_from_story(dict(story, _horror=True))
     return _STATE["ep"]
 
 

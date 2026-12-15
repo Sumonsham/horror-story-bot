@@ -309,7 +309,7 @@ def episode_from_story(story, max_scenes=None, max_lines=None, aspect="16:9", ca
     scenes = []
     whole = " ".join(str(story.get(k, "")) for k in ("title", "logline", "premise", "setting", "summary")).lower()
     hour = None
-    if any(w in whole for w in NIGHT):                     # a night story: every scene is night unless it says otherwise
+    if story.get("_horror") or any(w in whole for w in NIGHT):   # a night story: every scene is night unless it says otherwise
         hour = 21.5
     for si, sc in enumerate(story.get("scenes", [])[: max_scenes or 999]):
         place = sc.get("place", "")

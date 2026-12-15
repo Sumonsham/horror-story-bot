@@ -885,3 +885,23 @@ def test_vehicle_driver_and_face_v5_15dec():
     for m in ("X", "A", "O", "WIDE", "FV"):
         st = SH.still_state("haripada", pp, "neutral", None, 0.0, mouth=m)
         SH.draw_still(cairo.Context(s), pp, st, 150, 190, 0.18)
+
+
+def test_stand_zones_shift_15dec():
+    """owner, 15 Dec 2026: "character er paa gulo sothik jaigai thakche na" - the painting slides so the people stand
+    on the open floor the art director found; a horror story's scenes are night unless they say otherwise"""
+    from PIL import Image
+    from tvtoon import paintbg as PB, story as STY
+    nw = 3000.0
+    assert PB.stand_shift([(0.3, 0.7)], [1500, 1700], nw) == 0.0          # already on open floor
+    s = PB.stand_shift([(0.05, 0.28)], [1500, 1750], nw)
+    f = 0.5 + (0.72 * (1625 - 1600) - s) / nw
+    assert 0.05 <= f <= 0.28
+    assert PB.stand_shift(None, [1600], nw) == 0.0
+    img = Image.new("RGB", (100, 50), (10, 20, 30))
+    for sh in (0, 400, -400):
+        assert PB.strip(img, 600, 200, sh).size == (600, 200)
+    ep = STY.episode_from_story({"title": "ঘাট", "_horror": True, "characters": [],
+                                 "scenes": [{"place": "নদীর ঘাট", "lines": [{"speaker": "narrator", "text": "চুপচাপ।"}]}]})
+    sc = (ep.get("scenes") or [{}])[0]
+    assert ((sc.get("world") or {}).get("hours") or [[0, 21.5]])[0][1] >= 20

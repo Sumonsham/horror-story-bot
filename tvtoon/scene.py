@@ -160,13 +160,24 @@ class Scene:
                     _feet = 0.80 if loc == "sky" else _PB.floor_line(_src, self._bg_image_path)
                     _bh = int(max(1800, (BG.GROUND + 480) / max(0.5, _feet)))    # (the top always covers the sky)
                     self._bg_y0 = float(BG.GROUND) - _feet * _bh
+                    _zones = _PB.stand_zones(self._bg_image_path) if loc != "sky" else None
                     if loc in ("ghar",) or (spec.get("world") or {}).get("kind") in ("hall", "bedroom", "kitchen", "office",
                                                                                   "hospital", "studio", "flat", "shed"):
                         _w0 = _src.width
                         _src = _src.crop((int(_w0 * 0.14), 0, int(_w0 * 0.86), _src.height))
+                        if _zones:
+                            _zones = [((a - 0.14) / 0.72, (b - 0.14) / 0.72) for a, b in _zones if b > 0.14 and a < 0.86]
+                            _zones = [(max(0.0, a), min(1.0, b)) for a, b in _zones]
+                    # (owner, 15 Dec 2026: "character er paa gulo sothik jaigai thakche na" - a boy stood in a boat,
+                    # on rubble, on a counter) the painting is slid sideways so that the people stand on the OPEN
+                    # floor the art director found on the feet line (TVTOON_STAND_ZONES=0 off)
+                    if _zones and os.getenv("TVTOON_STAND_ZONES", "1") != "0":
+                        _nw = _src.width * _bh / float(_src.height)
+                        _cx = [float(c_.get("x", CX0_DEFAULT)) for c_ in (spec.get("cast") or []) if "x" in c_]
+                        self._bg_shift = _PB.stand_shift(_zones, _cx, _nw)
                 # (26 Nov 2026) the painting keeps its shape: scaled to the height, the width continued (mirrored)
                 # instead of squeezed to 2.7:1; the strip under it in the painting's own ground colour
-                _im = _PB.strip(_src, _bw, _bh).convert("RGBA")
+                _im = _PB.strip(_src, _bw, _bh, getattr(self, "_bg_shift", 0.0)).convert("RGBA")
                 self._bg_ground = _PB.ground_colour(_src)
                 _arr = np.array(_im)
                 self._depth = None

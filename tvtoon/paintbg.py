@@ -355,19 +355,21 @@ NO_PEOPLE = ("ABSOLUTELY EMPTY PLACE: there is NOBODY in this picture - no perso
              "face, no statue of a person, no shadow of a person, no animal. ")
 
 
-def strip(img, out_w, out_h):
-    """the painting as a world strip of out_w x out_h WITHOUT distortion (a PIL RGB image)"""
+def strip(img, out_w, out_h, shift=0):
+    """the painting as a world strip of out_w x out_h WITHOUT distortion (a PIL RGB image); shift = slide the
+    painting this many px to the right (its mirrored continuation fills what opens up)"""
     from PIL import Image, ImageFilter
     img = img.convert("RGB")
     w, h = img.size
     sc = out_h / float(h)
     nw = max(1, int(round(w * sc)))
     base = img.resize((nw, out_h), Image.LANCZOS)
-    if nw >= out_w:                                     # wide enough: the middle of it
-        x0 = (nw - out_w) // 2
+    shift = int(round(shift))
+    if nw >= out_w and 0 <= (nw - out_w) // 2 - shift <= nw - out_w:   # wide enough: the middle of it
+        x0 = (nw - out_w) // 2 - shift
         return base.crop((x0, 0, x0 + out_w, out_h))
     canvas = Image.new("RGB", (out_w, out_h))
-    x0 = (out_w - nw) // 2
+    x0 = (out_w - nw) // 2 + shift
     canvas.paste(base, (x0, 0))
     mir = base.transpose(Image.FLIP_LEFT_RIGHT)
     soft = mir.filter(ImageFilter.GaussianBlur(3))      # the continuation a little softer: it reads as 'further away'
@@ -398,7 +400,11 @@ FLOOR_ASK = ("This is an empty background painting for a 2D cartoon. People will
              "walkable floor or ground begins (where it meets the back wall, the buildings or the horizon), and feet = "
              "the line in the FRONT part of that floor where standing people's feet should touch so that they look "
              "firmly grounded (not on a wall, not on furniture, not in the sky). has_floor = false when there is no "
-             "floor or ground at all (sky, clouds). Answer ONLY JSON: {\"floor_top\": x, \"feet\": y, \"has_floor\": true}")
+             "floor or ground at all (sky, clouds). stand = the stretches ACROSS the picture (fractions of the image WIDTH, "
+             "0 = left edge, 1 = right edge) where, exactly on that feet line, the floor / ground is OPEN so a person "
+             "can stand there: not on a boat, in water, on a table, desk, counter, bed, wall, rubble, steps' edge or "
+             "any object. Answer ONLY JSON: {\"floor_top\": x, \"feet\": y, \"has_floor\": true, "
+             "\"stand\": [[from, to], ...]}")
 
 
 def floor_guess(img):
@@ -428,6 +434,61 @@ def floor_guess(img):
     return float(min(0.92, max(0.72, top + 0.45 * (1.0 - top)))), top
 
 
+def _clean_zones(z):
+    out = []
+    for it in (z or []):
+        try:
+            a, b = sorted((float(it[0]), float(it[1])))
+        except Exception:
+            continue
+        a, b = max(0.0, a), min(1.0, b)
+        if b - a >= 0.04:
+            out.append((a, b))
+    return sorted(out)
+
+
+def stand_zones(path):
+    """(owner, 15 Dec 2026: "character er paa gulo sothik jaigai thakche na") the open-floor stretches of a painting
+    on its feet line (fractions of its width) as the art director read them, or None"""
+    import json
+    import os
+    try:
+        c = str(path) + ".floor.json"
+        if os.path.exists(c):
+            return _clean_zones(json.load(open(c)).get("stand")) or None
+    except Exception:
+        pass
+    return None
+
+
+def stand_shift(zones, cast_x, nw, k=0.72, cx0=1600.0, max_k=0.35):
+    """how far (painting px, + = right) to slide the painting so the people stand on open floor. cast_x: the people's
+    world x; a painting point under world x sits at fraction 0.5 + (k * (x - cx0) - shift) / nw."""
+    if not zones or not cast_x or nw <= 0:
+        return 0.0
+    lo, hi = min(cast_x), max(cast_x)
+    f_lo, f_hi = 0.5 + k * (lo - cx0) / nw, 0.5 + k * (hi - cx0) / nw
+    m = 0.03
+    for a, b in zones:                                  # already on open floor: leave it
+        if a + m <= f_lo and f_hi <= b - m:
+            return 0.0
+    need = f_hi - f_lo + 2 * m
+    fc = (f_lo + f_hi) / 2
+    best = None
+    for a, b in zones:
+        if b - a < need * 0.8:
+            continue
+        tgt = min(max(fc, a + need / 2), b - need / 2) if b - a >= need else (a + b) / 2
+        d = fc - tgt
+        if best is None or abs(d) < abs(best):
+            best = d
+    if best is None:
+        a, b = max(zones, key=lambda z: z[1] - z[0])
+        best = fc - (a + b) / 2
+    best = max(-max_k, min(max_k, best))
+    return best * nw
+
+
 def floor_line(img, path=None, log=print):
     """the feet line of a painting (fraction of its height): the Gemini art director's reading of the painting when
     a key is there (cached next to the picture), else / if it disagrees wildly, the measured guess. TVTOON_FLOOR=0
@@ -444,6 +505,7 @@ def floor_line(img, path=None, log=print):
             pass
     guess, top = floor_guess(img)
     feet = guess
+    stand = None
     key = os.environ.get("GEMINI_API_KEY")
     if key and os.environ.get("MOCK") != "1" and os.environ.get("TVTOON_FLOOR_AI") != "0":
         try:
@@ -466,12 +528,15 @@ def floor_line(img, path=None, log=print):
                 if js.get("has_floor", True) and 0.6 <= f <= 0.97:
                     feet = f
                     log(f"    floor line (AI): {f:.2f} (measured {guess:.2f})")
+                    stand = _clean_zones(js.get("stand"))
+                    if stand:
+                        log("    open floor (AI): " + ", ".join(f"{a:.2f}-{b:.2f}" for a, b in stand))
                 break
         except Exception:
             pass
     if cache:
         try:
-            json.dump({"feet": feet, "measured": guess, "floor_top": top}, open(cache, "w"))
+            json.dump({"feet": feet, "measured": guess, "floor_top": top, "stand": stand}, open(cache, "w"))
         except Exception:
             pass
     return feet

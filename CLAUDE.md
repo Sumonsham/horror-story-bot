@@ -692,3 +692,12 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   (lip highlight; men a skin-toned lip), a row of upper teeth with gaps that follows the lip, lower teeth on wide sounds,
   a shaded tongue with its groove, dark corners; closed mouth with a soft lower lip (a woman's lip bow); shirts / kurtas
   with stitched seams, a collar shadow and buttons that catch the light.
+- Feet on open floor + night horror scenes (owner, 15 Dec 2026 11:10, the 2 PM storyboard: "character er paa gulo
+  sothik jaigai thakche na" - a boy stood in a boat, on rubble, on a counter, on a wall; one scene was a sunny drawn
+  railway in a night horror story): the floor reading (`paintbg.floor_line`, Gemini) now also returns `stand` = the
+  open-floor stretches across the picture on the feet line (no boat / water / table / counter / bed / wall / rubble),
+  cached in <set>.floor.json; `paintbg.stand_shift` + `strip(shift=)` slide the painting sideways (max 35 % of its
+  width, its mirrored continuation fills the gap) so the cast stands on that open floor (TVTOON_STAND_ZONES=0 off).
+  `tvtoon/bot.plan` marks the story `_horror` -> `story.episode_from_story` starts every scene at night (21.5) unless
+  the place / first lines name another time (before: a story whose title had no night word fell to 15.5 = afternoon).
+  NOTE: the 15 Dec 2 PM run was dispatched at 10:00 IST, before the pencil push (~10:30), so it had no pencil finish.
