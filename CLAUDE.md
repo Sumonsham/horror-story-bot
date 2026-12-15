@@ -641,3 +641,9 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   nearest person in the scene (alone: toward the middle of the place) (animator `idle_turn`); story.py stages the
   scene's people like a film, not a line-up: closer together and at different depths (x -220 / +230 / -620 / +640,
   z 0 / 0.16 / 0.06 / 0.24); talk = shot / reverse shot over the listener's shoulder (see above).
+  Follow-up (owner, 15 Dec 2026 08:43: "ja baki ache sob kichu thik kore push korun"): in the WIDER shots of a
+  conversation (two / wide / full) the speakers stand FACE TO FACE in the true side view (animator.side_want,
+  `tgt_talk`); over-the-shoulder / medium / close shots keep the three-quarter; narration idle turn 0.62 (near) /
+  0.45. Fixed: the head-turn spring blew up when time JUMPED (a single still, a preview, a seek: turn values of
+  10^11) - a jump > 0.12 s now settles the turn at once (production renders frame by frame, but stills / inspector
+  frames / test sheets showed people facing front because of it). TVTOON_CINE_TURN scales the 3/4 turn (max 0.8).

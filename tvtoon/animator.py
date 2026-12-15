@@ -205,6 +205,7 @@ class Perf:
     def side_want(self, t, scene, x, tgt, mv, ride):
         """the facing (+1 / -1) when the TRUE SIDE VIEW is wanted (walking, riding, sitting sideways, talking face to
         face, looking back), else None"""
+        tgt_talk = tgt
         if mv and mv[4] == "fly":
             return None                                     # (a flight is drawn in the 3/4 view, laid forward)
         if mv:
@@ -222,6 +223,13 @@ class Perf:
             return ss if ss else (towards or 1.0)
         if self.side_talk and towards is not None:
             return towards
+        if CINE_TALK and tgt_talk is not None and towards is not None:
+            # (owner, 15 Dec 2026 08:39: "samne takiye dialogue bolbe seta ekdom cholbe na") in the wider shots of a
+            # conversation the two stand FACE TO FACE (true side view); over the shoulder / medium / close shots keep
+            # the three-quarter (the speaker toward the listener near the camera, the listener's back)
+            sh_ = scene.shot_at(t) if hasattr(scene, "shot_at") else None
+            if (sh_ or {}).get("type", "wide") in ("two", "wide", "establish", "full", "track"):
+                return towards
         if self.lookback(t) > 0 or self.facing_side:
             return towards or self.facing_side or (1.0 if getattr(self, "turn_s", 0.0) >= 0 else -1.0)
         return None
@@ -242,6 +250,7 @@ class Perf:
             if tf and tf[0] <= t < tf[0] + 1.0:
                 changing = (t - tf[0]) / 1.0
         P = self.pp.P
+        jump_ = self.last_t is not None and abs(t - self.last_t) > 0.12
         dt = 1 / 24.0 if self.last_t is None else max(1e-3, t - self.last_t)
         self.last_t = t
         x = self.x_at(t)
@@ -284,7 +293,7 @@ class Perf:
             if others_:
                 ox_ = min(others_, key=lambda o: abs(o - x))
                 if abs(ox_ - x) > 5:
-                    idle_turn = (0.42 if abs(ox_ - x) < 900 else 0.3) * (1 if ox_ > x else -1)
+                    idle_turn = (0.62 if abs(ox_ - x) < 900 else 0.45) * (1 if ox_ > x else -1)
             else:
                 cx_ = float(getattr(scene, "_stage_mid", 1600.0))
                 idle_turn = 0.24 * (1 if cx_ >= x else -1)
@@ -299,7 +308,8 @@ class Perf:
                     # (owner, 15 Dec 2026 00:07: "Sobai samne dik e takiye kotha bola ... ei rokom noi. Puro
                     # realistic hobe cinematic type") people who talk TO each other stand turned to each other
                     # (a clear three-quarter, never the camera), like actors in a film
-                    turn = (0.52 if linger else 0.66 if near else 0.58) * (1 if tgt > x else -1)
+                    k_ = float(os.getenv("TVTOON_CINE_TURN") or 1.0)
+                    turn = min(0.8, (0.52 if linger else 0.66 if near else 0.58) * k_) * (1 if tgt > x else -1)
         if idle_turn is not None and tgt is None:
             turn = idle_turn
         mv = self.moving(t)
@@ -316,10 +326,13 @@ class Perf:
             self.turn_s = turn
         if not hasattr(self, "turn_v"):
             self.turn_v = 0.0
-        for _i in range(2):
-            h_ = dt / 2
-            self.turn_v += (55.0 * (turn - self.turn_s) - 9.5 * self.turn_v) * h_
-            self.turn_s += self.turn_v * h_
+        if jump_:                                               # a jump in time (a single still, a preview, a
+            self.turn_s, self.turn_v = turn, 0.0                # seek): settled at once - the spring would blow up
+        else:
+            for _i in range(2):
+                h_ = dt / 2
+                self.turn_v += (55.0 * (turn - self.turn_s) - 9.5 * self.turn_v) * h_
+                self.turn_s += self.turn_v * h_
         st["turn"] = max(-0.8, min(0.8, self.turn_s))
         side_d = (1.0 if self.turn_s > 0 else -1.0) if abs(self.turn_s) > 0.86 else None
         if side_d is not None and want is None and os.getenv("TVTOON_REF_STYLE", "1") != "0" and not self.side_talk:
