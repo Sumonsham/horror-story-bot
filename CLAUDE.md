@@ -680,3 +680,15 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   `paintbg.road_clause` picks the path from the words: beside a pond / river ghat = an earthen footpath along the
   bank; across the fields / 'আল' = a raised ridge path between the paddy; a vehicle = a village road (town words: a
   city road); anyone walking outdoors = at least a path.
+- Drivers + faces V5 (owner, 15 Dec 2026 10:29-10:30: "chul, dari, goph, dress, chok, kotha bola mukh, daat sob gulo aro
+  realistic, prominent r modern hobe"; "je garir driver ba chalok thake sei garir kintu chalok ba driver thakte hobe"):
+  `vehicles.Vehicle.needs_driver` - when nobody of the story sits on seat 0 (scene sets `v.driven` each frame), the
+  vehicle draws its own quiet driver (`draw_seated_man`: legs to the pedals / footrest by IK, hands on the handlebar;
+  auto / toto: the cab panel hides his legs; a cycle-rickshaw puller wears a checked gamchha), the driver's head and
+  shoulders in the cab window of a bus / tram / locomotive; a car's window driver only when no cast member drives; a
+  cycle / motorbike gets one only while moving (TVTOON_AUTO_DRIVER=0 off). puppet FACE_V5 (TVTOON_FACE_V5=0 = before):
+  hair strands + sheen band (long hair falls in strands), moustache / beard with hair texture and shade + tufts, eyes
+  with a limbal ring, a lighter inner iris, the upper lid's shadow, fine lashes; talking mouth with upper / lower lips
+  (lip highlight; men a skin-toned lip), a row of upper teeth with gaps that follows the lip, lower teeth on wide sounds,
+  a shaded tongue with its groove, dark corners; closed mouth with a soft lower lip (a woman's lip bow); shirts / kurtas
+  with stitched seams, a collar shadow and buttons that catch the light.

@@ -781,6 +781,8 @@ class Scene:
         ctx.save()
         if matrix is not None:
             ctx.set_matrix(matrix)
+        v.driven = any(r_[2] == vid and int(r_[3]) == 0 and r_[0] <= t < r_[1]
+                       for c_ in self.perf for r_ in (getattr(self.perf[c_], "rides", None) or []))
         dim = 0.5 * night if os.getenv("TVTOON_VEHICLE_NIGHT", "1") != "0" else 0.0
         if dim > 0.02:                                 # (15 Dec 2026) at night a vehicle's paint is in the dark too
             ctx.push_group()

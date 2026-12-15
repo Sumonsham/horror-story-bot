@@ -861,3 +861,27 @@ def test_vehicles_real_size_15dec():
     v, b = CR.plan(spec, lines, [(0.3, 3.5, True, ""), (3.9, 3.0, True, "")], {}, {"haripada"},
                    lambda t: ["haripada"] if "হরিপদ" in t else [])
     assert v["kind"] == "toto" and any(x.get("seat") == 0 for x in b) and len(spec["cast"]) == 2
+
+
+def test_vehicle_driver_and_face_v5_15dec():
+    """owner, 15 Dec 2026: every vehicle that has a driver shows one; faces / hair / mouths drawn in more detail"""
+    import cairo
+    from tvtoon import vehicles as V, characters as CH, puppet as PP, sheets as SH
+    for k in ("auto", "toto", "rickshaw", "bus", "tram", "train"):     # (the car draws its own window driver)
+        v = V.Vehicle("v", k, 0.0)
+        assert v.needs_driver(0.0), k
+        v.driven = True
+        assert not v.needs_driver(0.0), k
+    cyc = V.Vehicle("c", "cycle", 0.0)
+    assert not cyc.needs_driver(0.0)                       # a parked bicycle stands alone
+    cyc.moves = [(0, 5, 0, 2000)]
+    assert cyc.needs_driver(1.0)
+    s = cairo.ImageSurface(cairo.FORMAT_ARGB32, 300, 200)
+    for k in ("auto", "toto", "rickshaw", "bus", "tram", "train", "car", "bike"):
+        v = V.Vehicle("v", k, 0.0)
+        v.moves = [(0, 5, 0, 2000)]
+        v.draw(cairo.Context(s), 150, 180, 0.1, 1.0, 0.5)
+    pp = PP.Puppet(CH.SPECS["haripada"])
+    for m in ("X", "A", "O", "WIDE", "FV"):
+        st = SH.still_state("haripada", pp, "neutral", None, 0.0, mouth=m)
+        SH.draw_still(cairo.Context(s), pp, st, 150, 190, 0.18)

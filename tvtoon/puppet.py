@@ -28,6 +28,106 @@ STYLE_V4 = os.getenv("TVTOON_STYLE_V4", "1") != "0"
 # no pink cheeks on men; village dress: sleeveless vest, gamchha on the head / round the waist, a checked lungi
 # (TVTOON_REAL_FACE=0 = the cartoon faces)
 REAL_FACE = os.getenv("TVTOON_REAL_FACE", "1") != "0"
+# (owner, 15 Dec 2026 10:29: "chul, dari, goph, dress, chok, kotha bola mukh, daat sob gulo aro realistic, prominent r
+# modern hobe") FACE V5: hair drawn with strands + a sheen band, moustache / beard with hair texture and a soft
+# shade, eyes with a limbal ring, a lighter inner iris and the upper lid's shadow on the eye white, fine lashes, a
+# talking mouth with real lips (upper / lower lip colour, a lip highlight), a row of upper teeth that follows the lip
+# with tooth gaps, lower teeth on wide sounds, a shaded tongue with its groove; clothes with a soft cloth shading,
+# stitched seams and buttons that catch the light. TVTOON_FACE_V5=0 = before.
+FACE_V5 = os.getenv("TVTOON_FACE_V5", "1") != "0"
+
+
+def _lift(col, k):
+    return tuple(min(1.0, c + (1.0 - c) * k) for c in col)
+
+
+def _hair_tex(sil, col, P, long_=False):
+    """strands + a sheen over a hair silhouette (head-bone coordinates), clipped to it"""
+    hw, hh, lw = P["head_w"] / 2, P["head_h"], P["lw"]
+    dark, light = G.shade(col, 0.62), _lift(col, 0.22)
+
+    def paint(ctx, C):
+        t = C.turn * hw * 0.1
+        ctx.save()
+        sil(ctx, C)
+        ctx.clip()
+        ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        cx, cy = t - hw * 0.1, -hh * 0.62
+        n = 22
+        for i in range(n):                              # strands fanning from the crown to the hairline
+            a = math.pi * (1.02 + 0.96 * i / (n - 1))
+            r0, r1 = 0.18 + 0.1 * (i % 3) / 2, 1.25
+            p0 = (cx + math.cos(a) * hw * r0, cy - hh * 0.38 + math.sin(a) * hh * 0.12 * r0)
+            p1 = (cx + math.cos(a) * hw * r1, cy + math.sin(a) * hh * 0.62 + hh * 0.16)
+            pm = ((p0[0] + p1[0]) / 2 + math.cos(a) * hw * 0.12, (p0[1] + p1[1]) / 2 - hh * 0.1)
+            ctx.new_path()
+            ctx.move_to(*p0)
+            ctx.curve_to(pm[0], pm[1], pm[0], pm[1], *p1)
+            c_ = dark if i % 2 == 0 else light
+            ctx.set_source_rgba(*c_, 0.55 if i % 2 == 0 else 0.35)
+            ctx.set_line_width(lw * (0.55 if i % 2 == 0 else 0.4))
+            ctx.stroke()
+        if long_:                                       # long hair falls in strands below the ears
+            for i in range(16):
+                x_ = -hw * 1.5 + hw * 3.0 * i / 15
+                ctx.new_path()
+                ctx.move_to(x_, -hh * 0.55)
+                ctx.curve_to(x_ + hw * 0.08, -hh * 0.1, x_ - hw * 0.08, hh * 0.5, x_ + hw * 0.03, hh * 1.8)
+                ctx.set_source_rgba(*(dark if i % 2 else light), 0.45 if i % 2 else 0.28)
+                ctx.set_line_width(lw * 0.5)
+                ctx.stroke()
+        g = cairo.LinearGradient(0, -hh * 1.25, 0, -hh * 0.75)   # a soft sheen band across the top
+        g.add_color_stop_rgba(0.0, 1, 1, 1, 0.0)
+        g.add_color_stop_rgba(0.45, *light, 0.30)
+        g.add_color_stop_rgba(0.6, 1, 1, 1, 0.0)
+        ctx.new_path()
+        G.ellipse(ctx, t + hw * 0.15, -hh * 1.0, hw * 0.75, hh * 0.13, -0.18)
+        ctx.set_source(g)
+        ctx.fill()
+        ctx.restore()
+    return paint
+
+
+def _stitch(ctx, pts, lw, col):
+    """a fine dashed seam in a lighter shade of the cloth"""
+    ctx.save()
+    ctx.new_path()
+    ctx.move_to(*pts[0])
+    for p_ in pts[1:]:
+        ctx.line_to(*p_)
+    ctx.set_dash([lw * 1.4, lw * 1.1])
+    ctx.set_line_width(lw * 0.35)
+    ctx.set_source_rgba(*_lift(col, 0.35), 0.8)
+    ctx.stroke()
+    ctx.restore()
+
+
+def _button_shine(ctx, x, y, r):
+    ctx.new_path()
+    G.ellipse(ctx, x - r * 0.3, y - r * 0.35, r * 0.32, r * 0.25)
+    ctx.set_source_rgba(1, 1, 1, 0.8)
+    ctx.fill()
+    for dx in (-0.25, 0.25):
+        ctx.new_path()
+        G.ellipse(ctx, x + dx * r, y + r * 0.15, r * 0.12, r * 0.12)
+        ctx.set_source_rgba(0.2, 0.15, 0.1, 0.6)
+        ctx.fill()
+
+
+def _hair_strokes(ctx, pts_fn, col, lw, n, rng_seed=0):
+    """short hair strokes (moustache / beard texture): pts_fn(i, n) -> (p0, p1)"""
+    dark, light = G.shade(col, 0.6), _lift(col, 0.25)
+    ctx.save()
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    for i in range(n):
+        p0, p1 = pts_fn(i, n)
+        ctx.new_path()
+        ctx.move_to(*p0)
+        ctx.line_to(*p1)
+        ctx.set_source_rgba(*(dark if i % 2 == 0 else light), 0.6 if i % 2 == 0 else 0.45)
+        ctx.set_line_width(lw * (0.5 if i % 2 == 0 else 0.4))
+        ctx.stroke()
+    ctx.restore()
 # (owner, 14 Dec 2026: his reference cartoon "ভূত বন্ধু" - "chehara, mukh, body parts keno ei rokom hochhe na? etao
 # vector character") grown-up faces drawn the way that series draws them: smaller almond eyes under a heavy upper
 # lid, thick straight brows set low, a nose built from its shadow side and nostril wings, a moustache on most men, a
@@ -311,7 +411,13 @@ def draw_eye(ctx, c, P, spec, face, cx, cy, side, squash):
         ir *= 0.8
     ctx.new_path()
     G.ellipse(ctx, ix, iy, ir * 0.92 * squash, ir)
-    fill(ctx, G.rgb(f.get("iris", "#4a2c1a")), keep=False)
+    fill(ctx, G.rgb(f.get("iris", "#4a2c1a")), keep=FACE_V5)
+    if FACE_V5 and not f.get("ghost_eyes"):             # the limbal ring and a lighter, warmer inner iris
+        stroke(ctx, G.shade(G.rgb(f.get("iris", "#4a2c1a")), 0.45), max(0.6, ir * 0.16))
+        ctx.new_path()
+        G.ellipse(ctx, ix, iy + ir * 0.12, ir * 0.62 * squash, ir * 0.62)
+        ctx.set_source_rgba(*_lift(G.rgb(f.get("iris", "#4a2c1a")), 0.28), 0.55)
+        ctx.fill()
     ctx.new_path()
     if f.get("ghost_eyes"):                             # a ghost: a glowing pupil instead of a dark one
         G.ellipse(ctx, ix, iy, ir * 0.40 * squash, ir * 0.44)
@@ -327,6 +433,12 @@ def draw_eye(ctx, c, P, spec, face, cx, cy, side, squash):
         G.ellipse(ctx, ix - ir * 0.30, iy + ir * 0.34, ir * 0.11, ir * 0.11)
         ctx.set_source_rgba(1, 1, 1, 0.85)
         ctx.fill()
+    if FACE_V5:                                        # the upper lid's soft shadow on the eye
+        g_ = cairo.LinearGradient(0, min(top, cy) - eh * 0.3, 0, cy + eh * 0.2)
+        g_.add_color_stop_rgba(0, 0.12, 0.06, 0.04, 0.42)
+        g_.add_color_stop_rgba(1, 0.12, 0.06, 0.04, 0.0)
+        ctx.set_source(g_)
+        ctx.paint()
     if lid < 0.99:                                     # the eyelid (skin) over the top of the eye
         ctx.new_path()
         ctx.rectangle(cx - ew * 1.5, cy - eh * 3, ew * 3, top - (cy - eh * 3))
@@ -347,7 +459,12 @@ def draw_eye(ctx, c, P, spec, face, cx, cy, side, squash):
     else:
         G.line(ctx, [(cx - ew * 0.75, bot - eh * 0.12), (cx, bot + eh * 0.02), (cx + ew * 0.75, bot - eh * 0.12)], lw * 0.6,
                G.shade(spec["colours"]["skin"], 0.62))
-    if f.get("lashes"):
+    if f.get("lashes") and FACE_V5 and lid > 0.3:      # fine lashes along the outer upper lid
+        for k_ in range(4):
+            u_ = 0.35 + 0.2 * k_
+            bx_, by_ = cx + side * ew * u_, min(top, cy) - eh * 0.25 * lid * (1 - u_ * u_) - eh * 0.02
+            G.line(ctx, [(bx_, by_), (bx_ + side * ew * (0.12 + 0.05 * k_), by_ - eh * (0.32 - 0.04 * k_))], lw * 0.55, LINE)
+    elif f.get("lashes"):
         for k_ in (0.0, 0.35):
             G.line(ctx, [(cx + side * ew * (0.95 - k_ * 0.4), cy - eh * (0.2 + k_)),
                          (cx + side * ew * (1.3 - k_ * 0.4), cy - eh * (0.55 + k_ * 1.2))], lw * 0.9, LINE)
@@ -462,6 +579,103 @@ VISEMES = {
 }
 
 
+def _mouth_inside(ctx, mx, my, mw, oh, vis, tt, tb, tongue, rnd, top):
+    g = cairo.LinearGradient(0, my - oh * 0.4, 0, my + oh)    # the dark inside, deepest at the back
+    g.add_color_stop_rgb(0, 0.30, 0.07, 0.09)
+    g.add_color_stop_rgb(1, 0.16, 0.03, 0.05)
+    ctx.set_source(g)
+    ctx.paint()
+    if tongue:
+        ty = my + oh * (0.82 if vis != "LTD" else 0.55)
+        ctx.new_path()
+        G.ellipse(ctx, mx, ty, mw * 0.34, oh * 0.4)
+        gt = cairo.LinearGradient(0, ty - oh * 0.4, 0, ty + oh * 0.4)
+        gt.add_color_stop_rgb(0, 0.86, 0.42, 0.45)
+        gt.add_color_stop_rgb(1, 0.62, 0.24, 0.28)
+        ctx.set_source(gt)
+        ctx.fill()
+        G.line(ctx, [(mx, ty - oh * 0.25), (mx, ty + oh * 0.05)], max(0.5, mw * 0.02), (0.55, 0.2, 0.24))
+    tooth, gap = (0.97, 0.95, 0.9), (0.72, 0.68, 0.62)
+    if tt or vis == "WIDE":                             # the upper teeth: a band that follows the upper lip
+        th = oh * (0.9 if vis == "FV" else 0.36 if rnd else 0.32)
+        ctx.new_path()
+        ctx.move_to(mx - mw, top - oh)
+        ctx.line_to(mx + mw, top - oh)
+        ctx.line_to(mx + mw * 0.5, top + th * 0.7)
+        ctx.curve_to(mx + mw * 0.2, top + th * 1.05, mx - mw * 0.2, top + th * 1.05, mx - mw * 0.5, top + th * 0.7)
+        ctx.close_path()
+        ctx.set_source_rgb(*tooth)
+        ctx.fill()
+        for k in (-0.27, -0.09, 0.09, 0.27):            # the gaps between the teeth
+            G.line(ctx, [(mx + k * mw, top + th * 0.15), (mx + k * mw * 1.02, top + th * 0.95)], max(0.5, mw * 0.012), gap)
+        gs = cairo.LinearGradient(0, top, 0, top + th)  # the teeth go into shadow toward the corners and the bottom
+        gs.add_color_stop_rgba(0, 0.3, 0.2, 0.15, 0.0)
+        gs.add_color_stop_rgba(1, 0.3, 0.2, 0.15, 0.25)
+        ctx.new_path()
+        ctx.rectangle(mx - mw, top - oh, mw * 2, th * 2)
+        ctx.set_source(gs)
+        ctx.fill()
+    if tb:                                              # the lower teeth (wide sounds / laughing)
+        bt = my + oh * 0.82
+        ctx.new_path()
+        ctx.move_to(mx - mw * 0.45, bt + oh)
+        ctx.line_to(mx - mw * 0.4, bt - oh * 0.12)
+        ctx.curve_to(mx - mw * 0.15, bt - oh * 0.2, mx + mw * 0.15, bt - oh * 0.2, mx + mw * 0.4, bt - oh * 0.12)
+        ctx.line_to(mx + mw * 0.45, bt + oh)
+        ctx.close_path()
+        ctx.set_source_rgb(*G.shade(tooth, 0.92))
+        ctx.fill()
+    for s_ in (-1, 1):                                  # dark corners (the cheeks inside)
+        ctx.new_path()
+        G.ellipse(ctx, mx + s_ * mw * 0.48, my + oh * 0.3, mw * 0.12, oh * 0.7)
+        ctx.set_source_rgba(0.1, 0.02, 0.03, 0.55)
+        ctx.fill()
+
+
+def _lips(ctx, P, spec, mx, my, mw, oh, rnd, cl, cr, top, bot, lip):
+    """the lips round an open mouth: a thin upper lip, a fuller lower lip with a highlight"""
+    lw = P["lw"]
+    woman = not _man(spec) and float(spec.get("age") or 30) >= 13
+    lc = lip if woman else tuple(0.5 * a + 0.5 * b for a, b in zip(lip, G.shade(G.rgb(spec["colours"]["skin"]), 0.85)))
+    ctx.save()
+    if rnd:
+        ctx.new_path()
+        G.ellipse(ctx, mx, my + oh * 0.25, mw / 2 + lw * 1.6, oh / 2 + mw * 0.05 + lw * 2.2)
+        G.ellipse(ctx, mx, my + oh * 0.25, mw / 2, oh / 2 + mw * 0.05)
+        ctx.set_fill_rule(cairo.FILL_RULE_EVEN_ODD)
+        ctx.set_source_rgb(*lc)
+        ctx.fill()
+        ctx.new_path()
+        G.ellipse(ctx, mx, my + oh * 0.25, mw / 2, oh / 2 + mw * 0.05)
+        stroke(ctx, LINE, lw * 1.1)
+    else:
+        lt = lw * (1.5 if woman else 1.0)               # upper lip: a thin band over the opening
+        ctx.new_path()
+        G.smooth(ctx, [cl, (mx - mw * 0.3, top - lt), (mx - mw * 0.06, top - lt * 0.6), (mx, top - lt * 0.2),
+                       (mx + mw * 0.06, top - lt * 0.6), (mx + mw * 0.3, top - lt), cr,
+                       (mx + mw * 0.3, top), (mx - mw * 0.3, top)], tension=0.35)
+        ctx.set_source_rgb(*lc)
+        ctx.fill()
+        lb = lw * (2.6 if woman else 1.9)               # lower lip: fuller
+        ctx.new_path()
+        G.smooth(ctx, [cl, (mx - mw * 0.28, bot), (mx + mw * 0.28, bot), cr, (mx + mw * 0.3, bot + lb), (mx - mw * 0.3, bot + lb)],
+                 tension=0.35)
+        ctx.set_source_rgb(*lc)
+        ctx.fill()
+        ctx.new_path()                                  # its highlight
+        G.ellipse(ctx, mx + mw * 0.05, bot + lb * 0.45, mw * 0.14, lb * 0.22)
+        ctx.set_source_rgba(1, 1, 1, 0.3)
+        ctx.fill()
+        ctx.new_path()
+        G.smooth(ctx, [cl, (mx - mw * 0.3, top), (mx + mw * 0.3, top), cr, (mx + mw * 0.28, bot), (mx - mw * 0.28, bot)])
+        stroke(ctx, LINE, lw * 1.1)
+        ctx.new_path()                                  # the soft shade under the lower lip
+        G.ellipse(ctx, mx, bot + lb + lw * 1.6, mw * 0.22, lw * 1.3)
+        ctx.set_source_rgba(*G.shade(G.rgb(spec["colours"]["skin"]), 0.6), 0.14)
+        ctx.fill()
+    ctx.restore()
+
+
 def draw_mouth(ctx, P, spec, face, mx, my, turn):
     hh, lw = P["head_h"], P["lw"]
     vis = face.get("mouth", "X")
@@ -475,6 +689,26 @@ def draw_mouth(ctx, P, spec, face, mx, my, turn):
     if oh < 1.0:                                       # closed: one line, the smile in its curve
         dip = mw * 0.10 * smile
         pts = [cl, (mx - mw * 0.25, my + dip * 0.6), (mx, my + dip), (mx + mw * 0.25, my + dip * 0.6), cr]
+        if FACE_V5:                                    # a soft lower lip and its shadow under the line
+            woman = not _man(spec) and float(spec.get("age") or 30) >= 13
+            lc = lip if woman else tuple(0.45 * a + 0.55 * b for a, b in zip(lip, G.shade(G.rgb(spec["colours"]["skin"]), 0.88)))
+            ctx.new_path()
+            G.smooth(ctx, [cl, (mx - mw * 0.25, my + dip * 0.6 + lw * 0.3), (mx + mw * 0.25, my + dip * 0.6 + lw * 0.3), cr,
+                           (mx + mw * 0.22, my + dip + lw * (3.0 if woman else 2.2)), (mx - mw * 0.22, my + dip + lw * (3.0 if woman else 2.2))],
+                     tension=0.35)
+            ctx.set_source_rgb(*lc)
+            ctx.fill()
+            if woman:                                  # and the upper lip's bow
+                ctx.new_path()
+                G.smooth(ctx, [cl, (mx - mw * 0.25, my + dip * 0.6 - lw * 1.4), (mx - mw * 0.06, my - lw * 1.2), (mx, my - lw * 0.6),
+                               (mx + mw * 0.06, my - lw * 1.2), (mx + mw * 0.25, my + dip * 0.6 - lw * 1.4), cr,
+                               (mx + mw * 0.25, my + dip * 0.6), (mx - mw * 0.25, my + dip * 0.6)], tension=0.35)
+                ctx.set_source_rgb(*G.shade(lc, 0.9))
+                ctx.fill()
+            ctx.new_path()                             # a soft shade under the lower lip (not a second line)
+            G.ellipse(ctx, mx, my + dip + lw * 4.6, mw * 0.2, lw * 1.3)
+            ctx.set_source_rgba(*G.shade(G.rgb(spec["colours"]["skin"]), 0.6), 0.14)
+            ctx.fill()
         G.line(ctx, pts, lw * (1.5 if vis == "MBP" else 1.2), LINE)
         if vis == "MBP":
             G.line(ctx, [(mx - mw * 0.25, my + lw * 2.2), (mx, my + lw * 2.8), (mx + mw * 0.25, my + lw * 2.2)], lw * 0.7, G.shade(lip, 0.9))
@@ -492,6 +726,11 @@ def draw_mouth(ctx, P, spec, face, mx, my, turn):
         G.smooth(ctx, [cl, (mx - mw * 0.3, top), (mx + mw * 0.3, top), cr, (mx + mw * 0.28, bot), (mx - mw * 0.28, bot)])
     fill(ctx, (0.35, 0.08, 0.10))
     ctx.clip()
+    if FACE_V5:
+        _mouth_inside(ctx, mx, my, mw, oh, vis, tt, tb, tongue, rnd, (top if not rnd else my - oh * 0.25))
+        ctx.restore()
+        _lips(ctx, P, spec, mx, my, mw, oh, rnd, cl, cr, (top if not rnd else None), (bot if not rnd else None), lip)
+        return
     if tt:
         ctx.new_path()
         ctx.rectangle(mx - mw, my - oh, mw * 2, oh * (0.42 if vis != "FV" else 0.9))
@@ -630,6 +869,17 @@ def draw_face(ctx, C):
         G.smooth(ctx, [(mx, yy - hh * 0.035), (mx + w * 0.5, yy - hh * 0.04), (mx + w, yy + hh * 0.02), (mx + w * 0.55, yy + hh * 0.025),
                        (mx, yy + hh * 0.005), (mx - w * 0.55, yy + hh * 0.025), (mx - w, yy + hh * 0.02), (mx - w * 0.5, yy - hh * 0.04)])
         fill(ctx, col)
+        if FACE_V5:                                       # hair texture: strokes growing out and down from the middle
+            ctx.save()
+            ctx.clip_preserve()
+            _hair_strokes(ctx, lambda i, n: ((mx + (i / (n - 1) - 0.5) * w * 1.7, yy - hh * 0.03),
+                                             (mx + (i / (n - 1) - 0.5) * w * 2.15, yy + hh * 0.03)), col, P["lw"], 16)
+            g_ = cairo.LinearGradient(0, yy - hh * 0.04, 0, yy + hh * 0.03)
+            g_.add_color_stop_rgba(0, *_lift(col, 0.2), 0.35)
+            g_.add_color_stop_rgba(1, 0, 0, 0, 0.25)
+            ctx.set_source(g_)
+            ctx.paint()
+            ctx.restore()
         stroke(ctx, LINE, P["lw"] * 0.9)
     if face.get("cheek", 0) > 0.05 and STYLE_V3 and REAL_FACE and _man(spec):
         pass                                                # (a grown man's smile: no pink cheeks)
@@ -673,7 +923,25 @@ def draw_face(ctx, C):
                        (mx + hw * 0.2, my + hh * (0.26 + 0.1 * f["beard"])), (mx - hw * 0.2, my + hh * (0.26 + 0.1 * f["beard"])),
                        (mx - hw * 0.55, my + hh * 0.12)])
         fill(ctx, bcol)
+        if FACE_V5:                                       # strands down the beard, darker near the mouth
+            ctx.save()
+            ctx.clip_preserve()
+            yb_ = my + hh * (0.26 + 0.1 * f["beard"])
+            _hair_strokes(ctx, lambda i, n: ((mx + (((i * 7) % n) / (n - 1) - 0.5) * hw * 1.2, my + hh * (0.02 + 0.05 * ((i * 5) % 4))),
+                                             (mx + (((i * 7) % n) / (n - 1) - 0.5) * hw * 0.95 + (i % 3 - 1) * hw * 0.04,
+                                              yb_ - hh * 0.06 * ((i * 3) % 4))), bcol, P["lw"] * 0.8, 15)
+            g_ = cairo.LinearGradient(0, my - hh * 0.05, 0, yb_)
+            g_.add_color_stop_rgba(0, 0, 0, 0, 0.22)
+            g_.add_color_stop_rgba(0.6, 0, 0, 0, 0.0)
+            ctx.set_source(g_)
+            ctx.paint()
+            ctx.restore()
         stroke(ctx, LINE, P["lw"] * 0.8)
+        if FACE_V5:                                       # a few tufts at the lower edge (not a cut-out shield)
+            for k_ in range(5):
+                bx_ = mx + (k_ / 4 - 0.5) * hw * 0.7
+                by_ = my + hh * (0.24 + 0.1 * f["beard"]) - abs(k_ / 4 - 0.5) * hh * 0.12
+                G.line(ctx, [(bx_, by_ - hh * 0.02), (bx_ + (k_ - 2) * hw * 0.02, by_ + hh * 0.035)], P["lw"] * 0.9, bcol)
     draw_mouth(ctx, P, spec, face, mx, my, C.turn)
     if "tilak" in spec.get("accessories", []):            # a red / sandal tilak on the forehead
         G.line(ctx, [(L["fx"], L["brow_y"] - hh * 0.02), (L["fx"], L["brow_y"] - hh * 0.16)], P["lw"] * 1.6,
@@ -988,6 +1256,18 @@ def hair_parts(spec, P):
                 t = C.turn * hw * 0.1
                 G.ellipse(ctx, t - C.turn * hw * 0.4 + sx * hw * 0.04, -hh * 1.02, hw * 0.45, hh * 0.22)
         front.append(Part("head", f_sil, None))
+    if FACE_V5 and style not in ("bald", "bald_sides", "none"):
+        long_ = style in ("braid_long", "open_long", "jata", "bun_white", "bun_black", "pigtails")
+        for p_ in back + front:
+            if p_.bone == "head" and p_.sil is not None:
+                old_ = p_.paint
+                tex_ = _hair_tex(p_.sil, col, P, long_=long_)
+
+                def both(ctx, C, old_=old_, tex_=tex_):
+                    tex_(ctx, C)
+                    if old_:
+                        old_(ctx, C)
+                p_.paint = both
     headwear(spec, P, back, front)
     return back, front
 
@@ -1407,20 +1687,35 @@ def body_parts(spec, P):
                     fill(ctx, G.shade(main, 1.18))
                     stroke(ctx, LINE, lw * 0.8)
                 G.line(ctx, [(0, -T * 0.84), (0, hem - H * 0.01)], lw * 0.7, G.shade(main, 0.6))
+                if FACE_V5:                                # the soft shadow the collar throws on the shirt
+                    ctx.new_path()
+                    G.ellipse(ctx, 0, -T * 0.86, nw * 1.7, T * 0.05)
+                    ctx.set_source_rgba(0.05, 0.03, 0.08, 0.16)
+                    ctx.fill()
+                    _stitch(ctx, [(nw * 0.55, -T * 0.82), (nw * 0.55, hem - H * 0.015)], lw, main)
                 for k in range(4):
                     ctx.new_path()
                     G.ellipse(ctx, nw * 0.25, -T * (0.76 - 0.2 * k), lw * 0.9, lw * 0.9)
                     fill(ctx, (0.95, 0.95, 0.9))
                     stroke(ctx, LINE, lw * 0.4)
+                    if FACE_V5:
+                        _button_shine(ctx, nw * 0.25, -T * (0.76 - 0.2 * k), lw * 0.9)
                 ctx.new_path()
                 ctx.rectangle(P["chest"] * 0.25, -T * 0.72, P["chest"] * 0.38, T * 0.13)
                 stroke(ctx, G.shade(main, 0.6), lw * 0.7)
+                if FACE_V5:                                # the pocket's stitching and its fold
+                    _stitch(ctx, [(P["chest"] * 0.28, -T * 0.69), (P["chest"] * 0.60, -T * 0.69)], lw, main)
             else:
                 G.line(ctx, [(0, -T * 0.82), (0, -T * 0.45)], lw * 0.7, G.shade(main, 0.7))
+                if FACE_V5:
+                    _stitch(ctx, [(nw * 0.5, -T * 0.82), (nw * 0.5, -T * 0.45), (-nw * 0.5, -T * 0.45),
+                                  (-nw * 0.5, -T * 0.82)], lw, main)
                 for k in range(3):
                     ctx.new_path()
                     G.ellipse(ctx, nw * 0.2, -T * (0.76 - 0.12 * k), lw * 0.8, lw * 0.8)
                     fill(ctx, G.rgb("#c9a227"), keep=False)
+                    if FACE_V5:
+                        _button_shine(ctx, nw * 0.2, -T * (0.76 - 0.12 * k), lw * 0.8)
         if typ == "tshirt_shorts":
             G.line(ctx, [(-nw * 1.7, -T * 1.0), (0, -T * 0.9), (nw * 1.7, -T * 1.0)], lw * 0.9, LINE)
             ctx.save()

@@ -174,8 +174,6 @@ class Vehicle:
     def rig_world(self, k, t, x, gy, scale):
         """where a rider's body goes, in world coordinates: hip (on the saddle / seat), feet (pedals, pegs, the floor),
         hands (the handlebar; None for passengers), whether the feet pedal, the crank angle, the lean"""
-        L, H, r = self.sp["L"], self.sp["H"], self.sp["r"]
-        x0 = -L / 2
         d = self.direction(t)
         kk = scale * self.k
         yb = gy - self.bob(t) * 0.3 * self.k
@@ -183,11 +181,24 @@ class Vehicle:
         def w(p):
             return (x + d * p[0] * kk, yb + p[1] * kk)
 
+        rg = self.rig_local(k, self.crank_angle(t, scale))
+        out = dict(rg)
+        out["hip"], out["feet"] = w(rg["hip"]), [w(f) for f in rg["feet"]]
+        out["bars"] = w(rg["bars"]) if rg.get("bars") else None
+        return out
+
+    def rig_local(self, k, ca):
+        """rig_world in the vehicle's own drawing units (facing +x, ground y = 0); ca = the crank angle"""
+        L, H, r = self.sp["L"], self.sp["H"], self.sp["r"]
+        x0 = -L / 2
+
+        def w(p):
+            return (float(p[0]), float(p[1]))
+
         k = min(k, 2 if self.kind in ("auto", "toto", "rickshaw") else 1)
         if self.kind == "rickshaw":
             if k == 0:                                       # the puller pedals on the front saddle
                 crank = (x0 + 0.66 * L, -r * 0.95)
-                ca = self.crank_angle(t, scale)
                 pedals = [(crank[0] + math.cos(ca) * 40 * s_, crank[1] + math.sin(ca) * 40 * s_) for s_ in (1, -1)]
                 return {"hip": w((x0 + 0.6 * L, -345)), "feet": [w(p) for p in pedals], "bars": w((x0 + 0.8 * L, -385)),
                         "pedal": True, "crank": ca, "lean": 20}
@@ -195,7 +206,6 @@ class Vehicle:
             return {"hip": w((hx, -318)), "feet": [w((x0 + 0.44 * L, -r * 1.05))] * 2, "bars": None, "lean": 2}
         if self.kind == "cycle":
             crank = (x0 + 0.45 * L, -r)
-            ca = self.crank_angle(t, scale)
             pedals = [(crank[0] + math.cos(ca) * 40 * s_, crank[1] + math.sin(ca) * 40 * s_) for s_ in (1, -1)]
             return {"hip": w((x0 + 0.37 * L, -r - 200)), "feet": [w(p) for p in pedals], "bars": w((x0 + 0.74 * L - 58, -r - 244)),
                     "pedal": True, "crank": ca, "lean": 24}
@@ -244,6 +254,75 @@ class Vehicle:
             self._front(ctx, t, ang, v, night)
         else:
             getattr(self, "_" + self.kind)(ctx, t, ang, v, night)
+            if self.needs_driver(t):
+                self._own_driver(ctx, t, ang, night)
+        ctx.restore()
+
+    # (owner, 15 Dec 2026 10:30: "je garir driver ba chalok thake sei garir kintu chalok ba driver thakte hobe") a
+    # vehicle that has a driver in life always shows one: when nobody of the story sits on its seat 0 (the scene sets
+    # self.driven), its own quiet driver is drawn - a seated man at the wheel / handlebar / pedals of an auto, toto,
+    # cycle-rickshaw, a rider on a moving cycle / motorbike, the driver's head and shoulders in the cab window of a
+    # bus, tram or train (the car had one already). TVTOON_AUTO_DRIVER=0 off.
+    def needs_driver(self, t):
+        if __import__("os").environ.get("TVTOON_AUTO_DRIVER", "1") == "0" or getattr(self, "driven", False):
+            return False
+        if self.kind in ("cycle", "bike"):
+            return abs(self.speed(t)) > 5 or getattr(self, "keep_driver", False)
+        return self.kind in ("bus", "tram", "train", "auto", "toto", "rickshaw")
+
+    def _own_driver(self, ctx, t, ang, night):
+        if self.kind in ("bus", "tram", "train"):
+            return self._cab_driver(ctx, night)
+        u = 1000.0 / self.k                                  # the man's height in this drawing's units
+        rg = self.rig_local(0, ang * 1.2)
+        seed = sum(map(ord, self.id)) % 4
+        skin = ((0.55, 0.38, 0.27), (0.49, 0.33, 0.23), (0.6, 0.43, 0.31), (0.45, 0.3, 0.21))[seed]
+        shirt = ((0.86, 0.84, 0.76), (0.36, 0.45, 0.58), (0.55, 0.42, 0.3), (0.42, 0.52, 0.4))[seed]
+        lower = ((0.3, 0.33, 0.45), (0.85, 0.82, 0.72), (0.32, 0.4, 0.36), (0.88, 0.86, 0.78))[seed]
+        dim = 1.0 - 0.45 * max(0.0, min(1.0, night))
+        skin, shirt, lower = [tuple(c * dim for c in col) for col in (skin, shirt, lower)]
+        ctx.save()
+        if self.kind in ("auto", "toto"):                    # sitting IN the cab: the panel hides the legs
+            H = self.sp["H"]
+            ctx.new_path()
+            ctx.rectangle(-self.sp["L"], -H * 1.2, self.sp["L"] * 2, H * (1.2 - (0.44 if self.kind == "auto" else 0.5)))
+            ctx.clip()
+        draw_seated_man(ctx, rg["hip"], rg["feet"], rg.get("bars"), rg.get("lean", 8), u, skin, shirt, lower, t,
+                        cap=self.kind == "rickshaw")
+        ctx.restore()
+
+    def _cab_driver(self, ctx, night):
+        """the driver's head and shoulders behind the front cab window (bus / tram / locomotive)"""
+        L, H = self.sp["L"], self.sp["H"]
+        x0 = -L / 2
+        if self.kind == "bus":
+            win = (x0 + L - 160, -H * 0.86, 120, H * 0.3)
+        elif self.kind == "tram":
+            win = (x0 + L - 205, -H * 0.86, 150, H * 0.32)
+        else:
+            cx0 = L * (self.cars / 2.0) - L
+            win = (cx0 + L - 330, -H * 0.86, 230, H * 0.32)
+        wx, wy, ww, wh = win
+        _rr(ctx, wx, wy, ww, wh, 10)
+        _f(ctx, (0.55 + 0.35 * night, 0.68 + 0.18 * night, 0.82 - 0.4 * night))
+        _s(ctx, 3)
+        u = 1000.0 / self.k
+        ctx.save()
+        _rr(ctx, wx, wy, ww, wh, 10)
+        ctx.clip()
+        hx, hy = wx + ww * 0.55, wy + wh * 0.48
+        ctx.set_source_rgba(0.16, 0.12, 0.1, 0.88)
+        ctx.new_path()
+        G.ellipse(ctx, hx, hy, 0.062 * u, 0.078 * u)
+        ctx.fill()
+        ctx.new_path()
+        G.ellipse(ctx, hx - 0.01 * u, hy + 0.2 * u, 0.15 * u, 0.12 * u)
+        ctx.fill()
+        ctx.restore()
+        ctx.save()
+        _rr(ctx, wx, wy, ww, wh, 10)
+        ctx.set_source_rgba(0.85, 0.92, 1.0, 0.16)
+        ctx.fill()
         ctx.restore()
 
     def _front(self, ctx, t, ang, v, night):
@@ -352,17 +431,18 @@ class Vehicle:
             _rr(ctx, wx, wy, ww, wh, 12)
             _f(ctx, (0.5 + 0.35 * night, 0.62 + 0.2 * night, 0.72 - 0.3 * night))
             _s(ctx, 3)
-        ctx.save()                                           # the driver behind the front window (a quiet shape)
-        _rr(ctx, x0 + 0.52 * L, -H * 0.93, 0.2 * L, H * 0.3, 12)
-        ctx.clip()
-        ctx.new_path()
-        G.ellipse(ctx, x0 + 0.63 * L, -H * 0.8, 30, 36)
-        ctx.set_source_rgba(0.18, 0.14, 0.12, 0.85)
-        ctx.fill()
-        ctx.new_path()
-        G.ellipse(ctx, x0 + 0.62 * L, -H * 0.6, 62, 40)
-        ctx.fill()
-        ctx.restore()
+        if not getattr(self, "driven", False):              # the driver behind the front window (a quiet shape)
+            ctx.save()                                       # (unless one of the story's people drives it)
+            _rr(ctx, x0 + 0.52 * L, -H * 0.93, 0.2 * L, H * 0.3, 12)
+            ctx.clip()
+            ctx.new_path()
+            G.ellipse(ctx, x0 + 0.63 * L, -H * 0.8, 30, 36)
+            ctx.set_source_rgba(0.18, 0.14, 0.12, 0.85)
+            ctx.fill()
+            ctx.new_path()
+            G.ellipse(ctx, x0 + 0.62 * L, -H * 0.6, 62, 40)
+            ctx.fill()
+            ctx.restore()
         G.line(ctx, [(x0 + 0.5 * L, -H * 0.58), (x0 + 0.5 * L, -r * 0.7)], 3, LINE, smooth_it=False)   # the door seam
         G.line(ctx, [(x0 + 0.02 * L, -H * 0.4), (x0 + 0.98 * L, -H * 0.36)], 6, (0.78, 0.8, 0.82), smooth_it=False)
         for hx in (0.42, 0.66):                              # door handles
@@ -569,6 +649,120 @@ class Vehicle:
         G.line(ctx, [(x0 + 0.2 * L, -r - 40), (x0 - 0.05 * L, -r - 30)], 9, (0.5, 0.5, 0.5), smooth_it=False)
         self._wheels(ctx, ang, spokes=8)
         self._exhaust(ctx, x0 - 0.05 * L, -r - 30, t, v)
+
+
+def _ik(a, b, l1, l2, bend):
+    """two-bone joint between a and b (lengths l1, l2); bend = +1 / -1 picks the side the joint points to"""
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    dd = max(1e-6, math.hypot(dx, dy))
+    dd_ = min(dd, (l1 + l2) * 0.999)
+    ca = max(-1.0, min(1.0, (l1 * l1 + dd_ * dd_ - l2 * l2) / (2 * l1 * dd_)))
+    base = math.atan2(dy, dx)
+    ang = base - bend * math.acos(ca)
+    return (a[0] + math.cos(ang) * l1, a[1] + math.sin(ang) * l1)
+
+
+def _limb(ctx, pts, w, col, line=LINE):
+    ctx.save()
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    ctx.set_line_join(cairo.LINE_JOIN_ROUND)
+    for ww, c in ((w + 5, line), (w, col)):
+        ctx.new_path()
+        ctx.move_to(*pts[0])
+        for p in pts[1:]:
+            ctx.line_to(*p)
+        ctx.set_line_width(ww)
+        ctx.set_source_rgb(*c)
+        ctx.stroke()
+    ctx.restore()
+
+
+def draw_seated_man(ctx, hip, feet, bars, lean, u, skin, shirt, lower, t, cap=False):
+    """a quiet seated driver in side view (facing +x), drawn in the vehicle's own units; u = his standing height.
+    Legs to the pedals / footrest (knees forward), arms to the handlebar (or resting on the knees), breathing a little"""
+    th, sh, to, ua, fa = 0.23 * u, 0.212 * u, 0.28 * u, 0.18 * u, 0.16 * u
+    lw, aw = 0.05 * u, 0.034 * u
+    a = math.radians(lean) + 0.012 * math.sin(t * 1.7)
+    hx, hy = hip
+    sho = (hx + math.sin(a) * to, hy - 0.05 * u - math.cos(a) * to)
+    far, near = (feet[1], feet[0]) if len(feet) > 1 else (feet[0], feet[0])
+    hands = bars or (hx + 0.17 * u, hy - 0.06 * u)
+    dk = tuple(c * 0.78 for c in lower)
+    sk_dk = tuple(c * 0.8 for c in skin)
+    sd = tuple(c * 0.8 for c in shirt)
+    # the far arm and leg first (in shade)
+    kn = _ik((hx - 0.01 * u, hy), (far[0] - 0.03 * u, far[1]), th, sh, -1)
+    _limb(ctx, [(hx - 0.01 * u, hy), kn, (far[0] - 0.03 * u, far[1])], lw * 0.95, dk)
+    el = _ik((sho[0] - 0.01 * u, sho[1]), (hands[0] - 0.02 * u, hands[1]), ua, fa, 1)
+    _limb(ctx, [(sho[0] - 0.01 * u, sho[1]), el], aw * 1.05, sd)
+    _limb(ctx, [el, (hands[0] - 0.02 * u, hands[1])], aw * 0.85, sk_dk)
+    # the body: hips, a shirt (kurta / vest) leaning forward, the neck, the head in profile
+    ctx.save()
+    ctx.set_line_join(cairo.LINE_JOIN_ROUND)
+    ctx.new_path()
+    G.smooth(ctx, [(hx - 0.075 * u, hy + 0.02 * u), (hx - 0.08 * u + math.sin(a) * to * 0.5, hy - to * 0.5),
+                   (sho[0] - 0.07 * u, sho[1] - 0.01 * u), (sho[0] + 0.05 * u, sho[1] - 0.005 * u),
+                   (hx + 0.07 * u + math.sin(a) * to * 0.55, hy - to * 0.45), (hx + 0.085 * u, hy + 0.025 * u)], tension=0.3)
+    ctx.close_path()
+    ctx.set_source_rgb(*shirt)
+    ctx.fill_preserve()
+    ctx.set_source_rgb(*LINE)
+    ctx.set_line_width(4)
+    ctx.stroke()
+    nk = (sho[0] + 0.012 * u, sho[1] - 0.04 * u)
+    _limb(ctx, [(sho[0], sho[1] + 0.01 * u), nk], 0.045 * u, skin)
+    hc = (nk[0] + 0.012 * u, nk[1] - 0.07 * u)
+    ctx.new_path()                                           # the head (a little nose and chin toward +x)
+    G.smooth(ctx, [(hc[0] - 0.06 * u, hc[1] - 0.01 * u), (hc[0] - 0.035 * u, hc[1] - 0.07 * u), (hc[0] + 0.03 * u, hc[1] - 0.075 * u),
+                   (hc[0] + 0.06 * u, hc[1] - 0.02 * u), (hc[0] + 0.074 * u, hc[1] + 0.005 * u), (hc[0] + 0.058 * u, hc[1] + 0.02 * u),
+                   (hc[0] + 0.05 * u, hc[1] + 0.055 * u), (hc[0] + 0.0 * u, hc[1] + 0.075 * u), (hc[0] - 0.05 * u, hc[1] + 0.04 * u)],
+             tension=0.25)
+    ctx.close_path()
+    ctx.set_source_rgb(*skin)
+    ctx.fill_preserve()
+    ctx.set_source_rgb(*LINE)
+    ctx.set_line_width(4)
+    ctx.stroke()
+    ctx.new_path()                                           # hair, or a gamchha tied round the head (a puller)
+    G.smooth(ctx, [(hc[0] - 0.066 * u, hc[1] + 0.01 * u), (hc[0] - 0.05 * u, hc[1] - 0.065 * u), (hc[0] + 0.02 * u, hc[1] - 0.085 * u),
+                   (hc[0] + 0.055 * u, hc[1] - 0.045 * u), (hc[0] + 0.02 * u, hc[1] - 0.04 * u), (hc[0] - 0.02 * u, hc[1] - 0.02 * u),
+                   (hc[0] - 0.035 * u, hc[1] + 0.02 * u)], tension=0.3)
+    ctx.close_path()
+    ctx.set_source_rgb(*((0.78, 0.2, 0.18) if cap else (0.09, 0.07, 0.07)))
+    ctx.fill_preserve()
+    ctx.set_source_rgb(*LINE)
+    ctx.set_line_width(3)
+    ctx.stroke()
+    if cap:                                                  # checks on the gamchha
+        for k in range(3):
+            G.line(ctx, [(hc[0] - 0.045 * u + k * 0.03 * u, hc[1] - 0.07 * u), (hc[0] - 0.05 * u + k * 0.03 * u, hc[1] - 0.02 * u)],
+                   2, (0.95, 0.9, 0.85), smooth_it=False)
+    ctx.new_path()                                           # the eye and the brow
+    ctx.arc(hc[0] + 0.035 * u, hc[1] - 0.012 * u, 0.007 * u, 0, 2 * math.pi)
+    ctx.set_source_rgb(0.08, 0.06, 0.05)
+    ctx.fill()
+    G.line(ctx, [(hc[0] + 0.02 * u, hc[1] - 0.03 * u), (hc[0] + 0.05 * u, hc[1] - 0.032 * u)], 3, (0.12, 0.08, 0.06), smooth_it=False)
+    G.line(ctx, [(hc[0] + 0.045 * u, hc[1] + 0.035 * u), (hc[0] + 0.03 * u, hc[1] + 0.04 * u)], 2.5, (0.25, 0.12, 0.1),
+           smooth_it=False)
+    ctx.restore()
+    # the near leg (lungi / dhoti over the thigh) and the near arm
+    kn = _ik((hx + 0.01 * u, hy), near, th, sh, -1)
+    _limb(ctx, [(hx + 0.01 * u, hy), kn], lw * 1.25, lower)
+    _limb(ctx, [kn, near], lw * 0.8, skin)
+    ctx.new_path()
+    G.ellipse(ctx, near[0] + 0.03 * u, near[1] + 0.005 * u, 0.05 * u, 0.018 * u)
+    ctx.set_source_rgb(*sk_dk)
+    ctx.fill()
+    el = _ik((sho[0] + 0.01 * u, sho[1]), hands, ua, fa, 1)
+    _limb(ctx, [(sho[0] + 0.01 * u, sho[1]), el], aw * 1.1, shirt)
+    _limb(ctx, [el, hands], aw * 0.88, skin)
+    ctx.new_path()
+    ctx.arc(hands[0], hands[1], aw * 0.75, 0, 2 * math.pi)
+    ctx.set_source_rgb(*skin)
+    ctx.fill_preserve()
+    ctx.set_source_rgb(*LINE)
+    ctx.set_line_width(3)
+    ctx.stroke()
 
 
 def _trapezoid(u, a):
