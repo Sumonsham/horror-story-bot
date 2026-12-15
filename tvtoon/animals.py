@@ -228,6 +228,9 @@ class Animal:
         self._legs4(ctx, wk, t, lw, -bl * 0.32, bl * 0.32, by + bh * 0.2, leg, r, far=True)
         self._tail(ctx, -bl * 0.48, by - bh * 0.1, lw, t, dm["tail"], self.sp == "dog")
         body = self.col["body"]
+        bull = bool(self.spec["animal"].get("hump"))
+        if bull:                                                  # (15 Dec 2026) a zebu bull's hump over the shoulders (Nandi)
+            _shape(ctx, lambda: G.ellipse(ctx, bl * 0.2, by - bh * 0.5, bl * 0.12, bh * 0.24), body, lw)
         _shape(ctx, lambda: G.ellipse(ctx, 0, by, bl * 0.52, bh * 0.5), body, lw)
         ctx.save()
         ctx.new_path()
@@ -240,7 +243,7 @@ class Animal:
             for i in range(7):
                 xx = -bl * 0.4 + i * bl * 0.13
                 G.line(ctx, [(xx, by - bh * 0.5), (xx + 12 * self.k, by - bh * 0.1), (xx - 6 * self.k, by + bh * 0.15)], 10 * self.k, (0.12, 0.08, 0.06))
-        if self.sp in ("deer", "cow"):                            # spots / patches
+        if self.sp in ("deer", "cow") and not self.spec["animal"].get("plain"):   # spots / patches (Nandi is plain white)
             for i in range(5):
                 ctx.new_path()
                 G.ellipse(ctx, -bl * 0.35 + i * bl * 0.17, by - bh * 0.1 + (i % 2) * bh * 0.15, 18 * self.k + (30 * self.k if self.sp == "cow" else 0),

@@ -261,6 +261,7 @@ _animal("vahana_lion", "সিংহ", "lion", "golden lion", colours={"body": "
 _animal("vahana_mouse", "মূষিক", "mouse", "grey mouse")
 _animal("vahana_peacock", "ময়ূর", "peacock", "")
 _animal("vahana_nandi", "নন্দী", "cow", "white bull", colours={"body": "#f2f0ea"})
+CH.SPECS["vahana_nandi"]["animal"].update({"plain": True, "hump": True})
 _animal("vahana_owl", "পেঁচা", "owl", "white owl", colours={"body": "#f2f0ea"})
 _animal("vahana_airavata", "ঐরাবত", "elephant", "white elephant", colours={"body": "#f2f0ea"})
 GODS = ("hanuman", "rama", "sita", "lakshmana", "krishna", "radha", "balarama", "shiva", "parvati", "ganesha", "kartik",

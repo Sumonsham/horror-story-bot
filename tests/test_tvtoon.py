@@ -1085,3 +1085,28 @@ def test_things_in_use_15dec():
     S = SC.Scene({"location": "ghar", "world": {"hours": [[0, 22]]}, "fps": 12, "size": [320, 180], "cast": cast, "beats": beats})
     pf = S.perf["haripada"]
     assert TH._sleep_amount(S, "haripada", 4.0)[0] > 0.9 and TH._sleep_amount(S, "haripada", 9.5)[0] < 0.05
+
+
+def test_sleeper_and_vahana_follow_15dec():
+    """(15 Dec 2026) a sleeper lies face up (profile), arms along the body; a vahana walks after its god; Nandi plain"""
+    import os
+    os.environ["MOCK"] = "1"
+    from tvtoon import scene as SC, actions as AC, kids  # noqa: F401
+    from tvtoon import characters as CH
+    names = {"হরিপদ": "haripada", "শিব": "shiva"}
+
+    def mk(text, cast, loc="ghar"):
+        dr = AC.Director(cast, names)
+        beats = [{"pause": 0.4, "at": 0}] + AC.timed(dr.line({"speaker": "narrator", "text": text}, None)[0], 0.5, 2.0)
+        beats.append({"pause": 6, "at": 2.9})
+        return SC.Scene({"location": loc, "world": {"hours": [[0, 10]]}, "fps": 24, "size": [640, 360], "cast": cast,
+                         "beats": beats, "part_text": text})
+    S = mk("হরিপদ শুয়ে পড়ল।", [{"id": "haripada", "x": 1500}])
+    st = S.perf["haripada"].state(4.0, S)[0]
+    assert st.get("lie", 0) > 0.9 and isinstance(st.get("side"), dict) and not st.get("ik_world")
+    S.render_frame(4.0)
+    S2 = mk("শিব হেঁটে এগিয়ে গেল।", [{"id": "shiva", "x": 1300}], "village_road")
+    assert "vahana_nandi" in S2.perf and S2.perf["vahana_nandi"].moves
+    assert S2.perf["vahana_nandi"].x_at(5.0) < S2.perf["shiva"].x_at(5.0) - 300
+    assert CH.SPECS["vahana_nandi"]["animal"].get("plain")
+    S2.render_frame(1.0)

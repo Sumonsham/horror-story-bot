@@ -826,3 +826,8 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   whichever hand holds them, the free arm rests by the side during a one-handed use. A hand working in front of the body
   (an IK target within ~1.3 shoulder widths of the body's middle) is drawn IN FRONT of the body - its forearm is never
   hidden behind the chest (owner, 21:22: "Taka er posture tai ekta haat er samner portion ta dhaka geche").
+- Sleeper + vahanas finished (owner, 15 Dec 2026 21:33: "sob thik kore push kore din"): a sleeper lies ON HIS BACK on the
+  cot, face up, head on the pillow, arms along the body (things.apply draws him in the true side view while `lie`;
+  TVTOON_SLEEP_UP=0 = the old front view on its side); a god's vahana WALKS AFTER the god (its moves copied 0.35 s later,
+  one body-length behind; TVTOON_VAHANA_FOLLOW=0 off) and stands clear of him (gaps elephant 660 / lion 450 / bull 470 /
+  peacock 290); Nandi is a plain white zebu bull with a hump (animal `plain` + `hump`). Still not drawn: Garuda, the swan.

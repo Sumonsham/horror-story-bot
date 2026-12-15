@@ -175,6 +175,13 @@ def apply(pf, st, t, scene, x):
         st["lie_bed_h"] = 0.24 * H
         face["lid"] = min(face.get("lid", 1.0), 1.0 - 0.95 * a_sl)
         st.pop("walk", None)
+        if os.environ.get("TVTOON_SLEEP_UP") != "0":           # (15 Dec 2026) on his back, face up, arms along the body
+            st["side"] = {"d": u_sl["side"], "t": t, "mode": "stand", "emotion": None, "gesture": None,
+                          "head_back": 0.0, "nod": 0.0}
+            for k_ in ("back", "ik_world", "ik_arms", "ik_swapped", "front_arms"):
+                st.pop(k_, None)
+            st["hands"] = {"a": "relax", "b": "relax"}
+            st["turn"] = 0.0
         return
     for u in _active(scene, cid, t):
         k = u["use"]

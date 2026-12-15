@@ -94,9 +94,10 @@ class Scene:
                     if v_ and v_ in CH.SPECS and v_ not in ids_:
                         sp_v = (CH.SPECS[v_].get("animal") or {}).get("species")
                         big = sp_v in ("lion", "cow", "elephant")
-                        gap_ = {"elephant": 520, "lion": 320, "cow": 340, "peacock": 240}.get(sp_v, 170)
+                        gap_ = {"elephant": 660, "lion": 450, "cow": 470, "peacock": 290}.get(sp_v, 190)
                         vah.append({"id": v_, "x": float(c.get("x", 1600)) - gap_,
-                                    "z": float(c.get("z", 0.0)) + (0.12 if big else 0.0), "vahana": True})
+                                    "z": float(c.get("z", 0.0)) + (0.12 if big else 0.0), "vahana": True,
+                                    "of": c["id"], "gap": gap_})
                         ids_.add(v_)
             if vah:
                 spec = dict(spec, cast=list(spec["cast"]) + vah)
@@ -274,6 +275,16 @@ class Scene:
         self.transforms = []
         self.log = []
         self.duration = self._plan()
+        try:                                                # (15 Dec 2026) a vahana walks after its god
+            if os.environ.get("TVTOON_VAHANA_FOLLOW") != "0":
+                for c in self.spec.get("cast", []):
+                    g_ = c.get("of")
+                    if c.get("vahana") and g_ in self.perf and c["id"] in self.perf:
+                        pv, pg = self.perf[c["id"]], self.perf[g_]
+                        gap_ = float(c.get("gap", 300))
+                        pv.moves = [(m[0] + 0.35, m[1] + 0.35, m[2] - gap_, m[3] - gap_) + tuple(m[4:]) for m in pg.moves]
+        except Exception:
+            pass
         try:                                                # (14 Dec 2026) a bird on the branch (perch.py)
             from tvtoon import perch as _PC
             _PC.setup(self)
