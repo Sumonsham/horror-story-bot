@@ -10123,7 +10123,7 @@
    "yt_views": 4,
    "yt_avg_s": 23,
    "yt_avg_pct": 1.1,
-   "checked": "2026-12-13T04:35+00:00"
+   "checked": "2026-12-16T04:35+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -11238,9 +11238,9 @@
    "views": 1,
    "length_s": 1388,
    "yt_views": 1,
-   "yt_avg_s": 27,
-   "yt_avg_pct": 1.9,
-   "checked": "2026-12-13T04:35+00:00"
+   "yt_avg_s": 1,
+   "yt_avg_pct": 0.1,
+   "checked": "2026-12-16T04:35+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -12261,12 +12261,12 @@
   "stats": {
    "likes": 0,
    "comments": 2,
-   "views": 1,
+   "views": 5,
    "length_s": 1811,
-   "yt_views": 0,
-   "yt_avg_s": 0,
-   "yt_avg_pct": 0,
-   "checked": "2026-12-13T04:35+00:00"
+   "yt_views": 4,
+   "yt_avg_s": 82,
+   "yt_avg_pct": 4.5,
+   "checked": "2026-12-16T04:35+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -13090,7 +13090,21 @@
   "diary": "লোকবিশ্বাস অনুযায়ী, বাংলার বহু পুরোনো জমিদারবাড়ি বা পোড়ো দেবালয়ে একসময় গুপ্তধন বা গোপন অপরাধ চাপা দেওয়া হতো এবং সেখানে অতীতে ঘটে যাওয়া কোনো অমীমাংসিত ঘটনার ছায়া আজও পরিবেশকে ভারী করে তোলে বলে সাধারণ মানুষের মনে ধারণা রয়েছে।",
   "tagline": "অভিশপ্ত পালকির নিচে কার কঙ্কাল লুকানো?",
   "district": "bardhaman_p",
-  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-14-20.mp4"
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-14-20.mp4",
+  "stats": {
+   "likes": 1,
+   "comments": 2,
+   "views": 2,
+   "length_s": 1977,
+   "yt_views": 0,
+   "yt_avg_s": 0,
+   "yt_avg_pct": 0,
+   "checked": "2026-12-16T04:35+00:00"
+  },
+  "title_test": {
+   "result": "kept",
+   "views": 2
+  }
  },
  {
   "date": "2026-12-15T09:01+00:00",
@@ -13419,5 +13433,130 @@
   "title": "তারানাথ তান্ত্রিক #1: পুরোনো দেওয়ালের গোপন বন্দিনী 🕯️ 😱 #shorts",
   "youtube": "enT9tsuIYGU",
   "facebook": null
+ },
+ {
+  "date": "2026-12-16T08:31+00:00",
+  "lang": "bn",
+  "slot": "2026-12-16@14",
+  "pending_comments": [
+   {
+    "id": "2302148770355804",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1792652991800781",
+    "after": 1797410700.0
+   },
+   {
+    "id": "2383377552420255",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1792652991800781",
+    "after": 1797482100.0
+   }
+  ],
+  "pub_off": 0,
+  "source": null,
+  "idea_used": null,
+  "trend_used": "an ORIGINAL new story on the same topic as this week's much-watched video 'Jinn Wedding' (only the topic - our own place, people, events and twist)",
+  "len_arm": null,
+  "listener_score": 3.0,
+  "fresh": {
+   "opening": "the narrator meeting a stranger on a journey",
+   "telling": "a doctor / teacher / postman telling his strangest case",
+   "ghost": "a spirit bound to an object",
+   "twist": "two stories that turn out to be one",
+   "setting": "a winter fog town",
+   "fear": "a race against time",
+   "shape": "frame",
+   "details": [
+    "A small, rusted brass compass with a needle that spins counter-clockwise whenever someone ",
+    "The melodic, glassy clinking sound of frozen mustard oil droplets hitting a hollowed-out c",
+    "The cloying, sweet scent of over-ripe winter hog-plums mixed with the sharp, clinical smel",
+    "The local custom of smearing a smudge of grey wood-ash on the threshold of the house only ",
+    "An everyday habit of tying a knot in a piece of dried jute string and hanging it from the "
+   ]
+  },
+  "style_pick": {
+   "sample": "style_sample_1.mp3",
+   "why": "person",
+   "also": null
+  },
+  "discovery_id": null,
+  "story_class": null,
+  "true_sources": null,
+  "crossover": null,
+  "opening": "place",
+  "category": "sotti",
+  "question_post": null,
+  "title_b": "বাইশ তলার পাতাল বাসর 😱",
+  "theme": "an ORIGINAL new story on the same topic as this week's much-watched video 'Jinn Wedding' (only the topic - our own place, people, events and twist)",
+  "format": "a doctor / teacher / postman telling his strangest case",
+  "part": 0,
+  "continues": false,
+  "series_id": null,
+  "title": "নোনা বিয়ের লগ্ন 😱",
+  "festival": null,
+  "summary": "সল্টলেকের বাইশ তলার কর্পোরেট হাইরাইজে গভীর রাতে নেমে এলো মেদিনীপুরের নোনা খাঁড়ির অভিশাপ। ত্রিশ বছর আগে ডুবন্ত ট্রলার থেকে চুরি করে আনা একটি শিশু আর এক অভিশপ্ত জলজ কনে... আজ কি শোধ হবে সেই পাতাল বাসর ঘরের পুরনো দেনা?",
+  "sequel_of": null,
+  "best_comment_id": null,
+  "special": "",
+  "viewer_story_id": null,
+  "classic_id": null,
+  "episode_summary": null,
+  "karna_origin": null,
+  "hidden": 0,
+  "mystery_answer": 0,
+  "facebook": "1792652991800781",
+  "youtube": "5qCbQQ3ee3I",
+  "fb_reel": "2302148770355804",
+  "fb_story": "1371211318377656",
+  "fb_reel2": "2383377552420255",
+  "yt_short": "Qr6SCIMgcDI",
+  "thumb_src": "bot_repaired",
+  "timeline": {
+   "len": 1392,
+   "parts": [
+    [
+     0,
+     "⚡ ঝলক"
+    ],
+    [
+     12,
+     "শুরু"
+    ],
+    [
+     42,
+     "নোনা ফাইলের রহস্য"
+    ],
+    [
+     214,
+     "পাথুরে অভিশাপ"
+    ],
+    [
+     384,
+     "বাইশ তলায় নোনা জল"
+    ],
+    [
+     598,
+     "সাতটি উল্টো গিঁট"
+    ],
+    [
+     809,
+     "বোবা কনের আগমন"
+    ],
+    [
+     1063,
+     "লিফটের অতলে"
+    ],
+    [
+     1192,
+     "পাপের মাশুল"
+    ],
+    [
+     1283,
+     "শেষ নোনা ফোঁটা"
+    ]
+   ]
+  },
+  "hook_style": "voice",
+  "diary": "লোকবিশ্বাস অনুযায়ী, মেদিনীপুরের উপকূলবর্তী নোনা খাঁড়ি ও নদীমাতৃক অঞ্চলের তলদেশে বহু প্রাচীন অতৃপ্ত আত্মা এবং জলদেবতার অভিশাপ লুকিয়ে থাকে বলে অনেকে মনে করেন। এই ধরণের জলজ লোককথায় অপমৃত্যুর শিকার মানুষেরা জলের নিচে নিজেদের সংসার পাতে বলে বিশ্বাস করা হয়।",
+  "district": "n24",
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-16-14.mp4"
  }
 ]
