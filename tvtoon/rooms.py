@@ -20,6 +20,7 @@ Every room keeps the bedroom's living parts where they fit (the door that can op
 curtain in the wind) so a story's horror moments work in any room."""
 import math
 import random
+import re
 import zlib
 
 import cairo
@@ -72,6 +73,13 @@ class Room(GharRoom):
         if self.kind in ("hall",):
             self.win = (self.win[0] - 40, 170, 360, 520)
         self.fan = spec.get("fan", self.kind in ("bedroom", "office", "hospital", "flat", "classroom"))
+        if spec.get("old_era"):                                   # (16 Dec 2026) no electric fan before electricity
+            self.fan = False
+        if spec.get("royal") and not spec.get("wall"):            # a room of a rajbari: rich old walls
+            self.wall = self.rng.choice(["#8a6a4a", "#7a5a48", "#9a7a56", "#6e5a6a"])
+        # (owner, 16 Dec 2026: "hajbarir sova hole seta rajbarir vitore scene hobe") a royal court: the throne on its dais
+        self.throne = bool(spec.get("throne")) or (self.kind == "hall" and bool(re.search(
+            r"sabha|darbar|durbar|court|throne|raja|king|সভা|দরবার|সিংহাসন|রাজা|মহারাজ|सभा|दरबार|राजा", str(spec.get("text", "")).lower())))
         self.lamp_x = {"bedroom": 1700, "kitchen": 1600, "office": 1320, "studio": 1450, "shed": 2600, "hold": 1600}.get(self.kind, 1700)
 
     # ------------------------------------------------------------------ motion (a boat, a palanquin rock)
@@ -194,6 +202,9 @@ class Room(GharRoom):
             ctx.new_path()
             ctx.arc((a + b) / 2, 90, (b - a) / 2, math.pi, 2 * math.pi)
             _stroke(ctx, 10, G.shade(self.wall, 0.8))
+        if getattr(self, "throne", False):
+            self._throne(ctx)
+            return
         for i, x in enumerate((1250, 1850)):                      # ancestors' portraits
             _rect(ctx, x, 260, 230, 300, "#7a5a1a", 4)
             _rect(ctx, x + 20, 280, 190, 260, ["#3a3028", "#2e2a30"][i], 2)
@@ -203,6 +214,61 @@ class Room(GharRoom):
             ctx.new_path()
             G.ellipse(ctx, x + 115, 500, 90, 60)
             _fill(ctx, "#2a2222", keep=False)
+
+    def _throne(self, ctx):
+        """the raja's court: a carpeted dais with steps, the gilded throne with its tall back and cushion, a royal
+        umbrella (chhatra) over it, velvet drapes tied back on both sides, the portraits further out"""
+        gold, red = "#c9a034", "#8e1f24"
+        for i, x in enumerate((900, 2280)):                       # portraits further out
+            _rect(ctx, x, 280, 200, 260, "#7a5a1a", 4)
+            _rect(ctx, x + 18, 298, 164, 224, ["#3a3028", "#2e2a30"][i], 2)
+        for sx in (1180, 2020):                                   # drapes tied back
+            ctx.new_path()
+            ctx.move_to(sx, 80)
+            ctx.curve_to(sx + 60, 300, sx - 20, 520, sx + 40, 820)
+            ctx.line_to(sx + 160, 820)
+            ctx.curve_to(sx + 100, 520, sx + 180, 300, sx + 120, 80)
+            ctx.close_path()
+            _fill(ctx, red)
+            _stroke(ctx, 3)
+            _rect(ctx, sx + 30, 470, 110, 26, gold, 2)
+        for k in range(3):                                        # the dais, three steps
+            w_ = 700 - k * 120
+            _rect(ctx, 1600 - w_ / 2, 840 - (k + 1) * 34, w_, 34, ["#6e1a1e", "#7e2024", "#8e2428"][k], 3)
+            _rect(ctx, 1600 - w_ / 2, 840 - (k + 1) * 34, w_, 7, gold, 1)
+        ctx.new_path()                                            # the throne's tall back
+        ctx.move_to(1470, 738)
+        ctx.line_to(1470, 470)
+        ctx.curve_to(1470, 360, 1730, 360, 1730, 470)
+        ctx.line_to(1730, 738)
+        ctx.close_path()
+        _fill(ctx, gold)
+        _stroke(ctx, 4)
+        ctx.new_path()
+        ctx.move_to(1500, 700)
+        ctx.line_to(1500, 480)
+        ctx.curve_to(1500, 400, 1700, 400, 1700, 480)
+        ctx.line_to(1700, 700)
+        ctx.close_path()
+        _fill(ctx, red)
+        _stroke(ctx, 2)
+        _rect(ctx, 1440, 690, 320, 50, gold, 3)                   # seat + cushion
+        _rect(ctx, 1460, 672, 280, 26, "#a8283a", 2)
+        for ax in (1430, 1740):                                   # arm-rests with lion heads
+            _rect(ctx, ax, 600, 34, 140, gold, 3)
+            ctx.new_path()
+            G.ellipse(ctx, ax + 17, 596, 26, 22)
+            _fill(ctx, gold)
+            _stroke(ctx, 2)
+        G.line(ctx, [(1600, 360), (1600, 150)], 6, G.rgb("#7a5a1a"), smooth_it=False)   # the chhatra
+        ctx.new_path()
+        ctx.move_to(1440, 190)
+        ctx.curve_to(1500, 110, 1700, 110, 1760, 190)
+        ctx.close_path()
+        _fill(ctx, "#d8b040")
+        _stroke(ctx, 3)
+        for i in range(9):
+            G.line(ctx, [(1450 + i * 37.5, 190), (1450 + i * 37.5, 214)], 3, G.rgb(gold), smooth_it=False)
 
     def _furnish_hospital(self, ctx):
         for bx in (-350, 2650, 3450):                             # iron beds with white sheets

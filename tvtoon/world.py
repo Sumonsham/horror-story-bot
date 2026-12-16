@@ -12,6 +12,7 @@ Depth layers (p = parallax factor: 0 = fixed to the screen, 1 = the ground plane
 Wind: one wind field (a base + slow gusts) moves every plant with a phase that depends on its position, so trees
 do not swing in step. Every layer keeps its objects at fixed positions and proportions between frames."""
 import math
+import os
 import random
 
 import cairo
@@ -70,7 +71,10 @@ class World:
 
     def __init__(self, spec=None):
         spec = spec or {}
-        self.rnd = random.Random(spec.get("seed", 3))
+        # (owner, 16 Dec 2026: "background sob video te same thakche") every story's place gets its OWN layout: the
+        # pre-production engine (preprod.py) gives each world a variant from the story + place
+        self.variant = int(spec.get("variant", 0) or 0) if os.environ.get("TVTOON_VARIANTS") != "0" else 0
+        self.rnd = random.Random(int(spec.get("seed", 3)) + 7919 * self.variant)
         self.wind_base = float(spec.get("wind", 0.45))
         self.hours = spec.get("hours") or [[0.0, 15.5]]
         self.rain = spec.get("rain") or []
@@ -87,9 +91,18 @@ class World:
         self.huts = [(380, 760, 620, 330), (2300, 740, 520, 290), (-700, 750, 520, 300), (3450, 750, 560, 300)]
         self.grass = [(x + r.uniform(-30, 30), r.uniform(0.7, 1.3)) for x in range(-900, 4200, 150)]
         self.bushes = [(x, r.uniform(0.8, 1.2)) for x in (-200, 700, 1650, 2550, 3400)]
+        if self.variant:                                  # the same village, built differently for each story
+            sh_ = lambda x: x + r.uniform(-240, 240)
+            self.near = [(k_, sh_(x_), h_ * r.uniform(0.85, 1.15)) for k_, x_, h_ in self.near if r.random() > 0.18]
+            self.huts = [(sh_(x_), y_, w_ * r.uniform(0.85, 1.15), h_ * r.uniform(0.9, 1.1)) for x_, y_, w_, h_ in self.huts]
+            self.bushes = [(sh_(x_), s_) for x_, s_ in self.bushes]
+            if self.variant % 2:                          # mirrored about the middle of the place
+                self.near = [(k_, 3200 - x_, h_) for k_, x_, h_ in self.near]
+                self.huts = [(3200 - x_ - w_, y_, w_, h_) for x_, y_, w_, h_ in self.huts]
+                self._mirror_pond = True
         self.birds = [(r.uniform(0, 40), r.uniform(-1, 1) > 0, r.uniform(150, 330), r.uniform(70, 120)) for _ in range(4)]
         self.leaves = [(r.uniform(-400, 3600), r.uniform(0, 50), r.uniform(0.6, 1.4)) for _ in range(10)]
-        self.pond = (2700, 1000, 300, 46)
+        self.pond = (2700, 1000, 300, 46) if not getattr(self, "_mirror_pond", False) else (500, 1000, 300, 46)
         self.ground_tex = [(r.uniform(-800, 4000), r.uniform(800, 1075), r.uniform(15, 40)) for _ in range(110)]
         self.stars = [(r.uniform(0, 1), r.uniform(0, 0.55), r.uniform(0.6, 1.6)) for _ in range(80)]
         self._cache = {}

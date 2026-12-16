@@ -329,9 +329,14 @@ def episode_from_story(story, max_scenes=None, max_lines=None, aspect="16:9", ca
     hour = None
     if story.get("_horror") or any(w in whole for w in NIGHT):   # a night story: every scene is night unless it says otherwise
         hour = 21.5
+    bib = story.get("_preprod") if isinstance(story.get("_preprod"), dict) else None   # (16 Dec 2026) preprod.py
     for si, sc in enumerate(story.get("scenes", [])[: max_scenes or 999]):
         place = sc.get("place", "")
         loc = place_of(place)
+        pp_ = (bib.get("scenes") or [])[si] if bib and si < len(bib.get("scenes") or []) else None
+        if pp_ and pp_.get("world") and loc != "ride":     # the production bible's world for this scene wins
+            loc = pp_["world"]
+        rk_ = (pp_.get("room") if pp_ and pp_.get("room") else None) or room_kind(place)
         ride_kind = None
         if loc == "ride":                                   # a scene IN an auto / toto / rickshaw: on the road
             pl_ = place.lower()
@@ -359,7 +364,7 @@ def episode_from_story(story, max_scenes=None, max_lines=None, aspect="16:9", ca
                     if sp_ and sp_ not in speakers and len(n_) >= 2 and re.search(AC.B + re.escape(n_.lower()), low) \
                             and AC.cues(low) and len(speakers) < (3 if ride_kind else 4):
                         speakers.append(sp_)
-        inside = loc.endswith("_inside") or (loc == "ghar" and room_kind(place) in ("palki", "hold"))   # people sit
+        inside = loc.endswith("_inside") or (loc == "ghar" and rk_ in ("palki", "hold"))   # people sit
         offs = [-280, 280, -760, 760]
         cast_spec, ids = [], {}
         disguised = {sp for sp in speakers if sp in reveal and sp not in revealed and CH.get(cast[sp][0]).get("ghost") is not None}
@@ -390,11 +395,21 @@ def episode_from_story(story, max_scenes=None, max_lines=None, aspect="16:9", ca
         _first = " ".join(str(l_.get("text", "")) + " " + str(l_.get("en", "")) for l_ in (sc.get("lines") or [])[:2])
         _h_place = hours_of(place, "", inherit=-1.0)
         hour = _h_place if _h_place >= 0 else hours_of(_first, sc.get("mood", ""), inherit=hour)
+        if pp_ and pp_.get("hour") is not None:
+            hour = float(pp_["hour"])
         world = {"hours": [[0, hour]], "wind": 0.5}
-        pl = place.lower()
+        if pp_:
+            world["variant"] = int(pp_.get("variant") or 0)
+            if bib and not bib.get("modern", True):
+                world["old_era"] = True
+            if pp_.get("exterior") == "zamindar_bari":
+                world["royal"] = True
+            if pp_.get("throne"):
+                world["throne"] = True
+        pl = place.lower() + " " + str((pp_ or {}).get("weather") or "")
         indoor_loc = loc == "ghar" or loc.endswith("_inside")
         if loc == "ghar":                                   # which room (rooms.py), its look chosen by the place text
-            world["kind"] = room_kind(place)
+            world["kind"] = rk_
             world["text"] = f"{story.get('title', '')}|{world['kind']}"   # the same room looks the same all story
         if loc == "boat":
             world["storm"] = 1.0 if any(w in pl for w in ("storm", "roaring", "torrential", "tidal", "waves", "ঝড়")) else 0.0
@@ -434,6 +449,8 @@ def episode_from_story(story, max_scenes=None, max_lines=None, aspect="16:9", ca
         elif loc == "station":
             vehicles.append({"id": "train", "kind": "train", "x": -5200, "cars": 3, "lane": "tracks"})
             beats.append({"vehicle": "train", "drive_to": 1600, "sec": 5.0, "with_prev": True})
+        elif bib and not bib.get("modern", True) and loc in ("city_street", "village_road"):
+            pass                                            # (an old story: no tram / toto passing by)
         elif loc == "city_street":
             vehicles.append({"id": "tram", "kind": "tram", "x": -1500, "z": 0.45})
             beats.append({"vehicle": "tram", "drive_to": 4700, "sec": 9.0, "with_prev": True, "shot": "establish"})
@@ -444,7 +461,7 @@ def episode_from_story(story, max_scenes=None, max_lines=None, aspect="16:9", ca
         from tvtoon import actions as AC                   # the story moves the characters (actions.py)
         fixed = [b["who"] for b in beats if b.get("sit") or b.get("ride")]
         dr = AC.Director(cast_spec, AC.name_map({k: v for k, v in cast.items() if k in ids}), fixed=fixed,
-                         still=loc == "boat" or (loc == "ghar" and room_kind(place) in ("palki", "hold")))
+                         still=loc == "boat" or (loc == "ghar" and rk_ in ("palki", "hold")))
         dr.prepare(lines, lambda ln_: ids.get(ln_.get("speaker")))
         n_lines = {sp: sum(1 for ln in lines if ln.get("speaker") == sp) for sp in change_here}
         said = {sp: 0 for sp in change_here}
@@ -496,6 +513,17 @@ def episode_from_story(story, max_scenes=None, max_lines=None, aspect="16:9", ca
             world["_nature"] = " ".join(str(v) for v in nat_.values() if v)[:400]   # writer named -> skyfx
         scenes.append({"location": loc, "fps": 24, "aspect": aspect, "subtitles": True, "world": world,
                        "cast": cast_spec, "vehicles": vehicles, "beats": beats, "story_place": place})
+        if pp_:                                             # the bible's drone shot, set piece and shot style
+            if pp_.get("establish") and pp_.get("exterior"):
+                scenes[-1]["establish_ext"] = pp_["exterior"]
+            if pp_.get("setpiece"):
+                scenes[-1]["setpiece_kind"] = pp_["setpiece"]
+            if pp_.get("shot_style"):
+                scenes[-1]["shot_style"] = pp_["shot_style"]
+            if pp_.get("camera"):
+                scenes[-1]["camera_note"] = pp_["camera"]
+            if bib and not bib.get("modern", True):
+                scenes[-1]["old_era"] = True
     beh = {str(c.get("name", "")).strip().lower(): str(c.get("behaviour") or "")[:200]
            for c in story.get("characters") or [] if isinstance(c, dict)}       # (5 Dec 2026) how each one acts
     return {"title": story.get("title", ""), "fade": 0.6, "scenes": scenes,

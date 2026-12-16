@@ -34,7 +34,7 @@ class Outdoor(WD.World):
         spec = dict(spec or {})
         super().__init__(spec)
         self.kind = spec.get("kind", "market")
-        self.r = random.Random(11)
+        self.r = random.Random(11 + 101 * getattr(self, 'variant', 0))
 
     def _night(self, sun_h):
         return max(0.0, min(1.0, -sun_h / 0.35)) if sun_h < 0.2 else 0.0

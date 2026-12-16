@@ -29,6 +29,11 @@ def plan(story):
     key = (story.get("title"), len(story.get("scenes") or []))
     if _STATE.get("key") != key:
         _STATE["key"] = key
+        try:                                               # (16 Dec 2026) the production bible first (preprod.py)
+            from tvtoon import preprod as PPD
+            PPD.build(story, bot="horror")
+        except Exception as e:
+            print("  pre-production skipped:", str(e)[:100])
         # (the characters made at night come from the library; a horror story's scenes are night unless they say
         # otherwise - owner, 15 Dec 2026: a scene of the 2 PM horror video was drawn on a sunny afternoon)
         _STATE["ep"] = STY.episode_from_story(dict(story, _horror=True))
@@ -109,6 +114,11 @@ def part_spec(ep, si, lines, subs, line_wavs, dur, W, H, fps):
             (prev_.get("world") or {}).get("place") != (base.get("world") or {}).get("place")
     except Exception:
         spec["new_place"] = si == 0
+    for k_ in ("shot_style", "setpiece_kind", "old_era", "camera_note"):   # (16 Dec 2026) the production bible
+        if base.get(k_):
+            spec[k_] = base[k_]
+    if base.get("establish_ext") and spec.get("new_place"):
+        spec["establish_ext"] = base["establish_ext"]       # the building seen from a drone before its inside
     anchors = _transform_anchor(base)
     texts = [str(ln.get("text", "")).strip() for ln in lines]
     spec["part_text"] = " ".join(str(ln.get(x_, "")) for ln in lines for x_ in ("text", "en", "action"))[:6000]

@@ -127,7 +127,9 @@ def plan(spec, place_text, part_text, cast_roles=None):
     """mark a set-piece scene; a shop gets its seller (a cast member whose role is the seller, else a silent extra)"""
     if not on() or spec.get("location") in INDOOR_LOCS:
         return None
-    f = find(place_text) or (find(part_text) if not place_text else None)
+    forced = str(spec.get("setpiece_kind") or "")           # (16 Dec 2026) the production bible's set piece
+    f = (("shop", forced) if forced in SHOPS else ("thing", forced) if forced in THINGS else None) if forced else None
+    f = f or find(place_text) or (find(part_text) if not place_text else None)
     if not f:
         return None
     kind_, what = f

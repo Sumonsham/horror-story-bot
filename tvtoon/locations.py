@@ -11,6 +11,7 @@ World (tvtoon/world.py): its own parallax depths, its own wind-driven and living
   city_street    an old Kolkata street: tram lines and overhead wires, houses with balconies and lit windows, shops
 """
 import math
+import os
 import random
 
 import cairo
@@ -75,7 +76,7 @@ class Shmashan(WD.World):
         spec.setdefault("fog", 0.25)
         super().__init__(spec)
         self.pyre_x = float(spec.get("pyre_x", 1950))
-        r = random.Random(11)
+        r = random.Random(11 + 101 * getattr(self, 'variant', 0))
         self.sparks = [(r.uniform(0, 3), r.uniform(-30, 30), r.uniform(0.6, 1.4)) for _ in range(26)]
 
     def static_layer(self, name, ctx):
@@ -87,7 +88,7 @@ class Shmashan(WD.World):
             g.add_color_stop_rgb(1, *G.rgb("#3e3228"))
             ctx.set_source(g)
             ctx.fill()
-            r = random.Random(5)
+            r = random.Random(5 + 101 * getattr(self, 'variant', 0))
             for _ in range(40):                              # ash and burnt patches
                 ctx.new_path()
                 G.ellipse(ctx, r.uniform(-800, 4000), r.uniform(800, 1060), r.uniform(30, 90), r.uniform(6, 14))
@@ -226,7 +227,7 @@ class ZamindarBari(WD.World):
         spec.setdefault("fog", 0.2)
         super().__init__(spec)
         self.lamp_off = float(spec.get("lamp_off_at", 1e9))
-        r = random.Random(17)
+        r = random.Random(17 + 101 * getattr(self, 'variant', 0))
         self.bats = [(r.uniform(0, 10), r.uniform(150, 420), r.uniform(0.7, 1.3)) for _ in range(6)]
 
     def static_layer(self, name, ctx):
@@ -264,7 +265,7 @@ class ZamindarBari(WD.World):
                         if (i + row) % 3 == 0:               # broken shutters
                             G.line(ctx, [(wx - 50, wy + 60), (wx - 5, wy + 120)], 5, G.rgb("#5a4632"), smooth_it=False)
             for k in range(14):                              # cracks and creepers
-                r = random.Random(k)
+                r = random.Random(k + 101 * getattr(self, 'variant', 0))
                 x = r.uniform(x0, x0 + w)
                 G.line(ctx, [(x, top + r.uniform(40, 300)), (x + r.uniform(-30, 30), top + r.uniform(300, 420)),
                              (x + r.uniform(-50, 50), 760)], 2, G.rgb("#5e5040"))
@@ -341,7 +342,7 @@ class BanshBon(WD.World):
         spec.setdefault("hours", [[0, 21.0]])
         spec.setdefault("fog", 0.35)
         super().__init__(spec)
-        r = random.Random(23)
+        r = random.Random(23 + 101 * getattr(self, 'variant', 0))
         self.stalks = {k: [(x + r.uniform(-40, 40), r.uniform(0.8, 1.2)) for x in range(-1000, 4400, sp)]
                        for k, sp in (("bamboo_far", 70), ("bamboo_mid", 110), ("bamboo_near", 190), ("bamboo_front", 600))}
         self.flies = [(r.uniform(-500, 3700), r.uniform(450, 900), r.uniform(0, 6)) for _ in range(40)]
@@ -392,7 +393,7 @@ class BanshBon(WD.World):
         ctx.set_source(g)
         ctx.fill()
         for k in range(30):
-            r = random.Random(k)
+            r = random.Random(k + 101 * getattr(self, 'variant', 0))
             ctx.new_path()
             G.ellipse(ctx, r.uniform(-900, 4300), r.uniform(780, 1060), r.uniform(20, 60), 4)
             _rgba(ctx, "#2e2a20", 0.5)
@@ -546,7 +547,7 @@ class Station(WD.World):
 
     def static_layer(self, name, ctx):
         if name == "town":
-            r = random.Random(3)
+            r = random.Random(3 + 101 * getattr(self, 'variant', 0))
             for i in range(-1000, 4400, 150):
                 h = r.uniform(80, 220)
                 ctx.new_path()
@@ -612,7 +613,7 @@ class Station(WD.World):
         self._blit(ctx, "town", W, H, cam)
         ctx.save()                                           # lit windows of the town
         ctx.set_matrix(self.layer_matrix(W, H, cam, self.LAYERS["town"]))
-        r = random.Random(9)
+        r = random.Random(9 + 101 * getattr(self, 'variant', 0))
         for _ in range(60):
             x, y = r.uniform(-1000, 4400), r.uniform(460, 640)
             on = math.sin(t * 0.2 + x) > -0.6
@@ -684,10 +685,25 @@ class VillageRoad(WD.World):
         spec = dict(spec or {})
         spec.setdefault("hours", [[0, 17.3]])
         self.tea = bool(spec.get("tea_stall"))
+        self.old = bool(spec.get("old_era"))               # (16 Dec 2026) an old story: a mud path, no poles / tarmac
         super().__init__(spec)
 
     def static_layer(self, name, ctx):
         tea = getattr(self, "tea", False)
+        if name == "road" and getattr(self, "old", False):
+            ctx.new_path()
+            ctx.rectangle(-1000, 740, 5400, WORLD_H + 200)
+            _fill(ctx, "#8a7a5a", keep=False)
+            ctx.new_path()                                   # the earthen cart track with its two ruts
+            ctx.rectangle(-1000, 870, 5400, 140)
+            _fill(ctx, "#9a8462", keep=False)
+            for y_ in (905, 975):
+                G.line(ctx, [(-1000, y_), (4400, y_ + 4)], 6, G.rgb("#7a6646"), smooth_it=False)
+            for i in range(-1000, 4400, 70):
+                G.line(ctx, [(i, 880 + (i * 13) % 110), (i + 18, 882 + (i * 13) % 110)], 2, G.rgb("#806c4c"), smooth_it=False)
+            return True
+        if name == "stall" and getattr(self, "old", False) and not tea:
+            return True
         if name == "road" and tea:                           # (15 Dec 2026) at a tea stall the people stand on the
             ctx.new_path()                                   # earthen yard; the tarmac lies in front of their feet
             ctx.rectangle(-1000, 740, 5400, WORLD_H + 200)
@@ -708,6 +724,18 @@ class VillageRoad(WD.World):
             ctx.new_path()
             ctx.rectangle(-1000, 740, 5400, WORLD_H + 200)
             _fill(ctx, "#8a7a5a", keep=False)                 # the earth verge
+            if os.environ.get("TVTOON_ROAD_BEHIND", "1") != "0":
+                # (owner, 16 Dec 2026: "Rastar upore darachhe") the tarmac runs just BEHIND the people - the
+                # vehicles drive on it, the people stand on the earthen verge in front
+                ctx.new_path()
+                ctx.rectangle(-1000, 852, 5400, 88)
+                _fill(ctx, "#4a4a50", keep=False)
+                for i in range(-1000, 4400, 160):
+                    ctx.new_path()
+                    ctx.rectangle(i, 893, 80, 6)
+                    _fill(ctx, "#e8e2c8", keep=False)
+                G.line(ctx, [(-1000, 941), (4400, 941)], 4, G.rgb("#6a5a40"), smooth_it=False)   # the road's edge
+                return True
             ctx.new_path()
             ctx.rectangle(-1000, 860, 5400, 160)
             _fill(ctx, "#4a4a50", keep=False)                 # the tarmac
@@ -760,7 +788,7 @@ class VillageRoad(WD.World):
         self._blit(ctx, "stall", W, H, cam)
         ctx.save()                                           # tea steam
         ctx.set_matrix(self.layer_matrix(W, H, cam, self.LAYERS["stall"]))
-        for k in range(0 if getattr(self, "tea", False) else 5):
+        for k in range(0 if (getattr(self, "tea", False) or getattr(self, "old", False)) else 5):
             u = (t * 0.4 + k / 5.0) % 1.0
             ctx.new_path()
             G.ellipse(ctx, 1270 + 20 * math.sin(u * 6 + t), 590 - u * 140, 10 + u * 22, 8 + u * 16)
@@ -769,7 +797,7 @@ class VillageRoad(WD.World):
         ctx.restore()
         ctx.save()                                           # electric poles and sagging wires that sway
         ctx.set_matrix(self.layer_matrix(W, H, cam, self.LAYERS["poles"]))
-        xs = list(range(-900, 4400, 700))
+        xs = list(range(-900, 4400, 700)) if not getattr(self, "old", False) else []
         for x in xs:
             ctx.new_path()
             ctx.rectangle(x, 360, 14, 420)
@@ -793,7 +821,7 @@ class CityStreet(WD.World):
 
     def static_layer(self, name, ctx):
         if name == "houses":
-            r = random.Random(31)
+            r = random.Random(31 + 101 * getattr(self, 'variant', 0))
             x = -1000
             pal = ["#c97b5a", "#e0b25a", "#9fb4a0", "#d68c8c", "#b9a27a", "#a8b8c8"]
             while x < 4400:
@@ -836,7 +864,7 @@ class CityStreet(WD.World):
     def draw_mid(self, ctx, W, H, cam, t, top, bot, sun_h):
         ctx.save()
         ctx.set_matrix(self.layer_matrix(W, H, cam, self.LAYERS["far_city"]))
-        r = random.Random(4)
+        r = random.Random(4 + 101 * getattr(self, 'variant', 0))
         for i in range(-1000, 4400, 120):
             h = r.uniform(120, 300)
             ctx.new_path()
@@ -848,7 +876,7 @@ class CityStreet(WD.World):
         ctx.set_matrix(self.layer_matrix(W, H, cam, self.LAYERS["houses"]))
         dusk = max(0.0, min(1.0, (0.3 - sun_h) / 0.4))
         if dusk > 0:
-            r = random.Random(8)
+            r = random.Random(8 + 101 * getattr(self, 'variant', 0))
             for _ in range(70):
                 x, y = r.uniform(-1000, 4400), r.uniform(300, 640)
                 if r.random() < 0.6:
@@ -910,7 +938,7 @@ class GharRoom(WD.World):
             ctx.set_fill_rule(cairo.FILL_RULE_WINDING)
             ctx.new_path()                                   # damp patches and cracks
             for k in range(7):
-                r = random.Random(k + 40)
+                r = random.Random(k + 40 + 101 * getattr(self, 'variant', 0))
                 ctx.new_path()
                 G.ellipse(ctx, r.uniform(-500, 3800), r.uniform(0, 700), r.uniform(80, 200), r.uniform(40, 120))
                 ctx.set_source_rgba(0.35, 0.3, 0.22, 0.18)

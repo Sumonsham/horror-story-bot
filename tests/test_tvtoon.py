@@ -1157,3 +1157,34 @@ def test_jhapsa_talk_and_flight_16dec():
                   "beats": [{"pause": 3.0, "at": 0}]})
     F.render_frame(1.0)
     F.render_frame(1.5)
+
+
+def test_preprod_bible_16dec(tmp_path):
+    """(owner, 16 Dec 2026 18:46) the production bible: real worlds per scene, a royal court inside a rajbari with its
+    drone shot first, an old era without modern things, a variant per story, shot styles"""
+    import os
+    os.environ["MOCK"] = "1"
+    from tvtoon import preprod as PPD, story as STY, scene as SC, kids  # noqa: F401
+    story = {"title": "রাজবাড়ির সভা", "setting": "1880 সালের এক জমিদারবাড়ি", "scenes": [
+        {"place": "রাজবাড়ির দরবার, রাজসভা", "mood": "tense",
+         "lines": [{"speaker": "narrator", "text": "মহারাজ সিংহাসনে বসে আছেন।"}]},
+        {"place": "গ্রামের পথ", "lines": [{"speaker": "narrator", "text": "হরি পথ দিয়ে হেঁটে চলেছে।"}]},
+        {"place": "শ্মশান", "mood": "eerie", "lines": [{"speaker": "narrator", "text": "শ্মশানে আগুন জ্বলছে।"}]}]}
+    bib = PPD.build(story, "horror", cache_dir=str(tmp_path))
+    s0, s1, s2 = bib["scenes"]
+    assert (s0["world"], s0["room"], s0["exterior"], s0["establish"], s0["throne"]) == ("ghar", "hall", "zamindar_bari", True, True)
+    assert s1["world"] == "village_road" and s2["world"] == "shmashan" and not bib["modern"]
+    assert PPD.variant_of(story, "x") != PPD.variant_of(dict(story, title="অন্য"), "x")
+    ep = STY.episode_from_story(dict(story, _horror=True))
+    sc0, sc1 = ep["scenes"][0], ep["scenes"][1]
+    assert sc0["establish_ext"] == "zamindar_bari" and sc0["world"]["throne"] and sc0["shot_style"] == "tense"
+    assert sc1["world"]["old_era"] and not sc1["vehicles"]               # no toto passing in 1880
+    S = SC.Scene({"location": sc0["location"], "world": sc0["world"], "cast": sc0["cast"], "fps": 24, "size": [640, 360],
+                  "beats": [{"pause": 10, "at": 0}], "establish_ext": sc0["establish_ext"], "shot_style": "tense"})
+    assert S._est is not None
+    a, b = S.render_frame(1.0), S.render_frame(6.0)
+    assert a.shape == b.shape and abs(float(a.mean()) - float(b.mean())) > 1.0   # the outside, then the inside
+    R = SC.Scene({"location": "village_road", "world": {"hours": [[0, 12]], "variant": 13, "old_era": True}, "fps": 24,
+                  "size": [640, 360], "cast": [{"id": "haripada", "x": 1600}], "beats": [{"pause": 3, "at": 0}]})
+    R.render_frame(1.0)
+    assert R._wcam((1600, 500, 1.0))[0] != 1600

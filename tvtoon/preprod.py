@@ -1,0 +1,271 @@
+"""THE PRE-PRODUCTION ENGINE - the production house's art department + director's shot list (owner, 16 Dec 2026 18:46:
+"background sob video te same thakche ... Ekta rajbarir sova hole seta rajbarir vitore scene hobe, tar agey ekta
+rajbarir drone shot dekhabe tar por tar vitorer scene ... prottek golper jonno ageyi golpo wise sob asset toiri kore
+rakhbe ... brain with logic er engine ... Tokhon tarapith ekta sosan chilo ... Ki rokom shot hobe tar logic engine").
+Same file in both repos (tvtoon/).
+
+Before a story is drawn - at the night write / asset run, else at the start of the video run - Gemini reads the WHOLE
+story (its place lines, its people, its events, the era a true story / series lives in) and writes the production
+bible, saved with the story (story['_preprod']) and in assets/preprod/:
+
+  * the ERA and whether modern things may be seen (no toto, tram, bus, electric poles in 1850 Tarapith);
+  * for every scene: the drawn WORLD it plays in (only our own worlds: shmashan, zamindar_bari, temple, market,
+    pukur_ghat, village_road, room kinds ...), the ROOM kind when inside, the EXTERIOR the interior belongs to and
+    whether the camera must first show that building from a drone (the first time the story enters it), the hour, the
+    weather, the set pieces that must stand there (a tea stall, a shrine, a well ...), a royal throne, the SHOT STYLE
+    (calm / tense / intimate / epic / reverent / comic) and one camera note;
+  * a VARIANT for every world, from the story + place, so the same kind of place never looks the same in two stories.
+
+Without Gemini (or when it fails) the same bible is made by rules from the story's words, so nothing stops.
+TVTOON_PREPROD=0 off (then the old word lists alone decide).
+"""
+import hashlib
+import json
+import os
+import re
+import zlib
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+STYLES = ("calm", "tense", "intimate", "epic", "reverent", "comic")
+WEATHERS = ("clear", "rain", "storm", "fog", "wind")
+WORLD_INFO = {
+    "village_courtyard": "a Bengal village homestead's open courtyard (mud houses, thatch, tulsi, trees)",
+    "village_road": "a village road / path between fields and trees (people walk, carts pass)",
+    "city_street": "a Kolkata street (old buildings, shops, a tram line) - modern / colonial city only",
+    "shmashan": "a riverside cremation ground (burning ghat, banyan, pyres, river) - also old Tarapith",
+    "zamindar_bari": "the OUTSIDE of an old zamindar house / rajbari / palace / mansion (gate, pillars, courtyard)",
+    "bansh_bon": "a bamboo grove / forest / jungle",
+    "pukur_ghat": "a pond or river bank with bathing steps (ghat), boats moored",
+    "station": "a railway station platform (after 1854 only)",
+    "market": "a village market / haat / mela with stalls",
+    "temple": "a temple courtyard (temple building, bell, lamps) - outside the temple",
+    "mountain": "mountains / hills / Kailash / heaven / a battlefield plain",
+    "seaside": "a sea beach",
+    "school": "a school building and its yard",
+    "sky": "up in the sky (someone flies)",
+    "boat": "on a boat on the river",
+    "ghar": "INSIDE a building - choose the room kind",
+    "train_inside": "inside a train carriage", "bus_inside": "inside a bus", "tram_inside": "inside a tram",
+}
+ROOMS = ("bedroom", "kitchen", "hall", "hospital", "office", "studio", "corridor", "shed", "flat", "classroom",
+         "hold", "palki")
+EXTERIOR_OF = {"hall": "zamindar_bari"}       # rules: an inside whose outside we can show from a drone
+MODERN_LOCS = ("city_street", "station", "train_inside", "bus_inside", "tram_inside", "school")
+
+
+def on():
+    return os.environ.get("TVTOON_PREPROD", "1") != "0"
+
+
+def _key(story):
+    sc = story.get("scenes") or []
+    raw = json.dumps([story.get("title"), [s.get("place") for s in sc], len(sc)], ensure_ascii=False)
+    return hashlib.sha1(raw.encode("utf-8")).hexdigest()[:16]
+
+
+def variant_of(story, loc):
+    """1..96, the same for one place in one story, different between stories"""
+    return 1 + zlib.crc32(f"{story.get('title', '')}|{loc}".encode("utf-8")) % 96
+
+
+def _story_text(story, max_lines=8):
+    out = [f"TITLE: {story.get('title', '')}"]
+    for k in ("setting", "premise", "logline", "summary", "_setting_hint"):
+        if story.get(k):
+            out.append(f"{k.upper()}: {str(story[k])[:600]}")
+    for i, sc in enumerate(story.get("scenes") or []):
+        lines = " / ".join(str(l.get("text", ""))[:140] for l in (sc.get("lines") or [])[:max_lines])
+        out.append(f"SCENE {i}: place='{sc.get('place', '')}' mood='{sc.get('mood', '')}' :: {lines}")
+    return "\n".join(out)[:14000]
+
+
+def _prompt(story, bot):
+    worlds = "\n".join(f"  {k}: {v}" for k, v in WORLD_INFO.items())
+    try:
+        from tvtoon import setpieces as SP
+        sets = ", ".join(sorted(list(SP.SHOPS) + list(SP.THINGS)))
+    except Exception:
+        sets = "tea, sweets, grocery, shop, tubewell, well, shrine, busstop, lamppost, haystack, cart, postbox, bench"
+    kind = "a Bengali horror story (night, grown-ups)" if bot == "horror" else "a Bengali family cartoon story"
+    return f"""You are the production designer AND the director of {kind} drawn as a 2D cartoon. Read the WHOLE story
+and plan every scene the way a film production house would, so the pictures follow the story exactly.
+
+{_story_text(story)}
+
+Our drawn WORLDS (choose only these ids):
+{worlds}
+Room kinds when world = ghar: {", ".join(ROOMS)} (hall = a rajbari / palace / zamindar hall or a royal court).
+Set pieces we can stand in a place: {sets}.
+
+Rules:
+- The real place of each scene from what HAPPENS there (a royal court / sabha = ghar + hall + throne; inside a temple =
+  temple; a cremation ground = shmashan; a pond / river = pukur_ghat ...). Inside vs outside exactly as the story.
+- exterior: when a scene is INSIDE a building we can show from outside (a rajbari / zamindar house -> zamindar_bari,
+  a temple -> temple, a house -> village_courtyard, a station building -> station), give that outside world, and
+  establish=true the FIRST time the story enters it (the drone shot of the building, then the inside).
+- era: the time the story lives in. modern=false for any story before ~1900 or a village untouched by modern things:
+  then no city_street / station / bus / tram / toto in it.
+- shot_style: calm | tense | intimate | epic | reverent | comic - from what the scene feels like.
+- hour 0-24 (horror scenes are night unless the story says day), weather: clear | rain | storm | fog | wind.
+- setpieces: only those that the story puts there (a tea stall where people drink tea at a stall ...). Max 1 a scene.
+- Never invent places the story does not have.
+
+Answer ONLY JSON: {{"era": "...", "modern": true, "scenes": [{{"i": 0, "world": "...", "room": "", "exterior": "",
+"establish": false, "throne": false, "hour": 21.5, "weather": "clear", "setpiece": "", "shot_style": "calm",
+"camera": "one short line"}}]}}"""
+
+
+def _ask(prompt):
+    key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GEMINI_API_KEY_2")
+    if not key or os.environ.get("MOCK") == "1":
+        return None
+    try:
+        from tvtoon import director_ai as DA
+        for k in [os.environ.get(x) for x in ("GEMINI_API_KEY", "GEMINI_API_KEY_2", "GEMINI_API_KEY_3")]:
+            if k:
+                r = DA._call(prompt, k, timeout=120)
+                if isinstance(r, dict) and r.get("scenes"):
+                    return r
+    except Exception:
+        return None
+    return None
+
+
+OLD_RX = re.compile(r"18[0-9]{2}|17[0-9]{2}|রাজা|মহারাজ|জমিদার|নবাব|পাল্কি|পালকি|তারাপীঠ|সাধক|তন্ত্র|মহাভারত|রামায়ণ|"
+                    r"পুরাণ|দেবতা|ঠাকুরমার|king|raja|zamindar|nawab|palanquin|ancient|mythology|purana|"
+                    r"राजा|महाराज|ज़मींदार|पालकी", re.I)
+MODERN_RX = re.compile(r"মোবাইল|ফোন|টোটো|অটোতে|অটোয়|বাসে|বাসস্ট্যান্ড|ট্রেন|কম্পিউটার|মোটরগাড়ি|\bmobile\b|\bphone\b|"
+                       r"\btoto\b|\bauto-?rickshaw\b|\bbus\b|\btrain\b|\bcar\b|\bcomputer\b|\blaptop\b|মেট্রো|"
+                       r"मोबाइल|फोन|बस|ट्रेन", re.I)
+YEAR_RX = re.compile(r"(1[5-8][0-9]{2})")
+
+
+def rules(story, bot="horror"):
+    """the bible by rules (no Gemini): the old word lists + establishing exteriors + era + styles"""
+    from tvtoon import story as STY
+    hint = " ".join(str(story.get(k, "")) for k in ("_setting_hint", "setting"))
+    scenes_txt = _story_text(dict(story, _setting_hint="", setting=""), max_lines=20)
+    yrs = [int(y) for y in YEAR_RX.findall(hint + " " + scenes_txt)]
+    modern = not ((yrs and min(yrs) < 1900) or (OLD_RX.search(hint + " " + scenes_txt) and not MODERN_RX.search(scenes_txt)))
+    out = {"era": "modern" if modern else "old", "modern": modern, "scenes": [], "by": "rules"}
+    seen_ext = set()
+    for i, sc in enumerate(story.get("scenes") or []):
+        place = str(sc.get("place", ""))
+        first = " ".join(str(l.get("text", "")) for l in (sc.get("lines") or [])[:3])
+        loc = STY.place_of(place + " " + first) if not place else STY.place_of(place)
+        txt_ = place + " " + first
+        if re.search(r"দরবার|রাজসভা|সভাঘর|সভায়|নাচঘর|বৈঠকখানা|সিংহাসন|durbar|darbar|royal court|throne|court of|"
+                     r"palace hall|grand hall|दरबार|राजसभा|सिंहासन", txt_, re.I):
+            loc = "ghar"                                   # a royal court / a palace hall is INSIDE
+        elif loc != "ghar" and re.search(r"ঘরের ভেতর|ঘরে ঢুক|ভেতরে|ভিতরে|কামরা|কক্ষ|শোবার ঘর|inside the|in the room|"
+                                         r"bedroom|chamber|कमरे|अंदर", txt_, re.I) \
+                and not re.search(r"মন্দিরের ভেতর|temple", txt_, re.I):
+            loc = "ghar"
+        room = STY.room_kind(txt_) if loc == "ghar" else ""
+        if loc == "ghar" and re.search(r"রাজবাড়ি|জমিদার|প্রাসাদ|মহল|palace|rajbari|zamindar|mansion|haveli|महल|हवेली", txt_, re.I) \
+                and room == "bedroom" and not re.search(r"শোবার|শয়ন|বিছানা|খাট|bedroom|bed ", txt_, re.I):
+            room = "hall"
+        if loc == "village_courtyard" and re.search(r"পথ(?![ঀ-৿])|পথে|রাস্তা|\broad\b|\bpath\b|रास्ते|सड़क", place, re.I):
+            loc = "village_road"
+        ext = EXTERIOR_OF.get(room, "")
+        if loc == "ghar" and re.search(r"রাজবাড়ি|জমিদার|প্রাসাদ|palace|rajbari|zamindar|mansion|haveli|महल|हवेली", txt_, re.I):
+            ext = "zamindar_bari"
+        if loc == "ghar" and re.search(r"মন্দির|temple|mandir|मंदिर", place + first, re.I):
+            loc, room, ext = "temple", "", ""
+        est = bool(ext) and ext not in seen_ext
+        if ext:
+            seen_ext.add(ext)
+        mood = str(sc.get("mood", "")).lower()
+        style = ("tense" if bot == "horror" and mood in ("scare", "eerie", "creepy", "tense", "fear") else
+                 "comic" if mood in ("funny", "comic", "happy") else
+                 "reverent" if re.search(r"দেব|ঠাকুর|পুজো|প্রার্থনা|god|pray|puja|मां|देव", first, re.I) else
+                 "intimate" if len({l.get("speaker") for l in (sc.get("lines") or [])}) <= 3 else "calm")
+        out["scenes"].append({"i": i, "world": loc, "room": room, "exterior": ext, "establish": est,
+                              "throne": bool(re.search(r"সভা|দরবার|সিংহাসন|sabha|darbar|court|throne|सभा|दरबार", place + first, re.I)),
+                              "hour": None, "weather": "", "setpiece": "", "shot_style": style, "camera": ""})
+    return out
+
+
+def _clean(bible, story, bot):
+    from tvtoon import locations as LOC
+    try:
+        LOC._register_interiors()
+    except Exception:
+        pass
+    worlds = set(LOC.LOCATIONS) | {"ride"}
+    n = len(story.get("scenes") or [])
+    fb = rules(story, bot)
+    got = {int(s.get("i", -1)): s for s in (bible or {}).get("scenes") or [] if isinstance(s, dict)}
+    modern = bool((bible or {}).get("modern", fb["modern"]))
+    scenes = []
+    for i in range(n):
+        s = dict(fb["scenes"][i])
+        g = got.get(i) or {}
+        if g.get("world") in worlds:
+            s["world"] = g["world"]
+        if s["world"] == "ghar":
+            s["room"] = g.get("room") if g.get("room") in ROOMS else (s.get("room") or "bedroom")
+        else:
+            s["room"] = ""
+        if not modern and s["world"] in MODERN_LOCS:
+            s["world"] = "village_road" if s["world"] != "school" else "village_courtyard"
+        ext = g.get("exterior", s.get("exterior", ""))
+        s["exterior"] = ext if ext in worlds and ext not in ("ghar", "sky") and s["world"] in (
+            "ghar", "train_inside", "bus_inside", "tram_inside") else ""
+        s["establish"] = bool(g.get("establish", s.get("establish"))) and bool(s["exterior"])
+        s["throne"] = bool(g.get("throne", s.get("throne"))) and s["room"] == "hall"
+        try:
+            h = float(g.get("hour"))
+            s["hour"] = h if 0 <= h <= 24 else None
+        except (TypeError, ValueError):
+            s["hour"] = None
+        s["weather"] = g.get("weather") if g.get("weather") in WEATHERS else ""
+        s["setpiece"] = str(g.get("setpiece") or "")[:20]
+        s["shot_style"] = g.get("shot_style") if g.get("shot_style") in STYLES else s["shot_style"]
+        s["camera"] = str(g.get("camera") or "")[:160]
+        s["variant"] = variant_of(story, f"{s['world']}|{s['room']}")
+        scenes.append(s)
+    seen = set()                                           # the drone shot only the first time a building is entered
+    for s in scenes:
+        if s["establish"] and s["exterior"] in seen:
+            s["establish"] = False
+        if s["exterior"]:
+            seen.add(s["exterior"])
+    return {"era": str((bible or {}).get("era") or fb["era"])[:60], "modern": modern, "scenes": scenes,
+            "by": "gemini" if bible else "rules", "key": _key(story)}
+
+
+def build(story, bot="horror", log=print, cache_dir=None):
+    """-> the production bible (also kept in story['_preprod'] and assets/preprod/<key>.json)"""
+    if not on() or not story.get("scenes"):
+        return None
+    k = _key(story)
+    have = story.get("_preprod")
+    if isinstance(have, dict) and have.get("key") == k and have.get("scenes"):
+        return have
+    cache_dir = cache_dir or os.path.join(os.path.dirname(HERE), "assets", "preprod")
+    path = os.path.join(cache_dir, f"{k}.json")
+    try:
+        with open(path, encoding="utf-8") as f:
+            bib = json.load(f)
+        if bib.get("scenes"):
+            story["_preprod"] = bib
+            return bib
+    except Exception:
+        pass
+    raw = _ask(_prompt(story, bot))
+    bib = _clean(raw, story, bot)
+    story["_preprod"] = bib
+    try:
+        os.makedirs(cache_dir, exist_ok=True)
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(bib, f, ensure_ascii=False, indent=1)
+    except Exception:
+        pass
+    try:
+        log(f"  pre-production ({bib['by']}): era {bib['era']}, worlds "
+            + ", ".join(f"{s['world']}{'/' + s['room'] if s['room'] else ''}{'+drone ' + s['exterior'] if s['establish'] else ''}"
+                        for s in bib["scenes"]))
+    except Exception:
+        pass
+    return bib

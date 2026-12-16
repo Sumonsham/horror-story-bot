@@ -461,6 +461,13 @@ def plan(story, category=""):
         if not any(w in p.lower() for w in STY.NIGHT + STY.DUSK + ["morning", "noon", "day", "সকাল", "দুপুর"]) \
                 and STY.hours_of(first_, "", inherit=-1.0) < 0:     # (26 Nov 2026: "বিকেলবেলা ..." in the lines counts)
             sc["place"] = p + ", sunny day" if p else "a village, sunny day"
+    try:                                                   # (16 Dec 2026) the production bible (preprod.py), made from
+        from tvtoon import preprod as PPD                  # the ORIGINAL story; the kids' day-time rule stays
+        bib = PPD.build(story, bot="cartoon")
+        if bib:
+            st["_preprod"] = bib
+    except Exception as e:
+        print("  pre-production skipped:", str(e)[:100])
     return STY.episode_from_story(st, cast=kids_cast(st, category))
 
 

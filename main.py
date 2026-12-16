@@ -9600,6 +9600,12 @@ def make_cutout_assets(story):
 def save_plan(slot, plan):
     if isinstance(plan, dict) and isinstance(plan.get("story"), dict) and not plan["story"].get("cartoon_cast"):
         design_story_cast(plan["story"])
+    try:                                             # (owner, 16 Dec 2026) the production bible made with the story:
+        from tvtoon import preprod as _PPD           # worlds, rooms, drone shots, era, set pieces, shot styles
+        if isinstance(plan, dict) and isinstance(plan.get("story"), dict):
+            _PPD.build(plan["story"], bot="horror", log=log)
+    except Exception as _e:
+        log("  pre-production skipped:", str(_e)[:100])
     plans = _jload(PLANS_FILE, {})
     today = dt.datetime.now(extras.IST).date()
     keep = {}

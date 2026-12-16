@@ -76,6 +76,26 @@ def _patch_spec(spec, patch):
     return out
 
 
+GRADES = [  # (warmth, saturation, hue shift in degrees) - a colour mood per story
+    (0.00, 1.00, 0), (0.06, 1.12, -4), (-0.05, 1.08, 6), (0.04, 0.92, 10), (-0.03, 1.15, -8), (0.08, 1.05, 3),
+    (-0.06, 0.95, -3), (0.02, 1.18, 8), (0.05, 0.98, -10), (-0.02, 1.10, 12)]
+
+
+def _grade(bgr, variant):
+    """a gentle per-story colour grade of the place (BGR uint8)"""
+    import cv2
+    warm, sat, hue = GRADES[int(variant) % len(GRADES)]
+    if not (warm or hue or sat != 1.0):
+        return bgr
+    hsv = cv2.cvtColor(bgr, cv2.COLOR_BGR2HSV).astype(np.int16)
+    hsv[..., 0] = (hsv[..., 0] + int(hue / 2)) % 180
+    hsv[..., 1] = np.clip(hsv[..., 1] * sat, 0, 255)
+    out = cv2.cvtColor(hsv.astype(np.uint8), cv2.COLOR_HSV2BGR).astype(np.float32)
+    out[..., 2] *= 1 + warm
+    out[..., 0] *= 1 - warm
+    return np.clip(out, 0, 255).astype(np.uint8)
+
+
 class Scene:
     def __init__(self, spec):
         from tvtoon import life as LF                      # the place's own people (life.py)
@@ -275,6 +295,24 @@ class Scene:
         self.transforms = []
         self.log = []
         self.duration = self._plan()
+        self._est = None
+        try:                                                # (16 Dec 2026) the building from a drone, then its inside
+            ext_ = self.spec.get("establish_ext")
+            if ext_ and os.getenv("TVTOON_ESTABLISH", "1") != "0" and self.duration > 7.0:
+                from tvtoon import locations as _LOC
+                _LOC._register_interiors()
+                if ext_ in _LOC.LOCATIONS:
+                    w_ = dict(self.spec.get("world") or {})
+                    w_.pop("kind", None)
+                    w_.pop("throne", None)
+                    self._est = Scene({"location": ext_, "world": w_, "fps": self.spec.get("fps", 24),
+                                       "size": [self.W, self.H], "aspect": self.spec.get("aspect", "16:9"),
+                                       "cast": [], "beats": [{"pause": 6.0, "at": 0}], "look": self.spec.get("look"),
+                                       "part_text": "", "subtitles": False})
+                    self._est._cam_override = self._est_cam
+                    self._est_dur = 4.0
+        except Exception:
+            self._est = None
         try:                                                # (15 Dec 2026) a vahana walks after its god
             if os.environ.get("TVTOON_VAHANA_FOLLOW") != "0":
                 for c in self.spec.get("cast", []):
@@ -369,10 +407,40 @@ class Scene:
             ctx.restore()
             ctx.restore()
 
+    STYLE_MAP = {   # (16 Dec 2026) the production bible's shot style turns the director's shot choices
+        "tense": {"wide": "medium", "full": "medium", "medium": "close", "two": "ots"},
+        "intimate": {"wide": "medium", "full": "medium", "two": "ots"},
+        "epic": {"close": "medium", "medium": "full", "ots": "two"},
+        "reverent": {"close": "medium", "medium": "full", "two": "wide"},
+        "comic": {"close": "medium", "ots": "two", "medium": "full"},
+        "calm": {},
+    }
+
+    def _shot_style(self, auto):
+        """every other shot of the scene takes its style's framing (tense = closer, epic / reverent = wider ...);
+        moves: tense pushes in, epic / reverent glide"""
+        st_ = self.spec.get("shot_style")
+        if not st_ or st_ not in self.STYLE_MAP or os.getenv("TVTOON_SHOT_STYLE", "1") == "0":
+            return auto
+        mp = self.STYLE_MAP[st_]
+        out = []
+        for k, (t0, t1, sh) in enumerate(auto):
+            sh = dict(sh)
+            if k % 2 == 1 and sh.get("type") in mp and sh.get("type") != "establish":
+                sh["type"] = mp[sh["type"]]
+            if st_ == "tense" and sh.get("type") in ("close", "medium") and "move" not in sh and k % 3 == 0:
+                sh["move"] = "push"
+            out.append((t0, t1, sh))
+        return out
+
     def _drone_ok(self):
         """a drone opening only over a painted OUTDOOR place (never in a room, the sky or a vehicle)"""
-        if os.getenv("TVTOON_DRONE", "1") == "0" or self.bg_surface is None or not getattr(self, "_bg_h", None):
+        if os.getenv("TVTOON_DRONE", "1") == "0":
             return False
+        if self.bg_surface is None or not getattr(self, "_bg_h", None):
+            # (16 Dec 2026) our own drawn outdoor worlds get the drone opening too (the painted sets are off)
+            if self.world is None or os.getenv("TVTOON_DRONE_DRAWN", "1") == "0":
+                return False
         if getattr(self, "sky", False) or self.spec.get("location") in ("boat", "train_inside", "bus_inside", "tram_inside"):
             return False
         try:
@@ -695,6 +763,7 @@ class Scene:
             t0_, _t1, xa, xb = v.moves[-1]
             v.moves[-1] = (t0_, max(t, t0_ + 2.0) + 1.0, xa, xb)
         auto.sort(key=lambda r: r[0])
+        auto = self._shot_style(auto)
         if self.spec.get("new_place") and auto and not any(sh.get("type") == "establish" for _a, _b, sh in auto[:1]) \
                 and self._drone_ok() and self.W >= self.H and t > 9.0:
             # (owner, 15 Dec 2026 10:10) a new outdoor place opens with the drone shot (the first 4 s); the story's
@@ -985,6 +1054,11 @@ class Scene:
                 # (owner, 15 Dec 2026 10:10: "drone shot ei gulo keno nei?") a new outdoor place opens like a drone
                 # shot: high and wide over the whole painted place, then gliding down and forward onto the people
                 dk = G.ease(min(1.0, max(0.0, (t - shot.get("t0", 0.0)) / 5.0)))
+                if self.bg_surface is None:                # our drawn world: from high over the whole place
+                    z0 = max(self.W / 4600.0, self.H / 1150.0, z * 0.5)
+                    cy0 = 540.0
+                    z = math.exp(math.log(z0) + (math.log(z) - math.log(z0)) * dk)
+                    return cx - 420 * (1 - dk), cy0 + (cy - cy0) * dk, z
                 pw_ = BG.WORLD_W + 1400.0
                 z_lo = max(self.W / pw_ * 1.01, self.H / max(1.0, self._bg_h) * 1.01)
                 z0 = max(z_lo, z * 0.62)
@@ -1210,6 +1284,8 @@ class Scene:
     def camera(self, t):
         """(centre x, centre y, zoom) in world px. Hard cuts between shots, or an eased camera move when the shot
         asks for it ('trans': 'ease'); never a dissolve."""
+        if getattr(self, "_cam_override", None) is not None:
+            return self._cam_override(t)
         idx = None
         for i, s_ in enumerate(self.shots):
             if s_["t0"] <= t:
@@ -1252,7 +1328,38 @@ class Scene:
         return cx, cy, z
 
     # -------------------------------------------------------------- render
+    def _wcam(self, cam):
+        """(16 Dec 2026) each story sees ANOTHER stretch of the drawn place: the world slides under the camera by its
+        variant (the ground is level, so feet stay on it)"""
+        v = int(getattr(self.world, "variant", 0) or 0) if self.world is not None else 0
+        if not v or os.getenv("TVTOON_VARIANTS") == "0" or self.spec.get("location") in ("ghar", "boat", "sky") or \
+                str(self.spec.get("location", "")).endswith("_inside"):
+            return cam
+        return (cam[0] + ((v * 373) % 1500) - 750, cam[1], cam[2])
+
+    def _est_cam(self, t):
+        """the drone over the outside of the building: high and wide, gliding down toward its door"""
+        k = G.ease(min(1.0, max(0.0, t / 4.2)))
+        z0 = max(self.W / 4400.0, self.H / 1120.0)            # never past the top / bottom of the drawn world
+        z1 = max(self.W / 2300.0, self.H / 900.0)
+        z = math.exp(math.log(z0) + (math.log(z1) - math.log(z0)) * k)
+        return 1250.0 + 350.0 * k, 540.0 + 120.0 * k, z
+
     def render_frame(self, t, bg=None, subtitles=None):
+        est_ = getattr(self, "_est", None)
+        if est_ is not None and t < self._est_dur:
+            img_e = est_.render_frame(t)
+            fade_ = (t - (self._est_dur - 0.5)) / 0.5
+            if fade_ <= 0:
+                return img_e
+            img_i = self._render_frame(t, bg, subtitles)
+            try:
+                return (img_e.astype(np.float32) * (1 - fade_) + img_i.astype(np.float32) * fade_).astype(np.uint8)
+            except Exception:
+                return img_i
+        return self._render_frame(t, bg, subtitles)
+
+    def _render_frame(self, t, bg=None, subtitles=None):
         # Dynamic wind for natural spring-driven hair & cloth motion (boosted when riding or leaning out window)
         active_ride = any(self.riding(c, t) is not None for c in self.order)
         breeze = 0.25 * math.sin(t * 1.7) + 0.15 * math.cos(t * 2.9)
@@ -1350,7 +1457,7 @@ class Scene:
             ctx.rectangle(-5000, BG.WORLD_H + 190, 15000, 5000)
             ctx.fill()
         elif self.world is not None:
-            self.world.draw_back(ctx, self.W, self.H, cam, t)
+            self.world.draw_back(ctx, self.W, self.H, self._wcam(cam), t)
             sh = self.shot_at(t)
             blur = {"close": 3.0, "reaction": 3.0, "ecu": 4.5, "ots": 2.0, "medium": 1.2}.get(sh.get("type") if sh else "", 0)
             if blur:                                           # depth of field: the background softens in close shots
@@ -1406,6 +1513,15 @@ class Scene:
                 _SP.draw_thing(ctx, self, t, self._night(t))
             except Exception:
                 pass
+        try:                                           # (16 Dec 2026) every story's place its own colour mood
+            v_ = int(getattr(self.world, "variant", 0) or 0) if self.world is not None else 0
+            if v_ and os.getenv("TVTOON_VARIANTS") != "0":
+                surf.flush()
+                arr_ = np.ndarray((self.H, surf.get_stride() // 4, 4), np.uint8, surf.get_data())
+                arr_[:, : self.W, :3] = _grade(np.ascontiguousarray(arr_[:, : self.W, :3]), v_)
+                surf.mark_dirty()
+        except Exception:
+            pass
         self._pencil_done = False
         try:                                           # (owner, 16 Dec 2026) the pencil finish on the PLACE only - the
             from tvtoon import pencil as _PN           # people are drawn after it, crisp and in full colour
@@ -1519,11 +1635,11 @@ class Scene:
             # front of the people across the painting: only the weather and the light are kept
             try:
                 from tvtoon import world as _WD
-                self.world.draw_weather(ctx, self.W, self.H, cam, t, _WD.tod_palette(self.world.hour(t))[2])
+                self.world.draw_weather(ctx, self.W, self.H, self._wcam(cam), t, _WD.tod_palette(self.world.hour(t))[2])
             except Exception:
                 pass
         elif self.world is not None:
-            self.world.draw_front(ctx, self.W, self.H, cam, t)
+            self.world.draw_front(ctx, self.W, self.H, self._wcam(cam), t)
         for t0_, t1_, who_ in self.transforms:                 # the screen at the moment of the change
             k = t - t0_
             if 0.0 <= k <= 1.6:

@@ -880,3 +880,28 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   phrases + competitors' words; assets/idea_board.json). Notes -> brain.json `engine_notes` -> brain.rule -> every story
   brief; Bengali lines in the daily report (via `_GR_daily`). Gaming Videos = not our subject. Switches (=0 off):
   GROWTH_ENGINES, SEO_ENGINE, KEYWORDS, COMPETITORS, AUDIENCE, LENGTH_ENGINE, IDEA_BOARD. tests/test_growth_engines.py.
+- PRE-PRODUCTION ENGINE (owner, 16 Dec 2026 18:46: "background sob video te same thakche. Horror e apni sob push koren ni
+  ... Ekta rajbarir sova hole seta rajbarir vitore scene hobe, tar agey ekta rajbarir dron shot ... prottek golper jonno
+  ageyi golpo wise sob asset ... brain with logic er engine ... Tokhon tarapith ekta sosan chilo ... Ki rokom shot hobe
+  tar logic engine ... production house"). FOUND: the 16 Dec 2 PM horror ('The Unspoken Bride') drew EVERY scene in a
+  room ('ghar' - the word lists read 'chamber'/'room'), and every drawn world had fixed random seeds, so the same
+  place looked identical in every video. `tvtoon/preprod.py` (both repos): Gemini reads the WHOLE story and writes the
+  production bible (story['_preprod'], assets/preprod/<key>.json; made at WRITE time in horror `save_plan` / cartoon
+  `save_script`, else at the video run in bot.plan / kids.plan; rules fallback without Gemini): era + modern flag,
+  per scene the drawn WORLD (only our ids), ROOM kind, the EXTERIOR of an inside + `establish` (first entry), hour,
+  weather, a set piece, a throne, SHOT STYLE (calm / tense / intimate / epic / reverent / comic), a camera note, and a
+  VARIANT per story + place. story.episode_from_story uses it (world, room, hour, weather words, variant, old_era,
+  royal, throne; no toto / tram in an old story); bot.part_spec passes establish_ext / shot_style / setpiece_kind /
+  old_era. scene.py: `establish_ext` = a 4 s drone over the building's outside (a sub-Scene with `_est_cam`), crossfading
+  into the inside (TVTOON_ESTABLISH=0 off); the drone opening now works on our DRAWN worlds too (TVTOON_DRONE_DRAWN=0
+  off); `_shot_style` turns every other shot by the style (tense closer + push-ins, epic / reverent wider, intimate =
+  medium / over-the-shoulder, comic two-shots; TVTOON_SHOT_STYLE=0 off); VARIANTS (TVTOON_VARIANTS=0 off): world.py
+  shuffles / mirrors trees, huts, bushes, pond, the outdoor worlds' seeds mix the variant, the camera sees another
+  stretch of the place (`_wcam`), and a per-story colour grade of the place (`_grade`, before the people). rooms.py:
+  a royal court = a carpeted dais, gilded throne, chhatra and drapes (`_throne`; hall + sabha / darbar / raja words or
+  the bible); a rajbari room gets old rich walls (`royal`); no ceiling fan in an old story. locations.VillageRoad: an
+  old story = an earthen cart track with ruts, no poles / tarmac / tea steam; a modern road now runs BEHIND the people
+  (they stand on the verge in front; TVTOON_ROAD_BEHIND=0 = the old road under their feet). setpieces.plan takes the
+  bible's `setpiece_kind`. Cartoon: assets/series/bamakhepa.json `setting` (1837-1911 Birbhum, no electricity /
+  vehicles, Tarapith then a lonely cremation ground on the Dwarka with a small Tara temple) goes into the bible as
+  `_setting_hint`. TVTOON_PREPROD=0 = the old word lists alone.
