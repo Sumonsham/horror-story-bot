@@ -39,7 +39,7 @@
    "url": "https://en.wikipedia.org/wiki/Bhoota_(supernatural)",
    "day": "2026-12-08",
    "used": 4,
-   "score": 0.2,
+   "score": -0.2,
    "last_used": "2026-12-15@14"
   },
   {
@@ -94,9 +94,9 @@
    "source_title": "Kishōtenketsu",
    "url": "https://en.wikipedia.org/wiki/Kishōtenketsu",
    "day": "2026-12-12",
-   "used": 2,
+   "used": 3,
    "score": -0.4,
-   "last_used": "2026-12-12@20"
+   "last_used": "2026-12-17@14"
   },
   {
    "id": "0d0cb60b8a",
@@ -108,9 +108,9 @@
    "source_title": "Kishōtenketsu",
    "url": "https://en.wikipedia.org/wiki/Kishōtenketsu",
    "day": "2026-12-12",
-   "used": 4,
+   "used": 5,
    "score": 0.6,
-   "last_used": "2026-12-16@20"
+   "last_used": "2026-12-17@14"
   },
   {
    "id": "9427d34e15",
@@ -122,9 +122,9 @@
    "source_title": "Kishōtenketsu",
    "url": "https://en.wikipedia.org/wiki/Kishōtenketsu",
    "day": "2026-12-12",
-   "used": 8,
-   "score": 0.6,
-   "last_used": "2026-12-16@20"
+   "used": 9,
+   "score": 0.2,
+   "last_used": "2026-12-17@14"
   },
   {
    "id": "6901c665b7",
@@ -151,7 +151,7 @@
    "url": "https://en.wikipedia.org/wiki/Cliffhanger",
    "day": "2026-12-14",
    "used": 2,
-   "score": 0.0,
+   "score": -0.4,
    "last_used": "2026-12-15@20"
   },
   {
@@ -164,9 +164,9 @@
    "source_title": "Cliffhanger",
    "url": "https://en.wikipedia.org/wiki/Cliffhanger",
    "day": "2026-12-14",
-   "used": 5,
-   "score": 1.0,
-   "last_used": "2026-12-16@20"
+   "used": 6,
+   "score": 0.6,
+   "last_used": "2026-12-17@14"
   }
  ],
  "days": {
@@ -218,6 +218,10 @@
    "sources": [
     "wikipedia"
    ],
+   "new": 0
+  },
+  "2026-12-17": {
+   "sources": [],
    "new": 0
   }
  },
@@ -305,6 +309,12 @@
    "3d1db40b79",
    "0d0cb60b8a",
    "9427d34e15"
+  ],
+  "2026-12-17@14": [
+   "375453fbb6",
+   "3d1db40b79",
+   "0d0cb60b8a",
+   "9427d34e15"
   ]
  },
  "credited": [
@@ -319,7 +329,9 @@
   "2026-12-12@14",
   "2026-12-12@20",
   "2026-12-13@14",
-  "2026-12-14@14"
+  "2026-12-14@14",
+  "2026-12-15@14",
+  "2026-12-15@20"
  ],
  "studied": [
   "wiki:Bhoot (ghost)",
