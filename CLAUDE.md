@@ -853,3 +853,15 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   thakbe"; Wikipedia 'Tara (Mahavidya)': a lolling tongue, shared with Kali): spec face `tongue_out` (tara + kali) -
   puppet `_tongue_out` / profile draw the tongue out whenever she is silent; while she speaks (animator face
   `talking`) the normal talking mouth; never blood. TVTOON_TONGUE=0 off.
+- Clear pictures + the speaker on screen (owner, 16 Dec 2026 08:50, a 9:16 cartoon Reel: "Ei rokom jhapsa keno scene
+  gulo? ... Dialauge periye jachhe tobu kotha bolche na. Jokhon je conversation korche jar sathe takey toh dekhate hobe.
+  Camera shoot tao position onujayi"): (1) the pencil finish goes on the PLACE only, before the people are drawn
+  (`pencil.bg_only`, lighter hatching, more colour kept - night 0.82 / day 0.72); the people stay crisp in full colour
+  (TVTOON_PENCIL_ALL=1 = the old whole-frame graphite). (2) 9:16 talk framing (`scene.framing`, TVTOON_PORTRAIT_TALK=0
+  = before): the speaker chest-up and big, the listener's shoulder at the edge when near (shot / reverse shot),
+  two people from the knees up only when they fit - before, the tall film held both full-length and tiny, so no mouth
+  could be seen. (3) `bot._fuzzy_actor`: a speaker written a little differently from the cast ('ভোলানাথ দা',
+  'Bholanath Babu') was taken for narration (no mouth, no camera on him) - honorifics ignored, one name inside the other
+  counts when exactly one cast member fits (TVTOON_FUZZY_SPEAKER=0 off). (4) BUG: flight.py's cloud stream and skyfx.py's
+  lightning both used `scene._skyfx` -> "'NoneType' object has no attribute 'draw_back'" made scenes 3 and 11 of the
+  16 Dec 7 AM cartoon fall back to the old pictures; flight now has its own `_flightfx`.

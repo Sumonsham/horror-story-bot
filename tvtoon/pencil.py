@@ -37,7 +37,14 @@ def _hatch(H, W):
     return _CACHE[key]
 
 
-def apply(img):
+def bg_only():
+    """(owner, 16 Dec 2026 08:50: "Ei rokom jhapsa keno scene gulo?" - the whole frame in graphite made the people grey
+    and the night murky) the pencil finish goes on the PLACE only; the people are drawn crisp, in full colour, on top.
+    TVTOON_PENCIL_ALL=1 = the old whole-frame finish"""
+    return os.environ.get("TVTOON_PENCIL_ALL") != "1"
+
+
+def apply(img, keep=None, hatch=1.0):
     """img: H x W x 3 uint8 (BGR or RGB - the colour is kept in the same order) -> the pencil-drawn frame"""
     import cv2
     H, W = img.shape[:2]
@@ -50,13 +57,14 @@ def apply(img):
     tone = gray / 255.0
     dark1 = np.clip((0.62 - tone) / 0.35, 0, 1)                                   # hatching in the mid tones
     dark2 = np.clip((0.36 - tone) / 0.3, 0, 1)                                    # crossed in the shadows
-    shade = 1.0 - 0.38 * dark1 * h1 - 0.42 * dark2 * h2 - 0.25 * dark2
+    shade = 1.0 - hatch * (0.38 * dark1 * h1 + 0.42 * dark2 * h2 + 0.25 * dark2)
     body = 0.16 + 0.84 * np.power(tone, 0.85)                                    # night stays dark: the tone is
     graphite = np.clip(lines * shade * body * 250.0 + paper + 6.0, 0, 255)         # laid in graphite, not paper white
-    try:
-        keep = float(os.environ.get("TVTOON_PENCIL_COLOR") or 0.5)
-    except ValueError:
-        keep = 0.38
+    if keep is None:
+        try:
+            keep = float(os.environ.get("TVTOON_PENCIL_COLOR") or 0.5)
+        except ValueError:
+            keep = 0.5
     # the scene's own colour, laid under the graphite like a thin wash
     wash = f * (graphite[..., None] / 255.0)
     out = graphite[..., None] * (1.0 - keep) + wash * keep * 1.25

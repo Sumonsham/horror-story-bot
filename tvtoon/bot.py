@@ -15,6 +15,7 @@ If anything fails for a scene, main.py makes that scene the classic way (nothing
 import copy
 import json
 import os
+import re
 import subprocess
 
 from tvtoon import characters as CH
@@ -37,6 +38,30 @@ def plan(story):
 def _names(ep):
     """story speaker name (lower case) -> actor id"""
     return {str(k).lower(): v["actor"] for k, v in ep.get("cast", {}).items()}
+
+
+_HON = ("babu", "da", "dada", "di", "didi", "kaka", "mama", "mashi", "pishi", "ji", "bhai", "shri", "sri", "mr", "mrs",
+        "বাবু", "দা", "দাদা", "দি", "দিদি", "কাকা", "মামা", "মাসি", "পিসি", "জি", "ভাই", "শ্রী", "মশাই", "মশায়")
+
+
+def _fuzzy_actor(names, speaker):
+    """(owner, 16 Dec 2026: "Dialogue periye jachhe tobu kotha bolche na") a line whose speaker is written a little
+    differently from the cast ('ভোলানাথ দা' / 'Bholanath' / 'bholanath babu') was taken for narration: nobody's mouth
+    moved and the camera did not go to him. Honorifics, spaces and dots are ignored, and one name inside the other
+    counts - only when exactly ONE cast name fits."""
+    sp = str(speaker or "").strip().lower()
+    if not sp or sp in ("narrator", "কথক", "সূত্রধর", "narration") or os.environ.get("TVTOON_FUZZY_SPEAKER") == "0":
+        return None
+
+    def norm(x):
+        ws = [w for w in re.split(r"[\s\.\-_,]+", str(x).lower()) if w and w not in _HON]
+        return "".join(ws)
+    n_sp = norm(sp)
+    if len(n_sp) < 2:
+        return None
+    hits = {v for k, v in names.items() if norm(k) and (norm(k) == n_sp or (min(len(norm(k)), len(n_sp)) >= 3 and
+                                                                          (norm(k) in n_sp or n_sp in norm(k))))}
+    return hits.pop() if len(hits) == 1 else None
 
 
 def _setup_beats(base):
@@ -172,7 +197,7 @@ def part_spec(ep, si, lines, subs, line_wavs, dur, W, H, fps):
             break
         st, du, nar, tx = subs[k]
         text = str(ln.get("text", "")).strip()
-        actor = names.get(str(ln.get("speaker", "")).lower())
+        actor = names.get(str(ln.get("speaker", "")).lower()) or _fuzzy_actor(names, ln.get("speaker"))
         wav = line_wavs[k] if k < len(line_wavs) and line_wavs[k] and os.path.exists(line_wavs[k]) else None
         for a, (mode, txt) in anchors.items():                 # the change, finished before this line
             if a not in changed and mode == "before" and txt == text:

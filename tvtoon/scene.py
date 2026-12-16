@@ -1006,6 +1006,28 @@ class Scene:
                 hh_ = max(hh_, h + (self.height(c) - h) * w_)
             z = self.H / (hh_ * 1.6) if not portrait else self.W / 760.0
             return cx, gy - (0.30 if portrait else 0.40) * self.H / z, z
+        if portrait and typ in ("two", "ots", "medium") and os.getenv("TVTOON_PORTRAIT_TALK", "1") != "0" \
+                and not self.puppets[who].spec.get("animal"):
+            # (owner, 16 Dec 2026 08:50 on a 9:16 Reel: "jokhon je conversation korche ... takey toh dekhate hobe.
+            # Camera shoot tao position onujayi") a tall picture cannot hold two people standing apart at a readable
+            # size: the one who speaks is filmed from the chest up, big, and the one he speaks to is seen over the
+            # shoulder at the frame's edge when they stand near, or in the reverse shot of his own line
+            if typ == "two" and to:
+                ox = self.perf[to].x_at(t)
+                tall = max(self.reach(who, t), self.reach(to, t))
+                z2 = self.H / (tall * 1.05)                    # both from the knees up, when they fit
+                if abs(sx - ox) + 0.42 * tall < self.W / z2:
+                    return (sx + ox) / 2, min(gy, self.gy_eff(to, t)) - tall * 0.52, z2
+            z = self.H / (h * 0.78)
+            vw = self.W / z
+            cx = sx
+            if to:
+                ox = self.perf[to].x_at(t)
+                if abs(ox - sx) < 0.85 * vw:                    # near: the listener's shoulder at the edge
+                    cx = sx + max(-0.30 * vw, min(0.30 * vw, (ox - sx) * 0.5))
+                else:                                           # far: the speaker, a little room toward him
+                    cx = sx + (0.10 if ox > sx else -0.10) * vw
+            return cx, gy - h * 0.66, z
         if typ == "ots" and to and os.getenv("TVTOON_FRAME_FIX", "1") != "0":
             # (14 Dec 2026, owner: "pic ketey jachhe") over the shoulder of someone much taller / shorter (a child,
             # an animal, a bird on its branch) showed a body with its head cut off by the top of the picture
@@ -1247,8 +1269,8 @@ class Scene:
         sky_fx = None
         if getattr(self, "sky", False):                        # (2 Dec 2026) the clouds stream past a flight
             from tvtoon import flight as FL
-            if not hasattr(self, "_skyfx"):
-                self._skyfx = FL.SkyFX(horror=self.look() == "horror")
+            if getattr(self, "_flightfx", None) is None:   # (16 Dec 2026: its own name - skyfx.py's lightning used
+                self._flightfx = FL.SkyFX(horror=self.look() == "horror")   # self._skyfx too and broke flights)
             sky_fx = (FL, FL.stream_offset(list(self.perf.values()), t), FL.cruising(list(self.perf.values()), t))
             if self.world is not None and hasattr(self.world, "sky_off"):
                 self.world.sky_off = sky_fx[1]
@@ -1353,7 +1375,10 @@ class Scene:
             ctx.paint()
         if sky_fx:
             ctx.save()
-            self._skyfx.draw_back(ctx, self.W, self.H, cam, t, sky_fx[1], self.world.hour(t) if self.world else 12.0)
+            try:                                       # (16 Dec 2026: a sky-effect error made whole scenes fall back)
+                self._flightfx.draw_back(ctx, self.W, self.H, cam, t, sky_fx[1], self.world.hour(t) if self.world else 12.0)
+            except Exception:
+                pass
             ctx.restore()
             ctx.set_matrix(m)
         sun = self.world.sun_dx(t) if self.world is not None else 0.0
@@ -1381,6 +1406,19 @@ class Scene:
                 _SP.draw_thing(ctx, self, t, self._night(t))
             except Exception:
                 pass
+        self._pencil_done = False
+        try:                                           # (owner, 16 Dec 2026) the pencil finish on the PLACE only - the
+            from tvtoon import pencil as _PN           # people are drawn after it, crisp and in full colour
+            if _PN.on(self.spec) and _PN.bg_only():
+                surf.flush()
+                arr_ = np.ndarray((self.H, surf.get_stride() // 4, 4), np.uint8, surf.get_data())
+                night_ = (self.world.hour(t) >= 18.5 or self.world.hour(t) < 5.5) if self.world is not None else False
+                arr_[:, : self.W, :3] = _PN.apply(np.ascontiguousarray(arr_[:, : self.W, :3]),
+                                                  keep=0.82 if night_ else 0.72, hatch=0.45 if night_ else 0.7)
+                surf.mark_dirty()
+                self._pencil_done = True
+        except Exception:
+            pass
         items = [(self.depth[c], 1, i, c) for i, c in enumerate(self.order)]
         sh_ = self.shot_at(t)
         if self.life and (sh_ or {}).get("type") not in ("close", "ecu", "reaction", "ots"):
@@ -1468,8 +1506,11 @@ class Scene:
                 pass
         if sky_fx:
             ctx.save()
-            self._skyfx.draw_front(ctx, self.W, self.H, cam, t, sky_fx[1], sky_fx[2],
-                                   self.world.hour(t) if self.world else 12.0)
+            try:
+                self._flightfx.draw_front(ctx, self.W, self.H, cam, t, sky_fx[1], sky_fx[2],
+                                          self.world.hour(t) if self.world else 12.0)
+            except Exception:
+                pass
             ctx.restore()
             ctx.set_matrix(m)
         if self.world is not None and self.bg_surface is not None and hasattr(self.world, "draw_weather") \
@@ -1518,7 +1559,7 @@ class Scene:
                 self._skyfx = None
         try:                                           # (owner, 15 Dec 2026) the pencil-sketch finish
             from tvtoon import pencil as _PN
-            if _PN.on(self.spec):
+            if _PN.on(self.spec) and not getattr(self, "_pencil_done", False):
                 img = _PN.apply(np.ascontiguousarray(img))
         except Exception:
             pass

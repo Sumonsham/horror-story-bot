@@ -1133,3 +1133,27 @@ def test_tara_tongue_16dec():
         a = np.ndarray((1400, 600, 4), np.uint8, surf.get_data())[..., :3].astype(int)   # BGRA
         return int(((a[..., 2] > 180) & (a[..., 1] < 90) & (a[..., 0] > 50) & (a[..., 0] < 110)).sum())
     assert reds(False, None) > reds(True, "X") + 200
+
+
+def test_jhapsa_talk_and_flight_16dec():
+    """(owner, 16 Dec 2026 08:50) pencil on the place only, the speaker big in 9:16, a fuzzy speaker name still speaks,
+    and a flight with storm words no longer crashes ('NoneType' object has no attribute 'draw_back')"""
+    import os
+    os.environ["MOCK"] = "1"
+    from tvtoon import scene as SC, bot, kids  # noqa: F401
+    cast = [{"id": "haripada", "x": 900}, {"id": "gopal", "x": 1500}]
+    beats = [{"pause": 1.0, "at": 0}, {"who": "haripada", "say": "দাদা, শুনছেন?", "to": "gopal", "at": 1.0},
+             {"pause": 1.5, "at": 4.0}]
+    S = SC.Scene({"location": "village_road", "world": {"hours": [[0, 21]]}, "fps": 24, "size": [720, 1280],
+                  "aspect": "9:16", "cast": cast, "beats": beats})
+    S.render_frame(1.6)
+    assert S._pencil_done
+    cx, cy, z = S.framing({"type": "ots", "to": "gopal"}, 1.6)
+    assert z > S.W / 620.0 * 1.3                       # closer than the old knees-down portrait framing
+    assert bot._fuzzy_actor({"ভোলানাথ": "a1", "শম্ভু": "a2"}, "ভোলানাথ দা") == "a1"
+    assert bot._fuzzy_actor({"ভোলানাথ": "a1"}, "narrator") is None
+    F = SC.Scene({"location": "sky", "world": {"hours": [[0, 12]]}, "fps": 24, "size": [640, 360],
+                  "cast": [{"id": "hanuman", "x": 1000}], "part_text": "আকাশে বিদ্যুৎ চমকাল, ঝড় উঠল। হনুমান উড়ে চলল।",
+                  "beats": [{"pause": 3.0, "at": 0}]})
+    F.render_frame(1.0)
+    F.render_frame(1.5)
