@@ -38,9 +38,9 @@
    "source_title": "Japanese horror",
    "url": "https://en.wikipedia.org/wiki/Japanese_horror",
    "day": "2026-12-08",
-   "used": 5,
+   "used": 6,
    "score": 0.0,
-   "last_used": "2026-12-13@14"
+   "last_used": "2026-12-16@14"
   },
   {
    "id": "c3c882e5a4",
@@ -80,9 +80,9 @@
    "source_title": "Rule of thirds",
    "url": "https://en.wikipedia.org/wiki/Rule_of_thirds",
    "day": "2026-12-10",
-   "used": 3,
+   "used": 4,
    "score": 0.0,
-   "last_used": "2026-12-14@20"
+   "last_used": "2026-12-16@14"
   },
   {
    "id": "f006fc1b24",
@@ -153,6 +153,47 @@
    "used": 1,
    "score": 0.0,
    "last_used": "2026-12-14@20"
+  },
+  {
+   "id": "7c70fe79ab",
+   "kind": "camera",
+   "name": "Canted Lens Horizon Skew",
+   "how": "Rotate the camera 15 to 45 degrees along the roll axis of the lens, breaking the horizontal plane so that environmental verticals become hard diagonals. Frame the subject off-center along the diagonal slope to evoke psychological instability or malevolent presence.",
+   "check": "The horizon and vertical lines of the scene run diagonally across the frame rather than parallel to the edges.",
+   "source": "wikipedia",
+   "source_title": "Dutch angle",
+   "url": "https://en.wikipedia.org/wiki/Dutch_angle",
+   "day": "2026-12-16",
+   "used": 1,
+   "score": 0.0,
+   "last_used": "2026-12-16@14"
+  },
+  {
+   "id": "9fa2d1d312",
+   "kind": "editing",
+   "name": "Opposing Tilt Alternating Cuts",
+   "how": "Cut directly between two consecutive shots whose camera horizons are rolled in opposite directions, alternating from a rightward cant to a leftward cant. Use this rapid inversion during moments of escalating panic or psychological unraveling to physically disorient the viewer.",
+   "check": "The dominant diagonal axis of the shot reverses direction immediately across the cut.",
+   "source": "wikipedia",
+   "source_title": "Dutch angle",
+   "url": "https://en.wikipedia.org/wiki/Dutch_angle",
+   "day": "2026-12-16",
+   "used": 1,
+   "score": 0.0,
+   "last_used": "2026-12-16@14"
+  },
+  {
+   "id": "59c4a1505b",
+   "kind": "camera",
+   "name": "Oblique Axis Tracking Move",
+   "how": "Lock the camera at an off-level roll angle and execute a dolly or tracking push along the established tilted axis rather than parallel to the flat ground. Maintain the off-kilter perspective while moving dynamically through space to heighten the sense of a distorted reality.",
+   "check": "The camera moves linearly through the environment while maintaining a locked, tilted horizon throughout the entire motion.",
+   "source": "wikipedia",
+   "source_title": "Dutch angle",
+   "url": "https://en.wikipedia.org/wiki/Dutch_angle",
+   "day": "2026-12-16",
+   "used": 0,
+   "score": 0.0
   }
  ],
  "days": {
@@ -199,6 +240,12 @@
   "2026-12-15": {
    "sources": [],
    "new": 0
+  },
+  "2026-12-16": {
+   "sources": [
+    "wikipedia"
+   ],
+   "new": 3
   }
  },
  "uses": {
@@ -281,6 +328,12 @@
    "a2824ba43c",
    "c3c882e5a4",
    "d74d923496"
+  ],
+  "2026-12-16@14": [
+   "7c70fe79ab",
+   "e89e4c9abf",
+   "3990e88fef",
+   "9fa2d1d312"
   ]
  },
  "studied": [
@@ -291,6 +344,8 @@
   "wiki:Silhouette",
   "writer:Roger Deakins",
   "writer:Mike Flanagan (The Haunting of Hill House)",
-  "wiki:Foley (filmmaking)"
+  "wiki:Foley (filmmaking)",
+  "wiki:Dutch angle",
+  "writer:James Wan (The Conjuring)"
  ]
 }
