@@ -5193,7 +5193,7 @@
    "yt_views": 0,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-13T10:34+00:00"
+   "checked": "2026-12-16T10:34+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -6156,7 +6156,7 @@
    "yt_avg_s": 101,
    "yt_avg_pct": 5.8,
    "yt_drop_at": 4,
-   "checked": "2026-12-13T10:34+00:00"
+   "checked": "2026-12-16T10:34+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -6409,13 +6409,13 @@
   "stats": {
    "likes": 1,
    "comments": 2,
-   "views": 56,
+   "views": 60,
    "length_s": 1310,
-   "yt_views": 52,
-   "yt_avg_s": 93,
-   "yt_avg_pct": 7.1,
+   "yt_views": 56,
+   "yt_avg_s": 90,
+   "yt_avg_pct": 6.9,
    "yt_drop_at": 3,
-   "checked": "2026-12-13T10:34+00:00"
+   "checked": "2026-12-16T10:34+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -7205,13 +7205,13 @@
   "stats": {
    "likes": 1,
    "comments": 1,
-   "views": 126,
+   "views": 138,
    "length_s": 1099,
-   "yt_views": 120,
-   "yt_avg_s": 30,
-   "yt_avg_pct": 2.8,
+   "yt_views": 130,
+   "yt_avg_s": 40,
+   "yt_avg_pct": 3.7,
    "yt_drop_at": 3,
-   "checked": "2026-12-13T10:34+00:00"
+   "checked": "2026-12-16T10:34+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -7236,7 +7236,7 @@
    "yt_avg_s": 19,
    "yt_avg_pct": 42.7,
    "yt_drop_at": 17,
-   "checked": "2026-12-13T10:34+00:00"
+   "checked": "2026-12-16T10:34+00:00"
   }
  },
  {
@@ -7374,7 +7374,7 @@
    "likes": 0,
    "comments": 0,
    "views": 0,
-   "checked": "2026-12-13T10:34+00:00"
+   "checked": "2026-12-16T10:34+00:00"
   }
  },
  {
@@ -7514,13 +7514,13 @@
   "stats": {
    "likes": 1,
    "comments": 2,
-   "views": 139,
+   "views": 162,
    "length_s": 1013,
-   "yt_views": 122,
-   "yt_avg_s": 73,
-   "yt_avg_pct": 7.3,
+   "yt_views": 162,
+   "yt_avg_s": 76,
+   "yt_avg_pct": 7.6,
    "yt_drop_at": 3,
-   "checked": "2026-12-13T10:34+00:00"
+   "checked": "2026-12-16T10:34+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -8230,7 +8230,7 @@
    "yt_views": 1,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-13T10:34+00:00"
+   "checked": "2026-12-16T10:34+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -8389,7 +8389,7 @@
    "yt_views": 1,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-13T10:34+00:00"
+   "checked": "2026-12-16T10:34+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -9340,7 +9340,7 @@
    "yt_views": 1,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-13T10:34+00:00"
+   "checked": "2026-12-16T10:34+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -10290,7 +10290,7 @@
    "yt_views": 1,
    "yt_avg_s": 8,
    "yt_avg_pct": 0.5,
-   "checked": "2026-12-13T10:34+00:00"
+   "checked": "2026-12-16T10:34+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -10414,7 +10414,7 @@
    "yt_views": 3,
    "yt_avg_s": 584,
    "yt_avg_pct": 40.7,
-   "checked": "2026-12-13T10:34+00:00"
+   "checked": "2026-12-16T10:34+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -11405,7 +11405,7 @@
    "yt_views": 0,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-13T10:34+00:00"
+   "checked": "2026-12-16T10:34+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -12409,12 +12409,12 @@
   "stats": {
    "likes": 1,
    "comments": 2,
-   "views": 0,
+   "views": 1,
    "length_s": 1042,
    "yt_views": 0,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-13T10:34+00:00"
+   "checked": "2026-12-16T10:34+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -13256,7 +13256,23 @@
   "district_week": "hooghly",
   "diary": "লোকবিশ্বাস অনুযায়ী, কালবৈশাখী ঝড়ের রাতে নদী বা ঘাটের জলে অপঘাতে মৃত মানুষের অতৃপ্ত আত্মা বিশেষ শক্তি লাভ করে এবং তীরের কোনো জীবন্ত মানুষকে আকর্ষণের চেষ্টা করে। এই ধরনের লোককাহিনিতে গ্রামীণ বাংলার নদীমাতৃক জনপদের প্রাচীন ট্র্যাজেডি ও জলের রহস্যময় হাতছানির নানা প্রচলিত বয়ান পাওয়া যায়।",
   "district": "hooghly",
-  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-15-14.mp4"
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-15-14.mp4",
+  "stats": {
+   "likes": 0,
+   "comments": 2,
+   "views": 1,
+   "length_s": 1534,
+   "yt_views": 0,
+   "yt_avg_s": 0,
+   "yt_avg_pct": 0,
+   "checked": "2026-12-16T10:34+00:00"
+  },
+  "title_test": {
+   "result": "swapped",
+   "views_before": 1,
+   "at": "2026-12-16T10:35+00:00",
+   "thumb": true
+  }
  },
  {
   "date": "2026-12-15T14:29+00:00",
@@ -13417,7 +13433,17 @@
   "diary": "লোকবিশ্বাস অনুযায়ী, নদী বা জলাশয়ের গভীর কাদা ও চরাঞ্চলে অশরীরী আত্মার অস্তিত্ব থাকে বলে অনেকে মনে করেন। গ্রামীণ লোককথায় প্রায়ই এমন স্থানকে অলৌকিক শক্তির আধার হিসেবে বর্ণনা করা হয় যেখানে মানুষের যাতায়াত বিপজ্জনক বলে গণ্য করা হয়।",
   "tagline": "কাদার গভীরে লুকিয়ে কার অভিশাপ?",
   "district": "nadia",
-  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-15-20.mp4"
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-15-20.mp4",
+  "stats": {
+   "likes": 1,
+   "comments": 2,
+   "views": 2,
+   "length_s": 2123,
+   "yt_views": 0,
+   "yt_avg_s": 0,
+   "yt_avg_pct": 0,
+   "checked": "2026-12-16T10:34+00:00"
+  }
  },
  {
   "date": "2026-12-15T14:31+00:00",
@@ -13426,7 +13452,16 @@
   "from_video": "_47PRv4Jxvs",
   "title": "তারানাথ তান্ত্রিক #1: পুরোনো দেওয়ালের গোপন বন্দিনী 🕯️ 😱 #shorts",
   "youtube": "enT9tsuIYGU",
-  "facebook": null
+  "facebook": null,
+  "stats": {
+   "likes": 0,
+   "comments": 0,
+   "views": 13,
+   "yt_views": 0,
+   "yt_avg_s": 0,
+   "yt_avg_pct": 0,
+   "checked": "2026-12-16T10:34+00:00"
+  }
  },
  {
   "date": "2026-12-16T08:31+00:00",
@@ -13547,5 +13582,163 @@
   "diary": "লোকবিশ্বাস অনুযায়ী, মেদিনীপুরের উপকূলবর্তী নোনা খাঁড়ি ও নদীমাতৃক অঞ্চলের তলদেশে বহু প্রাচীন অতৃপ্ত আত্মা এবং জলদেবতার অভিশাপ লুকিয়ে থাকে বলে অনেকে মনে করেন। এই ধরণের জলজ লোককথায় অপমৃত্যুর শিকার মানুষেরা জলের নিচে নিজেদের সংসার পাতে বলে বিশ্বাস করা হয়।",
   "district": "n24",
   "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-16-14.mp4"
+ },
+ {
+  "date": "2026-12-16T14:31+00:00",
+  "lang": "bn",
+  "slot": "2026-12-16@20",
+  "pending_comments": [
+   {
+    "id": "2188636771729937",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1508519958089114",
+    "after": 1797432300.0
+   },
+   {
+    "id": "2946518322393729",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1508519958089114",
+    "after": 1797503700.0
+   }
+  ],
+  "pub_off": 0,
+  "source": null,
+  "idea_used": null,
+  "trend_used": "an ORIGINAL new story on the same topic as this week's much-watched video 'তারানাথ তান্ত্রিক ও ঘাটশিলায় আঁধার ঘনালে' (only the topic - our own place, people, events and twist)",
+  "len_arm": null,
+  "listener_score": 4.0,
+  "fresh": {
+   "opening": "the narrator meeting a stranger on a journey",
+   "telling": "a doctor / teacher / postman telling his strangest case",
+   "ghost": "a spirit bound to an object",
+   "twist": "two stories that turn out to be one",
+   "setting": "a winter fog town",
+   "fear": "a race against time",
+   "shape": "frame",
+   "details": [
+    "a heavy iron gramophone needle-head encased in a thick glob of hardened red sealing wax th",
+    "the persistent, metallic chirping of a broken wind-up tin toy cricket trapped inside a hol",
+    "the sharp, briny scent of preserved green olives in brine mixed with the stale, chalky sme",
+    "the local town belief that painting a single white dot on the bottom of a tea-saucer keeps",
+    "the everyday habit of bracing sagging floor-timbers by stuffing them with discarded, ruste"
+   ]
+  },
+  "style_pick": {
+   "sample": "style_sample_2.mp3",
+   "why": "events, story",
+   "also": null
+  },
+  "discovery_id": null,
+  "story_class": null,
+  "true_sources": null,
+  "crossover": null,
+  "opening": "place",
+  "category": "tantrik",
+  "question_post": null,
+  "title_b": "ঘাটশিলার সেই অভিশপ্ত পাঁচতলা ইমারতের রহস্য 😱",
+  "theme": "an ORIGINAL new story on the same topic as this week's much-watched video 'তারানাথ তান্ত্রিক ও ঘাটশিলায় আঁধার ঘনালে' (only the topic - our own place, people, events and twist)",
+  "format": "Taranath Tantrik telling his own true experience to Kishori, in first person",
+  "part": 0,
+  "continues": false,
+  "series_id": null,
+  "title": "তারানাথ তান্ত্রিক #7: লাল গালা ও টিনের ঝিঁঝিঁ",
+  "festival": null,
+  "summary": "উনিশশো ৫৮ সালের মে মাসের এক তপ্ত দুপুরে উত্তর কলকাতার গলিতে ভেসে এলো তীব্র পচা আচারি গন্ধ আর ধাতব টিনের ঝিঁঝিঁর শব্দ। ঘাটশিলার শ্মশানঘেঁষা পাঁচতলা ইমারতের ফাটল ধরা দেয়ালের আড়ালে লুকিয়ে ছিল ভবানী সর্দারের লাল গালার গোপন সিল। ম্যানেজার হেমন্ত স্যান্যাল কি পেরেছিলেন সেই মহামারী পিশাচের অভিশাপ থেকে বাঁচতে?",
+  "sequel_of": null,
+  "best_comment_id": null,
+  "special": "taranath",
+  "viewer_story_id": null,
+  "classic_id": null,
+  "episode_summary": null,
+  "karna_origin": null,
+  "hidden": 0,
+  "mystery_answer": 0,
+  "facebook": "1508519958089114",
+  "youtube": "SrvEJQj45C4",
+  "fb_reel": "2188636771729937",
+  "fb_story": "1675387011046331",
+  "fb_reel2": "2946518322393729",
+  "yt_short": "OlBYREDtm5I",
+  "thumb_src": "bot",
+  "timeline": {
+   "len": 1344,
+   "parts": [
+    [
+     0,
+     "⚡ ঝলক"
+    ],
+    [
+     8,
+     "শুরু"
+    ],
+    [
+     46,
+     "অভিশপ্ত শুরু"
+    ],
+    [
+     108,
+     "তারানাথ ও কিশোরী"
+    ],
+    [
+     206,
+     "স্কাইলাইন ম্যানশন"
+    ],
+    [
+     282,
+     "ম্যানেজারের দপ্তর"
+    ],
+    [
+     366,
+     "রহস্যময় চিহ্ন"
+    ],
+    [
+     463,
+     "শ্মশানের অভিশাপ"
+    ],
+    [
+     526,
+     "দেয়ালের তাণ্ডব"
+    ],
+    [
+     616,
+     "সীমানা লঙ্ঘন"
+    ],
+    [
+     671,
+     "গোপন অপরাধের স্বীকারোক্তি"
+    ],
+    [
+     732,
+     "ছায়াবৃত অদৃশ্য আক্রমণ"
+    ],
+    [
+     781,
+     "সাবল ও ফাটলের উন্মোচন"
+    ],
+    [
+     855,
+     "লাল গালার গোপন রহস্য"
+    ],
+    [
+     925,
+     "প্রহরী আত্মার সত্য"
+    ],
+    [
+     994,
+     "পরিত্যাগের সিদ্ধান্ত"
+    ],
+    [
+     1074,
+     "স্মৃতির অন্তরালে"
+    ],
+    [
+     1131,
+     "অদৃশ্য সঙ্গীর ছায়া"
+    ]
+   ]
+  },
+  "hook_style": "voice",
+  "diary": "লোকবিশ্বাস অনুযায়ী, শ্মশান বা পরিত্যক্ত স্থানে তান্ত্রিক সাধনার গোপন বস্তু বা সিল লুকিয়ে রাখলে তা অশুভ শক্তির আধার হয়ে ওঠে। বাংলার লোককথায় এমন বস্তুর সাথে পিশাচ বা প্রেতাত্মার সংযোগের কথা প্রায়ই শোনা যায়।",
+  "tagline": "দেয়ালের খাঁজে বন্দি কোন রক্তচোষা মহামারী পিশাচ?",
+  "district": "kolkata",
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-16-20.mp4"
  }
 ]
