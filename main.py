@@ -19116,14 +19116,28 @@ except Exception as _e:
     print("autopilot not loaded:", _e)
 
 
+try:                                                 # (owner, 16 Dec 2026) the growth engines' SEO desk first,
+    import growth_engines as _GE                     # then the policy officer, then the upload (YouTube + Facebook)
+    post_to_youtube = _GE.wrap_youtube(post_to_youtube, HERE, log=log)
+    post_to_facebook = _GE.wrap_facebook(post_to_facebook, HERE, log=log)
+except Exception as _e:
+    print("growth engines not loaded:", _e)
+
+
 def _GR_daily(history, yh_):
     """(11 Dec 2026) the growth desk: episode reports from the platforms' own numbers + cautious lessons"""
     try:
         import growth_report as GR
-        return GR.daily(history, ASSETS, yh_, env("FB_PAGE_TOKEN") or None, log=log)
+        out_ = GR.daily(history, ASSETS, yh_, env("FB_PAGE_TOKEN") or None, log=log) or []
     except Exception as e:
         log("  growth desk skipped:", str(e)[:100])
-        return None
+        out_ = []
+    try:                                             # (16 Dec 2026) keywords, SEO, competitors, audience, length, ideas
+        import growth_engines as GE
+        out_ += GE.daily("horror", history, ASSETS, yh_, env("FB_PAGE_TOKEN") or None, log=log) or []
+    except Exception as e:
+        log("  growth engines skipped:", str(e)[:100])
+    return out_ or None
 
 
 if __name__ == "__main__":

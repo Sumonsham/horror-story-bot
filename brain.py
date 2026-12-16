@@ -367,6 +367,9 @@ def rule(assets_dir, today_topics=()):
     if mem.get("growth_notes"):                   # (11 Dec 2026, growth_report: the platforms' own numbers, >= 5 a group)
         out.append("What OUR numbers show (patterns from enough episodes, not rules): "
                    + " ".join(f"- {r}" for r in mem["growth_notes"]))
+    if mem.get("engine_notes"):                   # (16 Dec 2026, growth_engines: competitors, audience, length, ideas)
+        out.append("The growth engines (search phrases, this week's most watched of our kind, our audience): "
+                   + " ".join(f"- {r}" for r in mem["engine_notes"]))
     gaps = [g for g in mem.get("gaps") or [] if g.get("offered", 0) < 2]
     if gaps:
         g = gaps[0]

@@ -865,3 +865,18 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   counts when exactly one cast member fits (TVTOON_FUZZY_SPEAKER=0 off). (4) BUG: flight.py's cloud stream and skyfx.py's
   lightning both used `scene._skyfx` -> "'NoneType' object has no attribute 'draw_back'" made scenes 3 and 11 of the
   16 Dec 7 AM cartoon fall back to the old pictures; flight now has its own `_flightfx`.
+- Growth engines (owner, 16 Dec 2026 09:22, a creator-tool menu picture: "Duto bot ei ei engine gulo add kore din.
+  Youtube and facebook duto tei jeno kaaj kore"): `growth_engines.py` (same file in both repos; `ENGINES` maps all 22
+  menu items to the file that does each - many existed). New: keyword generator (YouTube + Google search suggestions,
+  free, cached a day in assets/keywords.json), tags generator (500-letter limit), SEO ANALYSIS on every upload
+  (`wrap_youtube` / `wrap_facebook` in both main.py, BEFORE the policy officer: YouTube - title length / searched words
+  near the start, the description's first 150 letters, 3 hashtags when none, more than 15 cut to 12, a 'search words'
+  line, tags; Facebook - first 125 letters, at most 5 hashtags; the TITLE is never rewritten here; assets/seo_log.json),
+  thumbnail click score (local 0-10), competitor analysis (weekly YouTube Data API search of our niche's most watched
+  full videos of 7 days: length, live hour, title length, repeating words - craft only; Facebook has no API for other
+  pages), audience insights (weekly YouTube Analytics age / gender / country / device / subscribed; Facebook page
+  insights when allowed; assets/audience.json), optimal length / watch time (from episode_metrics: the 3-minute range
+  watched longest, >= 3 videos a range), idea board (daily, Gemini: 5 video + 5 Shorts ideas of our own from the search
+  phrases + competitors' words; assets/idea_board.json). Notes -> brain.json `engine_notes` -> brain.rule -> every story
+  brief; Bengali lines in the daily report (via `_GR_daily`). Gaming Videos = not our subject. Switches (=0 off):
+  GROWTH_ENGINES, SEO_ENGINE, KEYWORDS, COMPETITORS, AUDIENCE, LENGTH_ENGINE, IDEA_BOARD. tests/test_growth_engines.py.
