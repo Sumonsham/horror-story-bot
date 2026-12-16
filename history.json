@@ -12777,7 +12777,8 @@
   "title_test": {
    "result": "kept",
    "views": 10
-  }
+  },
+  "keep30": 57.1
  },
  {
   "date": "2026-12-14T08:59+00:00",
@@ -12939,7 +12940,8 @@
   "title_test": {
    "result": "kept",
    "views": 28
-  }
+  },
+  "keep30": 25.0
  },
  {
   "date": "2026-12-14T14:39+00:00",
@@ -13278,13 +13280,7 @@
   "date": "2026-12-15T14:29+00:00",
   "lang": "bn",
   "slot": "2026-12-15@20",
-  "pending_comments": [
-   {
-    "id": "2262855314608502",
-    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1902391887868828",
-    "after": 1797417300.0
-   }
-  ],
+  "pending_comments": [],
   "pub_off": 0,
   "source": null,
   "idea_used": null,
@@ -13588,11 +13584,6 @@
   "lang": "bn",
   "slot": "2026-12-16@20",
   "pending_comments": [
-   {
-    "id": "2188636771729937",
-    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1508519958089114",
-    "after": 1797432300.0
-   },
    {
     "id": "2946518322393729",
     "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1508519958089114",

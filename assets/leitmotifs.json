@@ -97,7 +97,7 @@
  },
  "anirban": {
   "motif": "dark sitar drone",
-  "stories": 1
+  "stories": 2
  },
  "rini": {
   "motif": "soft eerie music box melody",
@@ -265,7 +265,7 @@
  },
  "haripada": {
   "motif": "soft ghostly choir",
-  "stories": 2
+  "stories": 3
  },
  "mandira": {
   "motif": "soft eerie music box melody",
@@ -469,6 +469,34 @@
  },
  "hemanta": {
   "motif": "eerie flute melody",
+  "stories": 1
+ },
+ "satyaki": {
+  "motif": "gentle santoor melody",
+  "stories": 1
+ },
+ "subodh": {
+  "motif": "low tanpura drone",
+  "stories": 2
+ },
+ "nibaran": {
+  "motif": "soft ghostly choir",
+  "stories": 1
+ },
+ "debu": {
+  "motif": "distant temple bell",
+  "stories": 1
+ },
+ "rimi": {
+  "motif": "low cello drone",
+  "stories": 1
+ },
+ "brishti": {
+  "motif": "low tanpura drone",
+  "stories": 1
+ },
+ "madhurima": {
+  "motif": "slow harmonium chord",
   "stories": 1
  }
 }

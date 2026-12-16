@@ -11285,5 +11285,312 @@
    "missing_fields": [],
    "complete": false
   }
+ },
+ "0f2d5f841d6d": {
+  "name": "Brishti",
+  "look": "22-year-old Bengali woman with long dark wavy hair in a messy ponytail, pale skin, wearing a blue rainy-patterned saree, wide terrified brown eyes.",
+  "design": {
+   "skin": [
+    196,
+    206,
+    214
+   ],
+   "skin_dark": [
+    152,
+    160,
+    166
+   ],
+   "hair": [
+    18,
+    18,
+    22
+   ],
+   "hair_style": "open_long",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    150,
+    96,
+    52
+   ],
+   "shirt_dark": [
+    117,
+    74,
+    40
+   ],
+   "lower": [
+    150,
+    96,
+    52
+   ],
+   "shawl": [
+    70,
+    120,
+    190
+   ],
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 0.94,
+   "build": 0.9,
+   "sari": true
+  },
+  "evidence": [
+   "মহিলা, তরুণ",
+   "skin: 'pale'",
+   "hair: messy",
+   "saree (রং লেখা আছে)"
+  ],
+  "source": "offline-rules",
+  "audit": {
+   "drawn": [
+    "22-year-old Bengali woman",
+    "long dark wavy hair in a messy ponytail",
+    "pale skin",
+    "wearing a blue rainy-patterned saree",
+    "wide terrified brown eyes"
+   ],
+   "not_drawn": [],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": true
+  }
+ },
+ "27eab7157ab8": {
+  "name": "Madhurima",
+  "look": "26-year-old Bengali woman with straight dark brown shoulder-length hair, sharp pale face, wearing a dark green cotton saree, tense cautious eyes.",
+  "design": {
+   "skin": [
+    196,
+    206,
+    214
+   ],
+   "skin_dark": [
+    152,
+    160,
+    166
+   ],
+   "hair": [
+    18,
+    18,
+    22
+   ],
+   "hair_style": "bun",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    60,
+    130,
+    60
+   ],
+   "shirt_dark": [
+    46,
+    101,
+    46
+   ],
+   "lower": [
+    60,
+    130,
+    60
+   ],
+   "shawl": [
+    70,
+    120,
+    190
+   ],
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 0.94,
+   "build": 0.9,
+   "sari": true
+  },
+  "evidence": [
+   "মহিলা, তরুণ",
+   "skin: 'pale'",
+   "saree (রং লেখা আছে)",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "26-year-old Bengali woman",
+    "straight dark brown shoulder-length hair",
+    "sharp pale face",
+    "wearing a dark green cotton saree",
+    "tense cautious eyes"
+   ],
+   "not_drawn": [],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": true
+  }
+ },
+ "e391e97e3589": {
+  "name": "Haripada",
+  "look": "65-year-old grey-haired Bengali caretaker, wearing a faded khaki shirt and white dhoti, wrinkled weather-worn face, trembling hands holding a heavy flashlight.",
+  "design": {
+   "skin": [
+    110,
+    150,
+    196
+   ],
+   "skin_dark": [
+    80,
+    112,
+    150
+   ],
+   "hair": [
+    150,
+    154,
+    160
+   ],
+   "hair_style": "bald",
+   "beard": [
+    215,
+    218,
+    222
+   ],
+   "moustache": null,
+   "shirt": [
+    100,
+    150,
+    170
+   ],
+   "shirt_dark": [
+    78,
+    117,
+    132
+   ],
+   "lower": [
+    228,
+    230,
+    232
+   ],
+   "shawl": null,
+   "feet": [
+    40,
+    48,
+    60
+   ],
+   "height": 1.0,
+   "build": 1.05,
+   "hem": 22,
+   "sleeve": "elbow",
+   "dhoti": true
+  },
+  "evidence": [
+   "পুরুষ, বৃদ্ধ",
+   "hair colour: grey",
+   "shirt",
+   "dhoti",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "65-year-old grey-haired Bengali caretaker",
+    "wearing a faded khaki shirt",
+    "white dhoti",
+    "wrinkled weather-worn face"
+   ],
+   "not_drawn": [
+    "trembling hands holding a heavy flashlight"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "417194357b99": {
+  "name": "Subodh",
+  "look": "60-year-old spectral man wrapped tightly in thick green insulation tape over his head and face, burnt skin visible under torn shirtsleeves, glowing hollow eyes.",
+  "design": {
+   "skin": [
+    196,
+    206,
+    214
+   ],
+   "skin_dark": [
+    156,
+    164,
+    171
+   ],
+   "hair": [
+    225,
+    228,
+    230
+   ],
+   "hair_style": "bald",
+   "beard": [
+    215,
+    218,
+    222
+   ],
+   "moustache": null,
+   "shirt": [
+    60,
+    130,
+    60
+   ],
+   "shirt_dark": [
+    46,
+    101,
+    46
+   ],
+   "lower": [
+    196,
+    200,
+    204
+   ],
+   "shawl": null,
+   "feet": [
+    40,
+    48,
+    60
+   ],
+   "height": 1.0,
+   "build": 1.05,
+   "hem": 22,
+   "sleeve": "elbow",
+   "ghost": true,
+   "alpha": 0.78,
+   "float": 16.0,
+   "ink": [
+    60,
+    40,
+    50
+   ],
+   "glow_eyes": [
+    210,
+    240,
+    250
+   ],
+   "pale": true,
+   "mist": true
+  },
+  "evidence": [
+   "পুরুষ, বৃদ্ধ",
+   "shirt",
+   "ghost: see-through, floating, glowing eyes",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "60-year-old spectral man wrapped tightly in thick green insulation tape over his head",
+    "face",
+    "burnt skin visible under torn shirtsleeves",
+    "glowing hollow eyes"
+   ],
+   "not_drawn": [],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": true
+  }
  }
 }
