@@ -24,9 +24,9 @@
    "source_title": "Bhoota",
    "url": "https://en.wikipedia.org/wiki/Bhoota_(supernatural)",
    "day": "2026-12-08",
-   "used": 5,
+   "used": 6,
    "score": 0.2,
-   "last_used": "2026-12-13@14"
+   "last_used": "2026-12-17@20"
   },
   {
    "id": "20fa77656d",
@@ -38,9 +38,9 @@
    "source_title": "Bhoota",
    "url": "https://en.wikipedia.org/wiki/Bhoota_(supernatural)",
    "day": "2026-12-08",
-   "used": 4,
+   "used": 5,
    "score": -0.2,
-   "last_used": "2026-12-15@14"
+   "last_used": "2026-12-17@20"
   },
   {
    "id": "a173d5ff26",
@@ -52,9 +52,9 @@
    "source_title": "In mediās rēs",
    "url": "https://en.wikipedia.org/wiki/In_medias_res",
    "day": "2026-12-10",
-   "used": 7,
+   "used": 8,
    "score": -2.0,
-   "last_used": "2026-12-13@14"
+   "last_used": "2026-12-17@20"
   },
   {
    "id": "0b79f1bab9",
@@ -122,9 +122,9 @@
    "source_title": "Kishōtenketsu",
    "url": "https://en.wikipedia.org/wiki/Kishōtenketsu",
    "day": "2026-12-12",
-   "used": 9,
+   "used": 10,
    "score": 0.2,
-   "last_used": "2026-12-17@14"
+   "last_used": "2026-12-17@20"
   },
   {
    "id": "6901c665b7",
@@ -314,6 +314,12 @@
    "375453fbb6",
    "3d1db40b79",
    "0d0cb60b8a",
+   "9427d34e15"
+  ],
+  "2026-12-17@20": [
+   "4e822346d4",
+   "a173d5ff26",
+   "20fa77656d",
    "9427d34e15"
   ]
  },
