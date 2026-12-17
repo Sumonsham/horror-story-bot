@@ -67,7 +67,7 @@
    "url": "https://en.wikipedia.org/wiki/In_medias_res",
    "day": "2026-12-10",
    "used": 5,
-   "score": -1.6,
+   "score": -0.6,
    "last_used": "2026-12-16@14"
   },
   {
@@ -81,7 +81,7 @@
    "url": "https://en.wikipedia.org/wiki/In_medias_res",
    "day": "2026-12-10",
    "used": 4,
-   "score": -1.2,
+   "score": -0.2,
    "last_used": "2026-12-16@14"
   },
   {
@@ -109,7 +109,7 @@
    "url": "https://en.wikipedia.org/wiki/Kishōtenketsu",
    "day": "2026-12-12",
    "used": 5,
-   "score": 0.6,
+   "score": 1.6,
    "last_used": "2026-12-17@14"
   },
   {
@@ -123,7 +123,7 @@
    "url": "https://en.wikipedia.org/wiki/Kishōtenketsu",
    "day": "2026-12-12",
    "used": 10,
-   "score": 0.2,
+   "score": 2.2,
    "last_used": "2026-12-17@20"
   },
   {
@@ -137,7 +137,7 @@
    "url": "https://en.wikipedia.org/wiki/Cliffhanger",
    "day": "2026-12-14",
    "used": 2,
-   "score": 1.0,
+   "score": 2.0,
    "last_used": "2026-12-16@20"
   },
   {
@@ -165,8 +165,47 @@
    "url": "https://en.wikipedia.org/wiki/Cliffhanger",
    "day": "2026-12-14",
    "used": 6,
-   "score": 0.6,
+   "score": 2.6,
    "last_used": "2026-12-17@14"
+  },
+  {
+   "id": "2f6af80579",
+   "kind": "structure",
+   "name": "Catalyst Value Obsolescence Shift",
+   "how": "Introduce an earthly, covetable prize or mundane quest in the opening act that drives the protagonist into a perilous, forbidden setting. Once the supernatural horror awakens, systematically strip this initial prize of all dramatic value, forcing the protagonist to abandon their worldly pursuit entirely in favor of visceral survival. The forgotten object can be left discarded in the background while raw human terror takes full narrative focus.",
+   "check": "Verify that the material objective driving the protagonist in the first act becomes completely worthless and discarded by the time the climax unfolds.",
+   "source": "wikipedia",
+   "source_title": "MacGuffin",
+   "url": "https://en.wikipedia.org/wiki/MacGuffin",
+   "day": "2026-12-18",
+   "used": 0,
+   "score": 0.0
+  },
+  {
+   "id": "0dd5174acd",
+   "kind": "suspense",
+   "name": "Asymmetric Antagonist Motivation Anchor",
+   "how": "Drive the threatening entity with an absolute, relentless obsession to retrieve or protect a specific cryptic item or secret. Keep the human protagonist completely indifferent to or ignorant of this item's true nature, so that the horror springs from being caught in the collateral carnage of an incomprehensible, single-minded pursuit. Tension mounts because the monster's actions are rigidly purposeful while the victim can only react in blind panic.",
+   "check": "Confirm that the malevolent entity's actions are governed by an external target or secret that the protagonist neither comprehends nor personally values.",
+   "source": "wikipedia",
+   "source_title": "MacGuffin",
+   "url": "https://en.wikipedia.org/wiki/MacGuffin",
+   "day": "2026-12-18",
+   "used": 0,
+   "score": 0.0
+  },
+  {
+   "id": "95456bcf07",
+   "kind": "atmosphere",
+   "name": "Occluded Object Sensory Provocation",
+   "how": "Center an audio narrative around a mysterious container, relic, or recorded message whose interior contents are never explicitly explained or described to the listener. Instead, convey its horrific power entirely through character vocal reactions, sudden acoustic distortions, and irrational behavioral breaks in anyone who perceives it. The unknown nature of the trigger amplifies the auditory dread, allowing the listener's imagination to construct the worst possible horror.",
+   "check": "Ensure that the focal talisman or vessel's exact contents are never revealed or explained, while its presence reliably triggers intense auditory and atmospheric disturbance.",
+   "source": "wikipedia",
+   "source_title": "MacGuffin",
+   "url": "https://en.wikipedia.org/wiki/MacGuffin",
+   "day": "2026-12-18",
+   "used": 0,
+   "score": 0.0
   }
  ],
  "days": {
@@ -223,6 +262,12 @@
   "2026-12-17": {
    "sources": [],
    "new": 0
+  },
+  "2026-12-18": {
+   "sources": [
+    "wikipedia"
+   ],
+   "new": 3
   }
  },
  "uses": {
@@ -337,7 +382,9 @@
   "2026-12-13@14",
   "2026-12-14@14",
   "2026-12-15@14",
-  "2026-12-15@20"
+  "2026-12-15@20",
+  "2026-12-16@14",
+  "2026-12-16@20"
  ],
  "studied": [
   "wiki:Bhoot (ghost)",
@@ -349,6 +396,8 @@
   "writer:Ambrose Bierce",
   "wiki:Cliffhanger",
   "wiki:Foreshadowing",
-  "writer:Algernon Blackwood"
+  "writer:Algernon Blackwood",
+  "writer:Sharatchandra (Srikanta's cremation-ground night)",
+  "wiki:MacGuffin"
  ]
 }
