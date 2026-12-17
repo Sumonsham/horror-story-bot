@@ -6581,7 +6581,7 @@
    "yt_avg_s": 60,
    "yt_avg_pct": 5.9,
    "yt_drop_at": 4,
-   "checked": "2026-12-14T04:37+00:00"
+   "checked": "2026-12-17T10:35+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -6605,7 +6605,7 @@
    "yt_views": 3,
    "yt_avg_s": 16,
    "yt_avg_pct": 36.1,
-   "checked": "2026-12-14T04:37+00:00"
+   "checked": "2026-12-17T10:35+00:00"
   }
  },
  {
@@ -7648,7 +7648,7 @@
    "yt_views": 1,
    "yt_avg_s": 303,
    "yt_avg_pct": 25.5,
-   "checked": "2026-12-14T04:37+00:00"
+   "checked": "2026-12-17T10:35+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -8537,7 +8537,7 @@
    "yt_views": 1,
    "yt_avg_s": 172,
    "yt_avg_pct": 19.7,
-   "checked": "2026-12-14T04:37+00:00"
+   "checked": "2026-12-17T10:35+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -8674,13 +8674,13 @@
   "stats": {
    "likes": 1,
    "comments": 2,
-   "views": 31,
+   "views": 32,
    "length_s": 1086,
-   "yt_views": 25,
-   "yt_avg_s": 120,
-   "yt_avg_pct": 11.1,
-   "yt_drop_at": 5,
-   "checked": "2026-12-14T04:37+00:00"
+   "yt_views": 32,
+   "yt_avg_s": 171,
+   "yt_avg_pct": 15.8,
+   "yt_drop_at": 6,
+   "checked": "2026-12-17T10:35+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -9477,7 +9477,7 @@
    "yt_views": 2,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-14T04:37+00:00"
+   "checked": "2026-12-17T10:35+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -9501,7 +9501,7 @@
    "yt_views": 38,
    "yt_avg_s": 23,
    "yt_avg_pct": 50.7,
-   "checked": "2026-12-14T04:37+00:00"
+   "checked": "2026-12-17T10:35+00:00"
   }
  },
  {
@@ -9624,7 +9624,7 @@
    "yt_views": 1,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-14T04:37+00:00"
+   "checked": "2026-12-17T10:35+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -10561,7 +10561,7 @@
    "yt_views": 1,
    "yt_avg_s": 83,
    "yt_avg_pct": 4.4,
-   "checked": "2026-12-14T04:37+00:00"
+   "checked": "2026-12-17T10:35+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -10738,13 +10738,13 @@
   "stats": {
    "likes": 2,
    "comments": 2,
-   "views": 42,
+   "views": 48,
    "length_s": 1224,
-   "yt_views": 38,
-   "yt_avg_s": 181,
-   "yt_avg_pct": 14.8,
+   "yt_views": 42,
+   "yt_avg_s": 174,
+   "yt_avg_pct": 14.2,
    "yt_drop_at": 3,
-   "checked": "2026-12-14T10:34+00:00"
+   "checked": "2026-12-17T10:35+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -11580,9 +11580,9 @@
    "views": 2,
    "length_s": 1920,
    "yt_views": 2,
-   "yt_avg_s": 82,
-   "yt_avg_pct": 4.3,
-   "checked": "2026-12-14T04:37+00:00"
+   "yt_avg_s": 1,
+   "yt_avg_pct": 0.1,
+   "checked": "2026-12-17T10:35+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -11743,10 +11743,10 @@
    "comments": 2,
    "views": 3,
    "length_s": 1765,
-   "yt_views": 2,
-   "yt_avg_s": 4,
-   "yt_avg_pct": 0.3,
-   "checked": "2026-12-14T10:34+00:00"
+   "yt_views": 3,
+   "yt_avg_s": 16,
+   "yt_avg_pct": 0.9,
+   "checked": "2026-12-17T10:35+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -11768,7 +11768,7 @@
    "yt_views": 1,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-14T10:34+00:00"
+   "checked": "2026-12-17T10:35+00:00"
   }
  },
  {
@@ -12592,12 +12592,12 @@
   "stats": {
    "likes": 0,
    "comments": 2,
-   "views": 2,
+   "views": 3,
    "length_s": 2508,
-   "yt_views": 0,
-   "yt_avg_s": 0,
-   "yt_avg_pct": 0,
-   "checked": "2026-12-14T04:37+00:00"
+   "yt_views": 3,
+   "yt_avg_s": 16,
+   "yt_avg_pct": 0.7,
+   "checked": "2026-12-17T10:35+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -12765,14 +12765,15 @@
   "diary": "লোকবিশ্বাস অনুযায়ী, তান্ত্রিক সাধনায় সিদ্ধ কোনো বস্তু বা পশুপাখির অঙ্গ লোভীর হাতে এলে তা মানুষের জীবনে চরম বিপর্যয় ডেকে আনতে পারে। বহু পুরানো কাল থেকেই অলৌকিক শক্তির অধিকারী এমন বস্তু নিয়ে নানা সাবধানবাণী প্রচলিত আছে।",
   "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-13-20.mp4",
   "stats": {
-   "likes": 0,
+   "likes": 1,
    "comments": 2,
-   "views": 3,
+   "views": 39,
    "length_s": 1715,
-   "yt_views": 0,
-   "yt_avg_s": 0,
-   "yt_avg_pct": 0,
-   "checked": "2026-12-14T10:34+00:00"
+   "yt_views": 14,
+   "yt_avg_s": 31,
+   "yt_avg_pct": 1.9,
+   "yt_drop_at": 3,
+   "checked": "2026-12-17T10:35+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -13467,13 +13468,7 @@
   "date": "2026-12-16T08:31+00:00",
   "lang": "bn",
   "slot": "2026-12-16@14",
-  "pending_comments": [
-   {
-    "id": "2383377552420255",
-    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1792652991800781",
-    "after": 1797482100.0
-   }
-  ],
+  "pending_comments": [],
   "pub_off": 0,
   "source": null,
   "idea_used": null,
@@ -13591,6 +13586,10 @@
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
    "checked": "2026-12-17T04:33+00:00"
+  },
+  "title_test": {
+   "result": "kept",
+   "views": 32
   }
  },
  {
@@ -13744,18 +13743,23 @@
   "diary": "লোকবিশ্বাস অনুযায়ী, শ্মশান বা পরিত্যক্ত স্থানে তান্ত্রিক সাধনার গোপন বস্তু বা সিল লুকিয়ে রাখলে তা অশুভ শক্তির আধার হয়ে ওঠে। বাংলার লোককথায় এমন বস্তুর সাথে পিশাচ বা প্রেতাত্মার সংযোগের কথা প্রায়ই শোনা যায়।",
   "tagline": "দেয়ালের খাঁজে বন্দি কোন রক্তচোষা মহামারী পিশাচ?",
   "district": "kolkata",
-  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-16-20.mp4"
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-16-20.mp4",
+  "stats": {
+   "likes": 1,
+   "comments": 2,
+   "views": 11,
+   "length_s": 1344,
+   "yt_views": 0,
+   "yt_avg_s": 0,
+   "yt_avg_pct": 0,
+   "checked": "2026-12-17T10:35+00:00"
+  }
  },
  {
   "date": "2026-12-17T08:20+00:00",
   "lang": "bn",
   "slot": "2026-12-17@14",
   "pending_comments": [
-   {
-    "id": "2246324166283828",
-    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1150883654502014",
-    "after": 1797497100.0
-   },
    {
     "id": "1011495674917009",
     "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1150883654502014",
@@ -13906,5 +13910,180 @@
   "hook_style": "voice",
   "diary": "লোকবিশ্বাস অনুযায়ী, জলাশয় বা পুকুরপাড়ের পুরনো তালগাছ অশুভ শক্তির আস্তানা হিসেবে বিবেচিত হয়। গ্রামীণ লোককথা বলে, পরিত্যক্ত বা গভীর জলাশয়ের আশেপাশে অশরীরী অস্তিত্বের আনাগোনা থাকে যা মানুষের মনে ভয়ের সঞ্চার করে।",
   "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-17-14.mp4"
+ },
+ {
+  "date": "2026-12-17T14:31+00:00",
+  "lang": "bn",
+  "slot": "2026-12-17@20",
+  "pending_comments": [
+   {
+    "id": "1883991995980921",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=2142691299695237",
+    "after": 1797518700.0
+   },
+   {
+    "id": "1650730549623935",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=2142691299695237",
+    "after": 1797590100.0
+   }
+  ],
+  "pub_off": 0,
+  "source": null,
+  "idea_used": null,
+  "trend_used": "A night-shift signalman at an abandoned Purulia railway cabin hears an old telegraph tapping out messages in a dead colleague's code.",
+  "len_arm": null,
+  "listener_score": 7.0,
+  "fresh": {
+   "opening": "a song or lullaby nobody should know",
+   "telling": "two friends taking turns to tell what each saw",
+   "ghost": "a ghost who repeats its last day",
+   "twist": "the victim is the one who caused it",
+   "setting": "a new high-rise flat",
+   "fear": "a family secret coming out",
+   "shape": "witness",
+   "details": [
+    "a heavy ceramic fuse-box handle wrapped tightly with a strip of frayed green insulation ta",
+    "the dry, rattling sound of a plastic grocery carry-bag rubbing endlessly against the balco",
+    "the distinct, chemical smell of stale mosquito-repellent liquid mixed with the sharp, sour",
+    "the local high-rise society belief that keeping an empty ceramic flower-pot on the south-f",
+    "an everyday apartment-dweller habit of wedging torn lottery tickets into the gaps of the s"
+   ]
+  },
+  "style_pick": {
+   "sample": "style_sample_3.mp3",
+   "why": "cabin, horror, night, railway",
+   "also": null
+  },
+  "discovery_id": null,
+  "story_class": null,
+  "true_sources": null,
+  "crossover": null,
+  "opening": "flash",
+  "category": "notun",
+  "question_post": null,
+  "title_b": "বাথরুমের ড্রেন থেকে কিসের শব্দ আসছিল? 📼",
+  "theme": "A night-shift signalman at an abandoned Purulia railway cabin hears an old telegraph tapping out messages in a dead colleague's code.",
+  "format": "old chowkidar Mahadeb reads one old entry from the visitors' book and that guest's night is told",
+  "part": 0,
+  "continues": false,
+  "series_id": null,
+  "title": "ডাকবাংলোর খাতা #2: চৌদ্দ তলার শেষ খাতা | ভৌতিক গল্প",
+  "festival": null,
+  "summary": "চোদ্দ তলার ১৪-বি ফ্ল্যাটে ঢুকতেই বাথরুমে এক পুরোনো ক্যাসেট প্লেয়ার খুঁজে পায় বৃষ্টি। টেপটা বাজতেই বেরিয়ে আসে এক বীভৎস ছড়া আর পোড়া তারের গন্ধ। বাবা কি কিছু লুকিয়ে রেখে গিয়েছিলেন? নাকি অন্য কেউ ফিরে এসেছে বিশ বছর আগের ঋণ শোধ করতে?",
+  "sequel_of": null,
+  "best_comment_id": null,
+  "special": "bungalow",
+  "viewer_story_id": null,
+  "classic_id": null,
+  "episode_summary": null,
+  "karna_origin": null,
+  "hidden": 0,
+  "mystery_answer": 0,
+  "facebook": "2142691299695237",
+  "youtube": "kK2SGG_QM64",
+  "fb_reel": "1883991995980921",
+  "fb_story": "1157482020355279",
+  "fb_reel2": "1650730549623935",
+  "yt_short": "kxhnDwqa2Cw",
+  "thumb_src": "bot",
+  "timeline": {
+   "len": 2078,
+   "parts": [
+    [
+     0,
+     "⚡ ঝলক"
+    ],
+    [
+     10,
+     "শুরু"
+    ],
+    [
+     51,
+     "বাথরুমের বিষাক্ত টেপ"
+    ],
+    [
+     225,
+     "তপ্ত ফিউজ বাক্স"
+    ],
+    [
+     319,
+     "জানলার পোড়া ছাপ"
+    ],
+    [
+     430,
+     "বারান্দার অদৃশ্য টান"
+    ],
+    [
+     535,
+     "কার্নিশের পাত্র"
+    ],
+    [
+     642,
+     "অদৃশ্য পায়ের ছাপ"
+    ],
+    [
+     741,
+     "হরিপদকাকুর স্বীকারোক্তি"
+    ],
+    [
+     854,
+     "ক্যাসেটের কণ্ঠস্বর"
+    ],
+    [
+     966,
+     "অতীতের পুনরাবৃত্তি"
+    ],
+    [
+     1086,
+     "বরফশীতল সংকেত"
+    ],
+    [
+     1204,
+     "প্যাঁচানো ইনসুলেশন টেপ"
+    ],
+    [
+     1325,
+     "বিশ বছর আগের পাপ"
+    ],
+    [
+     1415,
+     "অনন্ত বন্দিদশা"
+    ],
+    [
+     1550,
+     "চৌদ্দ তলার বন্ধ ঘর"
+    ],
+    [
+     1624,
+     "ডিজিটাল ফাইল ও ফিসফিসানি"
+    ],
+    [
+     1701,
+     "ভয়ংকর সত্যের উন্মোচন"
+    ],
+    [
+     1785,
+     "অচেনা হাসি"
+    ],
+    [
+     1879,
+     "রক্তের ঋণ"
+    ]
+   ]
+  },
+  "hook_style": "sound",
+  "diary": "লোকবিশ্বাস অনুযায়ী, পরিত্যক্ত বা দীর্ঘকাল অব্যবহৃত বাড়িতে অশরীরী আত্মার আনাগোনা থাকে এবং পুরোনো কোনো বস্তুর মাধ্যমে তারা নিজেদের অস্তিত্ব জানান দেয়। অনেক সময় ফেলে আসা ব্যক্তিগত জিনিসপত্রের সাথে মৃত ব্যক্তির স্মৃতি বা অতৃপ্ত বাসনা জড়িয়ে থাকে বলে মনে করা হয়।",
+  "tagline": "১৪-বি ফ্ল্যাটের গোপনে লুকিয়ে থাকা এক বিভীষিকা",
+  "district": "kolkata",
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-17-20.mp4"
+ },
+ {
+  "date": "2026-12-17T14:33+00:00",
+  "lang": "bn",
+  "kind": "old_short",
+  "from_video": "wS-M2sXJ6U4",
+  "title": "শাঁখচূড়ির সিঁদুর 🩸 😱 #shorts",
+  "youtube": "aHCD_gqWU54",
+  "facebook": null
  }
 ]
