@@ -26,5 +26,12 @@
    "unexpected character appearing in frame",
    "extra characters showing up incorrectly"
   ]
+ },
+ {
+  "at": "2026-12-17T08:10",
+  "kind": "horror",
+  "score": 8.0,
+  "faults": {},
+  "notes": []
  }
 ]

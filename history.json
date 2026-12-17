@@ -13439,6 +13439,10 @@
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
    "checked": "2026-12-16T10:34+00:00"
+  },
+  "title_test": {
+   "result": "kept",
+   "views": 4
   }
  },
  {
@@ -13577,7 +13581,17 @@
   "hook_style": "voice",
   "diary": "লোকবিশ্বাস অনুযায়ী, মেদিনীপুরের উপকূলবর্তী নোনা খাঁড়ি ও নদীমাতৃক অঞ্চলের তলদেশে বহু প্রাচীন অতৃপ্ত আত্মা এবং জলদেবতার অভিশাপ লুকিয়ে থাকে বলে অনেকে মনে করেন। এই ধরণের জলজ লোককথায় অপমৃত্যুর শিকার মানুষেরা জলের নিচে নিজেদের সংসার পাতে বলে বিশ্বাস করা হয়।",
   "district": "n24",
-  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-16-14.mp4"
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-16-14.mp4",
+  "stats": {
+   "likes": 0,
+   "comments": 2,
+   "views": 17,
+   "length_s": 1392,
+   "yt_views": 0,
+   "yt_avg_s": 0,
+   "yt_avg_pct": 0,
+   "checked": "2026-12-17T04:33+00:00"
+  }
  },
  {
   "date": "2026-12-16T14:31+00:00",
@@ -13731,5 +13745,166 @@
   "tagline": "দেয়ালের খাঁজে বন্দি কোন রক্তচোষা মহামারী পিশাচ?",
   "district": "kolkata",
   "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-16-20.mp4"
+ },
+ {
+  "date": "2026-12-17T08:20+00:00",
+  "lang": "bn",
+  "slot": "2026-12-17@14",
+  "pending_comments": [
+   {
+    "id": "2246324166283828",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1150883654502014",
+    "after": 1797497100.0
+   },
+   {
+    "id": "1011495674917009",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1150883654502014",
+    "after": 1797568500.0
+   }
+  ],
+  "pub_off": 0,
+  "source": null,
+  "idea_used": null,
+  "trend_used": "A lone traveler taking a shortcut through a dense palm grove stumbles upon a cursed village pond where water turns black after sunset.",
+  "len_arm": null,
+  "listener_score": 6.0,
+  "fresh": {
+   "opening": "a song or lullaby nobody should know",
+   "telling": "two friends taking turns to tell what each saw",
+   "ghost": "a ghost who repeats its last day",
+   "twist": "the victim is the one who caused it",
+   "setting": "a new high-rise flat",
+   "fear": "a family secret coming out",
+   "shape": "witness",
+   "details": [
+    "a heavy aluminum window-bolt handle wrapped tightly with a strip of glossy blue plastic gr",
+    "the dry, rattling sound of dried betel-nut husks rolling across the polished vitrified flo",
+    "the distinct, bitter smell of warm mosquito-repellent liquid mixed with the sharp tang of ",
+    "the local high-rise housing-society custom of hanging a small plastic strainer filled with",
+    "an everyday apartment-dwelling habit of wedging folded strips of old Bengali calendar page"
+   ],
+   "universe": true
+  },
+  "style_pick": {
+   "sample": "style_sample_1.mp3",
+   "why": "cursed, dramatized, traveler",
+   "also": null
+  },
+  "discovery_id": "202612170100-x",
+  "story_class": "fiction",
+  "true_sources": null,
+  "crossover": null,
+  "opening": "place",
+  "category": "jayga",
+  "question_post": null,
+  "title_b": "চারশো দুই নম্বর ফ্ল্যাটের অভিশপ্ত রাত 💀",
+  "theme": "A lone traveler taking a shortcut through a dense palm grove stumbles upon a cursed village pond where water turns black after sunset.",
+  "format": "two friends taking turns to tell what each saw",
+  "part": 0,
+  "continues": false,
+  "series_id": null,
+  "title": "কুয়াশাপুরের তালপুকুর ও চারশো দুই নম্বর ফ্ল্যাট | ভৌতিক গল্প",
+  "festival": null,
+  "summary": "নতুন ফ্ল্যাটে গৃহপ্রবেশ করতেই শুরু হলো অদ্ভুত উপদ্রব—অকেজো টেপ রেকর্ডার থেকে ভেসে আসা ঘুমপাড়ানি গান আর সিঁড়ি বেয়ে উঠে আসা কাদামাখা পায়ের শব্দ। পনেরো বছর আগের কোন নারকীয় পাপ চাপা পড়ে আছে এই বহুতলের নিচে? অনির্বাণ কি পারবে তালপুকুরের প্রতিশোধ থেকে বাঁচতে?",
+  "sequel_of": null,
+  "best_comment_id": null,
+  "special": "",
+  "viewer_story_id": null,
+  "classic_id": null,
+  "episode_summary": null,
+  "karna_origin": null,
+  "hidden": 0,
+  "mystery_answer": 0,
+  "facebook": "1150883654502014",
+  "youtube": "JCEyU9Kkn4E",
+  "fb_reel": "2246324166283828",
+  "fb_story": "1217012890894089",
+  "fb_reel2": "1011495674917009",
+  "yt_short": "-hoKFestZzA",
+  "thumb_src": "bot_repaired",
+  "timeline": {
+   "len": 2139,
+   "parts": [
+    [
+     0,
+     "⚡ ঝলক"
+    ],
+    [
+     9,
+     "শুরু"
+    ],
+    [
+     52,
+     "রহস্যময় টেপ রেকর্ডার"
+    ],
+    [
+     303,
+     "রান্নাঘরের স্বীকারোক্তি"
+    ],
+    [
+     409,
+     "তালপুকুরের ডাক"
+    ],
+    [
+     521,
+     "পিছু নেওয়া পদধ্বনি"
+    ],
+    [
+     616,
+     "জানলার খাঁজে পাঁক"
+    ],
+    [
+     702,
+     "কালো কর্পূর ও হিম ঘর"
+    ],
+    [
+     796,
+     "সুপুরির খোসা ও বোবা আঙুল"
+    ],
+    [
+     956,
+     "নিবারণবাবুর নথিপত্র"
+    ],
+    [
+     1116,
+     "কুয়াশার ঘেরাটোপ"
+    ],
+    [
+     1228,
+     "সিঁড়িতে পায়ের শব্দ"
+    ],
+    [
+     1352,
+     "ভাঙা কাচ ও বিস্ফোরণ"
+    ],
+    [
+     1478,
+     "পাঁকমাখা প্রেতমূর্তি"
+    ],
+    [
+     1566,
+     "মুখোমুখি অপরাধী"
+    ],
+    [
+     1676,
+     "পাপের স্বীকারোক্তি"
+    ],
+    [
+     1786,
+     "শুকনো মেঝের অতলে"
+    ],
+    [
+     1910,
+     "মৌন প্রস্থান"
+    ],
+    [
+     2013,
+     "অনন্ত নিস্তব্ধতা"
+    ]
+   ]
+  },
+  "hook_style": "voice",
+  "diary": "লোকবিশ্বাস অনুযায়ী, জলাশয় বা পুকুরপাড়ের পুরনো তালগাছ অশুভ শক্তির আস্তানা হিসেবে বিবেচিত হয়। গ্রামীণ লোককথা বলে, পরিত্যক্ত বা গভীর জলাশয়ের আশেপাশে অশরীরী অস্তিত্বের আনাগোনা থাকে যা মানুষের মনে ভয়ের সঞ্চার করে।",
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-17-14.mp4"
  }
 ]
