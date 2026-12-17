@@ -17,7 +17,7 @@
  },
  "bapi": {
   "motif": "bansuri flute soft",
-  "stories": 2
+  "stories": 3
  },
  "panu": {
   "motif": "glass wind chimes",
@@ -29,7 +29,7 @@
  },
  "nilkantha": {
   "motif": "single piano note reverb",
-  "stories": 2
+  "stories": 3
  },
  "bimal": {
   "motif": "low tanpura drone",
@@ -109,7 +109,7 @@
  },
  "pishachini": {
   "motif": "low tanpura drone",
-  "stories": 1
+  "stories": 2
  },
  "subimal": {
   "motif": "soft eerie music box melody",
@@ -353,7 +353,7 @@
  },
  "prabir": {
   "motif": "glass wind chimes",
-  "stories": 1
+  "stories": 2
  },
  "biren": {
   "motif": "glass wind chimes",
@@ -445,15 +445,15 @@
  },
  "nilay": {
   "motif": "bansuri flute soft",
-  "stories": 1
+  "stories": 2
  },
  "gouranga": {
   "motif": "low cello drone",
-  "stories": 1
+  "stories": 2
  },
  "haru": {
   "motif": "slow harmonium chord",
-  "stories": 1
+  "stories": 2
  },
  "tanmay": {
   "motif": "soft ghostly choir",
@@ -497,6 +497,18 @@
  },
  "madhurima": {
   "motif": "slow harmonium chord",
+  "stories": 1
+ },
+ "soumya": {
+  "motif": "dark sitar drone",
+  "stories": 1
+ },
+ "alvarez": {
+  "motif": "low tanpura drone",
+  "stories": 1
+ },
+ "inspector": {
+  "motif": "bansuri flute soft",
   "stories": 1
  }
 }
