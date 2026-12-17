@@ -122,9 +122,9 @@
    "source_title": "Kishōtenketsu",
    "url": "https://en.wikipedia.org/wiki/Kishōtenketsu",
    "day": "2026-12-12",
-   "used": 10,
+   "used": 11,
    "score": 2.2,
-   "last_used": "2026-12-17@20"
+   "last_used": "2026-12-18@14"
   },
   {
    "id": "6901c665b7",
@@ -164,9 +164,9 @@
    "source_title": "Cliffhanger",
    "url": "https://en.wikipedia.org/wiki/Cliffhanger",
    "day": "2026-12-14",
-   "used": 6,
+   "used": 7,
    "score": 2.6,
-   "last_used": "2026-12-17@14"
+   "last_used": "2026-12-18@14"
   },
   {
    "id": "2f6af80579",
@@ -178,8 +178,9 @@
    "source_title": "MacGuffin",
    "url": "https://en.wikipedia.org/wiki/MacGuffin",
    "day": "2026-12-18",
-   "used": 0,
-   "score": 0.0
+   "used": 1,
+   "score": 0.0,
+   "last_used": "2026-12-18@14"
   },
   {
    "id": "0dd5174acd",
@@ -191,8 +192,9 @@
    "source_title": "MacGuffin",
    "url": "https://en.wikipedia.org/wiki/MacGuffin",
    "day": "2026-12-18",
-   "used": 0,
-   "score": 0.0
+   "used": 1,
+   "score": 0.0,
+   "last_used": "2026-12-18@14"
   },
   {
    "id": "95456bcf07",
@@ -365,6 +367,12 @@
    "4e822346d4",
    "a173d5ff26",
    "20fa77656d",
+   "9427d34e15"
+  ],
+  "2026-12-18@14": [
+   "2f6af80579",
+   "3d1db40b79",
+   "0dd5174acd",
    "9427d34e15"
   ]
  },
