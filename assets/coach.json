@@ -1,5 +1,5 @@
 {
- "day": "2026-12-17",
+ "day": "2026-12-18",
  "counts": {
   "2026-11-13": {
    "yt": 4,
@@ -140,6 +140,10 @@
   "2026-12-17": {
    "yt": 15,
    "fb": 13659
+  },
+  "2026-12-18": {
+   "yt": 16,
+   "fb": 13657
   }
  },
  "openings": {
@@ -169,11 +173,12 @@
  },
  "last_report": {
   "lines": [
-   "▶️ YouTube: 15 subscriber (+0 আজ, +1 এই সপ্তাহে)",
-   "📘 Facebook: 13659 follower (-1 আজ, -9 এই সপ্তাহে)",
+   "▶️ YouTube: 16 subscriber (+1 আজ, +2 এই সপ্তাহে)",
+   "📘 Facebook: 13657 follower (-2 আজ, -11 এই সপ্তাহে)",
    "⏱️ ৩০ সেকেন্ড পরেও দেখছেন: প্রশ্ন 60% | ভয়ের ঝলক 55% | জায়গা-সময় 41%",
-   "📺 গড়ে ভিডিওর 4% দেখা হচ্ছে",
-   "🏆 সেরা: ভৈরব ঠাকুরের কেস #4: কালনার দেবোত্তর এস্টেট ও সেই (👁 42)"
+   "📺 গড়ে ভিডিওর 3% দেখা হচ্ছে",
+   "📉 বেশিরভাগ লোক চলে যান ভিডিওর ~3%-এ",
+   "🏆 সেরা: ভৈরব ঠাকুরের কেস #4: কালনার দেবোত্তর এস্টেট ও সেই (👁 48)"
   ],
   "did": [
    "গল্পের শুরু বেশিরভাগ সময় 'প্রশ্ন' ধাঁচে হবে - এতে সবচেয়ে বেশি লোক থেকে যাচ্ছেন",
@@ -182,34 +187,35 @@
   "todo": []
  },
  "doctor": {
-  "day": "2026-12-17",
+  "day": "2026-12-18",
   "rows": 20,
   "rules": [
-   "Cut story duration down to 10-15 minutes instead of 25-40 minutes until audience retention improves.",
-   "Hook the listener within the first 15 seconds with a high-stakes dramatic scene instead of a slow voiceover setup.",
-   "Write concise, curiosity-driven titles under 50 characters without repeated tropes like '#2', 'পর্ব ১', or excessive emojis.",
-   "Ensure the thumbnail focuses on one clear, spooky focal point with minimal text, matching the exact title theme."
+   "Cut story length down to 10-15 minutes instead of 25-35 minutes until average retention crosses 30%.",
+   "Replace the slow voice/sound opening with a high-stakes dialogue hook within the first 5 seconds to prevent instant drop-offs.",
+   "Stop using episodic numbers like '#6' or 'পর্ব ২' in titles; make every title a standalone mystery hook.",
+   "Limit uploads to one polished video every 2-3 days instead of publishing two low-retention videos daily."
   ],
   "more": [
+   "classic",
    "shohor",
-   "hospital",
-   "karna"
+   "sotti",
+   "hospital"
   ],
   "fewer": [
-   "classic",
-   "nodi",
-   "pahar",
-   "biye"
+   "karna",
+   "rohoshyo",
+   "notun",
+   "manosik"
   ],
   "diagnosis_bn": [
-   "ইউটিউবে অধিকাংশ ভিডিওতে ভিউ ০ বা ১-২ এর মধ্যে আটকে আছে, অ্যালগরিদম ভিডিও পুশ করছে না।",
-   "যে ভিডিওগুলো সামান্য ভিউ পেয়েছে সেগুলোতে ওয়াচটাইম অত্যন্ত কম, যেমন 'রানীগঞ্জের তিন নম্বর পিট' গল্পে গড় সময় ছিল মাত্র ১৩৩ সেকেন্ড (৯.৭%) এবং ৩% সময়েই দর্শকরা ড্রপ করেছে।",
-   "ফেসবুকে মাঝে মাঝে কিছু অর্গানিক ভিউ আসছে (যেমন 'নিশ্বাস নেওয়া দেওয়াল' ভিডিওতে মোট ২৮টি ভিউ হলেও ইউটিউবে ভিউ ছিল ০)।",
-   "ভিডিওগুলোর দৈর্ঘ্য ২৫ থেকে ৪০ মিনিট যা একদম নতুন এবং শূন্য সাবস্ক্রাইবার চ্যানেলের জন্য অতি দীর্ঘ।"
+   "দর্শকরা ভিডিওর শুরুতেই চলে যাচ্ছেন; 'চুঁচুড়া সদর হাসপাতাল' বাদে বাকি সব ভিডিওতে গড় ওয়াচ-টাইম মাত্র ০ থেকে ৩১ সেকেন্ড (yt_avg_pct ০% থেকে ১.৯%)।",
+   "ইউটিউবে ভিউ প্রায় শূন্য (বেশিরভাগ ভিডিওতে ০-৪ ভিউ), তবে ফেসবুকে পরিচিত সাহিত্য ও বাস্তব ঘটনার গল্পে কিছুটা সাড়া মিলছে (যেমন 'বাঁদরের থাবা'-য় মোট ৩৯ এবং 'নিশ্বাস নেওয়া দেওয়াল'-এ ২৮ ভিউ)।",
+   "প্রতিদিন ২টি করে ২৫-৩৫ মিনিটের দীর্ঘ গল্প আপলোড করা হচ্ছে, কিন্তু দর্শক না থাকায় অ্যালগরিদম ভিডিওগুলোকে সাধারণ মানুষের কাছে পৌঁছাচ্ছে না।",
+   "সিরিজ এবং পর্ব ভিত্তিক ভিডিওগুলো (যেমন 'ভৈরব ঠাকুর #4', 'কর্ণপিশাচিনী #6') একদমই চলছে না (মোট ভিউ মাত্র ১-২)।"
   ],
   "policy_bn": [
-   "একের পর এক দীর্ঘ গল্পে একই টেমপ্লেট ও রোবোটিক ভয়েস ব্যবহার করলে ইউটিউবের 'Repetitive / Mass-produced content' নীতিতে পড়ে মনিটাইজেশন বাতিল হতে পারে।",
-   "ভিডিওর থাম্বনেইল বা টাইটেলে অতিরঞ্জিত দাবি থাকলে ফেসবুকের 'Low-effort / Unoriginal content' ফ্ল্যাগ আসার ঝুঁকি থাকে।"
+   "প্রতিদিন একাধিক দীর্ঘ স্বয়ংক্রিয় অডিও ড্রামা আপলোড করলে ইউটিউব এটিকে 'Repetitive / Mass-produced content' হিসেবে চিহ্নিত করে মনিটাইজেশন বাতিল করতে পারে।",
+   "ফেসবুকে অতি দ্রুত একই ধাঁচের থাম্বনেইল ও অডিও দিলে তা 'Unoriginal / Low-effort content' হিসেবে ফ্ল্যাগ হতে পারে।"
   ],
   "data_enough": true
  }
