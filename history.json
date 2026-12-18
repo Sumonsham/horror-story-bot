@@ -13757,13 +13757,7 @@
   "date": "2026-12-17T08:20+00:00",
   "lang": "bn",
   "slot": "2026-12-17@14",
-  "pending_comments": [
-   {
-    "id": "1011495674917009",
-    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1150883654502014",
-    "after": 1797568500.0
-   }
-  ],
+  "pending_comments": [],
   "pub_off": 0,
   "source": null,
   "idea_used": null,
@@ -13917,6 +13911,10 @@
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
    "checked": "2026-12-18T04:34+00:00"
+  },
+  "title_test": {
+   "result": "kept",
+   "views": 8
   }
  },
  {
@@ -14078,7 +14076,17 @@
   "diary": "লোকবিশ্বাস অনুযায়ী, পরিত্যক্ত বা দীর্ঘকাল অব্যবহৃত বাড়িতে অশরীরী আত্মার আনাগোনা থাকে এবং পুরোনো কোনো বস্তুর মাধ্যমে তারা নিজেদের অস্তিত্ব জানান দেয়। অনেক সময় ফেলে আসা ব্যক্তিগত জিনিসপত্রের সাথে মৃত ব্যক্তির স্মৃতি বা অতৃপ্ত বাসনা জড়িয়ে থাকে বলে মনে করা হয়।",
   "tagline": "১৪-বি ফ্ল্যাটের গোপনে লুকিয়ে থাকা এক বিভীষিকা",
   "district": "kolkata",
-  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-17-20.mp4"
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-17-20.mp4",
+  "stats": {
+   "likes": 1,
+   "comments": 2,
+   "views": 4,
+   "length_s": 2078,
+   "yt_views": 0,
+   "yt_avg_s": 0,
+   "yt_avg_pct": 0,
+   "checked": "2026-12-18T10:34+00:00"
+  }
  },
  {
   "date": "2026-12-17T14:33+00:00",
@@ -14087,18 +14095,22 @@
   "from_video": "wS-M2sXJ6U4",
   "title": "শাঁখচূড়ির সিঁদুর 🩸 😱 #shorts",
   "youtube": "aHCD_gqWU54",
-  "facebook": null
+  "facebook": null,
+  "stats": {
+   "likes": 0,
+   "comments": 0,
+   "views": 2,
+   "yt_views": 0,
+   "yt_avg_s": 0,
+   "yt_avg_pct": 0,
+   "checked": "2026-12-18T10:34+00:00"
+  }
  },
  {
   "date": "2026-12-18T08:31+00:00",
   "lang": "bn",
   "slot": "2026-12-18@14",
   "pending_comments": [
-   {
-    "id": "2242551006301125",
-    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=2614668385695879",
-    "after": 1797583500.0
-   },
    {
     "id": "1803032420763099",
     "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=2614668385695879",
@@ -14254,5 +14266,147 @@
   "diary": "লোকবিশ্বাস অনুযায়ী, ব্রিটিশ আমলের পরিত্যক্ত বাংলো বা চা-বাগানের পুরোনো গুদামঘরগুলোতে অশরীরী আত্মার উপস্থিতি থাকে বলে অনেকে মনে করেন। এই ধরনের স্থানে মানুষের ফেলে যাওয়া স্মৃতি বা অতৃপ্ত বাসনা ঘিরে স্থানীয়দের মধ্যে নানা রহস্যময় জনশ্রুতি প্রচলিত আছে।",
   "district": "darjeeling",
   "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-18-14.mp4"
+ },
+ {
+  "date": "2026-12-18T14:19+00:00",
+  "lang": "bn",
+  "slot": "2026-12-18@20",
+  "pending_comments": [
+   {
+    "id": "1645799784016602",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1804512793976781",
+    "after": 1797605100.0
+   },
+   {
+    "id": "1485157293205559",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1804512793976781",
+    "after": 1797676500.0
+   }
+  ],
+  "pub_off": 0,
+  "source": null,
+  "idea_used": null,
+  "trend_used": null,
+  "len_arm": null,
+  "listener_score": 6.0,
+  "fresh": {
+   "opening": "a dying person's last words",
+   "telling": "a confession told to a priest or a stranger",
+   "ghost": "a presence never seen, only its effects",
+   "twist": "the real danger was a living person",
+   "setting": "a tea garden in the hills",
+   "fear": "a journey that cannot be turned back",
+   "shape": "legend",
+   "details": [
+    "a heavy copper pruning-shears bolt-nut wrapped in a frayed piece of hand-woven Lepcha scar",
+    "the distinct, dry clicking of frozen pine-needles snapping under a heavy canvas boot-heel ",
+    "the sharp, resinous smell of crushed eucalyptus leaves mixed with the damp, earthy reek of",
+    "the local hill-station custom of tying a single dried red chili to the garden wicket gate ",
+    "an everyday tea-gardener habit of wrapping spare copper pruning-blades in old Bengali news"
+   ]
+  },
+  "style_pick": {
+   "sample": "style_sample_3.mp3",
+   "why": "night, remote",
+   "also": null
+  },
+  "discovery_id": null,
+  "story_class": null,
+  "true_sources": null,
+  "crossover": null,
+  "opening": null,
+  "category": "karna",
+  "question_post": null,
+  "title_b": "ইছামতীর স্লুইস গেটে অলৌকিক কাদার পদশব্দ 🩸 | পর্ব 2",
+  "theme": "a new Karna Pishachini case - its topic: A remote bamboo grove near a dying river in rural Bengal where a solitary night-watchman hears the sound of heavy wet footsteps splashing through mud.",
+  "format": "Bapi tells his uncle Nilkantha's case, with real dialogue between the characters",
+  "part": 2,
+  "continues": false,
+  "series_id": "2026-12-15T10:47+00:00",
+  "title": "কর্ণপিশাচিনী #6: ইছামতীর অভিশপ্ত স্লুইস গেট | পর্ব ২",
+  "festival": null,
+  "summary": "ইছামতীর অভিশপ্ত তিন নম্বর স্লুইস গেটে নীলয় মুখোমুখি হয় হাড়হিম করা সত্যের। পচা পলিমাটির নিচে কোন ভয়াল পিশাচিনী লুকিয়ে আছে? মেজকাকার পরিণতি কী হয়েছিল? শেষ পর্যন্ত কি নীলয় রক্ষা পাবে?",
+  "sequel_of": null,
+  "best_comment_id": null,
+  "special": "karna",
+  "viewer_story_id": null,
+  "classic_id": null,
+  "episode_summary": "",
+  "karna_origin": true,
+  "hidden": 0,
+  "mystery_answer": 0,
+  "facebook": "1804512793976781",
+  "youtube": "UH_ChTxyZEA",
+  "fb_reel": "1645799784016602",
+  "fb_story": "1873845353654973",
+  "fb_reel2": "1485157293205559",
+  "yt_short": "Mq5R5IqOGRI",
+  "thumb_src": "bot",
+  "timeline": {
+   "len": 2410,
+   "parts": [
+    [
+     0,
+     "⚡ ঝলক"
+    ],
+    [
+     10,
+     "শুরু"
+    ],
+    [
+     47,
+     "ইছামতীর অশুভ ডাক"
+    ],
+    [
+     313,
+     "হারু বাগদীর রূপান্তর"
+    ],
+    [
+     474,
+     "পচা পলির ধোঁয়া"
+    ],
+    [
+     596,
+     "মৃতের বিভৎস সত্য"
+    ],
+    [
+     774,
+     "উল্টো পায়ের রহস্য"
+    ],
+    [
+     883,
+     "পচাজলে মেজকাকার স্মৃতি"
+    ],
+    [
+     1103,
+     "কর্ণা পিশাচিনীর আবির্ভাব"
+    ],
+    [
+     1321,
+     "পিতল কাঁচির শব্দপ্রহার"
+    ],
+    [
+     1553,
+     "পচা কাদার ধাওয়া"
+    ],
+    [
+     1719,
+     "চরের গ্রাস ও মুক্তি"
+    ],
+    [
+     1820,
+     "অশুভ মায়াজালের রহস্য"
+    ],
+    [
+     2017,
+     "পিশাচিনীর শেষ সতর্কবার্তা"
+    ]
+   ]
+  },
+  "hook_style": "voice",
+  "diary": "লোকবিশ্বাস অনুযায়ী, নদী বা জলাশয়ের ধারে অবস্থিত পরিত্যক্ত স্লুইস গেট বা পুরোনো কাঠামোকে অনেক সময় অশুভ শক্তির আস্তানা হিসেবে গণ্য করা হয়। গ্রামীণ লোককথায় জলজ পরিবেশের সাথে সম্পর্কিত বিভিন্ন অতিলৌকিক সত্তার অস্তিত্বের কথা প্রচলিত আছে।",
+  "tagline": "মেঝের কাদা কেন উল্টো পায়ে এগোচ্ছে?",
+  "district": "nadia",
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-18-20.mp4"
  }
 ]

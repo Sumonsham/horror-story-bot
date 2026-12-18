@@ -53,5 +53,24 @@
    "Character pointing inside empty room instead of talking about hammer sounds.",
    "Outdoor palm tree scene instead of outbuilding interior pocket sounds."
   ]
+ },
+ {
+  "at": "2026-12-18T14:12",
+  "kind": "horror",
+  "score": 4.0,
+  "faults": {
+   "background": 3,
+   "scale": 1,
+   "mood": 5,
+   "story": 2
+  },
+  "notes": [
+   "character is sitting in mid-air with no chair or stool beneath him",
+   "corpse description does not match normal clean character",
+   "no foul black mud or inverted feet visible as described in dialogue",
+   "gruesome body horror dialogue portrayed as completely calm conversation",
+   "evil spirit looks like an ordinary calm woman",
+   "spirit screaming in agony is shown standing placidly"
+  ]
  }
 ]
