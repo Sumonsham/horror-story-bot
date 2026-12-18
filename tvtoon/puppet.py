@@ -19,6 +19,7 @@ LINE = (0.16, 0.10, 0.08)
 # part (seeded by the character + part, drawn in the part's own space) so they move with it and never flicker.
 # TVTOON_REF_INK=0 = before.
 REF_INK = os.getenv("TVTOON_REF_INK", "1") != "0"
+GHOST_SCARY = os.getenv("TVTOON_GHOST_SCARY", "1") != "0"   # (18 Dec 2026) the reference's ghost face, no blood
 CLOTH_KEYS = ("kurta", "shirt", "lungi", "dhoti", "saree", "blouse", "vest", "ganji", "shawl", "gamchha", "pant", "trouser",
               "skirt", "frock", "salwar", "kameez", "punjabi", "coat", "jacket", "robe", "cloth", "lower", "upper", "top")
 _INK_CACHE = {}
@@ -469,6 +470,31 @@ def draw_eye(ctx, c, P, spec, face, cx, cy, side, squash):
         return
     top = cy - eh * (2 * lid - 1)                       # upper lid height
     bot = cy + eh * (1.0 - 0.55 * squint)
+    if _scary(spec):                                    # (18 Dec 2026, the reference's ghost) a sunken dark socket
+        ctx.new_path()                                  # and a burning red eye with a hot white core - no blood
+        G.ellipse(ctx, cx, cy + eh * 0.1, ew * 1.45, eh * 1.65)
+        ctx.set_source_rgba(0.10, 0.05, 0.08, 0.55)
+        ctx.fill()
+        rg = cairo.RadialGradient(cx, cy, 0, cx, cy, ew * 2.8)
+        rg.add_color_stop_rgba(0.0, 1.0, 0.3, 0.2, 0.85)
+        rg.add_color_stop_rgba(1.0, 1.0, 0.1, 0.05, 0.0)
+        ctx.new_path()
+        ctx.arc(cx, cy, ew * 2.8, 0, 2 * math.pi)
+        ctx.set_source(rg)
+        ctx.fill()
+        ctx.new_path()
+        G.smooth(ctx, [(cx - ew, cy), (cx - ew * 0.55, cy - eh * 1.0), (cx + ew * 0.55, cy - eh * 1.0), (cx + ew, cy),
+                       (cx + ew * 0.5, cy + eh), (cx - ew * 0.5, cy + eh)])
+        ctx.set_source_rgb(0.92, 0.08, 0.06)
+        ctx.fill_preserve()
+        ctx.set_source_rgb(*LINE)
+        ctx.set_line_width(lw * 1.2)
+        ctx.stroke()
+        ctx.new_path()
+        G.ellipse(ctx, cx, cy, ew * 0.42, eh * 0.5)
+        ctx.set_source_rgb(1.0, 0.86, 0.6)
+        ctx.fill()
+        return
     ctx.save()
     ctx.new_path()
     G.smooth(ctx, [(cx - ew, cy), (cx - ew * 0.55, min(top, cy) - eh * 0.25 * lid), (cx + ew * 0.55, min(top, cy) - eh * 0.25 * lid),
@@ -751,7 +777,55 @@ def _lips(ctx, P, spec, mx, my, mw, oh, rnd, cl, cr, top, bot, lip):
     ctx.restore()
 
 
+def _scary(spec):
+    """a horror ghost's revealed form (characters.ghost_form): never in the children's cartoon (C25D_KIDS=1)"""
+    return GHOST_SCARY and spec.get("category") == "ghost" and bool(spec.get("ghost_of")) and \
+        os.environ.get("C25D_KIDS") != "1"
+
+
+def _grin(ctx, P, spec, mx, my, turn):
+    """the reference ghost's wide grin: a dark mouth from cheek to cheek full of long jagged teeth (no blood)"""
+    hh, lw = P["head_h"], P["lw"]
+    mw = hh * 0.46 * (1 - 0.2 * abs(turn))
+    gh = hh * 0.11
+    ctx.new_path()
+    ctx.move_to(mx - mw / 2, my - gh * 0.5)
+    ctx.curve_to(mx - mw * 0.2, my - gh * 0.05, mx + mw * 0.2, my - gh * 0.05, mx + mw / 2, my - gh * 0.5)
+    ctx.curve_to(mx + mw * 0.3, my + gh * 1.1, mx - mw * 0.3, my + gh * 1.1, mx - mw / 2, my - gh * 0.5)
+    ctx.close_path()
+    ctx.set_source_rgb(0.12, 0.03, 0.05)
+    ctx.fill_preserve()
+    ctx.save()
+    ctx.clip_preserve()
+    n = 9
+    for row, (y0, dirn) in enumerate(((my - gh * 0.45, 1), (my + gh * 0.95, -1))):
+        for k in range(n):
+            x0 = mx - mw / 2 + mw * (k + 0.5) / n
+            tw = mw / n * 0.5
+            tl = gh * (0.75 if k % 2 else 0.55) * dirn
+            ctx.new_path()
+            ctx.move_to(x0 - tw, y0)
+            ctx.line_to(x0, y0 + tl)
+            ctx.line_to(x0 + tw, y0)
+            ctx.close_path()
+            ctx.set_source_rgb(0.93, 0.9, 0.78)
+            ctx.fill_preserve()
+            ctx.set_source_rgb(*LINE)
+            ctx.set_line_width(lw * 0.5)
+            ctx.stroke()
+    ctx.restore()
+    ctx.set_source_rgb(*LINE)
+    ctx.set_line_width(lw * 1.2)
+    ctx.stroke()
+    for sx in (-1, 1):                                  # deep lines at the grin's corners
+        G.line(ctx, [(mx + sx * mw * 0.5, my - gh * 0.5), (mx + sx * mw * 0.56, my - gh * 1.4)], lw * 0.7,
+               G.shade(spec["colours"]["skin"], 0.5))
+
+
 def draw_mouth(ctx, P, spec, face, mx, my, turn):
+    if _scary(spec) and not face.get("talking") and face.get("mouth", "X") in ("X", "MBP", None):
+        _grin(ctx, P, spec, mx, my, turn)
+        return
     _draw_mouth(ctx, P, spec, face, mx, my, turn)
     if spec["face"].get("tongue_out") and os.environ.get("TVTOON_TONGUE") != "0" and \
             not face.get("talking") and face.get("mouth", "X") in ("X", "MBP", None):

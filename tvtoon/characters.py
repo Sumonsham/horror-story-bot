@@ -1,3 +1,4 @@
+import os
 """CHARACTER IDENTITY SHEETS (locked): 12 original characters, 2 per category. The first of each category is the
 SAMPLE PACK; the second waits for the owner's approval of the samples (same standard, same engine).
 
@@ -413,7 +414,11 @@ def ghost_form(cid):
             s["colours"][k] = "#4a3a44"
         elif k != "hair":
             s["colours"][k] = _mix(v, "#eef0ee", 0.55)
-    s["face"].update({"ghost_eyes": True, "iris": "#b0102a", "glow": "#ffe680"})
+    s["face"].update({"ghost_eyes": True, "iris": "#b0102a", "glow": "#ffe680", "wrinkles": True})
+    if os.environ.get("C25D_KIDS") != "1":           # (18 Dec 2026) the horror reference: grey-green dead skin,
+        s["colours"]["skin"] = _mix(SPECS[cid]["colours"].get("skin", "#c08a5a"), "#8fa08a", 0.7)
+        s["accessories"] = [a for a in s["accessories"] if "glass" not in str(a) and "spectacle" not in str(a)]
+        s["ghost"]["alpha"] = 0.94                     # the burning eyes are not hidden behind glasses or a haze
     s["accessories"] = [a for a in s.get("accessories", []) if a not in ("bindi", "sindoor")] + ["torn"]
     s["category"] = "ghost"
     s["ghost_of"] = cid

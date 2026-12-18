@@ -1026,6 +1026,12 @@ class Scene:
         """the ground line the camera frames by: for a seated rider / sitter the body sits higher or lower than a
         standing one, so the 'ground' is moved so that the head is framed where it really is"""
         up = self.perch_lift(cid, t)                       # (14 Dec 2026) a bird up on its branch is framed there
+        try:                                               # (18 Dec 2026) a floating ghost is framed where its head
+            g_ = (self.puppets[cid].spec.get("ghost") or {})   # really is (the close-up cut off its burning eyes)
+            if g_.get("float"):
+                up += float(g_["float"]) * 1.4 * self.puppets[cid].P["H"] * self.cscale(cid)
+        except Exception:
+            pass
         hh = getattr(self.perf[cid], "hip_h", None)
         if hh is None:
             return self.gy(cid) - getattr(self.perf[cid], "air_base", 0.0) - up   # (hovering in the sky: frame him there)
