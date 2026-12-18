@@ -136,9 +136,9 @@
    "source_title": "Foley (filmmaking)",
    "url": "https://en.wikipedia.org/wiki/Foley_(sound_design)",
    "day": "2026-12-14",
-   "used": 2,
+   "used": 3,
    "score": 0.0,
-   "last_used": "2026-12-15@20"
+   "last_used": "2026-12-18@20"
   },
   {
    "id": "546f72ed38",
@@ -192,9 +192,9 @@
    "source_title": "Dutch angle",
    "url": "https://en.wikipedia.org/wiki/Dutch_angle",
    "day": "2026-12-16",
-   "used": 2,
+   "used": 3,
    "score": 0.0,
-   "last_used": "2026-12-17@14"
+   "last_used": "2026-12-18@20"
   },
   {
    "id": "20e52cfd28",
@@ -220,9 +220,9 @@
    "source_title": "Film noir",
    "url": "https://en.wikipedia.org/wiki/Film_noir",
    "day": "2026-12-18",
-   "used": 1,
+   "used": 2,
    "score": 0.0,
-   "last_used": "2026-12-18@14"
+   "last_used": "2026-12-18@20"
   },
   {
    "id": "e03ac57798",
@@ -234,8 +234,9 @@
    "source_title": "Film noir",
    "url": "https://en.wikipedia.org/wiki/Film_noir",
    "day": "2026-12-18",
-   "used": 0,
-   "score": 0.0
+   "used": 1,
+   "score": 0.0,
+   "last_used": "2026-12-18@20"
   }
  ],
  "days": {
@@ -410,6 +411,12 @@
    "d5870b45c4",
    "20e52cfd28",
    "4ffb461061"
+  ],
+  "2026-12-18@20": [
+   "59c4a1505b",
+   "d5870b45c4",
+   "e03ac57798",
+   "d74d923496"
   ]
  },
  "studied": [
