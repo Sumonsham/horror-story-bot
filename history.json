@@ -13747,6 +13747,10 @@
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
    "checked": "2026-12-17T10:35+00:00"
+  },
+  "title_test": {
+   "result": "kept",
+   "views": 22
   }
  },
  {
@@ -13903,7 +13907,17 @@
   },
   "hook_style": "voice",
   "diary": "লোকবিশ্বাস অনুযায়ী, জলাশয় বা পুকুরপাড়ের পুরনো তালগাছ অশুভ শক্তির আস্তানা হিসেবে বিবেচিত হয়। গ্রামীণ লোককথা বলে, পরিত্যক্ত বা গভীর জলাশয়ের আশেপাশে অশরীরী অস্তিত্বের আনাগোনা থাকে যা মানুষের মনে ভয়ের সঞ্চার করে।",
-  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-17-14.mp4"
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-17-14.mp4",
+  "stats": {
+   "likes": 2,
+   "comments": 2,
+   "views": 5,
+   "length_s": 2139,
+   "yt_views": 0,
+   "yt_avg_s": 0,
+   "yt_avg_pct": 0,
+   "checked": "2026-12-18T04:34+00:00"
+  }
  },
  {
   "date": "2026-12-17T14:31+00:00",
@@ -14074,5 +14088,171 @@
   "title": "শাঁখচূড়ির সিঁদুর 🩸 😱 #shorts",
   "youtube": "aHCD_gqWU54",
   "facebook": null
+ },
+ {
+  "date": "2026-12-18T08:31+00:00",
+  "lang": "bn",
+  "slot": "2026-12-18@14",
+  "pending_comments": [
+   {
+    "id": "2242551006301125",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=2614668385695879",
+    "after": 1797583500.0
+   },
+   {
+    "id": "1803032420763099",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=2614668385695879",
+    "after": 1797654900.0
+   }
+  ],
+  "pub_off": 0,
+  "source": null,
+  "idea_used": null,
+  "trend_used": "A college student renting an unbelievably cheap apartment in Naktala realizes the eerie scratching sounds on the wall match the exact floor plan of a blocked-of",
+  "len_arm": null,
+  "listener_score": 8.0,
+  "fresh": {
+   "opening": "a dying person's last words",
+   "telling": "a confession told to a priest or a stranger",
+   "ghost": "a presence never seen, only its effects",
+   "twist": "the real danger was a living person",
+   "setting": "a tea garden in the hills",
+   "fear": "a journey that cannot be turned back",
+   "shape": "legend",
+   "details": [
+    "a heavy brass pruning-shears spring wrapped securely with a length of faded red wool yarn ",
+    "the dull, rhythmic thud of a split bamboo withering-rack collapsing under the weight of da",
+    "the sharp, oily smell of roasted green tea dust mixed with the damp, earthy reek of rottin",
+    "the local hill-station custom of tying a single dried orange peel to the garden gate latch",
+    "an everyday tea-estate habit of leveling wobbly wicker sorting-trays by wedging torn strip"
+   ],
+   "universe": true
+  },
+  "style_pick": {
+   "sample": "style_sample_1.mp3",
+   "why": "familiar, shifts",
+   "also": "style_sample_2.mp3"
+  },
+  "discovery_id": "202612180100-x",
+  "story_class": "fiction",
+  "true_sources": null,
+  "crossover": null,
+  "opening": "question",
+  "category": "shohor",
+  "question_post": null,
+  "title_b": "কার্শিয়াংয়ের পোড়ো বাংলোর অভিশাপ 💀",
+  "theme": "A college student renting an unbelievably cheap apartment in Naktala realizes the eerie scratching sounds on the wall match the exact floor plan of a blocked-of",
+  "format": "a confession told to a priest or a stranger",
+  "part": 0,
+  "continues": false,
+  "series_id": null,
+  "title": "নকশার গোপন ঘর | The Sealed Cellar | রহস্য রোমাঞ্চ",
+  "festival": null,
+  "summary": "কার্শিয়াংয়ের পরিত্যক্ত চা-বাগানে শতবর্ষ প্রাচীন ব্লু-প্রিন্ট মেলাতে গিয়েছিলেন তরুণ গবেষক সৌম্য। কিন্তু মেঝের নিচের ঢালাই লোহার পাইপ বেয়ে মধ্যরাতে উঠে আসছিল ভয়ংকর রাসায়নিক বাষ্প আর লোহা কাটার শব্দ। ১৯০৫ সালে জীবন্ত কবর দেওয়া চিফ ইঞ্জিনিয়ার ম্যাকফারসন কি আজও সেলারের গভীরে জেগে আছেন, নাকি মানুষের লোভ আরও ভয়ংকর ফাঁদ পেতেছে?",
+  "sequel_of": null,
+  "best_comment_id": null,
+  "special": "",
+  "viewer_story_id": null,
+  "classic_id": null,
+  "episode_summary": null,
+  "karna_origin": null,
+  "hidden": 0,
+  "mystery_answer": 0,
+  "facebook": "2614668385695879",
+  "youtube": "qoRXdxr_pJI",
+  "fb_reel": "2242551006301125",
+  "fb_story": "1826421008662521",
+  "fb_reel2": "1803032420763099",
+  "yt_short": "CypOhicEXFQ",
+  "thumb_src": "bot_repaired",
+  "timeline": {
+   "len": 1701,
+   "parts": [
+    [
+     0,
+     "⚡ ঝলক"
+    ],
+    [
+     7,
+     "শুরু"
+    ],
+    [
+     43,
+     "1"
+    ],
+    [
+     168,
+     "2"
+    ],
+    [
+     256,
+     "3"
+    ],
+    [
+     333,
+     "4"
+    ],
+    [
+     406,
+     "5"
+    ],
+    [
+     476,
+     "6"
+    ],
+    [
+     572,
+     "7"
+    ],
+    [
+     658,
+     "8"
+    ],
+    [
+     744,
+     "সন্দেহের জালে প্রবীর"
+    ],
+    [
+     818,
+     "রাতের যান্ত্রিক টোকা"
+    ],
+    [
+     911,
+     "মেঝের ধস ও বন্দিদশা"
+    ],
+    [
+     990,
+     "বন্ধ জানলার ফান্দে"
+    ],
+    [
+     1062,
+     "মেঝের অতল গহ্বর"
+    ],
+    [
+     1144,
+     "খাদের ওপর সার্চলাইট"
+    ],
+    [
+     1217,
+     "ম্যাগনেশিয়াম আলোর উন্মোচন"
+    ],
+    [
+     1332,
+     "ধ্বংসস্তূপের নিচে সমাধি"
+    ],
+    [
+     1423,
+     "ফটোগ্রাফিক প্লেটের সাক্ষ্য"
+    ],
+    [
+     1521,
+     "অতৃপ্ত অভিশাপ"
+    ]
+   ]
+  },
+  "hook_style": "voice",
+  "diary": "লোকবিশ্বাস অনুযায়ী, ব্রিটিশ আমলের পরিত্যক্ত বাংলো বা চা-বাগানের পুরোনো গুদামঘরগুলোতে অশরীরী আত্মার উপস্থিতি থাকে বলে অনেকে মনে করেন। এই ধরনের স্থানে মানুষের ফেলে যাওয়া স্মৃতি বা অতৃপ্ত বাসনা ঘিরে স্থানীয়দের মধ্যে নানা রহস্যময় জনশ্রুতি প্রচলিত আছে।",
+  "district": "darjeeling",
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-18-14.mp4"
  }
 ]
