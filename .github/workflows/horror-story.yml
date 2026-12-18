@@ -250,6 +250,7 @@ jobs:
           # 14 Dec 2026, the owner ("Ok ... sob complete kore push korun duto bot ei"): the horror story is drawn by
           # the VECTOR cartoon (tvtoon, the model-video look) - repo variable ANIM_MODE=cartoon25d = the painted 2.5D
           ANIM_MODE: ${{ vars.ANIM_MODE || 'tvtoon' }}
+          STORY_SETS: ${{ vars.STORY_SETS || '1' }}   # (owner, 18 Dec 2026) every story's own new sets (set_studio.py)
           HORROR_VECTOR_LEGACY: ${{ vars.HORROR_VECTOR_LEGACY || '1' }}
           PREP_HOURS: ${{ vars.PREP_HOURS }}               # the 4 AM character-asset run: at most this many hours (empty = 5)
           TVTOON_LOOK: ${{ vars.TVTOON_LOOK }}             # empty = the cinematic film look; flat = the plain TV cartoon

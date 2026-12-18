@@ -16577,8 +16577,23 @@ def weekly_live(history):
     extras.telegram(f"✅ লাইভ শেষ: {t / 60:.0f} মিনিট, চ্যাটে {len(names)} জন। {link}")
 
 
+KNOWN_MODES = {"", "auto", "story", "write", "assets", "cartoon_prep", "amavasya", "compilation", "live", "discover",
+               "retry", "pilot", "anim_test", "story_test", "art_test", "full_test", "set_test", "char_sheet",
+               "library_sync", "hybrid_test", "rig_test", "pose_art", "engine_audit", "asset_qa", "render_test",
+               "acting_test", "walk_test", "clone_test", "voice_demo"}
+
+
 def main():
     global FONT, VHS, DRY_RUN
+    if env("MODE") not in KNOWN_MODES:
+        # (18 Dec 2026) a mode this code does not know is NEVER run as a normal posting run: a test mode dispatched
+        # before its code had reached main made a second real post of the 8 PM video
+        log(f"UNKNOWN MODE '{env('MODE')}' - this code does not know it; nothing is made, nothing is posted")
+        try:
+            _tg_text(f"⚠️ অচেনা মোড '{env('MODE')}' - কিছু বানানো বা পোস্ট করা হয়নি।")
+        except Exception:
+            pass
+        return
     if env("MODE") == "voice_demo":
         return voice_demo()
     shutil.rmtree(WORK, ignore_errors=True)
