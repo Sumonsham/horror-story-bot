@@ -25,7 +25,7 @@
    "url": "https://en.wikipedia.org/wiki/Bhoota_(supernatural)",
    "day": "2026-12-08",
    "used": 6,
-   "score": 0.2,
+   "score": 1.2,
    "last_used": "2026-12-17@20"
   },
   {
@@ -39,7 +39,7 @@
    "url": "https://en.wikipedia.org/wiki/Bhoota_(supernatural)",
    "day": "2026-12-08",
    "used": 5,
-   "score": -0.2,
+   "score": 0.8,
    "last_used": "2026-12-17@20"
   },
   {
@@ -53,7 +53,7 @@
    "url": "https://en.wikipedia.org/wiki/In_medias_res",
    "day": "2026-12-10",
    "used": 8,
-   "score": -2.0,
+   "score": -1.0,
    "last_used": "2026-12-17@20"
   },
   {
@@ -95,7 +95,7 @@
    "url": "https://en.wikipedia.org/wiki/Kishōtenketsu",
    "day": "2026-12-12",
    "used": 3,
-   "score": -0.4,
+   "score": 0.6,
    "last_used": "2026-12-17@14"
   },
   {
@@ -109,7 +109,7 @@
    "url": "https://en.wikipedia.org/wiki/Kishōtenketsu",
    "day": "2026-12-12",
    "used": 5,
-   "score": 1.6,
+   "score": 2.6,
    "last_used": "2026-12-17@14"
   },
   {
@@ -122,9 +122,9 @@
    "source_title": "Kishōtenketsu",
    "url": "https://en.wikipedia.org/wiki/Kishōtenketsu",
    "day": "2026-12-12",
-   "used": 11,
-   "score": 2.2,
-   "last_used": "2026-12-18@14"
+   "used": 12,
+   "score": 4.2,
+   "last_used": "2026-12-19@14"
   },
   {
    "id": "6901c665b7",
@@ -164,9 +164,9 @@
    "source_title": "Cliffhanger",
    "url": "https://en.wikipedia.org/wiki/Cliffhanger",
    "day": "2026-12-14",
-   "used": 7,
-   "score": 2.6,
-   "last_used": "2026-12-18@14"
+   "used": 8,
+   "score": 3.6,
+   "last_used": "2026-12-19@14"
   },
   {
    "id": "2f6af80579",
@@ -178,9 +178,9 @@
    "source_title": "MacGuffin",
    "url": "https://en.wikipedia.org/wiki/MacGuffin",
    "day": "2026-12-18",
-   "used": 1,
+   "used": 2,
    "score": 0.0,
-   "last_used": "2026-12-18@14"
+   "last_used": "2026-12-19@14"
   },
   {
    "id": "0dd5174acd",
@@ -206,8 +206,9 @@
    "source_title": "MacGuffin",
    "url": "https://en.wikipedia.org/wiki/MacGuffin",
    "day": "2026-12-18",
-   "used": 0,
-   "score": 0.0
+   "used": 1,
+   "score": 0.0,
+   "last_used": "2026-12-19@14"
   }
  ],
  "days": {
@@ -270,6 +271,10 @@
     "wikipedia"
    ],
    "new": 3
+  },
+  "2026-12-19": {
+   "sources": [],
+   "new": 0
   }
  },
  "uses": {
@@ -374,6 +379,12 @@
    "3d1db40b79",
    "0dd5174acd",
    "9427d34e15"
+  ],
+  "2026-12-19@14": [
+   "2f6af80579",
+   "3d1db40b79",
+   "95456bcf07",
+   "9427d34e15"
   ]
  },
  "credited": [
@@ -392,7 +403,9 @@
   "2026-12-15@14",
   "2026-12-15@20",
   "2026-12-16@14",
-  "2026-12-16@20"
+  "2026-12-16@20",
+  "2026-12-17@14",
+  "2026-12-17@20"
  ],
  "studied": [
   "wiki:Bhoot (ghost)",
