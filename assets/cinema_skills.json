@@ -122,9 +122,9 @@
    "source_title": "Foley (filmmaking)",
    "url": "https://en.wikipedia.org/wiki/Foley_(sound_design)",
    "day": "2026-12-14",
-   "used": 1,
+   "used": 2,
    "score": 0.0,
-   "last_used": "2026-12-15@14"
+   "last_used": "2026-12-18@14"
   },
   {
    "id": "d74d923496",
@@ -164,9 +164,9 @@
    "source_title": "Dutch angle",
    "url": "https://en.wikipedia.org/wiki/Dutch_angle",
    "day": "2026-12-16",
-   "used": 2,
+   "used": 3,
    "score": 0.0,
-   "last_used": "2026-12-17@20"
+   "last_used": "2026-12-18@14"
   },
   {
    "id": "9fa2d1d312",
@@ -195,6 +195,47 @@
    "used": 2,
    "score": 0.0,
    "last_used": "2026-12-17@14"
+  },
+  {
+   "id": "20e52cfd28",
+   "kind": "composition",
+   "name": "Asymmetric Frame Mass Weighting",
+   "how": "Crowd all key structural and narrative subjects into a single extreme vertical third of the frame while leaving the rest of the canvas filled with flat walls or deep negative space. This destabilizes natural visual equilibrium, generating subconscious dread without relying on camera movement.",
+   "check": "The frame's visual weight is concentrated overwhelmingly on one side of the center line, leaving the opposing space visually hollow.",
+   "source": "wikipedia",
+   "source_title": "Film noir",
+   "url": "https://en.wikipedia.org/wiki/Film_noir",
+   "day": "2026-12-18",
+   "used": 1,
+   "score": 0.0,
+   "last_used": "2026-12-18@14"
+  },
+  {
+   "id": "d5870b45c4",
+   "kind": "lighting",
+   "name": "Cast Silhouette Architectural Projection",
+   "how": "Aim an un-diffused hard key light from a low angle behind a subject or foreground obstruction to project an exaggerated, elongated silhouette across background walls and architecture. Ensure the cast shadow has razor-sharp edges and towers over the physical geometry of the room.",
+   "check": "A massive, hard-edged silhouette stretches across the scene's architectural surfaces, visually dominating the actual physical subject.",
+   "source": "wikipedia",
+   "source_title": "Film noir",
+   "url": "https://en.wikipedia.org/wiki/Film_noir",
+   "day": "2026-12-18",
+   "used": 1,
+   "score": 0.0,
+   "last_used": "2026-12-18@14"
+  },
+  {
+   "id": "e03ac57798",
+   "kind": "colour",
+   "name": "Low Saturation Crushed Black Grading",
+   "how": "Reduce global color saturation to near-monochrome levels and crush the toe of the luminance curve to force mid-dark tones into total ink blackness. Restrict any lingering hue to a faint, cold tint strictly contained within the narrow highlight range.",
+   "check": "The shot appears virtually black-and-white with extensive areas of zero-detail black shadows and color visible only on specular highlights.",
+   "source": "wikipedia",
+   "source_title": "Film noir",
+   "url": "https://en.wikipedia.org/wiki/Film_noir",
+   "day": "2026-12-18",
+   "used": 0,
+   "score": 0.0
   }
  ],
  "days": {
@@ -251,6 +292,12 @@
   "2026-12-17": {
    "sources": [],
    "new": 0
+  },
+  "2026-12-18": {
+   "sources": [
+    "wikipedia"
+   ],
+   "new": 3
   }
  },
  "uses": {
@@ -357,6 +404,12 @@
    "71c63768cd",
    "c3c882e5a4",
    "546f72ed38"
+  ],
+  "2026-12-18@14": [
+   "7c70fe79ab",
+   "d5870b45c4",
+   "20e52cfd28",
+   "4ffb461061"
   ]
  },
  "studied": [
@@ -369,6 +422,8 @@
   "writer:Mike Flanagan (The Haunting of Hill House)",
   "wiki:Foley (filmmaking)",
   "wiki:Dutch angle",
-  "writer:James Wan (The Conjuring)"
+  "writer:James Wan (The Conjuring)",
+  "writer:Val Lewton's RKO horror (Cat People)",
+  "wiki:Film noir"
  ]
 }
