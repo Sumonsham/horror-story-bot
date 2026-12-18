@@ -13,6 +13,71 @@ from tvtoon import rig as R
 
 LINE = (0.16, 0.10, 0.08)
 
+# (owner, 18 Dec 2026, the reference cartoon: "character gulo ... reference video er moto") REF INK: the reference's
+# characters are hand-drawn with a BOLD outline, cloth that shows hand-made marks (soft blotches of a deeper / lighter
+# tone of the cloth, a few short fold strokes) and hair strokes on a grown man's forearms. The marks are fixed to the
+# part (seeded by the character + part, drawn in the part's own space) so they move with it and never flicker.
+# TVTOON_REF_INK=0 = before.
+REF_INK = os.getenv("TVTOON_REF_INK", "1") != "0"
+CLOTH_KEYS = ("kurta", "shirt", "lungi", "dhoti", "saree", "blouse", "vest", "ganji", "shawl", "gamchha", "pant", "trouser",
+              "skirt", "frock", "salwar", "kameez", "punjabi", "coat", "jacket", "robe", "cloth", "lower", "upper", "top")
+_INK_CACHE = {}
+
+
+def _ink_marks(ctx, p, base, C, spec, lw):
+    key = str(base).lower()
+    cloth = any(k in key for k in CLOTH_KEYS)
+    arm_hair = key == "skin" and p.bone.startswith("farm") and spec.get("gender", "male") == "male" \
+        and float(spec.get("age") or 30) >= 18 and not spec.get("animal")
+    if not (cloth or arm_hair):
+        return
+    ctx.save()
+    p.sil(ctx, C)
+    x0, y0, x1, y1 = ctx.path_extents()
+    ctx.clip()
+    w, h = x1 - x0, y1 - y0
+    if w <= 1 or h <= 1:
+        ctx.restore()
+        return
+    import random as _r
+    rng = _r.Random(int(__import__("hashlib").md5(f"{spec.get('name_en') or spec.get('name_bn') or ''}|{p.bone}|{key}"
+                                                 .encode()).hexdigest()[:8], 16))   # the same marks in every process
+    col = C.col.get(base, (0.5, 0.5, 0.5))
+    if cloth:
+        for i in range(max(3, int(w * h / max(1.0, (lw * 26) ** 2)))):   # soft blotches, a deeper / lighter tone
+            cx, cy = x0 + rng.random() * w, y0 + rng.random() * h
+            r = lw * rng.uniform(2.5, 6.0)
+            k = rng.choice((0.72, 0.78, 1.15))
+            ctx.new_path()
+            ctx.save()
+            ctx.translate(cx, cy)
+            ctx.rotate(rng.uniform(0, 3.14))
+            ctx.scale(1.0, rng.uniform(0.45, 0.8))
+            ctx.arc(0, 0, r, 0, 6.2832)
+            ctx.restore()
+            ctx.set_source_rgba(*G.shade(col, k), 0.7)
+            ctx.fill()
+        ctx.set_source_rgba(*G.shade(col, 0.62), 0.8)       # a few short fold strokes
+        ctx.set_line_width(lw * 0.55)
+        ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        for i in range(max(2, int(h / (lw * 22)))):
+            cx, cy = x0 + rng.uniform(0.15, 0.85) * w, y0 + rng.uniform(0.15, 0.9) * h
+            L = lw * rng.uniform(3, 7)
+            a = rng.uniform(-0.6, 0.6) + 1.57
+            ctx.move_to(cx, cy)
+            ctx.curve_to(cx + L * 0.3, cy + L * 0.3, cx + L * 0.2 * __import__("math").cos(a), cy + L * 0.7, cx + L * 0.1,
+                         cy + L)
+            ctx.stroke()
+    else:                                                   # a grown man's forearm hair: short dark strokes
+        ctx.set_source_rgba(0.12, 0.08, 0.06, 0.55)
+        ctx.set_line_width(lw * 0.32)
+        for i in range(int(h / (lw * 3.2))):
+            cx, cy = x0 + rng.uniform(0.2, 0.8) * w, y0 + rng.uniform(0.1, 0.85) * h
+            ctx.move_to(cx, cy)
+            ctx.line_to(cx + lw * rng.uniform(-0.8, 0.8), cy + lw * rng.uniform(1.0, 1.8))
+            ctx.stroke()
+    ctx.restore()
+
 
 # ----------------------------------------------------------------------------------------------- proportions
 # 5 Dec 2026 (owner: "many tell me the characters are below average - kindly fix"): STYLE V3 - a bigger head with
@@ -2756,7 +2821,7 @@ class Puppet:
                 ctx.set_matrix(W[p.bone].multiply(m0))
                 p.sil(ctx, C)
                 ctx.set_source_rgb(*LINE)
-                ctx.set_line_width(lw * 2.0)
+                ctx.set_line_width(lw * (3.3 if REF_INK else 2.0))   # (18 Dec 2026) the reference's bold outline
                 ctx.set_line_join(cairo.LINE_JOIN_ROUND)
                 ctx.stroke()
                 ctx.restore()
@@ -2767,6 +2832,11 @@ class Puppet:
                 base = self._base(name, p)
                 ctx.set_source_rgb(*C.col.get(base, G.rgb("#ff00ff")) if isinstance(base, str) else base)
                 ctx.fill()
+                if REF_INK and isinstance(base, str):   # (18 Dec 2026) hand-drawn cloth marks / arm hair
+                    try:
+                        _ink_marks(ctx, p, base, C, self.spec, lw)
+                    except Exception:
+                        pass
                 if p.paint and not (st.get("back") and p.bone == "spine"):   # (no buttons / collar on the back)
                     p.paint(ctx, C)
                 elif p.paint and st.get("back"):
