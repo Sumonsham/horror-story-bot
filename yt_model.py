@@ -34,7 +34,25 @@ QUERIES = {
 KIND_OK = re.compile(r"(?i)cartoon|কার্টুন|animation|animated|golpo|গল্প|kahani|कहानी|bhut|bhoot|ভূত|भूत|rupkotha|"
                      r"রূপকথা|thakurmar|ঠাকুরমার|story|stories")
 KIND_BAD = re.compile(r"(?i)natok|নাটক|telefilm|prank|vlog|\blive\b|news|খবর|\bsong\b|গান|music video|full movie|"
-                      r"সিনেমা|trailer|reaction|podcast|waz|ওয়াজ|tiktok|\bdj\b|gameplay|minecraft|roblox")
+                      r"সিনেমা|trailer|reaction|podcast|waz|ওয়াজ|tiktok|\bdj\b|gameplay|minecraft|roblox|#?shorts?\b|"
+                      r"\bgta\s?\d?|free ?fire|pubg|bgmi|\bgam(e|es|ing)\b|toca|meme|status|whatsapp|edit\b|"
+                      r"#short|ytshorts|viral ?shorts?")
+# (19 Dec 2026: a Hindi GTA Short was taken as the horror model because its title said "cartoon") - the KIND words a
+# title MUST have, per bot, and the horror bot takes only Bengali videos
+MUST = {
+    "horror": re.compile(r"(?i)ভূত|ভৌতিক|ভয়|ভয়|পেত্নী|পেত্নি|শাকচুন্নি|ব্রহ্মদৈত্য|ডাইনি|অশরীরী|নিশির|মামদো|bhut|bhoot|"
+                         r"horror|ghost|petni|daini|bhuter|bhoutik|vuter|bhuter|haunted|bhoutik"),
+    "cartoon": re.compile(r"(?i)cartoon|কার্টুন|কার্টুন|animation|animated|golpo|গল্প|kahani|कहानी|kahaniya|rupkotha|"
+                          r"রূপকথা|thakurmar|ঠাকুরমার|moral|story|stories"),
+}
+BENGALI = re.compile(r"(?i)[\u0980-\u09ff]|bangla|bengali|bengla|bangali")
+
+
+def kind_ok(bot, title):
+    t = str(title or "")
+    if KIND_BAD.search(t) or not (MUST.get(bot) or MUST["cartoon"]).search(t):
+        return False
+    return bot != "horror" or bool(BENGALI.search(t))
 
 STUDY_PROMPT = """You are the story editor, the character designer, the background artist and the storyboard artist of a
 Bengali {kind} cartoon channel. WATCH this much-watched video from the start to the end. We will make OUR OWN NEW story modelled on it - we need its recipe, not its plot.
@@ -60,7 +78,9 @@ Answer ONLY JSON:
  "board": [{{"t": "0:12", "shot": "wide / medium / close / over-the-shoulder / drone ...", "place": "...", "who": "...",
    "action": "what happens and how the people move", "camera": "still / pan / push-in ..."}}  (the first ~25 shots in
    order - how the video is filmed and acted)],
- "why_watched": "one line", "plot_two_lines": "its actual plot in two lines (only for our originality check)"}}"""
+ "why_watched": "one line", "plot_two_lines": "its actual plot in two lines (only for our originality check)",
+ "not_our_kind": false}}
+Set "not_our_kind": true if the video is NOT a {kind} cartoon story at all (a game clip, a Short, a song, live action ...)."""
 
 GUARD_PROMPT = """Two stories. A = a popular video's plot. B = our new story. Is B a copy or a close retelling of A (the
 same chain of specific events, the same twist, the same names or lines)? Sharing only the general KIND of premise,
@@ -131,8 +151,7 @@ def model_for(assets_dir, bot, slot_key, video_fn, trending=None, log=print):
         rows = trending(bot, "bn", 25, QUERIES.get(bot) or QUERIES["horror"]) or []
     except Exception as e:
         log("  youtube model: search failed:", str(e)[:120])
-    rows = [r for r in rows if r.get("id") and r["id"] not in used and KIND_OK.search(str(r.get("title", "")))
-            and not KIND_BAD.search(str(r.get("title", "")))]
+    rows = [r for r in rows if r.get("id") and r["id"] not in used and kind_ok(bot, r.get("title"))]
     rows.sort(key=lambda r: -hype(r))                    # trending NOW: views per day since upload, not all-time views
     for r in rows[:3]:
         try:
@@ -141,7 +160,7 @@ def model_for(assets_dir, bot, slot_key, video_fn, trending=None, log=print):
             log("  youtube model: watching failed:", str(e)[:120])
             bp = None
         used.add(r["id"])
-        if isinstance(bp, dict) and bp.get("characters"):
+        if isinstance(bp, dict) and bp.get("characters") and str(bp.get("not_our_kind", "")).lower() not in ("true", "1", "yes"):
             rec = {"id": r["id"], "title": str(r.get("title", ""))[:140], "views": r.get("views"), "day": _today(),
                    "blueprint": bp}
             slots[slot_key] = rec
