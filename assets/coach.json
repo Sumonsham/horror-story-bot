@@ -1,5 +1,5 @@
 {
- "day": "2026-12-18",
+ "day": "2026-12-19",
  "counts": {
   "2026-11-13": {
    "yt": 4,
@@ -144,6 +144,10 @@
   "2026-12-18": {
    "yt": 16,
    "fb": 13657
+  },
+  "2026-12-19": {
+   "yt": 16,
+   "fb": 13656
   }
  },
  "openings": {
@@ -165,7 +169,8 @@
   ],
   "place": [
    57.1,
-   25.0
+   25.0,
+   51.4
   ]
  },
  "rules": {
@@ -173,9 +178,9 @@
  },
  "last_report": {
   "lines": [
-   "▶️ YouTube: 16 subscriber (+1 আজ, +2 এই সপ্তাহে)",
-   "📘 Facebook: 13657 follower (-2 আজ, -11 এই সপ্তাহে)",
-   "⏱️ ৩০ সেকেন্ড পরেও দেখছেন: প্রশ্ন 60% | ভয়ের ঝলক 55% | জায়গা-সময় 41%",
+   "▶️ YouTube: 16 subscriber (+0 আজ, +2 এই সপ্তাহে)",
+   "📘 Facebook: 13656 follower (-1 আজ, -10 এই সপ্তাহে)",
+   "⏱️ ৩০ সেকেন্ড পরেও দেখছেন: প্রশ্ন 60% | ভয়ের ঝলক 55% | জায়গা-সময় 44%",
    "📺 গড়ে ভিডিওর 3% দেখা হচ্ছে",
    "📉 বেশিরভাগ লোক চলে যান ভিডিওর ~3%-এ",
    "🏆 সেরা: ভৈরব ঠাকুরের কেস #4: কালনার দেবোত্তর এস্টেট ও সেই (👁 48)"
@@ -187,35 +192,35 @@
   "todo": []
  },
  "doctor": {
-  "day": "2026-12-18",
+  "day": "2026-12-19",
   "rows": 20,
   "rules": [
-   "Cut story length down to 10-15 minutes instead of 25-35 minutes until average retention crosses 30%.",
-   "Replace the slow voice/sound opening with a high-stakes dialogue hook within the first 5 seconds to prevent instant drop-offs.",
-   "Stop using episodic numbers like '#6' or 'পর্ব ২' in titles; make every title a standalone mystery hook.",
-   "Limit uploads to one polished video every 2-3 days instead of publishing two low-retention videos daily."
+   "Cut story length strictly down to 12-15 minutes instead of 25-40 minutes until average retention crosses 30%.",
+   "Re-hook the listener in the first 15 seconds by starting directly with the core horror incident, dropping slow introductory atmospheric narration.",
+   "Stop using complex multi-part series labels like '#6', 'পর্ব ১', or '#4' in the title; make every title standalone and intrigue-driven.",
+   "Use familiar cultural tropes, classic adaptations, or specific recognisable places instead of generic imaginary village names like 'কুয়াশাপুর'."
   ],
   "more": [
    "classic",
    "shohor",
-   "sotti",
-   "hospital"
+   "tantrik",
+   "sotti"
   ],
   "fewer": [
    "karna",
    "rohoshyo",
-   "notun",
-   "manosik"
+   "manosik",
+   "pahar"
   ],
   "diagnosis_bn": [
-   "দর্শকরা ভিডিওর শুরুতেই চলে যাচ্ছেন; 'চুঁচুড়া সদর হাসপাতাল' বাদে বাকি সব ভিডিওতে গড় ওয়াচ-টাইম মাত্র ০ থেকে ৩১ সেকেন্ড (yt_avg_pct ০% থেকে ১.৯%)।",
-   "ইউটিউবে ভিউ প্রায় শূন্য (বেশিরভাগ ভিডিওতে ০-৪ ভিউ), তবে ফেসবুকে পরিচিত সাহিত্য ও বাস্তব ঘটনার গল্পে কিছুটা সাড়া মিলছে (যেমন 'বাঁদরের থাবা'-য় মোট ৩৯ এবং 'নিশ্বাস নেওয়া দেওয়াল'-এ ২৮ ভিউ)।",
-   "প্রতিদিন ২টি করে ২৫-৩৫ মিনিটের দীর্ঘ গল্প আপলোড করা হচ্ছে, কিন্তু দর্শক না থাকায় অ্যালগরিদম ভিডিওগুলোকে সাধারণ মানুষের কাছে পৌঁছাচ্ছে না।",
-   "সিরিজ এবং পর্ব ভিত্তিক ভিডিওগুলো (যেমন 'ভৈরব ঠাকুর #4', 'কর্ণপিশাচিনী #6') একদমই চলছে না (মোট ভিউ মাত্র ১-২)।"
+   "ইউটিউবে রিটেনশন ভয়াবহ কম; অধিকাংশ ভিডিওতে গড় ওয়াচ-টাইম ০% থেকে ৪.৫%, এমনকি 'বাঁদরের থাবা'-তে মাত্র ৩% সময়েই দর্শকরা ভিডিও ছেড়ে চলে যাচ্ছে।",
+   "চ্যানেলের সব ভিউ মূলত ফেসবুকে (মোট ভিউ ৩৯ ও ২৮), কিন্তু ইউটিউবে প্রায় সব লং ভিডিওতে ভিউ ০ থেকে ৪-এর মধ্যে আটকে আছে।",
+   "অপরিচিত কাল্পনিক নামের চেয়ে পরিচিত বিষয় বা সাহিত্য বেশি চলেছে; 'বাঁদরের থাবা' (৩৯ ভিউ) এবং 'হরনাথের কঙ্কাল' (২৮ ভিউ) সবচেয়ে বেশি ভিউ পেয়েছে, অথচ জটিল কাল্পনিক সিরিজের পর্বগুলোতে ভিউ মাত্র ১-২।",
+   "ভিডিওর দৈর্ঘ্য ২৫ থেকে ৪০ মিনিট রাখা হচ্ছে, অথচ গড় দেখার সময় মাত্র ১৬ থেকে ৮২ সেকেন্ড; দর্শক শুরুতে ধরে রাখার আগেই ভিডিও বন্ধ করে দিচ্ছে।"
   ],
   "policy_bn": [
-   "প্রতিদিন একাধিক দীর্ঘ স্বয়ংক্রিয় অডিও ড্রামা আপলোড করলে ইউটিউব এটিকে 'Repetitive / Mass-produced content' হিসেবে চিহ্নিত করে মনিটাইজেশন বাতিল করতে পারে।",
-   "ফেসবুকে অতি দ্রুত একই ধাঁচের থাম্বনেইল ও অডিও দিলে তা 'Unoriginal / Low-effort content' হিসেবে ফ্ল্যাগ হতে পারে।"
+   "একই ফরম্যাট ও বারবার ব্যবহৃত সিরিজের কারণে ইউটিউবের 'Repetitive / Mass-produced content' পলিসিতে মনিটাইজেশন আটকে যাওয়ার ঝুঁকি রয়েছে।",
+   "কমেন্ট সংখ্যা প্রায় প্রতি ভিডিওতে কৃত্রিমভাবে ঠিক '২' হয়ে থাকা স্প্যাম বা অটোমেশন ফ্ল্যাগ তৈরি করতে পারে।"
   ],
   "data_enough": true
  }
