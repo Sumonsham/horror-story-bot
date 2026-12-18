@@ -1,25 +1,24 @@
 {
  "horror_bn": {
-  "made": "2026-12-16T01:16+00:00",
+  "made": "2026-12-19T01:00+00:00",
   "lessons": [
-   "Shorter introductory hooks and faster chapter progression are necessary because drop-offs happen early in the first minute, particularly around the 0:30 to 0:50 mark.",
-   "Classic and literary ghost adaptations like Rabindranath Tagore's 'Monihara' retain viewer attention much better than generic original formats, achieving over 40% watch percentage.",
-   "Local transportation and late-night station settings ('Canning Line', 'Begunkodor') generate significantly higher organic initial viewership compared to hospital or random town settings.",
-   "Videos with explicit structural chapter drop-off data ('Shuru' at 0:36 and 0:41) need immediate tension-building dialogue right after the title card instead of slow ambient scene-setting.",
-   "Short-form video formats (YouTube Shorts) drastically outperform long narrative uploads in view counts and completion rates, indicating a shift in audience preference for bite-sized horror."
+   "Openings need to start directly with the supernatural hook within the first 30 seconds, as data shows viewers dropping off early in the intro chapter.",
+   "Shorter runtime and punchy formats like shorts consistently achieve higher retention rates (around 50% watched pct) compared to longer audio-dramas.",
+   "Classic and folklore-based horror stories (like Rabindranath Tagore's Manihaara) retain audience attention much better than generic urban legends.",
+   "First-person narratives delivered by elder relatives or eyewitnesses create a stronger sense of realism and engagement than third-person narration.",
+   "Endings should provide a chilling psychological or supernatural resolution rather than abrupt cut-offs to improve overall completion rates."
   ],
   "titles": [
-   "Titles utilizing specific local railway stations, famous historical landmarks, or recognized river lines (e.g., Canning, Begunkodor, Kalindi) get higher click-through intent.",
-   "Direct questions and emotional stakes in alternative titles ('title_b') successfully replaced underperforming hooks, though overall click volume remains low due to audience size.",
-   "Inclusion of high-contrast emojis (👻, 🚂, 💎) alongside localized eerie nouns improves visual scanning on mobile feeds."
+   "Titles featuring specific locations paired with unsettling questions or high-stakes words generate better click-through interest.",
+   "Swapping underperforming titles with shorter, high-mystery alternatives successfully re-hooks potential viewers.",
+   "Using clear visual emojis (💀, 🩸, 🚂) alongside concise, suspenseful Bengali phrasing improves emotional resonance and immediate curiosity."
   ],
   "requests": [
-   "Stories featuring supernatural entities protecting or warning people from unexpected perils",
-   "Encounters with shadow-figures or spirits bound to personal shadows and reflections",
-   "Creepy artifacts or cursed wish-granting objects similar to monkey paws",
-   "Haunted architectural anomalies such as breathing walls or shifting rooms",
-   "Local river and water-body hauntings tied to lost voyagers",
-   "Late-night rural station and transit staff experiences"
+   "Stories involving old tape recorders and mysterious audio recordings",
+   "Haunted sea or coastal locations tied to unresolved debts",
+   "Creepy metal or insect-like nighttime sounds (like tin crickets)",
+   "Tales featuring betrayal by close family members or loved ones",
+   "Haunted metal boxes, copper, or cursed objects"
   ]
  }
 }

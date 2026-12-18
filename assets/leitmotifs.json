@@ -481,7 +481,7 @@
  },
  "nibaran": {
   "motif": "soft ghostly choir",
-  "stories": 1
+  "stories": 2
  },
  "debu": {
   "motif": "distant temple bell",
@@ -509,6 +509,34 @@
  },
  "inspector": {
   "motif": "bansuri flute soft",
+  "stories": 1
+ },
+ "bhabani": {
+  "motif": "dark sitar drone",
+  "stories": 1
+ },
+ "subal": {
+  "motif": "slow harmonium chord",
+  "stories": 1
+ },
+ "khuku": {
+  "motif": "distant temple bell",
+  "stories": 1
+ },
+ "nimai": {
+  "motif": "low tanpura drone",
+  "stories": 1
+ },
+ "subhash": {
+  "motif": "bansuri flute soft",
+  "stories": 1
+ },
+ "kalipada": {
+  "motif": "low tanpura drone",
+  "stories": 1
+ },
+ "gour": {
+  "motif": "dark sitar drone",
   "stories": 1
  }
 }

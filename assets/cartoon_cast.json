@@ -11592,5 +11592,678 @@
    "missing_fields": [],
    "complete": true
   }
+ },
+ "40c6fefdf968": {
+  "name": "Subal",
+  "look": "A greedy middle-aged man with dark weather-beaten skin, thin mustache, wearing a faded yellow silk kurta and white dhoti constantly leaking dark wet river mud, dry black silt and salty sand grains crumbling from fingertips instead of blood, ghastly, fleshless smile, face swollen from flood water and salty mud rolling down eye sockets, wearing the same yellow tussar kurta",
+  "design": {
+   "skin": [
+    98,
+    136,
+    182
+   ],
+   "skin_dark": [
+    70,
+    100,
+    138
+   ],
+   "hair": [
+    22,
+    22,
+    26
+   ],
+   "hair_style": "short",
+   "beard": null,
+   "moustache": [
+    22,
+    22,
+    26
+   ],
+   "shirt": [
+    60,
+    190,
+    230
+   ],
+   "shirt_dark": [
+    46,
+    148,
+    179
+   ],
+   "lower": [
+    228,
+    230,
+    232
+   ],
+   "shawl": null,
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 1.0,
+   "build": 0.86,
+   "moustache_thick": false,
+   "hem": 52,
+   "sleeve": "long",
+   "dhoti": true,
+   "ghost": true,
+   "alpha": 0.78,
+   "float": 16.0,
+   "ink": [
+    60,
+    40,
+    50
+   ],
+   "glow_eyes": [
+    210,
+    240,
+    250
+   ],
+   "mist": true
+  },
+  "evidence": [
+   "পুরুষ, প্রাপ্তবয়স্ক",
+   "moustache",
+   "kurta",
+   "dhoti",
+   "build: thin",
+   "ghost: see-through, floating, glowing eyes",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "dark weather-beaten skin",
+    "thin mustache",
+    "wearing a faded yellow silk kurta",
+    "white dhoti constantly leaking dark wet river mud",
+    "face swollen from flood water",
+    "salty mud rolling down eye sockets",
+    "wearing the same yellow tussar kurta"
+   ],
+   "not_drawn": [
+    "dry black silt",
+    "salty sand grains crumbling from fingertips instead of blood",
+    "ghastly",
+    "fleshless smile"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "2555bb8973da": {
+  "name": "Bhabani",
+  "look": "An elderly Bengali widow in her late 60s with white hair tied in a tight bun, wearing a plain widow's white cotton saree with pale red borders, looking terrified yet stoic.",
+  "design": {
+   "skin": [
+    196,
+    206,
+    214
+   ],
+   "skin_dark": [
+    152,
+    160,
+    166
+   ],
+   "hair": [
+    225,
+    228,
+    230
+   ],
+   "hair_style": "bun",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    228,
+    230,
+    232
+   ],
+   "shirt_dark": [
+    177,
+    179,
+    180
+   ],
+   "lower": [
+    228,
+    230,
+    232
+   ],
+   "shawl": [
+    215,
+    218,
+    222
+   ],
+   "feet": [
+    40,
+    48,
+    60
+   ],
+   "height": 0.9,
+   "build": 0.88,
+   "sari": true,
+   "border": [
+    40,
+    40,
+    180
+   ]
+  },
+  "evidence": [
+   "মহিলা, বৃদ্ধ",
+   "skin: 'pale'",
+   "hair: bun / braid",
+   "hair colour: white",
+   "saree (রং লেখা আছে) + border",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "white hair tied in a tight bun",
+    "wearing a plain widow's white cotton saree",
+    "pale red borders"
+   ],
+   "not_drawn": [
+    "looking terrified yet stoic"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "5c7b5faf3dba": {
+  "name": "Khuku",
+  "look": "A 7-year-old rural Bengali girl with big innocent terrified eyes, short messy oiled hair, wearing a simple faded cotton frock.",
+  "design": {
+   "skin": [
+    110,
+    150,
+    196
+   ],
+   "skin_dark": [
+    80,
+    112,
+    150
+   ],
+   "hair": [
+    18,
+    18,
+    22
+   ],
+   "hair_style": "open_long",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    60,
+    50,
+    160
+   ],
+   "shirt_dark": [
+    40,
+    34,
+    120
+   ],
+   "lower": [
+    60,
+    50,
+    160
+   ],
+   "shawl": [
+    70,
+    120,
+    190
+   ],
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 0.72,
+   "build": 0.86,
+   "sari": true,
+   "child": true
+  },
+  "evidence": [
+   "মহিলা, তরুণ",
+   "hair: messy",
+   "child: smaller body, bigger head",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "big innocent terrified eyes",
+    "short messy oiled hair"
+   ],
+   "not_drawn": [
+    "wearing a simple faded cotton frock"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "b0231cd324fb": {
+  "name": "Nimai",
+  "look": "A strong muscular boatman in his late 30s with dark tanned skin, wearing a simple checkered lungi and dark vest, holding thick jute ropes.",
+  "design": {
+   "skin": [
+    98,
+    136,
+    182
+   ],
+   "skin_dark": [
+    70,
+    100,
+    138
+   ],
+   "hair": [
+    22,
+    22,
+    26
+   ],
+   "hair_style": "short",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    150,
+    96,
+    52
+   ],
+   "shirt_dark": [
+    112,
+    70,
+    38
+   ],
+   "lower": [
+    228,
+    230,
+    232
+   ],
+   "shawl": null,
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 1.0,
+   "build": 1.0,
+   "hem": 22,
+   "sleeve": "elbow",
+   "dhoti": true
+  },
+  "evidence": [
+   "পুরুষ, প্রাপ্তবয়স্ক",
+   "upper",
+   "dhoti",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "dark tanned skin",
+    "wearing a simple checkered lungi",
+    "dark vest"
+   ],
+   "not_drawn": [
+    "holding thick jute ropes"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "090ded3c84e6": {
+  "name": "Subhash",
+  "look": "24-year-old slim Bengali night guard, dark skin, wet messy black hair, wearing a damp cotton dhoti and tucked shirt, carrying a brass lantern with fear in eyes.",
+  "design": {
+   "skin": [
+    64,
+    94,
+    132
+   ],
+   "skin_dark": [
+    49,
+    73,
+    102
+   ],
+   "hair": [
+    22,
+    22,
+    26
+   ],
+   "hair_style": "messy",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    60,
+    120,
+    160
+   ],
+   "shirt_dark": [
+    44,
+    90,
+    120
+   ],
+   "lower": [
+    228,
+    230,
+    232
+   ],
+   "shawl": null,
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 0.97,
+   "build": 0.86,
+   "hem": 22,
+   "sleeve": "elbow",
+   "dhoti": true,
+   "carry": "lantern"
+  },
+  "evidence": [
+   "পুরুষ, তরুণ",
+   "skin: 'dark skin'",
+   "hair: messy",
+   "hair colour: black",
+   "shirt",
+   "dhoti",
+   "build: thin",
+   "carries a lantern",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "24-year-old slim Bengali night guard",
+    "dark skin",
+    "wet messy black hair",
+    "wearing a damp cotton dhoti",
+    "tucked shirt",
+    "carrying a brass lantern",
+    "fear in eyes"
+   ],
+   "not_drawn": [],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": true
+  }
+ },
+ "a19b5122f2b3": {
+  "name": "Kalipada",
+  "look": "60-year-old retired schoolmaster, receding gray hair, wearing round glasses, a pale white dhoti, and a faded shawl draped over shoulders.",
+  "design": {
+   "skin": [
+    196,
+    206,
+    214
+   ],
+   "skin_dark": [
+    156,
+    164,
+    171
+   ],
+   "hair": [
+    150,
+    154,
+    160
+   ],
+   "hair_style": "short",
+   "beard": [
+    215,
+    218,
+    222
+   ],
+   "moustache": null,
+   "shirt": [
+    228,
+    230,
+    232
+   ],
+   "shirt_dark": [
+    177,
+    179,
+    180
+   ],
+   "lower": [
+    228,
+    230,
+    232
+   ],
+   "shawl": [
+    60,
+    70,
+    90
+   ],
+   "feet": [
+    40,
+    48,
+    60
+   ],
+   "height": 1.0,
+   "build": 1.05,
+   "glasses": [
+    30,
+    30,
+    34
+   ],
+   "dhoti": true,
+   "ghost": true,
+   "alpha": 0.78,
+   "float": 16.0,
+   "ink": [
+    60,
+    40,
+    50
+   ],
+   "glow_eyes": [
+    210,
+    240,
+    250
+   ],
+   "pale": true,
+   "mist": true
+  },
+  "evidence": [
+   "পুরুষ, বৃদ্ধ",
+   "skin: 'pale'",
+   "hair: short",
+   "hair colour: gray",
+   "glasses",
+   "dhoti",
+   "shawl",
+   "ghost: see-through, floating, glowing eyes",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "receding gray hair",
+    "wearing round glasses",
+    "a pale white dhoti",
+    "a faded shawl draped over shoulders"
+   ],
+   "not_drawn": [
+    "60-year-old retired schoolmaster"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "9a0c4be4f3f5": {
+  "name": "Gour",
+  "look": "40-year-old stocky carpenter, dark muscular arms, wearing a soiled vest and lungi, holding a heavy iron hammer with dirt under nails.",
+  "design": {
+   "skin": [
+    98,
+    136,
+    182
+   ],
+   "skin_dark": [
+    70,
+    100,
+    138
+   ],
+   "hair": [
+    22,
+    22,
+    26
+   ],
+   "hair_style": "short",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    150,
+    96,
+    52
+   ],
+   "shirt_dark": [
+    112,
+    70,
+    38
+   ],
+   "lower": [
+    228,
+    230,
+    232
+   ],
+   "shawl": null,
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 1.0,
+   "build": 1.0,
+   "hem": 22,
+   "sleeve": "elbow",
+   "dhoti": true,
+   "ghost": true,
+   "alpha": 0.78,
+   "float": 16.0,
+   "ink": [
+    60,
+    40,
+    50
+   ],
+   "glow_eyes": [
+    210,
+    240,
+    250
+   ],
+   "mist": true
+  },
+  "evidence": [
+   "পুরুষ, প্রাপ্তবয়স্ক",
+   "upper",
+   "dhoti",
+   "ghost: see-through, floating, glowing eyes",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "dark muscular arms",
+    "wearing a soiled vest",
+    "lungi"
+   ],
+   "not_drawn": [
+    "40-year-old stocky carpenter",
+    "holding a heavy iron hammer",
+    "dirt under nails"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "7d85ec4af0ce": {
+  "name": "Nibaran",
+  "look": "50-year-old middle-aged post office clerk, thin frame, spectacles, clutching a thick dark leather-bound ledger diary tightly under his arm.",
+  "design": {
+   "skin": [
+    98,
+    136,
+    182
+   ],
+   "skin_dark": [
+    70,
+    100,
+    138
+   ],
+   "hair": [
+    22,
+    22,
+    26
+   ],
+   "hair_style": "short",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    150,
+    96,
+    52
+   ],
+   "shirt_dark": [
+    112,
+    70,
+    38
+   ],
+   "lower": [
+    60,
+    70,
+    82
+   ],
+   "shawl": null,
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 1.0,
+   "build": 0.86,
+   "glasses": [
+    30,
+    30,
+    34
+   ],
+   "ghost": true,
+   "alpha": 0.78,
+   "float": 16.0,
+   "ink": [
+    60,
+    40,
+    50
+   ],
+   "glow_eyes": [
+    210,
+    240,
+    250
+   ],
+   "mist": true
+  },
+  "evidence": [
+   "পুরুষ, প্রাপ্তবয়স্ক",
+   "glasses",
+   "build: thin",
+   "ghost: see-through, floating, glowing eyes",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "50-year-old middle-aged post office clerk",
+    "thin frame",
+    "spectacles",
+    "clutching a thick dark leather-bound ledger diary tightly under his arm"
+   ],
+   "not_drawn": [],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": true
+  }
  }
 }
