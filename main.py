@@ -1082,7 +1082,7 @@ def _yt_watch(vid, prompt_):
     if not k_ or MOCK:
         return None
     return _brv._gemini([{"fileData": {"fileUri": f"https://www.youtube.com/watch?v={vid}"},
-                          "videoMetadata": {"startOffset": "0s", "endOffset": "480s"}},
+                          "videoMetadata": {"startOffset": "0s", "endOffset": f"{int(env('YT_WATCH_SEC') or 1500)}s"}},
                          {"text": prompt_}], k_, extras.helper_models(k_)[:3], log, video=True)
 
 
@@ -11040,6 +11040,7 @@ def choose_and_write(slot_hour, history):
                 story = edit_story(story, lang, brief=STATE.get("brief", ""), outline=STATE.get("outline", ""))
             story["_yt_model"] = {k: STATE["yt_model"].get(k) for k in ("id", "title", "views")}
             story["_yt_sheet"] = _YTM.sheet_looks(STATE["yt_model"])
+            story["_yt_board"] = _YTM.board_text(STATE["yt_model"])
         except Exception as e:
             log("  youtube model check skipped:", str(e)[:150])
     team = STATE.setdefault("team", {})

@@ -340,7 +340,9 @@ def episode_from_story(story, max_scenes=None, max_lines=None, aspect="16:9", ca
         ride_kind = None
         if loc == "ride":                                   # a scene IN an auto / toto / rickshaw: on the road
             pl_ = place.lower()
-            ride_kind = ("auto" if any(w in pl_ for w in ("auto", "অটো")) else
+            ride_kind = ("bullock_cart" if any(w in pl_ for w in ("bullock", "ox cart", "oxcart", "গরুর গাড়ি", "গরুর গাড়ি",
+                                                                    "গোরুর", "बैलगाड़ी")) else
+                         "auto" if any(w in pl_ for w in ("auto", "অটো")) else
                          "toto" if any(w in pl_ for w in ("toto", "টোটো", "e-rickshaw")) else
                          "rickshaw" if any(w in pl_ for w in ("rickshaw", "রিকশা", "রিক্সা", "रिक्शा")) else "toto")
             city = any(w in place.lower() for w in ("kolkata", "city", "street", "কলকাতা"))
