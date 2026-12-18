@@ -459,7 +459,9 @@ class World:
         if light > 0:                                           # a storm: lightning flashes now and then
             k = t % 9.3
             fl = (0.55 if k < 0.08 else 0.0) + (0.35 if 0.2 < k < 0.27 else 0.0)
-            if fl > 0:
+            if fl > 0 and getattr(self, "win", None) and os.environ.get("TVTOON_ROOM_LIGHTNING", "1") != "0":
+                self._room_flash(ctx, W, H, cam, fl * light)      # (18 Dec 2026) inside: light comes ONLY through the window
+            elif fl > 0:
                 ctx.set_source_rgba(0.85, 0.9, 1.0, fl * light)
                 ctx.paint()
         if tint[3] > 0:                                         # the light of the hour over everything
@@ -468,6 +470,48 @@ class World:
             ctx.paint()
             ctx.set_operator(cairo.OPERATOR_OVER)
         ctx.restore()
+
+
+def _room_flash(self, ctx, W, H, cam, a):
+    """(owner, 18 Dec 2026: "ghorer vitor ki vabe biddyut chomkai") lightning seen from INSIDE a room: the window blazes
+    cold white (its bars black against it), a slanted patch of light falls from it across the wall and floor, the rest
+    of the room only lifts a little. Nothing lights the whole wall evenly."""
+    wx, wy, ww, wh = self.win
+    m = self.layer_matrix(W, H, cam, 1.0)
+    P = lambda x, y: m.transform_point(x, y)
+    ctx.save()
+    ctx.identity_matrix()
+    ctx.set_source_rgba(0.80, 0.86, 1.0, 0.07 * a)                 # the room lifts a little
+    ctx.paint()
+    sx = 1.0 if (wx + ww / 2) < 1600 else -1.0                      # the shaft leans away from the window
+    poly = [P(wx, wy + wh), P(wx + ww, wy + wh), P(wx + ww + sx * 520, 860), P(wx + sx * 520 - 160, 860)]
+    ctx.move_to(*poly[0])
+    for q in poly[1:]:
+        ctx.line_to(*q)
+    ctx.close_path()
+    ctx.set_source_rgba(0.85, 0.9, 1.0, 0.30 * a)                   # the patch on the wall / floor
+    ctx.fill()
+    x0, y0 = P(wx, wy)
+    x1, y1 = P(wx + ww, wy + wh)
+    g = cairo.RadialGradient((x0 + x1) / 2, (y0 + y1) / 2, 4, (x0 + x1) / 2, (y0 + y1) / 2, max(x1 - x0, y1 - y0) * 1.1)
+    g.add_color_stop_rgba(0, 0.95, 0.97, 1.0, 0.55 * a)             # a glow round the window
+    g.add_color_stop_rgba(1, 0.85, 0.9, 1.0, 0.0)
+    ctx.set_source(g)
+    ctx.paint()
+    ctx.rectangle(x0, y0, x1 - x0, y1 - y0)                         # the window itself, blazing
+    ctx.set_source_rgba(0.96, 0.98, 1.0, min(1.0, 0.95 * a / 0.55))
+    ctx.fill()
+    for k in range(1, 4):                                           # the bars stay black against the flash
+        bx = P(wx + ww * k / 4, wy)[0]
+        ctx.set_source_rgba(0.1, 0.08, 0.06, min(1.0, 0.9 * a / 0.55))
+        ctx.set_line_width(max(2.0, 6 * m.xx))
+        ctx.move_to(bx, y0)
+        ctx.line_to(bx, y1)
+        ctx.stroke()
+    ctx.restore()
+
+
+World._room_flash = _room_flash
 
 
 # ---------------------------------------------------------------------- the drawn objects (animated by wind)

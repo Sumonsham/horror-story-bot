@@ -108,7 +108,9 @@ Rules:
 - shot_style: calm | tense | intimate | epic | reverent | comic - from what the scene feels like.
 - hour 0-24 (horror scenes are night unless the story says day), weather: clear | rain | storm | fog | wind.
 - setpieces: only those that the story puts there (a tea stall where people drink tea at a stall ...). Max 1 a scene.
-- Never invent places the story does not have.
+- Never invent places the story does not have. But do not leave the story in ONE kind of room: whenever the words of a
+  scene go out (yard, door, path, field, river, pond, grove, roof, road, market, ghat, temple, cremation ground) the scene
+  is that outside place, not the room.
 
 Answer ONLY JSON: {{"era": "...", "modern": true, "scenes": [{{"i": 0, "world": "...", "room": "", "exterior": "",
 "establish": false, "throne": false, "hour": 21.5, "weather": "clear", "setpiece": "", "shot_style": "calm",
@@ -225,9 +227,22 @@ def _clean(bible, story, bot):
         s["camera"] = str(g.get("camera") or "")[:160]
         s["variant"] = variant_of(story, f"{s['world']}|{s['room']}")
         scenes.append(s)
+    run, prev = 0, None                                    # (18 Dec 2026) the same place scene after scene: another ANGLE each
+    for s in scenes:
+        key = (s["world"], s["room"])
+        run = run + 1 if key == prev else 0
+        prev = key
+        s["angle"] = run % 6
+        if run:
+            s["variant"] = variant_of(story, f"{s['world']}|{s['room']}|{run}")
+        if (os.environ.get("PREPROD_REESTABLISH", "1") != "0" and run and run % 3 == 0 and s["world"] == "ghar"
+                and modern and s["room"] in ("bedroom", "kitchen", "shed", "hold")):
+            s["exterior"] = s["exterior"] or ("village_courtyard" if "village_courtyard" in worlds else "")
+            s["establish"] = bool(s["exterior"])         # every 4th scene in one room: the house seen from outside first
+            s["_again"] = True
     seen = set()                                           # the drone shot only the first time a building is entered
     for s in scenes:
-        if s["establish"] and s["exterior"] in seen:
+        if s["establish"] and s["exterior"] in seen and not s.get("_again"):
             s["establish"] = False
         if s["exterior"]:
             seen.add(s["exterior"])

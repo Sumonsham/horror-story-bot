@@ -19,6 +19,7 @@ day, the weather and the text itself (wall colour, which side the window is, a l
 Every room keeps the bedroom's living parts where they fit (the door that can open, the lamp that can die, the
 curtain in the wind) so a story's horror moments work in any room."""
 import math
+import os
 import random
 import re
 import zlib
@@ -68,6 +69,11 @@ class Room(GharRoom):
         self.wall = spec.get("wall") or self.rng.choice(WALLS.get(self.kind, WALLS["bedroom"]))
         if self.rng.random() < 0.5 and self.kind not in ("corridor", "palki", "hold"):   # window / door swap sides
             self.win, self.door = (2200, 330, 360, 330), (500, 230, 300, 630)
+        ang = int(spec.get("angle") or 0)                         # (18 Dec 2026) the same room, another wall each scene
+        if ang and self.kind not in ("corridor", "palki", "hold") and os.environ.get("TVTOON_ANGLES", "1") != "0":
+            wx_, dx_ = (2200, 500) if ang % 2 else (700, 2150)    # the window / door swap sides (the camera also moves)
+            self.win = (wx_,) + tuple(self.win[1:])
+            self.door = (dx_,) + tuple(self.door[1:])
         if self.kind == "kitchen":
             self.win = (self.win[0], 380, 260, 200)
         if self.kind in ("hall",):

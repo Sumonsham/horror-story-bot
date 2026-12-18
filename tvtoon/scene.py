@@ -1332,6 +1332,9 @@ class Scene:
         """(16 Dec 2026) each story sees ANOTHER stretch of the drawn place: the world slides under the camera by its
         variant (the ground is level, so feet stay on it)"""
         v = int(getattr(self.world, "variant", 0) or 0) if self.world is not None else 0
+        ang = int((self.spec.get("world") or {}).get("angle") or 0)
+        if ang and self.spec.get("location") == "ghar" and os.getenv("TVTOON_ANGLES", "1") != "0":
+            return (cam[0] + ((ang * 389) % 900) - 450, cam[1], cam[2])     # another stretch of the same room's walls
         if not v or os.getenv("TVTOON_VARIANTS") == "0" or self.spec.get("location") in ("ghar", "boat", "sky") or \
                 str(self.spec.get("location", "")).endswith("_inside"):
             return cam

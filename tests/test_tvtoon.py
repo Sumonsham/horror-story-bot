@@ -1188,3 +1188,20 @@ def test_preprod_bible_16dec(tmp_path):
                   "size": [640, 360], "cast": [{"id": "haripada", "x": 1600}], "beats": [{"pause": 3, "at": 0}]})
     R.render_frame(1.0)
     assert R._wcam((1600, 500, 1.0))[0] != 1600
+
+
+def test_room_lightning_only_through_window_and_angles():
+    import os
+    os.environ["MOCK"] = "1"
+    from tvtoon.scene import Scene
+    import numpy as np
+    def mk(a, lt):
+        return Scene({"location": "ghar", "world": {"kind": "bedroom", "lightning": lt, "angle": a, "text": "x|bedroom"},
+                      "fps": 24, "size": [480, 270], "cast": [], "beats": [{"pause": 6}], "look": "horror",
+                      "part_text": "", "subtitles": False})
+    s = mk(0, 1.0)
+    f, d = s.render_frame(0.03).astype(float), s.render_frame(3.0).astype(float)
+    wx, wy, ww, wh = s.world.win
+    assert (f - d).mean() < 40                                  # the wall is not lit evenly
+    assert (np.abs(f - d)).max() > 60                           # the window blazes
+    assert np.abs(mk(1, 0).render_frame(1.0).astype(int) - mk(0, 0).render_frame(1.0).astype(int)).mean() > 1

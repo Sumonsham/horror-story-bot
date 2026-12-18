@@ -400,6 +400,7 @@ def episode_from_story(story, max_scenes=None, max_lines=None, aspect="16:9", ca
         world = {"hours": [[0, hour]], "wind": 0.5}
         if pp_:
             world["variant"] = int(pp_.get("variant") or 0)
+            world["angle"] = int(pp_.get("angle") or 0)
             if bib and not bib.get("modern", True):
                 world["old_era"] = True
             if pp_.get("exterior") == "zamindar_bari":

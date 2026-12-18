@@ -905,3 +905,10 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   bible's `setpiece_kind`. Cartoon: assets/series/bamakhepa.json `setting` (1837-1911 Birbhum, no electricity /
   vehicles, Tarapith then a lonely cremation ground on the Dwarka with a small Tara temple) goes into the bible as
   `_setting_hint`. TVTOON_PREPROD=0 = the old word lists alone.
+- Lightning inside a room + the same room is not the same picture (owner, 18 Dec 2026: "prai ek scene, ek rokom ... ghorer
+  vitor ki vabe biddyut chomkai"): `world._room_flash` - inside a room (a world with a window) the flash comes ONLY through
+  the window (blazing white, bars black, a slanted patch of light on wall + floor, a glow; the room lifts 7 %), never an
+  even wash over the whole wall (TVTOON_ROOM_LIGHTNING=0 = old). preprod: runs of scenes in one place get an `angle`
+  (0-5) and their own variant: the room's window / door swap sides and the world slides (`scene._wcam`, TVTOON_ANGLES=0
+  off), every 4th scene in one house gets the drone shot of the house from outside again (PREPROD_REESTABLISH=0 off); the
+  Gemini prompt says a scene whose words go out (yard, path, field, river, grove, road, ghat) is that outside place.
