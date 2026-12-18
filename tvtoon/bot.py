@@ -114,7 +114,7 @@ def part_spec(ep, si, lines, subs, line_wavs, dur, W, H, fps):
             (prev_.get("world") or {}).get("place") != (base.get("world") or {}).get("place")
     except Exception:
         spec["new_place"] = si == 0
-    for k_ in ("shot_style", "setpiece_kind", "old_era", "camera_note"):   # (16 Dec 2026) the production bible
+    for k_ in ("shot_style", "setpiece_kind", "old_era", "camera_note", "staging"):   # (16 Dec 2026) the production bible
         if base.get(k_):
             spec[k_] = base[k_]
     if base.get("establish_ext") and spec.get("new_place"):

@@ -458,6 +458,8 @@ def draw_front(ctx, scene, t, night):
         G.line(ctx, [(xx, g["beam"]), (xx + (0.5 - i / 18) * 0.12 * w, g["top"])], 2, _dim((0.42, 0.47, 0.5), night),
                smooth_it=False)
     HANG.get(what, _hang_packets)(ctx, g, t, night)
+    if scene.stall.get("awning"):                      # (18 Dec 2026, logic.py) a tin awning over the people sheltering
+        _awning(ctx, scene, g, t, night)
     lx, ly = x0 + 0.5 * w + 0.01 * u * math.sin(t * 0.9), g["beam"] + 0.02 * u   # the hurricane lantern
     G.line(ctx, [(x0 + 0.5 * w, g["beam"]), (lx, ly + 0.05 * u)], 2, LINE)
     if night > 0.2:
@@ -465,6 +467,39 @@ def draw_front(ctx, scene, t, night):
     _rect(ctx, lx - 0.025 * u, ly + 0.05 * u, 0.05 * u, 0.09 * u, (1.0, 0.85, 0.45), 2.5)
     _rect(ctx, lx - 0.03 * u, ly + 0.04 * u, 0.06 * u, 0.015 * u, (0.25, 0.22, 0.2), 1.5)
     ctx.restore()
+
+
+def _awning(ctx, scene, g, t, night):
+    """a tin sheet on bamboo poles from the stall's roof over the customers, drips falling from its edge in the rain"""
+    x0, u = g["x0"], g["u"]
+    xs = [scene.perf[c].x_at(t) for c in (scene.stall.get("shelter") or []) if c in scene.perf]
+    lx = min(xs + [x0 - 0.8 * u]) - 0.45 * u
+    top_r, top_l = g["top"] + 0.02 * u, g["top"] + 0.16 * u
+    _poly(ctx, [(lx, top_l), (x0, top_r), (x0, top_r + 0.07 * u), (lx, top_l + 0.07 * u)])
+    _fs(ctx, _dim((0.5, 0.55, 0.58), night), 3)
+    n = max(4, int((x0 - lx) / (0.08 * u)))
+    for i in range(1, n):
+        xx = lx + i * (x0 - lx) / n
+        yy = top_l + (top_r - top_l) * i / n
+        G.line(ctx, [(xx, yy), (xx, yy + 0.07 * u)], 2, _dim((0.38, 0.42, 0.45), night), smooth_it=False)
+    for px in (lx + 0.06 * u, (lx + x0) / 2):        # bamboo poles
+        _rect(ctx, px - 0.018 * u, top_l + 0.05 * u, 0.036 * u, g["gy"] - top_l - 0.05 * u, _dim((0.7, 0.58, 0.32), night), 2.5)
+    try:
+        rain = scene._raining()
+    except Exception:
+        rain = False
+    if rain:                                            # drips from the front edge
+        ctx.save()
+        ctx.set_source_rgba(0.82, 0.88, 0.95, 0.7)
+        ctx.set_line_width(max(1.5, 0.006 * u))
+        for i in range(n * 2):
+            xx = lx + (i + 0.5) * (x0 - lx) / (n * 2)
+            y0 = top_l + (top_r - top_l) * (xx - lx) / max(1.0, x0 - lx) + 0.07 * u
+            ph = (t * 1.6 + i * 0.37) % 1.0
+            ctx.move_to(xx, y0 + ph * 0.9 * u)
+            ctx.line_to(xx, y0 + ph * 0.9 * u + 0.05 * u)
+            ctx.stroke()
+        ctx.restore()
 
 
 def _sign(ctx, what, x, y, w, h, u, t, night):

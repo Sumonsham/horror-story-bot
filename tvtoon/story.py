@@ -537,6 +537,17 @@ def episode_from_story(story, max_scenes=None, max_lines=None, aspect="16:9", ca
                 scenes[-1]["shot_style"] = pp_["shot_style"]
             if pp_.get("camera"):
                 scenes[-1]["camera_note"] = pp_["camera"]
+            if isinstance(pp_.get("staging"), dict):        # (18 Dec 2026) the logic engine's staging, by cast id
+                stg_ = dict(pp_["staging"])
+                by_id = {}
+                for nm, v in (stg_.get("people") or {}).items():
+                    nm_l = str(nm).strip().lower()
+                    hit = next((ids[k] for k in ids if str(k).strip().lower() == nm_l), None) or next(
+                        (ids[k] for k in ids if nm_l and (nm_l in str(k).lower() or str(k).lower() in nm_l)), None)
+                    if hit:
+                        by_id[hit] = v
+                stg_["people"] = by_id
+                scenes[-1]["staging"] = stg_
             if bib and not bib.get("modern", True):
                 scenes[-1]["old_era"] = True
     beh = {str(c.get("name", "")).strip().lower(): str(c.get("behaviour") or "")[:200]
