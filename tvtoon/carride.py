@@ -11,7 +11,8 @@ import re
 
 # (owner, 15 Dec 2026) the same for a cycle-rickshaw, a toto or an auto: the kind is read from the words; an open
 # vehicle comes with its own silent driver (a rickshaw-puller pedals it) and the passenger sits on its seat in view
-KINDS = [("rickshaw", r"রিকশা|রিক্সা|রিকশ|rickshaw|रिक्शा"), ("toto", r"টোটো|e-rickshaw|toto"),
+KINDS = [("bullock_cart", r"গরুর গাড়ি|গরুর গাড়ী|গোরুর গাড়ি|গরুর গাড়ি|গরুরগাড়ি|bullock ?cart|ox ?cart|बैलगाड़ी|बैल गाड़ी"),
+         ("rickshaw", r"রিকশা|রিক্সা|রিকশ|rickshaw|रिक्शा"), ("toto", r"টোটো|e-rickshaw|toto"),
          ("auto", r"অটো|auto-rickshaw|\bauto\b|ऑटो"), ("car", r"গাড়ি|গাড়ী|গাড়ি|ট্যাক্সি|ট্যাক্সি|অ্যাম্বাসেডর|জিপ|জীপ|কার|car|taxi|jeep|गाड़ी|कार|टैक्सी")]
 VEH = r"(গাড়ি|গাড়ী|গাড়ি|ট্যাক্সি|ট্যাক্সি|অ্যাম্বাসেডর|জিপ|জীপ|কার|রিকশা|রিক্সা|টোটো|অটো)"
 BOARD2 = re.compile(VEH + r"(তে|য়|র মধ্যে|র ভেতরে|র ভিতরে|য় চেপে)?\s*(উঠ|চেপে|চড়|বস|ঢুক)|"

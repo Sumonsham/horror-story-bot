@@ -37,6 +37,13 @@ def _rr(ctx, x, y, w, h, r):
     ctx.close_path()
 
 
+def _rgb(c):
+    if isinstance(c, (tuple, list)):
+        return tuple(c)
+    c = str(c).lstrip("#")
+    return tuple(int(c[i:i + 2], 16) / 255.0 for i in (0, 2, 4))
+
+
 def wheel(ctx, cx, cy, r, ang, spokes=0, tyre="#202020", rim="#9a9a9a"):
     ctx.new_path()
     ctx.arc(cx, cy, r, 0, 2 * math.pi)
@@ -86,7 +93,8 @@ def _lights(ctx, x, y, d, on, length=520):
 # size factor: the drawings are made small; k brings each to its real size next to the people
 # (a bicycle is about as long as a man is tall, an auto a little taller than a man, a bus about 1.5x his height)
 BUS_34 = __import__("os").environ.get("TVTOON_BUS_34", "1") != "0"   # (15 Dec 2026) the bus seen three-quarter
-SIZE_K = {"car": 1.6, "bus": 1.9, "tram": 1.9, "train": 1.9, "auto": 1.55, "toto": 1.55, "cycle": 1.85, "bike": 1.75}
+SIZE_K = {"car": 1.6, "bus": 1.9, "tram": 1.9, "train": 1.9, "auto": 1.55, "toto": 1.55, "cycle": 1.85, "bike": 1.75,
+          "bullock_cart": 1.0}
 # (owner, 15 Dec 2026: "gari, cycle, toto, rikshow, auto, bus sob kichu sothik size e ... jeno toy na mone hoi") REAL
 # sizes next to a 1.70 m man (620 world px): Ambassador 4.3 x 1.5 m, bus ~3.1 m high, tram ~3.3 m, auto-rickshaw
 # 2.6 x 1.7 m, toto 2.8 x 1.8 m, cycle-rickshaw 2.6 x 1.9 m (hood up), bicycle saddle ~0.95 m, motorbike seat ~0.8 m
@@ -107,6 +115,10 @@ SPEC = {   # length, height, wheel radius, wheel x positions (fraction from the 
     "bike": {"L": 640, "H": 360, "r": 100, "wx": (0.16, 0.84), "col": "#b71c1c"},
     # a cycle-rickshaw: the puller's saddle in front, the passengers' seat with its folding hood over the back axle
     "rickshaw": {"L": 900, "H": 640, "r": 105, "wx": (0.2, 0.88), "col": "#2e6b4f", "col2": "#1f2a44"},
+    # (owner, 18 Dec 2026: the reference's bullock cart) a Bengal gorur gari: a wooden platform on ONE axle with two
+    # big wooden spoked wheels (~1.4 m), a curved woven bamboo-mat hood (chhoi), the long pole forward to the yoke on
+    # the necks of TWO white zebu bullocks that walk it (~4.9 m in all; 1 m = ~365 world px next to a 1.70 m man)
+    "bullock_cart": {"L": 2000, "H": 700, "r": 255, "wx": (0.22,), "col": "#8a5a2b", "col2": "#c9a46a"},
 }
 
 
@@ -169,8 +181,9 @@ class Vehicle:
         return {"cycle": [(-0.13 * L, 0.64 * H)], "bike": [(0.02 * L, 0.6 * H), (-0.22 * L, 0.64 * H)],
                 "auto": [(0.22 * L, 0.3 * H), (-0.2 * L, 0.3 * H), (-0.32 * L, 0.3 * H)],
                 "toto": [(0.28 * L, 0.3 * H), (-0.08 * L, 0.3 * H), (-0.26 * L, 0.3 * H)],
-                "rickshaw": [(0.12 * L, 0.52 * H), (-0.22 * L, 0.48 * H), (-0.32 * L, 0.48 * H)]
-                }.get(self.kind, [(0.0, 0.0)])[min(k, 2 if self.kind in ("auto", "toto", "rickshaw") else 1)]
+                "rickshaw": [(0.12 * L, 0.52 * H), (-0.22 * L, 0.48 * H), (-0.32 * L, 0.48 * H)],
+                "bullock_cart": [(0.06 * L, 0.42 * H), (-0.2 * L, 0.42 * H), (-0.32 * L, 0.42 * H)]
+                }.get(self.kind, [(0.0, 0.0)])[min(k, 2 if self.kind in ("auto", "toto", "rickshaw", "bullock_cart") else 1)]
 
     def rig_world(self, k, t, x, gy, scale):
         """where a rider's body goes, in world coordinates: hip (on the saddle / seat), feet (pedals, pegs, the floor),
@@ -196,7 +209,13 @@ class Vehicle:
         def w(p):
             return (float(p[0]), float(p[1]))
 
-        k = min(k, 2 if self.kind in ("auto", "toto", "rickshaw") else 1)
+        k = min(k, 2 if self.kind in ("auto", "toto", "rickshaw", "bullock_cart") else 1)
+        if self.kind == "bullock_cart":
+            if k == 0:                                       # the driver on the front of the platform, legs down by
+                return {"hip": w((x0 + 0.56 * L, -300)),     # the pole, a stick in his hand toward the bullocks
+                        "feet": [w((x0 + 0.62 * L, -120))] * 2, "bars": w((x0 + 0.66 * L, -360)), "lean": 10}
+            hx = x0 + (0.34 if k == 1 else 0.2) * L         # the riders sit cross-legged on the platform under the hood
+            return {"hip": w((hx, -300)), "feet": [w((hx + 0.07 * L, -290))] * 2, "bars": None, "lean": 2}
         if self.kind == "rickshaw":
             if k == 0:                                       # the puller pedals on the front saddle
                 crank = (x0 + 0.66 * L, -r * 0.95)
@@ -234,7 +253,7 @@ class Vehicle:
         return dist / self.sp["r"] * self.direction(t) * 1.2
 
     def open_ride(self):
-        return self.kind in ("cycle", "bike", "auto", "toto", "rickshaw")
+        return self.kind in ("cycle", "bike", "auto", "toto", "rickshaw", "bullock_cart")
 
     def bob(self, t):
         v = abs(self.speed(t))
@@ -270,7 +289,7 @@ class Vehicle:
             return False
         if self.kind in ("cycle", "bike"):
             return abs(self.speed(t)) > 5 or getattr(self, "keep_driver", False)
-        return self.kind in ("bus", "tram", "train", "auto", "toto", "rickshaw")
+        return self.kind in ("bus", "tram", "train", "auto", "toto", "rickshaw", "bullock_cart")
 
     def _own_driver(self, ctx, t, ang, night):
         if self.kind in ("bus", "tram", "train"):
@@ -678,6 +697,141 @@ class Vehicle:
         _s(ctx, 3)
         _lights(ctx, x0 + L, -H * 0.4, 1, night, 400)
         self._wheels(ctx, ang)
+
+    def _bullock_cart(self, ctx, t, ang, v, night):
+        """a Bengal bullock cart (side view): two white zebu bullocks walking under the yoke, the long pole, the wooden
+        platform on one axle with a big wooden spoked wheel, the curved woven bamboo-mat hood over the back half"""
+        L, H, r = self.sp["L"], self.sp["H"], self.sp["r"]
+        x0 = -L / 2
+        wood, mat = self.sp["col"], self.sp["col2"]
+        dk = 1.0 - 0.45 * max(0.0, min(1.0, night))
+        walk = abs(v) > 3
+        ph = (self.x_at(self._t) / max(1e-3, self.k) / 95.0) if walk else 0.0   # the legs follow the distance
+        for far in (True, False):                            # the far bullock first, a little up and darker
+            self._bullock(ctx, x0 + 0.98 * L - (50 if far else 0), -22 if far else 0, ph + (1.3 if far else 0.0),
+                          max(0.74, dk) * (0.84 if far else 1.0), walk)
+            if far:                                          # the pole runs between them to the yoke
+                G.line(ctx, [(x0 + 0.5 * L, -300), (x0 + 0.95 * L, -560)], 16, tuple(c * dk for c in _rgb(wood)), smooth_it=False)
+                G.line(ctx, [(x0 + 0.92 * L, -566), (x0 + 1.02 * L, -578)], 22, tuple(c * dk * 0.8 for c in _rgb(wood)),
+                       smooth_it=False)                  # the yoke on their necks
+        ctx.new_path()                                       # the platform (planks) on the axle
+        _rr(ctx, x0 + 0.02 * L, -330, 0.56 * L, 44, 6)
+        _f(ctx, tuple(c * dk for c in _rgb(wood)))
+        _s(ctx, 4)
+        for i in range(1, 8):
+            xx = x0 + 0.02 * L + i * 0.07 * L
+            G.line(ctx, [(xx, -330), (xx, -286)], 2, tuple(c * dk * 0.7 for c in _rgb(wood)), smooth_it=False)
+        ctx.new_path()                                       # the hood: a curved woven mat on bamboo hoops
+        G.smooth(ctx, [(x0 + 0.04 * L, -330), (x0 + 0.05 * L, -H * 0.86), (x0 + 0.16 * L, -H), (x0 + 0.3 * L, -H * 0.98),
+                       (x0 + 0.38 * L, -H * 0.86), (x0 + 0.39 * L, -330)], tension=0.3)
+        ctx.close_path()
+        _f(ctx, tuple(c * dk for c in _rgb(mat)))
+        _s(ctx, 4)
+        ctx.save()                                           # the weave
+        G.smooth(ctx, [(x0 + 0.04 * L, -330), (x0 + 0.05 * L, -H * 0.86), (x0 + 0.16 * L, -H), (x0 + 0.3 * L, -H * 0.98),
+                       (x0 + 0.38 * L, -H * 0.86), (x0 + 0.39 * L, -330)], tension=0.3)
+        ctx.close_path()
+        ctx.clip()
+        ctx.set_source_rgba(0.35 * dk, 0.24 * dk, 0.12 * dk, 0.55)
+        ctx.set_line_width(3)
+        for i in range(-12, 26):
+            xx = x0 + i * 0.025 * L
+            ctx.move_to(xx, -330)
+            ctx.line_to(xx + 0.12 * L, -H)
+            ctx.move_to(xx + 0.12 * L, -330)
+            ctx.line_to(xx, -H)
+        ctx.stroke()
+        ctx.restore()
+        for hx in (0.06, 0.2, 0.36):                         # the bamboo hoops
+            G.line(ctx, [(x0 + hx * L, -330), (x0 + (hx + 0.01) * L, -H * 0.9)], 5,
+                   tuple(c * dk * 0.75 for c in _rgb(mat)), smooth_it=False)
+        cx, cy = x0 + 0.22 * L, -r                           # the big wooden wheel (and the far one's rim behind)
+        ctx.new_path()
+        ctx.arc(cx + 14, cy - 8, r, 0, 2 * math.pi)
+        ctx.set_source_rgb(0.25 * dk, 0.17 * dk, 0.1 * dk)
+        ctx.set_line_width(14)
+        ctx.stroke()
+        ctx.new_path()
+        ctx.arc(cx, cy, r, 0, 2 * math.pi)
+        ctx.set_source_rgb(0.38 * dk, 0.25 * dk, 0.13 * dk)
+        ctx.set_line_width(26)
+        ctx.stroke_preserve()
+        ctx.set_source_rgb(0.1, 0.08, 0.06)
+        ctx.set_line_width(3)
+        ctx.stroke()
+        for k_ in range(12):
+            a = ang + k_ * math.pi / 6
+            G.line(ctx, [(cx + math.cos(a) * r * 0.2, cy + math.sin(a) * r * 0.2), (cx + math.cos(a) * r * 0.95,
+                                                                                   cy + math.sin(a) * r * 0.95)],
+                   10, tuple(c * dk for c in _rgb(wood)), smooth_it=False)
+        ctx.new_path()
+        ctx.arc(cx, cy, r * 0.2, 0, 2 * math.pi)
+        _f(ctx, tuple(c * dk * 0.8 for c in _rgb(wood)))
+        _s(ctx, 3)
+        if night > 0.3:                                      # a hurricane lantern hangs under the platform at night
+            lx, ly = x0 + 0.46 * L, -250 + 6 * math.sin(self._t * 2.1)
+            G.line(ctx, [(lx, -286), (lx, ly - 30)], 2, (0.1, 0.1, 0.1), smooth_it=False)
+            ctx.new_path()
+            ctx.arc(lx, ly, 70, 0, 2 * math.pi)
+            ctx.set_source_rgba(1.0, 0.72, 0.3, 0.28)
+            ctx.fill()
+            _rr(ctx, lx - 16, ly - 26, 32, 48, 8)
+            _f(ctx, (1.0, 0.84, 0.45))
+            _s(ctx, 2)
+
+    def _bullock(self, ctx, bx, by, ph, dk, walk):
+        """one white zebu bullock in side view facing +x: hump, dewlap, horns, a swinging walk (4 legs, diagonal pairs)"""
+        body = (0.95 * dk, 0.94 * dk, 0.9 * dk)
+        shade = (0.78 * dk, 0.76 * dk, 0.72 * dk)
+        bl, bh, leg = 470.0, 240.0, 300.0                    # ~1.45 m at the hump next to a 1.70 m man
+        top = by - leg - bh
+        s_ = math.sin(ph * math.pi) if walk else 0.0
+        for i, (lx, phase, near) in enumerate(((-0.36, 0.0, False), (0.34, 1.0, False), (-0.3, 1.0, True), (0.4, 0.0, True))):
+            sw = math.sin((ph + phase) * math.pi) * 0.32 if walk else 0.0
+            hx, hy = bx + lx * bl, top + bh * 0.8
+            kx, ky = hx + math.sin(sw) * leg * 0.5, hy + leg * 0.5
+            fx, fy = kx + math.sin(sw * 0.6 - (0.25 if walk and math.cos((ph + phase) * math.pi) > 0 else 0)) * leg * 0.5, by
+            col = body if near else shade
+            G.line(ctx, [(hx, hy), (kx, ky), (fx, fy - 18)], 34 if near else 30, col, smooth_it=False)
+            ctx.new_path()                                   # the hoof
+            _rr(ctx, fx - 18, fy - 24, 36, 24, 6)
+            _f(ctx, (0.2, 0.18, 0.16))
+        ctx.new_path()                                       # the body
+        G.ellipse(ctx, bx, top + bh / 2 + 3 * s_, bl / 2, bh / 2)
+        _f(ctx, body)
+        _s(ctx, 4)
+        ctx.new_path()                                       # the hump
+        G.ellipse(ctx, bx + bl * 0.3, top + 10, 60, 48)
+        _f(ctx, body)
+        _s(ctx, 4)
+        nx, ny = bx + bl * 0.42, top + bh * 0.2
+        ctx.new_path()                                       # the neck and the soft hanging dewlap
+        ctx.move_to(nx - 70, top + 14)
+        ctx.curve_to(nx - 10, top - 30, nx + 50, top - 40, nx + 80, top - 20)
+        ctx.curve_to(nx + 100, top + 20, nx + 80, top + 50, nx + 60, top + 60)
+        ctx.curve_to(nx + 40, top + bh * 0.75, nx + 10, top + bh * 1.02, nx - 30, top + bh * 0.95)
+        ctx.curve_to(nx - 60, top + bh * 0.8, nx - 80, top + bh * 0.5, nx - 70, top + 14)
+        ctx.close_path()
+        _f(ctx, body)
+        _s(ctx, 4)
+        ctx.new_path()                                       # the long tapered head, nose down
+        ctx.move_to(nx + 60, top - 34)
+        ctx.curve_to(nx + 110, top - 50, nx + 170, top - 20, nx + 196, top + 34)
+        ctx.curve_to(nx + 200, top + 56, nx + 170, top + 60, nx + 150, top + 48)
+        ctx.curve_to(nx + 120, top + 30, nx + 80, top + 30, nx + 60, top + 20)
+        ctx.close_path()
+        _f(ctx, body)
+        _s(ctx, 4)
+        ctx.new_path()                                       # the muzzle
+        _rr(ctx, nx + 166, top + 22, 36, 34, 12)
+        _f(ctx, (0.86 * dk, 0.68 * dk, 0.64 * dk))
+        _s(ctx, 3)
+        G.line(ctx, [(nx + 88, top - 40), (nx + 74, top - 92), (nx + 98, top - 118)], 13, (0.82 * dk, 0.74 * dk, 0.58 * dk),
+               smooth_it=False)                         # a horn
+        ctx.new_path()                                       # the eye
+        ctx.arc(nx + 128, top - 14, 8, 0, 2 * math.pi)
+        _f(ctx, (0.08, 0.06, 0.05), keep=False)
+        G.line(ctx, [(bx - bl / 2, top + bh * 0.3), (bx - bl / 2 - 30, top + bh * 0.9 + 10 * s_)], 6, shade, smooth_it=False)
 
     def _rickshaw(self, ctx, t, ang, v, night):
         """a Bengal cycle-rickshaw (side view): big spoked wheels, the passengers' seat box over the back axle with its

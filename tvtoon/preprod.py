@@ -91,6 +91,7 @@ def _prompt(story, bot):
 and plan every scene the way a film production house would, so the pictures follow the story exactly.
 
 {_story_text(story)}
+{story.get("_yt_board") or ""}
 
 Our drawn WORLDS (choose only these ids):
 {worlds}

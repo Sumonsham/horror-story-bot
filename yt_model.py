@@ -36,8 +36,8 @@ KIND_OK = re.compile(r"(?i)cartoon|কার্টুন|animation|animated|golp
 KIND_BAD = re.compile(r"(?i)natok|নাটক|telefilm|prank|vlog|\blive\b|news|খবর|\bsong\b|গান|music video|full movie|"
                       r"সিনেমা|trailer|reaction|podcast|waz|ওয়াজ|tiktok|\bdj\b|gameplay|minecraft|roblox")
 
-STUDY_PROMPT = """You are the story editor and the character designer of a Bengali {kind} cartoon channel. WATCH this
-much-watched video. We will make OUR OWN NEW story modelled on it - we need its recipe, not its plot.
+STUDY_PROMPT = """You are the story editor, the character designer, the background artist and the storyboard artist of a
+Bengali {kind} cartoon channel. WATCH this much-watched video from the start to the end. We will make OUR OWN NEW story modelled on it - we need its recipe, not its plot.
 Answer ONLY JSON:
 {{"premise_kind": "the KIND of premise in general words (e.g. 'a cart driver gives a stranger a ride at night and the
    stranger is a ghost')",
@@ -55,6 +55,11 @@ Answer ONLY JSON:
  "vehicles": [{{"name": "bullock cart", "look": "parts, shape, colours, the animals pulling it"}}],
  "props": [{{"name": "hurricane lantern", "look": "shape, colours"}}, ...],
  "look": "colours, outline thickness, shading, how full the backgrounds are",
+ "backgrounds": [{{"place": "village road at night", "layers": "sky / far trees / mid huts / near bushes - what is in
+   each", "colours": ["#hex", ...], "light": "moon / lanterns / ...", "moving": "what moves (rain, leaves, smoke ...)"}}],
+ "board": [{{"t": "0:12", "shot": "wide / medium / close / over-the-shoulder / drone ...", "place": "...", "who": "...",
+   "action": "what happens and how the people move", "camera": "still / pan / push-in ..."}}  (the first ~25 shots in
+   order - how the video is filmed and acted)],
  "why_watched": "one line", "plot_two_lines": "its actual plot in two lines (only for our originality check)"}}"""
 
 GUARD_PROMPT = """Two stories. A = a popular video's plot. B = our new story. Is B a copy or a close retelling of A (the
@@ -212,6 +217,17 @@ def too_close(rec, story, text_fn, log=print):
         log("  youtube model: our story is too close to the model -", str(js.get("why", ""))[:120])
         return True, str(js.get("why", ""))
     return False, ""
+
+
+def board_text(rec, n=25):
+    """the model's backgrounds + shot board, short, for our production designer (preprod.py)"""
+    bp = (rec or {}).get("blueprint") or {}
+    bgs = "; ".join(f"{b.get('place', '')}: {b.get('layers', '')} | light {b.get('light', '')} | moving {b.get('moving', '')}"
+                    for b in (bp.get("backgrounds") or [])[:6] if isinstance(b, dict))
+    shots = " / ".join(f"{b.get('shot', '')} {b.get('place', '')}: {b.get('action', '')} ({b.get('camera', '')})"
+                       for b in (bp.get("board") or [])[:n] if isinstance(b, dict))
+    return (f"REFERENCE BACKGROUNDS: {bgs}\nREFERENCE SHOT BOARD (how the much-watched video is filmed and acted - make "
+            f"ours at least as rich): {shots}")[:5000] if (bgs or shots) else ""
 
 
 def sheet_looks(rec):
