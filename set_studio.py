@@ -127,6 +127,29 @@ def kind_of(text):
     return "bush"
 
 
+def gemini_text(prompt, timeout=180):
+    """a plain text answer from Gemini (any configured key, a few models) - for a bot without its own writer call"""
+    import requests
+    keys = [os.environ.get(k) for k in ("GEMINI_API_KEY", "GEMINI_API_KEY_2", "GEMINI_API_KEY_3") if os.environ.get(k)]
+    if not keys or os.environ.get("MOCK") == "1":
+        return None
+    for key in keys:
+        for model in ("gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"):
+            try:
+                r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                                  headers={"x-goog-api-key": key}, timeout=timeout,
+                                  json={"contents": [{"parts": [{"text": prompt}]}],
+                                        "generationConfig": {"temperature": 0.7, "maxOutputTokens": 12000}})
+                if r.ok:
+                    parts = r.json()["candidates"][0]["content"]["parts"]
+                    txt = "".join(p.get("text", "") for p in parts if not p.get("thought"))
+                    if txt.strip():
+                        return txt
+            except Exception:
+                continue
+    return None
+
+
 # ===================================================================================== 1. the reference scout
 REF_QUERIES = {
     "horror": ["bhuter cartoon", "ভূতের কার্টুন", "bangla bhuter golpo cartoon", "bengali horror cartoon",
@@ -222,18 +245,23 @@ def _story_text(story, scenes):
     return "\n".join(out)[:14000]
 
 
-def plan(story, scenes, ref, text_fn, log=print):
+KIDS_NOTE = (" A COLOURFUL children's cartoon: bright sunny daylight unless the story says night, rich saturated "
+             "greens, blues, yellows and reds, cheerful clean shapes.")
+
+
+def plan(story, scenes, ref, text_fn, log=print, bot="horror"):
     """the story's set plan {sets: [...], vehicles, props}; rules when Gemini does not answer"""
     js = None
     if text_fn:
         try:
-            js = _json(text_fn(PLAN_PROMPT.format(style=STYLE, ref=json.dumps(ref or {}, ensure_ascii=False)[:3000],
+            js = _json(text_fn(PLAN_PROMPT.format(style=STYLE + (KIDS_NOTE if bot != "horror" else ""),
+                                                  ref=json.dumps(ref or {}, ensure_ascii=False)[:3000],
                                                   story=_story_text(story, scenes))))
         except Exception as e:
             _log(log, "  set studio: plan failed:", str(e)[:120])
     sets = (js or {}).get("sets") if isinstance(js, dict) else None
     if not isinstance(sets, list) or not sets:
-        sets = [rule_set(s, i) for i, s in enumerate(scenes or [])]
+        sets = [rule_set(s, i, bot) for i, s in enumerate(scenes or [])]
         js = {"sets": sets, "vehicles": [], "props": []}
         _log(log, f"  set studio: plan by rules ({len(sets)} sets)")
     else:
@@ -241,9 +269,10 @@ def plan(story, scenes, ref, text_fn, log=print):
     return js
 
 
-def rule_set(scene, i):
+def rule_set(scene, i, bot="horror"):
     words = json.dumps(scene, ensure_ascii=False).lower()
-    night = not re.search(r"সকাল|দুপুর|morning|noon|day|দিনের", words)
+    night = bool(re.search(r"রাত|night|সন্ধ্যা|evening|অন্ধকার", words)) if bot != "horror" else \
+        not re.search(r"সকাল|দুপুর|morning|noon|day|দিনের", words)
     indoor = bool(re.search(r"\broom\b|ঘরের ভেতর|ঘরে|inside|hall|chamber", words))
     far = [{"name": "palm trees", "desc": "", "count": 3}, {"name": "tree line", "desc": "", "count": 1}]
     mid = [{"name": "mango tree", "desc": "", "count": 1}, {"name": "thatched hut", "desc": "", "count": 1}]
@@ -678,13 +707,13 @@ def build(story, scenes, assets_dir, text_fn=None, video_fn=None, bot="horror", 
         out = fresh_dir(assets_dir, story)
         if ref is None:
             ref = scout(assets_dir, bot, video_fn, log, trending) if video_fn else {}
-        pl = plan(story, scenes, ref, text_fn, log)
+        pl = plan(story, scenes, ref, text_fn, log, bot)
         sets = pl.get("sets") or []
         paths, made = [], {}
         cache = {}
         idx = 0
         for i, s in enumerate(scenes):
-            sp = next((x for x in sets if int(x.get("scene") or 0) == i + 1), None) or (sets[min(i, len(sets) - 1)] if sets else rule_set(s, i))
+            sp = next((x for x in sets if int(x.get("scene") or 0) == i + 1), None) or (sets[min(i, len(sets) - 1)] if sets else rule_set(s, i, bot))
             place = str(sp.get("place") or "").strip().lower()
             if place and place in made:
                 paths.append(made[place])
