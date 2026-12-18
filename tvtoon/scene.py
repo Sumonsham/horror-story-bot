@@ -454,6 +454,44 @@ class Scene:
         except Exception:
             return False
 
+    def _logical_entries(self):
+        """R12 (owner, 18 Dec 2026: "kono character er entry obasyob jeno na hoi. golpo onujayi entry hobe"): inside a
+        room nobody walks in through the wall from the side of the picture - a person who comes in appears IN THE
+        DOORWAY as the door swings open (1 s before) and walks from the door to his place; a ghost that 'enters'
+        indoors fades in where it stands (ghost forms already float / fade). Outdoors the entries stay as the story
+        sets them (from the distance up the road, along the path, from the side the path leads). LOGIC_ENTRY=0 off."""
+        if os.environ.get("LOGIC_ENTRY", "1") == "0" or self.world is None:
+            return
+        for cid, pf in self.perf.items():                      # nobody waits visibly at the edge of the place before
+            if getattr(pf, "extra", False) or not pf.moves:    # his entry: he is simply not there until he comes
+                continue
+            t0, t1, xa, xb, gait = pf.moves[0]
+            if abs(xa - xb) >= 1500 and abs(xa - pf.x0) <= 1 and t0 > 0.05:
+                pf.hidden.append([0.0, t0])
+        if not self._indoor():
+            return
+        door = getattr(self.world, "door", None)
+        if not (isinstance(door, (tuple, list)) and len(door) >= 3) or not hasattr(self.world, "door_t"):
+            return
+        dcx = float(door[0]) + float(door[2]) / 2.0
+        first_open = None
+        for cid, pf in self.perf.items():
+            if getattr(pf, "extra", False) or not pf.moves:
+                continue
+            t0, t1, xa, xb, gait = pf.moves[0]
+            if abs(xa - xb) < 1500 or abs(xa - pf.x0) > 1:     # not a walk in from outside the picture
+                continue
+            ghost = "__ghost" in str(cid) or bool((CH.get(cid) or {}).get("ghost") is not None and (CH.get(cid) or {}).get("float"))
+            if ghost:
+                pf.moves[0] = (t0, t0 + 0.01, xa, xb, gait)    # it is simply there (its own fade / float)
+                continue
+            dur = max(0.8, abs(xb - dcx) / max(1.0, abs(xb - xa)) * (t1 - t0))
+            pf.moves[0] = (t0, t0 + 0.02, xa, dcx, gait)      # in the doorway as the door opens ...
+            pf.moves.insert(1, (t0 + 0.02, t0 + 0.02 + dur, dcx, xb, gait))   # ... then to his place
+            first_open = t0 - 1.0 if first_open is None else min(first_open, t0 - 1.0)
+        if first_open is not None and float(getattr(self.world, "door_t", 1e9)) > first_open:
+            self.world.door_t = max(0.0, first_open)
+
     def _indoor(self):
         """(14 Dec 2026) the place is inside (a room, a hall, a corridor ...) by its kind / words / painting"""
         if "_indoor_v" not in self.__dict__:
@@ -764,6 +802,10 @@ class Scene:
                     to_end.append(b["vehicle"])
                 continue
             t = max(t, t1)
+        try:                                                   # (owner, 18 Dec 2026) every entry follows the story
+            self._logical_entries()                            # and the place: through the room's door (logic R12)
+        except Exception:
+            pass
         for vid in to_end:                                     # the drive lasts the whole scene
             v = self.vehicles[vid]
             t0_, _t1, xa, xb = v.moves[-1]
