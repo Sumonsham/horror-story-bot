@@ -1,0 +1,731 @@
+"""SET STUDIO - every story gets its OWN freshly made, purely vector sets (owner, 18 Dec 2026: "youtube theke golpo
+bar korben ... ja ja character, element, janbahon, background toiri hoyeche sob kichu daily besis toiri hobe ...
+character chara sob kichui notun kore nebe purano delete kore").
+
+  1. REFERENCE SCOUT (once a day per bot) - the week's most watched Bengali cartoon of our kind on YouTube
+     (extras.yt_trending); Gemini WATCHES its first minutes and writes the REFERENCE BLUEPRINT: the look (palette,
+     outline, light, how dense the backgrounds are), the places, the vehicles, the props, the character types.
+     Never the same video twice. Only kinds of things + the look are kept - never its plot, names or drawings.
+  2. SET PLAN (per story) - Gemini reads OUR whole story + the blueprint and lists, scene by scene, the place, hour,
+     weather, palette and every element of the place in four depth layers (far / mid / near / ground) with a short
+     visual description each, plus the story's vehicles and props.
+  3. ELEMENT ARTIST (per story) - every element is drawn NEW as a small SVG by Gemini in the reference look (flat
+     fills, one cel shade, bold dark outline, vivid colours), rendered with cairosvg and checked (draws, not empty,
+     has an outline, enough colours, no text); a failed element is drawn once more, then our own procedural drawing
+     of its kind is used (tree, palm, banana, bamboo, bush, hut, fence, moon, lamp post, rock, temple, well ...).
+  4. SET COMPOSER - sky (gradient, stars, moon / sun, clouds), a far tree line, the far / mid / near elements placed
+     at their depth and size with the middle of the ground left OPEN for the cast, a path / road when the scene has
+     one, and the story's light; saved as the scene's set picture -> world["_bg_image"] -> the existing engine makes
+     it live (leaves sway, water, depth parallax, lamps, rain, lightning, camera).
+  5. DELETE THE OLD - every story's sets + elements live in assets/story_sets/<story key>/; at the start of a new
+     story every older folder is deleted (characters are NOT touched - see char_studio.py).
+
+Switch: STORY_SETS=1 (repo variable; the test mode set_test turns it on for its run). Without Gemini the plan is made
+by rules and every element is our procedural drawing (still new placements, sizes and colours each story)."""
+import hashlib
+import json
+import math
+import os
+import random
+import re
+import shutil
+
+import numpy as np
+
+W0, H0 = 1920, 1080
+
+STYLE = ("flat 2D Bengali TV cartoon look like the most watched Bengali animated story channels: solid flat colour "
+         "fills, at most one darker cel-shade tone per shape, a bold dark outline (stroke #1b1410, 4-6 px) round every "
+         "shape and its main inner parts, vivid saturated colours (bright leaf greens, warm browns, deep night blues), "
+         "simple readable shapes, no gradients except the sky, no text, no people, no animals")
+
+# the reference's own palette (measured from the owner's reference video, 18 Dec 2026)
+NIGHT = {"sky_top": "#0d1638", "sky_bot": "#24346e", "far": "#163a2a", "ground": "#3b3a2e", "path": "#5a4a36",
+         "leaf": "#2fae3a", "leaf2": "#1d7a2c", "trunk": "#6b4424", "wall": "#8a6a44", "roof": "#7a5230",
+         "light": "#ffb347"}
+DAY = {"sky_top": "#5fb4ee", "sky_bot": "#bfe6ff", "far": "#4e9a52", "ground": "#9c8a5c", "path": "#c4a274",
+       "leaf": "#4cc24a", "leaf2": "#2f9038", "trunk": "#7a5030", "wall": "#d8b07a", "roof": "#9a5a30",
+       "light": "#fff1b0"}
+EVENING = {"sky_top": "#2c2a6a", "sky_bot": "#e0845a", "far": "#2f4a36", "ground": "#6a5a40", "path": "#8a6c48",
+           "leaf": "#3aa84a", "leaf2": "#22703a", "trunk": "#6b4424", "wall": "#b0885a", "roof": "#83502c",
+           "light": "#ffc070"}
+
+KINDS = ["tree", "palm", "banana", "bamboo", "bush", "hut", "house", "fence", "rock", "lamp", "temple", "well",
+         "haystack", "grass", "pond", "cloud", "boat", "shop", "wall", "gate", "cremation", "stump"]
+_KIND_WORDS = [
+    ("palm", r"palm|তাল|নারকেল|coconut|date"), ("banana", r"banana|কলা"), ("bamboo", r"bamboo|বাঁশ"),
+    ("bush", r"bush|shrub|ঝোপ|hedge|fern"), ("haystack", r"hay|খড়|straw"), ("hut", r"hut|কুঁড়ে|mud house|thatch|কুটির"),
+    ("house", r"house|building|বাড়ি|bungalow|mansion|rajbari|zamindar"), ("temple", r"temple|মন্দির|shrine|thakur"),
+    ("well", r"well|কুয়ো|কুয়া"), ("fence", r"fence|বেড়া|railing"), ("lamp", r"lamp|lantern|লণ্ঠন|light post|bulb"),
+    ("rock", r"rock|stone|পাথর|boulder"), ("pond", r"pond|পুকুর|lake|water|river|নদী|dighi"),
+    ("boat", r"boat|নৌকা"), ("shop", r"shop|stall|দোকান|tea"), ("gate", r"gate|ফটক|দরজা"),
+    ("cremation", r"pyre|cremation|শ্মশান|chita|চিতা"), ("stump", r"stump|log|গুঁড়ি"), ("cloud", r"cloud|মেঘ"),
+    ("grass", r"grass|ঘাস|reed|paddy|ধান"), ("wall", r"wall|দেওয়াল|ruin|ভাঙা"), ("tree", r"tree|গাছ|banyan|বট|peepal|অশ্বত্থ|mango|আম|forest|জঙ্গল"),
+]
+
+
+def on():
+    return os.environ.get("STORY_SETS", "0") == "1"
+
+
+def _log(log, *a):
+    try:
+        (log or print)(*a)
+    except Exception:
+        pass
+
+
+def _load(p):
+    try:
+        with open(p, encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return {}
+
+
+def _save(p, d):
+    try:
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        with open(p, "w", encoding="utf-8") as f:
+            json.dump(d, f, ensure_ascii=False, indent=1)
+    except Exception:
+        pass
+
+
+def _json(txt):
+    if isinstance(txt, (dict, list)):
+        return txt
+    m = re.search(r"[\[{].*[\]}]", str(txt or ""), re.S)
+    if not m:
+        return None
+    try:
+        return json.loads(m.group(0))
+    except Exception:
+        return None
+
+
+def _hex(c, fb="#808080"):
+    c = str(c or "").strip()
+    return c if re.fullmatch(r"#[0-9a-fA-F]{6}", c) else fb
+
+
+def _rgb(c):
+    c = _hex(c)
+    return tuple(int(c[i:i + 2], 16) / 255.0 for i in (1, 3, 5))
+
+
+def _shade(c, k):
+    r, g, b = _rgb(c)
+    return (max(0, min(1, r * k)), max(0, min(1, g * k)), max(0, min(1, b * k)))
+
+
+def kind_of(text):
+    t = str(text or "").lower()
+    for k, rx in _KIND_WORDS:
+        if re.search(rx, t):
+            return k
+    return "bush"
+
+
+# ===================================================================================== 1. the reference scout
+REF_QUERIES = {
+    "horror": ["bhuter cartoon", "ভূতের কার্টুন", "bangla bhuter golpo cartoon", "bengali horror cartoon",
+               "ssoftoons bhuter golpo", "rupkothar bhuter golpo"],
+    "cartoon": ["bangla cartoon golpo", "বাংলা কার্টুন", "bengali moral stories cartoon", "rupkothar golpo cartoon",
+                "thakurmar jhuli cartoon", "hindi kahaniya cartoon"],
+}
+
+WATCH_PROMPT = """You are the art director of a Bengali animation studio. WATCH this much-watched Bengali {kind}
+cartoon. We will make OUR OWN, different story - we only want to learn its LOOK and the KINDS of things its world is
+made of. Never copy its plot, names, lines or exact drawings.
+Answer ONLY JSON:
+{{"look": {{"palette_night": ["#hex", ...6], "palette_day": ["#hex", ...6], "outline": "how thick / what colour",
+           "shading": "flat / one cel shade / ...", "background_density": "how full the backgrounds are",
+           "light": "how night and lamps are lit", "camera": "typical shots"}},
+ "places": [{{"kind": "village road at night / tea stall / cremation ground / ...", "elements": ["banana trees",
+            "palm row", "thatched hut", ...]}}],
+ "vehicles": ["bullock cart", ...], "props": ["hurricane lantern", "kettle", ...],
+ "characters": [{{"role": "cart driver", "age": "30s", "gender": "man", "look": "red kurta, gamchha on the shoulder,
+                 lungi"}}, ...],
+ "ghost_look": "how the ghost / scary form is drawn (eyes, teeth, clothes) - no blood",
+ "why_watched": "one line"}}"""
+
+
+def scout(assets_dir, bot, video_fn, log=print, trending=None):
+    """the day's reference blueprint (cached per day); video_fn(vid, prompt) -> dict or None"""
+    import datetime as dt
+    today = (dt.datetime.utcnow() + dt.timedelta(hours=5, minutes=30)).strftime("%Y-%m-%d")
+    path = os.path.join(assets_dir, "set_studio_refs.json")
+    mem = _load(path) or {}
+    days = mem.setdefault("days", {})
+    if (days.get(today) or {}).get("blueprint"):
+        return days[today]["blueprint"]
+    used = {d.get("id") for d in days.values() if isinstance(d, dict)}
+    rows = []
+    try:
+        if trending is None:
+            import extras
+            trending = extras.yt_trending
+        rows = trending(bot, "bn", 20, REF_QUERIES.get(bot) or REF_QUERIES["horror"]) or []
+    except Exception as e:
+        _log(log, "  set studio: trend search failed:", str(e)[:120])
+    rows = [r for r in rows if r.get("id") and r["id"] not in used]
+    bp = None
+    for r in rows[:3]:
+        try:
+            bp = _json(video_fn(r["id"], WATCH_PROMPT.format(kind="horror" if bot == "horror" else "story")))
+        except Exception as e:
+            _log(log, "  set studio: watching failed:", str(e)[:120])
+            bp = None
+        if isinstance(bp, dict) and bp.get("look"):
+            days[today] = {"id": r["id"], "title": str(r.get("title", ""))[:120], "views": r.get("views"),
+                           "blueprint": bp}
+            for k in sorted(days)[:-30]:
+                days.pop(k, None)
+            _save(path, mem)
+            _log(log, f"  set studio: reference of the day = {str(r.get('title', ''))[:70]} ({r.get('views') or 0:,} views)")
+            return bp
+    _log(log, "  set studio: no reference video could be watched today - the house look is used")
+    return {}
+
+
+# ===================================================================================== 2. the set plan
+PLAN_PROMPT = """You are the production designer of a Bengali 2D TV cartoon. Design the SETS for OUR story below.
+Look of the channel: {style}.
+Today's reference look and kinds of things (learn from it, never copy its plot): {ref}
+The places, vehicles and props of the reference come with a description of every visible part: when our scene has
+the same kind of place or thing (a tea stall, a bullock cart, a lantern ...), describe our element with THOSE parts,
+shapes and colours, in its look - so it looks just as rich and right (drawn new by us, never traced).
+For EVERY scene of the story give the place it happens in (a place the story's words go to - a road, a yard, a
+field, a ghat, a cremation ground, a tea stall... is that OUTSIDE place, not a room), and fill it so it looks RICH and
+specific to THIS story (the reference's backgrounds are full of trees, bushes, huts, posts, lamps). Keep the middle of
+the ground open: the characters stand there. No people, no animals in the set.
+Answer ONLY JSON:
+{{"sets": [{{"scene": 1, "place": "village earth road beside paddy fields", "indoor": false, "hour": 21.5,
+            "weather": "clear / rain / fog / storm", "path": "earth road / footpath / none",
+            "palette": {{"sky_top": "#hex", "sky_bot": "#hex", "ground": "#hex", "leaf": "#hex", "light": "#hex"}},
+            "far": [{{"name": "row of palm trees", "desc": "tall thin palms against the sky", "count": 4}}],
+            "mid": [{{"name": "thatched mud hut", "desc": "mud walls, straw roof, a small lit window", "count": 1}}],
+            "near": [{{"name": "banana plants", "desc": "big torn leaves", "count": 2}}],
+            "ground": [{{"name": "puddles", "desc": "small rain puddles on the road", "count": 3}}]}}],
+ "vehicles": ["bullock cart"], "props": ["hurricane lantern"]}}
+Scenes that happen in one same place may share one set (give it again with the same "place").
+THE STORY:
+{story}"""
+
+
+def _story_text(story, scenes):
+    out = [f"TITLE: {story.get('title', '')}"]
+    for i, s in enumerate(scenes or story.get("scenes") or []):
+        lines = " ".join(str(l.get("text", "")) for l in (s.get("lines") or [])[:12] if isinstance(l, dict))
+        out.append(f"SCENE {i + 1} | {s.get('place', '')} | {lines[:700]}")
+    return "\n".join(out)[:14000]
+
+
+def plan(story, scenes, ref, text_fn, log=print):
+    """the story's set plan {sets: [...], vehicles, props}; rules when Gemini does not answer"""
+    js = None
+    if text_fn:
+        try:
+            js = _json(text_fn(PLAN_PROMPT.format(style=STYLE, ref=json.dumps(ref or {}, ensure_ascii=False)[:3000],
+                                                  story=_story_text(story, scenes))))
+        except Exception as e:
+            _log(log, "  set studio: plan failed:", str(e)[:120])
+    sets = (js or {}).get("sets") if isinstance(js, dict) else None
+    if not isinstance(sets, list) or not sets:
+        sets = [rule_set(s, i) for i, s in enumerate(scenes or [])]
+        js = {"sets": sets, "vehicles": [], "props": []}
+        _log(log, f"  set studio: plan by rules ({len(sets)} sets)")
+    else:
+        _log(log, f"  set studio: production designer planned {len(sets)} sets")
+    return js
+
+
+def rule_set(scene, i):
+    words = json.dumps(scene, ensure_ascii=False).lower()
+    night = not re.search(r"সকাল|দুপুর|morning|noon|day|দিনের", words)
+    indoor = bool(re.search(r"\broom\b|ঘরের ভেতর|ঘরে|inside|hall|chamber", words))
+    far = [{"name": "palm trees", "desc": "", "count": 3}, {"name": "tree line", "desc": "", "count": 1}]
+    mid = [{"name": "mango tree", "desc": "", "count": 1}, {"name": "thatched hut", "desc": "", "count": 1}]
+    near = [{"name": "bushes", "desc": "", "count": 2}, {"name": "banana plant", "desc": "", "count": 1}]
+    if re.search(r"শ্মশান|cremation|chita", words):
+        mid = [{"name": "cremation pyre", "desc": "", "count": 1}, {"name": "banyan tree", "desc": "", "count": 1}]
+    if re.search(r"দোকান|shop|stall|চা", words):
+        mid = [{"name": "tea shop", "desc": "", "count": 1}, {"name": "lamp post", "desc": "", "count": 1}]
+    if re.search(r"পুকুর|pond|নদী|river|ghat", words):
+        mid.append({"name": "pond", "desc": "", "count": 1})
+    return {"scene": i + 1, "place": scene.get("place", ""), "indoor": indoor, "hour": 21.5 if night else 11.0,
+            "weather": "rain" if re.search(r"বৃষ্টি|rain", words) else "clear",
+            "path": "earth road" if re.search(r"রাস্তা|road|path|পথ", words) else "none",
+            "palette": {}, "far": far, "mid": mid, "near": near, "ground": []}
+
+
+# ===================================================================================== 3. the element artist
+ELEMENT_PROMPT = """Draw ONE element for a background of a Bengali 2D TV cartoon as a single SVG.
+Element: {name} - {desc}. Time: {when}. Main colours to use: {colours}.
+Look: {style}.
+Rules: viewBox="0 0 400 400"; the element stands on the bottom edge (its base touches y=400) and fills most of the
+box; transparent background (no rect covering the whole box); only <svg>, <g>, <path>, <rect>, <circle>, <ellipse>,
+<polygon>, <polyline>, <line>; every shape has fill and stroke="#1b1410" with stroke-width 4-6; leaves / thatch /
+bricks drawn as separate shapes so it is rich, not a blob; no text, no people, no animals, no filters, no images.
+Answer with the SVG only."""
+
+_SVG_OK = re.compile(r"<svg[\s\S]*</svg>", re.I)
+_SVG_BAD = re.compile(r"<(script|image|foreignObject|text|use|filter|style)\b|href\s*=|url\(", re.I)
+
+
+def svg_clean(txt):
+    m = _SVG_OK.search(str(txt or ""))
+    if not m:
+        return None
+    s = m.group(0)
+    if _SVG_BAD.search(s):
+        s = re.sub(r"<(script|foreignObject|style|filter)\b[\s\S]*?</\1>", "", s, flags=re.I)
+        s = re.sub(r"<(image|use|text)\b[^>]*/>", "", s, flags=re.I)
+        s = re.sub(r"<text\b[\s\S]*?</text>", "", s, flags=re.I)
+        s = re.sub(r"\s(?:xlink:)?href\s*=\s*\"[^\"]*\"", "", s)
+        if _SVG_BAD.search(s):
+            return None
+    if "xmlns" not in s[:200]:
+        s = s.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"', 1)
+    return s
+
+
+def render_svg(svg, size=400):
+    """SVG text -> RGBA uint8 array (size x size) or None"""
+    try:
+        import cairosvg
+        from io import BytesIO
+        from PIL import Image
+        png = cairosvg.svg2png(bytestring=svg.encode("utf-8"), output_width=size, output_height=size)
+        return np.array(Image.open(BytesIO(png)).convert("RGBA"))
+    except Exception:
+        return None
+
+
+def element_qc(rgba):
+    """(ok, why) - draws, not empty, not a full box, has a dark outline, enough colours"""
+    if rgba is None:
+        return False, "does not draw"
+    a = rgba[..., 3]
+    cover = float((a > 40).mean())
+    if cover < 0.06:
+        return False, f"almost empty ({cover:.2f})"
+    if cover > 0.93:
+        return False, "fills the whole box"
+    px = rgba[a > 200][:, :3].astype(int)
+    if len(px) < 200:
+        return False, "too thin"
+    dark = float((px.sum(1) < 150).mean())
+    if dark < 0.02:
+        return False, "no outline"
+    if dark > 0.75:
+        return False, "almost all black"
+    q = (px // 32)
+    colours = len({tuple(c) for c in q[:: max(1, len(q) // 4000)]})
+    if colours < 4:
+        return False, f"too few colours ({colours})"
+    return True, "ok"
+
+
+def element_art(el, when, pal, text_fn, out_dir, idx, log=print, tries=2):
+    """one element -> (rgba array, how) ; Gemini SVG first, then our procedural drawing of its kind"""
+    name = str(el.get("name") or "bush")[:80]
+    if text_fn:
+        colours = ", ".join(_hex(pal.get(k)) for k in ("leaf", "leaf2", "trunk", "wall", "roof", "light") if pal.get(k))
+        why = ""
+        for t in range(tries):
+            try:
+                svg = svg_clean(text_fn(ELEMENT_PROMPT.format(name=name, desc=str(el.get("desc") or "")[:200],
+                                                              when=when, colours=colours, style=STYLE)
+                                        + (f"\nThe last drawing failed the check: {why}. Fix that." if why else "")))
+            except Exception:
+                svg = None
+            img = render_svg(svg, 400) if svg else None
+            ok, why = element_qc(img)
+            if ok:
+                try:
+                    with open(os.path.join(out_dir, f"el_{idx:02d}.svg"), "w", encoding="utf-8") as f:
+                        f.write(svg)
+                except Exception:
+                    pass
+                return img, "gemini"
+    return draw_kind(kind_of(name + " " + str(el.get("desc") or "")), pal, random.Random(hash(name) & 0xffff ^ idx)), "procedural"
+
+
+# ------------------------------------------------------------------- our own procedural drawings (the fallback)
+def _ctx(size=400):
+    import cairo
+    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, size, size)
+    c = cairo.Context(surf)
+    c.set_line_join(cairo.LINE_JOIN_ROUND)
+    c.set_line_cap(cairo.LINE_CAP_ROUND)
+    return surf, c
+
+
+def _fs(c, fill, lw=5):
+    c.set_source_rgb(*fill)
+    c.fill_preserve()
+    c.set_source_rgb(0.106, 0.078, 0.063)
+    c.set_line_width(lw)
+    c.stroke()
+
+
+def _blob(c, cx, cy, r, rng, n=9, j=0.22):
+    pts = []
+    for k in range(n):
+        a = 2 * math.pi * k / n
+        rr = r * (1 + rng.uniform(-j, j))
+        pts.append((cx + rr * math.cos(a), cy + rr * 0.85 * math.sin(a)))
+    c.move_to(*pts[0])
+    for k in range(n):
+        p0, p1 = pts[k], pts[(k + 1) % n]
+        mx, my = (p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2
+        c.curve_to(p0[0], p0[1], p0[0], p0[1], mx, my)
+    c.close_path()
+
+
+def _to_rgba(surf):
+    a = np.ndarray((surf.get_height(), surf.get_width(), 4), np.uint8, surf.get_data()).copy()
+    rgb = a[..., [2, 1, 0]].astype(np.float32)
+    al = a[..., 3:4].astype(np.float32)
+    rgb = np.where(al > 0, rgb * 255.0 / np.maximum(al, 1), 0)
+    return np.concatenate([np.clip(rgb, 0, 255).astype(np.uint8), a[..., 3:4]], -1)
+
+
+def draw_kind(kind, pal, rng):
+    surf, c = _ctx()
+    leaf, leaf2, trunk = _rgb(pal.get("leaf", "#2fae3a")), _rgb(pal.get("leaf2", "#1d7a2c")), _rgb(pal.get("trunk", "#6b4424"))
+    wall, roof, light = _rgb(pal.get("wall", "#8a6a44")), _rgb(pal.get("roof", "#7a5230")), _rgb(pal.get("light", "#ffb347"))
+    hue = rng.uniform(0.85, 1.12)
+    leaf = tuple(min(1, x * hue) for x in leaf)
+    if kind == "palm":
+        bend = rng.uniform(-40, 40)
+        c.move_to(196, 400); c.curve_to(196 + bend * 0.3, 280, 200 + bend * 0.8, 160, 200 + bend, 90)
+        c.line_to(212 + bend, 92); c.curve_to(214 + bend * 0.8, 160, 210 + bend * 0.3, 280, 214, 400); c.close_path()
+        _fs(c, trunk)
+        for k in range(9):
+            a = math.pi * (0.05 + k / 8 * 0.9) + rng.uniform(-0.1, 0.1)
+            tx, ty = 206 + bend + 150 * math.cos(a + math.pi), 90 - 110 * math.sin(a) + 40
+            c.move_to(206 + bend, 90)
+            c.curve_to(206 + bend + (tx - 206 - bend) * 0.4, 50, tx, ty - 30, tx, ty)
+            c.curve_to(tx + 10, ty - 50, 206 + bend + (tx - 206 - bend) * 0.5, 70, 206 + bend, 96)
+            c.close_path()
+            _fs(c, leaf if k % 2 else leaf2, 4)
+    elif kind == "banana":
+        c.rectangle(186, 230, 28, 170); _fs(c, _shade("#7a8a3a", 1.0))
+        for k in range(7):
+            s = -1 if k % 2 else 1
+            y = 120 + k * 22
+            c.move_to(200, y + 60)
+            c.curve_to(200 + s * 60, y - 40, 200 + s * 170, y - 10, 200 + s * 190, y + 50)
+            c.curve_to(200 + s * 120, y + 40, 200 + s * 60, y + 70, 200, y + 80)
+            c.close_path()
+            _fs(c, leaf if k % 3 else leaf2, 4)
+    elif kind == "bamboo":
+        for k in range(rng.randint(4, 6)):
+            x = 110 + k * 45 + rng.uniform(-10, 10)
+            c.rectangle(x, 30 + rng.uniform(0, 60), 16, 400); _fs(c, _shade("#7aa040", hue), 4)
+            for y in range(80, 400, 60):
+                c.move_to(x, y); c.line_to(x + 16, y); c.set_line_width(3); c.stroke()
+            for y in range(60, 300, 70):
+                c.move_to(x + 8, y); c.curve_to(x + 40, y - 20, x + 70, y - 10, x + 80, y + 5)
+                c.curve_to(x + 50, y + 5, x + 30, y + 8, x + 8, y + 6); c.close_path(); _fs(c, leaf2, 3)
+    elif kind in ("bush", "grass"):
+        n = rng.randint(4, 7)
+        for k in range(n):
+            cx = 70 + k * 260 / max(1, n - 1) + rng.uniform(-15, 15)
+            r = rng.uniform(60, 95) * (0.7 if kind == "grass" else 1)
+            _blob(c, cx, 400 - r * 0.7, r, rng)
+            _fs(c, leaf if k % 2 else leaf2)
+    elif kind == "stump":
+        c.move_to(130, 400); c.line_to(150, 260); c.line_to(250, 260); c.line_to(270, 400); c.close_path(); _fs(c, trunk)
+        c.save(); c.translate(200, 262); c.scale(50, 14); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore(); _fs(c, _shade(pal.get("trunk", "#6b4424"), 1.4))
+    elif kind in ("hut", "shop"):
+        c.rectangle(80, 210, 240, 190); _fs(c, wall)
+        c.move_to(50, 220); c.line_to(200, 90); c.line_to(350, 220); c.close_path(); _fs(c, roof)
+        for k in range(8):
+            c.move_to(70 + k * 37, 205); c.line_to(200, 100); c.set_line_width(2); c.stroke()
+        c.rectangle(170, 280, 60, 120); _fs(c, _shade(pal.get("trunk", "#6b4424"), 0.6))
+        c.rectangle(250, 260, 45, 40); _fs(c, light if kind == "shop" or rng.random() < 0.6 else _shade("#202030", 1))
+        if kind == "shop":
+            c.rectangle(60, 300, 280, 22); _fs(c, trunk)
+    elif kind == "house":
+        c.rectangle(60, 150, 280, 250); _fs(c, _shade(pal.get("wall", "#8a6a44"), 1.15))
+        c.rectangle(45, 130, 310, 30); _fs(c, roof)
+        for k in range(3):
+            c.rectangle(85 + k * 90, 200, 50, 70); _fs(c, light if rng.random() < 0.5 else (0.12, 0.13, 0.2))
+        c.rectangle(170, 300, 60, 100); _fs(c, trunk)
+    elif kind == "temple":
+        c.rectangle(110, 230, 180, 170); _fs(c, _shade("#c8a070", 1))
+        c.move_to(110, 235); c.line_to(200, 60); c.line_to(290, 235); c.close_path(); _fs(c, _shade("#b07040", 1))
+        c.move_to(200, 60); c.line_to(200, 20); c.set_line_width(4); c.stroke()
+        c.move_to(200, 22); c.line_to(240, 32); c.line_to(200, 42); c.close_path(); _fs(c, (0.95, 0.5, 0.1), 3)
+        c.rectangle(175, 300, 50, 100); _fs(c, (0.15, 0.1, 0.08))
+    elif kind == "well":
+        c.rectangle(110, 300, 180, 100); _fs(c, _shade("#9a8a7a", 1))
+        for y in (325, 350, 375):
+            c.move_to(110, y); c.line_to(290, y); c.set_line_width(2); c.stroke()
+        c.rectangle(120, 180, 14, 120); _fs(c, trunk); c.rectangle(266, 180, 14, 120); _fs(c, trunk)
+        c.rectangle(110, 170, 180, 16); _fs(c, trunk)
+    elif kind == "fence":
+        for k in range(8):
+            c.rectangle(20 + k * 48, 260 + rng.uniform(-10, 10), 14, 140); _fs(c, trunk, 4)
+        c.rectangle(10, 290, 380, 10); _fs(c, trunk, 3); c.rectangle(10, 340, 380, 10); _fs(c, trunk, 3)
+    elif kind == "lamp":
+        c.rectangle(192, 120, 16, 280); _fs(c, (0.25, 0.25, 0.28))
+        c.rectangle(160, 110, 80, 14); _fs(c, (0.25, 0.25, 0.28))
+        c.save(); c.translate(225, 140); c.scale(20, 16); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore(); _fs(c, light, 3)
+    elif kind == "rock":
+        for k in range(rng.randint(2, 3)):
+            _blob(c, 120 + k * 90, 360, rng.uniform(40, 70), rng, 7, 0.3); _fs(c, _shade("#7a7a80", rng.uniform(0.8, 1.1)))
+    elif kind == "haystack":
+        c.move_to(90, 400); c.curve_to(90, 200, 310, 200, 310, 400); c.close_path(); _fs(c, (0.86, 0.7, 0.32))
+        c.move_to(195, 160); c.line_to(205, 160); c.line_to(205, 230); c.line_to(195, 230); c.close_path(); _fs(c, trunk, 3)
+    elif kind == "cremation":
+        for k in range(5):
+            c.rectangle(110, 360 - k * 16, 180, 14); _fs(c, trunk, 3)
+        for k in range(6):
+            x = 130 + k * 28
+            c.move_to(x, 290); c.curve_to(x - 14, 240, x + 6, 210, x + 10, 170 - rng.uniform(0, 40))
+            c.curve_to(x + 22, 220, x + 26, 250, x + 18, 290); c.close_path(); _fs(c, (1.0, 0.55 + k % 2 * 0.2, 0.1), 3)
+    elif kind == "boat":
+        c.move_to(40, 330); c.curve_to(120, 400, 280, 400, 360, 330); c.line_to(40, 330); c.close_path(); _fs(c, trunk)
+        c.move_to(110, 330); c.curve_to(150, 270, 250, 270, 290, 330); c.close_path(); _fs(c, roof)
+    elif kind == "pond":
+        c.save(); c.translate(200, 360); c.scale(180, 36); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore(); _fs(c, (0.12, 0.3, 0.5))
+        for k in range(3):
+            c.save(); c.translate(120 + k * 80, 360 + rng.uniform(-10, 10)); c.scale(18, 6); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore()
+            _fs(c, leaf2, 2)
+    elif kind == "gate" or kind == "wall":
+        c.rectangle(40, 200, 320, 200); _fs(c, _shade("#9a6a4a", 1))
+        for y in range(220, 400, 30):
+            for x in range(40 + (y // 30 % 2) * 20, 360, 40):
+                c.rectangle(x, y, 40, 30); c.set_line_width(2); c.set_source_rgb(0.3, 0.18, 0.12); c.stroke()
+        if kind == "gate":
+            c.rectangle(150, 260, 100, 140); _fs(c, trunk)
+    elif kind == "cloud":
+        for k in range(4):
+            _blob(c, 110 + k * 60, 220 + (k % 2) * 20, 60, rng, 8, 0.12)
+            _fs(c, (0.75, 0.78, 0.9), 3)
+    else:   # tree
+        c.move_to(180, 400); c.curve_to(185, 320, 170, 260, 150, 220); c.line_to(175, 215); c.curve_to(190, 240, 200, 250, 205, 230)
+        c.curve_to(215, 250, 230, 230, 250, 215); c.line_to(262, 225); c.curve_to(235, 260, 222, 320, 226, 400); c.close_path()
+        _fs(c, trunk)
+        for k in range(rng.randint(7, 10)):
+            a = rng.uniform(0, 2 * math.pi)
+            _blob(c, 200 + 95 * math.cos(a) * rng.uniform(0.2, 1), 150 + 65 * math.sin(a) * rng.uniform(0.2, 1),
+                  rng.uniform(55, 80), rng)
+            _fs(c, leaf if k % 2 else leaf2)
+        if rng.random() < 0.4:   # mangoes / fruit
+            for k in range(6):
+                c.arc(140 + rng.uniform(0, 120), 140 + rng.uniform(0, 90), 7, 0, 2 * math.pi)
+                _fs(c, (0.95, 0.55, 0.15), 2)
+    surf.flush()
+    return _to_rgba(surf)
+
+
+# ===================================================================================== 4. the set composer
+def _pal(sp):
+    h = float(sp.get("hour") or 21.5)
+    base = dict(NIGHT if (h >= 19 or h < 5) else EVENING if (h >= 17 or h < 7) else DAY)
+    for k, v in (sp.get("palette") or {}).items():
+        if k in base and re.fullmatch(r"#[0-9a-fA-F]{6}", str(v or "")):
+            base[k] = v
+    return base
+
+
+def _paste(canvas, rgba, cx, base_y, height, flip=False, dark=1.0):
+    """alpha-paste an element with its base at base_y, centred on cx, scaled to height px"""
+    import cv2
+    h = max(8, int(height))
+    w = max(8, int(rgba.shape[1] * h / rgba.shape[0]))
+    el = cv2.resize(rgba, (w, h), interpolation=cv2.INTER_AREA)
+    if flip:
+        el = el[:, ::-1]
+    x0, y0 = int(cx - w / 2), int(base_y - h)
+    H, W = canvas.shape[:2]
+    xa, ya, xb, yb = max(0, x0), max(0, y0), min(W, x0 + w), min(H, y0 + h)
+    if xb <= xa or yb <= ya:
+        return
+    sub = el[ya - y0:yb - y0, xa - x0:xb - x0].astype(np.float32)
+    a = sub[..., 3:4] / 255.0
+    rgb = sub[..., :3] * dark
+    canvas[ya:yb, xa:xb] = (canvas[ya:yb, xa:xb] * (1 - a) + rgb * a).astype(np.uint8)
+
+
+def compose(sp, arts, out_path, seed=0, W=W0, H=H0):
+    """one set picture from the plan + its element drawings {layer: [(rgba, count), ...]}"""
+    import cv2
+    rng = random.Random(seed)
+    pal = _pal(sp)
+    night = float(sp.get("hour") or 21.5) >= 19 or float(sp.get("hour") or 21.5) < 5
+    hz = int(H * rng.uniform(0.50, 0.58))                          # the horizon
+    img = np.zeros((H, W, 3), np.uint8)
+    top, bot = np.array(_rgb(pal["sky_top"])) * 255, np.array(_rgb(pal["sky_bot"])) * 255
+    for y in range(hz + 40):
+        t = min(1.0, y / max(1, hz))
+        img[y] = (top * (1 - t) + bot * t)
+    if night:                                                       # stars + moon
+        for _ in range(140):
+            x, y = rng.randrange(W), rng.randrange(int(hz * 0.8))
+            cv2.circle(img, (x, y), rng.choice([1, 1, 2]), (235, 235, 255), -1, cv2.LINE_AA)
+        if str(sp.get("weather", "clear")) in ("clear", "") and rng.random() < 0.8:
+            mx, my = int(W * rng.uniform(0.12, 0.88)), int(hz * rng.uniform(0.15, 0.35))
+            cv2.circle(img, (mx, my), 70, tuple(int(v) for v in bot * 0.6 + 80), -1, cv2.LINE_AA)
+            cv2.circle(img, (mx, my), 44, (250, 245, 215), -1, cv2.LINE_AA)
+    else:
+        cv2.circle(img, (int(W * rng.uniform(0.1, 0.9)), int(hz * 0.25)), 46, (255, 240, 170), -1, cv2.LINE_AA)
+    # ground + far tree line
+    gcol = np.array(_rgb(pal["ground"])) * 255
+    for y in range(hz, H):
+        t = (y - hz) / max(1, H - hz)
+        img[y] = gcol * (0.75 + 0.35 * t)
+    far = np.array(_rgb(pal["far"])) * 255
+    pts = [(0, hz)]
+    x = 0
+    while x < W:
+        x += rng.randint(40, 110)
+        pts.append((x, hz - rng.randint(30, 110)))
+    pts += [(W, hz), (W, hz + 10), (0, hz + 10)]
+    cv2.fillPoly(img, [np.array(pts, np.int32)], tuple(int(v) for v in far), cv2.LINE_AA)
+    cv2.polylines(img, [np.array(pts[:-3], np.int32)], False, (20, 16, 27), 3, cv2.LINE_AA)
+    # the path / road into the distance
+    path = str(sp.get("path") or "none").lower()
+    if path not in ("none", "", "no") and not sp.get("indoor"):
+        pc = tuple(int(v) for v in np.array(_rgb(pal["path"] if "path" in pal else pal["ground"])) * 255)
+        cx = W * rng.uniform(0.35, 0.65)
+        road = np.array([(cx - 40, hz + 4), (cx + 40, hz + 4), (W * 0.95, H), (W * 0.05, H)], np.int32)
+        cv2.fillPoly(img, [road], pc, cv2.LINE_AA)
+        cv2.polylines(img, [road], True, (40, 30, 22), 3, cv2.LINE_AA)
+        for _ in range(26):                                         # ruts / stones
+            yy = rng.uniform(hz + 20, H - 10)
+            t = (yy - hz) / (H - hz)
+            xx = cx + (rng.uniform(-0.4, 0.4)) * (80 + t * W * 0.8)
+            cv2.ellipse(img, (int(xx), int(yy)), (int(4 + 14 * t), int(2 + 4 * t)), 0, 0, 360,
+                        tuple(int(v * 0.7) for v in pc), -1, cv2.LINE_AA)
+    # the layers: far (small, on the horizon), mid (behind the open middle), near (the frame's sides), ground
+    open_l, open_r = W * 0.30, W * 0.70                            # the cast's open floor
+    def xs(n, side_only):
+        out = []
+        for k in range(n):
+            if side_only:
+                out.append(rng.uniform(-W * 0.04, open_l * 0.85) if k % 2 == 0 else rng.uniform(open_r * 1.08, W * 1.04))
+            else:
+                out.append(W * (k + rng.uniform(0.15, 0.85)) / max(1, n))
+        return out
+    lay = {"far": (hz + 6, H * 0.24, False, 0.78), "mid": (hz + H * 0.10, H * 0.50, True, 0.92),
+           "near": (H + H * 0.04, H * 0.58, True, 1.0), "ground": (H * 0.93, H * 0.08, True, 1.0)}
+    # DENSITY like the reference (its backgrounds are full): a far row of small trees / palms all along the horizon
+    # and a continuous hedge of bushes on the horizon, before the story's own elements
+    if not sp.get("indoor") and os.environ.get("SET_DENSE", "1") != "0":
+        fr = random.Random(seed + 1)
+        fill = [draw_kind(k, pal, random.Random(seed + 10 + j)) for j, k in enumerate(("palm", "tree", "palm", "banana"))]
+        for k in range(fr.randint(9, 14)):
+            _paste(img, fill[k % 4], fr.uniform(0, W), hz + 4, H * fr.uniform(0.14, 0.24), fr.random() < 0.5, 0.62)
+        hedge = draw_kind("bush", pal, random.Random(seed + 20))
+        x = -60
+        while x < W + 60:
+            _paste(img, hedge, x, hz + H * 0.035, H * fr.uniform(0.06, 0.09), fr.random() < 0.5, 0.75)
+            x += fr.randint(110, 170)
+        tuft = draw_kind("grass", pal, random.Random(seed + 30))
+        for k in range(10):                                         # grass tufts on the ground's sides
+            side = fr.uniform(0, open_l * 0.9) if k % 2 == 0 else fr.uniform(open_r * 1.05, W)
+            _paste(img, tuft, side, fr.uniform(hz + H * 0.12, H * 0.95), H * fr.uniform(0.04, 0.07), fr.random() < 0.5, 0.9)
+    for name in ("far", "mid", "ground", "near"):
+        base_y, size, sides, dark = lay[name]
+        for rgba, count in arts.get(name) or []:
+            n = max(1, min(6, int(count or 1)))
+            for x in xs(n, sides):
+                k = rng.uniform(0.85, 1.15)
+                _paste(img, rgba, x, base_y + rng.uniform(-H * 0.02, H * 0.02), size * k, rng.random() < 0.5,
+                       dark * (0.82 if night else 1.0))
+    if night:                                                       # the story's night light, vivid like the reference
+        img = cv2.addWeighted(img, 0.88, np.full_like(img, (60, 40, 30)), 0.12, 0)
+    if str(sp.get("weather", "")) in ("fog", "mist"):
+        fog = np.zeros_like(img)
+        fog[int(hz - H * 0.1):int(hz + H * 0.2)] = (200, 200, 215)
+        fog = cv2.GaussianBlur(fog, (0, 0), 60)
+        img = cv2.addWeighted(img, 1.0, fog, 0.35, 0)
+    os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
+    cv2.imwrite(out_path, img[..., ::-1], [cv2.IMWRITE_JPEG_QUALITY, 93])
+    return out_path
+
+
+# ===================================================================================== 5. the whole studio
+def story_key(story):
+    return hashlib.sha1(json.dumps([story.get("title", ""), len(story.get("scenes") or [])],
+                                   ensure_ascii=False).encode()).hexdigest()[:10]
+
+
+def fresh_dir(assets_dir, story):
+    """this story's own folder; every OLDER story's sets are deleted (characters live elsewhere and stay)"""
+    root = os.path.join(assets_dir, "story_sets")
+    key = story_key(story)
+    os.makedirs(root, exist_ok=True)
+    for d in os.listdir(root):
+        if d != key:
+            shutil.rmtree(os.path.join(root, d), ignore_errors=True)
+    out = os.path.join(root, key)
+    os.makedirs(out, exist_ok=True)
+    return out
+
+
+def build(story, scenes, assets_dir, text_fn=None, video_fn=None, bot="horror", log=print, ref=None, trending=None):
+    """every scene's set picture path [str|None] + the report; never raises"""
+    report = {"ok": False, "sets": [], "elements": {"gemini": 0, "procedural": 0}}
+    try:
+        out = fresh_dir(assets_dir, story)
+        if ref is None:
+            ref = scout(assets_dir, bot, video_fn, log, trending) if video_fn else {}
+        pl = plan(story, scenes, ref, text_fn, log)
+        sets = pl.get("sets") or []
+        paths, made = [], {}
+        cache = {}
+        idx = 0
+        for i, s in enumerate(scenes):
+            sp = next((x for x in sets if int(x.get("scene") or 0) == i + 1), None) or (sets[min(i, len(sets) - 1)] if sets else rule_set(s, i))
+            place = str(sp.get("place") or "").strip().lower()
+            if place and place in made:
+                paths.append(made[place])
+                continue
+            pal = _pal(sp)
+            when = "night" if float(sp.get("hour") or 21.5) >= 19 or float(sp.get("hour") or 21.5) < 5 else "day"
+            arts = {}
+            for layer in ("far", "mid", "near", "ground"):
+                for el in (sp.get(layer) or [])[:5]:
+                    if not isinstance(el, dict):
+                        el = {"name": str(el)}
+                    ck = (str(el.get("name", "")).lower(), when)
+                    if ck not in cache:
+                        cache[ck] = element_art(el, when, pal, text_fn, out, idx, log)
+                        report["elements"][cache[ck][1]] += 1
+                        idx += 1
+                    arts.setdefault(layer, []).append((cache[ck][0], el.get("count") or 1))
+            seed0 = int(hashlib.sha1((story_key(story) + place).encode()).hexdigest()[:8], 16)
+            p = compose(sp, arts, os.path.join(out, f"set_{i + 1:02d}.jpg"), seed=seed0)
+            try:                                    # (owner, 18 Dec 2026) never the same set twice (tvtoon/unique.py)
+                import cv2
+                from tvtoon import unique as UQ
+                for k_ in range(1, 12):
+                    h_ = UQ.dhash(cv2.imread(p))
+                    if not UQ.set_seen(h_):
+                        UQ.set_add([h_], story_key(story))
+                        break
+                    p = compose(sp, arts, p, seed=seed0 + 7919 * k_)
+            except Exception:
+                pass
+            made[place] = p
+            paths.append(p)
+            report["sets"].append({"scene": i + 1, "place": sp.get("place"), "hour": sp.get("hour"),
+                                   "weather": sp.get("weather"), "file": os.path.basename(p)})
+        report.update({"ok": True, "dir": out, "vehicles": pl.get("vehicles") or [], "props": pl.get("props") or [],
+                       "reference": bool(ref)})
+        _save(os.path.join(out, "set_report.json"), report)
+        _log(log, f"  set studio: {len(set(paths))} new sets for {len(scenes)} scenes "
+                  f"({report['elements']['gemini']} elements drawn by Gemini, {report['elements']['procedural']} by our own drawings)")
+        return paths, report
+    except Exception as e:
+        _log(log, "  set studio failed:", str(e)[:200])
+        report["error"] = str(e)[:300]
+        return [None] * len(scenes or []), report

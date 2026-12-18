@@ -14,6 +14,8 @@ _CACHE = {}
 def on(spec=None):
     """ON by default since the owner's order (15 Dec 2026 10:27: "sob kichu kore chalu kore din"); TVTOON_PENCIL=0
     (repo variable) turns it off, a part's spec 'pencil': False too"""
+    if ((spec or {}).get("world") or {}).get("_story_set") and os.environ.get("STORY_SET_PENCIL") != "1":
+        return False      # (owner, 18 Dec 2026) the story's own vivid sets keep the reference's clean colours
     v = os.environ.get("TVTOON_PENCIL")
     if v is not None:
         return v != "0"

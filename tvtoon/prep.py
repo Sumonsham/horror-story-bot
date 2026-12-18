@@ -746,6 +746,12 @@ def make_assets(story, key, bot="horror", category="", hours=5.0, log=print):
     """the 4 AM (horror) / 2 AM (cartoon) job for one story: the scout reads it, the builder makes what is new"""
     start = time.time()
     log(f"=== CHARACTER ASSETS for {key}: '{story.get('title', '')}' ===")
+    try:                                                   # (18 Dec 2026) the model video's character sheet gives
+        from tvtoon import char_studio as CS               # every character its full look (age, build, clothes ...)
+        if story.get("_yt_sheet") and CS.on():
+            log(f"  [Character Studio] {CS.enrich(story, story['_yt_sheet'])} character(s) dressed from the model's sheet")
+    except Exception as e:
+        log(f"  character sheet skipped: {str(e)[:120]}")
     scout = StoryScout(bot, category, log=log)
     report = scout.run(story)
     built, failed = [], []
@@ -757,6 +763,11 @@ def make_assets(story, key, bot="horror", category="", hours=5.0, log=print):
             builder.sheet(built, os.path.join(REPORT_DIR, f"{key.replace(':', '')}_new_characters.jpg"))
         except Exception as e:
             log(f"  sheet skipped: {str(e)[:120]}")
+    try:                                                   # (18 Dec 2026) every library character gets better
+        from tvtoon import char_studio as CS
+        report["improved"] = CS.run(story, report, os.path.join(REPORT_DIR, "versions"), bot, log)
+    except Exception as e:
+        log(f"  character studio skipped: {str(e)[:120]}")
     report.update(built=built, failed=failed, minutes=round((time.time() - start) / 60.0, 1),
                   made=dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"))
     os.makedirs(REPORT_DIR, exist_ok=True)

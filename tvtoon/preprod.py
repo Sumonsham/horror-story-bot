@@ -112,9 +112,27 @@ Rules:
   scene go out (yard, door, path, field, river, pond, grove, roof, road, market, ghat, temple, cremation ground) the scene
   is that outside place, not the room.
 
+- STAGING (the logic of real life - think like a real person in that place, hour and weather): for every person of
+  the scene say where he / she is, the posture and what is in the hand. Nobody sits on a stool in the middle of a road;
+  in rain people stand / sit under a roof (a shop's awning, a veranda, a bus shed) or hold an umbrella while walking;
+  at night outdoors someone carries a lantern or torch unless a lamp / moon / fire lights the place; a cart driver sits
+  on his cart; a shopkeeper stands behind his counter; an elder may hold a stick; a sick person lies on a cot; people
+  who talk stand near each other. where: open_ground | roadside | under_roof | at_counter | on_bench | doorway |
+  veranda | on_vehicle | on_cot | on_floor | in_water_edge. posture: stand | sit | squat | lie | walk | run.
+  holds: none | umbrella | lantern | torch | stick | basket | bag | book | phone | diya. light (the scene's light):
+  moon | lantern | lamp_post | fire | window | daylight | none. shelter: true when people must be out of the rain.
+
 Answer ONLY JSON: {{"era": "...", "modern": true, "scenes": [{{"i": 0, "world": "...", "room": "", "exterior": "",
 "establish": false, "throne": false, "hour": 21.5, "weather": "clear", "setpiece": "", "shot_style": "calm",
-"camera": "one short line"}}]}}"""
+"camera": "one short line", "staging": {{"light": "moon", "shelter": false,
+"people": {{"<name as in the story>": {{"where": "roadside", "posture": "stand", "holds": "none"}}}}}}}}]}}"""
+
+
+WHERE = ("open_ground", "roadside", "under_roof", "at_counter", "on_bench", "doorway", "veranda", "on_vehicle", "on_cot",
+         "on_floor", "in_water_edge")
+POSTURES = ("stand", "sit", "squat", "lie", "walk", "run")
+HOLDS = ("none", "umbrella", "lantern", "torch", "stick", "basket", "bag", "book", "phone", "diya")
+LIGHTS = ("moon", "lantern", "lamp_post", "fire", "window", "daylight", "none")
 
 
 def _ask(prompt):
@@ -225,6 +243,16 @@ def _clean(bible, story, bot):
         s["setpiece"] = str(g.get("setpiece") or "")[:20]
         s["shot_style"] = g.get("shot_style") if g.get("shot_style") in STYLES else s["shot_style"]
         s["camera"] = str(g.get("camera") or "")[:160]
+        st_ = g.get("staging") if isinstance(g.get("staging"), dict) else {}     # (18 Dec 2026) the logic engine's
+        ppl = {}                                                                  # real-life staging (logic.py)
+        for nm, v in (st_.get("people") or {}).items() if isinstance(st_.get("people"), dict) else []:
+            if isinstance(v, dict):
+                ppl[str(nm)[:40]] = {"where": v.get("where") if v.get("where") in WHERE else "",
+                                     "posture": v.get("posture") if v.get("posture") in POSTURES else "",
+                                     "holds": v.get("holds") if v.get("holds") in HOLDS else ""}
+        if ppl or st_.get("light") or st_.get("shelter"):
+            s["staging"] = {"people": ppl, "light": st_.get("light") if st_.get("light") in LIGHTS else "",
+                            "shelter": bool(st_.get("shelter"))}
         s["variant"] = variant_of(story, f"{s['world']}|{s['room']}")
         scenes.append(s)
     run, prev = 0, None                                    # (18 Dec 2026) the same place scene after scene: another ANGLE each

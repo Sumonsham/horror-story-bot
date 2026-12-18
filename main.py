@@ -1075,6 +1075,17 @@ def next_idea(history, also_used=()):
     return None
 
 
+def _yt_watch(vid, prompt_):
+    """(18 Dec 2026) Gemini WATCHES a public YouTube video (its first 8 minutes, low resolution) and answers JSON"""
+    import brain as _brv
+    k_ = env("GEMINI_API_KEY")
+    if not k_ or MOCK:
+        return None
+    return _brv._gemini([{"fileData": {"fileUri": f"https://www.youtube.com/watch?v={vid}"},
+                          "videoMetadata": {"startOffset": "0s", "endOffset": "480s"}},
+                         {"text": prompt_}], k_, extras.helper_models(k_)[:3], log, video=True)
+
+
 def pick_theme(history):
     used = [h.get("theme") for h in history[-12:]]
     options = [t for t in THEMES if t not in used] or THEMES
@@ -10579,6 +10590,12 @@ def choose_and_write(slot_hour, history):
         if amavasya_tonight:                          # (Kali Puja falls on the Amavasya night itself)
             extra_rules += ("\nTONIGHT IS ALSO THE AMAVASYA (new-moon) NIGHT - the darkest night of the month: the "
                             "story happens on it.\n")
+    elif env("YT_MODEL") != "0" and env("MODE") != "amavasya":
+        # (owner, 18 Dec 2026: "kono bot ei ager sob category baad jabe. sudhu boro ocation gulo thakbe") no category,
+        # no series, no classic: the story is modelled on the week's trending ghost-story video (yt_model.py)
+        special, total, part = "", 1, 0
+        theme = "a NEW story modelled on TODAY'S MODEL (the trending video described below)"
+        log(f"No category: this story is modelled on YouTube's trending ghost-story video (slot {cat})")
     elif env("MODE") == "amavasya" or amavasya_tonight:
         special = "amavasya"
         theme = random.choice(["the darkest Amavasya night in a village where no lamp may be lit",
@@ -10802,7 +10819,19 @@ def choose_and_write(slot_hour, history):
             log("  crossover check skipped:", str(e)[:100])
     elif special == "classic" and classic:
         extra_rules += classic_rule(classic, lang)
-    if not festival and special not in ("classic", "amavasya"):
+    STATE.pop("yt_model", None)
+    if not festival and not special and part <= 1 and not MOCK:
+        try:                                         # (owner, 18 Dec 2026) every story modelled on the most watched
+            import yt_model as _YTM                  # ghost-story cartoon of the week (yt_model.py) - no categories
+            if _YTM.on():
+                _ytm = _YTM.model_for(ASSETS, "horror", SLOT or f"{dt.datetime.now(extras.IST).date().isoformat()}@{slot_hour}",
+                                      _yt_watch, log=log)
+                if _ytm:
+                    STATE["yt_model"] = _ytm
+                    extra_rules += _YTM.rule(_ytm, "horror")
+        except Exception as e:
+            log("  youtube model skipped:", str(e)[:150])
+    if not festival and special not in ("classic", "amavasya") and not STATE.get("yt_model"):
         extra_rules += (f"\nTODAY'S PROGRAMME ({info['bn']}): {info['about']}. The story must clearly be this kind of "
                         "story - our listeners come at this time for exactly this.\n")
     if part >= 1 and total > 1:                      # a story told in parts, one part on each of its days
@@ -10998,6 +11027,21 @@ def choose_and_write(slot_hour, history):
     if not saved:
         story = edit_story(story, lang, classic=special == "classic", brief=STATE.get("brief", ""),
                            outline=STATE.get("outline", ""))
+    if STATE.get("yt_model") and not saved:
+        try:                                         # (18 Dec 2026) never a copy of the model video's plot
+            import yt_model as _YTM
+            _close, _why = _YTM.too_close(STATE["yt_model"], story, lambda p_: _gem_call(p_, json_mode=True, temp=0.2,
+                                                                                         max_tokens=2000, rounds=1), log=log)
+            if _close:
+                story = write_long_story(lang, theme, history, fmt, extra_rules + (
+                    f"\nTHE LAST DRAFT WAS TOO CLOSE TO THE MODEL VIDEO ({_why}). Invent DIFFERENT events, a different "
+                    "twist and a different ending - keep only the kind of premise and the kinds of characters.\n"),
+                    ending="cliffhanger" if part and part < total else "resolve", opening="start", part=part)
+                story = edit_story(story, lang, brief=STATE.get("brief", ""), outline=STATE.get("outline", ""))
+            story["_yt_model"] = {k: STATE["yt_model"].get(k) for k in ("id", "title", "views")}
+            story["_yt_sheet"] = _YTM.sheet_looks(STATE["yt_model"])
+        except Exception as e:
+            log("  youtube model check skipped:", str(e)[:150])
     team = STATE.setdefault("team", {})
     if env("REPEAT_CHECK") != "0":
         try:                                          # v113: the same thing never said twice, also in other words
@@ -16565,11 +16609,15 @@ def main():
         return asset_qa_run()
     if env("MODE") == "render_test":                 # engine 2 MVP: 60-second 720p hybrid test video (not posted)
         return render_test_run()
+    if env("MODE") == "set_test":                    # (18 Dec 2026) the whole video with the story's OWN new sets
+        os.environ["STORY_SETS"] = "1"               # (set_studio.py) - nothing posted, like full_test
+        os.environ["MODE"] = "full_test"
+        os.environ["SET_TEST"] = "1"
     if env("MODE") == "full_test":                   # a WHOLE story video with the cartoon engine - nothing posted
         DRY_RUN = True
         os.environ["DRY_RUN"] = "1"
         os.environ["FULL_TEST"] = "1"                # (no time slot: the day's real story + slot are left alone)
-        os.environ["ANIM_MODE"] = "cartoon"
+        os.environ["ANIM_MODE"] = "tvtoon" if env("SET_TEST") == "1" else "cartoon"
         os.environ["MODE"] = ""
         log("FULL TEST: the whole story-to-video run with the cartoon engine; NOTHING is posted (dry run)")
         _tg_text("🧪 পুরো গল্পের টেস্ট শুরু (কার্টুন ইঞ্জিন) - কিছু প্রকাশ হবে না; ভিডিও GitHub-এর artifact-এ থাকবে।")
@@ -16863,6 +16911,16 @@ def main():
             from tvtoon import bot as tvbot
             tv_ep = tvbot.plan(story)
             _enhance_tvtoon_episode(tv_ep, story)
+            try:                                     # (owner, 18 Dec 2026) every character at the size of his age
+                from tvtoon import logic as _LGa
+                _LGa.fit_ages(tv_ep, story, log=log)
+            except Exception as e_:
+                log("  age check skipped:", str(e_)[:120])
+            try:                                     # (owner, 18 Dec 2026) nothing ever shown twice (tvtoon/unique.py)
+                from tvtoon import unique as _UQ
+                _UQ.apply_ep(tv_ep, SLOT or "", log=log)
+            except Exception as e_:
+                log("  never-twice skipped:", str(e_)[:120])
             log(f"Cartoon (tvtoon Hybrid 2.5D): {len(tv_ep['scenes'])} scenes, cast " +
                 ", ".join(f"{k}={v['actor']}" for k, v in tv_ep.get("cast", {}).items()))
         except Exception as e:
@@ -16894,11 +16952,44 @@ def main():
     except Exception as e:
         recap_pics = []
         log("  recap pictures skipped:", str(e)[:120])
+    story_sets = [None] * len(scenes)
+    if tv_ep:
+        try:                                         # (owner, 18 Dec 2026) every story's OWN new vector sets
+            import set_studio as _SST
+            if _SST.on():
+                def _sst_video(vid, prompt_):
+                    import brain as _brv
+                    k_ = env("GEMINI_API_KEY")
+                    if not k_:
+                        return None
+                    return _brv._gemini([{"fileData": {"fileUri": f"https://www.youtube.com/watch?v={vid}"},
+                                          "videoMetadata": {"startOffset": "0s", "endOffset": "300s"}},
+                                         {"text": prompt_}], k_, extras.helper_models(k_)[:3], log, video=True)
+                _ref = None
+                try:                                 # (owner, 18 Dec 2026) the slot's model video's sheet is the
+                    import yt_model as _YTMr         # reference for every shop / thing / vehicle / place
+                    _rr = _YTMr.record(ASSETS, (story.get("_yt_model") or {}).get("id"))
+                    _ref = (_rr or {}).get("blueprint")
+                except Exception:
+                    _ref = None
+                story_sets, _sst_rep = _SST.build(story, scenes, ASSETS, ref=_ref,
+                                                  text_fn=lambda p_: _gem_call(p_, temp=0.7, max_tokens=12000, rounds=1),
+                                                  video_fn=_sst_video, bot="horror", log=log)
+                try:
+                    shutil.copy(os.path.join(_sst_rep.get("dir", ""), "set_report.json"), os.path.join(WORK, "set_report.json"))
+                except Exception:
+                    pass
+        except Exception as e:
+            log("  set studio skipped:", str(e)[:150])
     for i, (s, lines) in enumerate(zip(scenes, scene_lines)):
         if tv_ep:                                    # Hybrid 2.5D: 2.5D illustrated story BG + live animated cast
             try:
                 sc_tv = tv_ep["scenes"][min(i, len(tv_ep["scenes"]) - 1)]
-                if (
+                if i < len(story_sets) and story_sets[i] and os.path.exists(story_sets[i]) \
+                        and sc_tv.get("location") not in ("boat", "train_inside", "bus_inside", "tram_inside", "sky"):
+                    sc_tv.setdefault("world", {})["_bg_image"] = story_sets[i]
+                    sc_tv["world"]["_story_set"] = True
+                elif (
                     env("HYBRID_25D_BG") == "1"           # (owner, 15 Dec 2026 20:46: "Background kokhono download hobe na")
                     and not sc_tv.get("vehicles")
                     and sc_tv.get("location") not in ("boat", "train_inside", "bus_inside", "tram_inside")

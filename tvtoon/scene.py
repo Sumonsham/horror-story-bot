@@ -98,6 +98,11 @@ def _grade(bgr, variant):
 
 class Scene:
     def __init__(self, spec):
+        try:                                               # (18 Dec 2026) the logic engine: rain = a roof / an
+            from tvtoon import logic as _LG                # umbrella, no stool on a road (logic.py)
+            spec = _LG.apply(spec)
+        except Exception:
+            pass
         from tvtoon import life as LF                      # the place's own people (life.py)
         try:
             lc, lb = LF.plan(spec)
@@ -208,8 +213,9 @@ class Scene:
                 from tvtoon import paintbg as _PB
                 _bw, _bh = int(BG.WORLD_W + 1400), int(BG.WORLD_H + 620)
                 _src = _PILImage.open(str(self._bg_image_path)).convert("RGB")
-                _src = _PB.vivid(_src, self.spec.get("horror") or str(self.spec.get("look", "")) == "horror")
-                _src = _PB.sketchify(_src)             # (14 Dec 2026) drawn like the characters, ink lines
+                if not _wdict.get("_story_set"):       # (18 Dec 2026) set_studio's own sets are already drawn flat
+                    _src = _PB.vivid(_src, self.spec.get("horror") or str(self.spec.get("look", "")) == "horror")
+                    _src = _PB.sketchify(_src)         # (14 Dec 2026) drawn like the characters, ink lines
                 self._bg_y0 = -400.0
                 if os.getenv("TVTOON_BG_LOCK", "1") != "0":
                     # 30 Nov 2026 (owner: "they walk on the walls, on the side walls, over the doors"): the painting
@@ -1693,6 +1699,8 @@ class Scene:
     def _raining(self):
         if os.environ.get("TVTOON_RAIN", "1") == "0":
             return False
+        if "_rain_on" not in self.__dict__ and "_raining" in self.spec:   # (18 Dec 2026) the logic engine decided
+            self._rain_on = bool(self.spec["_raining"]) and not self._indoor()
         if "_rain_on" not in self.__dict__:
             import json as _j
             w = self.spec.get("weather") or ""
