@@ -458,6 +458,16 @@ def episode_from_story(story, max_scenes=None, max_lines=None, aspect="16:9", ca
         elif loc == "village_road":
             vehicles.append({"id": "toto", "kind": "toto", "x": 4300, "z": 0.4, "facing": -1})
             beats.append({"vehicle": "toto", "drive_to": -900, "sec": 7.0, "with_prev": True, "shot": "establish"})
+        if world.get("throne") and loc == "ghar" and os.environ.get("TVTOON_THRONE_SIT", "1") != "0":
+            king = next((sp for sp in speakers if re.search(
+                r"রাজা|মহারাজ|সম্রাট|নবাব|বাদশাহ|জমিদার|রাজ|king|raja|maharaja|emperor|nawab|zamindar|राजा|महाराज", str(sp).lower())), None)
+            if king and king in ids:                        # (18 Dec 2026) the raja SITS on his throne
+                for c_ in cast_spec:
+                    if c_.get("id") == ids[king]:
+                        c_["x"], c_["z"], c_["throne"] = 1600, 0.0, True
+                beats.append({"who": ids[king], "sit": True, "prop": False, "already": True, "throne": True, "with_prev": True})
+                world["throne_sit"] = True                   # the wall's own throne is left empty (his stands at his size)
+                throne_sit_id = ids[king]
         last = None
         from tvtoon import actions as AC                   # the story moves the characters (actions.py)
         fixed = [b["who"] for b in beats if b.get("sit") or b.get("ride")]
@@ -512,8 +522,12 @@ def episode_from_story(story, max_scenes=None, max_lines=None, aspect="16:9", ca
             world["_blocking"] = str(sc["blocking"])[:300]
         if nat_:                                            # (14 Dec 2026) the sky / weather / moving things the
             world["_nature"] = " ".join(str(v) for v in nat_.values() if v)[:400]   # writer named -> skyfx
+        if world.get("throne_sit") and "throne_sit_id" in locals():
+            world["throne_sit"] = True
         scenes.append({"location": loc, "fps": 24, "aspect": aspect, "subtitles": True, "world": world,
                        "cast": cast_spec, "vehicles": vehicles, "beats": beats, "story_place": place})
+        if world.get("throne_sit") and "throne_sit_id" in locals():
+            scenes[-1]["throne_sit"] = throne_sit_id
         if pp_:                                             # the bible's drone shot, set piece and shot style
             if pp_.get("establish") and pp_.get("exterior"):
                 scenes[-1]["establish_ext"] = pp_["exterior"]

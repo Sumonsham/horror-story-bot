@@ -142,6 +142,50 @@ def draw_chair(ctx, x, gy, H, seat_h, lw):
         _rect(ctx, px - 0.012 * H, sy + 0.015 * H, 0.024 * H, seat_h - 0.015 * H, WOOD, lw)
 
 
+def draw_throne(ctx, x, gy, H, seat_h, lw):
+    """(18 Dec 2026) the raja's own throne at his size: a gilded high back with an arch, red velvet, lion-head arm rests,
+    a cushion, a footstool - he sits ON it"""
+    gold, red, dk = (0.79, 0.63, 0.20), (0.56, 0.12, 0.14), (0.45, 0.33, 0.08)
+    w = 0.52 * H
+    sy = gy - seat_h
+    top = sy - 0.62 * H
+    ctx.new_path()                                              # the tall back with its arch
+    ctx.move_to(x - w * 0.5, sy)
+    ctx.line_to(x - w * 0.5, top + 0.16 * H)
+    ctx.curve_to(x - w * 0.5, top - 0.06 * H, x + w * 0.5, top - 0.06 * H, x + w * 0.5, top + 0.16 * H)
+    ctx.line_to(x + w * 0.5, sy)
+    ctx.close_path()
+    ctx.set_source_rgb(*gold)
+    ctx.fill_preserve()
+    ctx.set_line_width(lw * 1.2)
+    ctx.set_source_rgb(*LINE)
+    ctx.stroke()
+    ctx.new_path()                                              # the velvet panel
+    ctx.move_to(x - w * 0.38, sy)
+    ctx.line_to(x - w * 0.38, top + 0.2 * H)
+    ctx.curve_to(x - w * 0.38, top + 0.04 * H, x + w * 0.38, top + 0.04 * H, x + w * 0.38, top + 0.2 * H)
+    ctx.line_to(x + w * 0.38, sy)
+    ctx.close_path()
+    ctx.set_source_rgb(*red)
+    ctx.fill_preserve()
+    ctx.set_line_width(lw)
+    ctx.set_source_rgb(*LINE)
+    ctx.stroke()
+    for sx in (-1, 1):                                          # arm rests with a lion's head
+        _rect(ctx, x + sx * w * 0.5 - 0.03 * H, sy - 0.20 * H, 0.06 * H, 0.22 * H, gold, lw)
+        ctx.new_path()
+        ctx.arc(x + sx * w * 0.5, sy - 0.22 * H, 0.045 * H, 0, 2 * math.pi)
+        ctx.set_source_rgb(*gold)
+        ctx.fill_preserve()
+        ctx.set_line_width(lw)
+        ctx.set_source_rgb(*LINE)
+        ctx.stroke()
+    _rect(ctx, x - w * 0.5, sy - 0.015 * H, w, 0.07 * H, gold, lw)        # seat
+    _rect(ctx, x - w * 0.44, sy - 0.04 * H, w * 0.88, 0.04 * H, (0.66, 0.16, 0.23), lw * 0.8)   # cushion
+    _rect(ctx, x - w * 0.5, sy + 0.05 * H, 0.05 * H, seat_h - 0.05 * H, dk, lw)
+    _rect(ctx, x + w * 0.5 - 0.05 * H, sy + 0.05 * H, 0.05 * H, seat_h - 0.05 * H, dk, lw)
+
+
 def draw_table(ctx, tb, gy, lw, night=0.0):
     H, x = tb["H"], tb["x"]
     w = 0.55 * H
@@ -212,6 +256,12 @@ def cup_owner(scene, cid, t):
 def draw_back(ctx, scene, cid, t, gy, lw):
     """the chair (before the sitter)"""
     pf = scene.perf[cid]
+    if on() and scene.spec.get("throne_sit") == cid and pf.sits:
+        s0 = pf.sits[0]
+        if t < s0[0] - 1.2 or t > s0[1] + 0.3:
+            return False
+        draw_throne(ctx, pf.x_at(max(t, s0[0])), gy, _H(scene, cid), s0[2] * scene.cscale(cid), lw)
+        return True
     if not (on() and scene.spec.get("chairs") and pf.sits):
         return False
     s0 = pf.sits[0]

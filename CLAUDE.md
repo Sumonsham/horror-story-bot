@@ -912,3 +912,8 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   (0-5) and their own variant: the room's window / door swap sides and the world slides (`scene._wcam`, TVTOON_ANGLES=0
   off), every 4th scene in one house gets the drone shot of the house from outside again (PREPROD_REESTABLISH=0 off); the
   Gemini prompt says a scene whose words go out (yard, path, field, river, grove, road, ghat) is that outside place.
+- The raja sits + each story's own room things (owner, 18 Dec 2026 "Sob bodol kore duto bot e push korun"): when the
+  bible gives a throne room, the speaker named raja / maharaja / nawab / zamindar / king is placed at its middle and SITS
+  on his own gilded throne drawn at his size (`furniture.draw_throne`; the wall's throne stays empty - `throne_sit`,
+  TVTOON_THRONE_SIT=0 off). A room (GharRoom) gets two of six things (tin trunk, clay kalshi, god's picture, calendar,
+  stool, hanging cloth) chosen by the story's variant + the scene's angle (`_room_things`, TVTOON_ROOM_THINGS=0 off).

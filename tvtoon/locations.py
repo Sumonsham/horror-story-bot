@@ -914,6 +914,7 @@ class GharRoom(WD.World):
         spec = dict(spec or {})
         spec.setdefault("hours", [[0, 21.5]])
         super().__init__(spec)
+        self.angle = int(spec.get("angle") or 0)
         self.door_t = float(spec.get("door_open_at", 1e9))
         self.lamp_off = float(spec.get("lamp_off_at", 1e9))
         self.fan = bool(spec.get("fan", True))
@@ -988,8 +989,69 @@ class GharRoom(WD.World):
                 ctx.new_path()
                 ctx.rectangle(lx, 726, 20, 134)
                 _fill(ctx, "#4a2e1a", keep=False)
+            if os.environ.get("TVTOON_ROOM_THINGS", "1") != "0":
+                self._room_things(ctx)
             return True
         return False
+
+    def _room_things(self, ctx):
+        """(18 Dec 2026) each story's room has its own few things (a tin trunk, a clay kalshi, a god's picture, a
+        calendar, a stool, a hanging cloth) in two free spots - chosen by the story's variant and the scene's angle"""
+        def _rect(c, x, y, w, h, col, lw):
+            c.new_path()
+            c.rectangle(x, y, w, h)
+            _fill(c, col)
+            _stroke(c, lw)
+        v = int(getattr(self, "variant", 0) or 0) + 7 * int(getattr(self, "angle", 0) or 0)
+        win_x = self.win[0]
+        spots = (1100, 1980) if win_x < 1500 else (950, 1960)
+        def trunk(x):
+            _rect(ctx, x, 770, 240, 110, "#4a5a64", 3)
+            _rect(ctx, x - 6, 760, 252, 26, "#38464e", 3)
+            _rect(ctx, x + 108, 800, 24, 30, "#c9a034", 2)
+        def kalshi(x):
+            ctx.new_path()
+            G.ellipse(ctx, x + 60, 800, 62, 74)
+            _fill(ctx, "#a2583a")
+            _stroke(ctx, 3)
+            _rect(ctx, x + 32, 718, 56, 26, "#8e4a30", 3)
+        def picture(x):
+            _rect(ctx, x, 330, 150, 200, "#6a4a22", 4)
+            _rect(ctx, x + 14, 344, 122, 172, "#d8b86a", 2)
+            ctx.new_path()
+            G.ellipse(ctx, x + 75, 420, 30, 34)
+            _fill(ctx, "#2a4a8a")
+            _stroke(ctx, 2)
+        def calendar(x):
+            _rect(ctx, x, 300, 120, 170, "#f0e8d0", 3)
+            _rect(ctx, x, 300, 120, 36, "#9a3a2a", 3)
+            for r in range(4):
+                for c in range(5):
+                    _rect(ctx, x + 10 + c * 20, 350 + r * 24, 14, 14, "#4a4038", 1)
+        def stool(x):
+            _rect(ctx, x, 740, 150, 26, "#7a5030", 3)
+            for lx in (x + 14, x + 114):
+                _rect(ctx, lx, 766, 22, 110, "#5a3a22", 2)
+        def cloth(x):
+            G.line(ctx, [(x - 40, 300), (x + 210, 300)], 5, G.rgb("#3a2a1a"), smooth_it=False)
+            ctx.new_path()
+            ctx.move_to(x, 300)
+            ctx.line_to(x + 170, 300)
+            ctx.line_to(x + 150, 560)
+            ctx.line_to(x + 20, 560)
+            ctx.close_path()
+            _fill(ctx, "#b8c0c8")
+            _stroke(ctx, 3)
+        items = [trunk, kalshi, picture, calendar, stool, cloth]
+        a = v % 6
+        b = (v // 6 + a + 1 + (v % 3)) % 6
+        if b == a:
+            b = (a + 2) % 6
+        for fn, x in ((items[a], spots[0]), (items[b], spots[1])):
+            try:
+                fn(x)
+            except Exception:
+                pass
 
     def draw_mid(self, ctx, W, H, cam, t, top, bot, sun_h):
         # (the sky, moon, clouds and stars from the base world show through the window)

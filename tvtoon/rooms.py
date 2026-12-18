@@ -84,6 +84,7 @@ class Room(GharRoom):
         if spec.get("royal") and not spec.get("wall"):            # a room of a rajbari: rich old walls
             self.wall = self.rng.choice(["#8a6a4a", "#7a5a48", "#9a7a56", "#6e5a6a"])
         # (owner, 16 Dec 2026: "hajbarir sova hole seta rajbarir vitore scene hobe") a royal court: the throne on its dais
+        self.throne_sit = bool(spec.get("throne_sit"))
         self.throne = bool(spec.get("throne")) or (self.kind == "hall" and bool(re.search(
             r"sabha|darbar|durbar|court|throne|raja|king|সভা|দরবার|সিংহাসন|রাজা|মহারাজ|सभा|दरबार|राजा", str(spec.get("text", "")).lower())))
         self.lamp_x = {"bedroom": 1700, "kitchen": 1600, "office": 1320, "studio": 1450, "shed": 2600, "hold": 1600}.get(self.kind, 1700)
@@ -242,30 +243,31 @@ class Room(GharRoom):
             w_ = 700 - k * 120
             _rect(ctx, 1600 - w_ / 2, 840 - (k + 1) * 34, w_, 34, ["#6e1a1e", "#7e2024", "#8e2428"][k], 3)
             _rect(ctx, 1600 - w_ / 2, 840 - (k + 1) * 34, w_, 7, gold, 1)
-        ctx.new_path()                                            # the throne's tall back
-        ctx.move_to(1470, 738)
-        ctx.line_to(1470, 470)
-        ctx.curve_to(1470, 360, 1730, 360, 1730, 470)
-        ctx.line_to(1730, 738)
-        ctx.close_path()
-        _fill(ctx, gold)
-        _stroke(ctx, 4)
-        ctx.new_path()
-        ctx.move_to(1500, 700)
-        ctx.line_to(1500, 480)
-        ctx.curve_to(1500, 400, 1700, 400, 1700, 480)
-        ctx.line_to(1700, 700)
-        ctx.close_path()
-        _fill(ctx, red)
-        _stroke(ctx, 2)
-        _rect(ctx, 1440, 690, 320, 50, gold, 3)                   # seat + cushion
-        _rect(ctx, 1460, 672, 280, 26, "#a8283a", 2)
-        for ax in (1430, 1740):                                   # arm-rests with lion heads
-            _rect(ctx, ax, 600, 34, 140, gold, 3)
-            ctx.new_path()
-            G.ellipse(ctx, ax + 17, 596, 26, 22)
+        if not self.throne_sit:                                   # (18 Dec 2026) the raja's own throne is drawn at his size
+            ctx.new_path()                                            # the throne's tall back
+            ctx.move_to(1470, 738)
+            ctx.line_to(1470, 470)
+            ctx.curve_to(1470, 360, 1730, 360, 1730, 470)
+            ctx.line_to(1730, 738)
+            ctx.close_path()
             _fill(ctx, gold)
+            _stroke(ctx, 4)
+            ctx.new_path()
+            ctx.move_to(1500, 700)
+            ctx.line_to(1500, 480)
+            ctx.curve_to(1500, 400, 1700, 400, 1700, 480)
+            ctx.line_to(1700, 700)
+            ctx.close_path()
+            _fill(ctx, red)
             _stroke(ctx, 2)
+            _rect(ctx, 1440, 690, 320, 50, gold, 3)                   # seat + cushion
+            _rect(ctx, 1460, 672, 280, 26, "#a8283a", 2)
+            for ax in (1430, 1740):                                   # arm-rests with lion heads
+                _rect(ctx, ax, 600, 34, 140, gold, 3)
+                ctx.new_path()
+                G.ellipse(ctx, ax + 17, 596, 26, 22)
+                _fill(ctx, gold)
+                _stroke(ctx, 2)
         G.line(ctx, [(1600, 360), (1600, 150)], 6, G.rgb("#7a5a1a"), smooth_it=False)   # the chhatra
         ctx.new_path()
         ctx.move_to(1440, 190)

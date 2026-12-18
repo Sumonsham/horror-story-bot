@@ -1205,3 +1205,21 @@ def test_room_lightning_only_through_window_and_angles():
     assert (f - d).mean() < 40                                  # the wall is not lit evenly
     assert (np.abs(f - d)).max() > 60                           # the window blazes
     assert np.abs(mk(1, 0).render_frame(1.0).astype(int) - mk(0, 0).render_frame(1.0).astype(int)).mean() > 1
+
+
+def test_raja_sits_on_his_throne_and_rooms_have_own_things():
+    import os, re
+    os.environ["MOCK"] = "1"
+    from tvtoon.scene import Scene
+    import numpy as np
+    sp = {"location": "ghar", "world": {"kind": "hall", "throne": True, "throne_sit": True, "text": "raja|hall"},
+          "fps": 24, "size": [320, 180], "throne_sit": "abhishek", "cast": [{"id": "abhishek", "x": 1600, "z": 0.0}],
+          "beats": [{"pause": 1}, {"who": "abhishek", "sit": True, "prop": False, "already": True, "with_prev": True},
+                    {"pause": 3}], "look": "horror", "part_text": "", "subtitles": False}
+    s = Scene(sp)
+    assert s.perf["abhishek"].sits and s.render_frame(2.0).shape[0] == 180
+    def room(v):
+        return Scene({"location": "ghar", "world": {"kind": "bedroom", "variant": v, "text": "x|bedroom"}, "fps": 24,
+                      "size": [320, 180], "cast": [], "beats": [{"pause": 3}], "look": "horror", "part_text": "",
+                      "subtitles": False}).render_frame(1.0).astype(int)
+    assert np.abs(room(3) - room(10)).mean() > 0.5
