@@ -1419,6 +1419,13 @@ class Scene:
                     continue
                 ox = self.perf[c].x_at(t)
                 half = 0.30 * self.height(c)                   # (half a person's width, arms and turban included)
+                if os.getenv("TVTOON_EDGE_ARMS", "1") != "0" and any(
+                        g_[0] <= t < g_[1] and g_[2] not in ("rest", "hand_chest", "namaste", "clap", "think",
+                                                              "cover_mouth", "arms_crossed", "scared")
+                        for g_ in getattr(self.perf[c], "gestures", [])):
+                    # (19 Dec 2026, the 1 PM cartoon: a hand held out reached into the shot from a person just
+                    # outside the right edge - an arm with no body) an arm out to the side reaches ~0.5 of the height
+                    half = 0.52 * self.height(c)
                 up_ = self.perch_lift(c, t)
                 if up_ > 0:
                     ox = getattr(self.perf[c], "perch_x", ox)
