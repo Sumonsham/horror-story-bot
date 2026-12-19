@@ -414,7 +414,9 @@ def load_history():
 # cron-job.org starts each video about 1 hour before it should be online (India time):
 # (start hour, start minute, the hour the video should be out)
 MORNING, NOON, EVENING = 10, 14, 20     # 2 PM and 8 PM ~22-minute stories; the morning run makes their teasers
-TRIGGERS = [(6, 0, MORNING), (10, 0, NOON), (15, 30, EVENING)]   # earliest start for each (cron-job.org: 3-4 h before)
+# (owner, 19 Dec 2026: "je time er jonno 6 ghonta agey theke action run hoi") the video runs start 6 hours before their
+# video goes online: cron-job.org 08:00 (the 2 PM video) and 14:00 (the 8 PM video), the write run 02:00 India time
+TRIGGERS = [(4, 0, MORNING), (8, 0, NOON), (14, 0, EVENING)]
 SLOTS = (MORNING, NOON, EVENING)
 
 # ---- the weekly programme: every day and time has its own kind of story (like a TV channel)
