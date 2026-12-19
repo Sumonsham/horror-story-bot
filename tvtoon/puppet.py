@@ -122,7 +122,7 @@ def _lift(col, k):
 def _hair_tex(sil, col, P, long_=False):
     """strands + a sheen over a hair silhouette (head-bone coordinates), clipped to it"""
     hw, hh, lw = P["head_w"] / 2, P["head_h"], P["lw"]
-    dark, light = G.shade(col, 0.62), _lift(col, 0.22)
+    dark, light = G.shade(col, 0.55), _lift(col, 0.42 if sum(col) < 0.6 else 0.25)   # (19 Dec 2026) black hair shines too
 
     def paint(ctx, C):
         t = C.turn * hw * 0.1
@@ -131,7 +131,7 @@ def _hair_tex(sil, col, P, long_=False):
         ctx.clip()
         ctx.set_line_cap(cairo.LINE_CAP_ROUND)
         cx, cy = t - hw * 0.1, -hh * 0.62
-        n = 22
+        n = 40
         for i in range(n):                              # strands fanning from the crown to the hairline
             a = math.pi * (1.02 + 0.96 * i / (n - 1))
             r0, r1 = 0.18 + 0.1 * (i % 3) / 2, 1.25
@@ -142,8 +142,8 @@ def _hair_tex(sil, col, P, long_=False):
             ctx.move_to(*p0)
             ctx.curve_to(pm[0], pm[1], pm[0], pm[1], *p1)
             c_ = dark if i % 2 == 0 else light
-            ctx.set_source_rgba(*c_, 0.55 if i % 2 == 0 else 0.35)
-            ctx.set_line_width(lw * (0.55 if i % 2 == 0 else 0.4))
+            ctx.set_source_rgba(*c_, 0.6 if i % 2 == 0 else 0.42)
+            ctx.set_line_width(lw * (0.5 if i % 2 == 0 else 0.32))
             ctx.stroke()
         if long_:                                       # long hair falls in strands below the ears
             for i in range(16):
@@ -156,7 +156,7 @@ def _hair_tex(sil, col, P, long_=False):
                 ctx.stroke()
         g = cairo.LinearGradient(0, -hh * 1.25, 0, -hh * 0.75)   # a soft sheen band across the top
         g.add_color_stop_rgba(0.0, 1, 1, 1, 0.0)
-        g.add_color_stop_rgba(0.45, *light, 0.30)
+        g.add_color_stop_rgba(0.45, *light, 0.55)
         g.add_color_stop_rgba(0.6, 1, 1, 1, 0.0)
         ctx.new_path()
         G.ellipse(ctx, t + hw * 0.15, -hh * 1.0, hw * 0.75, hh * 0.13, -0.18)
@@ -606,7 +606,7 @@ def draw_nose(ctx, P, spec, nx, ny, turn):
     sz = hh * spec["face"].get("nose_size", 1.0)
     skin = G.rgb(spec["colours"]["skin"])
     d = 1 if turn >= 0 else -1
-    if _ref(spec) and os.getenv("TVTOON_REF_NOSE", "line") == "line":
+    if _ref(spec) and os.getenv("TVTOON_REF_NOSE", "shade") == "line":
         # (the reference: a LINE nose - one thin line down the side of the bridge to the tip, the round tip and the
         # two nostril curls)
         sz *= 1.15
@@ -1470,9 +1470,9 @@ def hair_parts(spec, P):
                 tex_ = _hair_tex(p_.sil, col, P, long_=long_)
 
                 def both(ctx, C, old_=old_, tex_=tex_):
-                    tex_(ctx, C)
-                    if old_:
+                    if old_:                              # (19 Dec 2026) the strands + sheen ON TOP, not hidden
                         old_(ctx, C)
+                    tex_(ctx, C)
                 p_.paint = both
     headwear(spec, P, back, front)
     return back, front
@@ -2918,7 +2918,9 @@ class Puppet:
                 ctx.set_matrix(W[p.bone].multiply(m0))
                 p.sil(ctx, C)
                 ctx.set_source_rgb(*LINE)
-                ctx.set_line_width(lw * (3.3 if REF_INK else 2.0))   # (18 Dec 2026) the reference's bold outline
+                # (owner, 19 Dec 2026: "aro detailing e nikhut vabe") a finer, professional outer line (the 3.3 bold
+                # line read as a child's marker drawing); TVTOON_OUTLINE = its weight
+                ctx.set_line_width(lw * float(os.getenv("TVTOON_OUTLINE", "2.1" if REF_INK else "2.0")))
                 ctx.set_line_join(cairo.LINE_JOIN_ROUND)
                 ctx.stroke()
                 ctx.restore()
