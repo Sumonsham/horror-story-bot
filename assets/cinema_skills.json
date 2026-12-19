@@ -66,9 +66,9 @@
    "source_title": "Rule of thirds",
    "url": "https://en.wikipedia.org/wiki/Rule_of_thirds",
    "day": "2026-12-10",
-   "used": 6,
+   "used": 7,
    "score": 0.0,
-   "last_used": "2026-12-15@20"
+   "last_used": "2026-12-19@14"
   },
   {
    "id": "3990e88fef",
@@ -94,9 +94,9 @@
    "source_title": "Silhouette",
    "url": "https://en.wikipedia.org/wiki/Silhouette",
    "day": "2026-12-12",
-   "used": 4,
+   "used": 5,
    "score": 0.0,
-   "last_used": "2026-12-15@14"
+   "last_used": "2026-12-19@14"
   },
   {
    "id": "71c63768cd",
@@ -122,9 +122,9 @@
    "source_title": "Foley (filmmaking)",
    "url": "https://en.wikipedia.org/wiki/Foley_(sound_design)",
    "day": "2026-12-14",
-   "used": 2,
+   "used": 3,
    "score": 0.0,
-   "last_used": "2026-12-18@14"
+   "last_used": "2026-12-19@14"
   },
   {
    "id": "d74d923496",
@@ -164,9 +164,9 @@
    "source_title": "Dutch angle",
    "url": "https://en.wikipedia.org/wiki/Dutch_angle",
    "day": "2026-12-16",
-   "used": 3,
+   "used": 4,
    "score": 0.0,
-   "last_used": "2026-12-18@14"
+   "last_used": "2026-12-19@14"
   },
   {
    "id": "9fa2d1d312",
@@ -299,6 +299,10 @@
     "wikipedia"
    ],
    "new": 3
+  },
+  "2026-12-19": {
+   "sources": [],
+   "new": 0
   }
  },
  "uses": {
@@ -417,6 +421,12 @@
    "d5870b45c4",
    "e03ac57798",
    "d74d923496"
+  ],
+  "2026-12-19@14": [
+   "7c70fe79ab",
+   "a2824ba43c",
+   "f006fc1b24",
+   "4ffb461061"
   ]
  },
  "studied": [
