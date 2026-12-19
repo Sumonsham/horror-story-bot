@@ -12827,13 +12827,13 @@ def cartoon_prep_run():
             log("  missing-story fallback write note:", str(e_w)[:160])
 
     # Step 2: Build ONLY missing realistic cinematic 2D shots (skipping any slot already posted today!)
-    if vector_horror():
+    vec_ = vector_horror()
+    if vec_:                                         # (19 Dec 2026) no pictures to make - but the 1st AD's story check
         log("  vector cartoon: its empty sets are painted in the video run - no realistic pictures made now")
-        return
-    hist_now = load_history()
+    hist_now = load_history()                        # below still runs (it used to be skipped with the pictures)
     saved, notes, skipped = [], [], 0
     use_cine = cartoon25d_on()
-    for h in (NOON, EVENING):
+    for h in (() if vec_ else (NOON, EVENING)):
         key = f"{day.isoformat()}@{h}"
         if extras.slot_done(hist_now, key) or (day == now.date() and h == NOON and now.hour >= 11):
             skipped += 1
