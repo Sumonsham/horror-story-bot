@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Ground: Road shoulder, dirt mound and asphalt verge -->
+  <path d="M 0 350 Q 140 330 260 345 T 400 330 L 400 400 L 0 400 Z" fill="#5e4636" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  
+  <path d="M 0 365 Q 150 350 280 365 L 400 355 L 400 400 L 0 400 Z" fill="#7c5640" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  
+  <path d="M 30 385 Q 160 370 290 382 L 400 375 L 400 400 L 30 400 Z" fill="#b0906c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Background Road Edge -->
+  <path d="M 0 300 Q 180 280 400 305 L 400 340 Q 200 320 0 335 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Guardrail Support Post 1 (Distant Left) -->
+  <g id="post-1">
+    <path d="M 50 170 L 68 165 L 68 315 L 50 320 Z" fill="#7c5640" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 68 165 L 78 162 L 78 310 L 68 315 Z" fill="#5e4636" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Post Spacer Block -->
+    <rect x="46" y="185" width="26" height="35" rx="3" fill="#9da8a6" stroke="#1b1410" stroke-width="4"/>
+  </g>
+
+  <!-- Guardrail Support Post 2 (Mid-Left) -->
+  <g id="post-2">
+    <path d="M 145 185 L 168 180 L 168 335 L 145 342 Z" fill="#7c5640" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 168 180 L 180 177 L 180 330 L 168 335 Z" fill="#5e4636" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Post Spacer Block -->
+    <rect x="140" y="200" width="32" height="40" rx="3" fill="#9da8a6" stroke="#1b1410" stroke-width="5"/>
+  </g>
+
+  <!-- Guardrail Support Post 3 (Mid-Right) -->
+  <g id="post-3">
+    <path d="M 255 205 L 282 198 L 282 355 L 255 365 Z" fill="#7c5640" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 282 198 L 295 195 L 295 348 L 282 355 Z" fill="#5e4636" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Post Spacer Block -->
+    <rect x="250" y="222" width="36" height="46" rx="3" fill="#9da8a6" stroke="#1b1410" stroke-width="5"/>
+  </g>
+
+  <!-- Guardrail Support Post 4 (Foreground Right) -->
+  <g id="post-4">
+    <path d="M 360 230 L 392 222 L 392 375 L 360 385 Z" fill="#7c5640" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Post Spacer Block -->
+    <rect x="354" y="248" width="40" height="52" rx="3" fill="#9da8a6" stroke="#1b1410" stroke-width="5"/>
+  </g>
+
+  <!-- Corrugated Steel Beam (Continuous curved W-beam) -->
+  <!-- Top Flange / Slope -->
+  <path d="M -10 145 Q 160 170 410 215 L 410 240 Q 160 195 -10 170 Z" 
+        fill="#cfd9db" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Upper Inward Valley (Shaded) -->
+  <path d="M -10 170 Q 160 195 410 240 L 410 262 Q 160 217 -10 192 Z" 
+        fill="#8d9da0" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Center Peak Ribbon (Highlight tone) -->
+  <path d="M -10 192 Q 160 217 410 262 L 410 282 Q 160 237 -10 212 Z" 
+        fill="#e6eff0" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Lower Inward Valley (Shaded) -->
+  <path d="M -10 212 Q 160 237 410 282 L 410 305 Q 160 260 -10 235 Z" 
+        fill="#8d9da0" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Bottom Lip -->
+  <path d="M -10 235 Q 160 260 410 305 L 410 318 Q 160 273 -10 248 Z" 
+        fill="#adbdbf" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Metal Splice Overlap Seams -->
+  <path d="M 125 165 L 122 250" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 235 185 L 230 275" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 345 208 L 340 302" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Steel Fastener Bolts (Corrugation mount points) -->
+  <ellipse cx="58" cy="202" rx="4" ry="6" fill="#5e4636" stroke="#1b1410" stroke-width="4"/>
+  <ellipse cx="123" cy="208" rx="4" ry="5" fill="#5e4636" stroke="#1b1410" stroke-width="4"/>
+  <ellipse cx="155" cy="220" rx="5" ry="7" fill="#5e4636" stroke="#1b1410" stroke-width="4"/>
+  <ellipse cx="233" cy="230" rx="5" ry="6" fill="#5e4636" stroke="#1b1410" stroke-width="4"/>
+  <ellipse cx="266" cy="245" rx="5" ry="7" fill="#5e4636" stroke="#1b1410" stroke-width="5"/>
+  <ellipse cx="374" cy="274" rx="6" ry="8" fill="#5e4636" stroke="#1b1410" stroke-width="5"/>
+
+  <!-- Highway Reflectors (Trapezoid / Butterfly Markers) -->
+  <!-- Reflector 1 -->
+  <polygon points="52,186 64,188 62,204 50,202" fill="#ffcf78" stroke="#1b1410" stroke-width="4"/>
+  <circle cx="57" cy="195" r="2" fill="#b0906c"/>
+
+  <!-- Reflector 2 -->
+  <polygon points="148,203 163,205 160,223 145,221" fill="#ffcf78" stroke="#1b1410" stroke-width="4"/>
+  <circle cx="154" cy="213" r="2.5" fill="#b0906c"/>
+
+  <!-- Reflector 3 -->
+  <polygon points="258,226 276,229 272,250 254,247" fill="#ffcf78" stroke="#1b1410" stroke-width="5"/>
+  <circle cx="265" cy="238" r="3" fill="#b0906c"/>
+
+  <!-- Reflector 4 -->
+  <polygon points="364,252 384,255 380,278 360,275" fill="#ffcf78" stroke="#1b1410" stroke-width="5"/>
+  <circle cx="372" cy="265" r="3.5" fill="#b0906c"/>
+
+  <!-- Bengali TV Cartoon Grass Clumps Along Road Verge -->
+  <!-- Grass Clump 1 (Left near Post 1) -->
+  <path d="M 35 340 C 30 310 20 295 10 290 C 22 300 28 318 32 335 Z" fill="#3a5f28" stroke="#1b1410" stroke-width="4"/>
+  <path d="M 40 342 C 45 305 40 285 30 275 C 45 285 50 310 46 340 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="4"/>
+  <path d="M 45 342 C 55 315 65 300 75 295 C 68 310 60 325 52 342 Z" fill="#3a5f28" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Grass Clump 2 (Between Post 1 & 2) -->
+  <path d="M 95 350 C 90 325 80 310 70 305 C 82 315 88 330 92 348 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="4"/>
+  <path d="M 102 352 C 108 320 115 305 125 300 C 118 315 112 332 108 350 Z" fill="#3a5f28" stroke="#1b1410" stroke-width="4"/>
+  <path d="M 98 352 C 102 330 100 315 95 308 C 105 318 106 335 103 352 Z" fill="#ffcf78" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Grass Clump 3 (Around Post 2 Base) -->
+  <path d="M 135 355 C 130 330 120 315 110 310 C 122 320 128 335 132 352 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="4"/>
+  <path d="M 142 358 C 150 325 152 305 142 292 C 155 305 160 330 152 355 Z" fill="#3a5f28" stroke="#1b1410" stroke-width="5"/>
+  <path d="M 152 355 C 165 330 178 318 190 315 C 180 330 170 342 160 355 Z" fill="#3a5f28" stroke="#1b1410" stroke-width="4"/>
+  <path d="M 165 355 C 172 335 180 325 192 322 C 182 335 178 345 172 355 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Grass Clump 4 (Around Post 3 Base) -->
+  <path d="M 235 372 C 230 345 220 330 205 320 C 220 332 228 350 232 368 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="5"/>
+  <path d="M 245 375 C 255 338 258 312 245 298 C 262 312 268 342 258 372 Z" fill="#3a5f28" stroke="#1b1410" stroke-width="5"/>
+  <path d="M 258 372 C 272 342 288 328 305 325 C 292 342 280 358 268 372 Z" fill="#3a5f28" stroke="#1b1410" stroke-width="5"/>
+
+  <!-- Grass Clump 5 (Foreground Right, Post 4 Base touching bottom y=400) -->
+  <path d="M 330 400 C 330 365 315 345 295 335 C 315 350 325 372 328 400 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="5"/>
+  <path d="M 345 400 C 358 355 362 325 348 308 C 368 325 375 360 362 400 Z" fill="#3a5f28" stroke="#1b1410" stroke-width="5"/>
+  <path d="M 362 400 C 380 360 400 345 418 342 C 402 362 388 382 378 400 Z" fill="#3a5f28" stroke="#1b1410" stroke-width="5"/>
+  <path d="M 378 400 C 390 375 400 365 412 362 C 400 378 395 390 388 400 Z" fill="#ffcf78" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Dirt Verge Stones / Pebbles -->
+  <path d="M 80 388 Q 90 382 100 388 Q 95 395 85 394 Z" fill="#b0906c" stroke="#1b1410" stroke-width="4"/>
+  <path d="M 195 385 Q 210 378 220 385 Q 215 394 200 393 Z" fill="#7c5640" stroke="#1b1410" stroke-width="4"/>
+  <path d="M 280 390 Q 290 385 298 390 Q 294 397 284 396 Z" fill="#b0906c" stroke="#1b1410" stroke-width="4"/>
+</svg>

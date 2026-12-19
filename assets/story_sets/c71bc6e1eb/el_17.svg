@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Bengali Colonial Bungalow Portico Entrance -->
+  
+  <!-- Back Wall (Ochre Facade) -->
+  <rect x="65" y="70" width="270" height="270" fill="#b0906c" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  
+  <!-- Facade Shadow / Dawn Cool Cel-tone -->
+  <polygon points="65,70 120,70 100,340 65,340" fill="#7c5640" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Wall Corner Bricks (Quoins) Left -->
+  <rect x="65" y="90" width="22" height="16" fill="#7c5640" stroke="#1b1410" stroke-width="4"/>
+  <rect x="65" y="125" width="28" height="16" fill="#7c5640" stroke="#1b1410" stroke-width="4"/>
+  <rect x="65" y="160" width="22" height="16" fill="#7c5640" stroke="#1b1410" stroke-width="4"/>
+  <rect x="65" y="195" width="28" height="16" fill="#7c5640" stroke="#1b1410" stroke-width="4"/>
+  <rect x="65" y="230" width="22" height="16" fill="#7c5640" stroke="#1b1410" stroke-width="4"/>
+  
+  <!-- Wall Corner Bricks Right -->
+  <rect x="313" y="90" width="22" height="16" fill="#7c5640" stroke="#1b1410" stroke-width="4"/>
+  <rect x="307" y="125" width="28" height="16" fill="#7c5640" stroke="#1b1410" stroke-width="4"/>
+  <rect x="313" y="160" width="22" height="16" fill="#7c5640" stroke="#1b1410" stroke-width="4"/>
+  <rect x="307" y="195" width="28" height="16" fill="#7c5640" stroke="#1b1410" stroke-width="4"/>
+  <rect x="313" y="230" width="22" height="16" fill="#7c5640" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Pediment / Parapet at Top -->
+  <polygon points="50,75 200,16 350,75" fill="#b0906c" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Pediment Inner Trim -->
+  <polygon points="75,70 200,28 325,70" fill="#7c5640" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Decorative Plaque / Relief in Pediment -->
+  <circle cx="200" cy="52" r="14" fill="#fff1a8" stroke="#1b1410" stroke-width="4"/>
+  <path d="M193,52 C193,45 207,45 207,52 C207,58 193,58 193,52 Z" fill="#b0906c" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Upper Roof Finials -->
+  <path d="M195,16 L200,6 L205,16 Z" fill="#7c5640" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M50,75 L45,62 L55,62 Z" fill="#7c5640" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M350,75 L345,62 L355,62 Z" fill="#7c5640" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Main Cornice Beam -->
+  <rect x="42" y="75" width="316" height="18" fill="#5e4636" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="52" y="93" width="296" height="12" fill="#7c5640" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Portico Grand Arch -->
+  <path d="M112,195 L112,145 C112,95 288,95 288,145 L288,195 Z" fill="#7c5640" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M125,195 L125,148 C125,108 275,108 275,148 L275,195 Z" fill="#b0906c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Arch Keystone -->
+  <polygon points="190,105 210,105 215,128 185,128" fill="#fff1a8" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Door Frame Outer Opening -->
+  <path d="M142,340 L142,185 C142,150 258,150 258,185 L258,340 Z" fill="#5e4636" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Open Doorway Glow (Dawn Interior Light) -->
+  <path d="M152,340 L152,190 C152,160 248,160 248,190 L248,340 Z" fill="#fff1a8" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Inner Fanlight Arched Frame -->
+  <path d="M152,192 C152,166 248,166 248,192 Z" fill="#5e4636" stroke="#1b1410" stroke-width="4"/>
+  <line x1="200" y1="166" x2="200" y2="192" stroke="#1b1410" stroke-width="4"/>
+  <line x1="172" y1="174" x2="188" y2="192" stroke="#1b1410" stroke-width="4"/>
+  <line x1="228" y1="174" x2="212" y2="192" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Open Door - Left Shutter (Cast inward-open) -->
+  <polygon points="152,192 178,206 178,340 152,340" fill="#7c5640" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Left Shutter Panels -->
+  <polygon points="157,212 173,220 173,264 157,258" fill="#5e4636" stroke="#1b1410" stroke-width="4"/>
+  <polygon points="157,274 173,280 173,330 157,326" fill="#5e4636" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Open Door - Right Shutter (Cast inward-open) -->
+  <polygon points="248,192 222,206 222,340 248,340" fill="#3e5a42" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Right Shutter Panels (Traditional Dark Green Louvred/Solid Door) -->
+  <polygon points="243,212 227,220 227,264 243,258" fill="#28442c" stroke="#1b1410" stroke-width="4"/>
+  <polygon points="243,274 227,280 227,330 243,326" fill="#28442c" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Door Threshold/Sill -->
+  <rect x="146" y="336" width="108" height="6" fill="#7c5640" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Hanging Colonial Lantern -->
+  <line x1="200" y1="112" x2="200" y2="134" stroke="#1b1410" stroke-width="4"/>
+  <polygon points="192,134 208,134 212,148 188,148" fill="#5e4636" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="190,148 210,148 206,164 194,164" fill="#fff1a8" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="194,164 206,164 200,170" fill="#5e4636" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Pillars / Columns Left -->
+  <!-- Left Pillar Capital -->
+  <rect x="76" y="105" width="36" height="8" fill="#fff1a8" stroke="#1b1410" stroke-width="4"/>
+  <rect x="80" y="113" width="28" height="8" fill="#b0906c" stroke="#1b1410" stroke-width="4"/>
+  <!-- Left Pillar Shaft -->
+  <rect x="84" y="121" width="20" height="195" fill="#b0906c" stroke="#1b1410" stroke-width="5"/>
+  <rect x="84" y="121" width="7" height="195" fill="#7c5640" stroke="#1b1410" stroke-width="4"/>
+  <!-- Left Pillar Base -->
+  <rect x="79" y="316" width="30" height="10" fill="#b0906c" stroke="#1b1410" stroke-width="4"/>
+  <rect x="74" y="326" width="40" height="14" fill="#7c5640" stroke="#1b1410" stroke-width="5"/>
+
+  <!-- Pillars / Columns Right -->
+  <!-- Right Pillar Capital -->
+  <rect x="288" y="105" width="36" height="8" fill="#fff1a8" stroke="#1b1410" stroke-width="4"/>
+  <rect x="292" y="113" width="28" height="8" fill="#b0906c" stroke="#1b1410" stroke-width="4"/>
+  <!-- Right Pillar Shaft -->
+  <rect x="296" y="121" width="20" height="195" fill="#b0906c" stroke="#1b1410" stroke-width="5"/>
+  <rect x="296" y="121" width="7" height="195" fill="#7c5640" stroke="#1b1410" stroke-width="4"/>
+  <!-- Right Pillar Base -->
+  <rect x="291" y="316" width="30" height="10" fill="#b0906c" stroke="#1b1410" stroke-width="4"/>
+  <rect x="286" y="326" width="40" height="14" fill="#7c5640" stroke="#1b1410" stroke-width="5"/>
+
+  <!-- Bungalow Veranda Base & Steps (Touches Bottom y=400) -->
+  <!-- Veranda Plinth -->
+  <rect x="45" y="340" width="310" height="18" fill="#7c5640" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="45" y="340" width="310" height="5" fill="#b0906c" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Step 1 (Top) -->
+  <polygon points="55,358 345,358 350,372 50,372" fill="#5e4636" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <line x1="53" y1="363" x2="347" y2="363" stroke="#b0906c" stroke-width="4"/>
+
+  <!-- Step 2 (Middle) -->
+  <polygon points="35,372 365,372 370,386 30,386" fill="#7c5640" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <line x1="33" y1="376" x2="367" y2="376" stroke="#b0906c" stroke-width="4"/>
+
+  <!-- Step 3 (Ground Step touching y=400) -->
+  <polygon points="15,386 385,386 390,400 10,400" fill="#5e4636" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Bengali Cartoon Foliage & Plant Pots on Veranda Flanks -->
+  
+  <!-- Left Terracotta Pot -->
+  <ellipse cx="44" cy="340" rx="14" ry="4" fill="#7c5640" stroke="#1b1410" stroke-width="4"/>
+  <polygon points="32,340 56,340 52,366 36,366" fill="#b0906c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="34" y="362" width="20" height="5" fill="#7c5640" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Left Tropical Plant Leaves -->
+  <path d="M42,338 C30,320 12,324 8,332 C18,338 32,342 42,338 Z" fill="#28442c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M43,337 C34,310 18,300 14,306 C24,318 36,328 43,337 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M44,336 C44,300 34,286 28,290 C30,305 38,322 44,336 Z" fill="#28442c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M45,336 C48,295 56,282 62,286 C60,302 52,320 45,336 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M46,338 C58,312 72,308 76,316 C66,324 54,332 46,338 Z" fill="#28442c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Right Terracotta Pot -->
+  <ellipse cx="356" cy="340" rx="14" ry="4" fill="#7c5640" stroke="#1b1410" stroke-width="4"/>
+  <polygon points="344,340 368,340 364,366 348,366" fill="#b0906c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="346" y="362" width="20" height="5" fill="#7c5640" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Right Tropical Plant Leaves -->
+  <path d="M358,338 C370,320 388,324 392,332 C382,338 368,342 358,338 Z" fill="#28442c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M357,337 C366,310 382,300 386,306 C376,318 364,328 357,337 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M356,336 C356,300 366,286 372,290 C370,305 362,322 356,336 Z" fill="#28442c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M355,336 C352,295 344,282 338,286 C340,302 348,320 355,336 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M354,338 C342,312 328,308 324,316 C334,324 346,332 354,338 Z" fill="#28442c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Climbing Twilight Ivy on Portico Lintel -->
+  <path d="M96,75 C90,62 105,58 112,68 C118,58 132,60 128,75 Z" fill="#28442c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M102,68 C108,55 120,56 116,68 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M275,75 C270,60 286,56 294,66 C302,58 314,62 310,75 Z" fill="#28442c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M285,68 C292,56 304,58 298,70 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+</svg>

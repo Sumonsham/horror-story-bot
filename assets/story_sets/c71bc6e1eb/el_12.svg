@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Bottom Foundation & Fallen Stone Chunk -->
+  <g id="cracked-stone-steps">
+    <!-- Top Step - Base / Riser -->
+    <polygon points="50,265 350,265 355,295 45,295" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Top Step - Tread -->
+    <polygon points="50,265 350,265 365,240 60,240" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Top Step Highlights and Chips -->
+    <polygon points="62,242 160,242 150,248 68,248" fill="#eedb9c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="210,242 340,242 330,247 220,247" fill="#eedb9c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Middle Step - Left Slab Riser -->
+    <polygon points="25,335 190,330 188,355 20,355" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Middle Step - Left Slab Tread -->
+    <polygon points="25,335 190,330 205,295 38,295" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="42,298 120,298 110,304 50,304" fill="#eedb9c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Middle Step - Right Slab Riser -->
+    <polygon points="210,330 375,335 380,355 212,355" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Middle Step - Right Slab Tread -->
+    <polygon points="210,330 375,335 362,295 225,295" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="240,298 345,298 355,303 250,303" fill="#eedb9c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Step Crack Fill (Deep Dark Soil where weeds emerge) -->
+    <polygon points="188,290 226,290 214,358 184,358" fill="#162b1c" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Bottom Step - Main Massive Slab -->
+    <polygon points="10,390 390,390 400,400 0,400" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Bottom Step - Tread Surface -->
+    <polygon points="10,390 390,390 380,355 20,355" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="25,358 140,358 130,364 35,364" fill="#eedb9c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="270,358 370,358 375,364 280,364" fill="#eedb9c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Detached Cracked Stone Chunk on Bottom Right -->
+    <polygon points="325,385 365,370 385,395 345,400" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="328,386 362,374 355,380 335,388" fill="#eedb9c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Crack Lines on Steps -->
+    <path d="M 120,295 L 135,315 L 125,335" fill="none" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M 290,295 L 280,320 L 305,335" fill="none" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M 95,355 L 110,375 L 100,390" fill="none" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+
+  <!-- Background Layer of Nettle Leaves (Deep Shadow Tone) -->
+  <g id="nettles-back">
+    <!-- Back Left Serrated Leaf -->
+    <path d="M 175,220 L 150,205 L 158,198 L 130,190 L 142,180 L 105,170 L 125,160 L 95,145 L 135,145 L 128,132 L 155,140 L 150,125 L 175,142 L 175,160 Z" fill="#162b1c" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Back Right Serrated Leaf -->
+    <path d="M 225,220 L 250,205 L 242,198 L 270,190 L 258,180 L 295,170 L 275,160 L 305,145 L 265,145 L 272,132 L 245,140 L 250,125 L 225,142 L 225,160 Z" fill="#162b1c" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Back Top Serrated Leaf -->
+    <path d="M 190,130 L 175,100 L 188,98 L 170,75 L 188,75 L 180,55 L 200,35 L 220,55 L 212,75 L 230,75 L 212,98 L 225,100 L 210,130 Z" fill="#162b1c" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Main Stems Sprouting from Crevice -->
+  <g id="nettle-stems">
+    <!-- Lower stem roots spreading into stones -->
+    <path d="M 170,360 Q 190,320 185,270 L 195,270 Q 200,320 215,360 Z" fill="#162b1c" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Left Stalk -->
+    <path d="M 190,280 Q 165,220 135,175 L 144,170 Q 175,215 198,275 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Right Stalk -->
+    <path d="M 205,280 Q 235,220 265,175 L 256,170 Q 225,215 198,275 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Center Main Stalk -->
+    <path d="M 195,275 L 193,80 L 207,80 L 205,275 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Mid & Foreground Wild Nettle Leaves with Cel Shading and Spikes -->
+  <g id="nettles-foliage">
+    <!-- Lower Left Leaf - Shadow Side -->
+    <path d="M 180,265 L 140,270 L 150,260 L 120,260 L 135,248 L 95,242 L 120,232 L 80,220 L 115,215 L 90,200 L 130,205 L 115,190 L 155,200 L 150,185 L 180,215 Z" fill="#162b1c" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Lower Left Leaf - Main Green Body -->
+    <path d="M 180,265 L 145,268 L 152,260 L 128,258 L 138,248 L 108,242 L 125,234 L 80,220 L 115,215 L 102,206 L 130,207 L 125,198 L 155,204 L 158,198 L 180,215 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Lower Left Leaf - Pale Rim Highlight -->
+    <polygon points="80,220 115,215 105,210 88,216" fill="#eedb9c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Lower Right Leaf - Shadow Side -->
+    <path d="M 220,265 L 260,270 L 250,260 L 280,260 L 265,248 L 305,242 L 280,232 L 320,220 L 285,215 L 310,200 L 270,205 L 285,190 L 245,200 L 250,185 L 220,215 Z" fill="#162b1c" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Lower Right Leaf - Main Body -->
+    <path d="M 220,265 L 255,268 L 248,260 L 272,258 L 262,248 L 292,242 L 275,234 L 320,220 L 285,215 L 298,206 L 270,207 L 275,198 L 245,204 L 242,198 L 220,215 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Lower Right Leaf - Pale Rim Highlight -->
+    <polygon points="320,220 285,215 295,210 312,216" fill="#eedb9c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Middle Tier Left Pointed Leaf -->
+    <path d="M 195,190 L 155,180 L 165,170 L 130,162 L 148,150 L 110,138 L 132,128 L 85,108 L 130,112 L 120,98 L 155,108 L 152,92 L 178,112 L 182,100 L 195,130 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Cel-shade vein on Middle Left Leaf -->
+    <path d="M 195,190 L 165,160 L 132,128 L 85,108 L 130,112 L 155,130 L 178,150 L 195,165 Z" fill="#162b1c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="85,108 120,98 112,104" fill="#eedb9c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Middle Tier Right Pointed Leaf -->
+    <path d="M 205,190 L 245,180 L 235,170 L 270,162 L 252,150 L 290,138 L 268,128 L 315,108 L 270,112 L 280,98 L 245,108 L 248,92 L 222,112 L 218,100 L 205,130 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Cel-shade vein on Middle Right Leaf -->
+    <path d="M 205,190 L 235,160 L 268,128 L 315,108 L 270,112 L 245,130 L 222,150 L 205,165 Z" fill="#162b1c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="315,108 280,98 288,104" fill="#eedb9c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Upper Crown Pair of Sharp Leaves -->
+    <!-- Top-Left Serrated Leaf -->
+    <path d="M 198,125 L 170,110 L 178,102 L 150,90 L 162,80 L 130,65 L 152,58 L 125,40 L 160,46 L 158,35 L 180,48 L 185,38 L 196,65 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="125,40 152,58 140,50" fill="#eedb9c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 198,125 L 178,95 L 152,58 L 125,40 L 160,46 L 175,70 L 196,95 Z" fill="#162b1c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Top-Right Serrated Leaf -->
+    <path d="M 202,125 L 230,110 L 222,102 L 250,90 L 238,80 L 270,65 L 248,58 L 275,40 L 240,46 L 242,35 L 220,48 L 215,38 L 204,65 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="275,40 248,58 260,50" fill="#eedb9c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 202,125 L 222,95 L 248,58 L 275,40 L 240,46 L 225,70 L 204,95 Z" fill="#162b1c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Terminal Top Shoot (Sharp Central Spear) -->
+    <path d="M 194,75 L 185,55 L 192,52 L 188,38 L 200,20 L 212,38 L 208,52 L 215,55 L 206,75 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="200,20 188,38 200,35" fill="#eedb9c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="200,20 200,75 206,75 212,38" fill="#162b1c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Sharp Nettle Stinging Spines & Flower/Seed Tufts in Axils -->
+  <g id="nettle-details">
+    <!-- Nettle Seed Clusters (Small hanging beaded shapes in axils) -->
+    <path d="M 188,140 C 182,145 178,155 185,162 C 188,155 192,150 190,140 Z" fill="#eedb9c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 212,140 C 218,145 222,155 215,162 C 212,155 208,150 210,140 Z" fill="#eedb9c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 180,200 C 172,206 170,218 178,224 C 180,215 185,210 182,200 Z" fill="#eedb9c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 220,200 C 228,206 230,218 222,224 C 220,215 215,210 218,200 Z" fill="#eedb9c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Sharp Spiky Thorns along Main Stems -->
+    <polygon points="192,110 180,105 192,107" fill="#eedb9c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="208,110 220,105 208,107" fill="#eedb9c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="192,165 178,162 192,160" fill="#eedb9c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="208,165 222,162 208,160" fill="#eedb9c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="194,235 180,238 193,230" fill="#eedb9c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="206,235 220,238 207,230" fill="#eedb9c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Small Weed Sprouts Piercing Bottom Step Cracks -->
+  <g id="bottom-crack-sprouts">
+    <!-- Left Small Jagged Sprout -->
+    <path d="M 70,355 L 60,335 L 72,338 L 68,320 L 85,332 L 82,315 L 98,335 L 90,342 L 85,355 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="82,315 98,335 88,332" fill="#eedb9c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="70,355 60,335 72,338 78,355" fill="#162b1c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Right Small Jagated Sprout -->
+    <path d="M 320,355 L 310,338 L 322,340 L 325,322 L 338,335 L 348,318 L 346,338 L 358,340 L 335,355 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="348,318 346,338 338,332" fill="#eedb9c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="320,355 310,338 322,340 325,355" fill="#162b1c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Low Base Creeping Weed Blade Touching y=400 -->
+    <path d="M 175,400 L 165,375 L 180,382 L 185,365 L 195,385 L 210,370 L 205,390 L 220,380 L 210,400 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="185,365 195,385 190,375" fill="#eedb9c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+</svg>

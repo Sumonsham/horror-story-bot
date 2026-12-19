@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Bengali Cartoon Style: Wind-blown dry teak leaves in a village corner crevice at night -->
+
+  <!-- Wall and Corner Base Crevice Structure -->
+  <g id="corner-crevice">
+    <!-- Back corner wall edge / night shadow -->
+    <path d="M 0,90 L 135,165 L 135,400 L 0,400 Z" fill="#162b1c" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    
+    <!-- Rough mud plinth stone left -->
+    <path d="M -10,310 C 25,295 70,290 95,325 C 105,340 100,375 75,395 C 40,405 5,400 -10,400 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Shadow facet on stone -->
+    <path d="M 15,360 C 45,340 75,345 95,325 C 100,350 90,385 60,398 C 35,400 20,385 15,360 Z" fill="#162b1c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Right ground plinth / foundation slab -->
+    <path d="M 135,270 L 410,295 L 410,400 L 135,400 Z" fill="#162b1c" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    
+    <!-- Corner floor stone block -->
+    <path d="M 115,340 C 150,320 220,330 245,355 C 255,375 235,400 195,400 C 145,402 110,385 115,340 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 130,370 C 165,355 210,360 235,355 C 240,375 220,395 185,398 C 150,398 135,385 130,370 Z" fill="#162b1c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Deep Settled Leaves in Corner Shadow (Base Layer) -->
+  <g id="settled-deep-leaves">
+    <!-- Big Teak Leaf pressed deep in the crevice joint -->
+    <path d="M 110,240 C 70,225 35,250 40,285 C 45,325 90,345 135,335 C 170,330 175,290 155,260 C 140,240 125,245 110,240 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Cel shade on leaf -->
+    <path d="M 60,295 C 75,325 110,340 135,335 C 160,330 165,305 155,285 C 130,305 85,310 60,295 Z" fill="#162b1c" stroke="#1b1410" stroke-width="4"/>
+    <!-- Veins -->
+    <path d="M 65,260 Q 110,285 150,310" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 95,275 Q 85,298 90,315" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 125,292 Q 130,310 145,320" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Large weathered teak leaf wedged on right wall -->
+    <path d="M 210,280 C 255,260 310,270 335,300 C 350,320 345,350 310,365 C 265,380 215,360 200,330 C 190,300 195,285 210,280 Z" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 225,320 C 260,325 295,310 335,300 C 342,325 330,350 300,365 C 265,370 235,350 225,320 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+    <!-- Veins -->
+    <path d="M 210,285 C 250,315 285,335 325,350" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 245,305 Q 235,335 250,350" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 280,325 Q 285,345 305,350" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Piled Curled Teak Leaves in Crevice Center (Foreground Heap) -->
+  <g id="main-crevice-pile">
+    <!-- Crumpled curled leaf pointing downward-left, resting on base ground -->
+    <path d="M 70,350 C 40,345 15,365 20,385 C 25,400 65,402 105,398 C 135,395 150,375 140,360 C 120,345 90,355 70,350 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Curled inner rim showing pale underside -->
+    <path d="M 30,380 C 45,365 80,360 115,370 C 135,375 130,390 100,396 C 65,400 35,395 30,380 Z" fill="#eedb9c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 45,365 Q 85,375 125,385" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Large crinkled teak leaf angled across the corner crevice -->
+    <path d="M 85,260 C 105,215 160,215 190,235 C 220,255 230,295 210,335 C 195,360 150,375 120,360 C 95,345 75,300 85,260 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Cel shading along leaf rib -->
+    <path d="M 120,360 C 150,375 195,360 210,335 C 215,310 205,280 185,260 C 175,295 150,335 120,360 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+    <!-- Inward curled top lobe (dry crinkled tip) -->
+    <path d="M 140,222 C 165,220 185,235 175,255 C 155,265 135,245 140,222 Z" fill="#eedb9c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Main and side veins -->
+    <path d="M 105,245 Q 155,295 170,360" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 125,270 Q 110,295 105,325" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 140,295 Q 165,300 190,305" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 155,325 Q 145,345 140,362" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Prominent curled dead teak leaf wedged tightly, facing right -->
+    <path d="M 155,310 C 175,280 230,270 265,295 C 295,315 295,355 265,375 C 230,395 180,390 160,365 C 145,345 148,325 155,310 Z" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Turned over curled margin showing crispy light edge -->
+    <path d="M 230,282 C 260,285 285,305 280,325 C 255,335 230,315 230,282 Z" fill="#eedb9c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Lower curled lip -->
+    <path d="M 180,370 C 210,360 250,375 265,375 C 240,395 195,395 180,370 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Veins -->
+    <path d="M 165,320 C 205,330 240,345 280,355" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 195,330 Q 195,355 205,375" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 230,338 Q 245,320 260,315" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Bottom foreground leaf touching y=400 exactly -->
+    <path d="M 130,380 C 160,355 220,360 250,380 C 270,395 265,400 240,400 L 150,400 C 130,400 120,390 130,380 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 170,370 C 205,370 235,385 248,398 L 180,400 C 165,390 165,378 170,370 Z" fill="#eedb9c" stroke="#1b1410" stroke-width="4"/>
+    <path d="M 155,388 Q 200,385 235,395" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Wind-Blown Swirling Leaves (Caught Mid-Air above Crevice) -->
+  <g id="wind-blown-leaves">
+    <!-- Wind Swoosh Lines (Bengali Cartoon Action Lines) -->
+    <path d="M 360,110 C 310,95 240,115 205,150 C 175,180 180,215 210,215 C 235,215 245,190 230,175 C 210,155 155,160 115,200" fill="none" stroke="#eedb9c" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 380,165 C 330,150 285,165 265,190" fill="none" stroke="#eedb9c" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 160,120 C 120,135 80,175 75,220" fill="none" stroke="#eedb9c" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Tumble Leaf 1: High wind-blown crinkled dry teak leaf -->
+    <path d="M 230,70 C 275,55 315,75 325,105 C 330,135 300,160 260,155 C 225,150 205,120 215,95 C 220,80 225,75 230,70 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Folded dark side -->
+    <path d="M 260,155 C 300,160 330,135 325,105 C 300,125 265,135 235,125 C 245,145 255,152 260,155 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Curled dry yellowed tip -->
+    <path d="M 230,70 C 255,65 275,80 260,95 C 240,95 230,85 230,70 Z" fill="#eedb9c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Veins -->
+    <path d="M 235,80 Q 270,115 295,145" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 255,98 Q 240,115 235,125" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 270,115 Q 285,115 305,110" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Tumble Leaf 2: Twisting mid-air leaf swooping into corner -->
+    <path d="M 115,145 C 135,115 175,115 195,135 C 210,155 205,185 185,200 C 160,215 130,205 115,185 C 105,170 108,155 115,145 Z" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Large curled flap catching light -->
+    <path d="M 125,140 C 155,130 185,145 180,170 C 150,180 130,165 125,140 Z" fill="#eedb9c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 135,190 C 155,175 180,185 185,200 C 165,212 145,205 135,190 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Main stem/vein -->
+    <path d="M 120,150 Q 160,170 175,195" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Small dry leaf fragment spinning low right -->
+    <path d="M 315,225 C 340,210 365,225 365,245 C 355,265 325,270 310,255 C 300,245 305,232 315,225 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 330,220 C 350,220 360,235 350,250 C 335,245 330,230 330,220 Z" fill="#eedb9c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 318,235 Q 338,245 350,255" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Tiny crispy teak leaf flake wedged near wall corner -->
+    <path d="M 65,215 C 80,200 95,210 95,225 C 90,240 70,245 60,235 C 55,225 58,220 65,215 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 70,212 C 85,212 90,222 85,232 C 75,230 70,220 70,212 Z" fill="#eedb9c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+</svg>

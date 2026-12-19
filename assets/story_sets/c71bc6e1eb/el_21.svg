@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Outer Mud Ground Base -->
+  <path d="M 20 400 L 10 320 C 10 250 50 180 110 130 C 140 105 180 90 200 90 C 220 90 260 105 290 130 C 350 180 390 250 390 320 L 380 400 Z" fill="#5e4636" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+  <!-- Grass Borders - Left -->
+  <g>
+    <path d="M -10 250 C 20 250 35 220 30 190 C 45 210 60 215 65 185 C 75 220 95 230 105 210 C 95 240 115 255 125 245 C 105 270 80 280 60 270 C 40 310 20 330 -10 340 Z" fill="#28442c" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <path d="M -5 230 C 15 230 30 205 25 185 C 35 200 50 205 55 180 C 65 210 80 215 90 200 C 80 225 95 240 105 230 C 85 255 65 260 50 250 C 30 285 15 300 -5 310 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  </g>
+
+  <!-- Grass Borders - Right -->
+  <g>
+    <path d="M 410 230 C 380 230 365 200 370 170 C 355 190 340 195 335 165 C 325 200 305 210 295 190 C 305 220 285 235 275 225 C 295 250 320 260 340 250 C 360 290 380 310 410 320 Z" fill="#28442c" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <path d="M 405 215 C 385 215 370 190 375 170 C 360 185 350 185 345 165 C 335 195 320 200 310 185 C 320 210 305 225 295 215 C 315 235 335 245 350 235 C 370 270 385 285 405 295 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  </g>
+
+  <!-- Raised Mud Ridges / Churned Earth (Light Brown Highlights) -->
+  <path d="M 120 130 C 140 140 130 170 150 200 C 130 210 110 250 120 290 C 100 320 80 360 70 400 L 40 400 C 50 350 70 310 90 270 C 85 230 110 180 100 150 Z" fill="#7c5640" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  <path d="M 280 130 C 260 140 270 170 250 200 C 270 210 290 250 280 290 C 300 320 320 360 330 400 L 360 400 C 350 350 330 310 310 270 C 315 230 290 180 300 150 Z" fill="#7c5640" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+  <!-- Center Mound / Spine Between Ruts -->
+  <path d="M 190 105 C 180 135 175 170 185 210 C 170 250 180 290 175 340 C 170 365 170 385 165 400 L 235 400 C 230 385 230 365 225 340 C 220 290 230 250 215 210 C 225 170 220 135 210 105 Z" fill="#7c5640" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  <!-- Center Ridge Cel Shade -->
+  <path d="M 195 110 C 188 140 185 170 193 210 C 180 250 190 290 185 340 C 180 365 180 385 175 400 L 205 400 C 205 385 208 365 205 340 C 200 290 208 250 200 210 C 208 170 205 135 200 110 Z" fill="#5e4636" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+  <!-- Clods of Churned Mud along Central Mound -->
+  <ellipse cx="170" cy="270" rx="14" ry="9" fill="#b0906c" stroke="#1b1410" stroke-width="5" />
+  <circle cx="230" cy="290" r="11" fill="#5e4636" stroke="#1b1410" stroke-width="5" />
+  <ellipse cx="225" cy="230" rx="12" ry="7" fill="#b0906c" stroke="#1b1410" stroke-width="5" />
+  <circle cx="175" cy="190" r="8" fill="#5e4636" stroke="#1b1410" stroke-width="5" />
+  <ellipse cx="185" cy="360" rx="16" ry="10" fill="#b0906c" stroke="#1b1410" stroke-width="5" />
+  <ellipse cx="220" cy="375" rx="14" ry="9" fill="#5e4636" stroke="#1b1410" stroke-width="5" />
+
+  <!-- LEFT RUT TIRE TREADS (Deep Grooves) -->
+  <g>
+    <!-- Distant small treads -->
+    <polygon points="145,115 170,122 165,130 142,123" fill="#5e4636" stroke="#1b1410" stroke-width="4" />
+    <polygon points="138,132 165,140 160,149 135,141" fill="#5e4636" stroke="#1b1410" stroke-width="4" />
+    <polygon points="130,152 160,161 154,171 126,162" fill="#5e4636" stroke="#1b1410" stroke-width="5" />
+    
+    <!-- Mid-distance treads -->
+    <polygon points="120,175 155,186 148,198 115,187" fill="#5e4636" stroke="#1b1410" stroke-width="5" />
+    <polygon points="110,202 150,215 142,228 104,215" fill="#5e4636" stroke="#1b1410" stroke-width="5" />
+    <polygon points="98,233 145,248 136,263 91,248" fill="#5e4636" stroke="#1b1410" stroke-width="5" />
+    
+    <!-- Foreground large treads -->
+    <polygon points="86,270 140,287 130,304 78,287" fill="#5e4636" stroke="#1b1410" stroke-width="5" />
+    <polygon points="72,312 135,331 124,350 63,331" fill="#5e4636" stroke="#1b1410" stroke-width="5" />
+    <polygon points="56,360 128,382 116,404 46,382" fill="#5e4636" stroke="#1b1410" stroke-width="5" />
+  </g>
+
+  <!-- RIGHT RUT TIRE TREADS (Deep Grooves) -->
+  <g>
+    <!-- Distant small treads -->
+    <polygon points="255,115 230,122 235,130 258,123" fill="#5e4636" stroke="#1b1410" stroke-width="4" />
+    <polygon points="262,132 235,140 240,149 265,141" fill="#5e4636" stroke="#1b1410" stroke-width="4" />
+    <polygon points="270,152 240,161 246,171 274,162" fill="#5e4636" stroke="#1b1410" stroke-width="5" />
+    
+    <!-- Mid-distance treads -->
+    <polygon points="280,175 245,186 252,198 285,187" fill="#5e4636" stroke="#1b1410" stroke-width="5" />
+    <polygon points="290,202 250,215 258,228 296,215" fill="#5e4636" stroke="#1b1410" stroke-width="5" />
+    <polygon points="302,233 255,248 264,263 309,248" fill="#5e4636" stroke="#1b1410" stroke-width="5" />
+    
+    <!-- Foreground large treads -->
+    <polygon points="314,270 260,287 270,304 322,287" fill="#5e4636" stroke="#1b1410" stroke-width="5" />
+    <polygon points="328,312 265,331 276,350 337,331" fill="#5e4636" stroke="#1b1410" stroke-width="5" />
+    <polygon points="344,360 272,382 284,404 354,382" fill="#5e4636" stroke="#1b1410" stroke-width="5" />
+  </g>
+
+  <!-- WATER PUDDLES IN LEFT TRACK (Dawn Reflecting Glow) -->
+  <!-- Top distant pool -->
+  <path d="M 143 126 C 158 126 166 142 153 148 C 140 152 133 136 143 126 Z" fill="#b0906c" stroke="#1b1410" stroke-width="4" />
+  <path d="M 145 129 C 154 129 160 139 152 144 C 143 147 138 136 145 129 Z" fill="#fff1a8" stroke="#1b1410" stroke-width="4" />
+
+  <!-- Mid left pool -->
+  <path d="M 116 195 C 138 190 153 210 144 225 C 132 238 105 230 102 215 C 100 203 107 197 116 195 Z" fill="#b0906c" stroke="#1b1410" stroke-width="5" />
+  <path d="M 119 199 C 134 195 146 211 138 221 C 128 231 110 225 107 215 C 105 206 111 201 119 199 Z" fill="#fff1a8" stroke="#1b1410" stroke-width="5" />
+
+  <!-- Large foreground left pool -->
+  <path d="M 76 295 C 110 285 142 305 136 335 C 130 360 92 375 70 355 C 52 338 56 303 76 295 Z" fill="#b0906c" stroke="#1b1410" stroke-width="5" />
+  <path d="M 82 302 C 108 294 132 310 127 332 C 122 352 94 364 78 349 C 64 335 67 309 82 302 Z" fill="#fff1a8" stroke="#1b1410" stroke-width="5" />
+
+  <!-- WATER PUDDLES IN RIGHT TRACK (Dawn Reflecting Glow) -->
+  <!-- Top distant right pool -->
+  <path d="M 257 126 C 242 126 234 142 247 148 C 260 152 267 136 257 126 Z" fill="#b0906c" stroke="#1b1410" stroke-width="4" />
+  <path d="M 255 129 C 246 129 240 139 248 144 C 257 147 262 136 255 129 Z" fill="#fff1a8" stroke="#1b1410" stroke-width="4" />
+
+  <!-- Mid right pool -->
+  <path d="M 284 195 C 262 190 247 210 256 225 C 268 238 295 230 298 215 C 300 203 293 197 284 195 Z" fill="#b0906c" stroke="#1b1410" stroke-width="5" />
+  <path d="M 281 199 C 266 195 254 211 262 221 C 272 231 290 225 293 215 C 295 206 289 201 281 199 Z" fill="#fff1a8" stroke="#1b1410" stroke-width="5" />
+
+  <!-- Large foreground right pool -->
+  <path d="M 324 295 C 290 285 258 305 264 335 C 270 360 308 375 330 355 C 348 338 344 303 324 295 Z" fill="#b0906c" stroke="#1b1410" stroke-width="5" />
+  <path d="M 318 302 C 292 294 268 310 273 332 C 278 352 306 364 322 349 C 336 335 333 309 318 302 Z" fill="#fff1a8" stroke="#1b1410" stroke-width="5" />
+
+  <!-- Mud Splatters and Droplets -->
+  <circle cx="155" cy="325" r="7" fill="#5e4636" stroke="#1b1410" stroke-width="4" />
+  <circle cx="245" cy="325" r="7" fill="#7c5640" stroke="#1b1410" stroke-width="4" />
+  <ellipse cx="140" cy="365" rx="9" ry="5" fill="#7c5640" stroke="#1b1410" stroke-width="4" />
+  <ellipse cx="260" cy="365" rx="9" ry="5" fill="#5e4636" stroke="#1b1410" stroke-width="4" />
+  <circle cx="95" cy="275" r="5" fill="#b0906c" stroke="#1b1410" stroke-width="4" />
+  <circle cx="305" cy="275" r="5" fill="#b0906c" stroke="#1b1410" stroke-width="4" />
+
+  <!-- Rural Grass Tufts Sprouting from Churned Banks -->
+  <!-- Left lower tuft -->
+  <path d="M 45 350 C 40 320 25 305 10 300 C 30 315 35 335 30 360 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+  <path d="M 50 355 C 55 330 50 310 40 295 C 55 315 55 335 45 365 Z" fill="#28442c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+  
+  <!-- Right lower tuft -->
+  <path d="M 355 350 C 360 320 375 305 390 300 C 370 315 365 335 370 360 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+  <path d="M 350 355 C 345 330 350 310 360 295 C 345 315 345 335 355 365 Z" fill="#28442c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+  <!-- Center Mud Lip at Base Touching y=400 -->
+  <path d="M 120 400 C 130 380 150 385 160 400 Z" fill="#5e4636" stroke="#1b1410" stroke-width="5" />
+  <path d="M 240 400 C 250 380 270 385 280 400 Z" fill="#7c5640" stroke="#1b1410" stroke-width="5" />
+</svg>

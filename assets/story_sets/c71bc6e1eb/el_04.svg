@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Bengali Cartoon Style Rusted Gatepost at Night -->
+
+  <!-- Ground Mound and Rubble at Base -->
+  <g id="ground-base">
+    <path d="M 30,400 L 30,375 Q 80,360 140,365 Q 210,355 280,375 Q 340,370 380,400 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <path d="M 60,400 L 70,380 Q 130,370 190,380 Q 250,375 320,400 Z" fill="#1b3322" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <!-- Detached Brick / Rubble on Ground -->
+    <polygon points="280,382 305,378 312,392 285,396" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <polygon points="320,385 338,380 342,392 322,395" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+  </g>
+
+  <!-- Masonry Pillar Plinth Base -->
+  <g id="pillar-base">
+    <!-- Bottom Tier -->
+    <rect x="52" y="348" width="136" height="32" rx="4" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <rect x="52" y="348" width="105" height="32" rx="4" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <!-- Middle Tier Step -->
+    <rect x="62" y="324" width="116" height="24" rx="3" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <rect x="62" y="324" width="90" height="24" rx="3" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  </g>
+
+  <!-- Pillar Main Shaft -->
+  <g id="pillar-shaft">
+    <!-- Shadow side (Right) -->
+    <rect x="72" y="115" width="96" height="209" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <!-- Lit side (Left) -->
+    <rect x="72" y="115" width="70" height="209" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+    <!-- Exposed Broken Terracotta Bricks under Plaster -->
+    <!-- Brick Cluster 1 -->
+    <path d="M 68,160 Q 85,155 105,158 Q 112,185 108,205 Q 85,210 68,198 Z" fill="#3a281e" stroke="#1b1410" stroke-width="4" />
+    <rect x="72" y="163" width="28" height="10" rx="2" fill="#64483a" stroke="#1b1410" stroke-width="4" />
+    <rect x="76" y="176" width="26" height="10" rx="2" fill="#64483a" stroke="#1b1410" stroke-width="4" />
+    <rect x="70" y="189" width="30" height="9" rx="2" fill="#64483a" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Brick Cluster 2 (Mid-right) -->
+    <path d="M 125,230 Q 155,225 172,235 L 172,275 Q 145,285 125,270 Z" fill="#3a281e" stroke="#1b1410" stroke-width="4" />
+    <rect x="135" y="235" width="32" height="11" rx="2" fill="#64483a" stroke="#1b1410" stroke-width="4" />
+    <rect x="130" y="249" width="36" height="11" rx="2" fill="#64483a" stroke="#1b1410" stroke-width="4" />
+    <rect x="138" y="263" width="30" height="10" rx="2" fill="#64483a" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Deep Masonry Cracks -->
+    <path d="M 120,130 L 115,145 L 125,160 L 120,175" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 95,280 L 105,295 L 100,315" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round" />
+  </g>
+
+  <!-- Pillar Capital and Spherical Finial -->
+  <g id="pillar-capital">
+    <!-- Neck Trim -->
+    <rect x="66" y="102" width="108" height="14" rx="2" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <rect x="66" y="102" width="82" height="14" rx="2" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <!-- Cornice Layer -->
+    <path d="M 52,102 L 60,78 L 180,78 L 188,102 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <path d="M 52,102 L 60,78 L 152,78 L 146,102 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <!-- Finial Pedestal -->
+    <rect x="85" y="62" width="70" height="16" rx="2" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <rect x="85" y="62" width="50" height="16" rx="2" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <!-- Stone Ball Finial -->
+    <circle cx="120" cy="42" r="26" fill="#5a4232" stroke="#1b1410" stroke-width="5" />
+    <path d="M 98,28 A 26,26 0 0,0 120,68 A 26,26 0 0,1 120,16 A 26,26 0 0,0 98,28 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" />
+    <!-- Moonlight Highlight on Stone Ball -->
+    <path d="M 104,22 A 22,22 0 0,1 126,20 A 4,4 0 0,0 120,28 A 20,20 0 0,0 104,22 Z" fill="#ffea88" stroke="#1b1410" stroke-width="4" />
+  </g>
+
+  <!-- Moss Covering on Pillar -->
+  <g id="moss-overgrowth">
+    <!-- Moss on Finial Sphere -->
+    <path d="M 96,36 Q 92,20 106,18 Q 116,14 126,20 Q 132,26 122,30 Q 112,24 102,32 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <path d="M 102,22 Q 112,18 120,22 Q 115,25 106,25 Z" fill="#ffea88" stroke="#1b1410" stroke-width="3" />
+    <!-- Moss on Cornice Left -->
+    <path d="M 48,94 C 44,78 62,72 74,76 C 82,78 88,86 84,94 C 76,90 68,96 60,94 C 54,98 48,102 48,94 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <path d="M 54,82 Q 64,74 74,80 Q 64,84 56,86 Z" fill="#1b3322" stroke="#1b1410" stroke-width="3" />
+    <!-- Moss Dripping down Shaft -->
+    <path d="M 68,114 Q 72,135 78,142 Q 86,146 88,135 Q 92,125 96,138 Q 100,146 104,136 Q 106,120 102,114 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <path d="M 72,120 Q 76,132 80,135 Q 82,122 84,115 Z" fill="#1b3322" stroke="#1b1410" stroke-width="3" />
+    <!-- Moss Patches at Base -->
+    <path d="M 52,360 C 48,340 68,335 76,342 C 84,335 96,340 94,352 C 98,360 88,368 78,365 C 66,370 56,368 52,360 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <path d="M 58,348 Q 68,340 76,345 Q 68,352 60,354 Z" fill="#ffea88" stroke="#1b1410" stroke-width="3" />
+  </g>
+
+  <!-- Wall Hinge Sockets & Rusted Brackets -->
+  <g id="hinges">
+    <!-- Top Intact Hinge Bracket -->
+    <rect x="162" y="145" width="22" height="16" rx="3" fill="#64483a" stroke="#1b1410" stroke-width="4" />
+    <circle cx="178" cy="153" r="6" fill="#1b1410" stroke="#1b1410" stroke-width="2" />
+    <!-- Broken Bottom Hinge Bracket -->
+    <path d="M 164,302 L 180,302 L 183,307 L 176,312 L 182,316 L 164,316 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+  </g>
+
+  <!-- Broken Cast-Iron Gate (Tilted / Hanging Aslant from Top Hinge) -->
+  <g id="hanging-rusted-gate" transform="translate(176, 153) rotate(16)">
+    <!-- Main Gate Outer Frame (Rusted Cast-Iron) -->
+    <!-- Left Stile / Hanging Bar -->
+    <rect x="-4" y="-8" width="12" height="195" rx="3" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    
+    <!-- Top Rail -->
+    <rect x="0" y="2" width="180" height="10" rx="2" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <!-- Mid/Upper Rail -->
+    <rect x="0" y="38" width="180" height="10" rx="2" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <!-- Lower Mid Rail -->
+    <rect x="0" y="130" width="180" height="10" rx="2" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <!-- Broken Bottom Rail (Snapped jaggedly at right) -->
+    <path d="M 0,172 L 130,172 L 138,166 L 144,178 L 152,170 L 148,182 L 0,182 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+    <!-- Right Outer Stile / Slam Bar -->
+    <path d="M 174,0 L 186,0 L 186,155 L 180,165 L 174,150 Z" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+    <!-- Vertical Iron Pickets with Spearheads -->
+    <!-- Picket 1 -->
+    <rect x="22" y="10" width="8" height="162" fill="#64483a" stroke="#1b1410" stroke-width="4" />
+    <path d="M 26,-14 L 33,2 L 19,2 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    
+    <!-- Picket 2 -->
+    <rect x="50" y="10" width="8" height="162" fill="#5a4232" stroke="#1b1410" stroke-width="4" />
+    <path d="M 54,-14 L 61,2 L 47,2 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Picket 3 (Bent and Snapped Mid-way) -->
+    <path d="M 78,10 L 86,10 L 86,75 L 94,105 L 86,108 L 78,78 Z" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <path d="M 96,122 L 102,120 L 88,172 L 80,172 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <!-- Crooked Spearhead 3 -->
+    <path d="M 78,-10 L 90,2 L 75,5 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Picket 4 -->
+    <rect x="108" y="10" width="8" height="162" fill="#5a4232" stroke="#1b1410" stroke-width="4" />
+    <path d="M 112,-14 L 119,2 L 105,2 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Picket 5 (Bent outwards) -->
+    <path d="M 136,10 L 144,10 L 152,90 L 144,168 L 136,168 L 142,90 Z" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <path d="M 140,-14 L 147,2 L 133,2 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Picket 6 -->
+    <rect x="164" y="10" width="8" height="145" fill="#5a4232" stroke="#1b1410" stroke-width="4" />
+    <path d="M 168,-14 L 175,2 L 161,2 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Decorative Wrought-Iron Scrolls (Bengali Zamindar/Colonial Style) -->
+    <!-- Scroll upper bay 1 -->
+    <circle cx="38" cy="24" r="9" fill="none" stroke="#1b1410" stroke-width="4" />
+    <circle cx="38" cy="24" r="5" fill="#64483a" stroke="#1b1410" stroke-width="3" />
+    <!-- Scroll upper bay 2 -->
+    <circle cx="96" cy="24" r="9" fill="none" stroke="#1b1410" stroke-width="4" />
+    <!-- Scroll upper bay 3 -->
+    <circle cx="152" cy="24" r="9" fill="none" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Twisted/Dangling Broken Iron Ring -->
+    <path d="M 94,108 Q 112,112 110,126 Q 104,138 90,132" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round" />
+
+    <!-- Rust Patches on Gate Iron -->
+    <ellipse cx="26" cy="80" rx="4" ry="12" fill="#7a6650" stroke="#1b1410" stroke-width="3" />
+    <ellipse cx="112" cy="150" rx="4" ry="10" fill="#64483a" stroke="#1b1410" stroke-width="3" />
+  </g>
+
+  <!-- Creepers & Leaves Twining Around Pillar & Hanging Gate -->
+  <g id="creeper-vines">
+    <!-- Main Vine Stems -->
+    <path d="M 160,360 Q 150,310 175,270 Q 190,240 185,210 Q 180,180 200,165 Q 220,150 235,175 Q 245,195 230,225" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round" />
+    <path d="M 175,270 Q 210,285 240,280 Q 270,270 285,295" fill="none" stroke="#1b1410" stroke-width="4.5" stroke-linecap="round" />
+
+    <!-- Stylized Individual Leaves (2-tone Bengali cartoon cel style) -->
+    <!-- Leaf 1 -->
+    <path d="M 158,320 C 142,315 140,298 152,295 C 166,292 168,310 158,320 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <path d="M 154,302 Q 160,296 164,304 Z" fill="#ffea88" stroke="#1b1410" stroke-width="2.5" />
+    <!-- Leaf 2 -->
+    <path d="M 178,280 C 170,265 182,252 195,258 C 205,264 195,285 178,280 Z" fill="#1b3322" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <!-- Leaf 3 (On gate rail) -->
+    <path d="M 215,220 C 202,208 212,192 226,196 C 238,200 232,224 215,220 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <path d="M 218,204 Q 226,200 228,210 Z" fill="#ffea88" stroke="#1b1410" stroke-width="2.5" />
+    <!-- Leaf 4 -->
+    <path d="M 195,160 C 190,142 208,138 216,148 C 222,158 210,172 195,160 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <!-- Leaf 5 (Clinging to pickets) -->
+    <path d="M 242,185 C 235,168 252,160 262,170 C 270,180 258,195 242,185 Z" fill="#1b3322" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <path d="M 250,170 Q 256,166 258,175 Z" fill="#ffea88" stroke="#1b1410" stroke-width="2.5" />
+    <!-- Leaf 6 (Mid gate cluster) -->
+    <path d="M 252,278 C 242,260 260,250 272,262 C 280,272 268,290 252,278 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <path d="M 258,264 Q 266,258 268,268 Z" fill="#ffea88" stroke="#1b1410" stroke-width="2.5" />
+    <!-- Leaf 7 (Hanging tip) -->
+    <path d="M 285,295 C 285,312 300,315 304,302 C 308,290 292,285 285,295 Z" fill="#1b3322" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+  </g>
+
+  <!-- Wild Grass Clumps at Gatepost Base (Touching y=400) -->
+  <g id="base-grass">
+    <!-- Grass Bunch Left -->
+    <path d="M 40,400 L 44,374 Q 52,360 40,345 Q 60,358 56,380 L 64,360 Q 75,350 72,382 Q 78,355 90,348 Q 88,375 82,400 Z" fill="#1b3322" stroke="#1b1410" stroke-width="4.5" stroke-linejoin="round" />
+    <path d="M 48,390 L 52,365 Q 58,355 50,348 Q 62,362 60,388 Z" fill="#284c3a" stroke="#1b1410" stroke-width="3" stroke-linejoin="round" />
+    <!-- Grass Bunch Right (Around broken gate bottom) -->
+    <path d="M 230,400 Q 235,370 225,355 Q 245,365 248,385 Q 260,358 275,348 Q 270,375 272,400 Z" fill="#1b3322" stroke="#1b1410" stroke-width="4.5" stroke-linejoin="round" />
+    <path d="M 250,400 Q 255,375 268,360 Q 266,382 262,400 Z" fill="#284c3a" stroke="#1b1410" stroke-width="3" stroke-linejoin="round" />
+    <!-- Center Crevice Sprout -->
+    <path d="M 180,400 Q 186,380 180,368 Q 194,376 195,395 Q 204,372 214,365 Q 206,388 202,400 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <path d="M 183,382 Q 188,372 184,369 Q 190,376 190,390 Z" fill="#ffea88" stroke="#1b1410" stroke-width="2" />
+  </g>
+</svg>

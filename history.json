@@ -6409,13 +6409,13 @@
   "stats": {
    "likes": 1,
    "comments": 2,
-   "views": 60,
+   "views": 62,
    "length_s": 1310,
-   "yt_views": 56,
-   "yt_avg_s": 90,
-   "yt_avg_pct": 6.9,
+   "yt_views": 62,
+   "yt_avg_s": 98,
+   "yt_avg_pct": 7.5,
    "yt_drop_at": 3,
-   "checked": "2026-12-16T10:34+00:00"
+   "checked": "2026-12-19T10:35+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -7205,13 +7205,13 @@
   "stats": {
    "likes": 1,
    "comments": 1,
-   "views": 138,
+   "views": 144,
    "length_s": 1099,
-   "yt_views": 130,
-   "yt_avg_s": 40,
-   "yt_avg_pct": 3.7,
+   "yt_views": 139,
+   "yt_avg_s": 49,
+   "yt_avg_pct": 4.5,
    "yt_drop_at": 3,
-   "checked": "2026-12-16T10:34+00:00"
+   "checked": "2026-12-19T10:35+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -7236,7 +7236,7 @@
    "yt_avg_s": 19,
    "yt_avg_pct": 42.7,
    "yt_drop_at": 17,
-   "checked": "2026-12-16T10:34+00:00"
+   "checked": "2026-12-19T10:35+00:00"
   }
  },
  {
@@ -7374,7 +7374,7 @@
    "likes": 0,
    "comments": 0,
    "views": 0,
-   "checked": "2026-12-16T10:34+00:00"
+   "checked": "2026-12-19T10:35+00:00"
   }
  },
  {
@@ -7514,13 +7514,13 @@
   "stats": {
    "likes": 1,
    "comments": 2,
-   "views": 162,
+   "views": 163,
    "length_s": 1013,
    "yt_views": 162,
    "yt_avg_s": 76,
    "yt_avg_pct": 7.6,
    "yt_drop_at": 3,
-   "checked": "2026-12-16T10:34+00:00"
+   "checked": "2026-12-19T10:35+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -8230,7 +8230,7 @@
    "yt_views": 1,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-16T10:34+00:00"
+   "checked": "2026-12-19T10:35+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -8384,12 +8384,12 @@
   "stats": {
    "likes": 1,
    "comments": 2,
-   "views": 1,
+   "views": 3,
    "length_s": 770,
    "yt_views": 1,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-16T10:34+00:00"
+   "checked": "2026-12-19T10:35+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -9340,7 +9340,7 @@
    "yt_views": 1,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-16T10:34+00:00"
+   "checked": "2026-12-19T10:35+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -10118,12 +10118,12 @@
   "stats": {
    "likes": 0,
    "comments": 2,
-   "views": 4,
+   "views": 5,
    "length_s": 2090,
    "yt_views": 4,
    "yt_avg_s": 23,
    "yt_avg_pct": 1.1,
-   "checked": "2026-12-16T04:35+00:00"
+   "checked": "2026-12-19T10:35+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -10290,7 +10290,7 @@
    "yt_views": 1,
    "yt_avg_s": 8,
    "yt_avg_pct": 0.5,
-   "checked": "2026-12-16T10:34+00:00"
+   "checked": "2026-12-19T10:35+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -10414,7 +10414,7 @@
    "yt_views": 3,
    "yt_avg_s": 584,
    "yt_avg_pct": 40.7,
-   "checked": "2026-12-16T10:34+00:00"
+   "checked": "2026-12-19T10:35+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -11235,12 +11235,12 @@
   "stats": {
    "likes": 1,
    "comments": 2,
-   "views": 1,
+   "views": 3,
    "length_s": 1388,
    "yt_views": 1,
    "yt_avg_s": 1,
    "yt_avg_pct": 0.1,
-   "checked": "2026-12-16T04:35+00:00"
+   "checked": "2026-12-19T10:35+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -11400,12 +11400,11 @@
   "stats": {
    "likes": 0,
    "comments": 2,
-   "views": 0,
+   "views": 3,
    "length_s": 1480,
-   "yt_views": 0,
-   "yt_avg_s": 0,
-   "yt_avg_pct": 0,
-   "checked": "2026-12-16T10:34+00:00"
+   "yt_views": 3,
+   "yt_analytics_wait": true,
+   "checked": "2026-12-19T10:35+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -12263,10 +12262,10 @@
    "comments": 2,
    "views": 5,
    "length_s": 1811,
-   "yt_views": 4,
-   "yt_avg_s": 82,
-   "yt_avg_pct": 4.5,
-   "checked": "2026-12-16T04:35+00:00"
+   "yt_views": 5,
+   "yt_avg_s": 13,
+   "yt_avg_pct": 0.7,
+   "checked": "2026-12-19T10:35+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -12411,10 +12410,10 @@
    "comments": 2,
    "views": 1,
    "length_s": 1042,
-   "yt_views": 0,
-   "yt_avg_s": 0,
-   "yt_avg_pct": 0,
-   "checked": "2026-12-16T10:34+00:00"
+   "yt_views": 1,
+   "yt_avg_s": 15,
+   "yt_avg_pct": 1.5,
+   "checked": "2026-12-19T10:35+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -13098,12 +13097,12 @@
   "stats": {
    "likes": 1,
    "comments": 2,
-   "views": 2,
+   "views": 15,
    "length_s": 1977,
-   "yt_views": 0,
-   "yt_avg_s": 0,
-   "yt_avg_pct": 0,
-   "checked": "2026-12-16T04:35+00:00"
+   "yt_views": 7,
+   "yt_avg_s": 43,
+   "yt_avg_pct": 2.2,
+   "checked": "2026-12-19T10:35+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -13264,12 +13263,12 @@
   "stats": {
    "likes": 0,
    "comments": 2,
-   "views": 1,
+   "views": 0,
    "length_s": 1534,
-   "yt_views": 0,
-   "yt_avg_s": 0,
-   "yt_avg_pct": 0,
-   "checked": "2026-12-16T10:34+00:00"
+   "yt_views": 1,
+   "yt_avg_s": 21,
+   "yt_avg_pct": 1.4,
+   "checked": "2026-12-19T10:35+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -13442,12 +13441,12 @@
   "stats": {
    "likes": 1,
    "comments": 2,
-   "views": 2,
+   "views": 18,
    "length_s": 2123,
-   "yt_views": 0,
-   "yt_avg_s": 0,
-   "yt_avg_pct": 0,
-   "checked": "2026-12-16T10:34+00:00"
+   "yt_views": 6,
+   "yt_avg_s": 7,
+   "yt_avg_pct": 0.3,
+   "checked": "2026-12-19T10:35+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -13465,11 +13464,11 @@
   "stats": {
    "likes": 0,
    "comments": 0,
-   "views": 13,
-   "yt_views": 0,
-   "yt_avg_s": 0,
-   "yt_avg_pct": 0,
-   "checked": "2026-12-16T10:34+00:00"
+   "views": 28,
+   "yt_views": 26,
+   "yt_avg_s": 11,
+   "yt_avg_pct": 25.1,
+   "checked": "2026-12-19T10:35+00:00"
   }
  },
  {
@@ -14118,13 +14117,7 @@
   "date": "2026-12-18T08:31+00:00",
   "lang": "bn",
   "slot": "2026-12-18@14",
-  "pending_comments": [
-   {
-    "id": "1803032420763099",
-    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=2614668385695879",
-    "after": 1797654900.0
-   }
-  ],
+  "pending_comments": [],
   "pub_off": 0,
   "source": null,
   "idea_used": null,
@@ -14283,6 +14276,10 @@
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
    "checked": "2026-12-19T04:33+00:00"
+  },
+  "title_test": {
+   "result": "kept",
+   "views": 5
   }
  },
  {
@@ -14420,18 +14417,22 @@
   "diary": "লোকবিশ্বাস অনুযায়ী, নদী বা জলাশয়ের ধারে অবস্থিত পরিত্যক্ত স্লুইস গেট বা পুরোনো কাঠামোকে অনেক সময় অশুভ শক্তির আস্তানা হিসেবে গণ্য করা হয়। গ্রামীণ লোককথায় জলজ পরিবেশের সাথে সম্পর্কিত বিভিন্ন অতিলৌকিক সত্তার অস্তিত্বের কথা প্রচলিত আছে।",
   "tagline": "মেঝের কাদা কেন উল্টো পায়ে এগোচ্ছে?",
   "district": "nadia",
-  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-18-20.mp4"
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-18-20.mp4",
+  "stats": {
+   "likes": 1,
+   "comments": 2,
+   "views": 8,
+   "length_s": 2410,
+   "yt_views": 8,
+   "yt_analytics_wait": true,
+   "checked": "2026-12-19T10:35+00:00"
+  }
  },
  {
   "date": "2026-12-19T08:31+00:00",
   "lang": "bn",
   "slot": "2026-12-19@14",
   "pending_comments": [
-   {
-    "id": "1245969517994130",
-    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1188033167062429",
-    "after": 1797669900.0
-   },
    {
     "id": "1539267094714577",
     "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1188033167062429",
@@ -14563,5 +14564,143 @@
   "diary": "লোকবিশ্বাস অনুযায়ী, অমাবস্যার রাতে শ্মশানের চিতাভস্ম বা মৃত ব্যক্তির কোনো বস্তু বিনা অনুমতিতে স্পর্শ করা বা সঙ্গে নেওয়া অত্যন্ত অমঙ্গলজনক এবং এর ফলে অশুভ শক্তির কোপানল পড়তে হয়।",
   "district": "hooghly",
   "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-19-14.mp4"
+ },
+ {
+  "date": "2026-12-19T14:31+00:00",
+  "lang": "bn",
+  "slot": "2026-12-19@20",
+  "pending_comments": [
+   {
+    "id": "1153129574174406",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1163814936476170",
+    "after": 1797691500.0
+   },
+   {
+    "id": "1717867450044496",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1163814936476170",
+    "after": 1797762900.0
+   }
+  ],
+  "pub_off": 0,
+  "source": null,
+  "idea_used": null,
+  "trend_used": null,
+  "len_arm": null,
+  "listener_score": 6.0,
+  "fresh": null,
+  "style_pick": {
+   "sample": "style_sample_1.mp3",
+   "why": "সাধারণ মিল (বৈচিত্র্যের জন্য)",
+   "also": null
+  },
+  "discovery_id": null,
+  "story_class": null,
+  "true_sources": null,
+  "crossover": null,
+  "opening": "flash",
+  "category": "notun",
+  "question_post": null,
+  "title_b": "১৯২৪ সালের নিখোঁজ অডিটর ⛓️",
+  "theme": "a NEW story modelled on TODAY'S MODEL (the trending video described below)",
+  "format": "classic third-person radio-drama narration",
+  "part": 0,
+  "continues": false,
+  "series_id": null,
+  "title": "অগ্রহায়ণের অভিশপ্ত রয়্যাল সার্ভে | ১৯২৪ সালের সেই নিখোঁজ অডিটর",
+  "festival": null,
+  "summary": "ব্রিটিশ আমলের এক পোড়ো বাংলোয় ইউটিউব ভ্লগ বানাতে গিয়ে নিখোঁজ হয় অর্ণব। একশো বছর আগের সার্ভে খাতা আর সেই রক্তচোষা শিকল কি ফিরিয়ে আনবে তাকে? জানতে পুরো ভিডিওটি দেখুন।",
+  "sequel_of": null,
+  "best_comment_id": null,
+  "special": "",
+  "viewer_story_id": null,
+  "classic_id": null,
+  "episode_summary": null,
+  "karna_origin": null,
+  "hidden": 0,
+  "mystery_answer": 0,
+  "facebook": "1163814936476170",
+  "youtube": "hM64RETlksM",
+  "fb_reel": "1153129574174406",
+  "fb_story": "1925066918851441",
+  "fb_reel2": "1717867450044496",
+  "yt_short": "xoVfZ3bWSkQ",
+  "thumb_src": "bot",
+  "timeline": {
+   "len": 1097,
+   "parts": [
+    [
+     0,
+     "⚡ ঝলক"
+    ],
+    [
+     6,
+     "শুরু"
+    ],
+    [
+     40,
+     "অগ্রহায়ণের অভিশপ্ত বাংলো"
+    ],
+    [
+     168,
+     "2"
+    ],
+    [
+     238,
+     "3"
+    ],
+    [
+     314,
+     "4"
+    ],
+    [
+     421,
+     "5"
+    ],
+    [
+     498,
+     "6"
+    ],
+    [
+     563,
+     "7"
+    ],
+    [
+     625,
+     "8"
+    ],
+    [
+     686,
+     "স্বয়ংক্রিয় মনিটর ও অডিও"
+    ],
+    [
+     740,
+     "আর্থার ভ্যান্সের সুটকেস"
+    ],
+    [
+     803,
+     "পুলিশের আগমন ও এসওএস"
+    ],
+    [
+     860,
+     "অর্ণবের নিখোঁজ রহস্য"
+    ],
+    [
+     907,
+     "মেঝের নিচে অর্ণবের অন্তর্ধান"
+    ],
+    [
+     957,
+     "ভয়াবহ ট্রমা ও পলায়ন"
+    ],
+    [
+     1011,
+     "অমলিন অভিশাপ"
+    ]
+   ]
+  },
+  "hook_style": "sound",
+  "diary": "লোকবিশ্বাস অনুযায়ী, ব্রিটিশ আমলের অবহেলিত ও পরিত্যক্ত নির্জন নীলকুঠি বা বাংলোর আশপাশে অতৃপ্ত আত্মার উপস্থিতি অনুভূত হয় এবং সেখানে পুরনো অভিশপ্ত বস্তু সরালে অমঙ্গল ঘটে।",
+  "district": "bankura",
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-19-20.mp4"
  }
 ]
