@@ -4482,6 +4482,12 @@ Story rules:
   SOUND MUST BE IN SYNC: if the words of the line name the sound ("দরজায় টোকা", "নূপুরের শব্দ", "চিৎকার"), give
   that exact word in "word" so the sound plays at that very moment - never a sound before or after the words
   that describe it. A sound the character REACTS to ("কে ওখানে?") comes "before" the line.
+- SOUNDS ARE HEARD, NEVER SPOKEN (owner's strict rule): no line - narrator or character - imitates a noise
+  (never 'ঢং ঢং', 'ঠক ঠক', 'খটখট', 'ক্যাঁচ', 'খ্রিং খ্রিং', 'দুম', 'ধপাস', 'হা হা হা', 'ঝনঝন', 'টুং', 'शोर' words,
+  'खट-खट', 'टन-टन'), and the narrator NEVER describes what is heard ('একটা শব্দ ভেসে এল', 'আওয়াজ হল', 'ফোন বেজে
+  উঠল খ্রিং খ্রিং করে'). The noise itself goes into that line's "sfx" (an English sound name, "when": before /
+  during / after) and the listener HEARS it. The voices say only the story's words: the characters' dialogue and,
+  where needed, short narration of what is SEEN and DONE - never of what is heard.
   Be very specific so a real recording can be found ('rusty iron gate creaks open', 'barefoot steps on wet floor',
   'anklet bells (ghungroo) jingling slowly', 'woman laughing in the distance', 'heavy breathing close to ear').
   Every time the ghost comes near, add a ghost sound (cold wind gust, whisper, ghungroo, low growl, slow breathing).
@@ -9759,6 +9765,11 @@ def make_plan_teaser(plan, slot_hour, out_portrait):
     FONT = find_font(lang)
     clean_story_text(story)
     sync_sounds(story)
+    try:
+        import spoken_sounds as _SS
+        _SS.scrub(story, log=log)                     # (the teaser: the imitated noises out, no Gemini call)
+    except Exception:
+        pass
     fix_speakers(story)
     NAME_LOCAL.update({str(c["name"]).lower(): str(c.get("name_local") or c["name"]) for c in story["characters"]})
     mark_reveals(story)
@@ -16844,6 +16855,12 @@ def main():
         log("  character dialect pass skipped:", str(e)[:120])
     honest_meta(story, lang)                          # v112 (also for stories written before this rule)
     sync_sounds(story)
+    try:                                              # (owner, 19 Dec 2026) a noise is HEARD, never said by the voice
+        import spoken_sounds as _SS
+        import set_studio as _SST
+        _SS.scrub(story, ask=_SST.gemini_text, kind="Bengali horror story", log=log)
+    except Exception as e:
+        log("  spoken-sounds check skipped:", str(e)[:100])
     fix_speakers(story)
     NAME_LOCAL.update({str(c["name"]).lower(): str(c.get("name_local") or c["name"]) for c in story["characters"]})
     ensure_intros(story, cold=env("COLD_OPEN") == "1")
