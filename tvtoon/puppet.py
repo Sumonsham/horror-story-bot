@@ -137,6 +137,78 @@ def _lock(ctx, p0, pc, p1, w, col):
     ctx.fill()
 
 
+HAIR_V7 = os.environ.get("TVTOON_HAIR_V7", "1") != "0"   # (owner, 19 Dec 2026: "baje ... choto chele") designed locks
+
+
+def _bez(p0, p1, p2, p3, u):
+    a = 1 - u
+    return (a * a * a * p0[0] + 3 * a * a * u * p1[0] + 3 * a * u * u * p2[0] + u * u * u * p3[0],
+            a * a * a * p0[1] + 3 * a * a * u * p1[1] + 3 * a * u * u * p2[1] + u * u * u * p3[1])
+
+
+def _clump_poly(p0, p1, p2, p3, w, root=0.45, k=0.0, n=18):
+    """the outline of a lock along a cubic: width w at its fullest, 'root' x w at p0, a soft point at p3;
+    k shifts the band to one side (-1..1) for a shadow / highlight band"""
+    pts, L, R = [_bez(p0, p1, p2, p3, i / n) for i in range(n + 1)], [], []
+    for i, (x, y) in enumerate(pts):
+        u = i / n
+        a_ = pts[max(0, i - 1)]
+        b_ = pts[min(n, i + 1)]
+        dx, dy = b_[0] - a_[0], b_[1] - a_[1]
+        dn = math.hypot(dx, dy) or 1.0
+        nx, ny = -dy / dn, dx / dn
+        if root >= 0.9:                               # a real lock: full at the root, thinning to a soft point
+            prof = 1.0 if u < 0.35 else max(0.0, 1.0 - ((u - 0.35) / 0.65) ** 1.6) ** 0.9
+        else:
+            prof = (root + (1 - root) * math.sin(math.pi * min(1.0, u / 0.55) * 0.5)) if u < 0.55 else \
+                max(0.0, math.cos(math.pi * 0.5 * (u - 0.55) / 0.45)) ** 0.8
+        hw_ = w * 0.5 * prof
+        L.append((x + nx * hw_ * (1 + k), y + ny * hw_ * (1 + k)))
+        R.append((x - nx * hw_ * (1 - k), y - ny * hw_ * (1 - k)))
+    return L + R[::-1]
+
+
+def _fill_poly(ctx, pts, rgba):
+    ctx.new_path()
+    G.smooth(ctx, pts, tension=0.3) if len(pts) < 8 else None
+    if len(pts) >= 8:
+        ctx.move_to(*pts[0])
+        for q in pts[1:]:
+            ctx.line_to(*q)
+        ctx.close_path()
+    ctx.set_source_rgba(*rgba)
+    ctx.fill()
+
+
+def _draw_lock(ctx, p0, p1, p2, p3, w, col, lw, light_band=False, light=None):
+    """one designed lock of hair (pro 2D TV style): a dark under-lock that shows as the line between locks, the lock
+    in its colour, a shade band on its under side, two fine flow lines and, on top locks, a highlight streak"""
+    dark = G.shade(col, 0.5) if sum(col) > 0.5 else G.shade(col, 0.25)
+    _fill_poly(ctx, _clump_poly(p0, p1, p2, p3, w * 1.12, root=1.0, k=0.18), (*dark, 1.0))
+    _fill_poly(ctx, _clump_poly(p0, p1, p2, p3, w, root=1.0), (*col, 1.0))
+    _fill_poly(ctx, _clump_poly(p0, p1, p2, p3, w * 0.42, root=1.0, k=1.15), (*G.shade(col, 0.78), 0.85))
+    ctx.save()
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    for off, a_ in ((-0.18, 0.35), (0.22, 0.28)):
+        ctx.new_path()
+        for i in range(3, 15):
+            u = i / 18
+            x, y = _bez(p0, p1, p2, p3, u)
+            x2, y2 = _bez(p0, p1, p2, p3, min(1, u + 0.02))
+            dx, dy = x2 - x, y2 - y
+            dn = math.hypot(dx, dy) or 1.0
+            q = (x - dy / dn * w * off, y + dx / dn * w * off)
+            ctx.line_to(*q) if i > 3 else ctx.move_to(*q)
+        ctx.set_source_rgba(*dark, a_)
+        ctx.set_line_width(lw * 0.22)
+        ctx.stroke()
+    ctx.restore()
+    if light_band and light is not None:              # the sheen: a short light streak along the lock
+        q0, q3 = _bez(p0, p1, p2, p3, 0.18), _bez(p0, p1, p2, p3, 0.62)
+        q1, q2 = _bez(p0, p1, p2, p3, 0.33), _bez(p0, p1, p2, p3, 0.48)
+        _fill_poly(ctx, _clump_poly(q0, q1, q2, q3, w * 0.14, root=0.3, k=-1.6), (*light, 0.45 if sum(col) > 0.6 else 0.55))
+
+
 def _wind_of(C):
     st = getattr(C, "st", None) or {}
     sw = st.get("hair", (0.0, 0.0))
@@ -292,7 +364,87 @@ def _hair_tex(sil, col, P, long_=False):
             ctx.stroke()
         ctx.restore()
 
+    def paint_v7(ctx, C):
+        """(owner, 19 Dec 2026: "baje vabe ... choto chele baniyeche") hair the way a professional 2D series draws it:
+        a mass built of ~24 designed LOCKS (not hundreds of random scratches) - each lock grows from the crown,
+        curves with the hair's fall, ends in a soft point past the edge; locks overlap with a dark under-lock as the
+        line between them, a shade band and two fine flow lines each; top locks carry a sheen streak; the outer
+        tips bend in the wind"""
+        tt, wind, swing = _wind_of(C)
+        t = C.turn * hw * 0.1
+        ctx.save()
+        sil(ctx, C)
+        flat = ctx.copy_path_flat()
+        ctx.new_path()
+        ctx.restore()
+        pts = [q[1] for q in flat if q[0] in (cairo.PATH_MOVE_TO, cairo.PATH_LINE_TO)]
+        if len(pts) < 6:
+            return
+        xs, ys = [q[0] for q in pts], [q[1] for q in pts]
+        x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
+        crown = (t + hw * 0.18 + C.turn * hw * 0.2, y0 + (y1 - y0) * 0.08)
+        seg = [0.0]
+        for a_, b_ in zip(pts, pts[1:] + pts[:1]):
+            seg.append(seg[-1] + math.hypot(b_[0] - a_[0], b_[1] - a_[1]))
+        L_ = seg[-1] or 1.0
+
+        def at(u):
+            d = (u % 1.0) * L_
+            for k in range(len(pts)):
+                if seg[k + 1] >= d:
+                    a_, b_ = pts[k], pts[(k + 1) % len(pts)]
+                    f_ = (d - seg[k]) / max(1e-6, seg[k + 1] - seg[k])
+                    return a_[0] + (b_[0] - a_[0]) * f_, a_[1] + (b_[1] - a_[1]) * f_
+            return pts[0]
+        rng = random.Random(rng0.random())
+        n = max(12, min(26, int(L_ / (hh * 0.10))))
+        locks = []
+        for i in range(n):
+            u = (i + 0.5 + (rng.random() - 0.5) * 0.3) / n
+            bx, by = at(u)
+            inner = ((bx - t) / (hw * 0.98)) ** 2 + ((by + hh * 0.56) / (hh * 0.58)) ** 2 < 1.0
+            if by < y0 + (y1 - y0) * 0.12 and not inner:
+                continue                                  # the crown itself is covered by the locks round it
+            dx, dy = bx - crown[0], by - crown[1]
+            dn = math.hypot(dx, dy) or 1.0
+            ux, uy = dx / dn, dy / dn
+            tip = hh * (0.04 if inner else 0.09) * (1.8 if long_ and not inner and by > -hh * 0.45 else 1.0) * (0.85 + 0.3 * rng.random())
+            fl = 0.0 if inner else ((0.15 + 0.45 * min(1.6, wind)) * math.sin(2 * math.pi * tt * (1.1 + 0.5 * rng.random()) + i * 1.3)
+                                   + swing * 0.6)
+            gx = (0.25 if not inner else 0.12) * (1 if ux >= 0 else -1)   # the fall: out and down
+            p0 = (crown[0] + dx * 0.10, crown[1] + dy * 0.10)
+            p3 = (bx + (ux * 0.6 + gx) * tip + fl * tip * 0.5, by + (uy * 0.6 + 0.55) * tip)
+            bend = (rng.random() - 0.5) * 0.25 * dn
+            p1 = (crown[0] + dx * 0.42 - uy * bend, crown[1] + dy * 0.42 + ux * bend - hh * 0.03)
+            p2 = (crown[0] + dx * 0.78 - uy * bend * 0.5 + fl * tip * 0.15, crown[1] + dy * 0.78 + ux * bend * 0.5)
+            w = max(hh * 0.045, L_ / n * 1.2)
+            if sum(col) < 0.75:                           # black / dark hair: the locks are told apart by soft
+                c_ = _lift(col, 0.06 + 0.12 * rng.random())   # lighter tones (black on black shows nothing)
+            else:
+                k_ = 0.92 + 0.16 * rng.random()
+                c_ = tuple(max(0.0, min(1.0, v * k_)) for v in col)
+            locks.append((inner, -by, p0, p1, p2, p3, w, c_, by < y0 + (y1 - y0) * 0.55))
+        locks.sort(key=lambda q: (q[0], q[1]))           # the sides first, the fringe over the forehead last
+        ctx.save()
+        ctx.push_group()
+        for inner, _, p0, p1, p2, p3, w, c_, top_ in locks:
+            _draw_lock(ctx, p0, p1, p2, p3, w, c_, lw, light_band=top_, light=light)
+        locks_pat = ctx.pop_group()
+        ctx.push_group()                                 # where hair may be: its own shape + a narrow fringe round it,
+        sil(ctx, C)                                      # never over the face
+        ctx.set_source_rgb(1, 1, 1)
+        ctx.fill_preserve()
+        ctx.set_line_width(hh * 0.09)
+        ctx.set_line_join(cairo.LINE_JOIN_ROUND)
+        ctx.stroke()
+        mask = ctx.pop_group()
+        ctx.set_source(locks_pat)
+        ctx.mask(mask)
+        ctx.restore()
+
     def paint(ctx, C):
+        if HAIR_V7:
+            return paint_v7(ctx, C)
         if HAIR_V6:
             return paint_v6(ctx, C)
         t = C.turn * hw * 0.1
@@ -371,6 +523,24 @@ def _moustache_hairs(ctx, C, P, col, mx, yy, w, hh, clip):
         ctx.set_line_width(P["lw"] * (0.22 + 0.12 * rng.random()))
         ctx.stroke()
     ctx.restore()
+
+
+def _moustache_locks(ctx, C, P, col, mx, yy, w, hh):
+    """(HAIR_V7) a moustache of designed locks: from the middle of the upper lip each side sweeps out and down in
+    6 overlapping locks, their soft points stirring a little in the wind"""
+    tt, wind, swing = _wind_of(C)
+    light = _lift(col, 0.35 if sum(col) < 0.6 else 0.15)
+    base = _lift(col, 0.08) if sum(col) < 0.6 else col
+    for s in (-1, 1):
+        for j in range(6):
+            f = j / 5.0
+            rx, ry = mx + s * w * (0.04 + 0.42 * f), yy - hh * (0.028 - 0.012 * f)
+            fl = (0.1 + 0.3 * min(1.5, wind)) * math.sin(2 * math.pi * tt * 1.7 + j + s) + swing * 0.2
+            ex, ey = mx + s * w * (0.28 + 0.62 * f + 0.06 * fl), yy + hh * (0.022 + 0.010 * f)
+            p1 = (rx + s * w * 0.12, ry + hh * 0.004)
+            p2 = (ex - s * w * 0.1, ey - hh * 0.012)
+            _draw_lock(ctx, (rx, ry), p1, p2, (ex, ey), hh * (0.04 - 0.008 * f), base, P["lw"] * 0.8,
+                       light_band=j < 3, light=light)
 
 
 def _beard_hairs(ctx, C, P, bcol, mx, my, hw, hh, amt):
@@ -1274,13 +1444,21 @@ def draw_face(ctx, C):
             ctx.save()
             ctx.clip_preserve()
             ctx.new_path()
-            _moustache_hairs(ctx, C, P, col, mx, yy, w, hh, clip=True)
+            if HAIR_V7:
+                _moustache_locks(ctx, C, P, col, mx, yy, w, hh)
+            else:
+                _moustache_hairs(ctx, C, P, col, mx, yy, w, hh, clip=True)
             ctx.restore()
+            if HAIR_V7:
+                _moustache_locks(ctx, C, P, col, mx, yy, w, hh)   # the points past the base shape
             ctx.new_path()
             G.smooth(ctx, [(mx, yy - hh * 0.035), (mx + w * 0.5, yy - hh * 0.04), (mx + w, yy + hh * 0.02), (mx + w * 0.55, yy + hh * 0.025),
                            (mx, yy + hh * 0.005), (mx - w * 0.55, yy + hh * 0.025), (mx - w, yy + hh * 0.02), (mx - w * 0.5, yy - hh * 0.04)])
-            stroke(ctx, G.shade(col, 0.45), P["lw"] * 0.35)
-            _moustache_hairs(ctx, C, P, col, mx, yy, w, hh, clip=False)
+            if HAIR_V7:
+                ctx.new_path()
+            else:
+                stroke(ctx, G.shade(col, 0.45), P["lw"] * 0.35)
+                _moustache_hairs(ctx, C, P, col, mx, yy, w, hh, clip=False)
         elif FACE_V5:                                     # hair texture: strokes growing out and down from the middle
             ctx.save()
             ctx.clip_preserve()
@@ -1530,6 +1708,19 @@ def hair_parts(spec, P):
                     if s * C.turn > 0.55:
                         continue
                     x0 = t + s * hw * 0.86                 # on the skull's side, hugging it
+                    if HAIR_V7:                            # 9 designed locks per side, back to front
+                        rj = random.Random(int(hh) + (7 if s > 0 else 3))
+                        for j in range(6):
+                            v = j / 5.0
+                            rx = x0 - s * hw * (0.10 - 0.04 * v) + s * hw * 0.03 * (rj.random() - 0.5)
+                            ry = -hh * (0.84 - 0.24 * v) + hh * 0.02 * (rj.random() - 0.5)
+                            fl = (0.15 + 0.45 * min(1.6, wind)) * math.sin(2 * math.pi * tt * 1.3 + j * 0.9) + swing * 0.5
+                            ln = hh * (0.16 + 0.05 * rj.random() - 0.04 * v)
+                            ex, ey = rx + s * ln * (0.55 + 0.2 * rj.random() + 0.15 * fl), ry + ln * (0.55 + 0.25 * rj.random())
+                            _draw_lock(ctx, (rx, ry), (rx + s * ln * 0.25, ry + ln * 0.2), (ex - s * ln * 0.05, ey - ln * 0.3), (ex, ey),
+                                       hh * 0.06, col if j % 2 else G.shade(col, 0.9), P["lw"], light_band=j % 2 == 0,
+                                       light=_lift(col, 0.3))
+                        continue
                     for i in range(80):
                         v = rng.random()                   # from the temple (top) round behind the ear (bottom)
                         rx = x0 + s * hw * (0.02 + 0.06 * v) - s * hw * 0.03 * (1 - v)
