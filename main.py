@@ -12901,7 +12901,17 @@ def cartoon_prep_run():
                 pl_ = load_plan(key) or {}
                 st_ = pl_.get("story")
                 low_ = float(((st_ or {}).get("_doctor") or {}).get("low") or 10)
-                if st_ and low_ < float(env("AD_REWRITE_BELOW") or 6) and env("AD_REWRITE") != "0" and not pl_.get("ad_redone"):
+                ytm_bad_ = False                     # (19 Dec 2026) a story modelled on a video that is not our kind
+                try:                                 # (a game Short slipped through once) is written again
+                    import yt_model as _YTMa
+                    _t = ((st_ or {}).get("_yt_model") or {}).get("title")
+                    ytm_bad_ = bool(_t) and not _YTMa.kind_ok("horror", _t)
+                except Exception:
+                    ytm_bad_ = False
+                if st_ and (low_ < float(env("AD_REWRITE_BELOW") or 6) or ytm_bad_) and env("AD_REWRITE") != "0" \
+                        and not pl_.get("ad_redone"):
+                    if ytm_bad_:
+                        log(f"  1st AD: {key} was modelled on '{_t[:60]}' - not our kind of video, written again")
                     weak_.append(key)
                 elif st_ and env("AD_REWRITE") != "0":   # (11 Dec 2026) the originality desk: a story that repeats
                     try:                                 # an earlier one (summary / ending / reveal / lines /
