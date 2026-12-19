@@ -831,8 +831,10 @@ class Scene:
                     any(a_ - 0.3 < t1 and t0 < b_ for a_, b_ in body_ix):
                 sh["type"] = "full"                            # (15 Dec 2026) a touch is seen with the whole body
                 sh.pop("move", None)
-            if safe and sh.get("type") in ("close", "ecu", "ots", "medium", "full", "reaction"):
-                sh["type"] = "two" if sh.get("to") else "wide"   # everyone fully in the picture
+            if safe and sh.get("type") in ("close", "ecu", "ots", "reaction"):
+                # (19 Dec 2026, owner: "voice bolche but character kotha bolche na") the safe redraw keeps the speaker
+                # big enough to SEE him talk: a medium on the speaker (it used to be a wide shot, mouths too small)
+                sh["type"] = "medium"
                 sh.pop("move", None)
             self.shots.append(sh)
         if safe:                                               # no hand near the face, only the story's own acts

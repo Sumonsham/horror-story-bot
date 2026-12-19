@@ -452,6 +452,12 @@ def kids_place(p, prev=None):
 def plan(story, category=""):
     """the tvtoon episode of a kids' story, with the kids' cast"""
     st = copy.deepcopy(story)
+    try:                                                   # (19 Dec 2026) the model video's character sheet dresses the
+        from tvtoon import char_studio as _CSk             # story's people (age, build, clothes) before they are cast
+        if st.get("_yt_sheet") and _CSk.on():
+            _CSk.enrich(st, st["_yt_sheet"])
+    except Exception:
+        pass
     prev = None
     for sc in st.get("scenes", []):                         # the kids' stories say little about time: daytime
         sc["place"] = kids_place(sc.get("place", ""), prev)

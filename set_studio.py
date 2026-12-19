@@ -133,20 +133,28 @@ def gemini_text(prompt, timeout=180):
     keys = [os.environ.get(k) for k in ("GEMINI_API_KEY", "GEMINI_API_KEY_2", "GEMINI_API_KEY_3") if os.environ.get(k)]
     if not keys or os.environ.get("MOCK") == "1":
         return None
+    why = []
     for key in keys:
-        for model in ("gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"):
+        for model in ("gemini-flash-latest", "gemini-flash-lite-latest", "gemini-2.5-flash", "gemini-2.0-flash"):
             try:
                 r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
                                   headers={"x-goog-api-key": key}, timeout=timeout,
                                   json={"contents": [{"parts": [{"text": prompt}]}],
-                                        "generationConfig": {"temperature": 0.7, "maxOutputTokens": 12000}})
+                                        "generationConfig": {"temperature": 0.7, "maxOutputTokens": 16000,
+                                                             "thinkingConfig": {"thinkingBudget": 0}}})
                 if r.ok:
                     parts = r.json()["candidates"][0]["content"]["parts"]
                     txt = "".join(p.get("text", "") for p in parts if not p.get("thought"))
                     if txt.strip():
                         return txt
-            except Exception:
+                    why.append(f"{model}: empty")
+                else:
+                    why.append(f"{model}: {r.status_code}")
+            except Exception as e:
+                why.append(f"{model}: {str(e)[:40]}")
                 continue
+    if why:
+        print("  set studio: Gemini gave no answer -", "; ".join(why[:4]))
     return None
 
 
@@ -678,6 +686,12 @@ def compose(sp, arts, out_path, seed=0, W=W0, H=H0):
         img = cv2.addWeighted(img, 1.0, fog, 0.35, 0)
     os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
     cv2.imwrite(out_path, img[..., ::-1], [cv2.IMWRITE_JPEG_QUALITY, 93])
+    try:                                    # (19 Dec 2026) the engine is TOLD where the ground is (paintbg.floor_line
+        with open(out_path + ".floor.json", "w") as f:   # reads this) - a guess had people floating
+            json.dump({"feet": 0.86, "measured": 0.86, "floor_top": round(hz / H, 3),
+                       "stand": [[round(open_l / W, 3), round(open_r / W, 3)]], "by": "set_studio"}, f)
+    except Exception:
+        pass
     return out_path
 
 
@@ -700,7 +714,43 @@ def fresh_dir(assets_dir, story):
     return out
 
 
-def build(story, scenes, assets_dir, text_fn=None, video_fn=None, bot="horror", log=print, ref=None, trending=None):
+def _apply_hint(sp, hint):
+    """the cartoon plan's own decision for the scene (hour, weather, indoor) wins over the set plan's guess"""
+    if not isinstance(hint, dict):
+        return sp
+    sp = dict(sp)
+    for k in ("hour", "weather", "indoor"):
+        if hint.get(k) not in (None, ""):
+            sp[k] = hint[k]
+    return sp
+
+
+def hints_from_ep(ep):
+    """per scene {hour, weather, indoor} from the planned tvtoon episode"""
+    out = []
+    for sc in (ep or {}).get("scenes") or []:
+        w = sc.get("world") if isinstance(sc.get("world"), dict) else {}
+        h = None
+        try:
+            hs = w.get("hours")
+            h = float(hs[0][1]) % 24 if hs else (float(w["hour"]) if w.get("hour") is not None else None)
+        except Exception:
+            h = None
+        txt = json.dumps([sc.get("weather"), w.get("weather"), w.get("_nature")], ensure_ascii=False).lower()
+        try:
+            wet = float(w.get("rain") or 0) > 0
+        except (TypeError, ValueError):
+            wet = False
+        weather = "rain" if wet or re.search(r"rain|storm|বৃষ্টি|ঝড়", txt) else \
+            "fog" if re.search(r"fog|mist|কুয়াশা", txt) else "clear"
+        indoor = sc.get("location") in ("ghar", "zamindar_bari", "train_inside", "bus_inside", "tram_inside") or \
+            bool(w.get("room"))
+        out.append({"hour": h, "weather": weather, "indoor": indoor})
+    return out
+
+
+def build(story, scenes, assets_dir, text_fn=None, video_fn=None, bot="horror", log=print, ref=None, trending=None,
+          hints=None):
     """every scene's set picture path [str|None] + the report; never raises"""
     report = {"ok": False, "sets": [], "elements": {"gemini": 0, "procedural": 0}}
     try:
@@ -714,7 +764,12 @@ def build(story, scenes, assets_dir, text_fn=None, video_fn=None, bot="horror", 
         idx = 0
         for i, s in enumerate(scenes):
             sp = next((x for x in sets if int(x.get("scene") or 0) == i + 1), None) or (sets[min(i, len(sets) - 1)] if sets else rule_set(s, i, bot))
-            place = str(sp.get("place") or "").strip().lower()
+            sp = _apply_hint(sp, (hints or [None] * (i + 1))[i] if hints and i < len(hints) else None)
+            if sp.get("indoor"):                    # a room is drawn by the engine's own rooms (they have doors,
+                paths.append(None)                  # windows, lamps that work) - the set studio paints outdoors
+                continue
+            place = (str(sp.get("place") or "").strip().lower() + f"|{int(float(sp.get('hour') or 0))}|"
+                     f"{sp.get('weather', '')}")
             if place and place in made:
                 paths.append(made[place])
                 continue

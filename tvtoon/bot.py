@@ -29,6 +29,12 @@ def plan(story):
     key = (story.get("title"), len(story.get("scenes") or []))
     if _STATE.get("key") != key:
         _STATE["key"] = key
+        try:                                               # (19 Dec 2026) the model video's character sheet dresses the
+            from tvtoon import char_studio as _CSb         # story's people before they are cast
+            if story.get("_yt_sheet") and _CSb.on():
+                _CSb.enrich(story, story["_yt_sheet"])
+        except Exception:
+            pass
         try:                                               # (16 Dec 2026) the production bible first (preprod.py)
             from tvtoon import preprod as PPD
             PPD.build(story, bot="horror")
@@ -319,7 +325,10 @@ def render_part(spec, audio, out, W, H, fps, sr, work_dir, log=print):
                 log(f"  inspector: {os.path.basename(out)} - " + "; ".join(f"{i['kind']} at {i.get('second')}s"
                                                                           for i in rep["issues"][:3]) + " - drawn again safely")
                 sp2 = dict(spec, safe=True)
-                if rep.get("bg_bad") and (sp2.get("bg_image") or (sp2.get("world") or {}).get("_bg_image")):
+                kinds_ = {str(i.get("kind", "")).lower() for i in rep.get("issues") or []}
+                story_set_ = bool((sp2.get("world") or {}).get("_story_set"))
+                if (rep.get("bg_bad") or (story_set_ and kinds_ & {"float", "weather", "background", "scale", "story"})) \
+                        and (sp2.get("bg_image") or (sp2.get("world") or {}).get("_bg_image")):
                     # (14 Dec 2026) a painted set with people in it / the wrong place / a table top under the feet:
                     # the part is drawn on our own drawn place instead of that painting
                     sp2.pop("bg_image", None)

@@ -17007,7 +17007,7 @@ def main():
                     _ref = (_rr or {}).get("blueprint")
                 except Exception:
                     _ref = None
-                story_sets, _sst_rep = _SST.build(story, scenes, ASSETS, ref=_ref,
+                story_sets, _sst_rep = _SST.build(story, scenes, ASSETS, ref=_ref, hints=_SST.hints_from_ep(tv_ep),
                                                   text_fn=lambda p_: _gem_call(p_, temp=0.7, max_tokens=12000, rounds=1),
                                                   video_fn=_sst_video, bot="horror", log=log)
                 try:
