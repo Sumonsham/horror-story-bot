@@ -10583,6 +10583,12 @@ def choose_and_write(slot_hour, history):
         except Exception:
             amavasya_tonight = False
     prev = None if (env("MODE") == "amavasya" or fest or amavasya_tonight) else extras.series_get(NEXT_PART, cat)
+    STATE.pop("no_category", None)
+    if prev and env("YT_MODEL") != "0" and env("SERIES_CONTINUE") != "1":
+        # (owner, 19 Dec 2026: "ager sob category baad jabe duto bot e") no old series part either - every story is a
+        # new one modelled on YouTube's trending ghost-story video
+        log(f"Old series '{prev.get('title', '')[:50]}' is not continued (no categories / series any more)")
+        prev = None
     info = HORROR_CATS[cat]
     lang = prev["lang"] if prev else pick_language(history)
     fmt = (prev or {}).get("fmt") or extras.weighted_choice(FORMATS, extras.weights(history, "format", FORMATS))
@@ -10603,6 +10609,7 @@ def choose_and_write(slot_hour, history):
         # (owner, 18 Dec 2026: "kono bot ei ager sob category baad jabe. sudhu boro ocation gulo thakbe") no category,
         # no series, no classic: the story is modelled on the week's trending ghost-story video (yt_model.py)
         special, total, part = "", 1, 0
+        STATE["no_category"] = True                  # every old programme / series / desk that picks a subject is off
         theme = "a NEW story modelled on TODAY'S MODEL (the trending video described below)"
         log(f"No category: this story is modelled on YouTube's trending ghost-story video (slot {cat})")
     elif env("MODE") == "amavasya" or amavasya_tonight:
@@ -10724,12 +10731,12 @@ def choose_and_write(slot_hour, history):
             if mine:
                 theme = "the creator's own story"
                 extra_rules += CREATOR_RULE.format(text=mine["text"])
-            elif (not folk_ and not viewer and not seq_ and not req_ and not idea
+            elif (not folk_ and not viewer and not seq_ and not req_ and not idea and not STATE.get("no_category")
                   and str(slot_hour) in (env("DISCOVER_SLOTS") or "14,20").split(",")
                   and (disc_ := discover_topic(history, lang, cat, slot_hour))):
                 # V8 AUTO_DISCOVER: the bot found today's subject itself (news / trends / Wikipedia / YouTube)
                 theme, extra_rules = apply_discovery(disc_, extra_rules)
-            elif (not folk_ and not viewer and not seq_ and env("TRUE_WEB") != "0"
+            elif (not folk_ and not viewer and not seq_ and env("TRUE_WEB") != "0" and not STATE.get("no_category")
                   and str(slot_hour) in (env("TRUE_WEB_SLOTS") or "14,20").split(",")):
                 try:                                  # v115: no story from you -> a REAL reported one from the web
                     tw_ = true_web_story(history, lang)
@@ -10897,7 +10904,8 @@ def choose_and_write(slot_hour, history):
     extra_rules += taste_rule()                        # v115: your taste
     extra_rules += style_rule(theme, cat)              # v117 / V8: built like the best-fitting recording you gave
     STATE.pop("fresh_rule", None)
-    if special not in ("classic",) and env("FRESH_BRIEF") != "0" and not STATE.get("creator_story"):
+    if special not in ("classic",) and env("FRESH_BRIEF") != "0" and not STATE.get("creator_story") \
+            and not STATE.get("no_category"):       # (19 Dec 2026) the YouTube model decides the kind + the telling
         try:                                          # v116: this story's own devices and details
             fresh_brief(history, lang)
             extra_rules += STATE.get("fresh_rule", "")    # (the plan, the writer and the editor all see it)
@@ -10950,7 +10958,7 @@ def choose_and_write(slot_hour, history):
     if outline:                                      # the plan of the WHOLE series, made on part 1's day
         extra_rules += ("\nMASTER OUTLINE of the whole series (this part tells its own share of the beats, in order, "
                         "continuing exactly where the last part stopped):\n" + outline + "\n")
-    if not saved and special != "classic" and part <= 1 and not MOCK:
+    if not saved and special != "classic" and part <= 1 and not MOCK and not STATE.get("no_category"):
         try:                                          # owner 30 Nov 2026: the production house's writers' room
             import studio_house as SH
             key_ = env("GEMINI_API_KEY")
@@ -10964,7 +10972,7 @@ def choose_and_write(slot_hour, history):
                 + SH.fans_rule(ASSETS)
         except Exception as e:
             log("  production house (writers' room) skipped:", str(e)[:120])
-    if part <= 1 and special != "classic":           # (5 Dec 2026) every story its own shape - never one kind
+    if part <= 1 and special != "classic" and not STATE.get("no_category"):   # (5 Dec 2026) every story its own shape
         try:
             import story_variety as SV
             b_ = SV.brief("horror", SLOT or f"{dt.datetime.now(extras.IST).date().isoformat()}@{slot_hour}",
