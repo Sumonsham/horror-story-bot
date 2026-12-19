@@ -444,9 +444,288 @@
     "plot_two_lines": "Five friends on a rooftop suspect a ghost next door, but call the police to catch a thief disguised in a white sheet carrying stolen gold.",
     "not_our_kind": false
    }
+  },
+  "2026-12-19@14": {
+   "id": "yBaI2LezLiI",
+   "title": "মাঝরাতে শ্মশানে গিয়ে চার্লি চার্লি ভুতের রিচুয়াল করলাম 😱 | CHARLIE CHARLIE HORROR RITUAL ",
+   "views": 860638,
+   "day": "2026-12-19",
+   "blueprint": {
+    "premise_kind": "a group of friends plays the Charlie Charlie game inside a car at night near a haunted cremation ground and experiences paranormal activities",
+    "structure": [
+     "Introduction of the friends and the haunted cremation ground challenge at midnight",
+     "Driving to the cremation ground and setting up the Charlie Charlie game inside the car",
+     "First attempt at the game with pencils moving to 'Yes'",
+     "Mysterious handprints appearing on the car window and ghostly figures spotted outside",
+     "Escalating fear and continuous questioning of the spirit",
+     "Sudden battery failure of the car and strange noises around",
+     "Apparition revealed as a prank masked figure, but genuine supernatural signs persist",
+     "Failed attempts to end the game as pencils refuse to stop moving",
+     "Final escape from the cremation ground as the car struggles to start"
+    ],
+    "hook": "Quick montage of glowing ghostly entity detector screen, running in panic at night, and handprints on the car window within the first 10 seconds",
+    "setting": "haunted cremation ground near a village, midnight",
+    "era": "modern",
+    "mood": "terrifying, suspenseful, chaotic",
+    "pacing": "fast-paced, high energy with frequent jumpscares",
+    "characters": [
+     {
+      "role": "lead vlogger",
+      "gender": "male",
+      "age": 18,
+      "build": "thin",
+      "height": "average",
+      "skin": "wheatish",
+      "hair": "short black",
+      "face": "expressive round face",
+      "clothes": "yellow hoodie with New Balance logo",
+      "colours": [
+       "#ffcc00",
+       "#111111"
+      ],
+      "accessories": "wireless mic clipped on hoodie",
+      "manner": "talks fast, easily panicked, leads the group",
+      "ghost_form": null
+     },
+     {
+      "role": "friend 1",
+      "gender": "male",
+      "age": 20,
+      "build": "average",
+      "height": "average",
+      "skin": "brown",
+      "hair": "short black",
+      "face": "slight beard",
+      "clothes": "grey and black jacket, black beanie",
+      "colours": [
+       "#555555",
+       "#111111"
+      ],
+      "accessories": "black beanie",
+      "manner": "fearful, skeptical initially",
+      "ghost_form": null
+     },
+     {
+      "role": "friend 2 (younger)",
+      "gender": "male",
+      "age": 14,
+      "build": "thin",
+      "height": "short",
+      "skin": "wheatish",
+      "hair": "messy black",
+      "face": "young face",
+      "clothes": "blue Puma hoodie",
+      "colours": [
+       "#1e3a8a",
+       "#ffffff"
+      ],
+      "accessories": null,
+      "manner": "easily scared, shouts frequently",
+      "ghost_form": null
+     },
+     {
+      "role": "friend 3",
+      "gender": "male",
+      "age": 16,
+      "build": "thin",
+      "height": "short",
+      "skin": "wheatish",
+      "hair": "short black",
+      "face": "young round face",
+      "clothes": "black Adidas hoodie",
+      "colours": [
+       "#111111",
+       "#ffffff"
+      ],
+      "accessories": null,
+      "manner": "nervous, stays in the back seat",
+      "ghost_form": null
+     },
+     {
+      "role": "ghost / spirit",
+      "gender": "female",
+      "age": 30,
+      "build": "tall thin",
+      "height": "tall",
+      "skin": "pale white",
+      "hair": "long messy black hair",
+      "face": "hollow eyes, scary smile",
+      "clothes": "white shroud / saree",
+      "colours": [
+       "#ffffff",
+       "#000000"
+      ],
+      "accessories": null,
+      "manner": "gliding silently, sudden appearances",
+      "ghost_form": "hollow sunken eyes, pale glowing skin, disheveled hair, floating posture"
+     }
+    ],
+    "places": [
+     {
+      "name": "cremation ground at night",
+      "look": "dark open grassy field surrounded by tall trees, concrete pillars, wooden logs, scattered ritual items, eerie foggy atmosphere"
+     },
+     {
+      "name": "car interior",
+      "look": "red car cabin, black and white leather seats, steering wheel with Harman display screen, Charlie Charlie paper setup on the console"
+     }
+    ],
+    "vehicles": [
+     {
+      "name": "red compact SUV",
+      "look": "modern red crossover SUV, tinted windows, alloy wheels, glowing headlights"
+     }
+    ],
+    "props": [
+     {
+      "name": "Charlie Charlie grid paper",
+      "look": "white paper with 'YES' and 'NO' quadrants written in bold English letters, crossed blue pencils"
+     },
+     {
+      "name": "smartphone entity detector",
+      "look": "green radar screen overlay showing EMF readings and glowing humanoid ghost silhouette"
+     },
+     {
+      "name": "demon mask",
+      "look": "black hair, red and white painted face with sharp fangs and glowing scary eyes"
+     }
+    ],
+    "look": "live action YouTube challenge vlog style, high contrast night lighting, dramatic camera angles",
+    "backgrounds": [
+     {
+      "place": "cremation ground perimeter",
+      "layers": "dark night sky / silhouetted tall trees / grassy field with concrete markers / car in foreground",
+      "colours": [
+       "#0a0a0a",
+       "#1b263b",
+       "#334155"
+      ],
+      "light": "car headlights and phone flashlight beams",
+      "moving": "fog rolling across the grass, shadows swaying"
+     }
+    ],
+    "board": [
+     {
+      "t": "0:00",
+      "shot": "wide",
+      "place": "cremation ground",
+      "who": "vlogger and friends",
+      "action": "walking towards the cremation ground at night",
+      "camera": "handheld tracking shot"
+     },
+     {
+      "t": "0:01",
+      "shot": "medium",
+      "place": "cremation ground",
+      "who": "vlogger and friends",
+      "action": "pointing towards the ritual area among trees",
+      "camera": "panning handheld"
+     },
+     {
+      "t": "0:02",
+      "shot": "close-up",
+      "place": "cremation ground",
+      "who": "none",
+      "action": "red arrow pointing at a shadowy figure near a tree",
+      "camera": "zoom in"
+     },
+     {
+      "t": "0:03",
+      "shot": "wide",
+      "place": "cremation ground",
+      "who": "none",
+      "action": "flashligh beam cutting through dark foggy field",
+      "camera": "static"
+     },
+     {
+      "t": "0:04",
+      "shot": "medium",
+      "place": "cremation ground",
+      "who": "vlogger and friends",
+      "action": "panicking and running back towards the car",
+      "camera": "shaky handheld running"
+     },
+     {
+      "t": "0:06",
+      "shot": "over-the-shoulder",
+      "place": "car interior",
+      "who": "vlogger, friend 1, friend 2",
+      "action": "arguing and discussing fear inside the car",
+      "camera": "shaky handheld inside car"
+     },
+     {
+      "t": "0:10",
+      "shot": "close-up",
+      "place": "car interior",
+      "who": "none",
+      "action": "Charlie Charlie paper with pencils crossing over 'YES'",
+      "camera": "static close-up"
+     },
+     {
+      "t": "0:12",
+      "shot": "medium",
+      "place": "car interior",
+      "who": "vlogger and friend 2",
+      "action": "reacting with shock and screaming at the moving pencils",
+      "camera": "push-in"
+     },
+     {
+      "t": "0:13",
+      "shot": "close-up",
+      "place": "car interior",
+      "who": "none",
+      "action": "handprint smudges appearing on the frosted windshield",
+      "camera": "pan across glass"
+     },
+     {
+      "t": "0:15",
+      "shot": "close-up",
+      "place": "car interior",
+      "who": "vlogger",
+      "action": "pointing at the handprint on the window in disbelief",
+      "camera": "handheld"
+     },
+     {
+      "t": "0:18",
+      "shot": "medium",
+      "place": "car interior",
+      "who": "vlogger",
+      "action": "looking out the driver window nervously",
+      "camera": "side profile pan"
+     },
+     {
+      "t": "0:20",
+      "shot": "wide",
+      "place": "cremation ground",
+      "who": "ghost figures",
+      "action": "two red-robed figures standing near trees in the distance",
+      "camera": "zoomed-in blurry shot"
+     },
+     {
+      "t": "0:22",
+      "shot": "split screen / over-the-shoulder",
+      "place": "car exterior",
+      "who": "vlogger",
+      "action": "holding smartphone running ghost radar app detecting entity",
+      "camera": "tracking shot"
+     },
+     {
+      "t": "0:30",
+      "shot": "wide",
+      "place": "rooftop",
+      "who": "vlogger and friends",
+      "action": "introducing the video topic at night on a rooftop",
+      "camera": "static medium shot"
+     }
+    ],
+    "why_watched": "combines popular internet ritual games (Charlie Charlie) with spooky rural locations and high-stakes car-bound suspense",
+    "plot_two_lines": "Four friends go to a haunted cremation ground at midnight to play the Charlie Charlie game inside their car. They face escalating paranormal events, mysterious handprints, and a dead car battery as the spirit refuses to let them leave.",
+    "not_our_kind": false
+   }
   }
  },
  "used": [
-  "dYBqWWdG4Mg"
+  "dYBqWWdG4Mg",
+  "yBaI2LezLiI"
  ]
 }

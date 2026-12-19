@@ -1,0 +1,442 @@
+{
+ "era": "1924",
+ "modern": true,
+ "scenes": [
+  {
+   "i": 0,
+   "world": "zamindar_bari",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 23.5,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "wide tracking shot moving towards the decaying colonial bungalow through heavy fog",
+   "staging": {
+    "people": {
+     "অর্ণব": {
+      "where": "roadside",
+      "posture": "stand",
+      "holds": "phone"
+     },
+     "জয়": {
+      "where": "roadside",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "রিমি": {
+      "where": "roadside",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "moon",
+    "shelter": false
+   },
+   "variant": 53,
+   "angle": 0
+  },
+  {
+   "i": 1,
+   "world": "ghar",
+   "room": "hall",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 23.8,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium push-in shot inside the dark peeling hall illuminated by a single mobile torch",
+   "staging": {
+    "people": {
+     "অর্ণব": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "torch"
+     },
+     "জয়": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "window",
+    "shelter": true
+   },
+   "variant": 84,
+   "angle": 0
+  },
+  {
+   "i": 2,
+   "world": "ghar",
+   "room": "hall",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 22.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium low-angle shot focusing on the cracked wall reacting to mysterious sounds",
+   "staging": {
+    "people": {
+     "অর্ণব": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "জয়": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "window",
+    "shelter": true
+   },
+   "variant": 87,
+   "angle": 1
+  },
+  {
+   "i": 3,
+   "world": "zamindar_bari",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 23.9,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium shot at the doorway as the elderly villager warns the vloggers",
+   "staging": {
+    "people": {
+     "বিমল": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "stick"
+     },
+     "অর্ণব": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "moon",
+    "shelter": false
+   },
+   "variant": 53,
+   "angle": 0
+  },
+  {
+   "i": 4,
+   "world": "ghar",
+   "room": "hall",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 0.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "comic",
+   "camera": "close-up shot of the plunging darkness as the bulb bursts and panic ensues",
+   "staging": {
+    "people": {
+     "অর্ণব": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "phone"
+     },
+     "রিমি": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "none",
+    "shelter": true
+   },
+   "variant": 84,
+   "angle": 0
+  },
+  {
+   "i": 5,
+   "world": "ghar",
+   "room": "hall",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 0.1,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium shot lit by a weak phone light examining the old torn survey notebook",
+   "staging": {
+    "people": {
+     "জয়": {
+      "where": "on_floor",
+      "posture": "squat",
+      "holds": "book"
+     },
+     "অর্ণব": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "phone"
+     }
+    },
+    "light": "window",
+    "shelter": true
+   },
+   "variant": 87,
+   "angle": 1
+  },
+  {
+   "i": 6,
+   "world": "ghar",
+   "room": "hall",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 0.2,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "close-up shot on the digital audio recorder playing back phantom voices",
+   "staging": {
+    "people": {
+     "জয়": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "phone"
+     }
+    },
+    "light": "window",
+    "shelter": true
+   },
+   "variant": 13,
+   "angle": 2
+  },
+  {
+   "i": 7,
+   "world": "ghar",
+   "room": "hall",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 0.3,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "comic",
+   "camera": "wide shot showing the terrified group trapped against the locked wooden door",
+   "staging": {
+    "people": {
+     "অর্ণব": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "রিমি": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "window",
+    "shelter": true
+   },
+   "variant": 91,
+   "angle": 3
+  },
+  {
+   "i": 8,
+   "world": "ghar",
+   "room": "hall",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 0.4,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "comic",
+   "camera": "medium shot of the vintage studio monitor turning on by itself with blue ghostly light",
+   "staging": {
+    "people": {
+     "অর্ণব": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "window",
+    "shelter": true
+   },
+   "variant": 58,
+   "angle": 4
+  },
+  {
+   "i": 9,
+   "world": "ghar",
+   "room": "hall",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 0.5,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "comic",
+   "camera": "close-up shot of the heavy red leather suitcase and the iron measuring chain slithering out",
+   "staging": {
+    "people": {
+     "অর্ণব": {
+      "where": "on_floor",
+      "posture": "squat",
+      "holds": "none"
+     }
+    },
+    "light": "window",
+    "shelter": true
+   },
+   "variant": 80,
+   "angle": 5
+  },
+  {
+   "i": 10,
+   "world": "zamindar_bari",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 5.5,
+   "weather": "clear",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "wide establishing shot at dawn with police jeep headlights cutting through morning mist",
+   "staging": {
+    "people": {
+     "বিমল": {
+      "where": "roadside",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "জয়": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "phone"
+     }
+    },
+    "light": "daylight",
+    "shelter": false
+   },
+   "variant": 53,
+   "angle": 0
+  },
+  {
+   "i": 11,
+   "world": "ghar",
+   "room": "hall",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 5.7,
+   "weather": "clear",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium shot inside the empty hall as the police search with a strong beam",
+   "staging": {
+    "people": {
+     "বিমল": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "torch"
+     }
+    },
+    "light": "daylight",
+    "shelter": true
+   },
+   "variant": 84,
+   "angle": 0
+  },
+  {
+   "i": 12,
+   "world": "ghar",
+   "room": "hall",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 5.8,
+   "weather": "clear",
+   "setpiece": "",
+   "shot_style": "comic",
+   "camera": "close-up shot of the wooden floor planks snapping and collapsing abruptly",
+   "staging": {
+    "people": {
+     "বিমল": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "daylight",
+    "shelter": true
+   },
+   "variant": 87,
+   "angle": 1
+  },
+  {
+   "i": 13,
+   "world": "village_road",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 6.0,
+   "weather": "clear",
+   "setpiece": "",
+   "shot_style": "intimate",
+   "camera": "wide outdoor shot on the rural Bishnupur highway under early morning sunlight",
+   "staging": {
+    "people": {
+     "জয়": {
+      "where": "roadside",
+      "posture": "walk",
+      "holds": "none"
+     },
+     "রিমি": {
+      "where": "roadside",
+      "posture": "walk",
+      "holds": "none"
+     }
+    },
+    "light": "daylight",
+    "shelter": false
+   },
+   "variant": 71,
+   "angle": 0
+  },
+  {
+   "i": 14,
+   "world": "ghar",
+   "room": "hall",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 23.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "wide ghostly shot of the empty haunted bungalow hall wrapped in midnight moonlight",
+   "staging": {
+    "people": {},
+    "light": "moon",
+    "shelter": true
+   },
+   "variant": 84,
+   "angle": 0
+  }
+ ],
+ "by": "gemini",
+ "key": "5d53ff0a697591d4"
+}
