@@ -597,7 +597,7 @@ def compose(sp, arts, out_path, seed=0, W=W0, H=H0):
     rng = random.Random(seed)
     pal = _pal(sp)
     night = float(sp.get("hour") or 21.5) >= 19 or float(sp.get("hour") or 21.5) < 5
-    hz = int(H * rng.uniform(0.50, 0.58))                          # the horizon
+    hz = int(H * rng.uniform(0.62, 0.67))      # the horizon (19 Dec 2026: lower - houses / trees behind the heads in close shots)
     img = np.zeros((H, W, 3), np.uint8)
     top, bot = np.array(_rgb(pal["sky_top"])) * 255, np.array(_rgb(pal["sky_bot"])) * 255
     for y in range(hz + 40):
