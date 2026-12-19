@@ -455,6 +455,77 @@ class Scene:
             out.append((t0, t1, sh))
         return out
 
+    def _vary_shots(self, auto):
+        """(owner, 19 Dec 2026: "ekই chheler ekই rokom close-up barbar") a camera that never repeats itself: no shot
+        is held longer than ~6 s (a long one is cut into a sequence), the narration's cut-aways ROTATE through the
+        whole cast and the place - wide, a slow pan over the place itself (`scenery`: the room's things, the
+        building, the trees), full figure, medium, close, the others in the scene - and no two following shots have
+        the same framing of the same person. A shot of someone SPEAKING keeps him in it (only its size changes).
+        TVTOON_SHOT_VARIETY=0 = before."""
+        if os.getenv("TVTOON_SHOT_VARIETY", "1") == "0" or not auto:
+            return auto
+        cast = [c for c in self.order if c in self.perf and not getattr(self.perf[c], "extra", False)]
+        spoken = [(l["t0"], l["t1"], l["who"]) for l in self.lines if not l.get("narrator")]
+
+        def speaker(t0, t1):
+            best, ov = None, 0.0
+            for a_, b_, w_ in spoken:
+                o_ = min(t1, b_) - max(t0, a_)
+                if o_ > ov:
+                    best, ov = w_, o_
+            return best if ov > 0.4 * (t1 - t0) else None
+        keep = ("establish", "track", "reaction")
+        MAXLEN = float(os.getenv("TVTOON_SHOT_MAX", "6.0"))
+        pieces = []
+        for t0, t1, sh in auto:
+            if sh.get("type") in keep or sh.get("drone") or t1 - t0 <= MAXLEN:
+                pieces.append((t0, t1, dict(sh), False))
+                continue
+            n = max(2, int(math.ceil((t1 - t0) / 4.6)))
+            step = (t1 - t0) / n
+            for k in range(n):
+                pieces.append((t0 + k * step, t0 + (k + 1) * step, dict(sh) if k == 0 else {}, k > 0))
+        rot = ["wide", "scenery", "medium", "full", "close", "two", "medium", "scenery", "full"]
+        if not cast:
+            return [(a_, b_, sh or {"type": "wide"}) for a_, b_, sh, _f in pieces]
+        out, prev, r_i, w_i = [], None, 0, 0
+        moves = ["push", None, "pull", None]
+        for k, (t0, t1, sh, free) in enumerate(pieces):
+            sp_ = speaker(t0, t1)
+            free = free or bool(sh.get("_narr"))         # the narration's own cut-aways rotate too
+            if free or not sh.get("type"):
+                typ = rot[r_i % len(rot)]
+                r_i += 1
+                if prev and typ == prev[0] and typ in ("wide", "scenery", "two"):
+                    typ = rot[r_i % len(rot)]                # never two wide views one after the other
+                    r_i += 1
+                if typ == "two" and len(cast) < 2:
+                    typ = "full"
+                who = sp_ or cast[w_i % len(cast)]
+                if typ in ("medium", "close", "full"):
+                    w_i += 1
+                sh = {"type": typ, "who": who}
+                if typ == "two":
+                    sh["to"] = next((c for c in cast if c != who), None)
+                if typ == "scenery":
+                    sh["side"] = 1 if (k // 2) % 2 == 0 else -1
+                if typ in ("medium", "close") and moves[k % 4]:
+                    sh["move"] = moves[k % 4]
+            sig = (sh.get("type"), sh.get("who") if sh.get("type") not in ("wide", "scenery", "establish") else None)
+            if prev and sig == prev and sh.get("type") not in keep:     # the same framing again: another one
+                if sp_ or len(cast) < 2:
+                    sh = dict(sh, type={"medium": "close", "close": "full", "full": "medium", "ots": "medium",
+                                         "two": "ots" if sh.get("to") else "full", "wide": "full",
+                                         "scenery": "wide"}.get(sh.get("type"), "full"))
+                    if sh["type"] == "ots" and not sh.get("to"):
+                        sh["type"] = "full"
+                else:
+                    sh = dict(sh, who=next((c for c in cast if c != sh.get("who")), sh.get("who")))
+                sig = (sh.get("type"), sh.get("who") if sh.get("type") not in ("wide", "scenery", "establish") else None)
+            prev = sig
+            out.append((t0, t1, sh))
+        return out
+
     def _drone_ok(self):
         """a drone opening only over a painted OUTDOOR place (never in a room, the sky or a vehicle)"""
         if os.getenv("TVTOON_DRONE", "1") == "0":
@@ -706,8 +777,8 @@ class Scene:
                     main = who if who in sub else (sub[0] if sub else None)
                     if main:
                         k_ = t0 + 4.0
-                        seq = [{"type": "medium", "who": main}, {"type": "two", "who": main,
-                                                                 "to": next((c for c in sub if c != main), None)}]
+                        seq = [{"type": "medium", "who": main, "_narr": True},
+                               {"type": "two", "who": main, "to": next((c for c in sub if c != main), None), "_narr": True}]
                         j = 0
                         while k_ < t1 - 1.5:
                             auto.append((k_, min(t1, k_ + 5.0), dict(seq[j % 2])))
@@ -855,6 +926,7 @@ class Scene:
             v.moves[-1] = (t0_, max(t, t0_ + 2.0) + 1.0, xa, xb)
         auto.sort(key=lambda r: r[0])
         auto = self._shot_style(auto)
+        auto = self._vary_shots(auto)
         if self.spec.get("new_place") and auto and not any(sh.get("type") == "establish" for _a, _b, sh in auto[:1]) \
                 and self._drone_ok() and self.W >= self.H and t > 9.0:
             # (owner, 15 Dec 2026 10:10) a new outdoor place opens with the drone shot (the first 4 s); the story's
@@ -1165,6 +1237,18 @@ class Scene:
                 z = math.exp(math.log(z0) + (math.log(z) - math.log(z0)) * dk)
                 cy = cy0 + (cy - cy0) * dk
                 cx = cx - 380 * (1 - dk)
+            return cx, cy, z
+        if typ == "scenery" and self.order:
+            # (19 Dec 2026) the place itself: a wide view beside the people, gliding slowly across the room's things /
+            # the building / the trees (the narration describes the place - show it)
+            xs = [self.perf[c].x_at(t) for c in self.order]
+            tall = max(self.reach(c, t) for c in self.order)
+            z = max(0.55 * self.H / 1080.0, min(self.H * 0.66 / tall, self.W / 1500.0)) * 1.3
+            side = float(shot.get("side", 1))
+            cx = (min(xs) + max(xs)) / 2 + side * (0.62 * self.W / z) - side * 220 * G.ease(u)
+            if self.world is not None:
+                cx = max(-700 + 0.5 * self.W / z, min(4100 - 0.5 * self.W / z, cx))
+            cy = BG.GROUND - (0.30 if portrait else 0.42) * self.H / z
             return cx, cy, z
         if typ == "track":
             cx = self._smooth_x(who, t)
