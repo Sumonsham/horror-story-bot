@@ -538,7 +538,7 @@ def draw_eye(ctx, c, P, spec, face, cx, cy, side, squash):
         ctx.fill()
     if FACE_V5:                                        # the upper lid's soft shadow on the eye
         g_ = cairo.LinearGradient(0, min(top, cy) - eh * 0.3, 0, cy + eh * 0.2)
-        g_.add_color_stop_rgba(0, 0.12, 0.06, 0.04, 0.42)
+        g_.add_color_stop_rgba(0, 0.30, 0.16, 0.10, 0.24 if FACE_V6 else 0.42)   # (V6) a warm, light lid shadow
         g_.add_color_stop_rgba(1, 0.12, 0.06, 0.04, 0.0)
         ctx.set_source(g_)
         ctx.paint()
@@ -550,7 +550,7 @@ def draw_eye(ctx, c, P, spec, face, cx, cy, side, squash):
     ctx.new_path()                                      # the outline: a strong upper lid, a light lower lid
     G.smooth(ctx, [(cx - ew * 1.04, cy + eh * 0.05), (cx - ew * 0.55, min(top, cy) - eh * 0.25 * lid),
                    (cx + ew * 0.55, min(top, cy) - eh * 0.25 * lid), (cx + ew * 1.06, cy)], closed=False)
-    stroke(ctx, LINE, lw * (2.1 if ref_ else 1.35))
+    stroke(ctx, LINE, lw * (2.1 if ref_ else 1.35) * (0.8 if FACE_V6 else 1.0))
     if ref_ and lid > 0.3:                              # the heavy lid flicks out a little at the outer corner
         G.line(ctx, [(cx + side * ew * 0.95, cy - eh * 0.02), (cx + side * ew * 1.22, cy + eh * 0.10)], lw * 1.4, LINE)
     if REAL_FACE and lid > 0.3:                         # the lid crease above the eye
@@ -735,6 +735,15 @@ def _mouth_inside(ctx, mx, my, mw, oh, vis, tt, tb, tongue, rnd, top):
         ctx.fill()
 
 
+FACE_V6 = os.environ.get("TVTOON_FACE_V6", "1") != "0"   # (owner, 19 Dec 2026: "mukh ... nikhut") finer mouth + eyes
+
+
+def _lipline(spec, lip):
+    """the line round a mouth: a deep shade of the lip, not a black marker line"""
+    sk = G.rgb(spec["colours"]["skin"])
+    return tuple(0.55 * a + 0.45 * b for a, b in zip(G.shade(lip, 0.42), G.shade(sk, 0.30)))
+
+
 def _lips(ctx, P, spec, mx, my, mw, oh, rnd, cl, cr, top, bot, lip):
     """the lips round an open mouth: a thin upper lip, a fuller lower lip with a highlight"""
     lw = P["lw"]
@@ -750,7 +759,7 @@ def _lips(ctx, P, spec, mx, my, mw, oh, rnd, cl, cr, top, bot, lip):
         ctx.fill()
         ctx.new_path()
         G.ellipse(ctx, mx, my + oh * 0.25, mw / 2, oh / 2 + mw * 0.05)
-        stroke(ctx, LINE, lw * 1.1)
+        stroke(ctx, _lipline(spec, lip) if FACE_V6 else LINE, lw * (0.6 if FACE_V6 else 1.1))
     else:
         lt = lw * (1.5 if woman else 1.0)               # upper lip: a thin band over the opening
         ctx.new_path()
@@ -771,7 +780,7 @@ def _lips(ctx, P, spec, mx, my, mw, oh, rnd, cl, cr, top, bot, lip):
         ctx.fill()
         ctx.new_path()
         G.smooth(ctx, [cl, (mx - mw * 0.3, top), (mx + mw * 0.3, top), cr, (mx + mw * 0.28, bot), (mx - mw * 0.28, bot)])
-        stroke(ctx, LINE, lw * 1.1)
+        stroke(ctx, _lipline(spec, lip) if FACE_V6 else LINE, lw * (0.6 if FACE_V6 else 1.1))
         ctx.new_path()                                  # the soft shade under the lower lip
         G.ellipse(ctx, mx, bot + lb + lw * 1.6, mw * 0.22, lw * 1.3)
         ctx.set_source_rgba(*G.shade(G.rgb(spec["colours"]["skin"]), 0.6), 0.14)
@@ -869,7 +878,7 @@ def _draw_mouth(ctx, P, spec, face, mx, my, turn):
     wf, oh, rnd, tt, tb, tongue = VISEMES.get(vis, VISEMES["X"])
     smile = face.get("smile", 0.0)
     mw = hh * 0.26 * spec["face"].get("mouth_w", 1.0) * wf * (1 - 0.15 * abs(turn))
-    oh = oh * mw * 0.75 + face.get("jaw", 0.0) * mw * 0.3
+    oh = (oh * mw * 0.75 + face.get("jaw", 0.0) * mw * 0.3) * (0.82 if FACE_V6 else 1.0)   # (V6) no gaping cartoon mouth
     cl = (mx - mw / 2, my - smile * mw * 0.22)
     cr = (mx + mw / 2, my - smile * mw * 0.22)
     lip = G.rgb(spec["colours"].get("lip", "#a8544a"))
@@ -896,7 +905,7 @@ def _draw_mouth(ctx, P, spec, face, mx, my, turn):
             G.ellipse(ctx, mx, my + dip + lw * 4.6, mw * 0.2, lw * 1.3)
             ctx.set_source_rgba(*G.shade(G.rgb(spec["colours"]["skin"]), 0.6), 0.14)
             ctx.fill()
-        G.line(ctx, pts, lw * (1.5 if vis == "MBP" else 1.2), LINE)
+        G.line(ctx, pts, lw * (1.5 if vis == "MBP" else 1.2) * (0.7 if FACE_V6 else 1.0), _lipline(spec, lip) if FACE_V6 else LINE)
         if vis == "MBP":
             G.line(ctx, [(mx - mw * 0.25, my + lw * 2.2), (mx, my + lw * 2.8), (mx + mw * 0.25, my + lw * 2.2)], lw * 0.7, G.shade(lip, 0.9))
         if smile > 0.35:                               # dimples at the corners

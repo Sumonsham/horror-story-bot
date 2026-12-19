@@ -100,6 +100,25 @@ def arm_angles(g):
     return out
 
 
+def _trapezoid(u, dur, gait="walk"):
+    """(owner, 19 Dec 2026: "movement gulo robotic") a person speeds up over the first steps and slows down into the
+    stop - a trapezoid speed profile (constant in the middle) instead of a constant speed from the first frame to
+    the last. u 0..1 of the move; ramps ~0.45 s (walk) / 0.3 s (run), never more than a quarter of the move each."""
+    if os.environ.get("TVTOON_EASE_WALK", "1") == "0":
+        return u
+    u = max(0.0, min(1.0, u))
+    r = min(0.25, (0.30 if gait == "run" else 0.45) / max(0.05, dur))
+    if r <= 1e-3:
+        return u
+    vmax = 1.0 / (1.0 - r)                                   # the area under the speed curve = 1
+    if u < r:
+        return 0.5 * vmax * u * u / r
+    if u > 1 - r:
+        v = 1 - u
+        return 1.0 - 0.5 * vmax * v * v / r
+    return 0.5 * vmax * r + vmax * (u - r)
+
+
 class Perf:
     """one character's performance in a scene"""
 
@@ -160,7 +179,7 @@ class Perf:
             if t >= t1:
                 x = xb
             elif t >= t0:
-                return xa + (xb - xa) * (t - t0) / max(1e-6, t1 - t0)
+                return xa + (xb - xa) * _trapezoid((t - t0) / max(1e-6, t1 - t0), t1 - t0, gait)
         return x
 
     def moving(self, t):
@@ -380,9 +399,21 @@ class Perf:
         br = math.sin(2 * math.pi * t / 3.6 + self.rng.random() * 0.0)
         rot["spine"] = D(1.5 * ck) * br + D(P.get("stoop", 0) * 40)
         sway = math.sin(2 * math.pi * t / (7.3 if not CALM else 9.5) + len(self.cid))
-        root_dx = sway * P["H"] * 0.009 * ck
+        if os.environ.get("TVTOON_REAL_WEIGHT", "1") != "0":
+            # (owner, 19 Dec 2026: "nora chora jontrer moto") a real person stands on ONE leg for a while and then moves
+            # the weight over - not an even pendulum: the sway dwells at each side (tanh shaping), each person keeps
+            # his own period, the shoulders tilt against the hip and the head leans a little back toward the middle
+            per = (9.5 if CALM else 7.3) * (0.82 + 0.36 * ((sum(map(ord, self.cid)) % 17) / 16.0))
+            raw = math.sin(2 * math.pi * t / per + len(self.cid)) + 0.25 * math.sin(2 * math.pi * t / (per * 0.43) + 2.1)
+            sway = math.tanh(2.6 * raw) / math.tanh(2.6 * 1.25)
+            rot["spine"] += -D(1.6) * sway * ck
+            ck_w = ck * 1.5
+        else:
+            ck_w = ck
+        root_dx = sway * P["H"] * 0.009 * ck_w
         root_dy = -abs(br) * P["H"] * 0.0025 * ck
-        rot["head"] = D(3.0 * (0.4 if CALM else 1.0)) * math.sin(2 * math.pi * t / 4.1 + 1.3) + D(-P.get("stoop", 0) * 30)
+        rot["head"] = D(3.0 * (0.4 if CALM else 1.0)) * math.sin(2 * math.pi * t / 4.1 + 1.3) + D(-P.get("stoop", 0) * 30) \
+            + (D(1.2) * sway * ck if os.environ.get("TVTOON_REAL_WEIGHT", "1") != "0" else 0.0)
         rot["neck"] = D(1.4 * ck) * math.sin(2 * math.pi * t / 5.7)
         for s in ("a", "b"):
             sgn = 1 if s == "a" else -1
@@ -805,12 +836,20 @@ class Perf:
         bob = (math.cos(4 * math.pi * phase) * 0.012 if not run else -abs(math.sin(2 * math.pi * phase)) * 0.03) * P["H"]
         st["root"] = (0.0, bob)
         rot = st["rot"]
-        rot["spine"] = rot.get("spine", 0) + d * D(10 if run else 3)
-        sw = D(32 if run else 20) * math.sin(2 * math.pi * phase)
+        # (19 Dec 2026, "robotic") the body follows the speed: a smaller swing and lean while setting off / stopping,
+        # the head steadied against the lean, the elbow bending more as the arm swings back
+        u_ = (t - t0) / max(1e-6, t1 - t0)
+        spd = max(0.25, min(1.0, (_trapezoid(min(1.0, u_ + 0.02), t1 - t0, gait) - _trapezoid(max(0.0, u_ - 0.02), t1 - t0, gait))
+                            / 0.04)) if os.environ.get("TVTOON_EASE_WALK", "1") != "0" else 1.0
+        rot["spine"] = rot.get("spine", 0) + d * D(10 if run else 3) * spd
+        rot["head"] = rot.get("head", 0) - d * D(6 if run else 2) * spd
+        sw = D(32 if run else 20) * spd * math.sin(2 * math.pi * phase)
         for s, k in (("a", 1), ("b", -1)):
             sg = 1 if s == "a" else -1
             rot["uarm_" + s] = sg * (k * sw * d * sg) + rot.get("uarm_" + s, 0) * 0.3
-            rot["farm_" + s] = sg * D(-60 if run else -12) - (D(10) * max(0, k * math.sin(2 * math.pi * phase)) * sg)
+            back_ = max(0.0, -k * d * math.sin(2 * math.pi * phase))
+            rot["farm_" + s] = sg * D(-60 if run else -14) - (D(10) * max(0, k * math.sin(2 * math.pi * phase)) * sg) \
+                - sg * D(12) * back_ * spd
             st["hands"][s] = "fist" if run else "relax"
 
     def _sit(self, st, a, seat, P):
