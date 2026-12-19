@@ -2623,6 +2623,10 @@ def arm_parts(spec, P, side):
     scol = {"shirt_trousers": "shirt", "tshirt_shorts": "tshirt", "kurta_dhoti": "kurta", "saree": "blouse",
             "frock": "frock"}[cos["type"]]
     r = P["arm_r"]
+    if os.getenv("TVTOON_LOOSE_CLOTH", "1") != "0" and not spec.get("animal"):
+        # (owner, 19 Dec 2026: "soru soru paa haat gulor upor halka kapor ... body shape normal manush er moto") a
+        # sleeve hangs loose round the arm, and a grown arm is not a stick
+        r = r * (1.22 if sleeve in ("short", "half", "full", "puff") else 1.10)
     inner = 1 if side == "a" else -1
     lw = P["lw"]
 
@@ -2726,6 +2730,8 @@ def leg_parts(spec, P, side):
     gcol = {"shirt_trousers": "trousers", "tshirt_shorts": "shorts", "kurta_dhoti": "dhoti"}.get(typ)
     if cos.get("lower") == "langot":               # (15 Dec 2026) a short langot: bare, strong legs below it
         gcol = None
+    if os.getenv("TVTOON_LOOSE_CLOTH", "1") != "0" and not spec.get("animal"):
+        r = r * (1.28 if gcol == "trousers" else 1.12)   # (19 Dec 2026) trousers hang loose; no stick legs
     parts = []
     if not hidden:
         def th_sil(ctx, C):
