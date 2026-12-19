@@ -594,7 +594,13 @@ class Director:
                         ([speaker] if speaker in self.x else [])
                     if not who_ and not speaker and self.x:
                         who_ = [next(iter(self.x))] if len(self.x) == 1 else []
+                    named_ = bool([w_ for w_ in (self.who_in(cl) or []) if w_ in self.x])
                     for u_ in us:
+                        # (19 Dec 2026) 'দরজায় টোকা পড়ল' names nobody: it is HEARD (the sound), nobody in the picture
+                        # knocks / opens - a person acts a door / bell only when the clause names him (or he speaks)
+                        if u_ in ("knock", "door_open", "door_close", "bell") and not named_ and not \
+                                (speaker and src == str(ln.get("action") or "")):
+                            continue
                         if who_ and (who_[0], u_) not in seen_:
                             seen_.add((who_[0], u_))
                             dur = TH.USES[u_][1]

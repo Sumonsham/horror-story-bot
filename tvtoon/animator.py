@@ -35,13 +35,13 @@ GESTURES = {
     # (24 Nov 2026, the owner's audit: more acting) holding a lantern / torch out, reaching for someone, a hand over
     # the mouth or nose, arms folded while listening
     "hold_lamp": {"a": (22, 96, 96, "fist")},
-    "reach": {"a": (64, 78, 82, "open")},
+    "reach": {"a": (48, 74, 80, "open")},
     "cover_mouth": {"a": ("ik", 0.02, -0.24, -172, "open"), "over": True},
     "arms_crossed": {"a": ("ik", -0.42, 0.40, -150, "fist"), "b": ("ik", -0.42, 0.40, -150, "fist"), "over": True},
     # (2 Dec 2026, owner: "haat vaaj hoi, angul movement hoi") the conversation hands: the elbow really bends, the
     # fingers make the shape the words need
     "hand_chest": {"a": ("ik", -0.16, 0.34, -165, "flat")},                 # "I / me": the hand on one's own chest
-    "offer": {"a": (42, 64, 50, "cup")},                                    # an open palm to the listener
+    "offer": {"a": (20, 72, 66, "cup")},  # (19 Dec 2026: elbow bent, the hand near the body - never a stiff arm held out)                                    # an open palm to the listener
     "stop": {"a": (64, 150, 178, "open")},                                  # a raised palm: stop!
     "chop": {"a": (30, 96, 96, "flat"), "osc": ("a", "farm", 14, 2.1)},     # the hand chops the air on the words
     "count": {"a": (34, 128, 140, "count2")},                               # counting on the fingers
@@ -49,7 +49,7 @@ GESTURES = {
     "head_scratch": {"a": ("ik", 0.62, -0.80, -160, "claw"), "over": True},  # puzzled: scratching the head (not the face)
     "thumbs_up": {"a": (40, 118, 128, "thumbs_up")},
     "pinch_explain": {"a": (26, 86, 104, "pinch")},
-    "spread_arms": {"a": (92, 104, 110, "spread"), "b": (92, 104, 110, "spread")},
+    "spread_arms": {"a": (52, 86, 96, "spread"), "b": (52, 86, 96, "spread")},
 }
 TALK_CYCLE = ["explain", "pinch_explain", "rest", "explain_both", "chop", "offer", "rest", "explain"]
 # (owner, 15 Dec 2026: "stage e perform korche") people in a film talk with quiet hands: mostly at rest, now and then

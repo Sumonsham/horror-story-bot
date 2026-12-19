@@ -442,6 +442,13 @@ def color_script(phase, look):
 def _render_part(spec, audio, out, W, H, fps, sr, work_dir, log=print):
     from tvtoon import scene as SC
     raw = os.path.join(work_dir, os.path.basename(out).replace(".mp4", "_tvtoon.mp4"))
+    try:                                                 # the part's spec kept for a re-render / a check
+        import pickle
+        with open(raw.replace(".mp4", "_spec.pkl"), "wb") as f_:
+            from tvtoon import characters as CH_
+            pickle.dump({"spec": spec, "specs": CH_.SPECS}, f_)
+    except Exception:
+        pass
     _st, sc = SC.render(spec, raw, work_dir=os.path.join(work_dir, "_tvtoon_" + os.path.basename(out).replace(".mp4", "")),
                         log=lambda *a: None)
     d = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", audio],
