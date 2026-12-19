@@ -1504,7 +1504,56 @@ def hair_parts(spec, P):
                                (x0 + s * hw * 0.16 + sx * hw * 0.08, -hh * 0.64 + sy * hh * 0.02), (x0 + s * hw * 0.12, -hh * 0.57),
                                (x0 + s * hw * 0.02, -hh * 0.60), (x0 - s * hw * 0.06, -hh * 0.66)])
 
-        front.append(Part("head", f_sil, None))
+        if HAIR_V6:
+            # (owner, 19 Dec 2026: "kaner paser sada chul ... obossoi change korun") the hair round a bald head is a
+            # fringe of single locks above and behind each ear, falling down and back, the tips stirring in the wind -
+            # no outlined white ring
+            def f_sil6(ctx, C):
+                sx, sy = sw(C)
+                t = C.turn * hw * 0.06
+                ctx.new_path()
+                for s in (-1, 1):
+                    if s * C.turn > 0.55:
+                        continue
+                    x0 = t + s * hw * 0.93
+                    G.ellipse(ctx, x0 + s * hw * 0.03, -hh * 0.66, hw * 0.07, hh * 0.08)
+
+            def f_paint6(ctx, C, col=col):
+                tt, wind, swing = _wind_of(C)
+                sx, sy = sw(C)
+                t = C.turn * hw * 0.06
+                rng = random.Random(int(hh) + 11)
+                dark, light = G.shade(col, 0.62), _lift(col, 0.2)
+                ctx.save()
+                ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+                for s in (-1, 1):
+                    if s * C.turn > 0.55:
+                        continue
+                    x0 = t + s * hw * 0.86                 # on the skull's side, hugging it
+                    for i in range(80):
+                        v = rng.random()                   # from the temple (top) round behind the ear (bottom)
+                        rx = x0 + s * hw * (0.02 + 0.06 * v) - s * hw * 0.03 * (1 - v)
+                        ry = -hh * (0.84 - 0.30 * v)
+                        ln = hh * (0.05 + 0.06 * rng.random()) * (0.7 + 0.5 * v)
+                        fl = (0.2 + 0.6 * min(1.6, wind)) * math.sin(2 * math.pi * tt * (1.3 + rng.random()) + i * 1.1) + swing * 0.6
+                        dx = s * (0.22 + 0.3 * rng.random()) + sx * 0.2 + fl * 0.2
+                        dy = 0.75 + 0.2 * rng.random()
+                        dn = math.hypot(dx, dy)
+                        dx, dy = dx / dn, dy / dn
+                        ex_, ey_ = rx + dx * ln, ry + dy * ln
+                        pc = (rx + dx * ln * 0.5 + s * ln * 0.12, ry + dy * ln * 0.5 - ln * 0.05)
+                        _lock(ctx, (rx, ry), pc, (ex_, ey_), hh * (0.011 + 0.010 * rng.random()),
+                              col if rng.random() < 0.55 else (light if rng.random() < 0.5 else G.shade(col, 0.85)))
+                        ctx.new_path()
+                        ctx.move_to(rx, ry)
+                        ctx.curve_to(pc[0], pc[1], pc[0], pc[1], ex_, ey_)
+                        ctx.set_source_rgba(*dark, 0.5)
+                        ctx.set_line_width(P["lw"] * 0.2)
+                        ctx.stroke()
+                ctx.restore()
+            front.append(Part("head", f_sil6, f_paint6, outline=False))
+        else:
+            front.append(Part("head", f_sil, None))
     elif style == "bun_white":
         def b_sil(ctx, C):
             sx, sy = sw(C)
