@@ -580,6 +580,7 @@ class Perf:
         if tf and tf[0] + 0.2 <= t < tf[0] + 2.5:              # a cold wind of the change throws the hair about
             st["hair"] = (st["hair"][0] + 0.9 * math.sin(t * 13.0), st["hair"][1] - 0.4)
         st["cloth"] = max(-1.0, min(1.0, self.cloth[0] * 5))
+        st["t"], st["wind"] = t, float(getattr(scene, "wind", 0.0) or 0.0)   # (19 Dec 2026) single hairs flutter
         if side_d is not None:
             self._side(st, t, scene, x, side_d, mv, ride, emo, P)
         elif any(b0 <= t < b1 for b0, b1 in self.backs):

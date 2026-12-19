@@ -5,6 +5,7 @@ Drawing = groups in z order. Inside a group the outlines of all parts are stroke
 so the parts of one limb (upper arm, forearm, hand / thigh, shin, foot) join WITHOUT seams or gaps, while separate
 groups (an arm in front of the body) keep their outline. Facial features are separate layers on the head."""
 import math
+import random
 
 import cairo
 
@@ -119,12 +120,129 @@ def _lift(col, k):
     return tuple(min(1.0, c + (1.0 - c) * k) for c in col)
 
 
+HAIR_V6 = os.environ.get("TVTOON_HAIR_V6", "1") != "0"   # (owner, 19 Dec 2026: "prottek ta chul jeno bojha jai, haoa te ure")
+
+
+def _wind_of(C):
+    st = getattr(C, "st", None) or {}
+    sw = st.get("hair", (0.0, 0.0))
+    return float(st.get("t", 0.0)), float(st.get("wind", 0.0)), float(sw[0] if isinstance(sw, (tuple, list)) else 0.0)
+
+
 def _hair_tex(sil, col, P, long_=False):
-    """strands + a sheen over a hair silhouette (head-bone coordinates), clipped to it"""
+    """strands + a sheen over a hair silhouette (head-bone coordinates), clipped to it; with HAIR_V6 every hair is a
+    single fine line flowing from the crown to the hairline / ends, and loose hairs at the outer edge lift and
+    flutter in the wind and with the head's swing"""
     hw, hh, lw = P["head_w"] / 2, P["head_h"], P["lw"]
     dark, light = G.shade(col, 0.55), _lift(col, 0.42 if sum(col) < 0.6 else 0.25)   # (19 Dec 2026) black hair shines too
+    mid = _lift(col, 0.18 if sum(col) < 0.6 else 0.1)
+    rng0 = random.Random(int(sum(col) * 1000) + int(hh))
+
+    def paint_v6(ctx, C):
+        tt, wind, swing = _wind_of(C)
+        t = C.turn * hw * 0.1
+        ctx.save()
+        sil(ctx, C)
+        flat = ctx.copy_path_flat()
+        pts = [q[1] for q in flat if q[0] in (cairo.PATH_MOVE_TO, cairo.PATH_LINE_TO)]
+        if len(pts) < 6:
+            ctx.restore()
+            return
+        xs, ys = [q[0] for q in pts], [q[1] for q in pts]
+        x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
+        crown = (t + hw * 0.22 + C.turn * hw * 0.2, y0 + (y1 - y0) * 0.10)   # the parting / crown the hair grows from
+        # the boundary, evenly resampled
+        seg = [0.0]
+        for a_, b_ in zip(pts, pts[1:] + pts[:1]):
+            seg.append(seg[-1] + math.hypot(b_[0] - a_[0], b_[1] - a_[1]))
+        L_ = seg[-1] or 1.0
+
+        def at(u):
+            d = (u % 1.0) * L_
+            for k in range(len(pts)):
+                if seg[k + 1] >= d:
+                    a_, b_ = pts[k], pts[(k + 1) % len(pts)]
+                    f_ = (d - seg[k]) / max(1e-6, seg[k + 1] - seg[k])
+                    return a_[0] + (b_[0] - a_[0]) * f_, a_[1] + (b_[1] - a_[1]) * f_
+            return pts[0]
+        ctx.clip()
+        ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        rng = random.Random(rng0.random())
+        n = 150 if not long_ else 190
+        for i in range(n):                              # single hairs, crown -> edge, each its own curve and tone
+            u = (i + rng.random() * 0.8) / n
+            bx, by = at(u)
+            r0 = 0.12 + rng.random() * 0.40                # starts spread along the parting, not one star point
+            sx_ = crown[0] + (bx - crown[0]) * r0
+            sy_ = y0 + (y1 - y0) * 0.03 + (by - y0) * r0 * 0.55
+            ex_, ey_ = crown[0] + (bx - crown[0]) * 1.04, crown[1] + (by - crown[1]) * 1.04
+            dx, dy = ex_ - sx_, ey_ - sy_
+            ln = math.hypot(dx, dy) or 1.0
+            nx_, ny_ = -dy / ln, dx / ln
+            bend = (rng.random() - 0.5) * ln * 0.22 + (swing * 0.35 + wind * 0.12 * math.sin(2 * math.pi * tt * 1.3 + i * 0.37)) * hw * 0.05
+            c1 = (sx_ + dx * 0.35 + nx_ * bend, sy_ + dy * 0.35 + ny_ * bend)
+            c2 = (sx_ + dx * 0.7 + nx_ * bend * 0.6, sy_ + dy * 0.7 + ny_ * bend * 0.6)
+            ctx.new_path()
+            ctx.move_to(sx_, sy_)
+            ctx.curve_to(c1[0], c1[1], c2[0], c2[1], ex_, ey_)
+            k_ = rng.random()
+            c_ = dark if k_ < 0.45 else (mid if k_ < 0.8 else light)
+            ctx.set_source_rgba(*c_, 0.55 if c_ is dark else (0.4 if c_ is mid else 0.32))
+            ctx.set_line_width(lw * (0.22 + 0.16 * rng.random()))
+            ctx.stroke()
+        g = cairo.LinearGradient(0, y0, 0, y0 + (y1 - y0) * 0.45)   # the sheen: a band of light lines, not a smear
+        g.add_color_stop_rgba(0.0, *light, 0.0)
+        g.add_color_stop_rgba(0.5, *light, 0.22)
+        g.add_color_stop_rgba(1.0, *light, 0.0)
+        ctx.new_path()
+        G.ellipse(ctx, t + hw * 0.15, y0 + (y1 - y0) * 0.22, hw * 0.8, (y1 - y0) * 0.09, -0.18)
+        ctx.set_source(g)
+        ctx.fill()
+        ctx.restore()
+        # loose hairs over the outer edge (NOT clipped): they lift and flutter in the wind
+        ctx.save()
+        ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        rng = random.Random(rng0.random() + 7)
+        cx_, cy_ = (x0 + x1) / 2, (y0 + y1) / 2
+        nf = 60 if not long_ else 80
+        for i in range(nf):
+            u = (i + rng.random()) / nf
+            bx, by = at(u)
+            if by > cy_ + (y1 - y0) * (0.45 if long_ else 0.05):   # only the top / sides (not under the chin)
+                continue
+            if ((bx - t) / (hw * 0.98)) ** 2 + ((by + hh * 0.56) / (hh * 0.58)) ** 2 < 1.0:
+                continue                                  # the hairline over the face: no loose hairs on the forehead
+            ox, oy = bx - cx_, by - cy_
+            on = math.hypot(ox, oy) or 1.0
+            ox, oy = ox / on, oy / on                     # out of the hair
+            ax, ay = at(u + 0.004)
+            tx, ty = ax - bx, ay - by
+            tn = math.hypot(tx, ty) or 1.0
+            tx, ty = tx / tn, ty / tn                     # along the hair's edge
+            if tx * (1 if ox >= 0 else -1) < 0:
+                tx, ty = -tx, -ty                         # the hair lies down the way the edge falls (away from the top)
+            ln = hh * (0.03 + 0.05 * rng.random()) * (1.4 if long_ else 1.0)
+            fl = math.sin(2 * math.pi * tt * (1.4 + rng.random()) + i * 1.7)
+            lift = (0.25 + 0.75 * min(1.6, wind)) * (0.6 + 0.4 * fl) + swing * 0.6   # the wind lifts it off the head
+            dx = tx * 0.75 + ox * (0.25 + 0.5 * lift) + wind * 0.25 * fl
+            dy = ty * 0.75 + oy * (0.25 + 0.5 * lift)
+            dn = math.hypot(dx, dy) or 1.0
+            dx, dy = dx / dn, dy / dn
+            sx_, sy_ = bx - ox * ln * 0.35, by - oy * ln * 0.35
+            ex_, ey_ = bx + dx * ln, by + dy * ln
+            curl = (0.35 + 0.3 * fl) * ln
+            ctx.new_path()
+            ctx.move_to(sx_, sy_)
+            ctx.curve_to(bx + dx * ln * 0.3, by + dy * ln * 0.3, ex_ - dy * curl * 0.6 - dx * ln * 0.2, ey_ + dx * curl * 0.6 - dy * ln * 0.2,
+                         ex_ - dy * curl, ey_ + dx * curl)
+            ctx.set_source_rgba(*(dark if i % 3 else mid), 0.75)
+            ctx.set_line_width(lw * (0.25 + 0.12 * rng.random()))
+            ctx.stroke()
+        ctx.restore()
 
     def paint(ctx, C):
+        if HAIR_V6:
+            return paint_v6(ctx, C)
         t = C.turn * hw * 0.1
         ctx.save()
         sil(ctx, C)
@@ -145,23 +263,6 @@ def _hair_tex(sil, col, P, long_=False):
             ctx.set_source_rgba(*c_, 0.6 if i % 2 == 0 else 0.42)
             ctx.set_line_width(lw * (0.5 if i % 2 == 0 else 0.32))
             ctx.stroke()
-        if long_:                                       # long hair falls in strands below the ears
-            for i in range(16):
-                x_ = -hw * 1.5 + hw * 3.0 * i / 15
-                ctx.new_path()
-                ctx.move_to(x_, -hh * 0.55)
-                ctx.curve_to(x_ + hw * 0.08, -hh * 0.1, x_ - hw * 0.08, hh * 0.5, x_ + hw * 0.03, hh * 1.8)
-                ctx.set_source_rgba(*(dark if i % 2 else light), 0.45 if i % 2 else 0.28)
-                ctx.set_line_width(lw * 0.5)
-                ctx.stroke()
-        g = cairo.LinearGradient(0, -hh * 1.25, 0, -hh * 0.75)   # a soft sheen band across the top
-        g.add_color_stop_rgba(0.0, 1, 1, 1, 0.0)
-        g.add_color_stop_rgba(0.45, *light, 0.55)
-        g.add_color_stop_rgba(0.6, 1, 1, 1, 0.0)
-        ctx.new_path()
-        G.ellipse(ctx, t + hw * 0.15, -hh * 1.0, hw * 0.75, hh * 0.13, -0.18)
-        ctx.set_source(g)
-        ctx.fill()
         ctx.restore()
     return paint
 
@@ -190,6 +291,57 @@ def _button_shine(ctx, x, y, r):
         G.ellipse(ctx, x + dx * r, y + r * 0.15, r * 0.12, r * 0.12)
         ctx.set_source_rgba(0.2, 0.15, 0.1, 0.6)
         ctx.fill()
+
+
+def _moustache_hairs(ctx, C, P, col, mx, yy, w, hh, clip):
+    """a moustache of single hairs: each grows from the upper lip out and down; clip=False draws only the tips that
+    stick out past its edge (they stir in the wind)"""
+    tt, wind, swing = _wind_of(C)
+    dark, light = G.shade(col, 0.5), _lift(col, 0.35 if sum(col) < 0.6 else 0.2)
+    rng = random.Random(int(w * 10) + 3)
+    ctx.save()
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    n = 70 if clip else 26
+    for i in range(n):
+        u = (i + rng.random()) / n * 2 - 1                # -1 .. 1 across the moustache
+        side = 1 if u >= 0 else -1
+        x0 = mx + u * w * 0.92
+        y0 = yy - hh * (0.03 - 0.025 * abs(u) ** 1.6) + rng.random() * hh * 0.012
+        ln = hh * (0.045 + 0.02 * rng.random()) * (1.0 if clip else 1.25)
+        fl = (0.15 + 0.5 * min(1.5, wind)) * math.sin(2 * math.pi * tt * (2.0 + rng.random()) + i) + swing * 0.3
+        x1 = x0 + side * ln * (0.25 + 0.5 * abs(u)) + fl * ln * 0.25
+        y1 = y0 + ln * (0.95 - 0.3 * abs(u))
+        ctx.new_path()
+        ctx.move_to(x0, y0)
+        ctx.curve_to(x0 + side * ln * 0.1, y0 + ln * 0.4, x1 - side * ln * 0.05, y1 - ln * 0.2, x1, y1)
+        c_ = dark if rng.random() < 0.55 else light
+        ctx.set_source_rgba(*c_, (0.7 if clip else 0.8) if c_ is dark else 0.55)
+        ctx.set_line_width(P["lw"] * (0.22 + 0.12 * rng.random()))
+        ctx.stroke()
+    ctx.restore()
+
+
+def _beard_hairs(ctx, C, P, bcol, mx, my, hw, hh, amt):
+    """loose single hairs along a beard's lower edge, hanging and stirring in the wind"""
+    tt, wind, swing = _wind_of(C)
+    dark, light = G.shade(bcol, 0.55), _lift(bcol, 0.3)
+    rng = random.Random(int(hw * 10) + 5)
+    yb = my + hh * (0.26 + 0.1 * amt)
+    ctx.save()
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    for i in range(40):
+        u = (i + rng.random()) / 40 * 2 - 1
+        x0 = mx + u * hw * 0.55
+        y0 = yb - hh * 0.05 - (abs(u) ** 1.8) * hh * (0.16 + 0.06 * amt)
+        ln = hh * (0.03 + 0.04 * rng.random())
+        fl = (0.2 + 0.6 * min(1.5, wind)) * math.sin(2 * math.pi * tt * (1.5 + rng.random()) + i * 1.3) + swing * 0.5
+        ctx.new_path()
+        ctx.move_to(x0, y0)
+        ctx.curve_to(x0 + u * ln * 0.2, y0 + ln * 0.5, x0 + fl * ln * 0.3, y0 + ln * 0.8, x0 + u * ln * 0.3 + fl * ln * 0.45, y0 + ln * 1.2)
+        ctx.set_source_rgba(*(dark if i % 3 else light), 0.75)
+        ctx.set_line_width(P["lw"] * (0.22 + 0.12 * rng.random()))
+        ctx.stroke()
+    ctx.restore()
 
 
 def _hair_strokes(ctx, pts_fn, col, lw, n, rng_seed=0):
@@ -1066,7 +1218,18 @@ def draw_face(ctx, C):
         G.smooth(ctx, [(mx, yy - hh * 0.035), (mx + w * 0.5, yy - hh * 0.04), (mx + w, yy + hh * 0.02), (mx + w * 0.55, yy + hh * 0.025),
                        (mx, yy + hh * 0.005), (mx - w * 0.55, yy + hh * 0.025), (mx - w, yy + hh * 0.02), (mx - w * 0.5, yy - hh * 0.04)])
         fill(ctx, col)
-        if FACE_V5:                                       # hair texture: strokes growing out and down from the middle
+        if HAIR_V6:                                       # (19 Dec 2026) single hairs, tips past the edge, wind-stirred
+            ctx.save()
+            ctx.clip_preserve()
+            ctx.new_path()
+            _moustache_hairs(ctx, C, P, col, mx, yy, w, hh, clip=True)
+            ctx.restore()
+            ctx.new_path()
+            G.smooth(ctx, [(mx, yy - hh * 0.035), (mx + w * 0.5, yy - hh * 0.04), (mx + w, yy + hh * 0.02), (mx + w * 0.55, yy + hh * 0.025),
+                           (mx, yy + hh * 0.005), (mx - w * 0.55, yy + hh * 0.025), (mx - w, yy + hh * 0.02), (mx - w * 0.5, yy - hh * 0.04)])
+            stroke(ctx, G.shade(col, 0.45), P["lw"] * 0.35)
+            _moustache_hairs(ctx, C, P, col, mx, yy, w, hh, clip=False)
+        elif FACE_V5:                                     # hair texture: strokes growing out and down from the middle
             ctx.save()
             ctx.clip_preserve()
             _hair_strokes(ctx, lambda i, n: ((mx + (i / (n - 1) - 0.5) * w * 1.7, yy - hh * 0.03),
@@ -1077,7 +1240,10 @@ def draw_face(ctx, C):
             ctx.set_source(g_)
             ctx.paint()
             ctx.restore()
-        stroke(ctx, LINE, P["lw"] * 0.9)
+        if not HAIR_V6:
+            stroke(ctx, LINE, P["lw"] * 0.9)
+        else:
+            ctx.new_path()
     if face.get("cheek", 0) > 0.05 and STYLE_V3 and REAL_FACE and _man(spec):
         pass                                                # (a grown man's smile: no pink cheeks)
     elif face.get("cheek", 0) > 0.05 and STYLE_V3:            # v3: a smile lifts soft round cheeks (no lines -
@@ -1133,8 +1299,12 @@ def draw_face(ctx, C):
             ctx.set_source(g_)
             ctx.paint()
             ctx.restore()
-        stroke(ctx, LINE, P["lw"] * 0.8)
-        if FACE_V5:                                       # a few tufts at the lower edge (not a cut-out shield)
+        if HAIR_V6:
+            stroke(ctx, G.shade(bcol, 0.5), P["lw"] * 0.4)
+            _beard_hairs(ctx, C, P, bcol, mx, my, hw, hh, f["beard"])
+        else:
+            stroke(ctx, LINE, P["lw"] * 0.8)
+        if FACE_V5 and not HAIR_V6:                       # a few tufts at the lower edge (not a cut-out shield)
             for k_ in range(5):
                 bx_ = mx + (k_ / 4 - 0.5) * hw * 0.7
                 by_ = my + hh * (0.24 + 0.1 * f["beard"]) - abs(k_ / 4 - 0.5) * hh * 0.12
