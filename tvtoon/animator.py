@@ -49,7 +49,9 @@ GESTURES = {
     "head_scratch": {"a": ("ik", 0.78, -0.86, -150, "claw"), "over": True},  # puzzled: scratching the head (not the face)
     "thumbs_up": {"a": (40, 118, 128, "thumbs_up")},
     "pinch_explain": {"a": (26, 86, 104, "pinch")},
-    "spread_arms": {"a": (52, 86, 96, "spread"), "b": (52, 86, 96, "spread")},
+    # (19 Dec 2026, the 1 PM cartoon: 52/86 held both arms straight out like a T in the chest-up shot) "so big":
+    # upper arms low and out, the elbows clearly bent, the forearms opening outward
+    "spread_arms": {"a": (30, 100, 118, "spread"), "b": (30, 100, 118, "spread")},
 }
 TALK_CYCLE = ["explain", "pinch_explain", "rest", "explain_both", "chop", "offer", "rest", "explain"]
 # (owner, 15 Dec 2026: "stage e perform korche") people in a film talk with quiet hands: mostly at rest, now and then
