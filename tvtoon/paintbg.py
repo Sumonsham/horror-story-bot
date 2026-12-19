@@ -525,7 +525,8 @@ def floor_line(img, path=None, log=print):
                                                              "data": base64.b64encode(buf.getvalue()).decode()}},
                                             {"text": FLOOR_ASK}]}],
                     "generationConfig": {"temperature": 0.1, "responseMimeType": "application/json"}}
-            for m in ("gemini-flash-lite-latest", "gemini-flash-latest"):
+            from tvtoon import gkeys as _GK
+            for key, m in [(k_, m_) for k_ in (_GK.keys() or [key]) for m_ in ("gemini-flash-lite-latest", "gemini-flash-latest")]:
                 r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent",
                                   headers={"x-goog-api-key": key}, json=body, timeout=60)
                 if r.status_code != 200:

@@ -80,7 +80,12 @@ def ask(lines, people, place="", sky=False, log=print, cache_dir=None):
                         sky=" (IN THE SKY: everyone is in the air)" if sky else "",
                         people="; ".join(f"{k}: {v}" for k, v in people.items()),
                         lines="\n".join(f"{i}. {sp}: {str(tx)[:300]}" for i, (sp, tx) in enumerate(lines)))
-    js = _call(prompt, key)
+    js = None
+    from tvtoon import gkeys as _GK
+    for k_ in _GK.keys() or [key]:                     # (19 Dec 2026) the next key when one gives no answer
+        js = _call(prompt, k_)
+        if js:
+            break
     out = {}
     for row in (js or {}).get("lines", []) if isinstance(js, dict) else []:
         try:

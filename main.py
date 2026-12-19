@@ -1078,12 +1078,11 @@ def next_idea(history, also_used=()):
 def _yt_watch(vid, prompt_):
     """(18 Dec 2026) Gemini WATCHES a public YouTube video (its first 8 minutes, low resolution) and answers JSON"""
     import brain as _brv
-    k_ = env("GEMINI_API_KEY")
-    if not k_ or MOCK:
+    if MOCK or not _brv.gemini_keys():
         return None
-    return _brv._gemini([{"fileData": {"fileUri": f"https://www.youtube.com/watch?v={vid}"},
-                          "videoMetadata": {"startOffset": "0s", "endOffset": f"{int(env('YT_WATCH_SEC') or 1500)}s"}},
-                         {"text": prompt_}], k_, extras.helper_models(k_)[:3], log, video=True)
+    return _brv.gemini_any([{"fileData": {"fileUri": f"https://www.youtube.com/watch?v={vid}"},
+                             "videoMetadata": {"startOffset": "0s", "endOffset": f"{int(env('YT_WATCH_SEC') or 1500)}s"}},
+                            {"text": prompt_}], log, video=True, models_fn=lambda k_: extras.helper_models(k_)[:3])
 
 
 def pick_theme(history):
@@ -17024,12 +17023,10 @@ def main():
             if _SST.on():
                 def _sst_video(vid, prompt_):
                     import brain as _brv
-                    k_ = env("GEMINI_API_KEY")
-                    if not k_:
-                        return None
-                    return _brv._gemini([{"fileData": {"fileUri": f"https://www.youtube.com/watch?v={vid}"},
-                                          "videoMetadata": {"startOffset": "0s", "endOffset": "300s"}},
-                                         {"text": prompt_}], k_, extras.helper_models(k_)[:3], log, video=True)
+                    return _brv.gemini_any([{"fileData": {"fileUri": f"https://www.youtube.com/watch?v={vid}"},
+                                             "videoMetadata": {"startOffset": "0s", "endOffset": "300s"}},
+                                            {"text": prompt_}], log, video=True,
+                                           models_fn=lambda k_: extras.helper_models(k_)[:3])
                 _ref = None
                 try:                                 # (owner, 18 Dec 2026) the slot's model video's sheet is the
                     import yt_model as _YTMr         # reference for every shop / thing / vehicle / place

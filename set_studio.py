@@ -127,15 +127,22 @@ def kind_of(text):
     return "bush"
 
 
+_OUT = set()
+
+
 def gemini_text(prompt, timeout=180):
     """a plain text answer from Gemini (any configured key, a few models) - for a bot without its own writer call"""
     import requests
-    keys = [os.environ.get(k) for k in ("GEMINI_API_KEY", "GEMINI_API_KEY_2", "GEMINI_API_KEY_3") if os.environ.get(k)]
+    keys = list(dict.fromkeys(os.environ.get(k) for k in ("GEMINI_API_KEY", "GEMINI_API_KEY_2", "GEMINI_API_KEY_3",
+                                                           "GEMINI_API_KEY_4", "GEMINI_API_KEY_5", "GEMINI_API_KEY_6")
+                              if os.environ.get(k)))
     if not keys or os.environ.get("MOCK") == "1":
         return None
     why = []
-    for key in keys:
+    for ki, key in enumerate(keys):                     # (owner, 19 Dec 2026) every key in turn: one runs out -> next
         for model in ("gemini-flash-latest", "gemini-flash-lite-latest", "gemini-2.5-flash", "gemini-2.0-flash"):
+            if (key, model) in _OUT:
+                continue
             try:
                 r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
                                   headers={"x-goog-api-key": key}, timeout=timeout,
@@ -149,7 +156,9 @@ def gemini_text(prompt, timeout=180):
                         return txt
                     why.append(f"{model}: empty")
                 else:
-                    why.append(f"{model}: {r.status_code}")
+                    why.append(f"key{ki + 1} {model}: {r.status_code}")
+                    if r.status_code in (429, 403, 404):
+                        _OUT.add((key, model))         # (not asked again in this run)
             except Exception as e:
                 why.append(f"{model}: {str(e)[:40]}")
                 continue

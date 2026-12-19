@@ -63,8 +63,10 @@ def inspect(path, info="", log=print):
                                     {"text": ASK.format(info=info or "")}]}],
             "generationConfig": {"temperature": 0.1, "responseMimeType": "application/json",
                                  "mediaResolution": "MEDIA_RESOLUTION_LOW"}}
-    for m in (os.environ.get("TVTOON_INSPECT_MODELS") or ",".join(MODELS)).split(","):
-        try:
+    from tvtoon import gkeys as _GK
+    for key, m in [(k_, m_) for k_ in (_GK.keys() or [key])
+                   for m_ in (os.environ.get("TVTOON_INSPECT_MODELS") or ",".join(MODELS)).split(",")]:
+        try:                                         # (19 Dec 2026) every key in turn
             r = requests.post(f"{GEMINI_BASE}/models/{m.strip()}:generateContent", headers={"x-goog-api-key": key},
                               json=body, timeout=180)
             if not r.ok:

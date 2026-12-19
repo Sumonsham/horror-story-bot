@@ -142,7 +142,7 @@ def _ask(prompt):
         return None
     try:
         from tvtoon import director_ai as DA
-        for k in [os.environ.get(x) for x in ("GEMINI_API_KEY", "GEMINI_API_KEY_2", "GEMINI_API_KEY_3")]:
+        for k in dict.fromkeys(os.environ.get(x) for x in ("GEMINI_API_KEY", "GEMINI_API_KEY_2", "GEMINI_API_KEY_3", "GEMINI_API_KEY_4", "GEMINI_API_KEY_5", "GEMINI_API_KEY_6")):
             if k:
                 r = DA._call(prompt, k, timeout=120)
                 if isinstance(r, dict) and r.get("scenes"):

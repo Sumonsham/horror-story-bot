@@ -102,15 +102,15 @@ def _png(cid, path):
 
 def _vision(prompt, paths):
     import requests
-    key = os.environ.get("GEMINI_API_KEY")
-    if not key or os.environ.get("MOCK") == "1":
+    keys = list(dict.fromkeys(os.environ.get(k) for k in ("GEMINI_API_KEY", "GEMINI_API_KEY_2", "GEMINI_API_KEY_3", "GEMINI_API_KEY_4", "GEMINI_API_KEY_5", "GEMINI_API_KEY_6") if os.environ.get(k)))
+    if not keys or os.environ.get("MOCK") == "1":
         return None
     parts = [{"text": prompt}]
     for p in paths:
         with open(p, "rb") as f:
             parts.append({"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(f.read()).decode()}})
-    for model in ("gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"):
-        try:
+    for key, model in [(k_, m_) for k_ in keys for m_ in ("gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash")]:
+        try:                                         # (19 Dec 2026) every key in turn
             r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
                               headers={"x-goog-api-key": key}, timeout=120,
                               json={"contents": [{"parts": parts}],

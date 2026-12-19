@@ -178,16 +178,46 @@ Answer ONLY JSON:
                what this video teaches; drop weak or repeated ones; nothing about plot)"]}}"""
 
 
+GEM_KEY_NAMES = ("GEMINI_API_KEY", "GEMINI_API_KEY_2", "GEMINI_API_KEY_3", "GEMINI_API_KEY_4", "GEMINI_API_KEY_5",
+                 "GEMINI_API_KEY_6")
+KEY_OUT = set()       # keys that answered 429 on every model this run: the next key is used at once
+
+
+def gemini_keys():
+    """(owner, 19 Dec 2026: "multiple gemini api ... switch korar bebostha") every configured Gemini text key, the
+    ones that ran out in this run last"""
+    ks = list(dict.fromkeys(os.environ.get(n) for n in GEM_KEY_NAMES if os.environ.get(n)))
+    return [k for k in ks if k not in KEY_OUT] + [k for k in ks if k in KEY_OUT]
+
+
+def gemini_any(parts, log, video=False, models_fn=None):
+    """_gemini on every key in turn until one answers (a refused / exhausted key -> the next key)"""
+    for n, k in enumerate(gemini_keys()):
+        if k in KEY_OUT and n:
+            continue
+        models = list(models_fn(k)) if models_fn else ["gemini-flash-latest", "gemini-2.5-flash", "gemini-2.0-flash"]
+        r = _gemini(parts, k, models, log, video)
+        if r is not None:
+            return r
+        log(f"  brain: Gemini key {n + 1} gave no answer - the next key is tried")
+    return None
+
+
 def _gemini(parts, key, models, log, video=False):
     cfg = {"temperature": 0.3, "responseMimeType": "application/json"}
     if video:
         cfg["mediaResolution"] = "MEDIA_RESOLUTION_LOW"
+    n429 = 0
     for m in models:
         try:
             r = requests.post(f"{GEMINI_BASE}/models/{m}:generateContent", headers={"x-goog-api-key": key},
                               json={"contents": [{"parts": parts}], "generationConfig": cfg}, timeout=300)
             if not r.ok:
                 log(f"  brain: {m} answered {r.status_code}")
+                if r.status_code in (429, 403):
+                    n429 += 1
+                    if n429 == len(models):
+                        KEY_OUT.add(key)
                 continue
             txt = "".join(p.get("text", "") for p in r.json()["candidates"][0]["content"]["parts"] if not p.get("thought"))
             m_ = re.search(r"\{.*\}", txt, re.S)
