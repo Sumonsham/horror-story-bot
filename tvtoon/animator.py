@@ -46,7 +46,7 @@ GESTURES = {
     "chop": {"a": (30, 96, 96, "flat"), "osc": ("a", "farm", 14, 2.1)},     # the hand chops the air on the words
     "count": {"a": (34, 128, 140, "count2")},                               # counting on the fingers
     "beckon": {"a": (40, 98, 122, "open"), "osc": ("a", "hand", 28, 1.7)},  # come here
-    "head_scratch": {"a": ("ik", 0.62, -0.80, -160, "claw"), "over": True},  # puzzled: scratching the head (not the face)
+    "head_scratch": {"a": ("ik", 0.78, -0.86, -150, "claw"), "over": True},  # puzzled: scratching the head (not the face)
     "thumbs_up": {"a": (40, 118, 128, "thumbs_up")},
     "pinch_explain": {"a": (26, 86, 104, "pinch")},
     "spread_arms": {"a": (52, 86, 96, "spread"), "b": (52, 86, 96, "spread")},
@@ -921,7 +921,10 @@ def solve_legs(pp, st, W, x, ground_y, scale, t_world=None):
             sgn = -1 if side == "a" else 1
             sh = W["uarm_" + side].transform_point(0, 0)
             tgt = W["spine"].transform_point(sgn * tx * P["shoulder"], -T + ty * T)
-            up, low = R.two_bone_ik(sh, tgt, P["uarm"] * scale, P["farm"] * scale, knee_x=sgn)
+            # (owner, 19 Dec 2026, a reel frame: the arm crossed the face to scratch the head) a hand that goes up to
+            # the head keeps its elbow OUT to its own side - the forearm never lies across the face
+            up, low = R.two_bone_ik(sh, tgt, P["uarm"] * scale, P["farm"] * scale,
+                                    knee_x=(-sgn if ty < -0.3 else sgn))
             cur_u = rot.get("uarm_" + side, 0.0)
             cur_f = rot.get("farm_" + side, 0.0)
             rest_u = sk.bones["uarm_" + side][3]

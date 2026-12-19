@@ -45,7 +45,9 @@ def _ink_marks(ctx, p, base, C, spec, lw):
                                                  .encode()).hexdigest()[:8], 16))   # the same marks in every process
     col = C.col.get(base, (0.5, 0.5, 0.5))
     if cloth:
-        for i in range(max(3, int(w * h / max(1.0, (lw * 26) ** 2)))):   # soft blotches, a deeper / lighter tone
+        # (owner, 19 Dec 2026: the round blotches read as stains / dirt on the clothes) no blotches unless asked -
+        # only a few soft fold strokes (TVTOON_CLOTH_BLOTCH=1 = the blotches back)
+        for i in range(max(3, int(w * h / max(1.0, (lw * 26) ** 2))) if os.getenv("TVTOON_CLOTH_BLOTCH", "0") == "1" else 0):
             cx, cy = x0 + rng.random() * w, y0 + rng.random() * h
             r = lw * rng.uniform(2.5, 6.0)
             k = rng.choice((0.72, 0.78, 1.15))
@@ -58,7 +60,7 @@ def _ink_marks(ctx, p, base, C, spec, lw):
             ctx.restore()
             ctx.set_source_rgba(*G.shade(col, k), 0.7)
             ctx.fill()
-        ctx.set_source_rgba(*G.shade(col, 0.62), 0.8)       # a few short fold strokes
+        ctx.set_source_rgba(*G.shade(col, 0.70), 0.55)      # a few short, soft fold strokes
         ctx.set_line_width(lw * 0.55)
         ctx.set_line_cap(cairo.LINE_CAP_ROUND)
         for i in range(max(2, int(h / (lw * 22)))):
@@ -1925,6 +1927,9 @@ def body_parts(spec, P):
 
         def pel_sil(ctx, C):
             hp = P["hip"] * (1 - 0.1 * abs(C.body_turn))
+            if typ == "kurta_dhoti" and os.getenv("TVTOON_KURTA_FALL", "1") != "0" and not cos.get("bare") \
+                    and cos.get("sleeve") != "none":
+                hp = min(hp, P["shoulder"] * 0.82)          # (19 Dec 2026) hidden under the kurta, never beside it
             ctx.new_path()
             G.smooth(ctx, [(-hp * 0.97, -P["pelvis_up"] * 1.2), (hp * 0.97, -P["pelvis_up"] * 1.2), (hp * 0.99, H * 0.03),
                            (hp * 0.45, H * 0.055), (0, H * 0.045), (-hp * 0.45, H * 0.055), (-hp * 0.99, H * 0.03)], tension=0.15)
@@ -1953,6 +1958,8 @@ def body_parts(spec, P):
             kb = C.local("root", *C.sk.joint(C.W, "shin_b", 0.0))
             r = P["leg_r"]
             hp = P["hip"] * 1.02
+            if os.getenv("TVTOON_KURTA_FALL", "1") != "0" and not cos.get("bare") and cos.get("sleeve") != "none":
+                hp = min(hp, P["shoulder"] * 0.84)          # (19 Dec 2026) the dhoti's top stays under the kurta
             top = -P["pelvis_up"] * 1.1
             lo_a, lo_b = ka[1] + P["shin"] * 0.18, kb[1] + P["shin"] * 0.18
             if cos.get("lower") == "langot":                # (Hanuman's / a wrestler's short dhoti: above the knees)
@@ -2106,6 +2113,16 @@ def body_parts(spec, P):
             fl = (1.07 if P["belly"] < 0.05 else 1.02) if SHAPE_V2 else 1.18   # (a bell 1.18 read as a box)
             for i_ in ((0, 1, -1, -2) if STYLE_V4 else (0, -1)):
                 pts[i_] = (pts[i_][0] * fl, pts[i_][1])
+            if os.getenv("TVTOON_KURTA_FALL", "1") != "0" and not cos.get("bare"):
+                # (owner, 19 Dec 2026: "komor er jaiga ... baire bar kore ... gacher guri") a kurta falls from the
+                # shoulders: below the chest it is never wider than 0.9 of the shoulders and never bulges out at the
+                # hips - it narrows a little to the waist and then hangs nearly straight to the hem
+                shw = P["shoulder"]
+                for i_, (px_, py_) in enumerate(pts):
+                    if py_ > -0.55 * T:
+                        lim = shw * 0.88
+                        if abs(px_) > lim:
+                            pts[i_] = (math.copysign(lim, px_), py_)
         return pts
 
     def t_sil(ctx, C):
