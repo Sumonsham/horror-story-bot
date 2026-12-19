@@ -1,0 +1,26 @@
+{
+ "autodiscover": true,
+ "topic_mode": "AUTO_DISCOVER",
+ "autopublish": true,
+ "destinations": {
+  "youtube": true,
+  "facebook": true,
+  "podcast": true
+ },
+ "paused": null,
+ "user_topics": [],
+ "handled": [
+  390954470,
+  390954471,
+  390954480
+ ],
+ "updated": "2026-12-10T07:07+00:00",
+ "menu": "9422da2c55",
+ "nl_seen": [
+  390954531,
+  390954535,
+  390954542,
+  390954546,
+  390954552
+ ]
+}
