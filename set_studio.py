@@ -639,6 +639,64 @@ def _paste(canvas, rgba, cx, base_y, height, flip=False, dark=1.0, kind=None, ha
             reg[..., 2][m] = 60
 
 
+# (owner, 19 Dec 2026: "kokhono gacher pata manush er theke ki kore boro hoi. Logic use korun") every element at
+# its REAL size next to a person standing at the same depth: metres -> the set's pixels (a 1.7 m person on the feet
+# line 0.86 H is ~0.27 H tall in the set), smaller toward the horizon, a little bigger in the foreground
+REAL_M = {"tree": 8.0, "palm": 9.0, "banana": 3.2, "bamboo": 7.0, "bush": 1.0, "grass": 0.45, "hut": 4.0, "house": 6.5,
+          "temple": 8.0, "well": 1.2, "fence": 1.2, "lamp": 4.0, "rock": 0.6, "haystack": 2.2, "boat": 1.0, "shop": 3.5,
+          "wall": 2.5, "gate": 3.2, "cremation": 1.0, "stump": 0.6, "cloud": 0.0, "pond": 0.0}
+
+
+def real_size(kind, base_y, hz, H, fallback):
+    if os.environ.get("SET_REAL_SIZE", "1") == "0" or not REAL_M.get(kind):
+        return fallback
+    persp = max(0.22, min(1.25, (base_y - hz) / max(1.0, 0.86 * H - hz)))
+    return REAL_M[kind] / 1.7 * 0.27 * H * persp
+
+
+def _pond(img, sp, pal, rng, hz, W, H, open_l, open_r, night):
+    """(owner, 19 Dec 2026: "pukur thakbe, pukur paar thakbe, pukure chaya porbe") a real pond: an earthen bank with
+    grass, the water mirroring what stands behind it (sky, trees), ripple lines; marked as water for the film"""
+    import cv2
+    left = rng.random() < 0.5
+    cx = rng.uniform(W * 0.10, open_l * 0.75) if left else rng.uniform(open_r * 1.25, W * 0.90)
+    cy = hz + H * rng.uniform(0.12, 0.16)
+    rx, ry = W * rng.uniform(0.22, 0.28), H * rng.uniform(0.065, 0.085)
+    bank = tuple(int(v * 0.72) for v in np.array(_rgb(pal["ground"])) * 255)
+    cv2.ellipse(img, (int(cx), int(cy + ry * 0.25)), (int(rx * 1.07), int(ry * 1.35)), 0, 0, 360, bank, -1, cv2.LINE_AA)
+    mask = np.zeros(img.shape[:2], np.uint8)
+    cv2.ellipse(mask, (int(cx), int(cy)), (int(rx), int(ry)), 0, 0, 360, 255, -1, cv2.LINE_AA)
+    y0, y1 = int(cy - ry), int(cy + ry)
+    x0, x1 = max(0, int(cx - rx)), min(W, int(cx + rx))
+    src_h = int((y1 - y0) * 2.2)                       # what stands above the water's far edge, mirrored
+    sy0 = max(0, y0 - src_h)
+    above = img[sy0:y0, x0:x1]
+    if above.size:
+        refl = cv2.resize(above[::-1], (x1 - x0, y1 - y0), interpolation=cv2.INTER_AREA)
+        refl = cv2.GaussianBlur(refl, (0, 0), 1.6)
+        wc = np.array(_rgb("#24384a" if night else "#5d7f8e"), np.float32) * 255
+        refl = (refl.astype(np.float32) * 0.55 + wc * 0.45) * (0.78 if night else 0.9)
+        for k in range(y1 - y0):                        # ripple lines break the mirror a little
+            if k % 7 == 0:
+                refl[k] = refl[k] * 0.85 + 255 * 0.08
+        sub = img[y0:y1, x0:x1].astype(np.float32)
+        m = (mask[y0:y1, x0:x1] / 255.0)[..., None]
+        img[y0:y1, x0:x1] = (sub * (1 - m) + refl * m).astype(np.uint8)
+    cv2.ellipse(img, (int(cx), int(cy)), (int(rx), int(ry)), 0, 0, 360, tuple(int(v * 0.6) for v in bank), 3, cv2.LINE_AA)
+    gc = np.array(_rgb(pal["leaf2"])) * 255
+    for k in range(90):                                 # grass on the bank
+        a = rng.uniform(0, 2 * math.pi)
+        x = cx + rx * 1.04 * math.cos(a)
+        y = cy + ry * 1.25 * math.sin(a) + ry * 0.2
+        if y < cy - ry * 0.6:
+            continue
+        hh = rng.uniform(5, 14)
+        cv2.line(img, (int(x), int(y)), (int(x + rng.uniform(-4, 4)), int(y - hh)),
+                 tuple(int(v * rng.uniform(0.75, 1.1)) for v in gc), 2, cv2.LINE_AA)
+    if SWAY is not None:
+        SWAY[..., 2][mask > 128] = 160
+
+
 def compose(sp, arts, out_path, seed=0, W=W0, H=H0):
     """one set picture from the plan + its element drawings {layer: [(rgba, count), ...]}"""
     import cv2
@@ -680,12 +738,46 @@ def compose(sp, arts, out_path, seed=0, W=W0, H=H0):
     cv2.polylines(img, [np.array(pts[:-3], np.int32)], False, (20, 16, 27), 3, cv2.LINE_AA)
     # the path / road into the distance
     path = str(sp.get("path") or "none").lower()
+    _ptxt = (str(sp.get("place") or "") + " " + path).lower()
+    city = bool(re.search(r"city|town|kolkata|street|market|bazar|highway|শহর|কলকাতা|রাস্তা পাকা|বাজার|মহানগর|tarmac|asphalt", _ptxt))
+    if path not in ("none", "", "no") and not sp.get("indoor") and city and os.environ.get("SET_ROADS", "1") != "0":
+        # (owner, 19 Dec 2026: "gram er rasta, sohorer rasta alada") a TOWN road: dark tarmac, a dashed centre line,
+        # kerbs and a paved footpath on both sides
+        cx = W * rng.uniform(0.42, 0.58)
+        tar = (62, 64, 68) if night else (96, 98, 102)
+        foot = np.array([(cx - 70, hz + 4), (cx + 70, hz + 4), (W * 1.15, H), (-W * 0.15, H)], np.int32)
+        cv2.fillPoly(img, [foot], (120, 116, 108) if not night else (70, 70, 72), cv2.LINE_AA)
+        road = np.array([(cx - 46, hz + 4), (cx + 46, hz + 4), (W * 0.98, H), (W * 0.02, H)], np.int32)
+        cv2.fillPoly(img, [road], tar, cv2.LINE_AA)
+        for sx in (-1, 1):                                          # the kerbs
+            cv2.line(img, (int(cx + sx * 46), hz + 4), (int(W * (0.5 + sx * 0.48)), H), (170, 168, 160), 6, cv2.LINE_AA)
+        y = hz + 10
+        while y < H:                                                # the dashed centre line, longer near us
+            t0 = (y - hz) / (H - hz)
+            L = 8 + 60 * t0
+            cv2.line(img, (int(cx), int(y)), (int(cx), int(min(H, y + L))), (225, 222, 205), max(1, int(2 + 6 * t0)),
+                     cv2.LINE_AA)
+            y += L * 2.2
+        path = "none"
     if path not in ("none", "", "no") and not sp.get("indoor"):
         pc = tuple(int(v) for v in np.array(_rgb(pal["path"] if "path" in pal else pal["ground"])) * 255)
         cx = W * rng.uniform(0.35, 0.65)
         road = np.array([(cx - 40, hz + 4), (cx + 40, hz + 4), (W * 0.95, H), (W * 0.05, H)], np.int32)
         cv2.fillPoly(img, [road], pc, cv2.LINE_AA)
         cv2.polylines(img, [road], True, (40, 30, 22), 3, cv2.LINE_AA)
+        if os.environ.get("SET_ROADS", "1") != "0":                # a VILLAGE path: grass along both edges, two ruts
+            for sx in (-1, 1):
+                for k_ in range(70):
+                    t_ = rng.random()
+                    yy_ = hz + 6 + t_ * (H - hz)
+                    xe = cx + sx * (40 + t_ * (W * 0.45 - 40)) + rng.uniform(-6, 6) * (0.3 + t_)
+                    hh_ = 4 + 22 * t_
+                    gc = tuple(int(v) for v in np.array(_rgb(pal["leaf2"])) * 255 * rng.uniform(0.8, 1.1))
+                    cv2.line(img, (int(xe), int(yy_)), (int(xe + rng.uniform(-4, 4) * (0.5 + t_)), int(yy_ - hh_)), gc,
+                             max(1, int(1 + 2 * t_)), cv2.LINE_AA)
+            for sx in (-0.22, 0.22):
+                cv2.line(img, (int(cx + sx * 60), hz + 6), (int(cx + sx * W * 0.8), H),
+                         tuple(int(v * 0.78) for v in pc), 5, cv2.LINE_AA)
         for _ in range(26):                                         # ruts / stones
             yy = rng.uniform(hz + 20, H - 10)
             t = (yy - hz) / (H - hz)
@@ -694,10 +786,12 @@ def compose(sp, arts, out_path, seed=0, W=W0, H=H0):
                         tuple(int(v * 0.7) for v in pc), -1, cv2.LINE_AA)
     # the layers: far (small, on the horizon), mid (behind the open middle), near (the frame's sides), ground
     open_l, open_r = W * 0.30, W * 0.70                            # the cast's open floor
-    def xs(n, side_only):
+    def xs(n, side_only, edge=False):
         out = []
         for k in range(n):
-            if side_only:
+            if edge:                                                 # the foreground: only at the picture's edges,
+                out.append(rng.uniform(-W * 0.05, W * 0.12) if k % 2 == 0 else rng.uniform(W * 0.88, W * 1.05))
+            elif side_only:
                 out.append(rng.uniform(-W * 0.04, open_l * 0.85) if k % 2 == 0 else rng.uniform(open_r * 1.08, W * 1.04))
             else:
                 out.append(W * (k + rng.uniform(0.15, 0.85)) / max(1, n))
@@ -711,28 +805,38 @@ def compose(sp, arts, out_path, seed=0, W=W0, H=H0):
         kinds_ = ("palm", "tree", "palm", "banana")
         fill = [draw_kind(k, pal, random.Random(seed + 10 + j)) for j, k in enumerate(kinds_)]
         for k in range(fr.randint(9, 14)):
-            _paste(img, fill[k % 4], fr.uniform(0, W), hz + 4, H * fr.uniform(0.14, 0.24), fr.random() < 0.5, 1.0,
+            _paste(img, fill[k % 4], fr.uniform(0, W), hz + 4,
+                   real_size(kinds_[k % 4], hz + 4, hz, H, H * 0.2) * fr.uniform(0.8, 1.15), fr.random() < 0.5, 1.0,
                    kinds_[k % 4], 0.45, fr)
         hedge = draw_kind("bush", pal, random.Random(seed + 20))
         x = -60
         while x < W + 60:
-            _paste(img, hedge, x, hz + H * 0.035, H * fr.uniform(0.06, 0.09), fr.random() < 0.5, 1.0, "bush", 0.3, fr)
+            _paste(img, hedge, x, hz + H * 0.035, real_size("bush", hz + H * 0.035, hz, H, H * 0.07) * fr.uniform(0.8, 1.2),
+                   fr.random() < 0.5, 1.0, "bush", 0.3, fr)
             x += fr.randint(110, 170)
         tuft = draw_kind("grass", pal, random.Random(seed + 30))
         for k in range(10):                                         # grass tufts on the ground's sides
             side = fr.uniform(0, open_l * 0.9) if k % 2 == 0 else fr.uniform(open_r * 1.05, W)
-            _paste(img, tuft, side, fr.uniform(hz + H * 0.12, H * 0.95), H * fr.uniform(0.04, 0.07), fr.random() < 0.5,
+            gy_ = fr.uniform(hz + H * 0.12, H * 0.95)
+            _paste(img, tuft, side, gy_, real_size("grass", gy_, hz, H, H * 0.05) * fr.uniform(0.8, 1.2), fr.random() < 0.5,
                    1.0, "grass", 0.0, fr)
     hz_k = {"far": 0.42, "mid": 0.14, "ground": 0.0, "near": 0.0}
+    want_pond = any((len(it) > 2 and it[2] == "pond") for L_ in arts.values() for it in (L_ or [])) or \
+        bool(re.search(r"pond|পুকুর|dighi|দিঘি|lake|ghat|ঘাট", _ptxt))
     for name in ("far", "mid", "ground", "near"):
         base_y, size, sides, dark = lay[name]
+        if name == "ground" and want_pond and os.environ.get("SET_POND2", "1") != "0":
+            _pond(img, sp, pal, rng, hz, W, H, open_l, open_r, night)
         for item in arts.get(name) or []:
             rgba, count = item[0], item[1]
             kind_ = item[2] if len(item) > 2 else None
+            if kind_ == "pond" and os.environ.get("SET_POND2", "1") != "0":
+                continue
             n = max(1, min(6, int(count or 1)))
-            for x in xs(n, sides):
+            for x in xs(n, sides, name == "near"):                  # never in front of the people
                 k = rng.uniform(0.85, 1.15)
-                _paste(img, rgba, x, base_y + rng.uniform(-H * 0.02, H * 0.02), size * k, rng.random() < 0.5,
+                by_ = base_y + rng.uniform(-H * 0.02, H * 0.02)
+                _paste(img, rgba, x, by_, real_size(kind_, by_, hz, H, size) * k, rng.random() < 0.5,
                        1.0 if name in ("far", "mid") else (0.9 if night else 1.0), kind_, hz_k[name], rng)
     if night:                                                       # the night's moonlight
         img = cv2.addWeighted(img, 0.90, np.full_like(img, (30, 40, 62)), 0.10, 0)
