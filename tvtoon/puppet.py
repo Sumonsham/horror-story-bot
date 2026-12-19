@@ -180,13 +180,13 @@ def _fill_poly(ctx, pts, rgba):
     ctx.fill()
 
 
-def _draw_lock(ctx, p0, p1, p2, p3, w, col, lw, light_band=False, light=None):
+def _draw_lock(ctx, p0, p1, p2, p3, w, col, lw, light_band=False, light=None, root=1.0):
     """one designed lock of hair (pro 2D TV style): a dark under-lock that shows as the line between locks, the lock
     in its colour, a shade band on its under side, two fine flow lines and, on top locks, a highlight streak"""
     dark = G.shade(col, 0.5) if sum(col) > 0.5 else G.shade(col, 0.25)
-    _fill_poly(ctx, _clump_poly(p0, p1, p2, p3, w * 1.12, root=1.0, k=0.18), (*dark, 1.0))
-    _fill_poly(ctx, _clump_poly(p0, p1, p2, p3, w, root=1.0), (*col, 1.0))
-    _fill_poly(ctx, _clump_poly(p0, p1, p2, p3, w * 0.42, root=1.0, k=1.15), (*G.shade(col, 0.78), 0.85))
+    _fill_poly(ctx, _clump_poly(p0, p1, p2, p3, w * 1.12, root=root, k=0.18), (*dark, 1.0))
+    _fill_poly(ctx, _clump_poly(p0, p1, p2, p3, w, root=root), (*col, 1.0))
+    _fill_poly(ctx, _clump_poly(p0, p1, p2, p3, w * 0.42, root=root, k=1.15), (*G.shade(col, 0.78), 0.85))
     ctx.save()
     ctx.set_line_cap(cairo.LINE_CAP_ROUND)
     for off, a_ in ((-0.18, 0.35), (0.22, 0.28)):
@@ -215,7 +215,7 @@ def _wind_of(C):
     return float(st.get("t", 0.0)), float(st.get("wind", 0.0)), float(sw[0] if isinstance(sw, (tuple, list)) else 0.0)
 
 
-def _hair_tex(sil, col, P, long_=False):
+def _hair_tex(sil, col, P, long_=False, style=None):
     """strands + a sheen over a hair silhouette (head-bone coordinates), clipped to it; with HAIR_V6 every hair is a
     single fine line flowing from the crown to the hairline / ends, and loose hairs at the outer edge lift and
     flutter in the wind and with the head's swing"""
@@ -383,6 +383,10 @@ def _hair_tex(sil, col, P, long_=False):
         xs, ys = [q[0] for q in pts], [q[1] for q in pts]
         x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
         crown = (t + hw * 0.18 + C.turn * hw * 0.2, y0 + (y1 - y0) * 0.08)
+        # (owner, 19 Dec 2026: "aro professional") the hair is COMBED by its style: a side parting sweeps every lock
+        # away from the parting and down; long / tied hair falls from a centre parting; spiky / jata keep the crown
+        combed = style in ("side_part", "crop", "tiki", "open_long", "braid_long", "pigtails", "bun_black", "bun_white")
+        part_x = t + (hw * 0.42 if style in ("side_part", "crop", "tiki") else 0.0) + C.turn * hw * 0.25
         seg = [0.0]
         for a_, b_ in zip(pts, pts[1:] + pts[:1]):
             seg.append(seg[-1] + math.hypot(b_[0] - a_[0], b_[1] - a_[1]))
@@ -405,26 +409,38 @@ def _hair_tex(sil, col, P, long_=False):
             inner = ((bx - t) / (hw * 0.98)) ** 2 + ((by + hh * 0.56) / (hh * 0.58)) ** 2 < 1.0
             if by < y0 + (y1 - y0) * 0.12 and not inner:
                 continue                                  # the crown itself is covered by the locks round it
-            dx, dy = bx - crown[0], by - crown[1]
+            if combed:                                   # from the parting line, not one crown point
+                root = (part_x, min(by - hh * 0.05, y0 + (y1 - y0) * (0.05 + 0.2 * rng.random())))
+            else:
+                root = crown
+            dx, dy = bx - root[0], by - root[1]
             dn = math.hypot(dx, dy) or 1.0
             ux, uy = dx / dn, dy / dn
             tip = hh * (0.04 if inner else 0.09) * (1.8 if long_ and not inner and by > -hh * 0.45 else 1.0) * (0.85 + 0.3 * rng.random())
+            if combed and not long_ and by > y0 + (y1 - y0) * 0.45:
+                tip *= 0.6                                # short hair: a neat edge at the sides, not a feather
             fl = 0.0 if inner else ((0.15 + 0.45 * min(1.6, wind)) * math.sin(2 * math.pi * tt * (1.1 + 0.5 * rng.random()) + i * 1.3)
                                    + swing * 0.6)
             gx = (0.25 if not inner else 0.12) * (1 if ux >= 0 else -1)   # the fall: out and down
-            p0 = (crown[0] + dx * 0.10, crown[1] + dy * 0.10)
+            p0 = (root[0] + dx * 0.04, root[1] + dy * 0.04)
             p3 = (bx + (ux * 0.6 + gx) * tip + fl * tip * 0.5, by + (uy * 0.6 + 0.55) * tip)
-            bend = (rng.random() - 0.5) * 0.25 * dn
-            p1 = (crown[0] + dx * 0.42 - uy * bend, crown[1] + dy * 0.42 + ux * bend - hh * 0.03)
-            p2 = (crown[0] + dx * 0.78 - uy * bend * 0.5 + fl * tip * 0.15, crown[1] + dy * 0.78 + ux * bend * 0.5)
+            if combed:                                   # a combed lock rises off the parting, arcs over, falls
+                bend = (0.10 + 0.06 * rng.random()) * dn * (1 if ux >= 0 else -1)
+                p1 = (root[0] + dx * 0.25, root[1] + dy * 0.10 - abs(dx) * 0.18 - hh * 0.02)
+                p2 = (root[0] + dx * 0.80 + fl * tip * 0.15, root[1] + dy * 0.55 - abs(dx) * 0.05)
+            else:
+                bend = (rng.random() - 0.5) * 0.25 * dn
+                p1 = (root[0] + dx * 0.42 - uy * bend, root[1] + dy * 0.42 + ux * bend - hh * 0.03)
+                p2 = (root[0] + dx * 0.78 - uy * bend * 0.5 + fl * tip * 0.15, root[1] + dy * 0.78 + ux * bend * 0.5)
             w = max(hh * 0.045, L_ / n * 1.2)
             if sum(col) < 0.75:                           # black / dark hair: the locks are told apart by soft
                 c_ = _lift(col, 0.06 + 0.12 * rng.random())   # lighter tones (black on black shows nothing)
             else:
                 k_ = 0.92 + 0.16 * rng.random()
                 c_ = tuple(max(0.0, min(1.0, v * k_)) for v in col)
-            locks.append((inner, -by, p0, p1, p2, p3, w, c_, by < y0 + (y1 - y0) * 0.55))
-        locks.sort(key=lambda q: (q[0], q[1]))           # the sides first, the fringe over the forehead last
+            locks.append((inner, -abs(bx - part_x) if combed else -by, p0, p1, p2, p3, w, c_, by < y0 + (y1 - y0) * 0.55))
+        # combed: the locks far from the parting first, those beside it on top; the fringe over the forehead last
+        locks.sort(key=lambda q: (q[0], q[1]))
         ctx.save()
         ctx.push_group()
         for inner, _, p0, p1, p2, p3, w, c_, top_ in locks:
@@ -541,6 +557,38 @@ def _moustache_locks(ctx, C, P, col, mx, yy, w, hh):
             p2 = (ex - s * w * 0.1, ey - hh * 0.012)
             _draw_lock(ctx, (rx, ry), p1, p2, (ex, ey), hh * (0.04 - 0.008 * f), base, P["lw"] * 0.8,
                        light_band=j < 3, light=light)
+
+
+def _beard_locks(ctx, C, P, bcol, mx, my, hw, hh, amt):
+    """(HAIR_V7) a beard of designed locks: roots along the jaw from one sideburn round under the lip to the other,
+    each lock falling down and in toward the beard's point; the outer ones first, the middle on top"""
+    tt, wind, swing = _wind_of(C)
+    light = _lift(bcol, 0.3 if sum(bcol) < 0.6 else 0.12)
+    rng = random.Random(int(hw * 10) + 9)
+    yb = my + hh * (0.22 + 0.12 * amt)
+    base = []                                             # a soft under-beard with a smooth top edge along the jaw:
+    for i in range(25):                                   # the locks' roots sit in it (no staircase of root ends)
+        a = (i / 24 * 2 - 1) * math.pi * 0.40
+        base.append((mx + math.sin(a) * hw * 0.86, my + hh * 0.0 - (1 - math.cos(a)) * hh * 0.33 - hh * 0.02))
+    for i in range(13):
+        u = 1 - i / 12 * 2
+        base.append((mx + u * hw * 0.55, yb - abs(u) ** 1.4 * hh * 0.09 - hh * 0.01))
+    _fill_poly(ctx, base, (*G.shade(bcol, 0.7), 1.0))
+    n = 13
+    for j in sorted(range(n), key=lambda j: -abs(j - n // 2)):
+        u = j / (n - 1) * 2 - 1                           # -1 .. 1 round the jaw
+        a = u * math.pi * 0.36
+        rx = mx + math.sin(a) * hw * 0.80
+        ry = my + hh * 0.03 - (1 - math.cos(a)) * hh * 0.30
+        ex = mx + u * hw * 0.30 + (rng.random() - 0.5) * hw * 0.06
+        ey = yb - abs(u) ** 1.4 * hh * 0.08
+        fl = (0.15 + 0.4 * min(1.5, wind)) * math.sin(2 * math.pi * tt * 1.4 + j) + swing * 0.4
+        ex += fl * hw * 0.05
+        p1 = (rx, ry + (ey - ry) * 0.4)
+        p2 = (ex + u * hw * 0.10, ry + (ey - ry) * 0.8)
+        c_ = _lift(bcol, 0.04 + 0.1 * rng.random()) if sum(bcol) < 0.6 else tuple(min(1.0, v * (0.9 + 0.15 * rng.random())) for v in bcol)
+        _draw_lock(ctx, (rx, ry), p1, p2, (ex, ey), hw * (0.30 - 0.06 * abs(u)), c_, P["lw"], light_band=j % 3 == 1, light=light,
+                   root=0.6)
 
 
 def _beard_hairs(ctx, C, P, bcol, mx, my, hw, hh, amt):
@@ -1510,6 +1558,10 @@ def draw_face(ctx, C):
     draw_nose(ctx, P, spec, L["nose"][0], L["nose"][1], C.turn)
     if f.get("beard"):                                   # a beard round the chin (white for old men)
         bcol = G.rgb(spec["colours"].get("beard", spec["colours"]["hair"]))
+        if HAIR_V7:                                       # only designed locks, no filled shield under them
+            _beard_locks(ctx, C, P, bcol, mx, my, hw, hh, f["beard"])
+    if f.get("beard") and not HAIR_V7:
+        bcol = G.rgb(spec["colours"].get("beard", spec["colours"]["hair"]))
         ctx.new_path()
         G.smooth(ctx, [(mx - hw * 0.62, my - hh * 0.06), (mx - hw * 0.4, my + hh * 0.03), (mx, my + hh * 0.06),
                        (mx + hw * 0.4, my + hh * 0.03), (mx + hw * 0.62, my - hh * 0.06), (mx + hw * 0.55, my + hh * 0.12),
@@ -1529,7 +1581,10 @@ def draw_face(ctx, C):
             ctx.set_source(g_)
             ctx.paint()
             ctx.restore()
-        if HAIR_V6:
+        if HAIR_V7:
+            ctx.new_path()
+            _beard_locks(ctx, C, P, bcol, mx, my, hw, hh, f["beard"])
+        elif HAIR_V6:
             stroke(ctx, G.shade(bcol, 0.5), P["lw"] * 0.4)
             _beard_hairs(ctx, C, P, bcol, mx, my, hw, hh, f["beard"])
         else:
@@ -1940,7 +1995,7 @@ def hair_parts(spec, P):
                 if HAIR_V6:
                     p_.outline = False                    # the locks make the edge, not a marker line
                 old_ = p_.paint
-                tex_ = _hair_tex(p_.sil, col, P, long_=long_)
+                tex_ = _hair_tex(p_.sil, col, P, long_=long_, style=style)
 
                 def both(ctx, C, old_=old_, tex_=tex_):
                     if old_:                              # (19 Dec 2026) the strands + sheen ON TOP, not hidden
