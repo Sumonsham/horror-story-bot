@@ -923,3 +923,8 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   indoors nobody leaves through the wall (walks out through the room's door). The production bible lists per scene
   what must be SEEN (`show`); every thing / action none of our drawings covers is counted in
   `assets/missing_assets.json` - the daily quality check builds the most frequent missing assets first.
+- Run times (owner, 19 Dec 2026: "6 ghonta agey theke action run"): every video run starts 6 h before its video goes
+  online. cron-job.org (India time): horror 02:00 write, 08:00 (2 PM video), 14:00 (8 PM video); cartoon 21:00 write,
+  01:00 (7 AM), 07:00 (1 PM), 13:00 (7 PM). main.TRIGGERS follow these times; videos are still published at the slot
+  hour (extras.plan_publish). The monetisation gate repairs words itself (7 rounds, growth_engines.relevant drops tags
+  the story does not show) - words alone never stop a video.
