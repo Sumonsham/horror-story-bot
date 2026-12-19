@@ -37,9 +37,13 @@ PLACE_WORDS = [  # first match wins (inside a vehicle before the station / stree
                       "mountain", "hill", "রাস্তা", "মাঠ"]),
     ("ghar", ["room", "bedroom", "chamber", "office", "studio", "flat", "apartment", "kitchen", "hall", "interior", "inside", "veranda",
               "doorway", "hearth", "corridor", "attic", "ঘর", "বারান্দা"]),
-    ("zamindar_bari", ["palace", "mansion", "zamindar", "haveli", "bungalow", "rajbari", "fort", "ruin", "house",
-                       "জমিদার", "রাজবাড়ি", "বাড়ি"]),
-    ("village_courtyard", ["courtyard", "village", "উঠোন", "গ্রাম"]),
+    # (owner, 20 Dec 2026: "bama ra doridro chilo, raja noi") an ordinary house / home / বাড়ি is NOT a zamindar's
+    # mansion - only the words of a rich house are; a plain home is the village courtyard (inside: a room)
+    ("zamindar_bari", ["palace", "mansion", "zamindar", "haveli", "bungalow", "rajbari", "fort", "ruin",
+                       "জমিদার", "রাজবাড়ি", "প্রাসাদ", "অট্টালিকা", "haunted house", "abandoned house", "old house",
+                       "পুরনো বাড়ি", "পুরোনো বাড়ি", "পরিত্যক্ত বাড়ি", "ভুতুড়ে বাড়ি", "পোড়ো বাড়ি"]),
+    ("village_courtyard", ["courtyard", "village", "house", "home", "hut", "cottage", "উঠোন", "গ্রাম", "বাড়ি", "কুঁড়েঘর",
+                           "মাটির ঘর"]),
 ]
 NIGHT = ["night", "midnight", "dark", "moon", "lantern", "bedtime", "bed time", "রাত", "অন্ধকার", "ঘুমের সময়"]
 DUSK = ["evening", "dusk", "sunset", "twilight", "সন্ধ্যা"]

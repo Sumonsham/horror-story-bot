@@ -161,7 +161,8 @@ def _ask(prompt):
 OLD_RX = re.compile(r"18[0-9]{2}|17[0-9]{2}|রাজা|মহারাজ|জমিদার|নবাব|পাল্কি|পালকি|তারাপীঠ|সাধক|তন্ত্র|মহাভারত|রামায়ণ|"
                     r"পুরাণ|দেবতা|ঠাকুরমার|king|raja|zamindar|nawab|palanquin|ancient|mythology|purana|"
                     r"राजा|महाराज|ज़मींदार|पालकी", re.I)
-MODERN_RX = re.compile(r"মোবাইল|ফোন|টোটো|অটোতে|অটোয়|বাসে|বাসস্ট্যান্ড|ট্রেন|কম্পিউটার|মোটরগাড়ি|\bmobile\b|\bphone\b|"
+# (20 Dec 2026) Bengali words only as whole words: 'ভালোবাসে' (loves) had made Bama's 1840s story 'modern' (a bus)
+MODERN_RX = re.compile(r"(?<![ঀ-৿])(মোবাইল|ফোন|টোটো|অটোতে|অটোয়|বাসে|বাসস্ট্যান্ড|ট্রেন|কম্পিউটার|মোটরগাড়ি)|\bmobile\b|\bphone\b|"
                        r"\btoto\b|\bauto-?rickshaw\b|\bbus\b|\btrain\b|\bcar\b|\bcomputer\b|\blaptop\b|মেট্রো|"
                        r"मोबाइल|फोन|बस|ट्रेन", re.I)
 YEAR_RX = re.compile(r"(1[5-8][0-9]{2})")

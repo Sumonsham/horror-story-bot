@@ -277,6 +277,21 @@ _mk("bama_balak", "tublu", "ছোট্ট বামা", colours={"skin": "#7a
 _mk("kailashpati", "ojha", "কৈলাসপতি বাবা", colours={"skin": "#8a6040", "kurta": "#8a6040", "dhoti": "#e07a20", "hair": "#ecebe6"},
     costume={"type": "kurta_dhoti", "sleeve": "none", "bare": True}, hair="jata", acc=["rudraksha", "vibhuti"],
     face={"beard": 1.0}, drop=("tilak", "shawl", "glasses"), age=78, body={"muscle": 0.0, "belly": 0.0})
+# (owner, 20 Dec 2026: "Bama er ma ke male character diyechen, rajar mukut diyechen, bama ra doridro chilo") Bama's family
+# from the series' sources (assets/series/bamakhepa.json): a POOR Brahmin family of Atla - no crown, no jewels
+_mk("bama_ma", "parul", "রাজকুমারী দেবী", colours={"saree": "#f4f1e8", "border": "#b5302a", "blouse": "#f4f1e8",
+                                                   "hair": "#1e1a18", "skin": "#a87452"},
+    hair="bun_black", acc=["sindoor", "bangles"], drop=("earrings", "bindi"), age=40)
+_mk("bama_baba", "bhattacharya", "সর্বানন্দ চট্টোপাধ্যায়", colours={"kurta": "#9a6a48", "dhoti": "#f2efe6", "hair": "#1e1a18",
+                                                                 "skin": "#9a6a48", "shawl": "#c8b89a"},
+    costume={"type": "kurta_dhoti", "sleeve": "none", "bare": True}, hair="tiki", acc=["sacred_thread", "shawl"],
+    face={"beard": 0.35}, drop=("tilak", "glasses"), age=45, body={"muscle": 0.0, "belly": 0.0})
+_mk("ramcharan", "bhattacharya", "রামচরণ", colours={"kurta": "#8a6040", "dhoti": "#f2efe6", "hair": "#1e1a18", "skin": "#8a6040"},
+    costume={"type": "kurta_dhoti", "sleeve": "none", "bare": True}, hair="crop", acc=["sacred_thread"],
+    drop=("tilak", "glasses"), age=30, body={"muscle": 0.0, "belly": 0.0})
+_mk("bama_didi", "parul", "বামার দিদি", colours={"saree": "#f8f8f4", "border": "#f8f8f4", "blouse": "#f8f8f4", "hair": "#1e1a18",
+                                             "skin": "#a87452"}, hair="bun_black", acc=[],
+    drop=("sindoor", "bindi", "earrings", "bangles"), age=28)        # a young widow: plain white, no sindoor
 _mk("tara", "kali", "মা তারা", colours={"skin": "#2f5fa8", "saree": "#c62828", "border": "#e0b030", "blouse": "#c62828",
                                      "crown": "#e0b030"}, hair="open_long",
     acc=DIV + ["mukut", "earrings", "bangles", "third_eye"], extra={"carry": "khadga", "carry_mode": "hand"})
@@ -285,7 +300,7 @@ for _g in ("tara", "kali"):                      # the lolling tongue (Wikipedia
     CH.SPECS[_g]["face"]["tongue_out"] = True
 GODS = ("hanuman", "rama", "sita", "lakshmana", "krishna", "radha", "balarama", "shiva", "parvati", "ganesha", "kartik",
         "durga", "lakshmi", "saraswati", "narada", "vishnu", "kali", "indra", "ravana", "bhima", "arjuna", "karna",
-        "bamakhepa", "kailashpati", "tara")
+        "bamakhepa", "kailashpati", "tara", "bama_ma", "bama_baba", "ramcharan", "bama_didi")
 
 # ---------------------------------------------------------------- names in the stories -> our characters
 ALIASES = {
@@ -321,6 +336,10 @@ ALIASES = {
                   "বামদেব", "বামাচরণ", "বামা", "बामाखेपा"],
     "kailashpati": ["kailashpati", "kailaspati", "কৈলাসপতি", "কৈলাশপতি"],
     "tara": ["ma tara", "mother tara", "মা তারা", "তারা মা", "माँ तारा"],
+    "bama_ma": ["rajkumari", "rajkumari devi", "রাজকুমারী", "রাজকুমারী দেবী", "bama's mother", "বামার মা", "বামার মা"],
+    "bama_baba": ["sarbananda", "sarvananda", "সর্বানন্দ", "সর্বানন্দ চট্টোপাধ্যায়", "bama's father", "বামার বাবা"],
+    "ramcharan": ["ramcharan", "রামচরণ", "bama's brother", "বামার ভাই"],
+    "bama_didi": ["bama's sister", "বামার দিদি", "elder sister", "বড়দি"],
 }
 GOPAL_COURT = ("gopal", "raja", "mantri", "rani", "gopal_bou", "paharadar", "senapati", "rajvaidya", "pandit", "mahajan", "moyra",
                "bonik", "zamindar", "chashi", "gramer_bou")
