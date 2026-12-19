@@ -215,7 +215,7 @@ def _wind_of(C):
     return float(st.get("t", 0.0)), float(st.get("wind", 0.0)), float(sw[0] if isinstance(sw, (tuple, list)) else 0.0)
 
 
-def _hair_tex(sil, col, P, long_=False, style=None):
+def _hair_tex(sil, col, P, long_=False, style=None, crown_x=None):
     """strands + a sheen over a hair silhouette (head-bone coordinates), clipped to it; with HAIR_V6 every hair is a
     single fine line flowing from the crown to the hairline / ends, and loose hairs at the outer edge lift and
     flutter in the wind and with the head's swing"""
@@ -382,7 +382,7 @@ def _hair_tex(sil, col, P, long_=False, style=None):
             return
         xs, ys = [q[0] for q in pts], [q[1] for q in pts]
         x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
-        crown = (t + hw * 0.18 + C.turn * hw * 0.2, y0 + (y1 - y0) * 0.08)
+        crown = (t + hw * 0.18 + C.turn * hw * 0.2 if crown_x is None else crown_x, y0 + (y1 - y0) * 0.08)
         # (owner, 19 Dec 2026: "aro professional") the hair is COMBED by its style: a side parting sweeps every lock
         # away from the parting and down; long / tied hair falls from a centre parting; spiky / jata keep the crown
         combed = style in ("side_part", "crop", "tiki", "open_long", "braid_long", "pigtails", "bun_black", "bun_white")

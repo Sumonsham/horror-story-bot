@@ -23,6 +23,7 @@ import cairo
 
 from tvtoon import geom as G
 from tvtoon.puppet import BROWS, HEAD_SHAPES, LINE, VISEMES
+from tvtoon import puppet as _PP
 
 D = math.radians
 
@@ -1054,8 +1055,32 @@ def _hair_cap(ctx, pp, st, col, lw, Dp, hh, ox):
             else:
                 G.line(ctx, [(ox + 0.3 * Dp, -0.9 * hh), (ox - 0.05 * Dp, -0.96 * hh), (ox - 0.4 * Dp, -0.8 * hh)], lw * 0.7,
                        G.shade(hc, 0.65) if sum(hc) < 2.4 else G.shade(hc, 0.8))
+        if _PP.HAIR_V7 and _PP.FACE_V5:
+            # (owner, 19 Dec 2026: the side view's hair was still a flat outlined helmet) the same designed locks as
+            # the front view, growing from the crown at the back of the head, forward over the brow and down the nape
+            pts0 = [(x - ox, y) for x, y in pts]
+
+            def sil(c2, C):
+                c2.new_path()
+                G.smooth(c2, pts0, tension=0.45)
+            ctx.save()
+            ctx.translate(ox, 0)
+            sil(ctx, None)
+            ctx.set_source_rgb(*hc)
+            ctx.fill()
+            tex = _PP._hair_tex(sil, hc, {"head_w": Dp * 1.1, "head_h": hh, "lw": lw},
+                                long_=style in ("open_long", "jata"), style=None, crown_x=-0.14 * Dp)
+            tex(ctx, _SideC(st))
+            ctx.restore()
+            return
         parts.append((lambda: G.smooth(ctx, pts, tension=0.45), hc, det))
     _group(ctx, parts, lw)
+
+
+class _SideC:
+    """the little drawing context the hair locks need (no turn in the side view; time + wind from the state)"""
+    def __init__(self, st):
+        self.st, self.turn = st, 0.0
 
 
 def _hair_hanging(ctx, pp, J, st, col, lw):
