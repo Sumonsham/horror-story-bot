@@ -357,3 +357,204 @@ def haze(rgba, sky_rgb, k):
     out = rgba.copy()
     out[..., :3] = (rgba[..., :3].astype(np.float32) * (1 - k) + np.array(sky_rgb, np.float32) * k).astype(np.uint8)
     return out
+
+
+# ------------------------------------------------------------------ landmark buildings (owner, 19 Dec 2026: "golper sathe
+# ekhono all scene ase ni horror e" - the 8 PM story's bungalow entrance was drawn as a village yard with palms and a hut)
+# A place that IS a building (bungalow, mansion, rajbari, temple, school, hospital, station, factory) is drawn big and
+# centred BEHIND the open ground where the people stand; an 'iron gate' in the words puts its gate in front.
+LANDMARK_WORDS = [
+    ("bungalow", r"বাংলো|bungalow|kothi|কুঠি|dak bungalow|ডাকবাংলো|cottage|villa"),
+    ("mansion", r"রাজবাড়ি|জমিদারবাড়ি|জমিদার বাড়ি|প্রাসাদ|মহল|অট্টালিকা|rajbari|zamindar|mansion|palace|haveli|हवेली|महल"),
+    ("temple", r"মন্দির|দেউল|temple|shrine|mandir|मंदिर"),
+    ("school", r"স্কুল|বিদ্যালয়|পাঠশালা|school|college|स्कूल"),
+    ("hospital", r"হাসপাতাল|hospital|অস্পতাল|अस्पताल"),
+    ("station", r"স্টেশন|station|platform|প্ল্যাটফর্ম|स्टेशन"),
+    ("factory", r"কারখানা|মিল|factory|mill|warehouse|গুদাম|godown"),
+]
+GATE_RX = r"গেট|ফটক|সিংহদুয়ার|দরজার সামনে|প্রবেশপথ|gate|entrance|गेट|फाटक"
+
+
+def landmark_of(text):
+    import re as _re
+    t = str(text or "")
+    for k, rx in LANDMARK_WORDS:
+        if _re.search(rx, t, _re.I):
+            return k, bool(_re.search(GATE_RX, t, _re.I))
+    return None, False
+
+
+def landmark(kind, night=False, old=True, gate=False, seed=0):
+    """-> RGBA uint8 (1000 x 1600 wide) of the building, its base at the bottom"""
+    import cairo
+    import random as _r
+    rng = _r.Random(seed)
+    W, H = 1600, 1000
+    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
+    c = cairo.Context(surf)
+    c.set_line_join(cairo.LINE_JOIN_ROUND)
+    wall = {"bungalow": (0.86, 0.80, 0.68), "mansion": (0.80, 0.55, 0.42), "temple": (0.78, 0.56, 0.38),
+            "school": (0.88, 0.78, 0.56), "hospital": (0.88, 0.88, 0.84), "station": (0.80, 0.45, 0.32),
+            "factory": (0.62, 0.52, 0.46)}.get(kind, (0.8, 0.72, 0.6))
+    if old:
+        wall = _mix(wall, (0.45, 0.42, 0.38), 0.32)
+    if night:
+        wall = _mix(wall, (0.12, 0.15, 0.25), 0.45)
+    line = _sh(wall, 0.4)
+    roof = _mix((0.55, 0.25, 0.18), (0.12, 0.14, 0.22), 0.45 if night else 0.0)
+    dark_win = (0.06, 0.07, 0.11)
+    lit = (1.0, 0.82, 0.45)
+
+    def rect(x, y, w, h, col, lw=3.0):
+        c.rectangle(x, y, w, h)
+        _fill_line(c, col, lw, line)
+
+    def window(x, y, w, h, arch=True):
+        c.new_path()
+        if arch:
+            c.move_to(x, y + h)
+            c.line_to(x, y + w / 2)
+            c.arc(x + w / 2, y + w / 2, w / 2, math.pi, 2 * math.pi)
+            c.line_to(x + w, y + h)
+            c.close_path()
+        else:
+            c.rectangle(x, y, w, h)
+        on_ = night and not old and rng.random() < 0.35
+        _fill_line(c, lit if on_ else dark_win, 2.5, line)
+        c.set_source_rgba(*_sh(wall, 0.55), 1.0)
+        c.set_line_width(3)
+        c.move_to(x + w / 2, y + (w / 2 if arch else 0))
+        c.line_to(x + w / 2, y + h)
+        c.stroke()
+        if old and rng.random() < 0.35:                    # a broken pane
+            c.move_to(x + w * 0.2, y + h * 0.5)
+            c.line_to(x + w * 0.5, y + h * 0.35)
+            c.line_to(x + w * 0.7, y + h * 0.7)
+            c.set_source_rgba(0.75, 0.78, 0.85, 0.8)
+            c.set_line_width(2)
+            c.stroke()
+    base = H - 20
+    if kind in ("bungalow", "mansion", "school", "hospital", "factory", "station"):
+        floors = 2 if kind in ("mansion", "school", "hospital") or (kind == "bungalow" and rng.random() < 0.5) else 1
+        fh = 300
+        bw = {"bungalow": 1100, "mansion": 1400, "school": 1300, "hospital": 1300, "factory": 1350, "station": 1350}[kind]
+        x0 = (W - bw) / 2
+        top = base - 60 - fh * floors
+        rect(x0 - 30, base - 60, bw + 60, 60, _sh(wall, 0.8))                 # the plinth + steps
+        for k in range(3):
+            rect(W / 2 - 160 + k * 20, base - 60 + k * 20, 320 - k * 40, 20, _sh(wall, 0.9 - k * 0.05), 2)
+        rect(x0, top, bw, fh * floors, wall)                                   # the walls
+        if kind in ("bungalow", "mansion"):                                    # the verandah: columns + shade
+            c.rectangle(x0 + 30, base - 60 - fh + 40, bw - 60, fh - 40)
+            c.set_source_rgba(*_sh(wall, 0.55), 1.0)
+            c.fill()
+            n_col = 7 if kind == "bungalow" else 9
+            for k in range(n_col):
+                cx = x0 + 40 + k * (bw - 80) / (n_col - 1)
+                rect(cx - 16, base - 60 - fh + 30, 32, fh - 30, _sh(wall, 1.12), 2.5)
+            rect(x0, base - 60 - fh, bw, 34, _sh(wall, 0.85))
+            for k in range(4):                                                 # doors / windows behind the columns
+                window(x0 + 130 + k * (bw - 260) / 3 - 40, base - 60 - fh + 90, 80, 170)
+        else:
+            for k in range(int(bw / 160)):
+                window(x0 + 50 + k * 160, base - 60 - fh + 70, 70, 150, arch=kind != "factory")
+            rect(W / 2 - 70, base - 60 - 210, 140, 210, dark_win)              # the main door
+        for f in range(1, floors):                                             # upper floors
+            yy = base - 60 - fh * (f + 1)
+            rect(x0, yy + fh - 18, bw, 18, _sh(wall, 0.85), 2)
+            for k in range(int(bw / 170)):
+                window(x0 + 60 + k * 170, yy + 70, 72, 150)
+        if kind in ("bungalow", "station", "factory"):                         # a sloping tiled roof
+            c.move_to(x0 - 70, top + 10)
+            c.line_to(x0 + 140, top - 190)
+            c.line_to(x0 + bw - 140, top - 190)
+            c.line_to(x0 + bw + 70, top + 10)
+            c.close_path()
+            _fill_line(c, roof, 3, _sh(roof, 0.5))
+            for k in range(1, 9):
+                y_ = top - 190 + k * 22
+                c.move_to(x0 + 140 - k * 26, y_)
+                c.line_to(x0 + bw - 140 + k * 26, y_)
+                c.set_source_rgba(*_sh(roof, 0.65), 1.0)
+                c.set_line_width(2)
+                c.stroke()
+            if kind == "factory":
+                rect(x0 + bw - 220, top - 420, 70, 260, _sh(wall, 0.8))        # the chimney
+        else:                                                                  # a parapet with balusters
+            rect(x0 - 10, top - 50, bw + 20, 50, _sh(wall, 1.05))
+            for k in range(int(bw / 40)):
+                rect(x0 + 10 + k * 40, top - 44, 14, 38, _sh(wall, 0.9), 1.5)
+            if kind == "mansion":                                              # a pediment over the middle
+                c.move_to(W / 2 - 260, top - 50)
+                c.line_to(W / 2, top - 200)
+                c.line_to(W / 2 + 260, top - 50)
+                c.close_path()
+                _fill_line(c, _sh(wall, 1.05), 3, line)
+        if kind == "hospital":
+            c.rectangle(W / 2 - 26, top + 40, 52, 140)
+            c.rectangle(W / 2 - 70, top + 84, 140, 52)
+            _fill_line(c, (0.8, 0.2, 0.2), 2, line)
+        if kind in ("school", "station", "hospital"):                          # a name board (no letters)
+            rect(W / 2 - 230, top + 8, 460, 60, (0.95, 0.92, 0.8) if not night else (0.45, 0.45, 0.48), 2.5)
+    elif kind == "temple":
+        x0 = W / 2 - 330
+        rect(x0 - 60, base - 70, 780, 70, _sh(wall, 0.85))
+        rect(x0, base - 70 - 360, 660, 360, wall)
+        c.move_to(x0 - 20, base - 70 - 360)                                    # the curved Bengal roof (chala)
+        c.curve_to(x0 + 200, base - 70 - 470, x0 + 460, base - 70 - 470, x0 + 680, base - 70 - 360)
+        c.line_to(x0 + 610, base - 70 - 420)
+        c.curve_to(x0 + 450, base - 70 - 640, x0 + 210, base - 70 - 640, x0 + 50, base - 70 - 420)
+        c.close_path()
+        _fill_line(c, _sh(wall, 0.9), 3, line)
+        c.move_to(W / 2, base - 70 - 560)
+        c.line_to(W / 2, base - 70 - 700)
+        c.set_source_rgb(*line)
+        c.set_line_width(5)
+        c.stroke()
+        for k in range(3):                                                     # three arched doorways
+            window(x0 + 80 + k * 190, base - 70 - 280, 120, 280)
+    if old:                                                                    # cracks, damp, creepers
+        for k in range(6):
+            x = rng.uniform(W * 0.2, W * 0.8)
+            y = rng.uniform(H * 0.25, H * 0.8)
+            c.move_to(x, y)
+            for j in range(4):
+                x += rng.uniform(-30, 30)
+                y += rng.uniform(15, 45)
+                c.line_to(x, y)
+            c.set_source_rgba(*_sh(wall, 0.35), 0.9)
+            c.set_line_width(2)
+            c.stroke()
+        leaf = (0.18, 0.32, 0.16) if not night else (0.08, 0.14, 0.1)
+        for side in (0.22, 0.78):
+            for k in range(40):
+                x = W * side + rng.gauss(0, 50)
+                y = H * 0.25 + rng.uniform(0, H * 0.6)
+                c.arc(x, y, rng.uniform(7, 15), 0, 2 * math.pi)
+                c.set_source_rgba(*leaf, 0.9)
+                c.fill()
+    if gate:                                                                   # an old iron gate in front
+        gw = 700
+        gx = (W - gw) / 2
+        for px in (gx - 60, gx + gw):
+            rect(px, base - 420, 60, 420, _sh(wall, 0.9))
+            rect(px - 10, base - 440, 80, 26, _sh(wall, 0.8))
+        iron = (0.12, 0.12, 0.13)
+        for k in range(18):
+            x = gx + 10 + k * (gw - 20) / 17
+            c.move_to(x, base)
+            c.line_to(x, base - 330 - 20 * math.sin(k / 17 * math.pi))
+            c.set_source_rgb(*iron)
+            c.set_line_width(7)
+            c.stroke()
+        for yy in (base - 60, base - 250):
+            c.move_to(gx, yy)
+            c.line_to(gx + gw, yy)
+            c.set_source_rgb(*iron)
+            c.set_line_width(9)
+            c.stroke()
+    a = np.ndarray((H, W, 4), np.uint8, surf.get_data()).copy()
+    rgb = a[..., [2, 1, 0]].astype(np.float32)
+    al = a[..., 3:4].astype(np.float32)
+    rgb = np.where(al > 0, rgb * 255.0 / np.maximum(al, 1), 0)
+    return np.concatenate([np.clip(rgb, 0, 255).astype(np.uint8), a[..., 3:4]], -1)

@@ -431,6 +431,9 @@ def episode_from_story(story, max_scenes=None, max_lines=None, aspect="16:9", ca
         if loc == "ghar":                                   # which room (rooms.py), its look chosen by the place text
             world["kind"] = rk_
             world["text"] = f"{story.get('title', '')}|{world['kind']}"   # the same room looks the same all story
+            # (19 Dec 2026) the scene's own words furnish the room (tvtoon/roomprops.py: fireplace, table, curtains ...)
+            world["things_text"] = (place + " " + " ".join(str(l_.get("text", "")) + " " + str(l_.get("en", ""))
+                                                          for l_ in (sc.get("lines") or [])[:30]))[:4000]
         if loc == "boat":
             world["storm"] = 1.0 if any(w in pl for w in ("storm", "roaring", "torrential", "tidal", "waves", "ঝড়")) else 0.0
             world["palki"] = any(w in pl for w in PALKI)

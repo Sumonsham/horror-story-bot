@@ -820,6 +820,17 @@ def compose(sp, arts, out_path, seed=0, W=W0, H=H0):
             gy_ = fr.uniform(hz + H * 0.12, H * 0.95)
             _paste(img, tuft, side, gy_, real_size("grass", gy_, hz, H, H * 0.05) * fr.uniform(0.8, 1.2), fr.random() < 0.5,
                    1.0, "grass", 0.0, fr)
+    lm = sp.get("_landmark") if isinstance(sp.get("_landmark"), dict) else None
+    if lm:                                                          # the building the place IS, centred behind
+        try:
+            import set_art as SA
+            art_ = SA.landmark(lm["kind"], night=night, old=bool(lm.get("old")), gate=bool(lm.get("gate")), seed=seed)
+            _paste(img, art_, W * 0.5 + rng.uniform(-W * 0.06, W * 0.06), hz + H * 0.07, H * 0.52, rng.random() < 0.5,
+                   1.0, "house", 0.12, rng)
+            arts = {k_: [it for it in (v_ or []) if not (len(it) > 2 and it[2] in ("house", "hut", "temple", "gate"))]
+                    for k_, v_ in arts.items()}
+        except Exception:
+            pass
     hz_k = {"far": 0.42, "mid": 0.14, "ground": 0.0, "near": 0.0}
     want_pond = any((len(it) > 2 and it[2] == "pond") for L_ in arts.values() for it in (L_ or [])) or \
         bool(re.search(r"pond|পুকুর|dighi|দিঘি|lake|ghat|ঘাট", _ptxt))
@@ -834,6 +845,8 @@ def compose(sp, arts, out_path, seed=0, W=W0, H=H0):
                 continue
             n = max(1, min(6, int(count or 1)))
             for x in xs(n, sides, name == "near"):                  # never in front of the people
+                if lm and name == "mid" and abs(x - W * 0.5) < W * 0.27:
+                    continue                                        # nor through the building the place is
                 k = rng.uniform(0.85, 1.15)
                 by_ = base_y + rng.uniform(-H * 0.02, H * 0.02)
                 _paste(img, rgba, x, by_, real_size(kind_, by_, hz, H, size) * k, rng.random() < 0.5,
@@ -959,6 +972,20 @@ def build(story, scenes, assets_dir, text_fn=None, video_fn=None, bot="horror", 
                                                        kind_of(str(el.get("name", "")) + " " + str(el.get("desc") or ""))))
             seed0 = int(hashlib.sha1((story_key(story) + place).encode()).hexdigest()[:8], 16)
             sp["_kids"] = bot != "horror"
+            try:                                    # (owner, 19 Dec 2026) a place that IS a building: drawn big behind
+                import set_art as _SA               # the people (a bungalow entrance was a village yard with palms)
+                _txt = " ".join([str(sp.get("place") or ""), str(s.get("place") or "")] +
+                                [str(l.get("text", "")) + " " + str(l.get("en", "")) for l in (s.get("lines") or [])[:6]
+                                 if isinstance(l, dict)])
+                _lk, _gate = _SA.landmark_of(str(sp.get("place") or "") + " " + str(s.get("place") or ""))
+                if not _lk:
+                    _lk, _gate = _SA.landmark_of(_txt)
+                if _lk and os.environ.get("SET_LANDMARK", "1") != "0":
+                    _old = bool(re.search(r"পুরনো|পুরোনো|পরিত্যক্ত|ভাঙা|জীর্ণ|১৯\d\d|old|abandoned|ruin|haunted|derelict|colonial|19\d\d",
+                                          _txt, re.I)) or bot == "horror"
+                    sp["_landmark"] = {"kind": _lk, "gate": _gate or bool(re.search(_SA.GATE_RX, _txt, re.I)), "old": _old}
+            except Exception:
+                pass
             p = compose(sp, arts, os.path.join(out, f"set_{i + 1:02d}.jpg"), seed=seed0)
             try:                                    # (owner, 18 Dec 2026) never the same set twice (tvtoon/unique.py)
                 import cv2

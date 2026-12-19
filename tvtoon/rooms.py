@@ -87,6 +87,8 @@ class Room(GharRoom):
         self.throne_sit = bool(spec.get("throne_sit"))
         self.throne = bool(spec.get("throne")) or (self.kind == "hall" and bool(re.search(
             r"sabha|darbar|durbar|court|throne|raja|king|সভা|দরবার|সিংহাসন|রাজা|মহারাজ|सभा|दरबार|राजा", str(spec.get("text", "")).lower())))
+        self.things_text = str(spec.get("things_text") or "")       # the scene's own words (roomprops.py)
+        self.old_era = bool(spec.get("old_era"))
         self.lamp_x = {"bedroom": 1700, "kitchen": 1600, "office": 1320, "studio": 1450, "shed": 2600, "hold": 1600}.get(self.kind, 1700)
 
     # ------------------------------------------------------------------ motion (a boat, a palanquin rock)
@@ -99,6 +101,26 @@ class Room(GharRoom):
 
     # ------------------------------------------------------------------ the still parts
     def static_layer(self, name, ctx):
+        ok_ = self._static_room(name, ctx)
+        if ok_ and name == "room":
+            self._story_things(ctx)
+        return ok_
+
+    def _story_things(self, ctx):
+        """(owner, 19 Dec 2026: "golper sathe ekhono all scene ase ni") the things the scene's own words name -
+        fireplace, table, curtains, clock, portrait, cobwebs ... - and fillers so no stretch of wall is blank"""
+        try:
+            from tvtoon import roomprops as RP
+            if not RP.on() or self.kind in ("palki", "hold", "studio"):
+                return
+            holes = [self.win, self.door]
+            items, old, ab = RP.plan(self.things_text, self.kind, holes=holes,
+                                     seed=zlib.crc32(str(self.things_text).encode()) % 9973, throne=self.throne)
+            RP.draw(ctx, items, self.wall, holes=holes, old=old or self.old_era, abandoned=ab)
+        except Exception:
+            pass
+
+    def _static_room(self, name, ctx):
         if name != "room":
             return False
         if self.kind == "bedroom":
