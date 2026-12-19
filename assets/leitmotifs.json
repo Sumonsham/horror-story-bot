@@ -265,7 +265,7 @@
  },
  "haripada": {
   "motif": "soft ghostly choir",
-  "stories": 3
+  "stories": 4
  },
  "mandira": {
   "motif": "soft eerie music box melody",
@@ -573,6 +573,42 @@
  },
  "police officer": {
   "motif": "dark sitar drone",
+  "stories": 1
+ },
+ "khokon": {
+  "motif": "low tanpura drone",
+  "stories": 1
+ },
+ "minati": {
+  "motif": "distant temple bell",
+  "stories": 1
+ },
+ "dadi": {
+  "motif": "low tanpura drone",
+  "stories": 1
+ },
+ "subhashish": {
+  "motif": "single piano note reverb",
+  "stories": 1
+ },
+ "bhanu": {
+  "motif": "distant temple bell",
+  "stories": 1
+ },
+ "dibyendu": {
+  "motif": "dark sitar drone",
+  "stories": 1
+ },
+ "tarak": {
+  "motif": "low tanpura drone",
+  "stories": 1
+ },
+ "yakshi": {
+  "motif": "distant temple bell",
+  "stories": 1
+ },
+ "farmer": {
+  "motif": "low cello drone",
   "stories": 1
  }
 }

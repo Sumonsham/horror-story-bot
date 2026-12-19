@@ -722,10 +722,596 @@
     "plot_two_lines": "Four friends go to a haunted cremation ground at midnight to play the Charlie Charlie game inside their car. They face escalating paranormal events, mysterious handprints, and a dead car battery as the spirit refuses to let them leave.",
     "not_our_kind": false
    }
+  },
+  "2026-12-20@14": {
+   "id": "-_NU-W_CdKY",
+   "title": "চার বার ডাকলে মানুষ? আমাকে ডাকল ১৩ বার | নিশির ডাক",
+   "views": 1066070,
+   "day": "2026-12-20",
+   "blueprint": {
+    "premise_kind": "a family in a remote village learns a lethal rule about night ghosts calling their names, but a twist in the counting claims a victim",
+    "structure": [
+     "introduction of the 13-call legend",
+     "the mother teaches the protagonist the counting rule: three calls mean ghost, four mean human",
+     "an eerie winter night in a village house with no electricity",
+     "the father returns home late after a bus breakdown in fog",
+     "a voice calls the boy's name from outside the door",
+     "the boy counts the calls as they increase past the safe number",
+     "the mother intervenes, realizing the voice touched the boy or used the wrong number",
+     "the final tragic realization that the ghost touches rather than calls safely"
+    ],
+    "hook": "an eerie narrator voice whispers a terrifying legend of a nocturnal ghost that calls your name 13 times, establishing an immediate spine-chilling atmosphere.",
+    "setting": "a remote village house surrounded by bamboo groves and a pond, during cold winter nights.",
+    "era": "modern rural Bengal with electricity outages and mobile phones.",
+    "mood": "suspenseful, claustrophobic, eerie, and tragic.",
+    "pacing": "slow burn building tension through counting and silence.",
+    "characters": [
+     {
+      "role": "montu (boy)",
+      "gender": "male",
+      "age": 11,
+      "build": "average",
+      "height": "short",
+      "skin": "brown",
+      "hair": "short black under red wool cap",
+      "face": "round innocent face with wide terrified eyes",
+      "clothes": "beige sweater, striped shawl",
+      "colours": [
+       "#d4a373",
+       "#e63946",
+       "#1d3557"
+      ],
+      "accessories": "wool cap, hurricane lantern",
+      "manner": "nervous, obedient, counts silently",
+      "ghost_form": null
+     },
+     {
+      "role": "mother",
+      "gender": "female",
+      "age": 35,
+      "build": "average",
+      "height": "average",
+      "skin": "wheatish",
+      "hair": "black tied in a bun with red bindi",
+      "face": "caring yet stern",
+      "clothes": "green blouse, maroon saree",
+      "colours": [
+       "#2b9348",
+       "#9b2226",
+       "#001219"
+      ],
+      "accessories": "red bindi, gold hoop earrings",
+      "manner": "protective, strict about village rules",
+      "ghost_form": null
+     },
+     {
+      "role": "dadi (grandmother)",
+      "gender": "female",
+      "age": 70,
+      "build": "thin",
+      "height": "short",
+      "skin": "dark",
+      "hair": "white hair covered with white veil",
+      "face": "wrinkled, sharp observant eyes",
+      "clothes": "purple wrapper with golden border",
+      "colours": [
+       "#560bad",
+       "#480caef",
+       "#f77f00"
+      ],
+      "accessories": "white veil",
+      "manner": "wise, strict, carries generational ghost lore",
+      "ghost_form": null
+     },
+     {
+      "role": "father",
+      "gender": "male",
+      "age": 40,
+      "build": "average",
+      "height": "tall",
+      "skin": "brown",
+      "hair": "short black with grey temples",
+      "face": "thin moustache, kind eyes",
+      "clothes": "white kurta, grey vest, green muffler",
+      "colours": [
+       "#f8f9fa",
+       "#6c757d",
+       "#2d6a4f"
+      ],
+      "accessories": "jilapi basket, jhola bag",
+      "manner": "tired worker returning home late",
+      "ghost_form": null
+     }
+    ],
+    "places": [
+     {
+      "name": "village mud house interior",
+      "look": "brown wooden walls, wooden door with horizontal bolt, raised wooden beds (khat), shelf with clay pots, warm yellow glow from hurricane lantern."
+     },
+     {
+      "name": "bamboo grove pathway",
+      "look": "dense green vertical bamboo stalks under a starry night sky, misty path, dim moonlight."
+     },
+     {
+      "name": "jute mill in khulna",
+      "look": "large brown brick industrial building with tall twin chimneys and small barred windows."
+     }
+    ],
+    "vehicles": [
+     {
+      "name": "local bus",
+      "look": "green body with yellow tinted windows, rural passenger transport."
+     }
+    ],
+    "props": [
+     {
+      "name": "hurricane lantern",
+      "look": "brown metallic frame with glass chimney emitting warm yellow-white flame."
+     },
+     {
+      "name": "wooden spinning top (latim)",
+      "look": "colorful wooden top with red, yellow, green bands and a metal tip."
+     },
+     {
+      "name": "jilapi basket",
+      "look": "woven bamboo container filled with orange spiral sweet jilapis."
+     }
+    ],
+    "look": "2D vector cartoon animation with clean dark outlines, flat coloring with minimal soft gradients, and atmospheric dark background lighting.",
+    "backgrounds": [
+     {
+      "place": "night village exterior",
+      "layers": "dark blue gradient sky with stars / distant dark grey hills / mud house with lit yellow windows / foreground grass and misty fog",
+      "colours": [
+       "#0b090a",
+       "#161a1d",
+       "#374151",
+       "#d4a373"
+      ],
+      "light": "warm yellow window glow and hurricane lantern",
+      "moving": "drifting white mist and falling rain/dew drops"
+     }
+    ],
+    "board": [
+     {
+      "t": "0:00",
+      "shot": "medium",
+      "place": "indoor house",
+      "who": "montu and door",
+      "action": "montu stands near a closed wooden door with sound waves emanating from outside",
+      "camera": "still"
+     },
+     {
+      "t": "0:02",
+      "shot": "wide",
+      "place": "village house exterior",
+      "who": "house and lemon tree",
+      "action": "night view of house with glowing windows and a dark shadowy figure appearing at the door",
+      "camera": "still"
+     },
+     {
+      "t": "0:07",
+      "shot": "close-up",
+      "place": "outdoor",
+      "who": "father",
+      "action": "father looks directly with worried eyes",
+      "camera": "still"
+     },
+     {
+      "t": "0:09",
+      "shot": "close-up",
+      "place": "indoor",
+      "who": "montu",
+      "action": "montu sweats in fear beside a lantern",
+      "camera": "still"
+     },
+     {
+      "t": "0:14",
+      "shot": "close-up",
+      "place": "indoor",
+      "who": "dadi",
+      "action": "dadi stares blankly with wide eyes",
+      "camera": "still"
+     },
+     {
+      "t": "0:18",
+      "shot": "close-up",
+      "place": "abstract dark",
+      "who": "two hands",
+      "action": "a ghost hand places itself over a human hand",
+      "camera": "still"
+     },
+     {
+      "t": "0:22",
+      "shot": "wide",
+      "place": "village exterior",
+      "who": "house",
+      "action": "sound waves pulse from the front door at night",
+      "camera": "still"
+     },
+     {
+      "t": "0:24",
+      "shot": "medium",
+      "place": "indoor bedroom",
+      "who": "montu",
+      "action": "montu stands inside looking up at a barred window",
+      "camera": "still"
+     },
+     {
+      "t": "0:27",
+      "shot": "wide",
+      "place": "bamboo grove",
+      "who": "montu from behind",
+      "action": "montu walks alone down a path flanked by bamboo stalks",
+      "camera": "still"
+     },
+     {
+      "t": "0:32",
+      "shot": "medium",
+      "place": "indoor",
+      "who": "mother and montu",
+      "action": "mother stands talking to montu about the ghost calling rules",
+      "camera": "still"
+     }
+    ],
+    "why_watched": "engaging rural folklore premise combined with a clever counting puzzle and high suspense storytelling.",
+    "plot_two_lines": "a young boy in a village learns the lethal ghost rule where a spirit calls three times but a human calls four times. tragedy strikes on a cold winter night when the ghost tricks the family.",
+    "not_our_kind": false
+   }
+  },
+  "2026-12-20@20": {
+   "id": "oaAgoq9xpAg",
+   "title": "ডাইনির পিঠে ও ৭ বাঁদর | Dainir Pithe O 7 Bador | Bangla Bhuter Cartoon | Bangla Notun Cartoon |Daini",
+   "views": 263128,
+   "day": "2026-12-20",
+   "blueprint": {
+    "premise_kind": "ghostly caretakers hunting food for their demon master in a haunted village",
+    "structure": [
+     "demon master demands human children as food",
+     "ghosts hunt children across the village at night",
+     "ghosts capture children and lock them up",
+     "ghosts cook special dishes using children as ingredients",
+     "heroes try to rescue the children",
+     "epic battle between ghosts and heroes in the underworld",
+     "ghosts defeated and trapped in the underworld",
+     "children rescued and reunited with families"
+    ],
+    "hook": "a terrifying green-skulled demon with a gaping mouth threatens children in the dark village",
+    "setting": "village forest at night",
+    "era": "mythological rural setting",
+    "mood": "horrific and tense",
+    "pacing": "fast-paced and thrilling",
+    "characters": [
+     {
+      "role": "demon master",
+      "gender": "female",
+      "age": 100,
+      "build": "skeletal",
+      "height": "tall",
+      "skin": "green",
+      "hair": "covered",
+      "face": "skull face with gaping jaw",
+      "clothes": "white saree with red border",
+      "colours": [
+       "#228B22",
+       "#FFFFFF"
+      ],
+      "accessories": "red bindi, bangles",
+      "manner": "creepy floating movement, loud roaring laughs",
+      "ghost_form": "skeleton with green rotting flesh and sharp teeth"
+     },
+     {
+      "role": "hero monkey",
+      "gender": "male",
+      "age": 30,
+      "build": "athletic",
+      "height": "average",
+      "skin": "blue",
+      "hair": "short blue hair",
+      "face": "determined monkey face",
+      "clothes": "yellow skirt, white vest",
+      "colours": [
+       "#0000FF",
+       "#FFFF00"
+      ],
+      "accessories": "white necklace, bag",
+      "manner": "quick running, brave fighting",
+      "ghost_form": null
+     },
+     {
+      "role": "demon assistant 1",
+      "gender": "male",
+      "age": 80,
+      "build": "thin",
+      "height": "short",
+      "skin": "blue",
+      "hair": "white hair",
+      "face": "wrinkled old face with long teeth",
+      "clothes": "white dhoti",
+      "colours": [
+       "#0000FF",
+       "#FFFFFF"
+      ],
+      "accessories": "sacred thread",
+      "manner": "sluggish crawling",
+      "ghost_form": "blue-skinned old ghost with sharp nails"
+     },
+     {
+      "role": "demon assistant 2",
+      "gender": "male",
+      "age": 70,
+      "build": "average",
+      "height": "average",
+      "skin": "dark grey",
+      "hair": "spiky hair",
+      "face": "large pointy ears, wide eyes",
+      "clothes": "black tunic with red belt",
+      "colours": [
+       "#333333",
+       "#FF0000"
+      ],
+      "accessories": "clay pots, axe",
+      "manner": "sneaking and flying",
+      "ghost_form": "grey spirit with giant ears and axe"
+     }
+    ],
+    "places": [
+     {
+      "name": "village courtyard",
+      "look": "thatched roof huts, bamboo fence, clay pots, hanging lanterns, mud floor"
+     },
+     {
+      "name": "underworld cave",
+      "look": "dark rocky cave, glowing blue crystals, stone altar, lava pools"
+     },
+     {
+      "name": "cookie village",
+      "look": "houses made of biscuits, cookie trees, sweet wells, colorful candy flowers"
+     }
+    ],
+    "vehicles": [],
+    "props": [
+     {
+      "name": "clay cooking pot",
+      "look": "brown clay pot over a wood fire"
+     },
+     {
+      "name": "axe",
+      "look": "iron blade with wooden handle"
+     },
+     {
+      "name": "metal cage",
+      "look": "round iron bars with golden lock"
+     }
+    ],
+    "look": "vibrant 2D digital animation, thick black outlines, dramatic shading, detailed rich backgrounds",
+    "backgrounds": [
+     {
+      "place": "forest at night",
+      "layers": "night sky / dark tree canopy / dense bushes / mud path",
+      "colours": [
+       "#001133",
+       "#003366",
+       "#006600"
+      ],
+      "light": "bright full moon and flickering lantern light",
+      "moving": "drifting smoke, swaying leaves, falling fireflies"
+     }
+    ],
+    "board": [
+     {
+      "t": "0:00",
+      "shot": "medium",
+      "place": "village courtyard",
+      "who": "demon master",
+      "action": "stands with wide open mouth laughing menacingly",
+      "camera": "still"
+     },
+     {
+      "t": "0:02",
+      "shot": "wide",
+      "place": "village courtyard",
+      "who": "demon master and monkey children",
+      "action": "demon throws children away one by one",
+      "camera": "pan"
+     },
+     {
+      "t": "0:05",
+      "shot": "close",
+      "place": "village courtyard",
+      "who": "demon master",
+      "action": "laughing with glowing red eyes",
+      "camera": "push-in"
+     },
+     {
+      "t": "0:11",
+      "shot": "wide",
+      "place": "underworld cave",
+      "who": "hero monkey and blue demon",
+      "action": "monkey runs towards blue demon in the cave",
+      "camera": "still"
+     },
+     {
+      "t": "0:15",
+      "shot": "medium",
+      "place": "underworld cave",
+      "who": "hero monkey",
+      "action": "monkey runs frantically across rocky ground",
+      "camera": "pan"
+     },
+     {
+      "t": "0:17",
+      "shot": "medium",
+      "place": "underworld cave",
+      "who": "blue demon",
+      "action": "demon grabs monkey by the waist",
+      "camera": "still"
+     },
+     {
+      "t": "0:21",
+      "shot": "close",
+      "place": "underworld cave",
+      "who": "blue demon",
+      "action": "demon gets rice powder thrown in his eyes",
+      "camera": "push-in"
+     },
+     {
+      "t": "0:24",
+      "shot": "wide",
+      "place": "underwater world",
+      "who": "hero monkey",
+      "action": "monkey arrives in underwater fish city",
+      "camera": "pan"
+     },
+     {
+      "t": "0:28",
+      "shot": "medium",
+      "place": "underwater world",
+      "who": "hero monkey",
+      "action": "monkey looks around confused at swimming crocodiles",
+      "camera": "still"
+     },
+     {
+      "t": "0:34",
+      "shot": "medium",
+      "place": "underwater world",
+      "who": "hero monkey and dolphin",
+      "action": "monkey rides on dolphin back",
+      "camera": "pan"
+     },
+     {
+      "t": "0:36",
+      "shot": "wide",
+      "place": "underwater throne room",
+      "who": "hero monkey and black fish monster",
+      "action": "monkey fights black fish monster with sword",
+      "camera": "still"
+     },
+     {
+      "t": "0:42",
+      "shot": "wide",
+      "place": "underworld cave",
+      "who": "demon master and assistants",
+      "action": "demons set themselves and captive on fire",
+      "camera": "still"
+     },
+     {
+      "t": "0:50",
+      "shot": "wide",
+      "place": "forest at night",
+      "who": "hero monkey and demon master",
+      "action": "monkey talks to demon master cooking food",
+      "camera": "still"
+     },
+     {
+      "t": "0:58",
+      "shot": "close",
+      "place": "forest at night",
+      "who": "food platters",
+      "action": "close up of tiger print pitha cakes",
+      "camera": "push-in"
+     },
+     {
+      "t": "1:00",
+      "shot": "medium",
+      "place": "forest at night",
+      "who": "hero monkey",
+      "action": "monkey boasts about winter food preparation",
+      "camera": "still"
+     },
+     {
+      "t": "1:09",
+      "shot": "medium",
+      "place": "forest at night",
+      "who": "demon master",
+      "action": "demon stirs cooking pot happily",
+      "camera": "still"
+     },
+     {
+      "t": "1:27",
+      "shot": "wide",
+      "place": "forest at night",
+      "who": "grey demon assistant",
+      "action": "grey demon arrives balancing clay pots on head",
+      "camera": "pan"
+     },
+     {
+      "t": "1:37",
+      "shot": "medium",
+      "place": "forest at night",
+      "who": "demons and monkey",
+      "action": "characters eating and celebrating",
+      "camera": "still"
+     },
+     {
+      "t": "1:45",
+      "shot": "drone",
+      "place": "forest village",
+      "who": "flying crow",
+      "action": "crow flies over village huts at night",
+      "camera": "pan"
+     },
+     {
+      "t": "1:49",
+      "shot": "medium",
+      "place": "village hut",
+      "who": "monkey children",
+      "action": "monkey children working with rice husker",
+      "camera": "still"
+     },
+     {
+      "t": "2:09",
+      "shot": "medium",
+      "place": "coconut yard",
+      "who": "monkey children",
+      "action": "children grating coconuts",
+      "camera": "still"
+     },
+     {
+      "t": "2:31",
+      "shot": "wide",
+      "place": "village courtyard",
+      "who": "monkey children",
+      "action": "children carrying supplies to cooking station",
+      "camera": "pan"
+     },
+     {
+      "t": "2:36",
+      "shot": "medium",
+      "place": "cooking station",
+      "who": "hero monkey",
+      "action": "monkey cooking pitha cakes in large pot",
+      "camera": "still"
+     },
+     {
+      "t": "3:01",
+      "shot": "close",
+      "place": "thatched roof",
+      "who": "black crow",
+      "action": "crow sits on roof talking maliciously",
+      "camera": "push-in"
+     },
+     {
+      "t": "3:34",
+      "shot": "wide",
+      "place": "village courtyard",
+      "who": "hero monkey and children",
+      "action": "monkey leaves to fetch jaggery, children stay back",
+      "camera": "still"
+     }
+    ],
+    "why_watched": "engaging mix of folk horror, colorful animation, and humorous demon antics",
+    "plot_two_lines": "a group of ghost caretakers try to feed their demon master with children, but monkey heroes defeat them and save the village kids.",
+    "not_our_kind": false
+   }
   }
  },
  "used": [
+  "-_NU-W_CdKY",
+  "RYQRi7577fg",
   "dYBqWWdG4Mg",
+  "oA4BHO2tF68",
+  "oaAgoq9xpAg",
   "yBaI2LezLiI"
  ]
 }
