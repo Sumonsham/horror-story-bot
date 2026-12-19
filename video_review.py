@@ -128,6 +128,7 @@ def review(video, story, moments, work, kind="horror", log=print, n=16):
         log(f"  director's last look: {score:.0f}/10, frames not fitting the story {rep['severe_share']:.0%}, "
             f"faults {faults} -> {'post (lessons for the next video)' if rep['pass'] else 'NOT posted'}")
         save_lessons(rep, kind)
+        ratchet(rep, kind, log)
         return rep
     log("  director's last look: no answer - skipped (not a pass)")
     return None
@@ -210,3 +211,43 @@ def apply_next(kind="horror", log=print):
         + (" + set-prompt note" if note else ""))
     os.environ.setdefault("SET_PROMPT_NOTE", note)
     return note
+
+
+# ------------------------------------------------------- the quality ratchet (owner, 19 Dec 2026)
+# "prottek video te tar agey video er theke aro improvement hobe sob kichur": every film is compared with the films
+# before it of the same bot. Worse than the last one = the faults are named on Telegram as THE task for the next run
+# (and the lessons above switch on their cures); the ledger is read by the daily check that fixes the code.
+QLEDGER = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "quality_ledger.json")
+
+
+def ratchet(rep, kind, log=print):
+    try:
+        import datetime as _dt
+        db = json.load(open(QLEDGER, encoding="utf-8")) if os.path.exists(QLEDGER) else []
+        prev = [d for d in db if d.get("kind") == kind]
+        best = max([float(d.get("score") or 0) for d in prev[-10:]] or [0.0])
+        last = float(prev[-1].get("score") or 0) if prev else None
+        sc = float(rep.get("score") or 0)
+        row = {"at": _dt.datetime.utcnow().isoformat(timespec="minutes"), "kind": kind, "score": sc,
+               "severe": rep.get("severe_share"), "faults": rep.get("faults") or {},
+               "vs_last": None if last is None else round(sc - last, 1), "best10": best}
+        db.append(row)
+        with open(QLEDGER, "w", encoding="utf-8") as f:
+            json.dump(db[-120:], f, ensure_ascii=False, indent=1)
+        if last is None:
+            msg = f"📈 মানের খাতা শুরু: এই ভিডিও {sc:.0f}/10"
+        elif sc > last:
+            msg = f"📈 মান বেড়েছে: আগের ভিডিও {last:.0f}/10 -> এটা {sc:.0f}/10"
+        elif sc == last:
+            msg = f"➖ মান একই: {sc:.0f}/10 (আগেরটাও {last:.0f}) - পরের ভিডিওতে বাড়াতে হবে"
+        else:
+            top = sorted((rep.get("faults") or {}).items(), key=lambda kv: -kv[1])[:3]
+            msg = (f"📉 মান কমেছে: আগের ভিডিও {last:.0f}/10 -> এটা {sc:.0f}/10। পরের ভিডিওর কাজ: "
+                   + (", ".join(f"{k} ({v})" for k, v in top) or "দেখে ঠিক করা"))
+        rep["ratchet_bn"] = msg
+        log("  " + msg)
+        return msg
+    except Exception as e:
+        log("  quality ratchet skipped:", str(e)[:80])
+        return None
+

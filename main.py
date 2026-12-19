@@ -4770,6 +4770,13 @@ def _prod_report(title, video, gate, failed="", results=None):
                                "posted": {k: bool(v) for k, v in res.items() if k in ("youtube", "facebook")}},
                         video=video)
         log("  production report + contact sheet written")
+        try:                                          # (19 Dec 2026) kept in the repo: every video is checked after
+            cs_ = os.path.join(WORK, "contact_sheet.jpg")  # it is made, and compared with the one before
+            if os.path.exists(cs_) and SLOT:
+                os.makedirs(os.path.join(ASSETS, "qa"), exist_ok=True)
+                shutil.copy(cs_, os.path.join(ASSETS, "qa", f"horror_{str(SLOT).split('@')[-1]}.jpg"))
+        except Exception:
+            pass
     except Exception as e:
         log("  production report skipped:", str(e)[:120])
 
@@ -17786,7 +17793,8 @@ def main():
             vrep_ = _VR.review(video, story, _moment, WORK, "horror", log=log)
             if vrep_:
                 STATE["video_review"] = {k_: vrep_[k_] for k_ in ("score", "severe_share", "pass", "summary_bn")}
-                (extras.telegram if hasattr(extras, "telegram") else extras.note)(f"🎬 পোস্টের আগে পুরো ভিডিও দেখা হলো: {vrep_['score']:.0f}/10 - {vrep_['summary_bn']}")
+                (extras.telegram if hasattr(extras, "telegram") else extras.note)(f"🎬 পোস্টের আগে পুরো ভিডিও দেখা হলো: {vrep_['score']:.0f}/10 - {vrep_['summary_bn']}"
+                    + (f"\n{vrep_['ratchet_bn']}" if vrep_.get("ratchet_bn") else ""))
                 if not vrep_["pass"]:
                     msg_ = (f"ভিডিও গল্পের সঙ্গে মিলছে না ({vrep_['score']:.0f}/10, "
                             f"{vrep_['severe_share']:.0%} ছবিতে বড় ভুল) - পোস্ট করা হলো না")
