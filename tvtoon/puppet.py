@@ -123,6 +123,20 @@ def _lift(col, k):
 HAIR_V6 = os.environ.get("TVTOON_HAIR_V6", "1") != "0"   # (owner, 19 Dec 2026: "prottek ta chul jeno bojha jai, haoa te ure")
 
 
+def _lock(ctx, p0, pc, p1, w, col):
+    """a tapered lock of hair: width w at p0, a point at p1, curved through pc"""
+    dx, dy = p1[0] - p0[0], p1[1] - p0[1]
+    ln = math.hypot(dx, dy) or 1.0
+    nx, ny = -dy / ln * w, dx / ln * w
+    ctx.new_path()
+    ctx.move_to(p0[0] + nx, p0[1] + ny)
+    ctx.curve_to(pc[0] + nx * 0.7, pc[1] + ny * 0.7, pc[0] + nx * 0.3, pc[1] + ny * 0.3, p1[0], p1[1])
+    ctx.curve_to(pc[0] - nx * 0.3, pc[1] - ny * 0.3, pc[0] - nx * 0.7, pc[1] - ny * 0.7, p0[0] - nx, p0[1] - ny)
+    ctx.close_path()
+    ctx.set_source_rgb(*col)
+    ctx.fill()
+
+
 def _wind_of(C):
     st = getattr(C, "st", None) or {}
     sw = st.get("hair", (0.0, 0.0))
@@ -199,12 +213,50 @@ def _hair_tex(sil, col, P, long_=False):
         ctx.set_source(g)
         ctx.fill()
         ctx.restore()
+        # (owner, 19 Dec 2026: "box er modhye na rekhe alada alada ... chitke ache") the hair's EDGE is made of locks:
+        # tapered tufts that carry the hair's flow out past the shape (over the forehead, round the ears, at the
+        # ends) - no smooth outlined helmet; the outer tips sway with the wind
+        ctx.save()
+        rng = random.Random(rng0.random() + 3)
+        ne = 120 if not long_ else 150
+        for i in range(ne):
+            u = (i + rng.random() * 0.9) / ne
+            bx, by = at(u)
+            fx, fy = bx - crown[0], by - crown[1]
+            fn = math.hypot(fx, fy) or 1.0
+            fx, fy = fx / fn, fy / fn                     # out from the parting
+            ax_, ay_ = at(u + 0.004)
+            tx_, ty_ = ax_ - bx, ay_ - by
+            tn_ = math.hypot(tx_, ty_) or 1.0
+            tx_, ty_ = tx_ / tn_, ty_ / tn_
+            if ty_ < 0 or (abs(ty_) < 0.2 and tx_ * fx < 0):
+                tx_, ty_ = -tx_, -ty_                     # along the edge, the way hair falls
+            fx, fy = fx * 0.3 + tx_ * 0.55, fy * 0.3 + ty_ * 0.55 + 0.45   # real hair lies down (gravity), not spiked
+            fn = math.hypot(fx, fy) or 1.0
+            fx, fy = fx / fn, fy / fn
+            inner = ((bx - t) / (hw * 0.98)) ** 2 + ((by + hh * 0.56) / (hh * 0.58)) ** 2 < 1.0
+            ln = hh * (0.022 + 0.03 * rng.random()) * (2.0 if long_ and not inner and by > -hh * 0.4 else 1.0) * (0.8 if inner else 1.0)
+            wv = 0.0 if inner else ((0.2 + 0.6 * min(1.6, wind)) * math.sin(2 * math.pi * tt * (1.2 + 0.6 * rng.random()) + i * 0.9)
+                                   + swing * 0.7)
+            bend = (rng.random() - 0.5) * 0.8 + wv * 0.6
+            ex_, ey_ = bx + (fx + (-fy) * bend * 0.5) * ln, by + (fy + fx * bend * 0.5) * ln
+            sx_, sy_ = bx - fx * ln * 1.2, by - fy * ln * 1.2
+            wd = hh * (0.010 + 0.010 * rng.random())
+            _lock(ctx, (sx_, sy_), (bx + (-fy) * bend * ln * 0.15, by + fx * bend * ln * 0.15), (ex_, ey_), wd,
+                  col if rng.random() < 0.6 else G.shade(col, 0.8))
+            ctx.new_path()                                # a fine dark line down the lock's side gives it its form
+            ctx.move_to(sx_ + (-fy) * wd * 0.4, sy_ + fx * wd * 0.4)
+            ctx.curve_to(bx, by, bx, by, ex_, ey_)
+            ctx.set_source_rgba(*dark, 0.55)
+            ctx.set_line_width(lw * 0.22)
+            ctx.stroke()
+        ctx.restore()
         # loose hairs over the outer edge (NOT clipped): they lift and flutter in the wind
         ctx.save()
         ctx.set_line_cap(cairo.LINE_CAP_ROUND)
         rng = random.Random(rng0.random() + 7)
         cx_, cy_ = (x0 + x1) / 2, (y0 + y1) / 2
-        nf = 60 if not long_ else 80
+        nf = 30 if not long_ else 44
         for i in range(nf):
             u = (i + rng.random()) / nf
             bx, by = at(u)
@@ -221,7 +273,7 @@ def _hair_tex(sil, col, P, long_=False):
             tx, ty = tx / tn, ty / tn                     # along the hair's edge
             if tx * (1 if ox >= 0 else -1) < 0:
                 tx, ty = -tx, -ty                         # the hair lies down the way the edge falls (away from the top)
-            ln = hh * (0.03 + 0.05 * rng.random()) * (1.4 if long_ else 1.0)
+            ln = hh * (0.02 + 0.035 * rng.random()) * (1.4 if long_ else 1.0)
             fl = math.sin(2 * math.pi * tt * (1.4 + rng.random()) + i * 1.7)
             lift = (0.25 + 0.75 * min(1.6, wind)) * (0.6 + 0.4 * fl) + swing * 0.6   # the wind lifts it off the head
             dx = tx * 0.75 + ox * (0.25 + 0.5 * lift) + wind * 0.25 * fl
@@ -235,7 +287,7 @@ def _hair_tex(sil, col, P, long_=False):
             ctx.move_to(sx_, sy_)
             ctx.curve_to(bx + dx * ln * 0.3, by + dy * ln * 0.3, ex_ - dy * curl * 0.6 - dx * ln * 0.2, ey_ + dx * curl * 0.6 - dy * ln * 0.2,
                          ex_ - dy * curl, ey_ + dx * curl)
-            ctx.set_source_rgba(*(dark if i % 3 else mid), 0.75)
+            ctx.set_source_rgba(*G.shade(col, 0.8), 0.6)
             ctx.set_line_width(lw * (0.25 + 0.12 * rng.random()))
             ctx.stroke()
         ctx.restore()
@@ -1645,6 +1697,8 @@ def hair_parts(spec, P):
         long_ = style in ("braid_long", "open_long", "jata", "bun_white", "bun_black", "pigtails")
         for p_ in back + front:
             if p_.bone == "head" and p_.sil is not None:
+                if HAIR_V6:
+                    p_.outline = False                    # the locks make the edge, not a marker line
                 old_ = p_.paint
                 tex_ = _hair_tex(p_.sil, col, P, long_=long_)
 
