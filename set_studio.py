@@ -40,15 +40,16 @@ STYLE = ("flat 2D Bengali TV cartoon look like the most watched Bengali animated
          "simple readable shapes, no gradients except the sky, no text, no people, no animals")
 
 # the reference's own palette (measured from the owner's reference video, 18 Dec 2026)
-NIGHT = {"sky_top": "#0d1638", "sky_bot": "#24346e", "far": "#163a2a", "ground": "#3b3a2e", "path": "#5a4a36",
-         "leaf": "#2fae3a", "leaf2": "#1d7a2c", "trunk": "#6b4424", "wall": "#8a6a44", "roof": "#7a5230",
-         "light": "#ffb347"}
-DAY = {"sky_top": "#5fb4ee", "sky_bot": "#bfe6ff", "far": "#4e9a52", "ground": "#9c8a5c", "path": "#c4a274",
-       "leaf": "#4cc24a", "leaf2": "#2f9038", "trunk": "#7a5030", "wall": "#d8b07a", "roof": "#9a5a30",
-       "light": "#fff1b0"}
-EVENING = {"sky_top": "#2c2a6a", "sky_bot": "#e0845a", "far": "#2f4a36", "ground": "#6a5a40", "path": "#8a6c48",
-           "leaf": "#3aa84a", "leaf2": "#22703a", "trunk": "#6b4424", "wall": "#b0885a", "roof": "#83502c",
-           "light": "#ffc070"}
+# (owner, 19 Dec 2026: "eto deep color noi, cinematic color korun") muted, film-like palettes
+NIGHT = {"sky_top": "#0c1424", "sky_bot": "#2a3a55", "far": "#22343a", "ground": "#34342f", "path": "#4e4638",
+         "leaf": "#3c6a4a", "leaf2": "#284c3a", "trunk": "#5a4232", "wall": "#7a6650", "roof": "#64483a",
+         "light": "#ffc27a"}
+DAY = {"sky_top": "#7aa7c8", "sky_bot": "#dfe7e6", "far": "#7d9a84", "ground": "#a89878", "path": "#c8b392",
+       "leaf": "#6f9a58", "leaf2": "#4f7a4a", "trunk": "#6e5440", "wall": "#cdb592", "roof": "#8e5e44",
+       "light": "#fff1c8"}
+EVENING = {"sky_top": "#33355a", "sky_bot": "#d9926a", "far": "#4a5552", "ground": "#6e6250", "path": "#8e7558",
+           "leaf": "#5a7a50", "leaf2": "#3e5a42", "trunk": "#5e4636", "wall": "#b0906c", "roof": "#7c5640",
+           "light": "#ffcc88"}
 
 KINDS = ["tree", "palm", "banana", "bamboo", "bush", "hut", "house", "fence", "rock", "lamp", "temple", "well",
          "haystack", "grass", "pond", "cloud", "boat", "shop", "wall", "gate", "cremation", "stump"]
@@ -377,6 +378,13 @@ def element_qc(rgba):
 def element_art(el, when, pal, text_fn, out_dir, idx, log=print, tries=2):
     """one element -> (rgba array, how) ; Gemini SVG first, then our procedural drawing of its kind"""
     name = str(el.get("name") or "bush")[:80]
+    kd_ = kind_of(name + " " + str(el.get("desc") or ""))
+    try:                                     # (19 Dec 2026) trees / palms / bushes / grass: our professional drawings
+        import set_art as SA                 # (painted with light and volume) instead of a flat Gemini SVG
+        if SA.on() and kd_ in SA.DRAW:
+            return draw_kind(kd_, pal, random.Random(hash(name) & 0xffff ^ idx)), "procedural"
+    except Exception:
+        pass
     if text_fn:
         colours = ", ".join(_hex(pal.get(k)) for k in ("leaf", "leaf2", "trunk", "wall", "roof", "light") if pal.get(k))
         why = ""
@@ -439,7 +447,17 @@ def _to_rgba(surf):
     return np.concatenate([np.clip(rgb, 0, 255).astype(np.uint8), a[..., 3:4]], -1)
 
 
-def draw_kind(kind, pal, rng):
+def draw_kind(kind, pal, rng, night=None):
+    try:                                     # (19 Dec 2026) the professional drawings (set_art.py) where they exist
+        import set_art as SA
+        if SA.on():
+            if night is None:
+                night = sum(_rgb(pal.get("sky_top", "#000000"))) < 0.6
+            el = SA.draw(kind, {k_: _rgb(v_) for k_, v_ in pal.items()}, rng, night)
+            if el is not None:
+                return el
+    except Exception:
+        pass
     surf, c = _ctx()
     leaf, leaf2, trunk = _rgb(pal.get("leaf", "#2fae3a")), _rgb(pal.get("leaf2", "#1d7a2c")), _rgb(pal.get("trunk", "#6b4424"))
     wall, roof, light = _rgb(pal.get("wall", "#8a6a44")), _rgb(pal.get("roof", "#7a5230")), _rgb(pal.get("light", "#ffb347"))
@@ -581,8 +599,14 @@ def _pal(sp):
     return base
 
 
-def _paste(canvas, rgba, cx, base_y, height, flip=False, dark=1.0):
-    """alpha-paste an element with its base at base_y, centred on cx, scaled to height px"""
+SWAY = None          # (19 Dec 2026) the set's sway map while a set is composed: R weight, G phase, B kind
+HAZE = None          # the air's colour (aerial perspective)
+SWAY_AMP = {"tree": 1.0, "palm": 1.0, "banana": 0.8, "bamboo": 1.0, "bush": 0.45, "grass": 0.7, "cloud": 0.0}
+
+
+def _paste(canvas, rgba, cx, base_y, height, flip=False, dark=1.0, kind=None, haze=0.0, rng=None):
+    """alpha-paste an element with its base at base_y, centred on cx, scaled to height px; a swaying kind also goes
+    into the sway map (0 at its root, full at its top, its own phase) so it moves ON ITS OWN in the film"""
     import cv2
     h = max(8, int(height))
     w = max(8, int(rgba.shape[1] * h / rgba.shape[0]))
@@ -597,15 +621,33 @@ def _paste(canvas, rgba, cx, base_y, height, flip=False, dark=1.0):
     sub = el[ya - y0:yb - y0, xa - x0:xb - x0].astype(np.float32)
     a = sub[..., 3:4] / 255.0
     rgb = sub[..., :3] * dark
+    if haze > 0 and HAZE is not None:                 # far things take the air's colour - lighter, never darker
+        rgb = rgb * (1 - haze) + np.array(HAZE, np.float32) * haze
     canvas[ya:yb, xa:xb] = (canvas[ya:yb, xa:xb] * (1 - a) + rgb * a).astype(np.uint8)
+    if SWAY is not None and kind is not None:
+        amp = SWAY_AMP.get(kind, 0.0) if kind != "pond" else 0.0
+        rows = (1.0 - (np.arange(ya - y0, yb - y0, dtype=np.float32) / max(1, h))) ** 1.5    # 0 at the root
+        wgt = (rows[:, None] * amp * 255.0)
+        ph = (rng.random() if rng else 0.5) * 255.0
+        m = a[..., 0] > 0.35
+        reg = SWAY[ya:yb, xa:xb]
+        if kind == "pond":
+            reg[..., 2][m] = 160
+        elif amp > 0:
+            reg[..., 0][m] = np.maximum(reg[..., 0][m], wgt.repeat(xb - xa, 1)[m]).astype(np.uint8)
+            reg[..., 1][m] = int(ph)
+            reg[..., 2][m] = 60
 
 
 def compose(sp, arts, out_path, seed=0, W=W0, H=H0):
     """one set picture from the plan + its element drawings {layer: [(rgba, count), ...]}"""
     import cv2
+    global SWAY, HAZE
     rng = random.Random(seed)
     pal = _pal(sp)
     night = float(sp.get("hour") or 21.5) >= 19 or float(sp.get("hour") or 21.5) < 5
+    SWAY = np.zeros((H, W, 3), np.uint8)
+    HAZE = tuple(float(v) * 255 for v in _rgb(pal["sky_bot"]))
     hz = int(H * rng.uniform(0.62, 0.67))      # the horizon (19 Dec 2026: lower - houses / trees behind the heads in close shots)
     img = np.zeros((H, W, 3), np.uint8)
     top, bot = np.array(_rgb(pal["sky_top"])) * 255, np.array(_rgb(pal["sky_bot"])) * 255
@@ -666,35 +708,50 @@ def compose(sp, arts, out_path, seed=0, W=W0, H=H0):
     # and a continuous hedge of bushes on the horizon, before the story's own elements
     if not sp.get("indoor") and os.environ.get("SET_DENSE", "1") != "0":
         fr = random.Random(seed + 1)
-        fill = [draw_kind(k, pal, random.Random(seed + 10 + j)) for j, k in enumerate(("palm", "tree", "palm", "banana"))]
+        kinds_ = ("palm", "tree", "palm", "banana")
+        fill = [draw_kind(k, pal, random.Random(seed + 10 + j)) for j, k in enumerate(kinds_)]
         for k in range(fr.randint(9, 14)):
-            _paste(img, fill[k % 4], fr.uniform(0, W), hz + 4, H * fr.uniform(0.14, 0.24), fr.random() < 0.5, 0.62)
+            _paste(img, fill[k % 4], fr.uniform(0, W), hz + 4, H * fr.uniform(0.14, 0.24), fr.random() < 0.5, 1.0,
+                   kinds_[k % 4], 0.45, fr)
         hedge = draw_kind("bush", pal, random.Random(seed + 20))
         x = -60
         while x < W + 60:
-            _paste(img, hedge, x, hz + H * 0.035, H * fr.uniform(0.06, 0.09), fr.random() < 0.5, 0.75)
+            _paste(img, hedge, x, hz + H * 0.035, H * fr.uniform(0.06, 0.09), fr.random() < 0.5, 1.0, "bush", 0.3, fr)
             x += fr.randint(110, 170)
         tuft = draw_kind("grass", pal, random.Random(seed + 30))
         for k in range(10):                                         # grass tufts on the ground's sides
             side = fr.uniform(0, open_l * 0.9) if k % 2 == 0 else fr.uniform(open_r * 1.05, W)
-            _paste(img, tuft, side, fr.uniform(hz + H * 0.12, H * 0.95), H * fr.uniform(0.04, 0.07), fr.random() < 0.5, 0.9)
+            _paste(img, tuft, side, fr.uniform(hz + H * 0.12, H * 0.95), H * fr.uniform(0.04, 0.07), fr.random() < 0.5,
+                   1.0, "grass", 0.0, fr)
+    hz_k = {"far": 0.42, "mid": 0.14, "ground": 0.0, "near": 0.0}
     for name in ("far", "mid", "ground", "near"):
         base_y, size, sides, dark = lay[name]
-        for rgba, count in arts.get(name) or []:
+        for item in arts.get(name) or []:
+            rgba, count = item[0], item[1]
+            kind_ = item[2] if len(item) > 2 else None
             n = max(1, min(6, int(count or 1)))
             for x in xs(n, sides):
                 k = rng.uniform(0.85, 1.15)
                 _paste(img, rgba, x, base_y + rng.uniform(-H * 0.02, H * 0.02), size * k, rng.random() < 0.5,
-                       dark * (0.82 if night else 1.0))
-    if night:                                                       # the story's night light, vivid like the reference
-        img = cv2.addWeighted(img, 0.88, np.full_like(img, (60, 40, 30)), 0.12, 0)
+                       1.0 if name in ("far", "mid") else (0.9 if night else 1.0), kind_, hz_k[name], rng)
+    if night:                                                       # the night's moonlight
+        img = cv2.addWeighted(img, 0.90, np.full_like(img, (30, 40, 62)), 0.10, 0)
     if str(sp.get("weather", "")) in ("fog", "mist"):
         fog = np.zeros_like(img)
         fog[int(hz - H * 0.1):int(hz + H * 0.2)] = (200, 200, 215)
         fog = cv2.GaussianBlur(fog, (0, 0), 60)
         img = cv2.addWeighted(img, 1.0, fog, 0.35, 0)
+    try:                                                            # (19 Dec 2026) the cinematic colour
+        import set_art as SA
+        if SA.on() and os.environ.get("SET_CINEMATIC", "1") != "0":
+            img = SA.cinematic(img, night, bool(sp.get("_kids")))
+    except Exception:
+        pass
     os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
     cv2.imwrite(out_path, img[..., ::-1], [cv2.IMWRITE_JPEG_QUALITY, 93])
+    if SWAY is not None and SWAY.any():                             # every element sways on its own (tvtoon/livebg)
+        cv2.imwrite(out_path + ".sway.png", SWAY)
+    SWAY = None
     try:                                    # (19 Dec 2026) the engine is TOLD where the ground is (paintbg.floor_line
         with open(out_path + ".floor.json", "w") as f:   # reads this) - a guess had people floating
             json.dump({"feet": 0.86, "measured": 0.86, "floor_top": round(hz / H, 3),
@@ -794,8 +851,10 @@ def build(story, scenes, assets_dir, text_fn=None, video_fn=None, bot="horror", 
                         cache[ck] = element_art(el, when, pal, text_fn, out, idx, log)
                         report["elements"][cache[ck][1]] += 1
                         idx += 1
-                    arts.setdefault(layer, []).append((cache[ck][0], el.get("count") or 1))
+                    arts.setdefault(layer, []).append((cache[ck][0], el.get("count") or 1,
+                                                       kind_of(str(el.get("name", "")) + " " + str(el.get("desc") or ""))))
             seed0 = int(hashlib.sha1((story_key(story) + place).encode()).hexdigest()[:8], 16)
+            sp["_kids"] = bot != "horror"
             p = compose(sp, arts, os.path.join(out, f"set_{i + 1:02d}.jpg"), seed=seed0)
             try:                                    # (owner, 18 Dec 2026) never the same set twice (tvtoon/unique.py)
                 import cv2

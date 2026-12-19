@@ -260,7 +260,15 @@ class Scene:
                 try:                                   # (5 Dec 2026) the painting's leaves sway, its water ripples
                     from tvtoon import livebg as _LB
                     if _LB.on():
-                        self._live = _LB.build(_arr[:, :, :3], (float(BG.GROUND) - self._bg_y0) / float(_bh))
+                        _sway = None
+                        _swp = str(self._bg_image_path) + ".sway.png"
+                        if _wdict.get("_story_set") and os.path.exists(_swp):    # (19 Dec 2026) each element its own sway
+                            try:
+                                _swi = _PILImage.open(_swp).convert("RGB")
+                                _sway = np.array(_PB.strip_nearest(_swi, _bw, _bh, getattr(self, "_bg_shift", 0.0)))[:, :, ::-1]
+                            except Exception:
+                                _sway = None
+                        self._live = _LB.build(_arr[:, :, :3], (float(BG.GROUND) - self._bg_y0) / float(_bh), sway=_sway)
                         if self._live is not None and os.environ.get("TVTOON_MIST", "1") != "0":
                             # (owner's reference, 14 Dec 2026: the background moves too) a horror night or a
                             # misty / foggy place gets drifting ground mist

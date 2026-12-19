@@ -362,6 +362,35 @@ NO_PEOPLE = ("ABSOLUTELY EMPTY PLACE: there is NOBODY in this picture - no perso
              "face, no statue of a person, no shadow of a person, no animal. ")
 
 
+def strip_nearest(img, out_w, out_h, shift=0):
+    """strip() for a data map (the sway map): the same placement, nearest-neighbour, no softening"""
+    from PIL import Image
+    img = img.convert("RGB")
+    w, h = img.size
+    sc = out_h / float(h)
+    nw = max(1, int(round(w * sc)))
+    base = img.resize((nw, out_h), Image.NEAREST)
+    shift = int(round(shift))
+    if nw >= out_w and 0 <= (nw - out_w) // 2 - shift <= nw - out_w:
+        x0 = (nw - out_w) // 2 - shift
+        return base.crop((x0, 0, x0 + out_w, out_h))
+    canvas = Image.new("RGB", (out_w, out_h))
+    x0 = (out_w - nw) // 2 + shift
+    canvas.paste(base, (x0, 0))
+    mir = base.transpose(Image.FLIP_LEFT_RIGHT)
+    x = x0
+    while x > 0:
+        x -= nw
+        canvas.paste(mir if ((x0 - x) // nw) % 2 else base, (x, 0))
+    x = x0 + nw
+    k = 1
+    while x < out_w:
+        canvas.paste(mir if k % 2 else base, (x, 0))
+        x += nw
+        k += 1
+    return canvas
+
+
 def strip(img, out_w, out_h, shift=0):
     """the painting as a world strip of out_w x out_h WITHOUT distortion (a PIL RGB image); shift = slide the
     painting this many px to the right (its mirrored continuation fills what opens up)"""

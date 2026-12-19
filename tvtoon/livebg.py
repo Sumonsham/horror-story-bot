@@ -17,11 +17,34 @@ def on():
     return os.environ.get("TVTOON_LIVE_BG", "1") != "0"
 
 
-def build(rgb, feet=0.8):
-    """rgb: the painting (H x W x 3, uint8, RGB) as it is drawn. -> {"leaf": cairo A8 surface, "water": ..., "cover"}"""
+def _a8(arr):
+    import cairo
+    h, w = arr.shape[:2]
+    stride = cairo.ImageSurface.format_stride_for_width(cairo.FORMAT_A8, w)
+    buf = np.zeros((h, stride), np.uint8)
+    buf[:, :w] = arr
+    return (cairo.ImageSurface.create_for_data(buf, cairo.FORMAT_A8, w, h, stride), buf)
+
+
+def build(rgb, feet=0.8, sway=None):
+    """rgb: the painting (H x W x 3, uint8, RGB) as it is drawn. -> {"leaf": cairo A8 surface, "water": ..., "cover"}
+    sway (19 Dec 2026): the story set's own element map (set_studio: R weight 0 at the root .. 255 at the top, G the
+    element's phase, B kind 60 plant / 160 water) - then EVERY tree / bush / palm sways on its own, from its root"""
     import cairo
     import cv2
     h, w = rgb.shape[:2]
+    if sway is not None and os.environ.get("TVTOON_SWAY_MAP", "1") != "0":
+        sw = np.asarray(sway)
+        if sw.shape[:2] != (h, w):
+            sw = cv2.resize(sw, (w, h), interpolation=cv2.INTER_NEAREST)
+        out = {"cover": {}, "feet": float(feet), "sky": None, "lamp": None, "leaf": None}
+        wgt = np.ascontiguousarray(sw[..., 0])
+        out["sway_w"] = _a8(wgt) if wgt.any() else None
+        out["sway_p"] = _a8(np.ascontiguousarray(sw[..., 1]))
+        wat = (np.abs(sw[..., 2].astype(np.int16) - 160) < 30).astype(np.float32)
+        out["water"] = _a8(np.ascontiguousarray((cv2.GaussianBlur(wat, (0, 0), 2.0) * 255).astype(np.uint8))) \
+            if wat.any() else None
+        return out
     small = cv2.resize(rgb, (max(1, w // 2), max(1, h // 2)), interpolation=cv2.INTER_AREA)
     hsv = cv2.cvtColor(small, cv2.COLOR_RGB2HSV)
     H_, S_, V_ = hsv[..., 0], hsv[..., 1], hsv[..., 2]
@@ -133,6 +156,25 @@ def apply(surf, W, H, matrix, ox, oy, masks, t, wind=0.45, zoom=1.0):
     dy_all = None
     shimmer = None
     box = None
+    if masks.get("sway_w"):                            # (19 Dec 2026) every element on its own, bending from its root
+        sw = _screen_mask(masks["sway_w"][0], matrix, ox, oy, W, H)
+        ys, xs = np.nonzero(sw > 0.01)
+        if len(ys):
+            y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
+            box = (y0, y1, x0, x1)
+            dx_all = np.zeros((H, W), np.float32)
+            dy_all = np.zeros((H, W), np.float32)
+            ph = _screen_mask(masks["sway_p"][0], matrix, ox, oy, W, H)[y0:y1, x0:x1] * 2 * math.pi
+            ww = sw[y0:y1, x0:x1]
+            yy, xx = np.mgrid[y0:y1, x0:x1].astype(np.float32)
+            gust = 0.7 + 0.4 * math.sin(2 * math.pi * 0.06 * t) ** 2
+            a = (4.0 + 10.0 * wind) * px * gust
+            f1 = 0.28 + 0.10 * wind
+            dx = a * ww * np.sin(2 * math.pi * f1 * t + ph) + \
+                0.22 * a * ww * np.sin(2 * math.pi * (1.4 + 0.6 * wind) * t + ph * 3.0 + yy * 0.05 / px)
+            dy = 0.12 * a * ww * np.sin(2 * math.pi * 0.8 * t + ph * 2.0 + xx * 0.03 / px)
+            dx_all[y0:y1, x0:x1] = dx
+            dy_all[y0:y1, x0:x1] = dy
     for name in ("leaf", "water"):
         m = masks.get(name)
         if not m:
