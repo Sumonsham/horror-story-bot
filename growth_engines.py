@@ -312,9 +312,9 @@ def checklist(platform, video, thumb, title, description, tags, kw=None):
     except Exception:
         pass
     rows.append(("Custom HD thumbnail", "HIGH", ok_thumb, "our own thumbnail, >= 1280x720, under 2 MB"))
-    rows.append(("Title optimized", "HIGH", 20 <= len(t) <= (70 if platform == "youtube" else 120) and
+    rows.append(("Title optimized", "HIGH", 20 <= len(t) <= 100 and
                  (not main or any(w in _words(t)[:6] for w in _words(main))),
-                 "20-70 letters, what people search near the start"))
+                 "20-100 letters, what people search near the start"))
     wh = _probe_height(video)
     rows.append(("HD video quality", "MED", bool(wh) and min(wh) >= 720, "at least 720p"))
     if platform == "youtube":
@@ -331,6 +331,23 @@ def audit_line(platform, rows, score):
     return (f"SEO checklist ({platform}): {score}% - {sum(1 for r in rows if r[2])}/{len(rows)} passed"
             + (" - to fix: " + "; ".join(bad) if bad else ""))
 
+
+def search_title(title):
+    """(19 Dec 2026, from our numbers: our long videos got 0-40 YouTube views; the most watched ones of our kind
+    end their titles with the words people search, e.g. '... | Bengali Horror Story') - the bot's search words
+    (TITLE_SEARCH_SUFFIX, set by each bot) are added at the end when the title has none of them and it stays <= 100"""
+    suf = os.environ.get("TITLE_SEARCH_SUFFIX", "").strip()
+    t = str(title or "").strip()
+    if not suf or os.environ.get("TITLE_SEARCH") == "0":
+        return title
+    parts = [w.strip() for w in suf.split("|") if w.strip()]
+    if any(w.lower() in t.lower() for w in parts):
+        return title
+    for k in range(len(parts), 0, -1):
+        cand = t + " | " + " | ".join(parts[:k])
+        if len(cand) <= 100:
+            return cand
+    return title
 
 def _log_seo(here, rep):
     try:
@@ -351,6 +368,7 @@ def wrap_youtube(fn, here, log=print):
                 tags = a[0] if a else k.get("tags") or []
                 lang = (a[1] if len(a) > 1 else k.get("lang")) or "bn"
                 kw = keywords(" ".join(_words(title)[:4]), os.path.join(here, "assets"), lang=lang, log=log)
+                title = search_title(title)
                 description, tags_n, rep = seo_youtube(title, description, tags, kw)
                 rep["title"] = str(title)[:80]
                 thumb, tn_ = fix_thumb(thumb)
