@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- Bengali 2D TV cartoon river water edge at night under heavy mist -->
+  <g id="river-edge">
+    
+    <!-- Muddy River Bank Base (bottom right/center) -->
+    <path d="M 220 400 L 400 400 L 400 280 C 370 270 340 285 300 275 C 260 265 240 285 220 400 Z" fill="#6b4424" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Bank shadow/cel-shade tone -->
+    <path d="M 280 400 L 400 400 L 400 320 C 370 315 340 330 310 325 C 290 320 285 350 280 400 Z" fill="#7a5230" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Left Mud Bank / Slope -->
+    <path d="M 0 400 L 140 400 C 120 360 130 330 90 310 C 60 295 20 305 0 320 Z" fill="#6b4424" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 0 400 L 80 400 C 70 380 75 350 50 335 C 30 325 10 330 0 340 Z" fill="#7a5230" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Dark Flowing River Water (filling the lower center and left) -->
+    <path d="M 0 320 C 30 305 70 295 100 310 C 140 330 150 340 180 320 C 220 290 250 280 300 275 C 340 285 370 270 400 280 L 400 400 L 0 400 Z" fill="#022c22" stroke="#1b1410" stroke-width="6" stroke-linejoin="round"/>
+    
+    <!-- Water Flow Waves / Highlights (Dark cel-shade tone) -->
+    <path d="M 40 350 C 70 340 100 345 130 360 C 100 375 70 370 40 350 Z" fill="#1d7a2c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 220 330 C 260 315 290 320 330 340 C 290 355 260 350 220 330 Z" fill="#1d7a2c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 80 385 C 130 370 170 375 210 395 C 160 405 120 400 80 385 Z" fill="#1d7a2c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 310 370 C 340 360 370 365 395 380 C 370 395 340 390 310 370 Z" fill="#1d7a2c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Exposed Tree Roots on Bank -->
+    <path d="M 100 310 C 115 325 110 345 125 365" fill="none" stroke="#1b1410" stroke-width="6" stroke-linecap="round"/>
+    <path d="M 100 310 C 115 325 110 345 125 365" fill="none" stroke="#8a6a44" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 85 315 C 95 330 90 350 100 370" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 85 315 C 95 330 90 350 100 370" fill="none" stroke="#8a6a44" stroke-width="3" stroke-linecap="round"/>
+
+    <path d="M 300 275 C 290 295 305 310 295 330" fill="none" stroke="#1b1410" stroke-width="6" stroke-linecap="round"/>
+    <path d="M 300 275 C 290 295 305 310 295 330" fill="none" stroke="#8a6a44" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Lush Bushes and Foliage on Banks (Vivid Green) -->
+    <!-- Left bank bushes -->
+    <circle cx="30" cy="315" r="25" fill="#1d7a2c" stroke="#1b1410" stroke-width="5"/>
+    <circle cx="65" cy="305" r="30" fill="#1d7a2c" stroke="#1b1410" stroke-width="5"/>
+    <circle cx="100" cy="315" r="25" fill="#1d7a2c" stroke="#1b1410" stroke-width="5"/>
+    <!-- Left bush inner shading -->
+    <circle cx="55" cy="315" r="15" fill="#022c22" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Right bank bushes -->
+    <circle cx="230" cy="285" r="28" fill="#1d7a2c" stroke="#1b1410" stroke-width="5"/>
+    <circle cx="265" cy="275" r="32" fill="#1d7a2c" stroke="#1b1410" stroke-width="5"/>
+    <circle cx="305" cy="275" r="35" fill="#1d7a2c" stroke="#1b1410" stroke-width="5"/>
+    <circle cx="345" cy="285" r="28" fill="#1d7a2c" stroke="#1b1410" stroke-width="5"/>
+    <!-- Right bush inner shading -->
+    <circle cx="280" cy="285" r="18" fill="#022c22" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="325" cy="290" r="15" fill="#022c22" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Individual separate leaves / reeds protruding -->
+    <!-- Reeds / Tall Grass Left -->
+    <path d="M 20 320 Q 15 260 5 220" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 20 320 Q 15 260 5 220" fill="none" stroke="#1d7a2c" stroke-width="3" stroke-linecap="round"/>
+    
+    <path d="M 35 310 Q 30 250 22 200" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 35 310 Q 30 250 22 200" fill="none" stroke="#1d7a2c" stroke-width="3" stroke-linecap="round"/>
+
+    <path d="M 50 305 Q 50 240 45 190" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 50 305 Q 50 240 45 190" fill="none" stroke="#1d7a2c" stroke-width="3" stroke-linecap="round"/>
+
+    <path d="M 110 315 Q 120 260 130 210" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 110 315 Q 120 260 130 210" fill="none" stroke="#1d7a2c" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Reeds / Tall Grass Right -->
+    <path d="M 250 290 Q 255 230 260 180" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 250 290 Q 255 230 260 180" fill="none" stroke="#1d7a2c" stroke-width="3" stroke-linecap="round"/>
+
+    <path d="M 320 275 Q 330 220 340 170" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 320 275 Q 330 220 340 170" fill="none" stroke="#1d7a2c" stroke-width="3" stroke-linecap="round"/>
+
+    <path d="M 340 280 Q 355 235 370 190" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 340 280 Q 355 235 370 190" fill="none" stroke="#1d7a2c" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Heavy Night Mist / Fog Banks (Flat white opaque/semi-opaque shapes overlapping water & edge) -->
+    <path d="M 0 260 C 70 240 130 280 200 250 C 270 220 330 260 400 240 L 400 320 C 330 340 270 300 200 330 C 130 360 70 320 0 340 Z" fill="#ffffff" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    
+    <path d="M 0 320 C 80 300 150 350 230 310 C 300 280 350 330 400 310 L 400 380 C 350 400 300 350 230 380 C 150 410 80 360 0 390 Z" fill="#ffffff" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  </g>
+</svg>

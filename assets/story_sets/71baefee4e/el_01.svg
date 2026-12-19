@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <g id="tea-shack">
+    <!-- Back Wall (Deep Night Forest Green / Blue background tone) -->
+    <path d="M70 200 L330 200 L330 400 L70 400 Z" fill="#064e3b" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <!-- Wall Cel-Shade -->
+    <path d="M70 300 L330 300 L330 400 L70 400 Z" fill="#043829" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Wooden Posts -->
+    <!-- Left Post -->
+    <path d="M70 190 L95 190 L95 400 L70 400 Z" fill="#6b4424" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <path d="M82 190 L95 190 L95 400 L82 400 Z" fill="#7a5230" stroke="none" />
+    <path d="M70 190 L95 190 L95 400 L70 400 Z" fill="none" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+    <!-- Right Post -->
+    <path d="M305 190 L330 190 L330 400 L305 400 Z" fill="#6b4424" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <path d="M305 190 L318 190 L318 400 L305 400 Z" fill="#543319" stroke="none" />
+    <path d="M305 190 L330 190 L330 400 L305 400 Z" fill="none" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+    <!-- Center-Right Support Beam -->
+    <path d="M240 195 L260 195 L260 400 L240 400 Z" fill="#6b4424" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <path d="M240 195 L250 195 L250 400 L240 400 Z" fill="#543319" stroke="none" />
+    <path d="M240 195 L260 195 L260 400 L240 400 Z" fill="none" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+    <!-- Wooden Counter / Shelf -->
+    <path d="M70 290 L330 290 L330 340 L70 340 Z" fill="#8a6a44" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <path d="M70 290 L330 290 L330 305 L70 305 Z" fill="#6b4424" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <path d="M70 340 L330 340 L330 355 L70 355 Z" fill="#543319" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Shelved Items / Glass Jars (Cartoonish) -->
+    <!-- Jar 1 -->
+    <path d="M100 245 L125 245 L130 290 L95 290 Z" fill="#1d7a2c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <path d="M107 235 L118 235 L118 245 L107 245 Z" fill="#8a6a44" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <!-- Jar 2 -->
+    <path d="M145 250 L170 250 L175 290 L140 290 Z" fill="#eab308" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <path d="M152 240 L163 240 L163 250 L152 250 Z" fill="#8a6a44" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <!-- Kettle -->
+    <path d="M190 260 C185 250, 215 250, 210 260 L220 290 L180 290 Z" fill="#8a6a44" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <path d="M220 270 C235 270, 235 285, 220 285 Z" fill="none" stroke="#1b1410" stroke-width="4" />
+    <circle cx="200" cy="245" r="5" fill="#6b4424" stroke="#1b1410" stroke-width="3" />
+
+    <!-- Tin Roof (Corrugated Iron Sheets - Overhanging) -->
+    <!-- Main Roof Base (Dark Under-shadow) -->
+    <path d="M40 135 L360 135 L380 195 L20 195 Z" fill="#543319" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    
+    <!-- Tin Sheets (Overlapping Segments) -->
+    <path d="M30 130 L110 130 L125 190 L15 190 Z" fill="#1d7a2c" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <path d="M70 130 L150 130 L165 190 L55 190 Z" fill="#064e3b" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    
+    <path d="M130 130 L210 130 L225 190 L115 190 Z" fill="#1d7a2c" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <path d="M170 130 L250 130 L265 190 L155 190 Z" fill="#064e3b" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+    <path d="M230 130 L310 130 L325 190 L215 190 Z" fill="#1d7a2c" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <path d="M270 130 L350 130 L365 190 L255 190 Z" fill="#064e3b" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+    <!-- Tin Roof Ridges / Highlights (Cel-shading stripes) -->
+    <line x1="60" y1="133" x2="40" y2="187" stroke="#1b1410" stroke-width="4" />
+    <line x1="100" y1="133" x2="80" y2="187" stroke="#1b1410" stroke-width="4" />
+    <line x1="140" y1="133" x2="120" y2="187" stroke="#1b1410" stroke-width="4" />
+    <line x1="180" y1="133" x2="160" y2="187" stroke="#1b1410" stroke-width="4" />
+    <line x1="220" y1="133" x2="200" y2="187" stroke="#1b1410" stroke-width="4" />
+    <line x1="260" y1="133" x2="240" y2="187" stroke="#1b1410" stroke-width="4" />
+    <line x1="300" y1="133" x2="280" y2="187" stroke="#1b1410" stroke-width="4" />
+    <line x1="340" y1="133" x2="320" y2="187" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Roof Edge Trim Board -->
+    <path d="M20 185 L380 185 L380 200 L20 200 Z" fill="#6b4424" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <path d="M20 185 L380 185 L380 192 L20 192 Z" fill="#8a6a44" stroke="none" />
+    <path d="M20 185 L380 185 L380 200 L20 200 Z" fill="none" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+    <!-- Hanging Wire for Bulb -->
+    <path d="M200 80 L200 170" fill="none" stroke="#1b1410" stroke-width="5" />
+
+    <!-- Dim Yellow Hanging Bulb & Glow -->
+    <!-- Outer Warm Glow Circle -->
+    <circle cx="200" cy="190" r="45" fill="#eab308" opacity="0.3" />
+    <!-- Inner Warm Glow Circle -->
+    <circle cx="200" cy="190" r="25" fill="#eab308" opacity="0.6" />
+    
+    <!-- Bulb Fixture -->
+    <path d="M192 165 L208 165 L206 175 L194 175 Z" fill="#6b4424" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    
+    <!-- Bulb Glass -->
+    <path d="M190 175 C185 185, 185 195, 200 200 C215 195, 215 185, 210 175 Z" fill="#eab308" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <path d="M196 178 C193 183, 193 189, 200 193" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity="0.8" />
+
+    <!-- Base Ground / Dirt Floor -->
+    <path d="M0 370 L400 370 L400 400 L0 400 Z" fill="#543319" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <path d="M0 370 L400 370 L400 380 L0 380 Z" fill="#6b4424" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+  </g>
+</svg>

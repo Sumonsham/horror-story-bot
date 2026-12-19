@@ -1,0 +1,24 @@
+<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+  <!-- Road Surface -->
+  <path d="M0 250 L400 250 L350 400 L50 400 Z" fill="#b0885a" stroke="#1b1410" stroke-width="6" />
+  
+  <!-- Road Markings -->
+  <rect x="180" y="280" width="40" height="15" fill="#fbbf24" stroke="#1b1410" stroke-width="4" />
+  <rect x="180" y="340" width="40" height="15" fill="#fbbf24" stroke="#1b1410" stroke-width="4" />
+  
+  <!-- Grass/Embankment Left -->
+  <path d="M0 400 L0 250 L40 250 L60 280 L80 250 L120 280 L150 250 L150 400 Z" fill="#16a34a" stroke="#1b1410" stroke-width="5" />
+  <path d="M0 400 L0 350 L30 380 L60 350 L90 380 L120 350 L150 400 Z" fill="#22703a" stroke="#1b1410" stroke-width="4" />
+
+  <!-- Grass/Embankment Right -->
+  <path d="M400 400 L400 250 L360 250 L340 280 L320 250 L280 280 L250 250 L250 400 Z" fill="#16a34a" stroke="#1b1410" stroke-width="5" />
+  <path d="M400 400 L400 350 L370 380 L340 350 L310 380 L280 350 L250 400 Z" fill="#22703a" stroke="#1b1410" stroke-width="4" />
+
+  <!-- Dirt/Muddy Edge detail -->
+  <path d="M50 400 L50 380 L70 390 L90 380 L110 390 L130 380 L150 400 Z" fill="#83502c" stroke="#1b1410" stroke-width="4" />
+  <path d="M350 400 L350 380 L330 390 L310 380 L290 390 L270 380 L250 400 Z" fill="#83502c" stroke="#1b1410" stroke-width="4" />
+  
+  <!-- Texture accent for road -->
+  <path d="M100 280 L120 280 L110 300 Z" fill="#83502c" stroke="#1b1410" stroke-width="4" />
+  <path d="M280 320 L300 320 L290 340 Z" fill="#83502c" stroke="#1b1410" stroke-width="4" />
+</svg>
