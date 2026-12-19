@@ -9609,6 +9609,15 @@ def make_cutout_assets(story):
 
 
 def save_plan(slot, plan):
+    if isinstance(plan, dict) and isinstance(plan.get("story"), dict) and STATE.get("yt_model"):
+        try:                                         # (19 Dec 2026) the model video's id / sheet / board travel WITH the
+            import yt_model as _YTMs                 # story (they were lost on the way to the plan file)
+            st_ = plan["story"]
+            st_.setdefault("_yt_model", {k: STATE["yt_model"].get(k) for k in ("id", "title", "views")})
+            st_.setdefault("_yt_sheet", _YTMs.sheet_looks(STATE["yt_model"]))
+            st_.setdefault("_yt_board", _YTMs.board_text(STATE["yt_model"]))
+        except Exception:
+            pass
     if isinstance(plan, dict) and isinstance(plan.get("story"), dict) and not plan["story"].get("cartoon_cast"):
         design_story_cast(plan["story"])
     try:                                             # (owner, 16 Dec 2026) the production bible made with the story:
