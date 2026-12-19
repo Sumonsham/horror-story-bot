@@ -159,7 +159,7 @@ RISKY_RX = re.compile(r"কমেন্ট|কমেণ্ট|comment|कमे�
 
 
 def _quoted(why):
-    return [q.strip() for q in re.findall(r"[\'\"‘“]([^\'\"’”]{6,})[\'\"’”]", str(why or ""))]
+    return [q.strip() for q in re.findall(r"[\'\"‘“]([^\'\"’”]{3,})[\'\"’”]", str(why or ""))]
 
 
 def strip_risky(title, desc, tags, why=""):
@@ -171,8 +171,11 @@ def strip_risky(title, desc, tags, why=""):
     desc = re.sub(r"\n{3,}", "\n\n", "\n".join(keep)).strip()
     title = re.sub(r"\s*[|:-]*\s*(সত্য ঘটনা|সত্যি ঘটনা|true story|सच्ची घटना)\s*", " ", str(title), flags=re.I).strip()
     seen, clean = set(), []
+    qlow = [q.lower() for q in _quoted(why)]
     for t in tags or []:
         k = str(t).lower().strip("# ")
+        if any(q and (q in k or k in q) for q in qlow):
+            continue                                  # (19 Dec 2026) a tag the checker named is taken out
         if k and k not in seen and not RISKY_RX.search(k) and len(clean) < 15:
             seen.add(k)
             clean.append(t)
@@ -225,13 +228,24 @@ def gate(video, thumbs, title, desc, tags, what, here, kids=False, remake_thumbs
         rep["checked"].append(f"originality (closest earlier story {s:.0%})")
         if s > 0.45:
             rep["problems"].append(f"the story repeats an earlier one too closely ({s:.0%} the same)")
+    try:                                              # (19 Dec 2026) tags claiming a genre / series / film the
+        import growth_engines as _GE                  # story does not show are taken out BEFORE any check
+        tags, dropped = _GE.relevant(tags, title, desc, story_text)
+        if dropped:
+            rep["mended"].append("tags this story does not show left out: " + ", ".join(map(str, dropped))[:150])
+            log("  monetisation gate: tags this story does not show left out - " + ", ".join(map(str, dropped))[:150])
+    except Exception:
+        pass
     if mock or not key:
         rep["warnings"].append("Gemini not available - pictures and words checked only by the earlier checks")
         return not rep["problems"], video, title, desc, tags, rep
     # 3) the words - mended by Gemini, then (owner, 5 Dec 2026: "bot jeno repair kore thik korte pare") the bot
     #    repairs them itself: the risky lines cut out, and at last a short plain description. Words alone never
     #    stop a video while a clean version can be written.
-    for rnd in range(4):
+    # (owner, 19 Dec 2026: "error paben songe songe repair kore deben ... nosto hobe na") the repair engine goes on
+    # until the words are clean: Gemini's version, the bot's cuts, the plain description, then ONLY tags that the
+    # story's own words show, then no tags at all, then the bare title + AI note. Words alone never stop a video.
+    for rnd in range(7):
         j = check_words(what, title, desc, tags, key, kids)
         if j is None:
             rep["warnings"].append("the words could not be checked by Gemini")
@@ -240,7 +254,7 @@ def gate(video, thumbs, title, desc, tags, what, here, kids=False, remake_thumbs
         if j.get("ok", True):
             break
         why = str(j.get("why", ""))[:200]
-        if rnd == 3:
+        if rnd == 6:
             rep["problems"].append("words: " + why)
             break
         if rnd == 0:
@@ -252,8 +266,23 @@ def gate(video, thumbs, title, desc, tags, what, here, kids=False, remake_thumbs
                 tags = [str(t)[:60] for t in j["tags"]][:30]
         elif rnd == 1:
             title, desc, tags = strip_risky(title, desc, tags, why)
-        else:
+        elif rnd == 2:
             title, desc, tags = plain_words(title, desc, tags, why)
+        elif rnd == 3:
+            title, desc, tags = plain_words(title, desc, tags, why)
+            try:
+                import growth_engines as _GE
+                tags, _ = _GE.relevant(tags, title, desc, story_text)
+            except Exception:
+                pass
+            txt = (str(title) + " " + str(desc) + " " + str(story_text)).lower()
+            tags = [t for t in tags if all(w in txt for w in re.findall(r"[\wঀ-৿ऀ-ॿ]{3,}", str(t).lower()))][:8]
+        elif rnd == 4:
+            tags = []                                     # no tags can be irrelevant
+        else:
+            ai = next((p for p in str(desc).split("\n\n") if re.search(r"\bAI\b|এআই|কাল্পনিক|काल्पनिक", p)), "")
+            desc = "\n\n".join(x for x in (title, ai) if x)
+            tags = []
         rep["mended"].append(("words: " if rnd == 0 else "words repaired by the bot: ") + why)
         log("  monetisation gate: the words " + ("mended - " if rnd == 0 else "repaired by the bot - ") + why)
     # 4) the pictures: the first seconds, the whole video, the thumbnails

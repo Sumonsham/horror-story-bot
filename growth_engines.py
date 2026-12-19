@@ -93,6 +93,39 @@ def _words(text):
     return [w for w in re.findall(r"[\wঀ-৿ऀ-ॿ]+", str(text).lower()) if w not in STOP and len(w) > 1]
 
 
+# (owner, 19 Dec 2026: the 7 PM cartoon about Sadhak Bamakhepa was BLOCKED for tags 'bhuter cartoon' / 'horror
+# cartoon bangla' that the channel's general search words had added) a search phrase or tag that CLAIMS a genre, a
+# series, a song / film or a language is kept only when the story itself shows it
+CLAIMS = {
+    "bhut": ("ভূত", "ভুত", "ghost", "bhut", "bhoot", "প্রেত", "পেত্নী", "আত্মা", "horror", "হরর", "भूत"),
+    "bhoot": ("ভূত", "ভুত", "ghost", "bhut", "bhoot", "প্রেত", "পেত্নী", "আত্মা", "horror", "হরর", "भूत"),
+    "ghost": ("ভূত", "ভুত", "ghost", "bhut", "bhoot", "প্রেত", "পেত্নী", "আত্মা", "horror", "हॉरर", "भूत"),
+    "horror": ("ভূত", "ভুত", "ghost", "horror", "হরর", "ভয়", "প্রেত", "भूत", "डरावनी"),
+    "ভূত": ("ভূত", "ভুত", "প্রেত", "পেত্নী"), "হরর": ("ভূত", "হরর", "প্রেত"),
+    "gopal": ("গোপাল", "gopal"), "গোপাল": ("গোপাল", "gopal"),
+    "thakurmar": ("ঠাকুরমার ঝুলি", "thakurmar"), "ঠাকুরমার": ("ঠাকুরমার ঝুলি", "thakurmar"),
+    "movie": ("movie", "সিনেমা", "ছবি", "film"), "song": ("song", "গান", "গীত"), "gaan": ("গান", "gaan"),
+    "hindi": ("hindi", "हिंदी", "हिन्दी"), "comedy": ("মজা", "হাসি", "comedy", "funny"),
+    "funny": ("মজা", "হাসি", "comedy", "funny"), "rupkothar": ("রাজকন্যা", "রাজপুত্র", "রূপকথা", "পরী", "রাক্ষস"),
+    "episode": ("পর্ব", "episode", "part"),
+}
+
+
+def relevant(phrases, *texts):
+    """the phrases whose genre / series / film / language claims the story shows; -> (kept, dropped)"""
+    hay = " ".join(str(t or "") for t in texts).lower()
+    kept, dropped = [], []
+    for ph in phrases or []:
+        low = str(ph).lower().strip("# ")
+        bad = False
+        for w in re.findall(r"[\wঀ-৿ऀ-ॿ]+", low):
+            for claim, ev in CLAIMS.items():
+                if w.startswith(claim) and not any(e.lower() in hay for e in ev):
+                    bad = True
+        (dropped if bad else kept).append(ph)
+    return kept, dropped
+
+
 # ------------------------------------------------------------------------------------------ 1. keyword generator
 def _suggest(q, client="youtube", hl="bn"):
     import requests
@@ -368,6 +401,10 @@ def wrap_youtube(fn, here, log=print):
                 tags = a[0] if a else k.get("tags") or []
                 lang = (a[1] if len(a) > 1 else k.get("lang")) or "bn"
                 kw = keywords(" ".join(_words(title)[:4]), os.path.join(here, "assets"), lang=lang, log=log)
+                kw, d1 = relevant(kw, title, description)
+                tags, d2 = relevant(tags, title, description)
+                if d1 or d2:
+                    log("  SEO: words this story does not show left out: " + ", ".join(map(str, d1 + d2))[:200])
                 title = search_title(title)
                 description, tags_n, rep = seo_youtube(title, description, tags, kw)
                 rep["title"] = str(title)[:80]
@@ -397,6 +434,7 @@ def wrap_facebook(fn, here, log=print):
         if on("SEO_ENGINE"):
             try:
                 kw = keywords(" ".join(_words(title)[:4]), os.path.join(here, "assets"), log=log)
+                kw, _d = relevant(kw, title, description)
                 description, rep = seo_facebook(title, description, kw)
                 rep["title"] = str(title)[:80]
                 thumb, tn_ = fix_thumb(thumb)
