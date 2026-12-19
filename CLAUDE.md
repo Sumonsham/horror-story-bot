@@ -917,3 +917,9 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   on his own gilded throne drawn at his size (`furniture.draw_throne`; the wall's throne stays empty - `throne_sit`,
   TVTOON_THRONE_SIT=0 off). A room (GharRoom) gets two of six things (tin trunk, clay kalshi, god's picture, calendar,
   stool, hanging cloth) chosen by the story's variant + the scene's angle (`_room_things`, TVTOON_ROOM_THINGS=0 off).
+- Story fidelity (owner, 19 Dec 2026: "golpo onujayi prottek ta jinis detail e dekhate hobe ... choto choto jinis gulo"):
+  a story told inside a car is drawn in the car (`tvtoon/carinside.py`, world `car_inside`: through the windshield,
+  driver at the wheel, seated, tea in the hand, a tea stall in the words = an establishing shot of the stall);
+  indoors nobody leaves through the wall (walks out through the room's door). The production bible lists per scene
+  what must be SEEN (`show`); every thing / action none of our drawings covers is counted in
+  `assets/missing_assets.json` - the daily quality check builds the most frequent missing assets first.

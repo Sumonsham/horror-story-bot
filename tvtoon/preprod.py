@@ -124,7 +124,12 @@ Rules:
   holds: none | umbrella | lantern | torch | stick | basket | bag | book | phone | diya. light (the scene's light):
   moon | lantern | lamp_post | fire | window | daylight | none. shelter: true when people must be out of the rain.
 
+- SHOW: for every scene list the THINGS and ACTIONS the words name that the viewer must SEE (owner: "choto choto
+  jinis gulo keo detailing e dekhate hobe"): e.g. "clay cups of tea in their hands", "turns the key in the ignition",
+  "an ash-filled clay bowl on the armrest", "claw marks on the rear glass". Short English phrases, max 6 a scene.
+
 Answer ONLY JSON: {{"era": "...", "modern": true, "scenes": [{{"i": 0, "world": "...", "room": "", "exterior": "",
+"show": ["..."],
 "establish": false, "throne": false, "hour": 21.5, "weather": "clear", "setpiece": "", "shot_style": "calm",
 "camera": "one short line", "staging": {{"light": "moon", "shelter": false,
 "people": {{"<name as in the story>": {{"where": "roadside", "posture": "stand", "holds": "none"}}}}}}}}]}}"""
@@ -255,6 +260,7 @@ def _clean(bible, story, bot):
         if ppl or st_.get("light") or st_.get("shelter"):
             s["staging"] = {"people": ppl, "light": st_.get("light") if st_.get("light") in LIGHTS else "",
                             "shelter": bool(st_.get("shelter"))}
+        s["show"] = [str(x)[:80] for x in (g.get("show") or []) if str(x).strip()][:6] if isinstance(g.get("show"), list) else []
         s["variant"] = variant_of(story, f"{s['world']}|{s['room']}")
         scenes.append(s)
     run, prev = 0, None                                    # (18 Dec 2026) the same place scene after scene: another ANGLE each
@@ -308,9 +314,71 @@ def build(story, bot="horror", log=print, cache_dir=None):
     except Exception:
         pass
     try:
+        missing_ledger(bib, log)
+    except Exception:
+        pass
+    try:
         log(f"  pre-production ({bib['by']}): era {bib['era']}, worlds "
             + ", ".join(f"{s['world']}{'/' + s['room'] if s['room'] else ''}{'+drone ' + s['exterior'] if s['establish'] else ''}"
                         for s in bib["scenes"]))
     except Exception:
         pass
     return bib
+
+
+# ------------------------------------------------------------------------- what our engine cannot show yet
+# (owner, 19 Dec 2026: "ja golpe bolche sei sob kichui dekhachhe na, sei sob asset toiri hoito hochhe na") every thing /
+# action a story names that none of our drawings / acts covers is counted in assets/missing_assets.json - the daily
+# check builds the most frequent ones first.
+def known_words():
+    words = set()
+    try:
+        from tvtoon import props as PR
+        words |= set(PR.HELD)
+        for k, ws in getattr(PR, "WORDS", []) or []:
+            words.add(k)
+    except Exception:
+        pass
+    try:
+        from tvtoon import things as TH
+        words |= set(TH.USES)
+    except Exception:
+        pass
+    try:
+        from tvtoon import setpieces as SP
+        words |= set(getattr(SP, "NAMES_EN", {}).values()) | set(getattr(SP, "SHOPS", {}) or {}) | set(getattr(SP, "THINGS", {}) or {})
+    except Exception:
+        pass
+    words |= {"tea", "cup", "glass", "car", "bus", "train", "boat", "bullock cart", "rickshaw", "toto", "auto", "bicycle",
+              "motorbike", "table", "chair", "cot", "bed", "door", "window", "lamp", "fire", "pyre", "steering", "wheel",
+              "ignition", "key", "dashboard", "vent", "smoke", "fog", "rain", "lightning", "moon", "tree", "umbrella"}
+    return {w.lower() for w in words if w}
+
+
+def missing_ledger(bib, log=print):
+    kw = known_words()
+    path = os.path.join(os.path.dirname(HERE), "assets", "missing_assets.json")
+    try:
+        db = json.load(open(path, encoding="utf-8"))
+    except Exception:
+        db = {}
+    new = 0
+    for s in bib.get("scenes") or []:
+        for ph in s.get("show") or []:
+            low = ph.lower()
+            if any(re.search(r"\b" + re.escape(w) + r"s?\b", low) for w in kw):
+                continue
+            k = " ".join(re.findall(r"[a-z]+", low)[:5])
+            if not k:
+                continue
+            e = db.setdefault(k, {"n": 0, "examples": []})
+            e["n"] += 1
+            if len(e["examples"]) < 3:
+                e["examples"].append(f"{bib.get('key', '')}: {ph}")
+            new += 1
+    if new:
+        db = dict(sorted(db.items(), key=lambda kv: -kv[1]["n"])[:300])
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(db, f, ensure_ascii=False, indent=1)
+        log(f"  pre-production: {new} thing(s) the story shows that we cannot draw yet -> assets/missing_assets.json")
+
