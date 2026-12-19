@@ -310,7 +310,7 @@ def light_for(hour, look="", location=""):
     """the colour of the light that falls on the characters: warm white by day, gold at sunset, cool moonlight
     at night, a warm lamp indoors at night (premium 'lit by the scene' look, 29 Nov 2026)"""
     h = float(hour) % 24
-    inside = location in ("ghar", "train_inside", "bus_inside", "tram_inside")
+    inside = location in ("ghar", "train_inside", "bus_inside", "tram_inside", "car_inside")
     if h >= 19.5 or h < 5:
         return (1.0, 0.78, 0.48, 0.20) if inside else (0.62, 0.74, 1.0, 0.22)
     if h >= 16.8:

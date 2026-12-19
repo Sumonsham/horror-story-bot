@@ -184,7 +184,7 @@ def part_spec(ep, si, lines, subs, line_wavs, dur, W, H, fps):
                      sky=sky, ai=ai)
     try:                                                   # (15 Dec 2026) outdoors people can arrive from far
         from tvtoon import paintbg as _PBo
-        _ind = base.get("location") in ("ghar", "zamindar_bari", "train_inside", "bus_inside", "tram_inside", "boat") or \
+        _ind = base.get("location") in ("ghar", "zamindar_bari", "train_inside", "bus_inside", "tram_inside", "boat", "car_inside") or \
             any(k_ in str((base.get("world") or {}).get("kind", "")).lower() for k_ in ("room", "hall", "inside"))
         dr.outdoor = not _ind and not sky
         dr.roadside = dr.outdoor and bool(_PBo.road_clause(json.dumps(base.get("world") or {}, ensure_ascii=False) + " " +
@@ -282,6 +282,15 @@ def part_spec(ep, si, lines, subs, line_wavs, dur, W, H, fps):
         from tvtoon import setpieces as TST                # goods and seller, a well, a shrine ... (setpieces.py)
         roles_ = {v.get("actor"): f"{v.get('shown', '')} {k} {v.get('behaviour', '')}" for k, v in (ep.get("cast") or {}).items()}
         TST.plan(spec, base.get("story_place", ""), spec.get("part_text", ""), roles_)
+    except Exception:
+        pass
+    try:                                                   # (19 Dec 2026) people in a car beside a tea stall: the
+        if spec.get("location") == "car_inside" and not spec.get("establish_ext"):   # stall is seen first, outside
+            from tvtoon import setpieces as TST2
+            f_ = TST2.find(str(base.get("story_place", "")) + " " + str(spec.get("part_text", ""))[:400])
+            if f_:
+                spec["establish_ext"] = "village_road"
+                spec["establish_setpiece"] = f_[1]
     except Exception:
         pass
     try:                                                   # (14 Dec 2026) a bird flies up onto a branch (perch.py)

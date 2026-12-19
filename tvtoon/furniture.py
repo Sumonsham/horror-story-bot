@@ -99,11 +99,11 @@ def apply(pf, st, t, scene, x):
         w, lift, _own = _phase(u)
         if w <= 0:
             continue
+        sit = pf.sit_amount(t)[0] if hasattr(pf, "sit_amount") else 0.0
         if tb:
             cx, cy = cup_rest(scene, tb)
-        else:
-            cx, cy = x + side_s * 0.18 * H, gy - 0.42 * H
-        sit = pf.sit_amount(t)[0] if hasattr(pf, "sit_amount") else 0.0
+        else:                                                   # (19 Dec 2026) no table (a car, a road): the cup is
+            cx, cy = x + side_s * 0.12 * H, gy - (0.48 + 0.12 * sit) * H   # held at the chest between the sips
         mouth_y = gy - (0.86 - 0.24 * sit) * H                 # (seated, the mouth is lower)
         mx = x + side_s * 0.07 * H
         tx = cx + (mx - cx) * lift
@@ -249,7 +249,7 @@ def _steam(ctx, x, y, H, t):
 def cup_owner(scene, cid, t):
     for b in getattr(scene, "drinks", []) or []:
         if b["who"] == cid and 0.0 <= t - b["t"] <= 3.9:
-            return _phase(t - b["t"])[2]
+            return "hand" if not _table_of(scene, cid) else _phase(t - b["t"])[2]
     return "table"
 
 

@@ -206,7 +206,7 @@ class Scene:
             self._bg_image_path
             and os.path.exists(str(self._bg_image_path))
             and not any(getattr(v_, "lane", None) == "tracks" for v_ in self.vehicles.values())
-            and loc not in ("boat", "train_inside", "bus_inside", "tram_inside")
+            and loc not in ("boat", "train_inside", "bus_inside", "tram_inside", "car_inside")
         ):
             try:
                 from PIL import Image as _PILImage
@@ -311,10 +311,18 @@ class Scene:
                     w_ = dict(self.spec.get("world") or {})
                     w_.pop("kind", None)
                     w_.pop("throne", None)
-                    self._est = Scene({"location": ext_, "world": w_, "fps": self.spec.get("fps", 24),
-                                       "size": [self.W, self.H], "aspect": self.spec.get("aspect", "16:9"),
-                                       "cast": [], "beats": [{"pause": 6.0, "at": 0}], "look": self.spec.get("look"),
-                                       "part_text": "", "subtitles": False})
+                    est_ = {"location": ext_, "world": w_, "fps": self.spec.get("fps", 24),
+                            "size": [self.W, self.H], "aspect": self.spec.get("aspect", "16:9"),
+                            "cast": [], "beats": [{"pause": 6.0, "at": 0}], "look": self.spec.get("look"),
+                            "part_text": "", "subtitles": False}
+                    if self.spec.get("establish_setpiece"):        # (19 Dec 2026) the tea stall outside, its seller,
+                        from tvtoon import setpieces as _SPe       # and the people's car parked beside it
+                        est_["setpiece_kind"] = self.spec["establish_setpiece"]
+                        _SPe.plan(est_, "", "")
+                        if self.spec.get("location") == "car_inside":
+                            est_["vehicles"] = [{"id": "parked_car", "kind": "car", "x": 900, "z": 0.1,
+                                                 "colour": (self.spec.get("world") or {}).get("colour")}]
+                    self._est = Scene(est_)
                     self._est._cam_override = self._est_cam
                     self._est_dur = 4.0
         except Exception:
@@ -447,7 +455,7 @@ class Scene:
             # (16 Dec 2026) our own drawn outdoor worlds get the drone opening too (the painted sets are off)
             if self.world is None or os.getenv("TVTOON_DRONE_DRAWN", "1") == "0":
                 return False
-        if getattr(self, "sky", False) or self.spec.get("location") in ("boat", "train_inside", "bus_inside", "tram_inside"):
+        if getattr(self, "sky", False) or self.spec.get("location") in ("boat", "train_inside", "bus_inside", "tram_inside", "car_inside"):
             return False
         try:
             return not self._indoor()
@@ -461,6 +469,10 @@ class Scene:
         indoors fades in where it stands (ghost forms already float / fade). Outdoors the entries stay as the story
         sets them (from the distance up the road, along the path, from the side the path leads). LOGIC_ENTRY=0 off."""
         if os.environ.get("LOGIC_ENTRY", "1") == "0" or self.world is None:
+            return
+        if self.spec.get("location") == "car_inside":         # (19 Dec 2026) in a car everyone stays in his seat
+            for pf in self.perf.values():
+                pf.moves = []
             return
         def _entry(cid, pf):                                   # a walk IN: it ends nearer the others than it began
             if not pf.moves:
@@ -528,7 +540,7 @@ class Scene:
                 outdoor = any(o in txt for o in ("courtyard", "উঠোন", "আঙিনা", "veranda", "বারান্দা", "garden", "field",
                                                   "মাঠ", "road", "রাস্তা", "street", "ghat", "ঘাট", "river", "নদী",
                                                   "forest", "জঙ্গল", "বন", "village path", "mela", "মেলা", "fair"))
-                v = (loc in ("ghar", "zamindar_bari", "train_inside", "bus_inside", "tram_inside") or
+                v = (loc in ("ghar", "zamindar_bari", "train_inside", "bus_inside", "tram_inside", "car_inside") or
                      kind in _AM.INDOOR_KINDS or any(k_ in kind for k_ in ("room", "hall", "inside")) or
                      (any(wd in txt for wd in _AM.INDOOR_WORDS + ("ঘরে", "ঘরের", "দালান", "বাড়ির ভেতর", "corridor",
                                                                   "বারান্দার ভেতর", "attic", "চিলেকোঠা", "সিঁড়ি",
@@ -1551,7 +1563,7 @@ class Scene:
                 surf.mark_dirty()
             ctx.set_matrix(m)
             _hr = self.world.hour(t) if self.world is not None else 12.0
-            _gcol = "#121218" if (_hr >= 19.0 or _hr < 5.5 or self.look() == "horror" or self.spec.get("location") in ("ghar", "boat", "train_inside", "bus_inside", "tram_inside")) else "#c9a172"
+            _gcol = "#121218" if (_hr >= 19.0 or _hr < 5.5 or self.look() == "horror" or self.spec.get("location") in ("ghar", "boat", "train_inside", "bus_inside", "tram_inside", "car_inside")) else "#c9a172"
             ctx.set_source_rgb(*G.rgb(_gcol))               # ground below the world picture (portrait)
             ctx.rectangle(-5000, BG.WORLD_H + 190, 15000, 5000)
             ctx.fill()
@@ -2044,6 +2056,8 @@ class Scene:
                 pass
             if cid in props and props[cid]["type"] == "side_seat" and st.get("side", {}).get("mode") == "sit":
                 self._side_seat(ctx, cid, x, gy, sc_, st["side"]["d"])
+            if self.spec.get("location") == "car_inside" and self.depth.get(cid, 0.0) < 0.5 and pf.sits:
+                self._car_seat(ctx, cid, x, gy, sc_)            # (19 Dec 2026) the front seat's back behind him
             fy_ = st.get("float_y", 0.0)
             h_full = pf.pp.P["H"] * sc_
             in_sky = getattr(self, "sky", False)
@@ -2152,6 +2166,43 @@ class Scene:
                     ctx.restore()
                 ctx.restore()
 
+    def _car_seat(self, ctx, cid, x, gy, sc_):
+        """a car's front seat seen from the front: the backrest and its headrest behind the sitter (the back-row
+        passengers sit behind it)"""
+        P = self.puppets[cid].P
+        seat_y = gy - (P["foot_h"] + P["shin"] + P["thigh"] * 0.34) * sc_
+        top = seat_y - (P["pelvis_up"] + P["torso"] * 1.0) * sc_
+        w = P["hip"] * 2.9 * sc_
+        col = (0.16, 0.16, 0.19)
+        ctx.save()
+        ctx.new_path()
+        r_ = w * 0.18
+        ctx.move_to(x - w / 2, seat_y)
+        ctx.line_to(x - w / 2, top + r_)
+        ctx.arc(x - w / 2 + r_, top + r_, r_, math.pi, 1.5 * math.pi)
+        ctx.line_to(x + w / 2 - r_, top)
+        ctx.arc(x + w / 2 - r_, top + r_, r_, 1.5 * math.pi, 2 * math.pi)
+        ctx.line_to(x + w / 2, seat_y)
+        ctx.close_path()
+        ctx.set_source_rgb(*col)
+        ctx.fill_preserve()
+        ctx.set_source_rgb(*LINE_)
+        ctx.set_line_width(3)
+        ctx.stroke()
+        hw, hh = w * 0.42, P["torso"] * 0.32 * sc_               # the headrest on its two posts
+        for px in (x - hw * 0.3, x + hw * 0.3):
+            ctx.new_path()
+            ctx.rectangle(px - 3, top - hh * 0.5, 6, hh * 0.5)
+            ctx.set_source_rgb(0.5, 0.5, 0.52)
+            ctx.fill()
+        ctx.new_path()
+        ctx.rectangle(x - hw / 2, top - hh * 1.3, hw, hh * 0.85)
+        ctx.set_source_rgb(*col)
+        ctx.fill_preserve()
+        ctx.set_source_rgb(*LINE_)
+        ctx.stroke()
+        ctx.restore()
+
     def _side_seat(self, ctx, cid, x, gy, sc_, d):
         """a seat seen from the side under a passenger: cushion and seat box to the floor, the backrest behind the
         back (the passenger really sits on something)"""
@@ -2220,7 +2271,7 @@ class Scene:
         """[(time, kind, gain)] - every footstep of every walk / run (the step rhythm of the walk cycle: about 0.52 s
         a step walking, 0.31 s running), the door that opens, a jump's landing, a fall, a sit-down"""
         ev = []
-        indoor = self.spec.get("location") in ("ghar", "train_inside", "bus_inside", "tram_inside", "zamindar_bari")
+        indoor = self.spec.get("location") in ("ghar", "train_inside", "bus_inside", "tram_inside", "car_inside", "zamindar_bari")
         for cid, pf in self.perf.items():
             far = self.depth.get(cid, 0.0)
             g = (0.3 if cid in self.life else 1.0) * (1.0 - 0.6 * far)

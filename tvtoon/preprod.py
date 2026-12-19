@@ -46,11 +46,12 @@ WORLD_INFO = {
     "boat": "on a boat on the river",
     "ghar": "INSIDE a building - choose the room kind",
     "train_inside": "inside a train carriage", "bus_inside": "inside a bus", "tram_inside": "inside a tram",
+    "car_inside": "INSIDE a car (people sitting in it, seen through the windshield) - parked or driving",
 }
 ROOMS = ("bedroom", "kitchen", "hall", "hospital", "office", "studio", "corridor", "shed", "flat", "classroom",
          "hold", "palki")
 EXTERIOR_OF = {"hall": "zamindar_bari"}       # rules: an inside whose outside we can show from a drone
-MODERN_LOCS = ("city_street", "station", "train_inside", "bus_inside", "tram_inside", "school")
+MODERN_LOCS = ("city_street", "station", "train_inside", "bus_inside", "tram_inside", "car_inside", "school")
 
 
 def on():
@@ -232,7 +233,7 @@ def _clean(bible, story, bot):
             s["world"] = "village_road" if s["world"] != "school" else "village_courtyard"
         ext = g.get("exterior", s.get("exterior", ""))
         s["exterior"] = ext if ext in worlds and ext not in ("ghar", "sky") and s["world"] in (
-            "ghar", "train_inside", "bus_inside", "tram_inside") else ""
+            "ghar", "train_inside", "bus_inside", "tram_inside", "car_inside") else ""
         s["establish"] = bool(g.get("establish", s.get("establish"))) and bool(s["exterior"])
         s["throne"] = bool(g.get("throne", s.get("throne"))) and s["room"] == "hall"
         try:

@@ -20,6 +20,9 @@ from tvtoon import characters as CH
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 PLACE_WORDS = [  # first match wins (inside a vehicle before the station / street words)
+    ("car_inside", ["inside the car", "in the car", "car interior", "inside car", "inside moving", "inside parked",
+                    "inside red car", "hatchback", "sedan", "car cabin", "back seat", "driver's seat", "front seat",
+                    "গাড়ির ভেতর", "গাড়ির ভিতর", "গাড়িতে বসে", "গাড়ির সিটে", "স্টিয়ারিং"]),
     ("train_inside", ["compartment", "inside the train", "inside train", "in the train", "on the train", "train journey",
                       "coach of", "ট্রেনের কামরা", "কামরা", "ট্রেনে"]),
     ("bus_inside", ["inside the bus", "in the bus", "on the bus", "bus journey", "night bus", "বাসে", "বাসের ভেতর"]),
@@ -334,7 +337,8 @@ def episode_from_story(story, max_scenes=None, max_lines=None, aspect="16:9", ca
         place = sc.get("place", "")
         loc = place_of(place)
         pp_ = (bib.get("scenes") or [])[si] if bib and si < len(bib.get("scenes") or []) else None
-        if pp_ and pp_.get("world") and loc != "ride":     # the production bible's world for this scene wins
+        if pp_ and pp_.get("world") and loc not in ("ride", "car_inside"):   # the production bible's world wins
+            # (a place that says 'inside the car' stays in the car - a bible made before car_inside existed said 'ghar')
             loc = pp_["world"]
         rk_ = (pp_.get("room") if pp_ and pp_.get("room") else None) or room_kind(place)
         ride_kind = None
@@ -366,6 +370,16 @@ def episode_from_story(story, max_scenes=None, max_lines=None, aspect="16:9", ca
                     if sp_ and sp_ not in speakers and len(n_) >= 2 and re.search(AC.B + re.escape(n_.lower()), low) \
                             and AC.cues(low) and len(speakers) < (3 if ride_kind else 4):
                         speakers.append(sp_)
+        if loc == "car_inside" and speakers:              # (19 Dec 2026) the one the story says drives sits at the wheel
+            _drv_txt = (str(sc.get("action", "")) + " " + str(story.get("plot_outline", "")) + " " +
+                        " ".join(str(l_.get("text", "")) + " " + str(l_.get("en", "")) for l_ in (sc.get("lines") or [])))
+            _drv = next((sp_ for sp_ in speakers if re.search(
+                re.escape(str(sp_)) + r"\W{0,3}(?:\w+\W+){0,3}(?:drives|driving|drove|at the wheel|steers)", _drv_txt, re.I)
+                or re.search(re.escape(str(cast[sp_][1])) + r"\S*\s+(?:\S+\s+){0,3}(?:গাড়ি\s+)?(?:চালা|স্টিয়ারিং)", _drv_txt)),
+                None)
+            if _drv and speakers[0] != _drv:
+                speakers.remove(_drv)
+                speakers.insert(0, _drv)
         inside = loc.endswith("_inside") or (loc == "ghar" and rk_ in ("palki", "hold"))   # people sit
         offs = [-280, 280, -760, 760]
         cast_spec, ids = [], {}
@@ -374,7 +388,10 @@ def episode_from_story(story, max_scenes=None, max_lines=None, aspect="16:9", ca
         for k, sp in enumerate(speakers):
             actor, shown = cast[sp]
             ghost = CH.get(actor).get("ghost") is not None and sp not in disguised
-            if inside:                                      # benches facing each other across the carriage
+            if inside and loc == "car_inside":              # (19 Dec 2026) front row facing us, the back row behind
+                cast_spec.append({"id": actor, "x": [1300, 1900, 1420, 1790][k], "z": [0.0, 0.0, 1.0, 1.0][k],
+                                  "name_bn": shown})
+            elif inside:                                    # benches facing each other across the carriage
                 cast_spec.append({"id": actor, "x": [1250, 1950, 700, 2500][k], "z": 0.0, "name_bn": shown})
             elif ride_kind:
                 cast_spec.append({"id": actor, "x": 600, "z": 0.0, "name_bn": shown})
@@ -428,7 +445,21 @@ def episode_from_story(story, max_scenes=None, max_lines=None, aspect="16:9", ca
         vehicles = []
         if inside:
             for k, sp in enumerate(speakers):
-                beats.append({"who": ids[sp], "sit": True, "prop": False, "already": True, "side": True, "with_prev": True})
+                if loc == "car_inside":                     # seated, facing the windshield (us)
+                    beats.append({"who": ids[sp], "sit": True, "prop": False, "already": True, "with_prev": True})
+                else:
+                    beats.append({"who": ids[sp], "sit": True, "prop": False, "already": True, "side": True,
+                                  "with_prev": True})
+            if loc == "car_inside":
+                _ct = (place + " " + _first).lower()
+                world["moving"] = not any(w in _ct for w in ("parked", "stopped", "stalled", "দাঁড়িয়ে", "থেমে", "পার্ক"))
+                world["colour"] = next((c for w, c in (("red", "#b3262a"), ("লাল", "#b3262a"), ("white", "#d8d8d8"),
+                                                       ("সাদা", "#d8d8d8"), ("black", "#1c1c1c"), ("কালো", "#1c1c1c"),
+                                                       ("blue", "#2a4f9a"), ("নীল", "#2a4f9a"),
+                                                       ("yellow", "#d9a81e"), ("হলুদ", "#d9a81e"))
+                                        if w in (str(story.get("title", "")) + " " + _ct + " " +
+                                                 str(story.get("setting", ""))).lower()), "#3a4a6a")
+                world["driver_x"] = 1300
             if any(CH.get(ids[sp]).get("ghost") is not None and sp not in disguised for sp in speakers):
                 world["flicker"] = [[1.6, 2.8]]             # the lamps fail when the ghost is in the carriage
         elif ride_kind:

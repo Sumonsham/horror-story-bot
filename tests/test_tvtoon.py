@@ -1223,3 +1223,20 @@ def test_raja_sits_on_his_throne_and_rooms_have_own_things():
                       "size": [320, 180], "cast": [], "beats": [{"pause": 3}], "look": "horror", "part_text": "",
                       "subtitles": False}).render_frame(1.0).astype(int)
     assert np.abs(room(3) - room(10)).mean() > 0.5
+
+
+def test_car_inside_story():
+    """(19 Dec 2026) a story inside a car is drawn inside a car: seated, the driver at the wheel, a tea stall outside"""
+    from tvtoon import story as ST, scene as SC
+    story = {"title": "লাল গাড়ি", "characters": [{"name": "Subho", "gender": "male", "age": 24},
+                                                   {"name": "Rik", "gender": "male", "age": 20}],
+             "scenes": [{"place": "Inside parked red car near a tea shack at night",
+                         "action": "Subho drives the car; Rik sips tea",
+                         "lines": [{"speaker": "Rik", "text": "শুভ, চা শেষ কর।"},
+                                   {"speaker": "Subho", "text": "চল, এবার যাই।"}]}]}
+    ep = ST.episode_from_story(story)
+    sp = ep["scenes"][0]
+    assert sp["location"] == "car_inside" and sp["world"]["colour"] == "#b3262a" and not sp["world"]["moving"]
+    sc = SC.Scene(dict(sp, size=[480, 270]))
+    assert all(pf.sits and not pf.moves for pf in sc.perf.values())
+    assert sc.render_frame(1.0) is not None

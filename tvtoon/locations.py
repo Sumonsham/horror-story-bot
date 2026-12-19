@@ -1196,6 +1196,9 @@ def _register_interiors():
     OD.register(LOCATIONS, NAMES_BN)                # market, temple, mountain, seaside, school
     from tvtoon import flight as FL
     FL.register(LOCATIONS, NAMES_BN)                # the sky (2 Dec 2026: Hanuman flies to the sun)
+    if os.environ.get("TVTOON_CAR_INSIDE", "1") != "0":
+        from tvtoon import carinside as CI
+        CI.register(LOCATIONS, NAMES_BN)            # (19 Dec 2026) inside a car, through the windshield
 
 
 _register_interiors()

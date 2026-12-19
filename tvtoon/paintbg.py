@@ -75,7 +75,7 @@ _WEATHER = [(("rain", "বৃষ্টি", "বর্ষা", "बारिश"
             (("fog", "mist", "কুয়াশা", "धुंध"), "light morning mist"),
             (("winter", "শীত", "सर्दी"), "winter, soft haze"),
             (("festival", "puja", "পুজো", "মেলা", "उत्सव", "मेला"), "festival decorations, paper lanterns, flags")]
-INDOOR = ("ghar", "train_inside", "bus_inside", "tram_inside")
+INDOOR = ("ghar", "train_inside", "bus_inside", "tram_inside", "car_inside")
 
 
 def time_words(hour):
