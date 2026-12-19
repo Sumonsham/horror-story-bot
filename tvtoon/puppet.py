@@ -559,6 +559,16 @@ def _moustache_locks(ctx, C, P, col, mx, yy, w, hh):
                        light_band=j < 3, light=light)
 
 
+def _beard_col(spec):
+    """the beard's colour; (19 Dec 2026, logic) an old man whose hair is white has a white beard too, even when the
+    base design he was made from gave a dark one"""
+    hc = G.rgb(spec["colours"]["hair"])
+    bc = G.rgb(spec["colours"].get("beard", spec["colours"]["hair"]))
+    if sum(hc) > 2.0 and sum(bc) < 1.5 and float(spec.get("age") or 30) >= 55:
+        return hc
+    return bc
+
+
 def _beard_locks(ctx, C, P, bcol, mx, my, hw, hh, amt):
     """(HAIR_V7) a beard of designed locks: roots along the jaw from one sideburn round under the lip to the other,
     each lock falling down and in toward the beard's point; the outer ones first, the middle on top"""
@@ -586,7 +596,8 @@ def _beard_locks(ctx, C, P, bcol, mx, my, hw, hh, amt):
         ex += fl * hw * 0.05
         p1 = (rx, ry + (ey - ry) * 0.4)
         p2 = (ex + u * hw * 0.10, ry + (ey - ry) * 0.8)
-        c_ = _lift(bcol, 0.04 + 0.1 * rng.random()) if sum(bcol) < 0.6 else tuple(min(1.0, v * (0.9 + 0.15 * rng.random())) for v in bcol)
+        kk = 0.9 + 0.15 * rng.random()                   # (one factor for all three channels: no rainbow tints)
+        c_ = _lift(bcol, 0.04 + 0.1 * rng.random()) if sum(bcol) < 0.6 else tuple(min(1.0, v * kk) for v in bcol)
         _draw_lock(ctx, (rx, ry), p1, p2, (ex, ey), hw * (0.30 - 0.06 * abs(u)), c_, P["lw"], light_band=j % 3 == 1, light=light,
                    root=0.6)
 
@@ -1482,6 +1493,8 @@ def draw_face(ctx, C):
         mo = "thick"                                      # (most grown men in the reference wear a moustache)
     if mo:
         col = G.rgb(spec["colours"].get("moustache", spec["colours"]["hair"]))
+        if HAIR_V7 and sum(G.rgb(spec["colours"]["hair"])) > 2.0 and sum(col) < 1.5 and float(spec.get("age") or 30) >= 55:
+            col = G.rgb(spec["colours"]["hair"])            # white hair = a white moustache too
         w = hw * (0.42 if mo == "thick" else 0.5)
         yy = my - hh * 0.072 + face.get("jaw", 0) * hh * 0.01
         ctx.new_path()
@@ -1557,7 +1570,7 @@ def draw_face(ctx, C):
         stroke(ctx, LINE, P["lw"] * 0.9)
     draw_nose(ctx, P, spec, L["nose"][0], L["nose"][1], C.turn)
     if f.get("beard"):                                   # a beard round the chin (white for old men)
-        bcol = G.rgb(spec["colours"].get("beard", spec["colours"]["hair"]))
+        bcol = _beard_col(spec)
         if HAIR_V7:                                       # only designed locks, no filled shield under them
             _beard_locks(ctx, C, P, bcol, mx, my, hw, hh, f["beard"])
     if f.get("beard") and not HAIR_V7:
@@ -1951,9 +1964,24 @@ def hair_parts(spec, P):
             sx, sy = sw(C)
             t = C.turn * hw * 0.1
             ctx.new_path()
-            G.smooth(ctx, [(t - hw * 1.12, -hh * 0.55), (t - hw * 1.1, -hh * 0.95), (t, -hh * 1.1), (t + hw * 1.1, -hh * 0.95),
-                           (t + hw * 1.12, -hh * 0.55), (t + hw * 1.25 + sx * hw * 0.4, hh * 0.55), (t + hw * 0.9 + sx * hw * 0.3, hh * 0.6),
-                           (t, hh * 0.1), (t - hw * 0.9 + sx * hw * 0.3, hh * 0.6), (t - hw * 1.25 + sx * hw * 0.4, hh * 0.55)])
+            if HAIR_V7:                                 # (19 Dec 2026) no box: the sides swell and narrow like matted
+                pts_ = [(t - hw * 1.1, -hh * 0.95), (t, -hh * 1.1), (t + hw * 1.1, -hh * 0.95)]   # ropes, and the
+                for k in range(4):                      # bottom ends in ropes of different lengths
+                    v = (k + 1) / 4
+                    pts_.append((t + hw * (1.12 + 0.10 * math.sin(k * 2.1 + 0.5)) + sx * hw * 0.4 * v, -hh * 0.95 + hh * 1.45 * v))
+                ends = [(1.05, 0.62), (0.62, 0.78), (0.2, 0.55), (-0.25, 0.72), (-0.68, 0.6), (-1.05, 0.7)]
+                for i, (ex, ey) in enumerate(ends):
+                    pts_.append((t + hw * ex + sx * hw * 0.35, hh * ey + hh * 0.04 * math.sin(i * 1.9)))
+                    if i < len(ends) - 1:
+                        pts_.append((t + hw * (ex + ends[i + 1][0]) / 2 + sx * hw * 0.3, hh * 0.38))
+                for k in range(4):
+                    v = 1 - (k + 1) / 5
+                    pts_.append((t - hw * (1.12 + 0.10 * math.sin(k * 1.7 + 1.1)) + sx * hw * 0.4 * v, -hh * 0.95 + hh * 1.45 * v))
+                G.smooth(ctx, pts_, tension=0.35)
+            else:
+                G.smooth(ctx, [(t - hw * 1.12, -hh * 0.55), (t - hw * 1.1, -hh * 0.95), (t, -hh * 1.1), (t + hw * 1.1, -hh * 0.95),
+                               (t + hw * 1.12, -hh * 0.55), (t + hw * 1.25 + sx * hw * 0.4, hh * 0.55), (t + hw * 0.9 + sx * hw * 0.3, hh * 0.6),
+                               (t, hh * 0.1), (t - hw * 0.9 + sx * hw * 0.3, hh * 0.6), (t - hw * 1.25 + sx * hw * 0.4, hh * 0.55)])
             G.ellipse(ctx, t + sx * hw * 0.06, -hh * 1.22, hw * 0.42, hh * 0.24)     # the knot on top
 
         def b_paint(ctx, C):
