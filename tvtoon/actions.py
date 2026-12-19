@@ -333,7 +333,9 @@ class Director:
             if act == "hide":
                 out.append(("after", self._walk(a, self.x[a] + away * 520, "run")))
             elif act == "leave" and __import__("os").environ.get("TVTOON_REF_STYLE", "1") != "0" and not self.sky \
-                    and not self.animal(a):
+                    and not self.animal(a) and getattr(self, "outdoor", False):
+                # (19 Dec 2026, owner's clip: in a hall a boy 'flew' up the wall) only OUTDOORS does a person go
+                # away into the distance; inside he walks out (the scene sends him through the room's door)
                 # (owner, 14 Dec 2026: "dure hete jachhe") goes AWAY from the camera into the distance, back to us
                 out.append(("after", {"who": a, "recede": 3.4}))
                 self.gone.add(a)

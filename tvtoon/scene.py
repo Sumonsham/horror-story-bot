@@ -462,11 +462,20 @@ class Scene:
         sets them (from the distance up the road, along the path, from the side the path leads). LOGIC_ENTRY=0 off."""
         if os.environ.get("LOGIC_ENTRY", "1") == "0" or self.world is None:
             return
+        def _entry(cid, pf):                                   # a walk IN: it ends nearer the others than it began
+            if not pf.moves:
+                return False
+            t0, t1, xa, xb, gait = pf.moves[0]
+            if abs(xa - xb) < 1500 or abs(xa - pf.x0) > 1:
+                return False
+            oth = [p.x0 for c, p in self.perf.items() if c != cid and not getattr(p, "extra", False)]
+            mid = sum(oth) / len(oth) if oth else 1600.0
+            return abs(xb - mid) < abs(xa - mid)
         for cid, pf in self.perf.items():                      # nobody waits visibly at the edge of the place before
             if getattr(pf, "extra", False) or not pf.moves:    # his entry: he is simply not there until he comes
                 continue
             t0, t1, xa, xb, gait = pf.moves[0]
-            if abs(xa - xb) >= 1500 and abs(xa - pf.x0) <= 1 and t0 > 0.05:
+            if _entry(cid, pf) and t0 > 0.05:
                 pf.hidden.append([0.0, t0])
         if not self._indoor():
             return
@@ -479,7 +488,7 @@ class Scene:
             if getattr(pf, "extra", False) or not pf.moves:
                 continue
             t0, t1, xa, xb, gait = pf.moves[0]
-            if abs(xa - xb) < 1500 or abs(xa - pf.x0) > 1:     # not a walk in from outside the picture
+            if not _entry(cid, pf):                            # not a walk in from outside the picture
                 continue
             ghost = "__ghost" in str(cid) or bool((CH.get(cid) or {}).get("ghost") is not None and (CH.get(cid) or {}).get("float"))
             if ghost:
@@ -489,6 +498,20 @@ class Scene:
             pf.moves[0] = (t0, t0 + 0.02, xa, dcx, gait)      # in the doorway as the door opens ...
             pf.moves.insert(1, (t0 + 0.02, t0 + 0.02 + dur, dcx, xb, gait))   # ... then to his place
             first_open = t0 - 1.0 if first_open is None else min(first_open, t0 - 1.0)
+        # (19 Dec 2026) and nobody leaves a room through the wall: a walk out of the picture goes to the door,
+        # and he is gone in the doorway
+        for cid, pf in self.perf.items():
+            if getattr(pf, "extra", False) or not pf.moves:
+                continue
+            for k_, (t0, t1, xa, xb, gait) in enumerate(list(pf.moves)):
+                if k_ == 0 and _entry(cid, pf):
+                    continue                                   # (an entry - done above)
+                if abs(xb - xa) < 1500 or abs(xb - dcx) < 200:
+                    continue
+                dur = max(0.8, abs(dcx - xa) / max(1.0, abs(xb - xa)) * (t1 - t0) * 1.6)
+                pf.moves[k_] = (t0, t0 + dur, xa, dcx, gait)
+                pf.hidden.append([t0 + dur, 1e9])
+                first_open = (t0 + dur - 1.0) if first_open is None else min(first_open, t0 + dur - 1.0)
         if first_open is not None and float(getattr(self.world, "door_t", 1e9)) > first_open:
             self.world.door_t = max(0.0, first_open)
 
