@@ -1,0 +1,414 @@
+{
+ "era": "modern",
+ "modern": true,
+ "scenes": [
+  {
+   "i": 0,
+   "world": "train_inside",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 23.5,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium shot of shubhankar sitting near the window inside the dimly lit metro coach",
+   "staging": {
+    "people": {
+     "শুভঙ্কর": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "bag"
+     }
+    },
+    "light": "lamp_post",
+    "shelter": true
+   },
+   "variant": 64,
+   "angle": 0
+  },
+  {
+   "i": 1,
+   "world": "train_inside",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 23.5,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "close-up of the emergency telephone box inside the metro coach",
+   "staging": {
+    "people": {
+     "শুভঙ্কর": {
+      "where": "",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "lamp_post",
+    "shelter": true
+   },
+   "variant": 60,
+   "angle": 1
+  },
+  {
+   "i": 2,
+   "world": "station",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 0.0,
+   "weather": "storm",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "wide shot of the dark, unlit kuyashapur railway platform during a power failure",
+   "staging": {
+    "people": {
+     "শুভঙ্কর": {
+      "where": "on_bench",
+      "posture": "stand",
+      "holds": "bag"
+     }
+    },
+    "light": "none",
+    "shelter": false
+   },
+   "variant": 16,
+   "angle": 0
+  },
+  {
+   "i": 3,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "station",
+   "establish": true,
+   "throne": false,
+   "hour": 0.5,
+   "weather": "rain",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium shot inside the damp station master cabin with a leaking tin roof",
+   "staging": {
+    "people": {
+     "শুভঙ্কর": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "পরিতোষ": {
+      "where": "at_counter",
+      "posture": "sit",
+      "holds": "book"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "variant": 93,
+   "angle": 0
+  },
+  {
+   "i": 4,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 1.0,
+   "weather": "rain",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "close-up shot focusing on the flickering shadow on the corrugated tin ceiling",
+   "staging": {
+    "people": {
+     "শুভঙ্কর": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "পরিতোষ": {
+      "where": "at_counter",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "variant": 26,
+   "angle": 1
+  },
+  {
+   "i": 5,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 1.5,
+   "weather": "storm",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium shot of shubhankar trying to push the heavy station door",
+   "staging": {
+    "people": {
+     "শুভঙ্কর": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "bag"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "variant": 68,
+   "angle": 2
+  },
+  {
+   "i": 6,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "village_courtyard",
+   "establish": true,
+   "throne": false,
+   "hour": 2.0,
+   "weather": "storm",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "wide shot of the cabin floor plunged into total darkness as the lantern shatters",
+   "staging": {
+    "people": {
+     "শুভঙ্কর": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "none",
+    "shelter": true
+   },
+   "variant": 22,
+   "angle": 3,
+   "_again": true
+  },
+  {
+   "i": 7,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 2.5,
+   "weather": "storm",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "close-up of paritosh drawing a crude chalk circle on the cabin floor glowing with bruised-blue light",
+   "staging": {
+    "people": {
+     "পরিতোষ": {
+      "where": "on_floor",
+      "posture": "squat",
+      "holds": "stick"
+     },
+     "শুভঙ্কর": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "none",
+    "shelter": true
+   },
+   "variant": 87,
+   "angle": 4
+  },
+  {
+   "i": 8,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 3.0,
+   "weather": "storm",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium shot inside the flooded station master cabin filled with eerie blue-black light",
+   "staging": {
+    "people": {
+     "শুভঙ্কর": {
+      "where": "in_water_edge",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "none",
+    "shelter": true
+   },
+   "variant": 33,
+   "angle": 5
+  },
+  {
+   "i": 9,
+   "world": "shmashan",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 3.5,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "wide shot of the submerged railway tunnel and riverbed in pitch dark with bruised-blue mist",
+   "staging": {
+    "people": {
+     "শুভঙ্কর": {
+      "where": "in_water_edge",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "none",
+    "shelter": false
+   },
+   "variant": 30,
+   "angle": 0
+  },
+  {
+   "i": 10,
+   "world": "shmashan",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 5.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium shot inside a sunken rusted steamer wreckage with pale morning light filtering through silt",
+   "staging": {
+    "people": {
+     "শুভঙ্কর": {
+      "where": "in_water_edge",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "daylight",
+    "shelter": false
+   },
+   "variant": 6,
+   "angle": 1
+  },
+  {
+   "i": 11,
+   "world": "station",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 6.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "close-up of wet station ballast and river mud at dawn with pale morning light",
+   "staging": {
+    "people": {
+     "শুভঙ্কর": {
+      "where": "roadside",
+      "posture": "lie",
+      "holds": "bag"
+     }
+    },
+    "light": "daylight",
+    "shelter": false
+   },
+   "variant": 16,
+   "angle": 0
+  },
+  {
+   "i": 12,
+   "world": "station",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 6.5,
+   "weather": "clear",
+   "setpiece": "tea",
+   "shot_style": "calm",
+   "camera": "medium shot of haruda holding a tea kettle on the kuyashapur abandoned railway platform",
+   "staging": {
+    "people": {
+     "হারুদা": {
+      "where": "on_bench",
+      "posture": "stand",
+      "holds": "basket"
+     }
+    },
+    "light": "daylight",
+    "shelter": false
+   },
+   "variant": 63,
+   "angle": 1
+  },
+  {
+   "i": 13,
+   "world": "station",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 7.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "close-up of the canvas bag on the platform with sunrise filtering through mist",
+   "staging": {
+    "people": {
+     "হারুদা": {
+      "where": "roadside",
+      "posture": "squat",
+      "holds": "none"
+     }
+    },
+    "light": "daylight",
+    "shelter": false
+   },
+   "variant": 5,
+   "angle": 2
+  },
+  {
+   "i": 14,
+   "world": "station",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 7.5,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "wide shot of the kuyashapur abandoned platform at dawn with dense mist rolling over the tracks",
+   "staging": {
+    "people": {
+     "হারুদা": {
+      "where": "roadside",
+      "posture": "stand",
+      "holds": "stick"
+     }
+    },
+    "light": "daylight",
+    "shelter": false
+   },
+   "variant": 83,
+   "angle": 3
+  }
+ ],
+ "by": "gemini",
+ "key": "a74fb1cea31c34a9"
+}

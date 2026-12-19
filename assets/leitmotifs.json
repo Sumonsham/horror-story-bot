@@ -65,7 +65,7 @@
  },
  "nibaran-babu": {
   "motif": "slow harmonium chord",
-  "stories": 2
+  "stories": 3
  },
  "subhash bose": {
   "motif": "distant temple bell",
@@ -85,7 +85,7 @@
  },
  "subhankar": {
   "motif": "low tanpura drone",
-  "stories": 1
+  "stories": 2
  },
  "caller": {
   "motif": "soft ghostly choir",
@@ -245,7 +245,7 @@
  },
  "haru-da": {
   "motif": "slow harmonium chord",
-  "stories": 2
+  "stories": 4
  },
  "sanatan mondal": {
   "motif": "low cello drone",
@@ -513,11 +513,11 @@
  },
  "bhabani": {
   "motif": "dark sitar drone",
-  "stories": 1
+  "stories": 2
  },
  "subal": {
   "motif": "slow harmonium chord",
-  "stories": 1
+  "stories": 2
  },
  "khuku": {
   "motif": "distant temple bell",
@@ -536,6 +536,18 @@
   "stories": 1
  },
  "gour": {
+  "motif": "dark sitar drone",
+  "stories": 1
+ },
+ "tapan": {
+  "motif": "slow harmonium chord",
+  "stories": 1
+ },
+ "1971 auditor ghost": {
+  "motif": "soft eerie music box melody",
+  "stories": 1
+ },
+ "paritosh": {
   "motif": "dark sitar drone",
   "stories": 1
  }

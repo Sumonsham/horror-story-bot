@@ -1,0 +1,452 @@
+{
+ "slots": {
+  "2026-12-19@20": {
+   "id": "dYBqWWdG4Mg",
+   "title": "রাতে ছাদে ৫ বোনের সামনে ভূত! 😱 তারপর যা ঘটল | Bengali Horror Story | গল্পের দুনিয়া",
+   "views": 1511085,
+   "day": "2026-12-19",
+   "blueprint": {
+    "premise_kind": "five friends on a rooftop suspect a ghost in a neighbour's house, but it turns out to be a thief escaping with stolen valuables",
+    "structure": [
+     "Five friends hanging out on a rooftop at night spot a white-clad figure with a suitcase leaving a neighbour's house.",
+     "They chat inside their living room and decide to order food online instead of cooking.",
+     "The food delivery arrives, and they decide to take the food parcels up to the rooftop.",
+     "They sit down on a mat on the rooftop and start eating while discussing the mysterious neighbour.",
+     "They hear suspicious sounds and movement from the adjacent house, suspecting a ghost.",
+     "They keep watch from the rooftop and spot the figure again, noticing a red suitcase and black boots.",
+     "They call the police, reporting a suspicious ghost-like figure near the neighbour's house.",
+     "The police arrive on the street below, confront the white-clad figure, and arrest him.",
+     "The elderly neighbours come out, confirm the suitcase contains their stolen gold, and thank the police.",
+     "The elderly couple joins the five friends on the rooftop to share a meal together."
+    ],
+    "hook": "Five friends on a rooftop spot a white-clad figure with a suitcase leaving a neighbour's house in the dead of night.",
+    "setting": "suburban residential neighbourhood rooftop and living room at night",
+    "era": "modern",
+    "mood": "suspenseful, comedic, cozy",
+    "pacing": "steady build-up from curiosity to a lighthearted resolution",
+    "characters": [
+     {
+      "role": "yellow-suited friend",
+      "gender": "female",
+      "age": 22,
+      "build": "average",
+      "height": "average",
+      "skin": "wheatish",
+      "hair": "long black braid",
+      "face": "expressive eyes, round face",
+      "clothes": "yellow Punjabi suit with embroidered dupatta",
+      "colours": [
+       "#F1C40F",
+       "#FFFFFF"
+      ],
+      "accessories": "jhumka earrings",
+      "manner": "talkative, observant, leads the group reactions",
+      "ghost_form": null
+     },
+     {
+      "role": "red-suited friend",
+      "gender": "female",
+      "age": 22,
+      "build": "average",
+      "height": "average",
+      "skin": "wheatish",
+      "hair": "long black hair",
+      "face": "round face",
+      "clothes": "red Punjabi suit with heavy embroidery",
+      "colours": [
+       "#C0392B",
+       "#FFFFFF"
+      ],
+      "accessories": "jhumka earrings, bangles",
+      "manner": "energetic, cheerful",
+      "ghost_form": null
+     },
+     {
+      "role": "purple-suited friend",
+      "gender": "female",
+      "age": 23,
+      "build": "average",
+      "height": "average",
+      "skin": "wheatish",
+      "hair": "long braided hair",
+      "face": "round face",
+      "clothes": "purple Punjabi suit with silver embroidery",
+      "colours": [
+       "#8E44AD",
+       "#FFFFFF"
+      ],
+      "accessories": "jhumka earrings, watch",
+      "manner": "practical, handles the phone ordering",
+      "ghost_form": null
+     },
+     {
+      "role": "pink-suited friend",
+      "gender": "female",
+      "age": 22,
+      "build": "average",
+      "height": "average",
+      "skin": "wheatish",
+      "hair": "long black hair",
+      "face": "round face",
+      "clothes": "pink Punjabi suit with floral embroidery",
+      "colours": [
+       "#FF69B4",
+       "#FFFFFF"
+      ],
+      "accessories": "jhumka earrings, watch",
+      "manner": "chatty, foodie",
+      "ghost_form": null
+     },
+     {
+      "role": "green-suited friend",
+      "gender": "female",
+      "age": 22,
+      "build": "average",
+      "height": "average",
+      "skin": "wheatish",
+      "hair": "long black hair",
+      "face": "round face",
+      "clothes": "dark green Punjabi suit with golden embroidery",
+      "colours": [
+       "#145A32",
+       "#FFFFFF"
+      ],
+      "accessories": "jhumka earrings",
+      "manner": "cautious, inquisitive",
+      "ghost_form": null
+     },
+     {
+      "role": "thief in ghost disguise",
+      "gender": "male",
+      "age": 30,
+      "build": "average",
+      "height": "average",
+      "skin": "wheatish",
+      "hair": "short black",
+      "face": "plain",
+      "clothes": "white bedsheet draped over body, black boots",
+      "colours": [
+       "#FFFFFF",
+       "#000000"
+      ],
+      "accessories": "red suitcase",
+      "manner": "sneaky, hurried",
+      "ghost_form": null
+     },
+     {
+      "role": "police officer",
+      "gender": "male",
+      "age": 40,
+      "build": "average",
+      "height": "tall",
+      "skin": "wheatish",
+      "hair": "short black",
+      "face": "strict moustache",
+      "clothes": "khaki police uniform",
+      "colours": [
+       "#D4AC0D",
+       "#000080"
+      ],
+      "accessories": "police cap, belt",
+      "manner": "authoritative",
+      "ghost_form": null
+     },
+     {
+      "role": "neighbour uncle",
+      "gender": "male",
+      "age": 60,
+      "build": "average",
+      "height": "average",
+      "skin": "wheatish",
+      "hair": "grey hair",
+      "face": "grey moustache",
+      "clothes": "light cream kurta pajama",
+      "colours": [
+       "#FADBD8",
+       "#FFFFFF"
+      ],
+      "accessories": "none",
+      "manner": "calm, relieved",
+      "ghost_form": null
+     },
+     {
+      "role": "neighbour aunt",
+      "gender": "female",
+      "age": 55,
+      "build": "average",
+      "height": "average",
+      "skin": "wheatish",
+      "hair": "grey bun",
+      "face": "kind face",
+      "clothes": "beige saree with red border",
+      "colours": [
+       "#E5E7E9",
+       "#C0392B"
+      ],
+      "accessories": "bangles",
+      "manner": "grateful, relieved",
+      "ghost_form": null
+     }
+    ],
+    "places": [
+     {
+      "name": "rooftop",
+      "look": "brick parapet wall, water tank in background, woven mat on the floor, night sky with stars"
+     },
+     {
+      "name": "living room",
+      "look": "carpeted floor, sofa set, wooden coffee table, framed family photos on walls, warm lamp lighting, curtains on window"
+     },
+     {
+      "name": "staircase",
+      "look": "concrete steps, metal handrail, cream-coloured walls, wall switchboard, calendar"
+     },
+     {
+      "name": "neighbourhood street",
+      "look": "narrow asphalt road at night, brick compound walls, locked gates, parked bicycle, bright full moon in the sky"
+     }
+    ],
+    "vehicles": [
+     {
+      "name": "police jeep",
+      "look": "white SUV police vehicle with red and blue emergency beacon light on roof"
+     }
+    ],
+    "props": [
+     {
+      "name": "red suitcase",
+      "look": "medium-sized red travel suitcase with sticker"
+     },
+     {
+      "name": "food delivery parcels",
+      "look": "brown paper takeaway bags and containers"
+     },
+     {
+      "name": "smartphone",
+      "look": "modern touch screen smartphone displaying food delivery app"
+     }
+    ],
+    "look": "3D animated cartoon style, vibrant Indian ethnic wear colours, clean outlines, soft lighting and shadows suitable for night scenes",
+    "backgrounds": [
+     {
+      "place": "rooftop at night",
+      "layers": "dark blue star-filled sky / distant flat-roofed houses / brick parapet wall / woven straw mat with food items",
+      "colours": [
+       "#0B192C",
+       "#1E3E62",
+       "#8B4513"
+      ],
+      "light": "starlight and warm ambient glow",
+      "moving": "none"
+     },
+     {
+      "place": "living room at night",
+      "layers": "wall with photos / sofa and carpet / coffee table with snacks",
+      "colours": [
+       "#FDFEFE",
+       "#D4AC0D",
+       "#A04000"
+      ],
+      "light": "table lamp warm light",
+      "moving": "none"
+     },
+     {
+      "place": "street at night",
+      "layers": "dark sky with moon / surrounding houses and compound walls / asphalt road",
+      "colours": [
+       "#1B2631",
+       "#5D6D7E",
+       "#2C3E50"
+      ],
+      "light": "moonlight and police beacon",
+      "moving": "police car lights flashing"
+     }
+    ],
+    "board": [
+     {
+      "t": "0:00",
+      "shot": "wide",
+      "place": "rooftop",
+      "who": "five friends",
+      "action": "Five friends stand near the brick wall at night, pointing and whispering about a white figure.",
+      "camera": "still"
+     },
+     {
+      "t": "0:10",
+      "shot": "medium",
+      "place": "living room",
+      "who": "five friends",
+      "action": "The friends sit cross-legged on the living room carpet chatting and planning to relax.",
+      "camera": "still"
+     },
+     {
+      "t": "0:40",
+      "shot": "close-up",
+      "place": "living room",
+      "who": "purple-suited friend",
+      "action": "Holding a smartphone showing a food delivery app, discussing dinner options with others.",
+      "camera": "still"
+     },
+     {
+      "t": "1:40",
+      "shot": "medium",
+      "place": "living room doorway",
+      "who": "yellow-suited friend and delivery boy",
+      "action": "Yellow-suited friend opens the main door to receive food parcels from the delivery boy.",
+      "camera": "still"
+     },
+     {
+      "t": "2:00",
+      "shot": "medium",
+      "place": "living room doorway",
+      "who": "five friends and delivery boy",
+      "action": "All five friends hold their food parcels, thanking the delivery person at the door.",
+      "camera": "still"
+     },
+     {
+      "t": "2:20",
+      "shot": "medium",
+      "place": "staircase",
+      "who": "five friends",
+      "action": "The friends carefully carry food parcels up the concrete stairs towards the rooftop.",
+      "camera": "still"
+     },
+     {
+      "t": "2:30",
+      "shot": "wide",
+      "place": "rooftop",
+      "who": "five friends",
+      "action": "They sit around the mat on the rooftop, arranging pizza boxes and snacks.",
+      "camera": "still"
+     },
+     {
+      "t": "2:40",
+      "shot": "medium",
+      "place": "rooftop",
+      "who": "five friends",
+      "action": "The friends begin eating noodles, pizza, and burgers happily while chatting.",
+      "camera": "still"
+     },
+     {
+      "t": "3:01",
+      "shot": "medium",
+      "place": "rooftop",
+      "who": "five friends",
+      "action": "They stop eating abruptly as they hear a strange sound from the neighbouring house.",
+      "camera": "still"
+     },
+     {
+      "t": "3:21",
+      "shot": "wide",
+      "place": "rooftop",
+      "who": "five friends",
+      "action": "They lean over the parapet wall to inspect the adjacent house for suspicious movement.",
+      "camera": "still"
+     },
+     {
+      "t": "3:31",
+      "shot": "medium",
+      "place": "rooftop",
+      "who": "five friends",
+      "action": "They spot the white-clad figure again, noticing a red suitcase and black boots.",
+      "camera": "still"
+     },
+     {
+      "t": "4:01",
+      "shot": "close-up",
+      "place": "rooftop",
+      "who": "pink-suited friend",
+      "action": "Making an emergency call to the police station from her mobile phone.",
+      "camera": "still"
+     },
+     {
+      "t": "4:11",
+      "shot": "wide",
+      "place": "rooftop",
+      "who": "five friends",
+      "action": "Watching the suspicious figure start walking away quickly down the street.",
+      "camera": "still"
+     },
+     {
+      "t": "4:31",
+      "shot": "medium",
+      "place": "staircase",
+      "who": "five friends",
+      "action": "The friends hurry down the stairs together to reach the street.",
+      "camera": "still"
+     },
+     {
+      "t": "4:41",
+      "shot": "wide",
+      "place": "street",
+      "who": "five friends",
+      "action": "Walking cautiously down the quiet residential street at night under the moonlight.",
+      "camera": "still"
+     },
+     {
+      "t": "5:01",
+      "shot": "medium",
+      "place": "street",
+      "who": "five friends and thief",
+      "action": "Confronting the white-sheet-wearing figure on the street and demanding his identity.",
+      "camera": "still"
+     },
+     {
+      "t": "5:31",
+      "shot": "wide",
+      "place": "street",
+      "who": "five friends, thief, and police",
+      "action": "The police jeep arrives on the street with flashing lights, stopping the thief.",
+      "camera": "still"
+     },
+     {
+      "t": "5:41",
+      "shot": "medium",
+      "place": "street",
+      "who": "police officers, thief, and friends",
+      "action": "Police officers question the disguised thief holding the red suitcase.",
+      "camera": "still"
+     },
+     {
+      "t": "6:01",
+      "shot": "wide",
+      "place": "street",
+      "who": "police, thief, friends, and elderly couple",
+      "action": "The elderly neighbour couple steps out of their house and joins the group.",
+      "camera": "still"
+     },
+     {
+      "t": "6:21",
+      "shot": "medium",
+      "place": "street",
+      "who": "police officer and elderly aunt",
+      "action": "The police officer hands over the recovered red suitcase filled with gold to the aunt.",
+      "camera": "still"
+     },
+     {
+      "t": "6:41",
+      "shot": "medium",
+      "place": "street",
+      "who": "friends and elderly couple",
+      "action": "Yellow-suited friend invites the elderly couple up to the rooftop for food.",
+      "camera": "still"
+     },
+     {
+      "t": "6:51",
+      "shot": "wide",
+      "place": "rooftop",
+      "who": "five friends and elderly couple",
+      "action": "Everyone sits together happily on the rooftop mat, eating and enjoying the night.",
+      "camera": "still"
+     }
+    ],
+    "why_watched": "combines mystery, comedy, and female friendship with a satisfying twist resolution.",
+    "plot_two_lines": "Five friends on a rooftop suspect a ghost next door, but call the police to catch a thief disguised in a white sheet carrying stolen gold.",
+    "not_our_kind": false
+   }
+  }
+ },
+ "used": [
+  "dYBqWWdG4Mg"
+ ]
+}
