@@ -209,6 +209,45 @@
    "used": 1,
    "score": 0.0,
    "last_used": "2026-12-19@14"
+  },
+  {
+   "id": "9a0d89a053",
+   "kind": "structure",
+   "name": "Terminal Impasse Escalation",
+   "how": "Construct the late-narrative crisis by systematically exhausting every logical human defense, route of escape, and mundane explanation until an unsolvable trap is formed. Force the protagonist to actively attempt and fail multiple reasonable survival strategies so that human agency collapses under relentless dread. This pushes tension to maximum acoustic intensity because the listening audience realizes ordinary logic cannot save the character.",
+   "check": "An editor can verify that the protagonist actively attempts and exhausts at least three distinct, practical survival measures before the climax, leaving no mundane solution viable.",
+   "source": "wikipedia",
+   "source_title": "Deus ex machina",
+   "url": "https://en.wikipedia.org/wiki/Deus_ex_machina",
+   "day": "2026-12-20",
+   "used": 0,
+   "score": 0.0
+  },
+  {
+   "id": "b89ea9e79f",
+   "kind": "ending",
+   "name": "Indifferent Reprieve Dread Imprint",
+   "how": "Conclude an overwhelming supernatural confrontation not through the monster's defeat, but through a sudden, arbitrary cessation where the entity abruptly withdraws due to external, unknowable factors. Have the narrator use hushed, unsettled vocal delivery in the aftermath to emphasize that survival was merely an accident of cosmic indifference. This transforms what should feel like salvation into lingering, hollow paranoia.",
+   "check": "The climax contains no heroic counter-attack or destroyed entity, ending instead with an abrupt withdrawal of the threat accompanied by narration that stresses the victim's unresolved fear.",
+   "source": "wikipedia",
+   "source_title": "Deus ex machina",
+   "url": "https://en.wikipedia.org/wiki/Deus_ex_machina",
+   "day": "2026-12-20",
+   "used": 0,
+   "score": 0.0
+  },
+  {
+   "id": "d0966b2822",
+   "kind": "plot",
+   "name": "Causally Bound Retribution Arc",
+   "how": "Engineer the horrific climax so that the supernatural doom unfolds strictly as an organic, inevitable consequence of the protagonist's own initial breach of taboo or hidden misdeed. Prohibit any arbitrary coincidences or sudden external saves, ensuring every manifestation of the haunting mirrors and answers an earlier deliberate human action. This produces an unshakable feeling of tragic inevitability that deepens the moral horror for the listener.",
+   "check": "An editor can trace the final lethal manifestation directly back to a specific rule broken or choice made by the protagonist in the opening half of the script without any intermediary coincidence.",
+   "source": "wikipedia",
+   "source_title": "Deus ex machina",
+   "url": "https://en.wikipedia.org/wiki/Deus_ex_machina",
+   "day": "2026-12-20",
+   "used": 0,
+   "score": 0.0
   }
  ],
  "days": {
@@ -275,6 +314,12 @@
   "2026-12-19": {
    "sources": [],
    "new": 0
+  },
+  "2026-12-20": {
+   "sources": [
+    "wikipedia"
+   ],
+   "new": 3
   }
  },
  "uses": {
@@ -411,7 +456,8 @@
   "2026-12-16@14",
   "2026-12-16@20",
   "2026-12-17@14",
-  "2026-12-17@20"
+  "2026-12-17@20",
+  "2026-12-18@14"
  ],
  "studied": [
   "wiki:Bhoot (ghost)",
@@ -425,6 +471,8 @@
   "wiki:Foreshadowing",
   "writer:Algernon Blackwood",
   "writer:Sharatchandra (Srikanta's cremation-ground night)",
-  "wiki:MacGuffin"
+  "wiki:MacGuffin",
+  "wiki:Deus ex machina",
+  "writer:Lafcadio Hearn (Kwaidan)"
  ]
 }
