@@ -1466,6 +1466,17 @@ class Scene:
         active_ride = any(self.riding(c, t) is not None for c in self.order)
         breeze = 0.25 * math.sin(t * 1.7) + 0.15 * math.cos(t * 2.9)
         self.wind = (1.65 if (active_ride or self.lean_out) else max(0.75, self._base_wind)) + breeze
+        # (owner, 19 Dec 2026: "chul keno all time urbe? jokhon haoa debe tokhon urbe") the hair's single locks lift
+        # ONLY in real wind: a ride / leaning out, or an outdoor scene whose story / weather names a breeze or more
+        # (wind >= 0.55); a calm place or any room = hair at rest (it still follows the head's own swing)
+        if os.environ.get("TVTOON_HAIR_WIND_ALWAYS") == "1":
+            self.hair_wind = self.wind
+        elif active_ride or self.lean_out:
+            self.hair_wind = 1.4 + breeze
+        elif self._base_wind >= 0.55 and not self._indoor():
+            self.hair_wind = self._base_wind + breeze * min(1.0, self._base_wind)
+        else:
+            self.hair_wind = 0.0
         surf = cairo.ImageSurface(cairo.FORMAT_RGB24, self.W, self.H)
         ctx = cairo.Context(surf)
         try:                                                # the characters take the light of the scene's hour

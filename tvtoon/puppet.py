@@ -308,7 +308,7 @@ def _hair_tex(sil, col, P, long_=False, style=None, crown_x=None):
             fx, fy = fx / fn, fy / fn
             inner = ((bx - t) / (hw * 0.98)) ** 2 + ((by + hh * 0.56) / (hh * 0.58)) ** 2 < 1.0
             ln = hh * (0.022 + 0.03 * rng.random()) * (2.0 if long_ and not inner and by > -hh * 0.4 else 1.0) * (0.8 if inner else 1.0)
-            wv = 0.0 if inner else ((0.2 + 0.6 * min(1.6, wind)) * math.sin(2 * math.pi * tt * (1.2 + 0.6 * rng.random()) + i * 0.9)
+            wv = 0.0 if inner else ((0.2 + 0.6) * min(1.6, wind) * math.sin(2 * math.pi * tt * (1.2 + 0.6 * rng.random()) + i * 0.9)
                                    + swing * 0.7)
             bend = (rng.random() - 0.5) * 0.8 + wv * 0.6
             ex_, ey_ = bx + (fx + (-fy) * bend * 0.5) * ln, by + (fy + fx * bend * 0.5) * ln
@@ -347,7 +347,7 @@ def _hair_tex(sil, col, P, long_=False, style=None, crown_x=None):
                 tx, ty = -tx, -ty                         # the hair lies down the way the edge falls (away from the top)
             ln = hh * (0.02 + 0.035 * rng.random()) * (1.4 if long_ else 1.0)
             fl = math.sin(2 * math.pi * tt * (1.4 + rng.random()) + i * 1.7)
-            lift = (0.25 + 0.75 * min(1.6, wind)) * (0.6 + 0.4 * fl) + swing * 0.6   # the wind lifts it off the head
+            lift = (0.25 + 0.75) * min(1.6, wind) * (0.6 + 0.4 * fl) + swing * 0.6   # the wind lifts it off the head
             dx = tx * 0.75 + ox * (0.25 + 0.5 * lift) + wind * 0.25 * fl
             dy = ty * 0.75 + oy * (0.25 + 0.5 * lift)
             dn = math.hypot(dx, dy) or 1.0
@@ -419,7 +419,7 @@ def _hair_tex(sil, col, P, long_=False, style=None, crown_x=None):
             tip = hh * (0.04 if inner else 0.09) * (1.8 if long_ and not inner and by > -hh * 0.45 else 1.0) * (0.85 + 0.3 * rng.random())
             if combed and not long_ and by > y0 + (y1 - y0) * 0.45:
                 tip *= 0.6                                # short hair: a neat edge at the sides, not a feather
-            fl = 0.0 if inner else ((0.15 + 0.45 * min(1.6, wind)) * math.sin(2 * math.pi * tt * (1.1 + 0.5 * rng.random()) + i * 1.3)
+            fl = 0.0 if inner else ((0.15 + 0.45) * min(1.6, wind) * math.sin(2 * math.pi * tt * (1.1 + 0.5 * rng.random()) + i * 1.3)
                                    + swing * 0.6)
             gx = (0.25 if not inner else 0.12) * (1 if ux >= 0 else -1)   # the fall: out and down
             p0 = (root[0] + dx * 0.04, root[1] + dy * 0.04)
@@ -528,7 +528,7 @@ def _moustache_hairs(ctx, C, P, col, mx, yy, w, hh, clip):
         x0 = mx + u * w * 0.92
         y0 = yy - hh * (0.03 - 0.025 * abs(u) ** 1.6) + rng.random() * hh * 0.012
         ln = hh * (0.045 + 0.02 * rng.random()) * (1.0 if clip else 1.25)
-        fl = (0.15 + 0.5 * min(1.5, wind)) * math.sin(2 * math.pi * tt * (2.0 + rng.random()) + i) + swing * 0.3
+        fl = (0.15 + 0.5) * min(1.5, wind) * math.sin(2 * math.pi * tt * (2.0 + rng.random()) + i) + swing * 0.3
         x1 = x0 + side * ln * (0.25 + 0.5 * abs(u)) + fl * ln * 0.25
         y1 = y0 + ln * (0.95 - 0.3 * abs(u))
         ctx.new_path()
@@ -551,7 +551,7 @@ def _moustache_locks(ctx, C, P, col, mx, yy, w, hh):
         for j in range(6):
             f = j / 5.0
             rx, ry = mx + s * w * (0.04 + 0.42 * f), yy - hh * (0.028 - 0.012 * f)
-            fl = (0.1 + 0.3 * min(1.5, wind)) * math.sin(2 * math.pi * tt * 1.7 + j + s) + swing * 0.2
+            fl = (0.1 + 0.3) * min(1.5, wind) * math.sin(2 * math.pi * tt * 1.7 + j + s) + swing * 0.2
             ex, ey = mx + s * w * (0.28 + 0.62 * f + 0.06 * fl), yy + hh * (0.022 + 0.010 * f)
             p1 = (rx + s * w * 0.12, ry + hh * 0.004)
             p2 = (ex - s * w * 0.1, ey - hh * 0.012)
@@ -592,7 +592,7 @@ def _beard_locks(ctx, C, P, bcol, mx, my, hw, hh, amt):
         ry = my + hh * 0.03 - (1 - math.cos(a)) * hh * 0.30
         ex = mx + u * hw * 0.30 + (rng.random() - 0.5) * hw * 0.06
         ey = yb - abs(u) ** 1.4 * hh * 0.08
-        fl = (0.15 + 0.4 * min(1.5, wind)) * math.sin(2 * math.pi * tt * 1.4 + j) + swing * 0.4
+        fl = (0.15 + 0.4) * min(1.5, wind) * math.sin(2 * math.pi * tt * 1.4 + j) + swing * 0.4
         ex += fl * hw * 0.05
         p1 = (rx, ry + (ey - ry) * 0.4)
         p2 = (ex + u * hw * 0.10, ry + (ey - ry) * 0.8)
@@ -615,7 +615,7 @@ def _beard_hairs(ctx, C, P, bcol, mx, my, hw, hh, amt):
         x0 = mx + u * hw * 0.55
         y0 = yb - hh * 0.05 - (abs(u) ** 1.8) * hh * (0.16 + 0.06 * amt)
         ln = hh * (0.03 + 0.04 * rng.random())
-        fl = (0.2 + 0.6 * min(1.5, wind)) * math.sin(2 * math.pi * tt * (1.5 + rng.random()) + i * 1.3) + swing * 0.5
+        fl = (0.2 + 0.6) * min(1.5, wind) * math.sin(2 * math.pi * tt * (1.5 + rng.random()) + i * 1.3) + swing * 0.5
         ctx.new_path()
         ctx.move_to(x0, y0)
         ctx.curve_to(x0 + u * ln * 0.2, y0 + ln * 0.5, x0 + fl * ln * 0.3, y0 + ln * 0.8, x0 + u * ln * 0.3 + fl * ln * 0.45, y0 + ln * 1.2)
@@ -1782,7 +1782,7 @@ def hair_parts(spec, P):
                             v = j / 5.0
                             rx = x0 - s * hw * (0.10 - 0.04 * v) + s * hw * 0.03 * (rj.random() - 0.5)
                             ry = -hh * (0.84 - 0.24 * v) + hh * 0.02 * (rj.random() - 0.5)
-                            fl = (0.15 + 0.45 * min(1.6, wind)) * math.sin(2 * math.pi * tt * 1.3 + j * 0.9) + swing * 0.5
+                            fl = (0.15 + 0.45) * min(1.6, wind) * math.sin(2 * math.pi * tt * 1.3 + j * 0.9) + swing * 0.5
                             ln = hh * (0.16 + 0.05 * rj.random() - 0.04 * v)
                             ex, ey = rx + s * ln * (0.55 + 0.2 * rj.random() + 0.15 * fl), ry + ln * (0.55 + 0.25 * rj.random())
                             _draw_lock(ctx, (rx, ry), (rx + s * ln * 0.25, ry + ln * 0.2), (ex - s * ln * 0.05, ey - ln * 0.3), (ex, ey),
@@ -1794,7 +1794,7 @@ def hair_parts(spec, P):
                         rx = x0 + s * hw * (0.02 + 0.06 * v) - s * hw * 0.03 * (1 - v)
                         ry = -hh * (0.84 - 0.30 * v)
                         ln = hh * (0.05 + 0.06 * rng.random()) * (0.7 + 0.5 * v)
-                        fl = (0.2 + 0.6 * min(1.6, wind)) * math.sin(2 * math.pi * tt * (1.3 + rng.random()) + i * 1.1) + swing * 0.6
+                        fl = (0.2 + 0.6) * min(1.6, wind) * math.sin(2 * math.pi * tt * (1.3 + rng.random()) + i * 1.1) + swing * 0.6
                         dx = s * (0.22 + 0.3 * rng.random()) + sx * 0.2 + fl * 0.2
                         dy = 0.75 + 0.2 * rng.random()
                         dn = math.hypot(dx, dy)
