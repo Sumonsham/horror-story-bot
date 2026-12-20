@@ -1216,10 +1216,33 @@ class Scene:
                 up += float(g_["float"]) * 1.4 * self.puppets[cid].P["H"] * self.cscale(cid)
         except Exception:
             pass
+        if t is not None and os.getenv("TVTOON_WINDOW_FRAME", "1") != "0":
+            wl = self._window_lift(cid, t)             # (20 Dec 2026) a passenger seen in a bus / tram / car window:
+            if wl is not None:                         # framed where he is drawn (the camera showed the bus's side)
+                return self.gy(cid) - wl - up
         hh = getattr(self.perf[cid], "hip_h", None)
         if hh is None:
             return self.gy(cid) - getattr(self.perf[cid], "air_base", 0.0) - up   # (hovering in the sky: frame him there)
         return self.gy(cid) - (hh - self.puppets[cid].P["leg"] * self.cscale(cid)) - up
+
+    def _window_lift(self, cid, t):
+        """how far up a passenger in a closed vehicle's window is drawn (the same lift as the window drawing)"""
+        try:
+            rd = self.riding(cid, t)
+            if not rd or rd[2] not in self.vehicles or cid in getattr(self, "lean_out", ()):
+                return None
+            v = self.vehicles[rd[2]]
+            if v.kind not in ("bus", "tram", "car"):
+                return None
+            rects = v.window_rects(v.x_at(t), self.vgy(rd[2]), self.vscale(rd[2]), t)
+            wy, wh = min(r_[1] for r_ in rects), rects[0][3]
+            P_ = self.puppets[cid].P
+            sit_h = (P_["foot_h"] + P_["shin"] + P_["thigh"] * 0.34 + P_["pelvis_up"] + P_["torso"] + P_["neck"]
+                     + P_["head_h"] * 1.05) * self.cscale(cid)
+            lift = self.gy(cid) - (wy + 0.12 * wh) - sit_h
+            return lift + (sit_h - P_["H"] * self.cscale(cid))   # the 'ground' that puts his head where it is drawn
+        except Exception:
+            return None
 
     def perch_lift(self, cid, t):
         if t is None or not getattr(self.perf[cid], "perch_ev", None):
@@ -1382,7 +1405,7 @@ class Scene:
                     span = max(xs_) - min(xs_) + 520
                     tall = max([tall] + [self.reach(c, t) for c in self.order if c in talk_])
                 z = min(self.W / span, self.H / (tall * 1.55)) if not portrait else self.W / (span * 0.75)
-                return cx, min(self.gy_eff(who), self.gy_eff(to)) - (0.30 if portrait else 0.40) * self.H / z, z
+                return cx, min(self.gy_eff(who, t), self.gy_eff(to, t)) - (0.30 if portrait else 0.40) * self.H / z, z
             # over the shoulder: the listener's shoulder fills one edge (foreground), the speaker sits on the
             # opposite third, framed from the waist up
             z = self.H / (tall * 0.95) if not portrait else self.W / 650.0
@@ -1397,7 +1420,7 @@ class Scene:
                 cx = ox - sgn * vw * 0.27
                 if abs(sx - cx) > vw * 0.42:
                     return self.framing(dict(shot, type="medium"), t)
-                cy = min(gy, self.gy_eff(to)) - tall * 0.60
+                cy = min(gy, self.gy_eff(to, t)) - tall * 0.60
             return cx, cy, z
         if typ == "full" and not self.puppets[who].spec.get("animal"):
             z = self.H * 0.66 / h if not portrait else self.W / 760.0
