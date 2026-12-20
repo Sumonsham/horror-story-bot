@@ -15,6 +15,7 @@ Scene (JSON / dict):
 import hashlib
 import json
 import math
+import re
 import os
 import subprocess
 
@@ -486,13 +487,59 @@ class Scene:
             for k in range(n):
                 pieces.append((t0 + k * step, t0 + (k + 1) * step, dict(sh) if k == 0 else {}, k > 0))
         rot = ["wide", "scenery", "medium", "full", "close", "two", "medium", "scenery", "full"]
+        # (owner, 20 Dec 2026: "story teller ebong kono conversation e jeta bolbe scene e setai ghotbe") what the
+        # narration NAMES is what the camera shows at that moment: a person of the scene -> that person; a thing of the
+        # room (the fireplace, the table, the curtains, the clock ...) -> the camera on that thing
+        narr = [(l["t0"], l["t1"], str(l.get("text", ""))) for l in self.lines if l.get("narrator")]
+        names = {}
+        for c_ in self.spec.get("cast", []):
+            if c_.get("id") in cast:
+                nm_ = [str(c_.get("name_bn") or ""), str(c_.get("name") or "")] + list(c_.get("names") or [])
+                nm_ += [str(c_["id"]).split("_")[0]]
+                names[c_["id"]] = [n_.lower() for n_ in nm_ if len(n_) >= 2]
+        things = []
+        try:
+            if self.world is not None and hasattr(self.world, "prop_plan") and os.getenv("TVTOON_SHOW_NAMED", "1") != "0":
+                from tvtoon import roomprops as _RPv
+                plan_ = self.world.prop_plan()
+                if plan_:
+                    rx_ = dict(_RPv.WORDS)
+                    things = [(th_, x_, rx_[th_]) for th_, x_ in plan_[0] if th_ in rx_]
+        except Exception:
+            things = []
+
+        def named(t0, t1):
+            for a_, b_, txt in narr:
+                if min(t1, b_) - max(t0, a_) > 0.5 * (t1 - t0) or (a_ <= (t0 + t1) / 2 <= b_):
+                    low = txt.lower()
+                    for th_, x_, rx_ in things:
+                        if re.search(rx_, txt, re.I):
+                            return ("thing", x_, th_)
+                    for cid_, nms in names.items():
+                        if any(n_ in low for n_ in nms):
+                            return ("who", cid_, None)
+            return None
         if not cast:
             return [(a_, b_, sh or {"type": "wide"}) for a_, b_, sh, _f in pieces]
         out, prev, r_i, w_i = [], None, 0, 0
+        hits_ = {}
         moves = ["push", None, "pull", None]
         for k, (t0, t1, sh, free) in enumerate(pieces):
             sp_ = speaker(t0, t1)
             free = free or bool(sh.get("_narr"))         # the narration's own cut-aways rotate too
+            nm_hit = named(t0, t1) if (free or not sh.get("type")) and os.getenv("TVTOON_SHOW_NAMED", "1") != "0" else None
+            if nm_hit and nm_hit[0] == "thing":
+                sh = {"type": "scenery", "who": cast[0], "at_x": float(nm_hit[1]), "thing": nm_hit[2]}
+                prev = ("scenery", None)
+                out.append((t0, t1, sh))
+                continue
+            if nm_hit and nm_hit[0] == "who" and not sp_:
+                hits_[nm_hit[1]] = hits_.get(nm_hit[1], -1) + 1
+                typ_ = ("medium", "full", "close")[hits_[nm_hit[1]] % 3]
+                sh = {"type": typ_, "who": nm_hit[1]}
+                prev = (typ_, nm_hit[1])
+                out.append((t0, t1, sh))
+                continue
             if free or not sh.get("type"):
                 typ = rot[r_i % len(rot)]
                 r_i += 1
@@ -1246,6 +1293,10 @@ class Scene:
             z = max(0.55 * self.H / 1080.0, min(self.H * 0.66 / tall, self.W / 1500.0)) * 1.3
             side = float(shot.get("side", 1))
             cx = (min(xs) + max(xs)) / 2 + side * (0.62 * self.W / z) - side * 220 * G.ease(u)
+            if shot.get("at_x") is not None:               # a thing the narration names: the camera on it, whole
+                z = self.H / 1050.0 * (1.0 + 0.06 * G.ease(u))
+                cx = float(shot["at_x"]) + 150 + 60 * (G.ease(u) - 0.5)
+                return cx, 520.0, z
             if self.world is not None:
                 cx = max(-700 + 0.5 * self.W / z, min(4100 - 0.5 * self.W / z, cx))
             cy = BG.GROUND - (0.30 if portrait else 0.42) * self.H / z

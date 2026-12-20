@@ -110,9 +110,9 @@ def plan(text, kind="bedroom", holes=(), seed=0, throne=False):
                 return True
         return False
     for thing in named:
-        if thing in ("curtain", "chandelier", "cobweb"):
-            out.append((thing, 0))                          # placed by the window / ceiling / corners
-            continue
+        if thing in ("curtain", "chandelier", "cobweb"):     # placed by the window / ceiling / corners (x = where
+            out.append((thing, holes[0][0] if (thing == "curtain" and holes) else 1450 if thing == "chandelier" else -800))
+            continue                                        # the camera looks for it)
         put(thing)
         if thing == "table" and "chair" not in named:
             put("chair")

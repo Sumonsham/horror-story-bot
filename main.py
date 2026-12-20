@@ -16963,6 +16963,12 @@ def main():
     for c in cast.chars.values():
         log(f"  {c['name']} ({c['gender']}, {c['age']}, {c['kind']}) -> voice {voices.map[c['name'].lower()][:3]}")
     seed = random.randint(1, 1_000_000)
+    try:                                    # (owner, 20 Dec 2026) the picture goes where the narration goes: a scene
+        if env("STORY_SPLIT") != "0":       # is cut where its narration moves the people to another place
+            from tvtoon import story as _TSPL
+            story = _TSPL.split_story(story, log=log)
+    except Exception as e:
+        log("  place split skipped:", str(e)[:100])
     scenes = story["scenes"][:120]         # never cut the story short
 
     char_mode = None

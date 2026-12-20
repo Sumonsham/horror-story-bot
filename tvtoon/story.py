@@ -318,6 +318,100 @@ def hours_of(text, mood="", inherit=None):
     return 21.0 if str(mood).lower() in ("scare", "eerie", "creepy") else 15.5
 
 
+MOVE_RX = re.compile(r"গেল|গেলেন|গিয়ে|গিয়ে|পৌঁছ|এসে দাঁড়া|এসে পড়|ঢুকল|ঢুকলেন|ঢুকে|বেরিয়ে|বেরোল|ফিরে এল|ফিরে গেল|"
+                     r"হাজির|নামল|উঠল|\bwent\b|\breached\b|\barrived\b|\bentered\b|walked (?:in)?to|came to|"
+                     r"returned to|stepped (?:in)?to|made (?:his|her|their) way|गया|गई|पहुँच|पहुंच|घुस", re.I)
+
+
+def named_place(text):
+    """the drawn world a line NAMES (only when one of the place words really occurs - not the 'ghar' default)"""
+    t = (text or "").lower()
+    for loc_, words in PLACE_WORDS:
+        if any(w in t for w in words):
+            return place_of(text)
+    return None
+
+
+def split_by_place(story):
+    """(owner, 20 Dec 2026: "jokhoni golpe kono scene bola hochhe songe songe sei scene dekhate hobe") a scene whose
+    narration MOVES the people to another place ("they reached the ghat", "she went into the kitchen") is cut there:
+    from that line on the picture is the new place. -> a list of (original scene index, scene). STORY_SPLIT=0 = off."""
+    out = []
+    for si, sc in enumerate(story.get("scenes") or []):
+        lines = list(sc.get("lines") or [])
+        if os.environ.get("STORY_SPLIT", "1") == "0" or len(lines) < 4:
+            out.append((si, sc))
+            continue
+        cur = place_of(str(sc.get("place", "")))
+        start, pieces = 0, []
+        for k, ln in enumerate(lines):
+            if k < 1 or k - start < 2 or len(pieces) >= 3:
+                continue
+            txt = str(ln.get("text", "")) + " " + str(ln.get("en", ""))
+            if str(ln.get("speaker") or "").lower() not in ("", "narrator", "কথক", "storyteller", "none") and \
+                    not ln.get("narrator"):
+                continue
+            if not MOVE_RX.search(txt):
+                continue
+            new = named_place(txt)
+            if not new or new == cur or new in ("ride", "sky"):
+                continue
+            if len(lines) - k < 2:
+                break
+            pieces.append((start, k, cur))
+            start, cur = k, new
+        if not pieces:
+            out.append((si, story["scenes"][si]))
+            continue
+        pieces.append((start, len(lines), cur))
+        orig = story["scenes"][si]
+        for j, (a_, b_, loc_) in enumerate(pieces):
+            piece = dict(orig)
+            piece["lines"] = lines[a_:b_]
+            if j > 0:
+                piece["place"] = str(lines[a_].get("en") or lines[a_].get("text") or "")[:200]
+                piece["_split_from"] = si
+                piece["sounds"] = []                        # the scene's sounds stay with its first piece (line sfx travel)
+            out.append((si, piece))
+    return out
+
+
+def split_story(story, log=print):
+    """the story with its scenes cut where the narration moves the people to another place (split_by_place); the
+    production bible, the ghost reveals and the scene numbers follow. Called by both bots BEFORE the video parts are
+    made, so the sound, the pictures and the drawn places stay together, scene by scene."""
+    pairs = split_by_place(story)
+    if len(pairs) <= len(story.get("scenes") or []):
+        return story
+    new = dict(story)
+    new["scenes"] = [dict(sc, _pp_i=osi) for osi, sc in pairs]
+    first = {}
+    for ni, (osi, sc) in enumerate(pairs):
+        first.setdefault(osi, ni)
+    bib = story.get("_preprod") if isinstance(story.get("_preprod"), dict) else None
+    if bib and bib.get("scenes"):
+        nb = dict(bib)
+        nb["scenes"] = []
+        for ni, (osi, sc) in enumerate(pairs):
+            src = dict(bib["scenes"][osi]) if osi < len(bib["scenes"]) else {}
+            if "_split_from" in sc:                       # the new place the narration went to
+                w_ = place_of(str(sc.get("place", "")))
+                src.update({"world": w_, "room": room_kind(str(sc.get("place", ""))) if w_ == "ghar" else "",
+                            "exterior": "", "establish": False, "setpiece": "", "throne": False})
+            src["i"] = ni
+            nb["scenes"].append(src)
+        new["_preprod"] = nb
+    if isinstance(story.get("ghost_reveal"), dict):
+        new["ghost_reveal"] = {k: first.get(int(v) - 1, int(v) - 1) + 1 for k, v in story["ghost_reveal"].items()
+                               if str(v).lstrip("-").isdigit()}
+    try:
+        log(f"  the story's places: {len(story.get('scenes') or [])} scenes -> {len(new['scenes'])} "
+            f"(cut where the narration goes to another place)")
+    except Exception:
+        pass
+    return new
+
+
 def episode_from_story(story, max_scenes=None, max_lines=None, aspect="16:9", cast=None):
     ghosts_seen = set()
     # the bot's story says in which scene the LISTENERS first learn that a character is a ghost ("ghost_reveal":

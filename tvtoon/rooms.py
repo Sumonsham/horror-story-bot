@@ -111,14 +111,27 @@ class Room(GharRoom):
         fireplace, table, curtains, clock, portrait, cobwebs ... - and fillers so no stretch of wall is blank"""
         try:
             from tvtoon import roomprops as RP
-            if not RP.on() or self.kind in ("palki", "hold", "studio"):
-                return
-            holes = [self.win, self.door]
-            items, old, ab = RP.plan(self.things_text, self.kind, holes=holes,
-                                     seed=zlib.crc32(str(self.things_text).encode()) % 9973, throne=self.throne)
-            RP.draw(ctx, items, self.wall, holes=holes, old=old or self.old_era, abandoned=ab)
+            plan_ = self.prop_plan()
+            if plan_:
+                items, old, ab = plan_
+                RP.draw(ctx, items, self.wall, holes=[self.win, self.door], old=old or self.old_era, abandoned=ab)
         except Exception:
             pass
+
+    def prop_plan(self):
+        """(items, old, abandoned) - the scene's things and where they stand (the camera finds them by their x)"""
+        if getattr(self, "_prop_plan", None) is not None:
+            return self._prop_plan
+        self._prop_plan = ()
+        try:
+            from tvtoon import roomprops as RP
+            if RP.on() and self.kind not in ("palki", "hold", "studio"):
+                holes = [self.win, self.door]
+                self._prop_plan = RP.plan(self.things_text, self.kind, holes=holes,
+                                          seed=zlib.crc32(str(self.things_text).encode()) % 9973, throne=self.throne)
+        except Exception:
+            pass
+        return self._prop_plan
 
     def _static_room(self, name, ctx):
         if name != "room":
