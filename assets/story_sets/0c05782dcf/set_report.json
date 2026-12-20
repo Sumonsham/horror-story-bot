@@ -1,0 +1,21 @@
+{
+ "ok": true,
+ "sets": [],
+ "elements": {
+  "gemini": 0,
+  "procedural": 0
+ },
+ "dir": "/home/runner/work/horror-story-bot/horror-story-bot/assets/story_sets/0c05782dcf",
+ "vehicles": [],
+ "props": [
+  "hurricane lantern",
+  "wooden toy top (latim)",
+  "earthen double oven (unoon)",
+  "iron tongs (sarashi)",
+  "sal leaf food wrapper",
+  "tarnished brass identification tag",
+  "sacred printed shawl (namabali)",
+  "rice pot with clay cover (sora)"
+ ],
+ "reference": true
+}
