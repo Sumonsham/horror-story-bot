@@ -1,5 +1,5 @@
 {
- "day": "2026-12-20",
+ "day": "2026-12-21",
  "counts": {
   "2026-11-13": {
    "yt": 4,
@@ -152,6 +152,10 @@
   "2026-12-20": {
    "yt": 17,
    "fb": 13651
+  },
+  "2026-12-21": {
+   "yt": 18,
+   "fb": 13652
   }
  },
  "openings": {
@@ -164,7 +168,8 @@
    70.0,
    44.0,
    80.0,
-   52.9
+   52.9,
+   100.0
   ],
   "question": [
    50.0,
@@ -176,7 +181,8 @@
    25.0,
    51.4,
    100.0,
-   43.8
+   43.8,
+   106.2
   ]
  },
  "rules": {
@@ -184,47 +190,47 @@
  },
  "last_report": {
   "lines": [
-   "▶️ YouTube: 17 subscriber (+1 আজ, +3 এই সপ্তাহে)",
-   "📘 Facebook: 13651 follower (-5 আজ, -12 এই সপ্তাহে)",
-   "⏱️ ৩০ সেকেন্ড পরেও দেখছেন: প্রশ্ন 60% | জায়গা-সময় 55% | ভয়ের ঝলক 55%",
+   "▶️ YouTube: 18 subscriber (+1 আজ, +3 এই সপ্তাহে)",
+   "📘 Facebook: 13652 follower (+1 আজ, -9 এই সপ্তাহে)",
+   "⏱️ ৩০ সেকেন্ড পরেও দেখছেন: জায়গা-সময় 64% | ভয়ের ঝলক 60% | প্রশ্ন 60%",
    "📺 গড়ে ভিডিওর 5% দেখা হচ্ছে",
    "📉 বেশিরভাগ লোক চলে যান ভিডিওর ~3%-এ",
-   "🏆 সেরা: ভৈরব ঠাকুরের কেস #4: কালনার দেবোত্তর এস্টেট ও সেই (👁 48)"
+   "🏆 সেরা: নোনা বিয়ের লগ্ন 😱 (👁 252)"
   ],
   "did": [
-   "গল্পের শুরু বেশিরভাগ সময় 'প্রশ্ন' ধাঁচে হবে - এতে সবচেয়ে বেশি লোক থেকে যাচ্ছেন",
+   "গল্পের শুরু বেশিরভাগ সময় 'জায়গা-সময়' ধাঁচে হবে - এতে সবচেয়ে বেশি লোক থেকে যাচ্ছেন",
    "লোকে তাড়াতাড়ি চলে যাচ্ছেন - প্রথম ভয় এখন গল্পের আরও আগে আসবে, শুরুর বর্ণনা ছোট হবে"
   ],
   "todo": []
  },
  "doctor": {
-  "day": "2026-12-20",
+  "day": "2026-12-21",
   "rows": 20,
   "rules": [
-   "Cut down uploading frequency from twice a day to 3-4 well-produced stories per week.",
-   "Hook listeners within the first 5 seconds using a dramatic dialogue or climax scene instead of slow ambient sound.",
-   "Remove episode numbers (e.g., #1, #4) and generic series codes from titles to make each title stand out uniquely.",
-   "Keep story lengths within 15 to 20 minutes until average viewer retention percentage crosses 15%."
+   "Cut story length down to 12-18 minutes instead of 30-40 minutes until average retention exceeds 30%.",
+   "Hook listeners within the first 15 seconds using the climax soundbite or direct conflict before any intro or credits.",
+   "Keep titles under 60 characters with one clear emotional curiosity hook, removing repetitive tags like 'Horror Story' and serial numbers (#3, #4).",
+   "Limit uploads to 1 high-quality video per day at the 20:00 evening slot instead of splitting audience attention across 2 slots."
   ],
   "more": [
    "shohor",
+   "sotti",
    "classic"
   ],
   "fewer": [
-   "manosik",
-   "pahar",
    "karna",
-   "jayga"
+   "gram",
+   "hospital"
   ],
   "diagnosis_bn": [
-   "১৪ ডিসেম্বরের 'shohor' গল্পে সর্বোচ্চ ১২৭টি ইউটিউব ভিউ এসেছে, কিন্তু অন্য বেশিরভাগ গল্পের ভিউ মাত্র ০ থেকে ৫-এর মধ্যে।",
-   "দর্শকরা ভিডিওর শুরুতেই চলে যাচ্ছে; ১৫ ডিসেম্বরের 'karna' গল্পে গড় ওয়াচ টাইম ছিল মাত্র ৭ সেকেন্ড (০.৩%) এবং ১৪ ডিসেম্বরের 'shohor' গল্পে প্রথম ৩%-এই ড্রপ দেখা গেছে।",
-   "দিনে ২টি করে দীর্ঘ (২৮-৪০ মিনিট) ভিডিও দেওয়া সত্ত্বেও ইউটিউবে মোট সাবস্ক্রাইবার মাত্র ১৭, যা স্পষ্ট দেখায় অতিরিক্ত ভিডিও আপলোড কিন্তু মানসম্মত রিটেনশন না পাওয়া।",
-   "শিরোনামগুলোতে '#৩', '#৪', '#৭' ইত্যাদি ক্রমিক নম্বর এবং 'কুয়াসাপুর' শব্দটির বারবার ব্যবহার থাম্বনেল ও টাইটেলকে একই রকম বোরিং বানিয়ে দিচ্ছে।"
+   "অডিয়েন্স রিটেনশন অত্যন্ত কম; অধিকাংশ লং ভিডিওতে গড় ওয়াচ-টাইম মাত্র ৭ থেকে ৪৩ সেকেন্ড (yt_avg_pct ০.৩% থেকে ৫.৬%), যার ফলে প্রথম ১ মিনিটেই সিংহভাগ দর্শক ভিডিও ছেড়ে চলে যাচ্ছে।",
+   "ভিডিওর দৈর্ঘ্য ২০ থেকে ৪০ মিনিট হওয়া সত্ত্বেও শুরুতেই ধরে রাখার মতো হুক না থাকায় দর্শক টিকছে না (যেমন ৩০ মিনিটের ভিডিওতে yt_avg_s মাত্র ১৩ সেকেন্ড)।",
+   "'shohor' ('নিশ্বাস নেওয়া দেওয়াল...', ১২৭ ভিউ) এবং 'sotti' ('নোনা বিয়ের লগ্ন...', ৮৮ ভিউ) ছাড়া বাকি প্রায় সব ভিডিও শূন্য থেকে ৮ ভিউতে আটকে রয়েছে।",
+   "দিনে দুটি করে লং ভিডিও আপলোড করা হলেও রিটেনশন না থাকায় অ্যালগরিদম ভিডিও পুশ করছে না, ফলে ভিউ একদম বাড়ছে না।"
   ],
   "policy_bn": [
-   "দিনে একাধিক একই ধরনের ফরম্যাটের ভিডিও আপলোড করায় YouTube 'Repetitive / Inauthentic Content' ফ্ল্যাগ দিতে পারে।",
-   "একই স্থান ও টাইটেল প্যাটার্ন বারবার ব্যবহারে Facebook-এর 'Unoriginal / Low-effort Content' পলিসিতে পেজের রিচ কমে যাওয়ার ঝুঁকি রয়েছে।"
+   "প্রতিদিন দুটি করে দীর্ঘ অডিও ড্রামা পোস্ট করায় ইউটিউব এটিকে 'repetitive বা mass-produced content' হিসেবে ফ্ল্যাগ করতে পারে।",
+   "একই শিরোনাম ফরম্যাট এবং স্টক ভিজ্যুয়াল ব্যবহারের কারণে ফেসবুকে 'unoriginal / low-effort content' পেনাল্টির ঝুঁকি রয়েছে।"
   ],
   "data_enough": true
  }
