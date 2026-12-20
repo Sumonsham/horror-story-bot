@@ -6,6 +6,13 @@
    "bafe7b8edea07dba: sal leaf package"
   ]
  },
+ "pitch black darkness": {
+  "n": 2,
+  "examples": [
+   "d1d38a02f6dec601: pitch black darkness",
+   "481012dfa9872777: pitch black darkness"
+  ]
+ },
  "wooden spinning top with jute": {
   "n": 1,
   "examples": [
@@ -118,12 +125,6 @@
   "n": 1,
   "examples": [
    "d1d38a02f6dec601: white sacred cloth thrown on floor"
-  ]
- },
- "pitch black darkness": {
-  "n": 1,
-  "examples": [
-   "d1d38a02f6dec601: pitch black darkness"
   ]
  },
  "red glowing embers in clay": {
@@ -544,6 +545,414 @@
   "n": 1,
   "examples": [
    "bafe7b8edea07dba: brackish creek mud seeping inside"
+  ]
+ },
+ "dark stagnant canal edge": {
+  "n": 1,
+  "examples": [
+   "481012dfa9872777: dark stagnant canal edge"
+  ]
+ },
+ "heavy jute sack dragging on": {
+  "n": 1,
+  "examples": [
+   "481012dfa9872777: heavy jute sack dragging on mud"
+  ]
+ },
+ "red glowing earthen charcoal malsha": {
+  "n": 1,
+  "examples": [
+   "481012dfa9872777: red glowing earthen charcoal malsha"
+  ]
+ },
+ "iron chimney tongs": {
+  "n": 1,
+  "examples": [
+   "481012dfa9872777: iron chimney tongs"
+  ]
+ },
+ "earthen stove ashes": {
+  "n": 1,
+  "examples": [
+   "481012dfa9872777: earthen stove ashes"
+  ]
+ },
+ "flickering blue tinged flame": {
+  "n": 1,
+  "examples": [
+   "481012dfa9872777: flickering blue-tinged flame"
+  ]
+ },
+ "bamboo fence poles": {
+  "n": 1,
+  "examples": [
+   "481012dfa9872777: bamboo fence poles"
+  ]
+ },
+ "trembling hands": {
+  "n": 1,
+  "examples": [
+   "481012dfa9872777: trembling hands"
+  ]
+ },
+ "red gamcha wrapped around neck": {
+  "n": 1,
+  "examples": [
+   "481012dfa9872777: red gamcha wrapped around neck"
+  ]
+ },
+ "bamboo fence perimeter": {
+  "n": 1,
+  "examples": [
+   "481012dfa9872777: bamboo fence perimeter"
+  ]
+ },
+ "dark mustard crop boundary": {
+  "n": 1,
+  "examples": [
+   "481012dfa9872777: dark mustard crop boundary"
+  ]
+ },
+ "extinguished charcoal embers": {
+  "n": 1,
+  "examples": [
+   "481012dfa9872777: extinguished charcoal embers"
+  ]
+ },
+ "frozen mist particles": {
+  "n": 1,
+  "examples": [
+   "481012dfa9872777: frozen mist particles"
+  ]
+ },
+ "wicker gate latch": {
+  "n": 1,
+  "examples": [
+   "481012dfa9872777: wicker gate latch"
+  ]
+ },
+ "chest high dew soaked mustard": {
+  "n": 1,
+  "examples": [
+   "481012dfa9872777: chest-high dew-soaked mustard plants"
+  ]
+ },
+ "muddy footprint trench": {
+  "n": 1,
+  "examples": [
+   "481012dfa9872777: muddy footprint trench"
+  ]
+ },
+ "heavy jute sack trail": {
+  "n": 1,
+  "examples": [
+   "481012dfa9872777: heavy jute sack trail"
+  ]
+ },
+ "drought relief register paper": {
+  "n": 1,
+  "examples": [
+   "481012dfa9872777: drought relief register paper"
+  ]
+ },
+ "thumbprint in red ink": {
+  "n": 1,
+  "examples": [
+   "481012dfa9872777: thumbprint in red ink"
+  ]
+ },
+ "sparking overhead electric wire": {
+  "n": 1,
+  "examples": [
+   "481012dfa9872777: sparking overhead electric wire"
+  ]
+ },
+ "blackout darkness": {
+  "n": 1,
+  "examples": [
+   "481012dfa9872777: blackout darkness"
+  ]
+ },
+ "matchstick flame": {
+  "n": 1,
+  "examples": [
+   "481012dfa9872777: matchstick flame"
+  ]
+ },
+ "swelling jute sack body": {
+  "n": 1,
+  "examples": [
+   "481012dfa9872777: swelling jute sack body"
+  ]
+ },
+ "rotten canal sludge dripping from": {
+  "n": 1,
+  "examples": [
+   "481012dfa9872777: rotten canal sludge dripping from tin roof"
+  ]
+ },
+ "hissing charcoal embers": {
+  "n": 1,
+  "examples": [
+   "481012dfa9872777: hissing charcoal embers"
+  ]
+ },
+ "foul smelling black water droplets": {
+  "n": 1,
+  "examples": [
+   "481012dfa9872777: foul smelling black water droplets"
+  ]
+ },
+ "thick toxic jute vapor": {
+  "n": 1,
+  "examples": [
+   "481012dfa9872777: thick toxic jute vapor"
+  ]
+ },
+ "triple tied rope knot at": {
+  "n": 1,
+  "examples": [
+   "481012dfa9872777: triple-tied rope knot at waist"
+  ]
+ },
+ "dripping black canal water": {
+  "n": 1,
+  "examples": [
+   "481012dfa9872777: dripping black canal water"
+  ]
+ },
+ "unwrapped rotten swollen face of": {
+  "n": 1,
+  "examples": [
+   "481012dfa9872777: unwrapped rotten swollen face of Moyna"
+  ]
+ },
+ "mud and algae choked throat": {
+  "n": 1,
+  "examples": [
+   "481012dfa9872777: mud and algae choked throat"
+  ]
+ },
+ "ice cold skeletal hands choking": {
+  "n": 1,
+  "examples": [
+   "481012dfa9872777: ice-cold skeletal hands choking Bhavesh"
+  ]
+ },
+ "bloody red horizon dawn": {
+  "n": 1,
+  "examples": [
+   "481012dfa9872777: bloody red horizon dawn"
+  ]
+ },
+ "dissolving mist apparition": {
+  "n": 1,
+  "examples": [
+   "481012dfa9872777: dissolving mist apparition"
+  ]
+ },
+ "police crowd gathered at canal": {
+  "n": 1,
+  "examples": [
+   "481012dfa9872777: police crowd gathered at canal bank"
+  ]
+ },
+ "damp dark sub jail lockup": {
+  "n": 1,
+  "examples": [
+   "481012dfa9872777: damp dark sub-jail lockup cell bars"
+  ]
+ },
+ "morning sunlight on muddy water": {
+  "n": 1,
+  "examples": [
+   "481012dfa9872777: morning sunlight on muddy water"
+  ]
+ },
+ "pitch black room interior": {
+  "n": 1,
+  "examples": [
+   "b99377acba6c8660: pitch black room interior"
+  ]
+ },
+ "audio speaker on old floor": {
+  "n": 1,
+  "examples": [
+   "b99377acba6c8660: audio speaker on old floor"
+  ]
+ },
+ "creepy digital sound waves": {
+  "n": 1,
+  "examples": [
+   "b99377acba6c8660: creepy digital sound waves"
+  ]
+ },
+ "subhasis and ronit sitting inside": {
+  "n": 1,
+  "examples": [
+   "b99377acba6c8660: Subhasis and Ronit sitting inside"
+  ]
+ },
+ "audio equipment and microphone setup": {
+  "n": 1,
+  "examples": [
+   "b99377acba6c8660: audio equipment and microphone setup"
+  ]
+ },
+ "old framed oil portrait on": {
+  "n": 1,
+  "examples": [
+   "b99377acba6c8660: old framed oil portrait on decaying wall"
+  ]
+ },
+ "dim ambient lighting": {
+  "n": 1,
+  "examples": [
+   "b99377acba6c8660: dim ambient lighting"
+  ]
+ },
+ "old night watchman dinabandhu kanjilal": {
+  "n": 1,
+  "examples": [
+   "b99377acba6c8660: old night watchman Dinabandhu Kanjilal"
+  ]
+ },
+ "glowing red audio gain meter": {
+  "n": 1,
+  "examples": [
+   "b99377acba6c8660: glowing red audio gain meter"
+  ]
+ },
+ "tangled microphone cables": {
+  "n": 1,
+  "examples": [
+   "b99377acba6c8660: tangled microphone cables"
+  ]
+ },
+ "faint led flashlight beam in": {
+  "n": 1,
+  "examples": [
+   "b99377acba6c8660: faint LED flashlight beam in dark room"
+  ]
+ },
+ "headphones connected to audio recorder": {
+  "n": 1,
+  "examples": [
+   "b99377acba6c8660: headphones connected to audio recorder"
+  ]
+ },
+ "subhasis kneeling on dusty floor": {
+  "n": 1,
+  "examples": [
+   "b99377acba6c8660: Subhasis kneeling on dusty floor in pain"
+  ]
+ },
+ "empty plastic travel water bottles": {
+  "n": 1,
+  "examples": [
+   "b99377acba6c8660: empty plastic travel water bottles"
+  ]
+ },
+ "cracked lips and bluish tint": {
+  "n": 1,
+  "examples": [
+   "b99377acba6c8660: cracked lips and bluish tint on face"
+  ]
+ },
+ "damp walls oozing thick muddy": {
+  "n": 1,
+  "examples": [
+   "b99377acba6c8660: damp walls oozing thick muddy water"
+  ]
+ },
+ "red glowing digital audio recorder": {
+  "n": 1,
+  "examples": [
+   "b99377acba6c8660: red glowing digital audio recorder screen"
+  ]
+ },
+ "veranda floor with wet muddy": {
+  "n": 1,
+  "examples": [
+   "b99377acba6c8660: veranda floor with wet muddy footprints in circles"
+  ]
+ },
+ "ronit sitting stiff and paralyzed": {
+  "n": 1,
+  "examples": [
+   "b99377acba6c8660: Ronit sitting stiff and paralyzed on floor"
+  ]
+ },
+ "red glowing screen of audio": {
+  "n": 1,
+  "examples": [
+   "b99377acba6c8660: red glowing screen of audio recorder"
+  ]
+ },
+ "dark shadowy figure looming over": {
+  "n": 1,
+  "examples": [
+   "b99377acba6c8660: dark shadowy figure looming over Ronit"
+  ]
+ },
+ "decaying female spirit with pale": {
+  "n": 1,
+  "examples": [
+   "b99377acba6c8660: decaying female spirit with pale blue skin"
+  ]
+ },
+ "socketless white eyes in dark": {
+  "n": 1,
+  "examples": [
+   "b99377acba6c8660: socketless white eyes in dark corner"
+  ]
+ },
+ "wisps of pale blue mist": {
+  "n": 1,
+  "examples": [
+   "b99377acba6c8660: wisps of pale-blue mist around the entity"
+  ]
+ },
+ "heavy iron crowbar in subhasis": {
+  "n": 1,
+  "examples": [
+   "b99377acba6c8660: heavy iron crowbar in Subhasis's hand"
+  ]
+ },
+ "invisible supernatural force lifting dinabandhu": {
+  "n": 1,
+  "examples": [
+   "b99377acba6c8660: invisible supernatural force lifting Dinabandhu"
+  ]
+ },
+ "dinabandhu screaming in terror": {
+  "n": 1,
+  "examples": [
+   "b99377acba6c8660: Dinabandhu screaming in terror"
+  ]
+ },
+ "subhasis driving desperately": {
+  "n": 1,
+  "examples": [
+   "b99377acba6c8660: Subhasis driving desperately"
+  ]
+ },
+ "ronit sitting silently staring blankly": {
+  "n": 1,
+  "examples": [
+   "b99377acba6c8660: Ronit sitting silently staring blankly ahead"
+  ]
+ },
+ "laptop and editing monitors on": {
+  "n": 1,
+  "examples": [
+   "b99377acba6c8660: laptop and editing monitors on desk"
+  ]
+ },
+ "headphones resting near audio timeline": {
+  "n": 1,
+  "examples": [
+   "b99377acba6c8660: headphones resting near audio timeline"
   ]
  }
 }

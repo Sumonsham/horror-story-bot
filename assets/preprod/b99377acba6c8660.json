@@ -1,0 +1,609 @@
+{
+ "era": "modern",
+ "modern": true,
+ "scenes": [
+  {
+   "i": 0,
+   "world": "ghar",
+   "room": "hall",
+   "exterior": "zamindar_bari",
+   "establish": true,
+   "throne": false,
+   "hour": 0.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "close-up of the dark room interior with eerie sound wave visuals",
+   "staging": {
+    "people": {},
+    "light": "none",
+    "shelter": true
+   },
+   "show": [
+    "pitch black room interior",
+    "audio speaker on old floor",
+    "creepy digital sound waves"
+   ],
+   "variant": 82,
+   "angle": 0
+  },
+  {
+   "i": 1,
+   "world": "car_inside",
+   "room": "",
+   "exterior": "bansh_bon",
+   "establish": true,
+   "throne": false,
+   "hour": 21.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium shot inside the car looking out at the foggy forest road",
+   "staging": {
+    "people": {
+     "শুভাশিস": {
+      "where": "on_vehicle",
+      "posture": "sit",
+      "holds": "phone"
+     },
+     "রণিত": {
+      "where": "on_vehicle",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "none",
+    "shelter": true
+   },
+   "show": [
+    "car dashboard lights glowing",
+    "dense fog outside windshield",
+    "Subhasis and Ronit sitting inside"
+   ],
+   "variant": 89,
+   "angle": 0
+  },
+  {
+   "i": 2,
+   "world": "ghar",
+   "room": "hall",
+   "exterior": "zamindar_bari",
+   "establish": false,
+   "throne": false,
+   "hour": 21.8,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "wide shot of the decaying bungalow living room",
+   "staging": {
+    "people": {
+     "শুভাশিস": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "bag"
+     },
+     "রণিত": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "old wooden door with rusted latch",
+    "dim brass lantern on wooden table",
+    "audio equipment and microphone setup"
+   ],
+   "variant": 82,
+   "angle": 0
+  },
+  {
+   "i": 3,
+   "world": "ghar",
+   "room": "corridor",
+   "exterior": "zamindar_bari",
+   "establish": false,
+   "throne": false,
+   "hour": 22.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium shot panning from the foggy veranda to the old painting",
+   "staging": {
+    "people": {
+     "শুভাশিস": {
+      "where": "veranda",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "রণিত": {
+      "where": "veranda",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "wooden veranda railing in fog",
+    "old framed oil portrait on decaying wall",
+    "dim ambient lighting"
+   ],
+   "variant": 57,
+   "angle": 0
+  },
+  {
+   "i": 4,
+   "world": "ghar",
+   "room": "hall",
+   "exterior": "zamindar_bari",
+   "establish": false,
+   "throne": false,
+   "hour": 22.2,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium two-shot of Subhasis and Dinabandhu talking in the dim room",
+   "staging": {
+    "people": {
+     "শুভাশিস": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "রণিত": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "দীনবন্ধু": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "stick"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "old night watchman Dinabandhu Kanjilal",
+    "sealed glass water bottle",
+    "wooden box with sacred water bottles"
+   ],
+   "variant": 82,
+   "angle": 0
+  },
+  {
+   "i": 5,
+   "world": "ghar",
+   "room": "hall",
+   "exterior": "zamindar_bari",
+   "establish": false,
+   "throne": false,
+   "hour": 23.5,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "close-up of the red audio meter glowing in absolute darkness",
+   "staging": {
+    "people": {
+     "শুভাশিস": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "torch"
+     },
+     "রণিত": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "bag"
+     }
+    },
+    "light": "none",
+    "shelter": true
+   },
+   "show": [
+    "pitch black room with extinguished lantern",
+    "glowing red audio gain meter",
+    "tangled microphone cables"
+   ],
+   "variant": 75,
+   "angle": 1
+  },
+  {
+   "i": 6,
+   "world": "ghar",
+   "room": "hall",
+   "exterior": "zamindar_bari",
+   "establish": false,
+   "throne": false,
+   "hour": 23.8,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium shot of Subhasis holding headphones with terrified expression",
+   "staging": {
+    "people": {
+     "শুভাশিস": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "torch"
+     },
+     "রণিত": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "",
+    "shelter": true
+   },
+   "show": [
+    "faint LED flashlight beam in dark room",
+    "headphones connected to audio recorder",
+    "blue-tinted pale fog creeping inside"
+   ],
+   "variant": 17,
+   "angle": 2
+  },
+  {
+   "i": 7,
+   "world": "ghar",
+   "room": "hall",
+   "exterior": "zamindar_bari",
+   "establish": false,
+   "throne": false,
+   "hour": 23.9,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "low angle medium shot of Subhasis gasping for breath on the floor",
+   "staging": {
+    "people": {
+     "শুভাশিস": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "রণিত": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "bag"
+     }
+    },
+    "light": "",
+    "shelter": true
+   },
+   "show": [
+    "Subhasis kneeling on dusty floor in pain",
+    "empty plastic travel water bottles",
+    "cracked lips and bluish tint on face"
+   ],
+   "variant": 7,
+   "angle": 3
+  },
+  {
+   "i": 8,
+   "world": "ghar",
+   "room": "hall",
+   "exterior": "zamindar_bari",
+   "establish": false,
+   "throne": false,
+   "hour": 24.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "close-up of hands opening the glass bottle tied with red thread",
+   "staging": {
+    "people": {
+     "রণিত": {
+      "where": "on_floor",
+      "posture": "squat",
+      "holds": "none"
+     }
+    },
+    "light": "lamp_post",
+    "shelter": true
+   },
+   "show": [
+    "old wooden box with red thread tied bottles",
+    "flickering candle light casting shadows",
+    "frozen vapor smoke rising from opened bottle"
+   ],
+   "variant": 38,
+   "angle": 4
+  },
+  {
+   "i": 9,
+   "world": "ghar",
+   "room": "hall",
+   "exterior": "zamindar_bari",
+   "establish": false,
+   "throne": false,
+   "hour": 0.05,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium shot looking towards the misty window from inside the room",
+   "staging": {
+    "people": {
+     "শুভাশিস": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "none",
+    "shelter": true
+   },
+   "show": [
+    "damp walls oozing thick muddy water",
+    "window showing shadowy silhouette outside",
+    "red glowing digital audio recorder screen"
+   ],
+   "variant": 84,
+   "angle": 5
+  },
+  {
+   "i": 10,
+   "world": "ghar",
+   "room": "corridor",
+   "exterior": "zamindar_bari",
+   "establish": false,
+   "throne": false,
+   "hour": 0.1,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "high angle shot pointing at the wet circular footprints on the veranda floor",
+   "staging": {
+    "people": {
+     "শুভাশিস": {
+      "where": "veranda",
+      "posture": "stand",
+      "holds": "torch"
+     }
+    },
+    "light": "",
+    "shelter": true
+   },
+   "show": [
+    "veranda floor with wet muddy footprints in circles",
+    "heavy blinding white fog outside",
+    "erased line of ash on door threshold"
+   ],
+   "variant": 57,
+   "angle": 0
+  },
+  {
+   "i": 11,
+   "world": "ghar",
+   "room": "corridor",
+   "exterior": "zamindar_bari",
+   "establish": false,
+   "throne": false,
+   "hour": 0.2,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium shot of Subhasis banging frantically on the locked wooden door",
+   "staging": {
+    "people": {
+     "শুভাশিস": {
+      "where": "veranda",
+      "posture": "stand",
+      "holds": "torch"
+     }
+    },
+    "light": "",
+    "shelter": true
+   },
+   "show": [
+    "locked teak wood bungalow door",
+    "icy frost covered glass windowpane",
+    "blinding fog swirling on veranda"
+   ],
+   "variant": 92,
+   "angle": 1
+  },
+  {
+   "i": 12,
+   "world": "ghar",
+   "room": "hall",
+   "exterior": "zamindar_bari",
+   "establish": false,
+   "throne": false,
+   "hour": 0.3,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "close-up of Ronit's paralyzed face illuminated by the red recorder light",
+   "staging": {
+    "people": {
+     "রণিত": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "none",
+    "shelter": true
+   },
+   "show": [
+    "Ronit sitting stiff and paralyzed on floor",
+    "red glowing screen of audio recorder",
+    "dark shadowy figure looming over Ronit"
+   ],
+   "variant": 82,
+   "angle": 0
+  },
+  {
+   "i": 13,
+   "world": "ghar",
+   "room": "hall",
+   "exterior": "zamindar_bari",
+   "establish": false,
+   "throne": false,
+   "hour": 0.4,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "wide shot revealing the horrifying female spirit in the dark room corner",
+   "staging": {
+    "people": {},
+    "light": "none",
+    "shelter": true
+   },
+   "show": [
+    "decaying female spirit with pale blue skin",
+    "socketless white eyes in dark corner",
+    "wisps of pale-blue mist around the entity"
+   ],
+   "variant": 75,
+   "angle": 1
+  },
+  {
+   "i": 14,
+   "world": "ghar",
+   "room": "hall",
+   "exterior": "zamindar_bari",
+   "establish": false,
+   "throne": false,
+   "hour": 0.5,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium shot of Subhasis staring in shock at Dinabandhu inside the room",
+   "staging": {
+    "people": {
+     "শুভাশিস": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "stick"
+     },
+     "দীনবন্ধু": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": ""
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "shattered glass pieces scattered on wooden floor",
+    "heavy iron crowbar in Subhasis's hand",
+    "Dinabandhu holding wooden lamp and smiling sinisterly"
+   ],
+   "variant": 17,
+   "angle": 2
+  },
+  {
+   "i": 15,
+   "world": "ghar",
+   "room": "hall",
+   "exterior": "zamindar_bari",
+   "establish": false,
+   "throne": false,
+   "hour": 0.58,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "dynamic wide shot of Dinabandhu being hurled into the foggy window",
+   "staging": {
+    "people": {
+     "শুভাশিস": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "stick"
+     },
+     "দীনবন্ধু": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "invisible supernatural force lifting Dinabandhu",
+    "shattered window leading to dense fog outside",
+    "Dinabandhu screaming in terror"
+   ],
+   "variant": 7,
+   "angle": 3
+  },
+  {
+   "i": 16,
+   "world": "car_inside",
+   "room": "",
+   "exterior": "city_street",
+   "establish": true,
+   "throne": false,
+   "hour": 6.5,
+   "weather": "clear",
+   "setpiece": "",
+   "shot_style": "calm",
+   "camera": "medium shot inside the moving car under morning sunlight",
+   "staging": {
+    "people": {
+     "শুভাশিস": {
+      "where": "on_vehicle",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "রণিত": {
+      "where": "on_vehicle",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "daylight",
+    "shelter": true
+   },
+   "show": [
+    "golden early morning sunbeams through faint fog",
+    "Subhasis driving desperately",
+    "Ronit sitting silently staring blankly ahead"
+   ],
+   "variant": 89,
+   "angle": 0
+  },
+  {
+   "i": 17,
+   "world": "ghar",
+   "room": "flat",
+   "exterior": "city_street",
+   "establish": false,
+   "throne": false,
+   "hour": 15.0,
+   "weather": "clear",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "close-up of the computer screen and headphones on the editing desk",
+   "staging": {
+    "people": {
+     "শুভাশিস": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "window",
+    "shelter": true
+   },
+   "show": [
+    "laptop and editing monitors on desk",
+    "afternoon sunlight filtering through window blinds",
+    "headphones resting near audio timeline"
+   ],
+   "variant": 75,
+   "angle": 0
+  }
+ ],
+ "by": "gemini",
+ "key": "b99377acba6c8660"
+}

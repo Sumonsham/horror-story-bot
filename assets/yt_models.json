@@ -1304,14 +1304,531 @@
     "plot_two_lines": "a group of ghost caretakers try to feed their demon master with children, but monkey heroes defeat them and save the village kids.",
     "not_our_kind": false
    }
+  },
+  "2026-12-21@14": {
+   "id": "vkVeAtZUwoI",
+   "title": "হিম ভূত | Him  Vut । bangla new funny video | ab bangla tv",
+   "views": 953003,
+   "day": "2026-12-21",
+   "blueprint": {
+    "premise_kind": "a villager claims he roams at night with a female ghost, but the truth is revealed when villagers investigate",
+    "structure": [
+     "villagers mock a man who brags about roaming with a ghost",
+     "flashback to daytime farm work where men discuss ghosts",
+     "flashback to night when the braggart talks to his wife about his late-night habits",
+     "flashback to night on the road where another villager meets a ghost",
+     "present day: women discuss ghost sightings at the water tank",
+     "village meeting called by the leader",
+     "night raid on the banyan tree where the ghost is tied",
+     "unmasking the ghost and the braggart",
+     "twist reveal that the ghost was just a woman and the braggart was lying",
+     "comic resolution and dance celebration"
+    ],
+    "hook": "A dramatic opening confrontation in the dark village street sets up the ghost mystery immediately.",
+    "setting": "rural Bengali village, day and night",
+    "era": "modern rural",
+    "mood": "comedic horror",
+    "pacing": "fast comedic cuts",
+    "characters": [
+     {
+      "role": "village leader (moral)",
+      "gender": "male",
+      "age": 42,
+      "build": "stout",
+      "height": "average",
+      "skin": "wheatish",
+      "hair": "short curly black",
+      "face": "fake moustache, round glasses",
+      "clothes": "red kurta, white uttariya",
+      "colours": [
+       "#b22222",
+       "#ffffff"
+      ],
+      "accessories": "glasses",
+      "manner": "authoritative and dramatic"
+     },
+     {
+      "role": "braggart man (salim)",
+      "gender": "male",
+      "age": 20,
+      "build": "thin",
+      "height": "short",
+      "skin": "brown",
+      "hair": "short messy black",
+      "face": "young face",
+      "clothes": "purple t-shirt, check lungi, pink gamchha",
+      "colours": [
+       "#800080",
+       "#ffc0cb"
+      ],
+      "accessories": "gamchha",
+      "manner": "cocky and scared"
+     },
+     {
+      "role": "salim's wife (suraiya)",
+      "gender": "female",
+      "age": 18,
+      "build": "average",
+      "height": "short",
+      "skin": "wheatish",
+      "hair": "long black braid",
+      "face": "round face",
+      "clothes": "red-brown patterned saree",
+      "colours": [
+       "#a52a2a",
+       "#ffd700"
+      ],
+      "accessories": "gold earrings, bangles",
+      "manner": "scolding and curious"
+     },
+     {
+      "role": "female ghost",
+      "gender": "female",
+      "age": 20,
+      "build": "thin",
+      "height": "tall",
+      "skin": "fair",
+      "hair": "long loose black hair",
+      "face": "pale ghost makeup",
+      "clothes": "white saree",
+      "colours": [
+       "#ffffff",
+       "#f0f8ff"
+      ],
+      "accessories": "none",
+      "manner": "silent and eerie",
+      "ghost_form": "pale skin, white saree, long hair, tied to a banyan tree with jute sacks over head"
+     }
+    ],
+    "places": [
+     {
+      "name": "village banyan tree spot",
+      "look": "huge banyan tree with aerial roots, dark muddy ground, ropes tied around trunk, night lighting"
+     },
+     {
+      "name": "village house courtyard",
+      "look": "mud walls, thatched roof, cloth line with clothes, clay floor, hurricane lamp"
+     },
+     {
+      "name": "mustard field",
+      "look": "bright yellow mustard flowers, green crops, clear blue sky, distant trees"
+     }
+    ],
+    "vehicles": [],
+    "props": [
+     {
+      "name": "jute sack",
+      "look": "brown burlap grain sack used to cover the ghost's head"
+     },
+     {
+      "name": "hurricane lantern",
+      "look": "glass chimney with metal frame and handle"
+     }
+    ],
+    "look": "vibrant saturated colours, sharp digital video look, standard cartoon YouTube editing style",
+    "backgrounds": [
+     {
+      "place": "banyan tree at night",
+      "layers": "dark sky / massive tree branches / ground crowd",
+      "colours": [
+       "#000000",
+       "#006400",
+       "#191970"
+      ],
+      "light": "spotlight from below, moonlight",
+      "moving": "crowd shifting, wind in tree leaves"
+     }
+    ],
+    "board": [
+     {
+      "t": "0:00",
+      "shot": "medium",
+      "place": "village street at night",
+      "who": "village leader and crowd",
+      "action": "leader pointing and shouting at salim",
+      "camera": "still"
+     },
+     {
+      "t": "0:04",
+      "shot": "wide",
+      "place": "banyan tree",
+      "who": "salim and ghost",
+      "action": "ghost dancing under the tree while salim watches",
+      "camera": "pan"
+     },
+     {
+      "t": "0:09",
+      "shot": "medium",
+      "place": "village path",
+      "who": "villager boy and girl in red shawl",
+      "action": "boy pointing at ghost in fear",
+      "camera": "still"
+     },
+     {
+      "t": "0:15",
+      "shot": "wide",
+      "place": "banyan tree",
+      "who": "boy and ghost",
+      "action": "ghost standing silently by the tree",
+      "camera": "still"
+     },
+     {
+      "t": "0:20",
+      "shot": "medium",
+      "place": "village courtyard",
+      "who": "villagers capturing ghost",
+      "action": "villagers throwing a blanket over the ghost",
+      "camera": "shake"
+     },
+     {
+      "t": "0:28",
+      "shot": "wide",
+      "place": "mustard field",
+      "who": "three farmers",
+      "action": "farmers hoeing the field in daylight",
+      "camera": "drone"
+     }
+    ],
+    "why_watched": "combines village ghost lore with comical local humor and a twist reveal.",
+    "plot_two_lines": "A villager boasts about roaming with a female ghost at night, leading the village to investigate and tie the ghost to a tree. The grand unmasking reveals the ghost is just a human and the braggart was making it all up.",
+    "not_our_kind": false
+   }
+  },
+  "2026-12-21@20": {
+   "id": "b7i6RMiP6Qc",
+   "title": "লুল্লুর অভয়ারণ্য | Lullur Abhayaranya | Lullu Bhuter Mojar Golpo | Ssoftoons New Video",
+   "views": 281975,
+   "day": "2026-12-21",
+   "blueprint": {
+    "premise_kind": "ghosts run a haunted tour business in the woods for humans, charging for spooky thrills",
+    "structure": [
+     "ghosts complain about how urbanization has ruined their old haunt sites",
+     "the main ghost pitches a business idea: monetize their spookiness by charging humans",
+     "they set up a haunted forest park and lure visitors",
+     "visitors pay to see ghosts and take photos",
+     "business booms, ghosts make money and buy luxuries",
+     "other foreign ghosts arrive asking for shelter",
+     "the main ghost opens a franchise of bottled foreign ghosts",
+     "success peaks until humans stop getting scared",
+     "all ghosts are sent back home empty-handed"
+    ],
+    "hook": "ghosts casually reviewing a map of their demolished ancient haunts like corporate office workers",
+    "setting": "deep haunted forest and ancient ruins at night and day",
+    "era": "modern",
+    "mood": "satirical, comic horror",
+    "pacing": "fast, gag-driven",
+    "characters": [
+     {
+      "role": "main ghost entrepreneur",
+      "gender": "male",
+      "age": 300,
+      "build": "thin",
+      "height": "average",
+      "skin": "light blue",
+      "hair": "antenna on head",
+      "face": "long thin moustache, fangs",
+      "clothes": "bare torso, skull necklace, red loincloth",
+      "colours": [
+       "#7ec8e3",
+       "#ff0000"
+      ],
+      "accessories": "skull necklace, red light antenna",
+      "manner": "boastful, entrepreneurial, fast-talking",
+      "ghost_form": "light blue goblin with antenna and fangs"
+     },
+     {
+      "role": "fat ghost companion",
+      "gender": "male",
+      "age": 300,
+      "build": "stout",
+      "height": "short",
+      "skin": "purple",
+      "hair": "sparse tuft",
+      "face": "wide eyes, big fangs",
+      "clothes": "bare torso, skull belt",
+      "colours": [
+       "#8a2be2",
+       "#ffffff"
+      ],
+      "accessories": "skull belt",
+      "manner": "lazy, complaining",
+      "ghost_form": "purple fat goblin with fangs"
+     },
+     {
+      "role": "long-haired female ghost",
+      "gender": "female",
+      "age": 250,
+      "build": "thin",
+      "height": "tall",
+      "skin": "greyish blue",
+      "hair": "long black hair",
+      "face": "big round eyes",
+      "clothes": "purple gown",
+      "colours": [
+       "#4682b4",
+       "#800080"
+      ],
+      "accessories": "long hair",
+      "manner": "vain, obsessed with selfies",
+      "ghost_form": "long-haired female water ghost"
+     }
+    ],
+    "places": [
+     {
+      "name": "underground ghost den",
+      "look": "brick arched ceiling, cobwebs, iron bed with skulls, old television, notice board with sticky notes, green floor mat with map"
+     },
+     {
+      "name": "haunted forest",
+      "look": "dense green trees, dark shadows, winding dirt path, bamboo thickets, a pond with dark blue water"
+     }
+    ],
+    "vehicles": [
+     {
+      "name": "cars",
+      "look": "black and red modern sedans parked near the forest edge"
+     }
+    ],
+    "props": [
+     {
+      "name": "collection box",
+      "look": "dark wooden box with a slot on top"
+     },
+     {
+      "name": "glass bottles",
+      "look": "transparent glass bottles with cork stoppers containing tiny ghosts"
+     }
+    ],
+    "look": "bright 2D vector animation, clean black outlines, flat shading with simple gradient highlights, moderately filled backgrounds",
+    "backgrounds": [
+     {
+      "place": "haunted forest path",
+      "layers": "dark blue sky, tall tree silhouettes, dense green bushes, dirt pathway",
+      "colours": [
+       "#1a3a4b",
+       "#2e8b57",
+       "#006400"
+      ],
+      "light": "moonlight filtering through canopy",
+      "moving": "swaying branches and fireflies"
+     }
+    ],
+    "board": [
+     {
+      "t": "0:04",
+      "shot": "wide",
+      "place": "underground ghost den",
+      "who": "main ghost, fat ghost, female ghost",
+      "action": "main ghost points at a map on the floor complaining about lost haunts",
+      "camera": "still"
+     },
+     {
+      "t": "0:10",
+      "shot": "close-up",
+      "place": "underground ghost den",
+      "who": "main ghost",
+      "action": "main ghost talks about old banyan tree turned into shopping mall",
+      "camera": "push-in"
+     },
+     {
+      "t": "0:12",
+      "shot": "medium",
+      "place": "underground ghost den",
+      "who": "main ghost's hand",
+      "action": "pointing at map locations",
+      "camera": "still"
+     },
+     {
+      "t": "0:14",
+      "shot": "close-up",
+      "place": "underground ghost den",
+      "who": "main ghost",
+      "action": "complaining about pond turned into parking lot",
+      "camera": "still"
+     },
+     {
+      "t": "0:18",
+      "shot": "medium",
+      "place": "underground ghost den",
+      "who": "main ghost's hand",
+      "action": "pointing at broken temple",
+      "camera": "still"
+     },
+     {
+      "t": "0:21",
+      "shot": "close-up",
+      "place": "underground ghost den",
+      "who": "main ghost",
+      "action": "complaining about temple turned into flat",
+      "camera": "still"
+     },
+     {
+      "t": "0:22",
+      "shot": "close-up",
+      "place": "underground ghost den",
+      "who": "fat ghost",
+      "action": "fat ghost laments losing his temple for 300 years",
+      "camera": "still"
+     },
+     {
+      "t": "0:27",
+      "shot": "close-up",
+      "place": "underground ghost den",
+      "who": "female ghost",
+      "action": "female ghost complains cars park in her pond",
+      "camera": "still"
+     },
+     {
+      "t": "0:37",
+      "shot": "wide",
+      "place": "underground ghost den",
+      "who": "all ghosts",
+      "action": "new ghosts enter the room",
+      "camera": "still"
+     },
+     {
+      "t": "0:39",
+      "shot": "medium",
+      "place": "underground ghost den",
+      "who": "grey ghost",
+      "action": "grey ghost speaks about making money from humans",
+      "camera": "still"
+     },
+     {
+      "t": "0:55",
+      "shot": "wide",
+      "place": "underground ghost den",
+      "who": "all ghosts",
+      "action": "group discussion about space and food problems",
+      "camera": "still"
+     },
+     {
+      "t": "0:57",
+      "shot": "close-up",
+      "place": "underground ghost den",
+      "who": "blue ghost",
+      "action": "blue ghost rejects idea, citing lack of living space",
+      "camera": "still"
+     },
+     {
+      "t": "1:09",
+      "shot": "medium",
+      "place": "underground ghost den",
+      "who": "main ghost",
+      "action": "main ghost expresses utter despair",
+      "camera": "still"
+     },
+     {
+      "t": "1:17",
+      "shot": "medium",
+      "place": "underground ghost den",
+      "who": "grey ghost",
+      "action": "grey ghost pitches business plan to monetize ghost sightings",
+      "camera": "still"
+     },
+     {
+      "t": "1:29",
+      "shot": "wide",
+      "place": "underground ghost den",
+      "who": "all ghosts",
+      "action": "ghosts react with excitement and laughter",
+      "camera": "still"
+     },
+     {
+      "t": "1:36",
+      "shot": "wide",
+      "place": "haunted forest",
+      "who": "grey ghost",
+      "action": "grey ghost stands alone in the forest planning",
+      "camera": "still"
+     },
+     {
+      "t": "1:41",
+      "shot": "close-up",
+      "place": "haunted forest",
+      "who": "grey ghost",
+      "action": "light bulb graphic appears above head with an idea",
+      "camera": "still"
+     },
+     {
+      "t": "1:46",
+      "shot": "medium",
+      "place": "haunted forest",
+      "who": "grey ghost",
+      "action": "magical portal opens up",
+      "camera": "still"
+     },
+     {
+      "t": "1:56",
+      "shot": "wide",
+      "place": "haunted forest",
+      "who": "all ghosts",
+      "action": "ghosts gather to hear the plan",
+      "camera": "still"
+     },
+     {
+      "t": "1:58",
+      "shot": "medium",
+      "place": "haunted forest",
+      "who": "grey ghost",
+      "action": "grey ghost explains the forest rules to everyone",
+      "camera": "still"
+     },
+     {
+      "t": "2:06",
+      "shot": "close-up",
+      "place": "haunted forest",
+      "who": "blue ghost",
+      "action": "blue ghost questions if forest is too spooky",
+      "camera": "still"
+     },
+     {
+      "t": "2:10",
+      "shot": "medium",
+      "place": "haunted forest",
+      "who": "grey ghost",
+      "action": "grey ghost explains the forest is already cleaned by public",
+      "camera": "still"
+     },
+     {
+      "t": "2:19",
+      "shot": "close-up",
+      "place": "haunted forest",
+      "who": "main ghost",
+      "action": "main ghost doubts the plan",
+      "camera": "still"
+     },
+     {
+      "t": "2:23",
+      "shot": "medium",
+      "place": "haunted forest",
+      "who": "fat ghost",
+      "action": "fat ghost tests tree climbing and falls",
+      "camera": "still"
+     },
+     {
+      "t": "2:30",
+      "shot": "medium",
+      "place": "haunted forest",
+      "who": "female ghost",
+      "action": "female ghost claims the pond",
+      "camera": "still"
+     }
+    ],
+    "why_watched": "humorous twist on traditional ghost tropes combined with sharp social satire on monetization",
+    "plot_two_lines": "Jobless ghosts set up a paid tourist attraction in a forest to scare humans and earn money. The business booms until the ghosts commercialize too much and lose their scary charm.",
+    "not_our_kind": false
+   }
   }
  },
  "used": [
   "-_NU-W_CdKY",
   "RYQRi7577fg",
+  "b7i6RMiP6Qc",
   "dYBqWWdG4Mg",
   "oA4BHO2tF68",
   "oaAgoq9xpAg",
+  "vkVeAtZUwoI",
   "yBaI2LezLiI"
  ]
 }

@@ -37,7 +37,7 @@
  },
  "subho": {
   "motif": "soft eerie music box melody",
-  "stories": 2
+  "stories": 3
  },
  "animesh": {
   "motif": "soft eerie music box melody",
@@ -309,7 +309,7 @@
  },
  "bhabesh": {
   "motif": "dark sitar drone",
-  "stories": 1
+  "stories": 2
  },
  "constable paresh ghorai": {
   "motif": "glass wind chimes",
@@ -609,6 +609,30 @@
  },
  "farmer": {
   "motif": "low cello drone",
+  "stories": 1
+ },
+ "salim": {
+  "motif": "eerie flute melody",
+  "stories": 1
+ },
+ "suraiya": {
+  "motif": "dark sitar drone",
+  "stories": 1
+ },
+ "moyna": {
+  "motif": "glass wind chimes",
+  "stories": 1
+ },
+ "subhadra": {
+  "motif": "low tanpura drone",
+  "stories": 1
+ },
+ "roni": {
+  "motif": "eerie flute melody",
+  "stories": 1
+ },
+ "dina": {
+  "motif": "soft eerie music box melody",
   "stories": 1
  }
 }

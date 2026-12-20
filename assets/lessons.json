@@ -1,24 +1,25 @@
 {
  "horror_bn": {
-  "made": "2026-12-19T01:00+00:00",
+  "made": "2026-12-21T01:00+00:00",
   "lessons": [
-   "Openings need to start directly with the supernatural hook within the first 30 seconds, as data shows viewers dropping off early in the intro chapter.",
-   "Shorter runtime and punchy formats like shorts consistently achieve higher retention rates (around 50% watched pct) compared to longer audio-dramas.",
-   "Classic and folklore-based horror stories (like Rabindranath Tagore's Manihaara) retain audience attention much better than generic urban legends.",
-   "First-person narratives delivered by elder relatives or eyewitnesses create a stronger sense of realism and engagement than third-person narration.",
-   "Endings should provide a chilling psychological or supernatural resolution rather than abrupt cut-offs to improve overall completion rates."
+   "Openings need to drop the listener straight into the core fear within the first 15-30 seconds, as drop-offs heavily cluster around the 'শুরু' (0:36-0:56) chapter mark.",
+   "First-person or deeply localized personal narratives ('নোনা বিয়ের লগ্ন', 'নিশ্বাস নেওয়া দেওয়াল') pull significantly higher organic views than distant third-person or classic adaptations.",
+   "Keep standard narrative videos concise; longer build-ups without an immediate hook cause steep audience drop-offs on YouTube.",
+   "Urban legend and modern setup mashups (hospitals, schools, night trains) perform consistently better than obscure historical or overly folkloric themes.",
+   "Ensure the climax delivers a concrete psychological or supernatural resolution rather than an abrupt fade-out to keep retention stable through the final chapter."
   ],
   "titles": [
-   "Titles featuring specific locations paired with unsettling questions or high-stakes words generate better click-through interest.",
-   "Swapping underperforming titles with shorter, high-mystery alternatives successfully re-hooks potential viewers.",
-   "Using clear visual emojis (💀, 🩸, 🚂) alongside concise, suspenseful Bengali phrasing improves emotional resonance and immediate curiosity."
+   "Titles featuring direct second-person peril or shocking questions (e.g., 'বাইশ তলার পাতাল বাসর 😱') drive higher initial curiosity and clicks.",
+   "Using swapped title tests (Title B) successfully revived dead or low-performing initial ideas by focusing sharply on immediate visual danger markers.",
+   "Short, punchy Bengali phrases with specific location stakes (e.g., 'কার্শিয়াং', 'কালনা') outperform generic atmospheric adjectives."
   ],
   "requests": [
-   "Stories involving old tape recorders and mysterious audio recordings",
-   "Haunted sea or coastal locations tied to unresolved debts",
-   "Creepy metal or insect-like nighttime sounds (like tin crickets)",
-   "Tales featuring betrayal by close family members or loved ones",
-   "Haunted metal boxes, copper, or cursed objects"
+   "An old broken tape recorder or cassette playing mysterious voices",
+   "An empty letter or strange message arriving unexpectedly",
+   "A cemetery or cremation ground late-night vlog exploration",
+   "An abandoned spooky bungalow requiring a night alone",
+   "A locked door with someone calling from the other side",
+   "A cursed night bus journey through dense fog"
   ]
  }
 }

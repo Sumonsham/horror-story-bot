@@ -123,7 +123,7 @@
    "url": "https://en.wikipedia.org/wiki/Kishōtenketsu",
    "day": "2026-12-12",
    "used": 13,
-   "score": 4.2,
+   "score": 3.8,
    "last_used": "2026-12-19@20"
   },
   {
@@ -165,7 +165,7 @@
    "url": "https://en.wikipedia.org/wiki/Cliffhanger",
    "day": "2026-12-14",
    "used": 9,
-   "score": 3.6,
+   "score": 3.2,
    "last_used": "2026-12-19@20"
   },
   {
@@ -179,7 +179,7 @@
    "url": "https://en.wikipedia.org/wiki/MacGuffin",
    "day": "2026-12-18",
    "used": 2,
-   "score": 0.0,
+   "score": -0.4,
    "last_used": "2026-12-19@14"
   },
   {
@@ -207,7 +207,7 @@
    "url": "https://en.wikipedia.org/wiki/MacGuffin",
    "day": "2026-12-18",
    "used": 1,
-   "score": 0.0,
+   "score": -0.4,
    "last_used": "2026-12-19@14"
   },
   {
@@ -320,6 +320,10 @@
     "wikipedia"
    ],
    "new": 3
+  },
+  "2026-12-21": {
+   "sources": [],
+   "new": 0
   }
  },
  "uses": {
@@ -457,7 +461,8 @@
   "2026-12-16@20",
   "2026-12-17@14",
   "2026-12-17@20",
-  "2026-12-18@14"
+  "2026-12-18@14",
+  "2026-12-19@14"
  ],
  "studied": [
   "wiki:Bhoot (ghost)",
