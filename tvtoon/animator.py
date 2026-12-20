@@ -57,6 +57,36 @@ TALK_CYCLE = ["explain", "pinch_explain", "rest", "explain_both", "chop", "offer
 # (owner, 15 Dec 2026: "stage e perform korche") people in a film talk with quiet hands: mostly at rest, now and then
 # a small open hand in front of the body - not the arms swung out to the side at an audience
 GESTURES["small_explain"] = {"a": (12, 46, 56, "open")}
+# (owner, 20 Dec 2026: "lattu ghorano, nouka thela ... sob thik kore din") new motions the stories ask for. Extra keys:
+# lean = the body leans (deg, + forward), ik_osc = (dx, dy, hz) the hands' targets circle / swing, osc2 = a second
+# oscillation; the objects the motion works on move with it (objectart.OBJ_MOTION)
+MOTIONS = {
+    "spin_top": {"a": ("ik", 0.55, 0.62, -120, "fist"), "lean": 12, "ik_osc": (0.10, 0.18, 0.9)},       # wind the string, throw down
+    "push": {"a": ("ik", 0.95, 0.34, -95, "flat"), "b": ("ik", 0.95, 0.34, -95, "flat"), "lean": 14},
+    "pull": {"a": ("ik", 0.85, 0.45, -100, "fist"), "b": ("ik", 0.85, 0.45, -100, "fist"), "lean": -12,
+             "ik_osc": (-0.08, 0.0, 0.7)},
+    "row": {"a": ("ik", 0.70, 0.50, -110, "fist"), "b": ("ik", 0.55, 0.30, -110, "fist"), "lean": 6,
+            "ik_osc": (0.28, 0.12, 0.55)},
+    "dig": {"a": ("ik", 0.60, 0.95, -100, "fist"), "b": ("ik", 0.45, 0.70, -100, "fist"), "lean": 22,
+            "ik_osc": (0.05, 0.20, 0.8)},
+    "stir": {"a": ("ik", 0.55, 0.62, -110, "fist"), "lean": 8, "ik_osc": (0.12, 0.06, 1.1)},
+    "throw": {"a": (150, 170, 175, "fist"), "osc": ("a", "uarm", 55, 0.7), "lean": 6},
+    "hammer": {"a": (60, 120, 120, "fist"), "osc": ("a", "farm", 40, 1.8), "lean": 10},
+    "climb": {"a": ("ik", 0.25, -1.05, -170, "fist"), "b": ("ik", 0.25, -0.75, -170, "fist"), "ik_osc": (0.0, 0.22, 0.6)},
+    "carry_head": {"a": ("ik", 0.15, -1.10, -170, "open"), "b": ("ik", 0.15, -1.10, -170, "open"), "over": True},
+    "lift": {"a": ("ik", 0.35, 0.40, -150, "fist"), "b": ("ik", 0.35, 0.40, -150, "fist"), "lean": -6},
+    "wipe": {"a": ("ik", 0.65, 0.45, -100, "flat"), "ik_osc": (0.18, 0.0, 1.2), "lean": 8},
+    "wash": {"a": ("ik", 0.35, 0.62, -150, "flat"), "b": ("ik", 0.35, 0.62, -150, "flat"), "ik_osc": (0.08, 0.03, 2.0), "lean": 10},
+    "tie": {"a": ("ik", 0.30, 0.50, -160, "pinch"), "b": ("ik", 0.30, 0.50, -160, "pinch"), "ik_osc": (0.05, 0.04, 1.6)},
+    "pour": {"a": ("ik", 0.55, 0.30, -60, "fist"), "lean": 6},
+    "fan": {"a": (40, 110, 120, "open"), "osc": ("a", "hand", 30, 2.4)},
+    "comb": {"a": ("ik", 0.55, -0.95, -150, "claw"), "ik_osc": (0.0, 0.15, 1.2), "over": True},
+    "search": {"a": ("ik", 0.55, 0.80, -110, "open"), "b": ("ik", 0.40, 0.75, -110, "open"), "lean": 20,
+               "ik_osc": (0.12, 0.05, 1.0)},
+    "blow_conch": {"a": ("ik", 0.18, -0.20, -170, "fist"), "b": ("ik", 0.30, -0.18, -170, "fist"), "over": True},
+    "shade_eyes": {"a": ("ik", 0.20, -0.62, -175, "flat"), "over": True},
+}
+GESTURES.update(MOTIONS)
 TALK_CYCLE_CINE = ["rest", "small_explain", "rest", "rest", "pinch_explain", "rest", "small_explain", "rest"]
 # (owner, 15 Dec 2026 20:00, the Hindi-kahani reference: the speaker holds one open palm out toward the listener, the
 # body otherwise quiet) TVTOON_REF_TALK=0 = the quiet hands above
@@ -583,6 +613,15 @@ class Perf:
             st["hair"] = (st["hair"][0] + 0.9 * math.sin(t * 13.0), st["hair"][1] - 0.4)
         st["cloth"] = max(-1.0, min(1.0, self.cloth[0] * 5))
         st["t"], st["wind"] = t, float(getattr(scene, "hair_wind", 0.0) or 0.0)   # (19 Dec 2026) hair lifts in REAL wind only
+        _gm = st.get("_g")
+        if _gm and _gm[0] in MOTIONS and getattr(scene, "objects", None) and not mv:
+            # (20 Dec 2026) a person working on a thing turns to it (pushes the boat, not the man beside him)
+            try:
+                ob_ = min(scene.objects, key=lambda o: abs(o["x"] - x))
+                if abs(ob_["x"] - x) < 1100:
+                    side_d = 1.0 if ob_["x"] >= x else -1.0
+            except Exception:
+                pass
         if side_d is not None:
             self._side(st, t, scene, x, side_d, mv, ride, emo, P)
         elif any(b0 <= t < b1 for b0, b1 in self.backs):
@@ -813,6 +852,8 @@ class Perf:
             side, part, amp, hz = gd["osc"]
             s = 1 if side == "a" else -1
             rot[part + "_" + side] = rot.get(part + "_" + side, 0) + s * D(amp) * math.sin(2 * math.pi * hz * t) * w
+        if gd.get("lean"):                                   # (20 Dec 2026) the body leans into the work
+            rot["spine"] = rot.get("spine", 0.0) + D(gd["lean"]) * max(0.0, min(1.0, w))
         iks = {s: v for s, v in gd.items() if s in ("a", "b") and v[0] == "ik"}
         if iks:
             st.setdefault("ik_arms", {})
@@ -820,6 +861,11 @@ class Perf:
                 if "clap" in gd:
                     ph = abs(math.sin(math.pi * gd["clap"] * t))
                     tx = tx + 0.25 * ph
+                if gd.get("ik_osc"):                           # the hands circle / swing (rowing, stirring, digging)
+                    ax_, ay_, hz_ = gd["ik_osc"]
+                    ph_ = 2 * math.pi * hz_ * t + (math.pi if side == "b" and len(iks) == 2 and ax_ < 0.2 else 0.0)
+                    tx = tx + ax_ * math.cos(ph_)
+                    ty = ty + ay_ * math.sin(ph_)
                 st["ik_arms"][side] = (tx, ty, ha, shape, max(0.0, min(1.0, w)))
                 if w > 0.5:
                     st["hands"][side] = shape

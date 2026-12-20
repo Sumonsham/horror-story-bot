@@ -145,6 +145,31 @@ CUES = [
 IX_OBJ = [("bag", r"ব্যাগ|থলে|ঝোলা|পুঁটলি|bag|sack|bundle|थैला|झोला|पोटली"), ("pot", r"হাঁড়ি|কলসি|ঘটি|pot|pitcher|मटका|घड़ा|लोटा"),
           ("book", r"বই|খাতা|চিঠি|book|letter|किताब|चिट्ठी"), ("box", r"বাক্স|কৌটো|box|chest|डिब्बा|संदूक"),
           ("money", r"টাকা|পয়সা|নোট|money|coins|rupees|पैसे|रुपये|रुपए")]
+# (owner, 20 Dec 2026) the new motions (animator.MOTIONS): the story's words -> the motion
+CUES += [
+    ("spin_top", ["spun the top", "spins the top", "spinning top", "লাট্টু ঘোরা", "লাট্টু ছুড়", "লাট্টু ছোঁড়", "লাট্টুটা ঘোরা",
+                  "लट्टू घुमा"]),
+    ("push", ["pushed the boat", "pushes the boat", "pushed the cart", "pushed the door", "ঠেলে", "ঠেলল", "ঠেলতে", "ঠেলা দিল",
+              "धकेल", "ठेल"]),
+    ("pull", ["pulled the", "pulls the", "dragged", "drags", "টেনে আন", "টেনে নিয়ে", "টানল", "টানতে", "হিঁচড়ে", "खींच", "घसीट"]),
+    ("row", ["rowed", "rowing", "rows the", "দাঁড় টান", "দাঁড় বাই", "বৈঠা", "লগি ঠেল", "নৌকা বাই", "चप्पू", "नाव खे"]),
+    ("dig", ["dug", "digging", "digs", "খুঁড়", "কোদাল", "খোঁড়া", "खोद"]),
+    ("stir", ["stirred", "stirring", "stirs", "নাড়ছ", "নাড়ল", "নাড়তে", "খুন্তি", "हिला"]),
+    ("throw", ["threw", "throws", "hurled", "tossed", "ছুড়ে", "ছুঁড়ে", "ছুড়ল", "ছুঁড়ল", "ফেকে দিল", "ছুড়ে মার", "फेंक"]),
+    ("hammer", ["hammered", "hammering", "হাতুড়ি", "পেরেক ঠুক", "हथौड़"]),
+    ("climb", ["climbed", "climbing", "climbs", "বেয়ে উঠ", "গাছে উঠ", "চড়ে উঠ", "চড়ল", "चढ़"]),
+    ("carry_head", ["on her head", "on his head", "মাথায় করে", "মাথায় নিয়ে", "মাথায় ঝুড়ি", "मिट्टी सिर", "सिर पर"]),
+    ("lift", ["lifted", "lifts", "heaved", "তুলে ধর", "কাঁধে তুল", "উঁচু করে ধর", "उठाया", "उठा लिया"]),
+    ("wipe", ["wiped", "wiping", "মুছল", "মুছে", "মোছ", "पोंछ"]),
+    ("wash", ["washed", "washing", "ধুয়ে", "ধুল", "ধুচ্ছ", "धो"]),
+    ("tie", ["tied", "tying", "বাঁধল", "বেঁধে", "গিঁট", "बांध", "बाँध"]),
+    ("pour", ["poured", "pouring", "ঢালল", "ঢেলে", "ঢালছ", "डाल दिया", "उंडेल"]),
+    ("fan", ["fanned", "fanning", "পাখা নাড়", "হাতপাখা", "बीजना", "पंखा झल"]),
+    ("comb", ["combed", "combing", "চুল আঁচড়", "চিরুনি", "कंघी"]),
+    ("search", ["searched", "searching", "rummaged", "খুঁজছ", "খুঁজতে", "খুঁজল", "হাতড়", "ढूँढ", "ढूंढ"]),
+    ("blow_conch", ["blew the conch", "শাঁখ বাজা", "শঙ্খ বাজা", "শাঁখে ফুঁ", "शंख"]),
+    ("shade_eyes", ["shaded his eyes", "shaded her eyes", "কপালে হাত রেখে", "চোখের ওপর হাত", "दूर देख"]),
+]
 CUES = [c for c in CUES if c[0].startswith("ix_")] + [c for c in CUES if not c[0].startswith("ix_")]   # (the exact touch first)
 # orders SPOKEN to the listener
 ORDERS = [
@@ -163,7 +188,12 @@ GESTURE = {"namaste": "namaste", "wave": "wave", "point_up": "point_up", "point"
            # (2 Dec 2026) the hands the AI scene director can ask for (director_ai.py)
            "hand_chest": "hand_chest", "offer": "offer", "stop": "stop", "chop": "chop", "count": "count",
            "beckon": "beckon", "head_scratch": "head_scratch", "thumbs_up": "thumbs_up", "arms_crossed": "arms_crossed",
-           "reach": "reach", "pinch": "pinch_explain", "spread_arms": "spread_arms"}
+           "reach": "reach", "pinch": "pinch_explain", "spread_arms": "spread_arms",
+           # (20 Dec 2026) the new motions
+           "spin_top": "spin_top", "push": "push", "pull": "pull", "row": "row", "dig": "dig", "stir": "stir",
+           "throw": "throw", "hammer": "hammer", "climb": "climb", "carry_head": "carry_head", "lift": "lift",
+           "wipe": "wipe", "wash": "wash", "tie": "tie", "pour": "pour", "fan": "fan", "comb": "comb",
+           "search": "search", "blow_conch": "blow_conch", "shade_eyes": "shade_eyes"}
 EMOTION = {"laugh": "laughing", "cry": "crying", "scared": "scared", "angry": "angry", "surprised": "surprised",
            "dance": "happy", "jump": "happy", "clap": "happy", "fall": "surprised", "hide": "scared", "run_away": "scared", "step_back": "scared",
            "proud": "happy"}
@@ -553,6 +583,10 @@ class Director:
                     if ixb:
                         out.append(("during", ixb))
                         self.log.append(f"{a}: {x}")
+                    elif x in ("ix_push", "ix_pickup") and GESTURE.get("push" if x == "ix_push" else "lift"):
+                        # (20 Dec 2026) nobody to push / nothing to pick up: the motion on a THING (the boat, the cart)
+                        out.append(("during", {"who": a, "gesture": "push" if x == "ix_push" else "lift"}))
+                        self.log.append(f"{a}: {'push' if x == 'ix_push' else 'lift'} (a thing)")
                 if x == "turn_around" and a not in self.fixed:  # (14 Dec 2026) the whole body turns round
                     out.append(("during", {"who": a, "turn_around": 2.4}))
                     self.log.append(f"{a}: turn_around")
