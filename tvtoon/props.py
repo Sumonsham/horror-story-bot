@@ -69,6 +69,12 @@ def _glow(ctx, x, y, r, col, a=0.55):
 
 def draw(ctx, pid, s, t=0.0, night=True):
     """draw prop `pid` at the origin (grip at 0,0, hanging down); s = size in drawing units"""
+    try:                                                   # (20 Dec 2026) a thing the story named: its own drawing
+        from tvtoon import objectart as _OA
+        if pid in _OA.SURF:
+            return _OA.draw_held(ctx, pid, s)
+    except Exception:
+        pass
     ctx.save()
     ctx.scale(s, s)
     flick = 0.85 + 0.15 * math.sin(t * 17.0) * math.sin(t * 5.3)

@@ -635,7 +635,14 @@ def _director_ix(self, a, act, speaker, to):
         return None
     kind = act[3:]
     other = (getattr(self, "_ixto", {}) or {}).get(a) or (to if (a == speaker and to) else self.partner(a, to))
-    obj = next((o for o, rx in IX_OBJ if re.search(rx, getattr(self, "cur_text", ""), re.I)), "bag")
+    obj = None
+    try:                                                   # (20 Dec 2026) a thing the story names is THAT drawing
+        from tvtoon import objectart as _OA
+        obj = next((o["id"] for o in (getattr(_OA, "CURRENT", None) or [])
+                    if any(w in getattr(self, "cur_text", "") for w in o.get("words") or [])), None)
+    except Exception:
+        obj = None
+    obj = obj or next((o for o, rx in IX_OBJ if re.search(rx, getattr(self, "cur_text", ""), re.I)), "bag")
     if kind in ("push", "hug") and (not other or other == a or other in self.fixed or a in self.sitting):
         return None
     if kind == "push":

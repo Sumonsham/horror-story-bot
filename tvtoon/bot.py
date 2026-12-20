@@ -43,7 +43,18 @@ def plan(story):
         # (the characters made at night come from the library; a horror story's scenes are night unless they say
         # otherwise - owner, 15 Dec 2026: a scene of the 2 PM horror video was drawn on a sunny afternoon)
         _STATE["ep"] = STY.episode_from_story(dict(story, _horror=True))
+        _objects_into(story, _STATE["ep"])
     return _STATE["ep"]
+
+
+def _objects_into(story, ep):
+    """(owner, 20 Dec 2026) every thing the story names gets drawn (tvtoon/objectart.py) - the episode keeps the list"""
+    try:
+        from tvtoon import objectart as OA
+        if OA.on():
+            ep["objects"] = OA.prepare(story)
+    except Exception as e:
+        print("  prop master skipped:", str(e)[:100])
 
 
 def _names(ep):
@@ -128,6 +139,13 @@ def part_spec(ep, si, lines, subs, line_wavs, dur, W, H, fps):
     anchors = _transform_anchor(base)
     texts = [str(ln.get("text", "")).strip() for ln in lines]
     spec["part_text"] = " ".join(str(ln.get(x_, "")) for ln in lines for x_ in ("text", "en", "action"))[:6000]
+    try:                                                   # (20 Dec 2026) the things this part's words name
+        from tvtoon import objectart as OA
+        spec["objects"] = [o for o in (ep.get("objects") or [])
+                           if o.get("png") and any(w in spec["part_text"] for w in o.get("words") or [])][:6]
+        OA.CURRENT = spec["objects"]
+    except Exception:
+        pass
     try:                                                   # (owner, 20 Dec 2026, a reference clip) a new outdoor village
         # place opens on the WHOLE village seen from above (tvtoon/overview.py): houses, pond, paths, mist, stars - and
         # blinking fairy lights on the roofs when the story is festive

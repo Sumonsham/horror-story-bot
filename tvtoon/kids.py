@@ -493,7 +493,13 @@ def plan(story, category=""):
             st["_preprod"] = bib
     except Exception as e:
         print("  pre-production skipped:", str(e)[:100])
-    return STY.episode_from_story(st, cast=kids_cast(st, category))
+    ep_ = STY.episode_from_story(st, cast=kids_cast(st, category))
+    try:                                                   # (20 Dec 2026) every thing the story names gets drawn
+        from tvtoon import bot as _BTo
+        _BTo._objects_into(st, ep_)
+    except Exception:
+        pass
+    return ep_
 
 
 def host_scene(lines, subs, line_wavs, dur, W, H, fps):

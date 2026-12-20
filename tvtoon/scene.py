@@ -356,6 +356,12 @@ class Scene:
             _SP.setup(self)
         except Exception:
             self.stall = self.thing = None
+        try:                                                # (20 Dec 2026) the things the story names (objectart.py)
+            from tvtoon import objectart as _OAs
+            if not getattr(self, "objects", None):
+                _OAs.place(self)
+        except Exception:
+            self.objects = []
         try:                                                # (15 Dec 2026) hands touch things and people (interact.py)
             from tvtoon import interact as _IX
             _IX.setup(self)
@@ -463,6 +469,12 @@ class Scene:
         building, the trees), full figure, medium, close, the others in the scene - and no two following shots have
         the same framing of the same person. A shot of someone SPEAKING keeps him in it (only its size changes).
         TVTOON_SHOT_VARIETY=0 = before."""
+        if self.spec.get("objects") and not getattr(self, "objects", None):
+            try:                                            # the named things stand in the place before the camera plans
+                from tvtoon import objectart as _OAp
+                _OAp.place(self)
+            except Exception:
+                self.objects = []
         if os.getenv("TVTOON_SHOT_VARIETY", "1") == "0" or not auto:
             return auto
         cast = [c for c in self.order if c in self.perf and not getattr(self.perf[c], "extra", False)]
@@ -507,6 +519,10 @@ class Scene:
                     things = [(th_, x_, rx_[th_]) for th_, x_ in plan_[0] if th_ in rx_]
         except Exception:
             things = []
+        for ob_ in getattr(self, "objects", None) or []:        # the story's own named things (objectart.py)
+            if ob_.get("rx"):
+                things.insert(0, (ob_["id"], ob_["x"] - 150, ob_["rx"]))
+        obj_by = {ob_["id"]: ob_ for ob_ in getattr(self, "objects", None) or []}
 
         def named(t0, t1):
             for a_, b_, txt in narr:
@@ -527,9 +543,13 @@ class Scene:
         for k, (t0, t1, sh, free) in enumerate(pieces):
             sp_ = speaker(t0, t1)
             free = free or bool(sh.get("_narr"))         # the narration's own cut-aways rotate too
-            nm_hit = named(t0, t1) if (free or not sh.get("type")) and os.getenv("TVTOON_SHOW_NAMED", "1") != "0" else None
+            nm_hit = named(t0, t1) if (free or not sh.get("type") or (not sp_ and sh.get("type") not in keep)) \
+                and os.getenv("TVTOON_SHOW_NAMED", "1") != "0" else None
             if nm_hit and nm_hit[0] == "thing":
                 sh = {"type": "scenery", "who": cast[0], "at_x": float(nm_hit[1]), "thing": nm_hit[2]}
+                if nm_hit[2] in obj_by:                     # framed to its own size (a coin close, a boat wide)
+                    ob_ = obj_by[nm_hit[2]]
+                    sh["at_h"], sh["at_y"] = ob_["h"], ob_["y"]
                 prev = ("scenery", None)
                 out.append((t0, t1, sh))
                 continue
@@ -1294,6 +1314,11 @@ class Scene:
             side = float(shot.get("side", 1))
             cx = (min(xs) + max(xs)) / 2 + side * (0.62 * self.W / z) - side * 220 * G.ease(u)
             if shot.get("at_x") is not None:               # a thing the narration names: the camera on it, whole
+                if shot.get("at_h"):
+                    h_ = float(shot["at_h"])
+                    z = self.H / max(260.0, h_ * 2.6) * (1.0 + 0.06 * G.ease(u))
+                    cx = float(shot["at_x"]) + 150 + 30 * (G.ease(u) - 0.5)
+                    return cx, float(shot["at_y"]) - h_ * 0.55, z
                 z = self.H / 1050.0 * (1.0 + 0.06 * G.ease(u))
                 cx = float(shot["at_x"]) + 150 + 60 * (G.ease(u) - 0.5)
                 return cx, 520.0, z
@@ -1748,6 +1773,12 @@ class Scene:
             try:
                 from tvtoon import perch as _PC
                 _PC.draw_tree(ctx, tr_, self.gy(tr_["who"]), t, self.wind, self.look() == "horror")
+            except Exception:
+                pass
+        if getattr(self, "objects", None):                     # (20 Dec 2026) the things the story names
+            try:
+                from tvtoon import objectart as _OAd
+                _OAd.draw(ctx, self, t)
             except Exception:
                 pass
         if getattr(self, "ix_owner", None):                    # (15 Dec 2026) things lying on the ground
