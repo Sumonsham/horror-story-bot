@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Back Earth Slope / Ditch Bank -->
+  <path d="M 20 400 L 15 305 Q 40 240 105 230 Q 185 220 235 190 Q 295 155 385 180 L 390 400 Z" fill="#6e5440" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  
+  <!-- Back Upper Grassy Ridge -->
+  <path d="M 120 230 Q 170 205 235 190 Q 300 170 385 180 L 390 235 Q 310 215 240 230 Q 175 245 120 230 Z" fill="#4f7a4a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  
+  <!-- Cartoon Grass Tufts on Top Rim -->
+  <path d="M 280 185 L 290 145 L 305 180 L 320 135 L 330 180 L 345 150 L 350 182 Z" fill="#388e3c" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 230 195 L 235 165 L 248 193 L 260 160 L 268 190 Z" fill="#388e3c" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 140 230 L 150 195 L 165 228 L 180 190 L 190 225 Z" fill="#388e3c" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <!-- Moist Earth Sub-layer / Ditch Bed Shadow -->
+  <path d="M 15 320 Q 75 300 160 310 Q 260 320 390 280 L 390 400 L 20 400 Z" fill="#8e5e44" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <!-- Drying Mud Slabs & Crack Plates (Sunbaked Mud Crust) -->
+  
+  <!-- Upper Left Dried Mud Patch -->
+  <polygon points="50,285 105,260 145,280 120,320 60,315" fill="#cdb592" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="55,287 100,265 115,280 80,295 55,287" fill="#fff59d" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Upper Center-Right Mud Patch -->
+  <polygon points="160,250 230,230 270,255 240,290 170,280" fill="#cdb592" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="175,255 225,238 250,255 220,275 175,255" fill="#fff59d" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Far Right High Mud Patch -->
+  <polygon points="285,225 345,215 375,245 350,275 285,260" fill="#cdb592" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="300,230 340,223 360,245 330,255 300,230" fill="#fff59d" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Mid-bank Mud Patch Left -->
+  <polygon points="25,335 85,325 110,365 45,385 15,360" fill="#cdb592" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="30,340 80,332 95,355 40,370" fill="#fff59d" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Center Mud Island / Dried Cake -->
+  <polygon points="135,300 205,290 235,325 195,365 125,345" fill="#cdb592" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Cel-shade split on the center patch -->
+  <polygon points="135,300 205,290 235,325 190,325 150,315" fill="#fff59d" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Mid-Right Slanted Mud Slab -->
+  <polygon points="255,275 320,270 365,300 325,340 250,310" fill="#cdb592" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="265,282 315,278 345,300 305,320 265,282" fill="#fff59d" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Lower Stepped Drying Mud Bank -->
+  <polygon points="70,380 155,360 185,395 110,400 65,400" fill="#8e5e44" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="75,380 150,363 165,380 90,395" fill="#cdb592" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Lower Center Big Sunbaked Slab touching bottom -->
+  <polygon points="205,345 285,330 330,370 295,400 190,400" fill="#cdb592" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="215,350 280,338 310,365 270,385 210,375" fill="#fff59d" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Bottom Right Mud Chunk touching bottom -->
+  <polygon points="340,325 390,305 395,385 345,400 320,360" fill="#8e5e44" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="345,330 385,315 385,360 340,355" fill="#cdb592" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Deep Sun-crack Crevice Shadow Accents -->
+  <path d="M 115,268 L 135,295 L 125,335 L 115,360" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 235,235 L 250,270 L 240,300 L 255,335" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 195,365 L 185,398" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 285,265 L 265,275 L 285,330" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Smaller Mud Pellets / Baked Clay Clods -->
+  <ellipse cx="145" cy="245" rx="12" ry="7" fill="#cdb592" stroke="#1b1410" stroke-width="4"/>
+  <ellipse cx="280" cy="205" rx="10" ry="6" fill="#8e5e44" stroke="#1b1410" stroke-width="4"/>
+  <ellipse cx="50" cy="315" rx="8" ry="5" fill="#6e5440" stroke="#1b1410" stroke-width="4"/>
+  <ellipse cx="370" cy="265" rx="11" ry="6" fill="#cdb592" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Wild Ditch Grass Tufts Sprouting Between Mud Cracks -->
+  <!-- Crevice Tuft Left -->
+  <path d="M 115 320 L 105 285 L 125 310 L 130 280 L 138 315 Z" fill="#388e3c" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 125 310 L 130 280 L 138 315 Z" fill="#4f7a4a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Crevice Tuft Center -->
+  <path d="M 235 320 L 225 270 L 245 305 L 255 265 L 260 310 L 275 285 L 265 325 Z" fill="#388e3c" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 255 265 L 260 310 L 275 285 L 265 325 Z" fill="#4f7a4a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Crevice Blade Right -->
+  <path d="M 325 340 L 340 295 L 350 335 L 365 310 L 355 345 Z" fill="#388e3c" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <!-- Edge Sprout Far Left -->
+  <path d="M 45 385 L 30 350 L 52 375 L 60 345 L 65 382 Z" fill="#388e3c" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <!-- Little Mud Crack Sprouts along Base -->
+  <path d="M 185 398 L 180 375 L 192 390 L 198 370 L 202 399 Z" fill="#388e3c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

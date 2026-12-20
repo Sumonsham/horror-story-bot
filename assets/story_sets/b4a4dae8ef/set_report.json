@@ -1,0 +1,81 @@
+{
+ "ok": true,
+ "sets": [
+  {
+   "scene": 2,
+   "place": "Bardhaman railway station bus terminus road",
+   "hour": 23.5,
+   "weather": "clear",
+   "file": "set_02.jpg"
+  },
+  {
+   "scene": 3,
+   "place": "foggy highway stretch across Nabagram rural outskirts",
+   "hour": 23.6,
+   "weather": "clear",
+   "file": "set_03.jpg"
+  },
+  {
+   "scene": 5,
+   "place": "foggy highway stretch across Nabagram rural outskirts",
+   "hour": 0.2,
+   "weather": "clear",
+   "file": "set_05.jpg"
+  },
+  {
+   "scene": 6,
+   "place": "cursed marshland roadside beside stagnant canal in Nabagram",
+   "hour": 0.5,
+   "weather": "clear",
+   "file": "set_06.jpg"
+  },
+  {
+   "scene": 8,
+   "place": "cursed marshland roadside beside stagnant canal in Nabagram",
+   "hour": 1.0,
+   "weather": "clear",
+   "file": "set_08.jpg"
+  },
+  {
+   "scene": 15,
+   "place": "cursed marshland roadside beside stagnant canal in Nabagram",
+   "hour": 2.0,
+   "weather": "clear",
+   "file": "set_15.jpg"
+  },
+  {
+   "scene": 16,
+   "place": "cursed marshland roadside beside stagnant canal in Nabagram",
+   "hour": 5.0,
+   "weather": "clear",
+   "file": "set_16.jpg"
+  },
+  {
+   "scene": 17,
+   "place": "sunlit Nabagram marshland highway beside rusted bus wreck",
+   "hour": 7.0,
+   "weather": "clear",
+   "file": "set_17.jpg"
+  }
+ ],
+ "elements": {
+  "gemini": 8,
+  "procedural": 32
+ },
+ "dir": "/home/runner/work/horror-story-bot/horror-story-bot/assets/story_sets/b4a4dae8ef",
+ "vehicles": [
+  "vintage red night bus with rusted metal roof and black bumper",
+  "rusted hollow skeleton carcass of red bus overgrown with swamp moss"
+ ],
+ "props": [
+  "vintage voice tape recorder with spool dials",
+  "rusty iron axe with dark wooden handle",
+  "round iron cage with thick vertical bars",
+  "sacred terracotta clay pot with vermilion markings and coconut fibre tie",
+  "shattered heavy metal flashlight with cracked lens",
+  "white sandalwood rosary necklace with split wooden beads",
+  "aged palm leaf manuscript tied with red sacred cord",
+  "galvanized tin water bucket with wire handle"
+ ],
+ "reference": true
+}

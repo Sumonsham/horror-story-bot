@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Foggy Sodium Vapor Light Halo (Diffusing Night Glow) -->
+  <g id="sodium-fog-halo">
+    <!-- Outer Fog Cloud -->
+    <path d="M 200, -5 C 245,-5 285,15 305,45 C 330,80 325,120 295,145 C 265,170 235,175 200,175 C 165,175 135,170 105,145 C 75,120 70,80 95,45 C 115,15 155,-5 200,-5 Z" 
+          fill="#ffd269" fill-opacity="0.25" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    
+    <!-- Mid Fog Aura -->
+    <path d="M 200, 10 C 235,10 265,25 280,50 C 298,80 290,110 270,130 C 245,150 225,155 200,155 C 175,155 155,150 130,130 C 110,110 102,80 120,50 C 135,25 165,10 200,10 Z" 
+          fill="#ffd269" fill-opacity="0.45" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Inner Fog Ring -->
+    <path d="M 200, 22 C 225,22 248,35 258,55 C 270,78 265,102 248,118 C 232,132 218,136 200,136 C 182,136 168,132 152,118 C 135,102 130,78 142,55 C 152,35 175,22 200,22 Z" 
+          fill="#ffd269" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Ground Mound & Brick Plinth -->
+  <g id="ground-and-plinth">
+    <!-- Dirt Base Layer -->
+    <path d="M 80,400 L 320,400 L 305,378 L 95,378 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Stepped Masonry Base -->
+    <polygon points="108,378 292,378 280,352 120,352" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    
+    <!-- Separate Inset Brick Blocks -->
+    <polygon points="126,373 172,373 170,357 128,357" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="178,373 224,373 222,357 180,357" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="230,373 274,373 268,357 228,357" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Plinth Top Stone -->
+    <polygon points="130,352 270,352 262,336 138,336" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Weeds / Moss Clumps at Foundation -->
+  <g id="weeds">
+    <path d="M 90,400 C 85,385 92,375 102,372 C 104,383 98,394 98,400 Z" fill="#163824" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 100,400 C 104,386 114,380 120,380 C 118,390 114,396 112,400 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 288,400 C 286,384 296,374 306,376 C 302,386 298,394 296,400 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 276,400 C 274,388 280,380 286,380 C 284,388 282,395 280,400 Z" fill="#163824" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Hexagonal Cast Base -->
+  <g id="hex-base">
+    <!-- Left Facet -->
+    <polygon points="145,336 200,336 198,292 153,292" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Right Facet (Shaded) -->
+    <polygon points="200,336 255,336 247,292 198,292" fill="#163824" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Base Molding Collar -->
+    <polygon points="148,292 252,292 246,280 154,280" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Lower Hexagonal Shaft -->
+  <g id="lower-pole">
+    <!-- Left Light Facet -->
+    <polygon points="158,280 200,280 198,198 167,198" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Right Dark Facet -->
+    <polygon points="200,280 242,280 233,198 198,198" fill="#163824" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Electrical Terminal Box (Bengali Street Post Detail) -->
+    <rect x="186" y="222" width="28" height="42" rx="4" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+    <rect x="191" y="228" width="18" height="20" rx="2" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="200" cy="256" r="3" fill="#ffd269" stroke="#1b1410" stroke-width="2"/>
+    <!-- Conduit Pipe -->
+    <path d="M 200,264 L 200,280" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Mid Collar Rings -->
+  <g id="mid-collar">
+    <polygon points="163,198 237,198 233,186 167,186" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="165,186 235,186 232,178 168,178" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Upper Hexagonal Shaft -->
+  <g id="upper-pole">
+    <!-- Left Light Facet -->
+    <polygon points="169,178 200,178 199,102 176,102" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Right Dark Facet -->
+    <polygon points="200,178 231,178 224,102 199,102" fill="#163824" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Ladder Rest Crossbar -->
+    <rect x="136" y="142" width="128" height="10" rx="4" fill="#64483a" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="135" cy="147" r="7" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="265" cy="147" r="7" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+  </g>
+
+  <!-- Ornate Capital / Spandrel Brackets -->
+  <g id="capital-brackets">
+    <!-- Capital Base -->
+    <polygon points="172,102 228,102 236,86 164,86" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    
+    <!-- Left Iron Scroll -->
+    <path d="M 166,94 C 146,94 140,114 150,124 C 158,132 172,122 170,112" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+    <!-- Right Iron Scroll -->
+    <path d="M 234,94 C 254,94 260,114 250,124 C 242,132 228,122 230,112" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+    
+    <!-- Capital Crown -->
+    <polygon points="158,86 242,86 248,76 152,76" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Sodium Vapor Lamp Lantern Head -->
+  <g id="lamp-head">
+    <!-- Lantern Base Gallery -->
+    <polygon points="166,76 234,76 226,68 174,68" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Glowing Sodium Glass Chamber -->
+    <!-- Center Bright Face -->
+    <polygon points="184,68 216,68 222,26 178,26" fill="#ffd269" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Left Glass Panel -->
+    <polygon points="174,68 184,68 178,26 164,26" fill="#ffd269" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Right Glass Panel (Cel-shaded amber) -->
+    <polygon points="216,68 226,68 236,26 222,26" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Inner Sodium Discharge Tube (Vivid Core) -->
+    <rect x="194" y="34" width="12" height="24" rx="5" fill="#ffffff" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Metal Canopy / Hood -->
+    <!-- Left Canopy Facet -->
+    <polygon points="154,26 200,26 198,6 158,16" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Right Canopy Facet (Shaded) -->
+    <polygon points="200,26 246,26 242,16 198,6" fill="#163824" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Canopy Rim -->
+    <polygon points="150,28 250,28 246,24 154,24" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Top Chimney & Finial -->
+    <rect x="193" y="2" width="14" height="6" rx="2" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+    <path d="M 200,-6 L 205,2 L 195,2 Z" fill="#ffd269" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+</svg>

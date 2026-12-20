@@ -1,0 +1,206 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <g id="roadside-pond" stroke="#1b1410" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    
+    <!-- BACK GROUND / ROAD BANK -->
+    <!-- Far earth mound -->
+    <path d="M -10,210 Q 70,130 200,140 Q 330,150 410,180 L 410,400 L -10,400 Z" fill="#6e5440" />
+    
+    <!-- Cel-shade on far earth mound -->
+    <path d="M -10,210 Q 70,130 200,140 Q 330,150 410,180 L 410,230 Q 310,180 200,175 Q 70,170 -10,240 Z" fill="#4f7a4a" />
+
+    <!-- Dirt/Clay path patch along roadside -->
+    <path d="M 15,185 Q 90,145 190,152 Q 290,160 385,195 L 370,225 Q 280,185 185,178 Q 90,172 25,210 Z" fill="#cdb592" />
+    <path d="M 240,160 Q 310,165 375,190 L 360,215 Q 300,185 235,178 Z" fill="#8e5e44" />
+
+    <!-- Background Grass Tufts (Top Edge of Bank) -->
+    <!-- Grass Tuft 1 (Left) -->
+    <path d="M 15,185 Q 10,155 0,145 Q 20,155 25,180 Z" fill="#388e3c" />
+    <path d="M 25,180 Q 30,145 40,135 Q 40,160 33,180 Z" fill="#388e3c" />
+    <path d="M 33,180 Q 45,150 60,145 Q 48,168 38,182 Z" fill="#4f7a4a" />
+    
+    <!-- Grass Tuft 2 (Center Back) -->
+    <path d="M 170,150 Q 165,120 155,110 Q 175,125 178,150 Z" fill="#388e3c" />
+    <path d="M 178,150 Q 185,115 195,105 Q 195,130 186,151 Z" fill="#388e3c" />
+    <path d="M 186,151 Q 200,125 215,120 Q 200,140 192,153 Z" fill="#4f7a4a" />
+
+    <!-- Grass Tuft 3 (Right Back) -->
+    <path d="M 330,170 Q 340,135 355,125 Q 348,155 340,173 Z" fill="#388e3c" />
+    <path d="M 340,173 Q 360,145 375,140 Q 362,165 350,177 Z" fill="#4f7a4a" />
+
+    <!-- POND BASIN & MUD RIM -->
+    <!-- Outer Mud Edge -->
+    <path d="M 10,240 C 20,180 140,175 240,185 C 340,195 395,220 390,290 C 385,360 310,395 190,395 C 70,395 0,330 10,240 Z" fill="#8e5e44" />
+    
+    <!-- Inner Sandy Mud Bank -->
+    <path d="M 25,245 C 35,195 145,190 235,198 C 330,205 380,230 375,290 C 370,350 300,385 185,385 C 75,385 15,325 25,245 Z" fill="#cdb592" />
+    
+    <!-- Wet Mud Cel-Shade -->
+    <path d="M 25,245 C 35,195 145,190 235,198 C 330,205 380,230 375,290 C 350,290 300,225 220,218 C 130,210 40,240 25,245 Z" fill="#6e5440" />
+
+    <!-- POND WATER BODY -->
+    <!-- Main Clear Water -->
+    <path d="M 35,250 C 45,205 145,200 230,208 C 320,215 365,238 360,290 C 355,342 290,375 180,375 C 75,375 25,315 35,250 Z" fill="#00acc1" />
+    
+    <!-- Water Cel-Shade (Depth/Shadow at back and right edge) -->
+    <path d="M 35,250 C 45,205 145,200 230,208 C 320,215 365,238 360,290 C 340,265 290,225 210,220 C 120,215 50,245 35,250 Z" fill="#00838f" />
+
+    <!-- WATER RIPPLES & SPARKLES -->
+    <!-- Ripples -->
+    <path d="M 80,240 C 110,235 150,240 170,243" fill="none" stroke="#e0f7fa" stroke-width="4" />
+    <path d="M 240,235 C 270,232 300,238 320,242" fill="none" stroke="#e0f7fa" stroke-width="4" />
+    <path d="M 140,355 C 180,360 230,355 260,350" fill="none" stroke="#80deea" stroke-width="4" />
+    <path d="M 50,300 C 70,310 100,315 120,310" fill="none" stroke="#80deea" stroke-width="4" />
+
+    <!-- Cartoon Water Sparkles -->
+    <!-- Sparkle 1 -->
+    <path d="M 140,225 L 144,233 L 152,237 L 144,241 L 140,249 L 136,241 L 128,237 L 136,233 Z" fill="#fff59d" stroke-width="3" />
+    <!-- Sparkle 2 -->
+    <path d="M 280,245 L 283,250 L 289,253 L 283,256 L 280,261 L 277,256 L 271,253 L 277,250 Z" fill="#ffffff" stroke-width="3" />
+    <!-- Sparkle 3 -->
+    <path d="M 100,270 L 102,274 L 107,276 L 102,278 L 100,283 L 98,278 L 93,276 L 98,274 Z" fill="#fff59d" stroke-width="3" />
+    <!-- Sparkle 4 -->
+    <path d="M 220,330 L 223,336 L 230,339 L 223,342 L 220,348 L 217,342 L 210,339 L 217,336 Z" fill="#ffffff" stroke-width="3" />
+
+    <!-- WATER LILY PADS (SHAPLA PATA) -->
+    
+    <!-- Pad 1 (Back Left) -->
+    <g id="lily-pad-1">
+      <path d="M 85,230 A 28,22 0 1 1 125,245 L 105,242 Z" fill="#388e3c" />
+      <!-- Cel shade -->
+      <path d="M 85,230 A 28,22 0 0 1 125,245 L 105,242 A 15,10 0 0 0 85,230 Z" fill="#4f7a4a" />
+      <!-- Veins -->
+      <path d="M 105,242 L 80,238 M 105,242 L 95,220 M 105,242 L 115,225 M 105,242 L 125,235" fill="none" stroke="#1b1410" stroke-width="3" />
+    </g>
+
+    <!-- Pad 2 (Back Right) -->
+    <g id="lily-pad-2">
+      <path d="M 240,225 A 32,22 0 1 1 290,240 L 270,238 Z" fill="#388e3c" />
+      <path d="M 240,225 A 32,22 0 0 1 290,240 L 270,238 A 18,10 0 0 0 240,225 Z" fill="#4f7a4a" />
+      <path d="M 270,238 L 245,230 M 270,238 L 260,215 M 270,238 L 285,218" fill="none" stroke="#1b1410" stroke-width="3" />
+    </g>
+
+    <!-- Pad 3 (Center Large) -->
+    <g id="lily-pad-3">
+      <path d="M 130,290 A 45,32 0 1 1 205,310 L 175,298 Z" fill="#388e3c" />
+      <!-- Cel shade -->
+      <path d="M 130,290 A 45,32 0 0 1 205,310 L 175,298 A 25,15 0 0 0 130,290 Z" fill="#4f7a4a" />
+      <!-- Veins -->
+      <path d="M 175,298 L 130,295 M 175,298 L 145,270 M 175,298 L 170,265 M 175,298 L 195,273 M 175,298 L 210,290" fill="none" stroke="#1b1410" stroke-width="4" />
+    </g>
+
+    <!-- Pad 4 (Right Foreground) -->
+    <g id="lily-pad-4">
+      <path d="M 260,310 A 40,28 0 1 1 330,330 L 300,318 Z" fill="#388e3c" />
+      <path d="M 260,310 A 40,28 0 0 1 330,330 L 300,318 A 20,12 0 0 0 260,310 Z" fill="#4f7a4a" />
+      <path d="M 300,318 L 260,315 M 300,318 L 280,290 M 300,318 L 310,290 M 300,318 L 330,305" fill="none" stroke="#1b1410" stroke-width="3.5" />
+    </g>
+
+    <!-- Pad 5 (Left Foreground Small) -->
+    <g id="lily-pad-5">
+      <path d="M 45,310 A 30,20 0 1 1 95,325 L 75,320 Z" fill="#388e3c" />
+      <path d="M 45,310 A 30,20 0 0 1 95,325 L 75,320 A 15,9 0 0 0 45,310 Z" fill="#4f7a4a" />
+    </g>
+
+    <!-- WHITE WATER LILIES (BENGALI SHAPLA PHOOL) -->
+
+    <!-- Flower 1: Small back flower (Center-Left Back) -->
+    <g id="lily-flower-back">
+      <!-- Stem -->
+      <path d="M 160,235 L 160,225" stroke="#388e3c" stroke-width="6" />
+      <!-- Petals -->
+      <path d="M 160,225 C 150,220 142,210 148,205 C 155,210 158,218 160,225 Z" fill="#ffffff" />
+      <path d="M 160,225 C 165,210 172,205 175,212 C 170,218 165,222 160,225 Z" fill="#ffffff" />
+      <path d="M 160,225 C 152,210 160,195 160,195 C 163,205 163,218 160,225 Z" fill="#ffffff" />
+      <path d="M 160,225 C 142,225 138,215 145,212 C 152,215 156,220 160,225 Z" fill="#ffffff" />
+      <path d="M 160,225 C 175,225 180,218 175,215 C 168,217 163,222 160,225 Z" fill="#ffffff" />
+      <!-- Yellow Center -->
+      <circle cx="160" cy="220" r="4" fill="#fff59d" />
+    </g>
+
+    <!-- Flower 2: MAIN LARGE WATER LILY (Center-Right) -->
+    <g id="lily-flower-main">
+      <!-- Flower Stem -->
+      <path d="M 225,285 L 225,270" stroke="#388e3c" stroke-width="8" />
+      
+      <!-- Back Petals -->
+      <path d="M 225,270 Q 200,250 190,230 Q 215,240 225,270 Z" fill="#ffffff" />
+      <path d="M 225,270 Q 210,235 210,215 Q 225,235 225,270 Z" fill="#ffffff" />
+      <path d="M 225,270 Q 225,230 230,210 Q 235,235 225,270 Z" fill="#ffffff" />
+      <path d="M 225,270 Q 245,235 250,218 Q 245,240 225,270 Z" fill="#ffffff" />
+      <path d="M 225,270 Q 255,250 265,235 Q 245,250 225,270 Z" fill="#ffffff" />
+
+      <!-- Side/Front Petals (Outer layer) -->
+      <path d="M 225,270 Q 185,260 175,245 Q 200,260 225,270 Z" fill="#ffffff" />
+      <path d="M 225,270 Q 260,260 275,250 Q 250,265 225,270 Z" fill="#ffffff" />
+
+      <!-- Cel-shade on lower petals -->
+      <path d="M 225,270 Q 195,272 185,260 Q 205,268 225,270 Z" fill="#cdb592" />
+      <path d="M 225,270 Q 255,272 265,262 Q 245,268 225,270 Z" fill="#cdb592" />
+
+      <!-- Inner Petals -->
+      <path d="M 225,270 Q 205,250 205,238 Q 218,252 225,270 Z" fill="#ffffff" />
+      <path d="M 225,270 Q 240,250 245,238 Q 235,252 225,270 Z" fill="#ffffff" />
+      <path d="M 225,270 Q 223,240 225,230 Q 228,245 225,270 Z" fill="#ffffff" />
+
+      <!-- Yellow Stamen Center -->
+      <path d="M 218,260 L 215,248 M 222,260 L 221,245 M 227,260 L 228,245 M 232,260 L 234,248" stroke="#fff59d" stroke-width="4" stroke-linecap="round" />
+      <circle cx="225" cy="260" r="7" fill="#fff59d" />
+    </g>
+
+    <!-- Flower 3: Medium Water Lily (Left) -->
+    <g id="lily-flower-left">
+      <path d="M 110,280 L 110,270" stroke="#388e3c" stroke-width="7" />
+      <!-- Petals -->
+      <path d="M 110,270 Q 90,250 85,235 Q 102,248 110,270 Z" fill="#ffffff" />
+      <path d="M 110,270 Q 100,240 100,225 Q 112,242 110,270 Z" fill="#ffffff" />
+      <path d="M 110,270 Q 120,240 125,228 Q 120,248 110,270 Z" fill="#ffffff" />
+      <path d="M 110,270 Q 130,255 135,242 Q 122,258 110,270 Z" fill="#ffffff" />
+      <path d="M 110,270 Q 80,268 75,255 Q 95,262 110,270 Z" fill="#ffffff" />
+      <path d="M 110,270 Q 140,270 145,260 Q 128,265 110,270 Z" fill="#ffffff" />
+      <!-- Center -->
+      <circle cx="110" cy="263" r="5" fill="#fff59d" />
+    </g>
+
+    <!-- Flower 4: Shapla Bud (Right) -->
+    <g id="lily-bud">
+      <path d="M 310,295 Q 315,280 312,265" stroke="#388e3c" stroke-width="6" fill="none" />
+      <!-- Sepal / Bud Base -->
+      <path d="M 312,265 Q 302,255 307,242 Q 317,255 312,265 Z" fill="#388e3c" />
+      <path d="M 312,265 Q 322,255 317,242 Q 307,255 312,265 Z" fill="#4f7a4a" />
+      <!-- White tip showing -->
+      <path d="M 307,245 Q 312,235 317,245 Z" fill="#ffffff" />
+    </g>
+
+    <!-- FOREGROUND ROADSIDE EDGES & DETAILS (Touching Bottom Base y=400) -->
+    
+    <!-- Left Bottom Mud Bank -->
+    <path d="M -10,340 Q 50,330 90,360 L 110,405 L -10,405 Z" fill="#6e5440" />
+    <path d="M -10,340 Q 50,330 90,360 L 70,405 L -10,405 Z" fill="#cdb592" />
+    
+    <!-- Right Bottom Mud Bank -->
+    <path d="M 300,370 Q 350,340 410,335 L 410,405 L 270,405 Z" fill="#6e5440" />
+    <path d="M 330,365 Q 370,345 410,340 L 410,405 L 310,405 Z" fill="#8e5e44" />
+
+    <!-- Foreground Pebbles / Stones -->
+    <!-- Stone 1 (Left) -->
+    <path d="M 30,375 Q 45,360 60,370 Q 65,385 45,390 Q 25,388 30,375 Z" fill="#cdb592" />
+    <path d="M 30,375 Q 45,360 60,370 Q 50,375 45,390 Z" fill="#8e5e44" />
+    
+    <!-- Stone 2 (Right) -->
+    <path d="M 340,380 Q 355,370 370,378 Q 375,392 355,395 Q 335,392 340,380 Z" fill="#8e5e44" />
+    <!-- Stone 3 (Small Center Right) -->
+    <ellipse cx="280" cy="388" rx="8" ry="5" fill="#cdb592" />
+
+    <!-- Foreground Grass Tufts (Bottom Left & Right touching y=400) -->
+    <!-- Grass Left -->
+    <path d="M 0,400 Q 15,350 35,335 Q 30,370 20,400 Z" fill="#388e3c" />
+    <path d="M 15,400 Q 35,345 55,330 Q 42,365 35,400 Z" fill="#388e3c" />
+    <path d="M 30,400 Q 55,355 75,345 Q 55,375 48,400 Z" fill="#4f7a4a" />
+
+    <!-- Grass Right -->
+    <path d="M 350,400 Q 360,350 350,330 Q 370,355 375,400 Z" fill="#388e3c" />
+    <path d="M 370,400 Q 385,340 405,325 Q 395,365 395,400 Z" fill="#388e3c" />
+    <path d="M 385,400 Q 400,355 415,345 Q 405,375 405,400 Z" fill="#4f7a4a" />
+
+  </g>
+</svg>

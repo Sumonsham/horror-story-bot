@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- Back Canal Mud Banks -->
+  <path d="M-10,250 Q70,225 150,255 L160,285 L-10,295 Z" fill="#5e4636" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M-10,250 Q60,240 110,265 L100,285 L-10,295 Z" fill="#7c5640" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  
+  <path d="M250,250 Q330,220 410,245 L410,295 L240,285 Z" fill="#5e4636" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M290,245 Q360,230 410,255 L410,285 L280,275 Z" fill="#7c5640" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M330,240 Q370,235 410,248 L410,265 L325,260 Z" fill="#b0906c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Background Reeds & Wild Grass on Banks -->
+  <path d="M15,260 L20,180 L35,265 Z" fill="#183e29" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M30,265 L45,160 L55,265 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M48,265 L65,190 L75,270 Z" fill="#183e29" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M70,270 L90,175 L98,275 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M330,255 L320,170 L342,260 Z" fill="#183e29" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M350,255 L355,150 L370,255 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M370,255 L385,185 L395,260 Z" fill="#183e29" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Cattail Heads -->
+  <path d="M41,175 Q44,155 48,175 Q44,195 41,175 Z" fill="#5e4636" stroke="#1b1410" stroke-width="4"/>
+  <line x1="44" y1="195" x2="44" y2="215" stroke="#1b1410" stroke-width="4"/>
+  <path d="M352,165 Q356,145 360,165 Q356,185 352,165 Z" fill="#7c5640" stroke="#1b1410" stroke-width="4"/>
+  <line x1="356" y1="185" x2="356" y2="205" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Weathered Bamboo Poles in Swamp Water -->
+  <polygon points="90,290 85,190 97,188 102,290" fill="#7c5640" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="85,190 97,188 95,183 83,185" fill="#b0906c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <line x1="88" y1="225" x2="99" y2="223" stroke="#1b1410" stroke-width="4"/>
+  <line x1="90" y1="255" x2="101" y2="253" stroke="#1b1410" stroke-width="4"/>
+
+  <polygon points="108,300 115,210 126,212 120,300" fill="#5e4636" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="115,210 126,212 124,206 113,205" fill="#7c5640" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <line x1="113" y1="245" x2="124" y2="247" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Main Swamp Canal Water Body -->
+  <path d="M-10,270 Q200,245 410,270 L410,400 L-10,400 Z" fill="#183e29" stroke="#1b1410" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Canal Cel Shading (Stagnant Depth Layers) -->
+  <path d="M-10,315 Q190,295 410,315 L410,400 L-10,400 Z" fill="#183e29" stroke="#1b1410" stroke-width="5"/>
+  <path d="M-10,275 Q200,250 410,275 L410,310 Q200,285 -10,310 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Pre-Dawn Skylight Reflections on Still Water -->
+  <path d="M140,280 Q200,274 265,280 Q200,286 140,280 Z" fill="#ffcc80" stroke="#1b1410" stroke-width="4"/>
+  <path d="M115,296 Q195,290 290,296 Q195,303 115,296 Z" fill="#ffcc80" stroke="#1b1410" stroke-width="4"/>
+  <path d="M160,312 Q215,307 270,312 Q215,317 160,312 Z" fill="#ffcc80" stroke="#1b1410" stroke-width="4"/>
+  <path d="M130,328 Q220,321 310,328 Q220,336 130,328 Z" fill="#ffcc80" stroke="#1b1410" stroke-width="4"/>
+  <path d="M180,345 Q235,340 285,345 Q235,350 180,345 Z" fill="#ffcc80" stroke="#1b1410" stroke-width="4"/>
+  <path d="M150,362 Q225,356 300,362 Q225,369 150,362 Z" fill="#ffcc80" stroke="#1b1410" stroke-width="4"/>
+  <path d="M200,378 Q240,375 280,378 Q240,382 200,378 Z" fill="#ffcc80" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Foreground Canal Mud Shore (Left) -->
+  <path d="M-10,340 Q50,345 65,370 Q75,390 85,400 L-10,400 Z" fill="#5e4636" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M-10,340 Q30,345 45,375 Q55,395 60,400 L-10,400 Z" fill="#7c5640" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M-5,355 Q15,355 25,375 L5,395 L-5,395 Z" fill="#b0906c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Foreground Canal Mud Shore (Right) -->
+  <path d="M330,400 Q345,370 375,360 Q395,355 410,358 L410,400 Z" fill="#5e4636" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M355,400 Q365,380 390,370 Q400,368 410,370 L410,400 Z" fill="#7c5640" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Distant Floating Weeds & Duckweed Patches -->
+  <ellipse cx="60" cy="285" rx="18" ry="5" fill="#3e5a42" stroke="#1b1410" stroke-width="4"/>
+  <ellipse cx="320" cy="288" rx="22" ry="6" fill="#3e5a42" stroke="#1b1410" stroke-width="4"/>
+  <ellipse cx="350" cy="295" rx="15" ry="4" fill="#183e29" stroke="#1b1410" stroke-width="4"/>
+  <ellipse cx="75" cy="300" rx="14" ry="4" fill="#3e5a42" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Bengali Water Hyacinth (Kachuripana) Clump - Midground Right -->
+  <g>
+    <!-- Hyacinth Leaves -->
+    <path d="M245,315 C235,300 250,290 260,300 C270,290 285,300 275,315 C268,325 252,325 245,315 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="4"/>
+    <path d="M250,312 C245,302 255,296 260,303 C265,296 275,302 270,312 Z" fill="#ffcc80" stroke="#1b1410" stroke-width="4"/>
+
+    <path d="M270,325 C260,310 275,300 285,310 C295,300 310,310 300,325 C293,335 277,335 270,325 Z" fill="#183e29" stroke="#1b1410" stroke-width="4"/>
+    <path d="M276,322 C271,313 280,306 286,312 C291,306 299,313 294,322 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="4"/>
+
+    <path d="M225,328 C215,315 228,305 238,315 C248,305 260,315 250,328 C244,337 231,337 225,328 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="4"/>
+    <ellipse cx="238" cy="320" rx="6" ry="4" fill="#ffcc80" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Hyacinth Bulbous Base / Water Rim -->
+    <ellipse cx="265" cy="330" rx="38" ry="9" fill="#183e29" stroke="#1b1410" stroke-width="5"/>
+    <path d="M235,332 Q265,325 295,332" stroke="#ffcc80" stroke-width="4" fill="none"/>
+  </g>
+
+  <!-- Large Stagnant Water-Lily / Lotus Pad with Notch - Center Left -->
+  <g>
+    <path d="M95,340 C95,320 125,310 145,320 C165,310 195,320 195,340 C195,360 165,370 147,350 C130,370 95,360 95,340 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Pad cel-shade inner ring -->
+    <path d="M110,340 C110,328 130,322 145,328 C160,322 180,328 180,340 C180,352 160,358 147,344 C135,358 110,352 110,340 Z" fill="#183e29" stroke="#1b1410" stroke-width="4"/>
+    <!-- Skylight highlight rim catching dawn light -->
+    <path d="M125,322 Q145,316 168,322" stroke="#ffcc80" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <!-- Leaf veins -->
+    <line x1="146" y1="337" x2="120" y2="330" stroke="#1b1410" stroke-width="4"/>
+    <line x1="146" y1="337" x2="172" y2="330" stroke="#1b1410" stroke-width="4"/>
+    <line x1="146" y1="337" x2="135" y2="355" stroke="#1b1410" stroke-width="4"/>
+    <line x1="146" y1="337" x2="160" y2="355" stroke="#1b1410" stroke-width="4"/>
+  </g>
+
+  <!-- Smaller Foreground Lilypad -->
+  <g>
+    <path d="M45,375 C45,362 65,355 80,362 C95,355 115,362 115,375 C115,390 95,396 81,382 C70,396 45,390 45,375 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M60,360 Q80,356 100,360" stroke="#ffcc80" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <line x1="80" y1="373" x2="80" y2="362" stroke="#1b1410" stroke-width="4"/>
+  </g>
+
+  <!-- Large Foreground Floating Weed Cluster (Kachuripana) - Touching Bottom -->
+  <g>
+    <!-- Base Algae/Root Mat -->
+    <ellipse cx="205" cy="396" rx="60" ry="14" fill="#183e29" stroke="#1b1410" stroke-width="5"/>
+    
+    <!-- Big Thick Leaves -->
+    <path d="M150,385 C140,365 160,350 175,365 C190,350 210,365 200,385 C190,400 160,400 150,385 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M158,380 C152,368 165,358 175,369 C185,358 197,368 190,380 Z" fill="#183e29" stroke="#1b1410" stroke-width="4"/>
+    <!-- Dawn Specular Edge -->
+    <path d="M165,358 Q175,352 186,358" stroke="#ffcc80" stroke-width="5" stroke-linecap="round" fill="none"/>
+
+    <path d="M195,380 C185,355 210,340 225,355 C240,340 265,355 255,380 C245,400 205,400 195,380 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M205,375 C198,360 215,350 225,361 C235,350 250,360 243,375 Z" fill="#183e29" stroke="#1b1410" stroke-width="4"/>
+    <path d="M214,348 Q226,342 238,348" stroke="#ffcc80" stroke-width="5" stroke-linecap="round" fill="none"/>
+
+    <!-- Small central uncurling shoot -->
+    <path d="M218,360 Q225,338 230,360 Z" fill="#b0906c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    
+    <!-- Swelling Bulb Stems -->
+    <ellipse cx="178" cy="392" rx="14" ry="9" fill="#3e5a42" stroke="#1b1410" stroke-width="4"/>
+    <ellipse cx="230" cy="390" rx="16" ry="10" fill="#3e5a42" stroke="#1b1410" stroke-width="4"/>
+    <ellipse cx="205" cy="395" rx="15" ry="8" fill="#ffcc80" stroke="#1b1410" stroke-width="4"/>
+  </g>
+
+  <!-- Right Foreground Weed Pad -->
+  <g>
+    <ellipse cx="330" cy="385" rx="28" ry="9" fill="#183e29" stroke="#1b1410" stroke-width="5"/>
+    <path d="M312,382 C308,370 322,362 330,370 C338,362 352,370 346,382 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="4"/>
+    <path d="M323,365 Q330,361 338,365" stroke="#ffcc80" stroke-width="4" stroke-linecap="round" fill="none"/>
+  </g>
+
+  <!-- Stagnant canal surface scum dots / tiny duckweeds -->
+  <circle cx="120" cy="308" r="4" fill="#3e5a42" stroke="#1b1410" stroke-width="3"/>
+  <circle cx="129" cy="309" r="3" fill="#ffcc80" stroke="#1b1410" stroke-width="2"/>
+  <circle cx="215" cy="302" r="4" fill="#3e5a42" stroke="#1b1410" stroke-width="3"/>
+  <circle cx="310" cy="345" r="5" fill="#3e5a42" stroke="#1b1410" stroke-width="3"/>
+  <circle cx="302" cy="348" r="3" fill="#ffcc80" stroke="#1b1410" stroke-width="2"/>
+  <circle cx="70" cy="335" r="5" fill="#183e29" stroke="#1b1410" stroke-width="3"/>
+</svg>

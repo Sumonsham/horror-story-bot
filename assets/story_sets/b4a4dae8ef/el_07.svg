@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Bengali Cartoon Style: Night Roadside Puddles with Broken Edges -->
+  
+  <!-- Back Foliage & High Grass Tufts -->
+  <g stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Far Left Grass -->
+    <path d="M 25 240 C 20 190 5 160 0 150 C 15 165 30 195 35 235 Z" fill="#163824"/>
+    <path d="M 35 245 C 40 180 50 145 65 130 C 60 160 55 195 48 245 Z" fill="#284c3a"/>
+    <path d="M 48 245 C 65 190 85 165 105 155 C 90 185 75 215 62 250 Z" fill="#163824"/>
+    
+    <!-- Far Right Grass & Bushes -->
+    <path d="M 330 235 C 325 180 315 150 295 135 C 320 155 330 185 340 230 Z" fill="#163824"/>
+    <path d="M 345 240 C 355 175 375 140 395 125 C 385 160 375 195 360 240 Z" fill="#284c3a"/>
+    <path d="M 365 245 C 380 195 395 170 405 160 C 398 190 390 220 380 250 Z" fill="#163824"/>
+  </g>
+
+  <!-- Upper Broken Road Bank (Tier 1) -->
+  <g stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Elevated Mud Bank Shadow -->
+    <path d="M 15 255 L 75 235 L 155 240 L 250 225 L 340 240 L 385 250 L 390 280 L 325 295 L 230 280 L 140 295 L 50 285 L 10 275 Z" fill="#5a4232"/>
+    <!-- Elevated Mud Bank Top Surface -->
+    <path d="M 15 255 L 80 230 L 160 235 L 245 220 L 335 232 L 385 245 L 370 265 L 325 255 L 240 250 L 150 260 L 65 255 L 10 270 Z" fill="#7a6650"/>
+  </g>
+
+  <!-- Distant Shallow Mud Puddle (Upper Road) -->
+  <g stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Puddle Cavity Shadow -->
+    <path d="M 165 235 C 190 230 240 230 265 238 C 285 245 270 255 240 256 C 205 258 175 255 155 250 C 145 245 150 238 165 235 Z" fill="#284c3a"/>
+    <!-- Water Surface -->
+    <path d="M 168 238 C 195 233 238 233 260 240 C 275 245 260 252 235 253 C 202 254 176 251 160 247 C 153 243 158 239 168 238 Z" fill="#163824"/>
+    <!-- Yellow Reflection Streak -->
+    <ellipse cx="215" cy="244" rx="28" ry="4" fill="#ffd269"/>
+    <ellipse cx="235" cy="247" rx="10" ry="2" fill="#ffd269"/>
+  </g>
+
+  <!-- Broken Asphalt / Road Chunks & Edges (Mid Tier) -->
+  <g stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Left Broken Slab Underlayer -->
+    <polygon points="30,285 95,275 125,310 45,325" fill="#5a4232"/>
+    <!-- Left Broken Slab Top -->
+    <polygon points="32,285 90,277 118,300 48,312" fill="#7a6650"/>
+    
+    <!-- Center-Right Jagged Broken Edge -->
+    <polygon points="260,265 315,260 360,285 340,310 280,295" fill="#5a4232"/>
+    <polygon points="265,265 312,262 348,283 330,300 282,288" fill="#64483a"/>
+
+    <!-- Small Loose Mud Clods & Broken Bricks -->
+    <polygon points="125,270 145,265 150,278 130,282" fill="#64483a"/>
+    <polygon points="127,270 143,267 140,275 130,276" fill="#7a6650"/>
+    
+    <polygon points="230,280 250,275 255,290 235,292" fill="#64483a"/>
+    <polygon points="232,280 248,277 245,285 235,286" fill="#7a6650"/>
+  </g>
+
+  <!-- Main Central Road Bed (Lower Surface around main puddles) -->
+  <g stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Base Lower Ground -->
+    <path d="M 0 310 L 60 300 L 140 315 L 220 295 L 305 310 L 400 290 L 400 400 L 0 400 Z" fill="#5a4232"/>
+    <!-- Moist Dirt Variations -->
+    <path d="M 0 330 Q 80 320 130 335 Q 230 300 310 330 Q 370 310 400 325 L 400 400 L 0 400 Z" fill="#64483a"/>
+  </g>
+
+  <!-- Large Main Puddle (Left-Center) -->
+  <g stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Puddle Outer Hollow (Earth Rim) -->
+    <path d="M 45 330 C 90 310 180 315 225 330 C 255 340 250 365 210 380 C 160 395 80 390 45 375 C 20 360 20 340 45 330 Z" fill="#284c3a"/>
+    <!-- Deep Water Body -->
+    <path d="M 55 335 C 95 320 175 322 215 336 C 240 345 238 362 202 374 C 158 387 88 382 55 368 C 32 355 35 342 55 335 Z" fill="#163824"/>
+    <!-- Cel Shade Inside Water (Dark Rim / Depth) -->
+    <path d="M 55 335 C 95 320 175 322 215 336 C 200 348 140 350 80 355 C 50 358 38 348 55 335 Z" fill="#1b1410" opacity="0.3"/>
+    
+    <!-- Bold Night Light/Moon Reflections (#ffd269) -->
+    <path d="M 100 342 C 135 338 170 340 190 346 C 175 352 145 352 110 350 C 95 349 90 344 100 342 Z" fill="#ffd269"/>
+    <ellipse cx="85" cy="355" rx="22" ry="5" fill="#ffd269"/>
+    <ellipse cx="140" cy="362" rx="35" ry="6" fill="#ffd269"/>
+    <ellipse cx="165" cy="372" rx="16" ry="3" fill="#ffd269"/>
+    <circle cx="70" cy="363" r="3" fill="#ffd269"/>
+
+    <!-- Ripple Lines in Main Puddle -->
+    <path d="M 120 334 Q 145 332 170 335" fill="none" stroke="#284c3a" stroke-width="4"/>
+    <path d="M 60 358 Q 80 366 110 367" fill="none" stroke="#284c3a" stroke-width="4"/>
+  </g>
+
+  <!-- Secondary Overflow Puddle (Right) -->
+  <g stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Puddle Cavity -->
+    <path d="M 255 335 C 290 325 355 330 380 345 C 395 355 385 372 355 380 C 320 390 270 385 248 370 C 235 355 240 340 255 335 Z" fill="#284c3a"/>
+    <!-- Water Surface -->
+    <path d="M 262 340 C 292 332 348 335 370 348 C 382 356 372 368 348 374 C 318 382 275 378 258 366 C 248 355 250 344 262 340 Z" fill="#163824"/>
+    
+    <!-- Yellow Reflection Shapes -->
+    <path d="M 285 348 C 310 344 335 346 350 352 C 335 356 315 356 295 354 Z" fill="#ffd269"/>
+    <ellipse cx="320" cy="362" rx="24" ry="5" fill="#ffd269"/>
+    <ellipse cx="285" cy="364" rx="10" ry="3" fill="#ffd269"/>
+  </g>
+
+  <!-- Puddle Splash Drops / Small Trickles -->
+  <g stroke="#1b1410" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Small Connected Trickle between puddles -->
+    <path d="M 220 352 Q 238 346 250 352 Q 238 358 220 352 Z" fill="#163824"/>
+    <!-- Tiny Mud Puddle Pockets -->
+    <ellipse cx="235" cy="320" rx="9" ry="4" fill="#163824"/>
+    <ellipse cx="236" cy="320" rx="4" ry="1.5" fill="#ffd269"/>
+
+    <ellipse cx="30" cy="385" rx="12" ry="5" fill="#163824"/>
+    <ellipse cx="31" cy="385" rx="5" ry="2" fill="#ffd269"/>
+  </g>
+
+  <!-- Broken Road Bricks and Stones Scattered Along Edges -->
+  <g stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Traditional Bangla Terracotta Roadside Brick Chunks -->
+    <!-- Brick 1 (Left near puddle edge) -->
+    <polygon points="15,340 40,332 52,348 25,358" fill="#64483a"/>
+    <polygon points="18,340 38,335 48,346 27,351" fill="#7a6650"/>
+
+    <!-- Brick 2 (Center dividing puddle) -->
+    <polygon points="225,360 250,350 262,365 235,376" fill="#5a4232"/>
+    <polygon points="228,360 248,353 256,363 237,370" fill="#64483a"/>
+
+    <!-- Half-buried Stone (Right foreground) -->
+    <path d="M 365 375 C 368 360 388 360 395 372 C 398 382 385 390 370 388 Z" fill="#7a6650"/>
+    <path d="M 372 385 C 382 386 392 380 392 374 C 388 376 378 378 372 385 Z" fill="#5a4232"/>
+
+    <!-- Loose Round Mud Clods -->
+    <ellipse cx="110" cy="315" rx="8" ry="5" fill="#64483a"/>
+    <ellipse cx="185" cy="310" rx="6" ry="4" fill="#7a6650"/>
+    <ellipse cx="280" cy="388" rx="9" ry="5" fill="#5a4232"/>
+  </g>
+
+  <!-- Foreground Wild Grass & Wet Reeds (Anchored to y=400 bottom edge) -->
+  <g stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Left Bottom Corner Grass Clump -->
+    <path d="M -5 400 C 0 350 5 320 18 305 C 15 335 15 365 10 400 Z" fill="#163824"/>
+    <path d="M 8 400 C 18 340 35 310 50 295 C 40 330 32 370 25 400 Z" fill="#284c3a"/>
+    <path d="M 22 400 C 35 355 55 335 72 325 C 58 355 45 380 38 400 Z" fill="#163824"/>
+
+    <!-- Center Mud Tufts Sprouting Around Main Puddle Rim -->
+    <path d="M 125 400 C 128 375 125 360 115 350 C 130 360 135 380 138 400 Z" fill="#284c3a"/>
+    <path d="M 136 400 C 145 370 155 355 170 348 C 162 370 152 385 150 400 Z" fill="#163824"/>
+
+    <!-- Right Mid-Ground/Foreground Weed Patch -->
+    <path d="M 290 400 C 292 370 285 348 275 335 C 295 348 298 375 302 400 Z" fill="#163824"/>
+    <path d="M 302 400 C 310 360 325 335 340 320 C 332 350 322 380 320 400 Z" fill="#284c3a"/>
+    <path d="M 325 400 C 342 365 362 345 380 340 C 368 365 352 385 345 400 Z" fill="#163824"/>
+
+    <!-- Extreme Bottom Right Edge Blades (Reaching up into scene) -->
+    <path d="M 365 400 C 375 370 390 350 405 345 C 398 370 388 388 385 400 Z" fill="#284c3a"/>
+    <path d="M 388 400 C 395 375 402 365 410 360 C 405 380 402 390 400 400 Z" fill="#163824"/>
+  </g>
+
+  <!-- Puddle Water Surface Highlight Sparkles -->
+  <g stroke="#1b1410" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Star Glint 1 in Big Puddle -->
+    <path d="M 185 360 L 185 368 M 181 364 L 189 364" stroke="#ffd269"/>
+    <!-- Star Glint 2 in Right Puddle -->
+    <path d="M 345 358 L 345 364 M 342 361 L 348 361" stroke="#ffd269"/>
+  </g>
+</svg>
