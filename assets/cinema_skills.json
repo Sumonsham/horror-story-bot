@@ -38,9 +38,9 @@
    "source_title": "Japanese horror",
    "url": "https://en.wikipedia.org/wiki/Japanese_horror",
    "day": "2026-12-08",
-   "used": 7,
+   "used": 8,
    "score": 0.0,
-   "last_used": "2026-12-17@14"
+   "last_used": "2026-12-20@20"
   },
   {
    "id": "c3c882e5a4",
@@ -80,9 +80,9 @@
    "source_title": "Rule of thirds",
    "url": "https://en.wikipedia.org/wiki/Rule_of_thirds",
    "day": "2026-12-10",
-   "used": 5,
+   "used": 6,
    "score": 0.0,
-   "last_used": "2026-12-17@14"
+   "last_used": "2026-12-20@20"
   },
   {
    "id": "f006fc1b24",
@@ -178,9 +178,9 @@
    "source_title": "Dutch angle",
    "url": "https://en.wikipedia.org/wiki/Dutch_angle",
    "day": "2026-12-16",
-   "used": 2,
+   "used": 3,
    "score": 0.0,
-   "last_used": "2026-12-16@20"
+   "last_used": "2026-12-20@20"
   },
   {
    "id": "59c4a1505b",
@@ -262,8 +262,9 @@
    "source_title": "Point-of-view shot",
    "url": "https://en.wikipedia.org/wiki/Point-of-view_shot",
    "day": "2026-12-20",
-   "used": 0,
-   "score": 0.0
+   "used": 1,
+   "score": 0.0,
+   "last_used": "2026-12-20@20"
   },
   {
    "id": "b667e2c5e1",
@@ -486,6 +487,12 @@
    "d5870b45c4",
    "9814c489e9",
    "b667e2c5e1"
+  ],
+  "2026-12-20@20": [
+   "f051184fab",
+   "e89e4c9abf",
+   "3990e88fef",
+   "9fa2d1d312"
   ]
  },
  "studied": [
