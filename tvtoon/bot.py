@@ -128,6 +128,16 @@ def part_spec(ep, si, lines, subs, line_wavs, dur, W, H, fps):
     anchors = _transform_anchor(base)
     texts = [str(ln.get("text", "")).strip() for ln in lines]
     spec["part_text"] = " ".join(str(ln.get(x_, "")) for ln in lines for x_ in ("text", "en", "action"))[:6000]
+    try:                                                   # (owner, 20 Dec 2026, a reference clip) a new outdoor village
+        # place opens on the WHOLE village seen from above (tvtoon/overview.py): houses, pond, paths, mist, stars - and
+        # blinking fairy lights on the roofs when the story is festive
+        if spec.get("new_place") and not spec.get("establish_ext") and os.environ.get("TVTOON_OVERVIEW", "1") != "0" \
+                and base.get("location") in ("village_courtyard", "village_road", "pukur_ghat") and spec.get("duration", 99) > 7:
+            spec["establish_ext"] = "village_overview"
+            w_ = spec.setdefault("world", {})
+            w_["festive_text"] = (str(ep.get("title", "")) + " " + spec["part_text"])[:3000]
+    except Exception:
+        pass
     for actor, (mode, txt) in list(anchors.items()):          # a hook taken from after the change: already a ghost
         if txt in texts:
             continue
