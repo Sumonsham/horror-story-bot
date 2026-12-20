@@ -10,9 +10,9 @@
    "source_title": "Japanese horror",
    "url": "https://en.wikipedia.org/wiki/Japanese_horror",
    "day": "2026-12-08",
-   "used": 6,
+   "used": 7,
    "score": 0.0,
-   "last_used": "2026-12-16@20"
+   "last_used": "2026-12-20@14"
   },
   {
    "id": "1c61710c85",
@@ -220,9 +220,9 @@
    "source_title": "Film noir",
    "url": "https://en.wikipedia.org/wiki/Film_noir",
    "day": "2026-12-18",
-   "used": 3,
+   "used": 4,
    "score": 0.0,
-   "last_used": "2026-12-19@20"
+   "last_used": "2026-12-20@14"
   },
   {
    "id": "e03ac57798",
@@ -237,6 +237,47 @@
    "used": 1,
    "score": 0.0,
    "last_used": "2026-12-18@20"
+  },
+  {
+   "id": "9533f89229",
+   "kind": "camera",
+   "name": "Predatory Subjective Prowl Tracking",
+   "how": "Mount a mobile camera at human eye level and physically advance through environment obstacles toward an unaware subject, utilizing natural ambulatory swaying to emulate a living entity's gaze. Keep foreground foliage or architectural doorframes brushing past the lens borders to establish physical stalking presence.",
+   "check": "The shot advances continuously toward an oblivious subject with organic walking motion and peripheral occlusions, establishing an unseen stalker's viewpoint.",
+   "source": "wikipedia",
+   "source_title": "Point-of-view shot",
+   "url": "https://en.wikipedia.org/wiki/Point-of-view_shot",
+   "day": "2026-12-20",
+   "used": 1,
+   "score": 0.0,
+   "last_used": "2026-12-20@14"
+  },
+  {
+   "id": "f051184fab",
+   "kind": "camera",
+   "name": "Cheek-to-Cheek Proximate Observer Framing",
+   "how": "Position the camera directly alongside a performer's cheekbone and ear on a normal focal length lens, aligning the optical axis precisely with their directional gaze while keeping their head just outside or brushing the extreme edge of frame. Maintain this close alignment during head turns to place the viewer as an unseen phantom observer sharing the subject's exact spatial perspective.",
+   "check": "The camera operates immediately adjacent to the subject's face, matching their exact view angle without fully replacing the physical character with a first-person lens.",
+   "source": "wikipedia",
+   "source_title": "Point-of-view shot",
+   "url": "https://en.wikipedia.org/wiki/Point-of-view_shot",
+   "day": "2026-12-20",
+   "used": 0,
+   "score": 0.0
+  },
+  {
+   "id": "b667e2c5e1",
+   "kind": "editing",
+   "name": "Triadic Subjective Reaction Sequencing",
+   "how": "Cut sequentially across three precise beats: establish a character fixating their eyeline off-screen, cut abruptly to a subjective point-of-view shot revealing the horrific anomaly, and immediately cut back to an intensified tighter close-up capturing their involuntary facial panic. Maintain strict spatial eyeline continuity between the looking shot and the subjective reveal.",
+   "check": "The sequence follows an unbroken three-shot cadence of looker, subjective target, and immediate tight reactive expression to tether emotional dread to the perspective.",
+   "source": "wikipedia",
+   "source_title": "Point-of-view shot",
+   "url": "https://en.wikipedia.org/wiki/Point-of-view_shot",
+   "day": "2026-12-20",
+   "used": 1,
+   "score": 0.0,
+   "last_used": "2026-12-20@14"
   }
  ],
  "days": {
@@ -303,6 +344,12 @@
   "2026-12-19": {
    "sources": [],
    "new": 0
+  },
+  "2026-12-20": {
+   "sources": [
+    "wikipedia"
+   ],
+   "new": 3
   }
  },
  "uses": {
@@ -433,6 +480,12 @@
    "d5870b45c4",
    "20e52cfd28",
    "546f72ed38"
+  ],
+  "2026-12-20@14": [
+   "9533f89229",
+   "d5870b45c4",
+   "9814c489e9",
+   "b667e2c5e1"
   ]
  },
  "studied": [
@@ -447,6 +500,8 @@
   "wiki:Dutch angle",
   "writer:James Wan (The Conjuring)",
   "writer:Val Lewton's RKO horror (Cat People)",
-  "wiki:Film noir"
+  "wiki:Film noir",
+  "wiki:Point-of-view shot",
+  "writer:Gopal Bhar Bengali animated series"
  ]
 }
