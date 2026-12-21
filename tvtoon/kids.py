@@ -355,7 +355,7 @@ def _match(name, ids=None):
         if ids and cid not in ids:
             continue
         for w in words:
-            if re.search(r"(?<![a-zঀ-৿ऀ-ॿ])" + re.escape(w.lower()) + r"(?![a-z])", n):
+            if re.search(r"(?<![a-zঀ-৿ऀ-ॿ])" + re.escape(w.lower()) + r"(?![a-zঀ-৿ऀ-ॿ])", n):   # (21 Dec 2026) 'দুর্গাচরণ' is not Durga
                 if best is None or len(w) > best[1]:
                     best = (cid, len(w))
     return best[0] if best else None
