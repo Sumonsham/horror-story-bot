@@ -145,11 +145,19 @@ def gemini_text(prompt, timeout=180):
             if (key, model) in _OUT:
                 continue
             try:
-                r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-                                  headers={"x-goog-api-key": key}, timeout=timeout,
-                                  json={"contents": [{"parts": [{"text": prompt}]}],
-                                        "generationConfig": {"temperature": 0.7, "maxOutputTokens": 16000,
-                                                             "thinkingConfig": {"thinkingBudget": 0}}})
+                gc = {"temperature": 0.7, "maxOutputTokens": 16000}
+                if (model, "think") not in _OUT:
+                    gc["thinkingConfig"] = {"thinkingBudget": 0}
+                url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+                r = requests.post(url, headers={"x-goog-api-key": key}, timeout=timeout,
+                                  json={"contents": [{"parts": [{"text": prompt}]}], "generationConfig": gc})
+                if r.status_code == 400 and "thinkingConfig" in gc:
+                    # (21 Dec 2026) gemini-flash-lite-latest answered 400 to every set-studio request: a thinking-only
+                    # model refuses thinkingBudget 0 -> ask again without it (remembered for this run)
+                    _OUT.add((model, "think"))
+                    gc.pop("thinkingConfig")
+                    r = requests.post(url, headers={"x-goog-api-key": key}, timeout=timeout,
+                                      json={"contents": [{"parts": [{"text": prompt}]}], "generationConfig": gc})
                 if r.ok:
                     parts = r.json()["candidates"][0]["content"]["parts"]
                     txt = "".join(p.get("text", "") for p in parts if not p.get("thought"))
@@ -157,7 +165,8 @@ def gemini_text(prompt, timeout=180):
                         return txt
                     why.append(f"{model}: empty")
                 else:
-                    why.append(f"key{ki + 1} {model}: {r.status_code}")
+                    why.append(f"key{ki + 1} {model}: {r.status_code}"
+                               + (f" {r.text[:120]!r}" if r.status_code == 400 else ""))
                     if r.status_code in (429, 403, 404):
                         _OUT.add((key, model))         # (not asked again in this run)
             except Exception as e:

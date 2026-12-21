@@ -525,7 +525,10 @@ class Perf:
             if gname == "offer" and any(a_ <= t <= b_ for a_, b_ in getattr(self, "near_talk", [])):
                 gname = "small_explain"                    # the listener stands too close for a palm held out
             if sp[5] in ("surprised", "scared"):
-                gname = "scared" if sp[5] == "scared" else "raise_hand"
+                # (21 Dec 2026, QA: a surprised speaker held one arm straight up for the whole line - stiff) a
+                # surprised speaker's hand goes to the chest
+                gname = "scared" if sp[5] == "scared" else (
+                    "raise_hand" if os.environ.get("TVTOON_SURPRISE_UP") == "1" else "hand_chest")
             if sp[5] == "laughing":
                 gname = "belly_laugh"
             if sp[5] == "angry":
