@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <g id="bengali-pond-day">
+    <!-- Back Bank / Muddy Earth -->
+    <path d="M 0 170 Q 200 150 400 170 L 400 240 Q 200 210 0 240 Z" fill="#6e5440" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <path d="M 0 185 Q 200 165 400 185 L 400 200 Q 200 180 0 200 Z" fill="#8e5e44" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Lush Grass Behind Pond -->
+    <path d="M 0 175 Q 100 150 200 165 Q 300 150 400 175 L 400 170 Q 300 145 200 160 Q 100 145 0 170 Z" fill="#4f7a4a" stroke="#1b1410" stroke-width="5" />
+
+    <!-- The Pond Water Surface -->
+    <path d="M 0 220 Q 200 190 400 220 L 400 380 Q 200 410 0 380 Z" fill="#6f9a58" stroke="#1b1410" stroke-width="6" stroke-linejoin="round" />
+    
+    <!-- Water Inner Shading / Depth -->
+    <path d="M 25 240 Q 200 215 375 240 L 375 360 Q 200 385 25 360 Z" fill="#4f7a4a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+    <!-- Water Ripple Accents -->
+    <path d="M 80 270 Q 120 265 150 275" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round" />
+    <path d="M 220 310 Q 270 300 310 315" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round" />
+    <path d="M 130 340 Q 160 335 190 345" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round" />
+
+    <!-- Front Muddy Bank -->
+    <path d="M 0 350 Q 200 330 400 350 L 400 400 L 0 400 Z" fill="#6e5440" stroke="#1b1410" stroke-width="6" stroke-linejoin="round" />
+    <!-- Front Bank Highlight/Texture -->
+    <path d="M 0 365 Q 200 345 400 365 L 400 380 Q 200 360 0 380 Z" fill="#cdb592" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Ghat Steps on the Right -->
+    <polygon points="310,340 390,320 390,335 310,360" fill="#cdb592" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <polygon points="295,360 390,335 390,350 295,380" fill="#8e5e44" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <polygon points="280,380 390,350 390,365 280,400" fill="#cdb592" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+    <!-- Water Lilies / Pads (Left) -->
+    <!-- Pad 1 -->
+    <path d="M 70 290 C 50 270 90 250 110 275 Z" fill="#4f7a4a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <line x1="90" y1="272" x2="105" y2="274" stroke="#1b1410" stroke-width="4" stroke-linecap="round" />
+    <!-- Flower 1 (White/Cream #fff1c8) -->
+    <circle cx="85" cy="265" r="9" fill="#fff1c8" stroke="#1b1410" stroke-width="4" />
+    <circle cx="85" cy="265" r="4" fill="#6e5440" stroke="#1b1410" stroke-width="3" />
+
+    <!-- Pad 2 -->
+    <path d="M 130 320 C 110 300 150 280 170 305 Z" fill="#6f9a58" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <line x1="150" y1="302" x2="165" y2="304" stroke="#1b1410" stroke-width="4" stroke-linecap="round" />
+    <!-- Flower 2 -->
+    <circle cx="145" cy="295" r="11" fill="#fff1c8" stroke="#1b1410" stroke-width="4" />
+    <circle cx="145" cy="295" r="4" fill="#6e5440" stroke="#1b1410" stroke-width="3" />
+
+    <!-- Pad 3 -->
+    <path d="M 230 260 C 210 240 250 220 270 245 Z" fill="#4f7a4a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <line x1="250" y1="242" x2="265" y2="244" stroke="#1b1410" stroke-width="4" stroke-linecap="round" />
+
+    <!-- Reed / Cattail Group (Left Foreground) -->
+    <!-- Stems -->
+    <line x1="30" y1="380" x2="25" y2="280" stroke="#1b1410" stroke-width="5" stroke-linecap="round" />
+    <line x1="40" y1="375" x2="45" y2="260" stroke="#1b1410" stroke-width="5" stroke-linecap="round" />
+    <line x1="50" y1="385" x2="60" y2="290" stroke="#1b1410" stroke-width="5" stroke-linecap="round" />
+    <!-- Cattail Heads -->
+    <ellipse cx="25" cy="280" rx="6" ry="22" fill="#6e5440" stroke="#1b1410" stroke-width="4" />
+    <ellipse cx="45" cy="260" rx="6" ry="25" fill="#8e5e44" stroke="#1b1410" stroke-width="4" />
+    <ellipse cx="60" cy="290" rx="5" ry="18" fill="#6e5440" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Reed / Cattail Group (Right, near steps) -->
+    <!-- Stems -->
+    <line x1="240" y1="370" x2="235" y2="290" stroke="#1b1410" stroke-width="5" stroke-linecap="round" />
+    <line x1="250" y1="375" x2="255" y2="270" stroke="#1b1410" stroke-width="5" stroke-linecap="round" />
+    <!-- Cattail Heads -->
+    <ellipse cx="235" cy="290" rx="5" ry="18" fill="#8e5e44" stroke="#1b1410" stroke-width="4" />
+    <ellipse cx="255" cy="270" rx="6" ry="20" fill="#6e5440" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Bush / Foliage Clump Left Back -->
+    <circle cx="30" cy="180" r="25" fill="#6f9a58" stroke="#1b1410" stroke-width="5" />
+    <circle cx="55" cy="170" r="30" fill="#4f7a4a" stroke="#1b1410" stroke-width="5" />
+    <circle cx="85" cy="180" r="22" fill="#6f9a58" stroke="#1b1410" stroke-width="5" />
+
+    <!-- Bush / Foliage Clump Center Back -->
+    <circle cx="200" cy="170" r="28" fill="#4f7a4a" stroke="#1b1410" stroke-width="5" />
+    <circle cx="225" cy="165" r="25" fill="#6f9a58" stroke="#1b1410" stroke-width="5" />
+
+    <!-- Separate Grass Blades (Rich detail, no blobs) -->
+    <path d="M 15 365 L 10 330 L 20 360 Z" fill="#6f9a58" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <path d="M 22 360 L 25 320 L 32 355 Z" fill="#4f7a4a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    
+    <path d="M 180 355 L 185 320 L 192 350 Z" fill="#6f9a58" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <path d="M 190 355 L 200 310 L 205 350 Z" fill="#4f7a4a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <path d="M 320 360 L 330 325 L 335 355 Z" fill="#6f9a58" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+  </g>
+</svg>

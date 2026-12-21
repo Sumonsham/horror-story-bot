@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <g id="bg-lamp-post">
+    <!-- Night Sky Glow / Backdrop circle behind lamp -->
+    <circle cx="200" cy="180" r="140" fill="#284c3a" stroke="#1b1410" stroke-width="5" />
+    <circle cx="200" cy="180" r="90" fill="#ffc27a" stroke="#1b1410" stroke-width="5" />
+
+    <!-- Foliage / Bushes around the base (Bengali cartoon style) -->
+    <!-- Bush Left Back -->
+    <path d="M 60 400 Q 50 350 90 330 Q 110 320 130 350 Q 150 330 170 360 Q 180 390 180 400 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" />
+    <path d="M 75 365 Q 90 345 115 355" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round" />
+
+    <!-- Bush Right Back -->
+    <path d="M 340 400 Q 360 340 310 330 Q 290 320 270 350 Q 250 330 230 360 Q 220 390 220 400 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" />
+    <path d="M 325 365 Q 310 345 285 355" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round" />
+
+    <!-- Bush Center Main Layer -->
+    <path d="M 110 400 Q 100 330 150 315 Q 180 305 200 340 Q 220 305 250 315 Q 300 330 290 400 Z" fill="#3c6a4a" stroke="#1b1410" stroke-width="5" />
+    <!-- Cel-shade for Center Bush -->
+    <path d="M 145 360 Q 170 340 200 360 Q 230 340 255 360 Q 275 385 285 400 Q 115 400 135 380 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" />
+    <!-- Leaf details -->
+    <path d="M 170 345 Q 180 330 190 345" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round" />
+    <path d="M 210 345 Q 220 330 230 345" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round" />
+    <path d="M 140 375 Q 150 360 160 375" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round" />
+    <path d="M 240 375 Q 250 360 260 375" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round" />
+
+    <!-- Lamp Post Base (Concrete/Brick platform) -->
+    <path d="M 160 400 L 175 370 L 225 370 L 240 400 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5" />
+    <!-- Base cel-shade / detail -->
+    <path d="M 167 385 L 233 385" fill="none" stroke="#1b1410" stroke-width="4" />
+    <path d="M 185 370 L 180 400" fill="none" stroke="#1b1410" stroke-width="4" />
+    <path d="M 215 370 L 220 400" fill="none" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Lamp Post Main Pole (Cast Iron, dark brown) -->
+    <path d="M 185 370 L 190 150 L 210 150 L 215 370 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" />
+    <!-- Pole Cel-shade / Highlight stripe -->
+    <path d="M 194 370 L 197 150" fill="none" stroke="#64483a" stroke-width="4" />
+    <path d="M 190 230 L 210 230" fill="none" stroke="#1b1410" stroke-width="4" />
+    <path d="M 190 300 L 210 300" fill="none" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Decorative Brackets / Scrollwork on Pole -->
+    <path d="M 190 170 Q 150 170 160 200 Q 165 210 190 195 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" />
+    <path d="M 210 170 Q 250 170 240 200 Q 235 210 210 195 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" />
+
+    <!-- Lamp Head Upper Cap (Vintage Bengali street lamp style) -->
+    <path d="M 160 135 L 200 80 L 240 135 Z" fill="#3c6a4a" stroke="#1b1410" stroke-width="5" />
+    <!-- Cap Rim -->
+    <path d="M 150 135 L 250 135 L 240 150 L 160 150 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" />
+    <!-- Cap detail line -->
+    <path d="M 200 80 L 200 135" fill="none" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Lamp Glass Housing / Glow Center -->
+    <path d="M 165 150 L 175 195 L 225 195 L 235 150 Z" fill="#ffc27a" stroke="#1b1410" stroke-width="5" />
+    <!-- Glass Panes / Inner Frame lines -->
+    <path d="M 200 150 L 200 195" fill="none" stroke="#1b1410" stroke-width="4" />
+    <path d="M 170 172 L 230 172" fill="none" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Lamp Base/Bottom Finial -->
+    <path d="M 175 195 L 225 195 L 210 210 L 190 210 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" />
+    <circle cx="200" cy="216" r="6" fill="#5a4232" stroke="#1b1410" stroke-width="5" />
+
+    <!-- Hanging Vines / Nature details draping the post -->
+    <path d="M 192 195 Q 170 230 185 260 Q 175 280 180 300" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round" />
+    <path d="M 183 220 Q 170 220 175 230 Q 185 235 186 220 Z" fill="#3c6a4a" stroke="#1b1410" stroke-width="4" />
+    <path d="M 184 275 Q 170 275 175 285 Q 185 290 184 275 Z" fill="#3c6a4a" stroke="#1b1410" stroke-width="4" />
+
+    <path d="M 208 195 Q 230 240 215 270 Q 225 295 220 320" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round" />
+    <path d="M 218 250 Q 230 250 225 260 Q 215 265 216 250 Z" fill="#3c6a4a" stroke="#1b1410" stroke-width="4" />
+  </g>
+</svg>

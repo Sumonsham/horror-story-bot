@@ -1,0 +1,55 @@
+{
+ "ok": true,
+ "sets": [
+  {
+   "scene": 2,
+   "place": "ENGLISH: Car parked outside Jhargram Dak Bungalow, foggy forest path",
+   "hour": 21.5,
+   "weather": "clear",
+   "file": "set_02.jpg"
+  },
+  {
+   "scene": 11,
+   "place": "Outside bungalow veranda and garden, 12:05 AM, dense blinding fog, freezing night air",
+   "hour": 21.5,
+   "weather": "clear",
+   "file": "set_11.jpg"
+  },
+  {
+   "scene": 13,
+   "place": "Bungalow veranda and window, 12:12 AM, dark, icy gale blowing outside",
+   "hour": 21.5,
+   "weather": "clear",
+   "file": "set_13.jpg"
+  },
+  {
+   "scene": 17,
+   "place": "Outer bungalow yard and veranda, 12:35 AM, blinding fog and howling wind",
+   "hour": 21.5,
+   "weather": "clear",
+   "file": "set_17.jpg"
+  },
+  {
+   "scene": 18,
+   "place": "Inside the moving sedan on the Kolkata highway with golden early morning sunbeams breaking through faint fog",
+   "hour": 9.0,
+   "weather": "clear",
+   "file": "set_18.jpg"
+  },
+  {
+   "scene": 20,
+   "place": "Before deleting the last file, Subhasish pressed play through his headphones once, and his entire body instantly froze like ice. Instead of normal forest ambience, right into his right headphone speak",
+   "hour": 16.5,
+   "weather": "clear",
+   "file": "set_20.jpg"
+  }
+ ],
+ "elements": {
+  "gemini": 6,
+  "procedural": 10
+ },
+ "dir": "/home/runner/work/horror-story-bot/horror-story-bot/assets/story_sets/e04fd2e8c8",
+ "vehicles": [],
+ "props": [],
+ "reference": true
+}

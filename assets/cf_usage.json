@@ -106,14 +106,14 @@
   }
  },
  "2026-12-21": {
-  "requests": 8,
-  "ok": 8,
+  "requests": 15,
+  "ok": 15,
   "errors": {},
   "models": {
-   "flux-2-klein-4b": 8
+   "flux-2-klein-4b": 15
   },
   "accounts": {
-   "1": 8
+   "1": 15
   }
  }
 }
