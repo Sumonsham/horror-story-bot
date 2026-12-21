@@ -1,0 +1,493 @@
+{
+ "era": "1980s",
+ "modern": true,
+ "scenes": [
+  {
+   "i": 0,
+   "world": "train_inside",
+   "room": "",
+   "exterior": "station",
+   "establish": true,
+   "throne": false,
+   "hour": 23.5,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "Medium shot of three siblings shivering inside the dark wooden carriage",
+   "staging": {
+    "people": {
+     "Pampai": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": ""
+     },
+     "Montu": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "Misti": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "foggy window pane",
+    "flickering kerosene lantern",
+    "wooden peeling bench",
+    "matchbox in hand"
+   ],
+   "variant": 73,
+   "angle": 0
+  },
+  {
+   "i": 1,
+   "world": "train_inside",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 23.8,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "Close-up of Montu drawing a strange symbol on the frosty window glass",
+   "staging": {
+    "people": {
+     "Montu": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "mist swirling through window",
+    "white frost on glass",
+    "triangular symbol on fog"
+   ],
+   "variant": 54,
+   "angle": 1
+  },
+  {
+   "i": 2,
+   "world": "train_inside",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 0.0,
+   "weather": "fog",
+   "setpiece": "bench",
+   "shot_style": "calm",
+   "camera": "Wide shot of the empty carriage with three siblings sitting in the center bench",
+   "staging": {
+    "people": {
+     "Pampai": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "Montu": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "Misti": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "lantern hanging from iron hook",
+    "breath turning to vapor",
+    "empty dark carriage corners"
+   ],
+   "variant": 16,
+   "angle": 2
+  },
+  {
+   "i": 3,
+   "world": "train_inside",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 0.5,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "Medium close-up of Pampai looking intently at Montu's unblinking eyes",
+   "staging": {
+    "people": {
+     "Pampai": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "Montu": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "unblinking fixed eyes",
+    "flickering lantern flame",
+    "woolen shawl"
+   ],
+   "variant": 26,
+   "angle": 3
+  },
+  {
+   "i": 4,
+   "world": "train_inside",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 1.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "Medium shot of an old gangman peering through the window bars from outside",
+   "staging": {
+    "people": {
+     "Pampai": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "Gangman": {
+      "where": "roadside",
+      "posture": "stand",
+      "holds": "torch"
+     }
+    },
+    "light": "",
+    "shelter": true
+   },
+   "show": [
+    "iron window bars",
+    "aged gangman face in fog",
+    "torch light"
+   ],
+   "variant": 91,
+   "angle": 4
+  },
+  {
+   "i": 5,
+   "world": "train_inside",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 1.3,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "Low angle shot of boots stamping on the wooden floorboards as scratching sounds rise",
+   "staging": {
+    "people": {
+     "Pampai": {
+      "where": "on_bench",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "Montu": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "wooden floor planks",
+    "scratch marks under floor",
+    "heavy boots"
+   ],
+   "variant": 13,
+   "angle": 5
+  },
+  {
+   "i": 6,
+   "world": "train_inside",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 1.6,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "Close-up of Misti holding her slate as chalk dust forms circles on its own",
+   "staging": {
+    "people": {
+     "Misti": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "book"
+     },
+     "Pampai": {
+      "where": "on_bench",
+      "posture": "stand",
+      "holds": "lantern"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "chalk slate with self-writing",
+    "wet dusty floor",
+    "three finger marks"
+   ],
+   "variant": 55,
+   "angle": 0
+  },
+  {
+   "i": 7,
+   "world": "train_inside",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 2.3,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "Medium close-up of a wristwatch glowing in the freezing blue darkness",
+   "staging": {
+    "people": {
+     "Pampai": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "wrist watch showing 2:20",
+    "blue-tinted lantern flame",
+    "frost on carriage walls"
+   ],
+   "variant": 33,
+   "angle": 1
+  },
+  {
+   "i": 8,
+   "world": "train_inside",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 2.75,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "Medium shot of Montu's sweater turning semi-transparent like fog",
+   "staging": {
+    "people": {
+     "Pampai": {
+      "where": "on_bench",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "Montu": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "translucent sweater fabric",
+    "empty foggy bench",
+    "frozen breath"
+   ],
+   "variant": 50,
+   "angle": 2
+  },
+  {
+   "i": 9,
+   "world": "train_inside",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 3.16,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "Medium shot of Pampai trying to smash the frozen window with a racket",
+   "staging": {
+    "people": {
+     "Pampai": {
+      "where": "on_bench",
+      "posture": "stand",
+      "holds": ""
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "iron sliding door bolted tight",
+    "badminton racket breaking on glass",
+    "frosted window"
+   ],
+   "variant": 8,
+   "angle": 3
+  },
+  {
+   "i": 10,
+   "world": "ghar",
+   "room": "bedroom",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": null,
+   "weather": "",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "",
+   "show": [],
+   "variant": 42,
+   "angle": 0
+  },
+  {
+   "i": 11,
+   "world": "ghar",
+   "room": "bedroom",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": null,
+   "weather": "",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "",
+   "show": [],
+   "variant": 23,
+   "angle": 1
+  },
+  {
+   "i": 12,
+   "world": "ghar",
+   "room": "bedroom",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": null,
+   "weather": "",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "",
+   "show": [],
+   "variant": 13,
+   "angle": 2
+  },
+  {
+   "i": 13,
+   "world": "ghar",
+   "room": "bedroom",
+   "exterior": "village_courtyard",
+   "establish": true,
+   "throne": false,
+   "hour": null,
+   "weather": "",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "",
+   "show": [],
+   "variant": 59,
+   "angle": 3,
+   "_again": true
+  },
+  {
+   "i": 14,
+   "world": "ghar",
+   "room": "bedroom",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": null,
+   "weather": "",
+   "setpiece": "",
+   "shot_style": "calm",
+   "camera": "",
+   "show": [],
+   "variant": 58,
+   "angle": 4
+  },
+  {
+   "i": 15,
+   "world": "ghar",
+   "room": "bedroom",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": null,
+   "weather": "",
+   "setpiece": "",
+   "shot_style": "intimate",
+   "camera": "",
+   "show": [],
+   "variant": 48,
+   "angle": 5
+  },
+  {
+   "i": 16,
+   "world": "station",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": null,
+   "weather": "",
+   "setpiece": "",
+   "shot_style": "intimate",
+   "camera": "",
+   "show": [],
+   "variant": 78,
+   "angle": 0
+  },
+  {
+   "i": 17,
+   "world": "station",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": null,
+   "weather": "",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "",
+   "show": [],
+   "variant": 60,
+   "angle": 1
+  }
+ ],
+ "by": "gemini",
+ "key": "fdd7b9a9efebed1a"
+}

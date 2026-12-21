@@ -361,7 +361,7 @@
  },
  "haran": {
   "motif": "slow harmonium chord",
-  "stories": 1
+  "stories": 2
  },
  "arka roy": {
   "motif": "low tanpura drone",
@@ -632,6 +632,38 @@
   "stories": 1
  },
  "dina": {
+  "motif": "soft eerie music box melody",
+  "stories": 1
+ },
+ "papai": {
+  "motif": "gentle santoor melody",
+  "stories": 1
+ },
+ "montu": {
+  "motif": "low cello drone",
+  "stories": 1
+ },
+ "misti": {
+  "motif": "dark sitar drone",
+  "stories": 1
+ },
+ "gangman": {
+  "motif": "glass wind chimes",
+  "stories": 1
+ },
+ "chhayapurush": {
+  "motif": "eerie flute melody",
+  "stories": 1
+ },
+ "damini": {
+  "motif": "slow harmonium chord",
+  "stories": 1
+ },
+ "bhubon": {
+  "motif": "low cello drone",
+  "stories": 1
+ },
+ "nitai": {
   "motif": "soft eerie music box melody",
   "stories": 1
  }

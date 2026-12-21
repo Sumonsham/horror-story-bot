@@ -1,6 +1,6 @@
 {
  "pitch black darkness": {
-  "n": 3,
+  "n": 4,
   "examples": [
    "d1d38a02f6dec601: pitch black darkness",
    "481012dfa9872777: pitch black darkness",
@@ -1220,6 +1220,270 @@
   "n": 1,
   "examples": [
    "6d027ce7485359a5: muddy water hands"
+  ]
+ },
+ "matchbox in hand": {
+  "n": 1,
+  "examples": [
+   "fdd7b9a9efebed1a: matchbox in hand"
+  ]
+ },
+ "breath turning to vapor": {
+  "n": 1,
+  "examples": [
+   "fdd7b9a9efebed1a: breath turning to vapor"
+  ]
+ },
+ "empty dark carriage corners": {
+  "n": 1,
+  "examples": [
+   "fdd7b9a9efebed1a: empty dark carriage corners"
+  ]
+ },
+ "unblinking fixed eyes": {
+  "n": 1,
+  "examples": [
+   "fdd7b9a9efebed1a: unblinking fixed eyes"
+  ]
+ },
+ "woolen shawl": {
+  "n": 1,
+  "examples": [
+   "fdd7b9a9efebed1a: woolen shawl"
+  ]
+ },
+ "wooden floor planks": {
+  "n": 1,
+  "examples": [
+   "fdd7b9a9efebed1a: wooden floor planks"
+  ]
+ },
+ "scratch marks under floor": {
+  "n": 1,
+  "examples": [
+   "fdd7b9a9efebed1a: scratch marks under floor"
+  ]
+ },
+ "heavy boots": {
+  "n": 1,
+  "examples": [
+   "fdd7b9a9efebed1a: heavy boots"
+  ]
+ },
+ "chalk slate with self writing": {
+  "n": 1,
+  "examples": [
+   "fdd7b9a9efebed1a: chalk slate with self-writing"
+  ]
+ },
+ "wet dusty floor": {
+  "n": 1,
+  "examples": [
+   "fdd7b9a9efebed1a: wet dusty floor"
+  ]
+ },
+ "three finger marks": {
+  "n": 1,
+  "examples": [
+   "fdd7b9a9efebed1a: three finger marks"
+  ]
+ },
+ "wrist watch showing": {
+  "n": 1,
+  "examples": [
+   "fdd7b9a9efebed1a: wrist watch showing 2:20"
+  ]
+ },
+ "frost on carriage walls": {
+  "n": 1,
+  "examples": [
+   "fdd7b9a9efebed1a: frost on carriage walls"
+  ]
+ },
+ "translucent sweater fabric": {
+  "n": 1,
+  "examples": [
+   "fdd7b9a9efebed1a: translucent sweater fabric"
+  ]
+ },
+ "frozen breath": {
+  "n": 1,
+  "examples": [
+   "fdd7b9a9efebed1a: frozen breath"
+  ]
+ },
+ "bamboo grove silhouettes": {
+  "n": 1,
+  "examples": [
+   "e2e40aca596d79c5: bamboo grove silhouettes"
+  ]
+ },
+ "muddy embankment path": {
+  "n": 1,
+  "examples": [
+   "e2e40aca596d79c5: muddy embankment path"
+  ]
+ },
+ "muddy embankment of geokhali math": {
+  "n": 1,
+  "examples": [
+   "e2e40aca596d79c5: muddy embankment of Geokhali math"
+  ]
+ },
+ "mud splattered legs": {
+  "n": 1,
+  "examples": [
+   "e2e40aca596d79c5: mud-splattered legs"
+  ]
+ },
+ "orange scarf around neck": {
+  "n": 1,
+  "examples": [
+   "e2e40aca596d79c5: orange scarf around neck"
+  ]
+ },
+ "canvas walls of store room": {
+  "n": 1,
+  "examples": [
+   "e2e40aca596d79c5: canvas walls of store-room"
+  ]
+ },
+ "canvas walls with shadows outside": {
+  "n": 1,
+  "examples": [
+   "e2e40aca596d79c5: canvas walls with shadows outside"
+  ]
+ },
+ "bare footprints filled with black": {
+  "n": 1,
+  "examples": [
+   "e2e40aca596d79c5: bare footprints filled with black swamp water"
+  ]
+ },
+ "wet mud outside store room": {
+  "n": 1,
+  "examples": [
+   "e2e40aca596d79c5: wet mud outside store-room"
+  ]
+ },
+ "visible white breath in cold": {
+  "n": 1,
+  "examples": [
+   "e2e40aca596d79c5: visible white breath in cold air"
+  ]
+ },
+ "pale faces": {
+  "n": 1,
+  "examples": [
+   "e2e40aca596d79c5: pale faces"
+  ]
+ },
+ "shaking canvas walls": {
+  "n": 1,
+  "examples": [
+   "e2e40aca596d79c5: shaking canvas walls"
+  ]
+ },
+ "sweat on harihar s face": {
+  "n": 1,
+  "examples": [
+   "e2e40aca596d79c5: sweat on Harihar's face"
+  ]
+ },
+ "green lit canvas walls": {
+  "n": 1,
+  "examples": [
+   "e2e40aca596d79c5: green lit canvas walls"
+  ]
+ },
+ "unseen ghostly hands grabbing harihar": {
+  "n": 1,
+  "examples": [
+   "e2e40aca596d79c5: unseen ghostly hands grabbing Harihar"
+  ]
+ },
+ "hanging bamboo pole": {
+  "n": 1,
+  "examples": [
+   "e2e40aca596d79c5: hanging bamboo pole"
+  ]
+ },
+ "shaking canvas": {
+  "n": 1,
+  "examples": [
+   "e2e40aca596d79c5: shaking canvas"
+  ]
+ },
+ "matchbox in shaking hand": {
+  "n": 1,
+  "examples": [
+   "e2e40aca596d79c5: matchbox in shaking hand"
+  ]
+ },
+ "flickering red matchlight": {
+  "n": 1,
+  "examples": [
+   "e2e40aca596d79c5: flickering red matchlight"
+  ]
+ },
+ "mud black skin and glowing": {
+  "n": 1,
+  "examples": [
+   "e2e40aca596d79c5: mud-black skin and glowing red eyes"
+  ]
+ },
+ "orange scarf unwrapping": {
+  "n": 1,
+  "examples": [
+   "e2e40aca596d79c5: orange scarf unwrapping"
+  ]
+ },
+ "black mud covered silver bangles": {
+  "n": 1,
+  "examples": [
+   "e2e40aca596d79c5: black mud-covered silver bangles"
+  ]
+ },
+ "tears on harihar s face": {
+  "n": 1,
+  "examples": [
+   "e2e40aca596d79c5: tears on Harihar's face"
+  ]
+ },
+ "ghost hand snatching silver bangles": {
+  "n": 1,
+  "examples": [
+   "e2e40aca596d79c5: ghost hand snatching silver bangles"
+  ]
+ },
+ "lifeless body on mud floor": {
+  "n": 1,
+  "examples": [
+   "e2e40aca596d79c5: lifeless body on mud floor"
+  ]
+ },
+ "burnt matchstick on floor": {
+  "n": 1,
+  "examples": [
+   "e2e40aca596d79c5: burnt matchstick on floor"
+  ]
+ },
+ "villagers gathered at doorway": {
+  "n": 1,
+  "examples": [
+   "e2e40aca596d79c5: villagers gathered at doorway"
+  ]
+ },
+ "foggy dawn over paddy fields": {
+  "n": 1,
+  "examples": [
+   "e2e40aca596d79c5: foggy dawn over paddy fields"
+  ]
+ },
+ "empty muddy path": {
+  "n": 1,
+  "examples": [
+   "e2e40aca596d79c5: empty muddy path"
   ]
  }
 }

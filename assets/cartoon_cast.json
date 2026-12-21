@@ -12560,5 +12560,310 @@
    "missing_fields": [],
    "complete": false
   }
+ },
+ "834376707065": {
+  "name": "Damini",
+  "look": "A young ghostly woman with pitch-black muddy skin, tangled wet hair hanging down, glowing red eyes filled with rage, sharp teeth like a conch shell, wearing a white saree with a red border.",
+  "design": {
+   "skin": [
+    196,
+    206,
+    214
+   ],
+   "skin_dark": [
+    156,
+    164,
+    171
+   ],
+   "hair": [
+    18,
+    18,
+    22
+   ],
+   "hair_style": "open_long",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    228,
+    230,
+    232
+   ],
+   "shirt_dark": [
+    177,
+    179,
+    180
+   ],
+   "lower": [
+    228,
+    230,
+    232
+   ],
+   "shawl": [
+    70,
+    120,
+    190
+   ],
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 0.94,
+   "build": 0.9,
+   "sari": true,
+   "border": [
+    40,
+    40,
+    180
+   ],
+   "ghost": true,
+   "alpha": 0.78,
+   "float": 16.0,
+   "ink": [
+    60,
+    40,
+    50
+   ],
+   "glow_eyes": [
+    210,
+    240,
+    250
+   ],
+   "pale": true,
+   "mist": true
+  },
+  "evidence": [
+   "মহিলা, তরুণ",
+   "hair: messy",
+   "saree (রং লেখা আছে) + border",
+   "ghost: see-through, floating, glowing eyes"
+  ],
+  "source": "offline-rules",
+  "audit": {
+   "drawn": [
+    "pitch-black muddy skin",
+    "tangled wet hair hanging down",
+    "glowing red eyes filled",
+    "wearing a white saree",
+    "a red border"
+   ],
+   "not_drawn": [
+    "rage",
+    "sharp teeth like a conch shell"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "02ac8aabe34c": {
+  "name": "Bhubon",
+  "look": "A twenty-four-year-old young man wearing an old cotton shirt and carrying heavy brass dekchis on a bamboo pole, with a worried and tired face, Twenty-four-year-old Bhubon Das slipped on his old cotton shirt and adjusted the bamboo pole over his shoulder., Bhubon cast the weak light of his cheap torch backward.",
+  "design": {
+   "skin": [
+    104,
+    142,
+    186
+   ],
+   "skin_dark": [
+    74,
+    104,
+    142
+   ],
+   "hair": [
+    20,
+    20,
+    24
+   ],
+   "hair_style": "short",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    60,
+    120,
+    160
+   ],
+   "shirt_dark": [
+    44,
+    90,
+    120
+   ],
+   "lower": [
+    70,
+    60,
+    52
+   ],
+   "shawl": null,
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 0.72,
+   "build": 0.86,
+   "hem": 22,
+   "sleeve": "elbow",
+   "child": true,
+   "carry": "torch"
+  },
+  "evidence": [
+   "পুরুষ, তরুণ",
+   "shirt",
+   "child: smaller body, bigger head",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "tired face"
+   ],
+   "not_drawn": [
+    "carrying heavy brass dekchis on a bamboo pole",
+    "a worried",
+    "adjusted the bamboo pole over his shoulder"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "5a8841340b0f": {
+  "name": "Haran",
+  "look": "An elderly village man wearing an orange gamcha around his neck, holding a torch, with wrinkled worried features and haunted eyes from a past sin, Hold a torch in your hand., Haran Das's trembling hands kept frantically twisting the orange gamchha around his neck.",
+  "design": {
+   "skin": [
+    110,
+    150,
+    196
+   ],
+   "skin_dark": [
+    80,
+    112,
+    150
+   ],
+   "hair": [
+    225,
+    228,
+    230
+   ],
+   "hair_style": "bald",
+   "beard": [
+    215,
+    218,
+    222
+   ],
+   "moustache": null,
+   "shirt": [
+    210,
+    214,
+    218
+   ],
+   "shirt_dark": [
+    170,
+    175,
+    180
+   ],
+   "lower": [
+    196,
+    200,
+    204
+   ],
+   "shawl": null,
+   "feet": [
+    40,
+    48,
+    60
+   ],
+   "height": 1.0,
+   "build": 1.05,
+   "carry": "torch"
+  },
+  "evidence": [
+   "পুরুষ, বৃদ্ধ",
+   "carries a torch",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "holding a torch",
+    "haunted eyes from a past sin"
+   ],
+   "not_drawn": [
+    "wrinkled worried features"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "6a99f43083b6": {
+  "name": "Nitai",
+  "look": "A village event organizer wearing a local dhoti and kurta, holding a lantern inside the wedding pandal store-room.",
+  "design": {
+   "skin": [
+    98,
+    136,
+    182
+   ],
+   "skin_dark": [
+    70,
+    100,
+    138
+   ],
+   "hair": [
+    22,
+    22,
+    26
+   ],
+   "hair_style": "short",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    150,
+    96,
+    52
+   ],
+   "shirt_dark": [
+    112,
+    70,
+    38
+   ],
+   "lower": [
+    228,
+    230,
+    232
+   ],
+   "shawl": null,
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 1.0,
+   "build": 1.0,
+   "hem": 52,
+   "sleeve": "long",
+   "dhoti": true,
+   "carry": "lantern"
+  },
+  "evidence": [
+   "পুরুষ, প্রাপ্তবয়স্ক",
+   "kurta",
+   "dhoti",
+   "carries a lantern",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "kurta",
+    "holding a lantern inside the wedding pandal store-room"
+   ],
+   "not_drawn": [],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": true
+  }
  }
 }

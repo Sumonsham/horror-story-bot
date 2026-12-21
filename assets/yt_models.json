@@ -1819,16 +1819,717 @@
     "plot_two_lines": "Jobless ghosts set up a paid tourist attraction in a forest to scare humans and earn money. The business booms until the ghosts commercialize too much and lose their scary charm.",
     "not_our_kind": false
    }
+  },
+  "2026-12-22@14": {
+   "id": "vsofS9t2SbI",
+   "title": "নেটের ওপারে কেউ নেই… তবু কর্কটা ফিরে এল 😨 | রাতের ব্যাডমিন্টন | Bhuter Cartoon",
+   "views": 542342,
+   "day": "2026-12-22",
+   "blueprint": {
+    "premise_kind": "kids playing badminton in a village during power cuts encounter an invisible entity returning the shuttle",
+    "structure": [
+     "introduce children playing badminton in a makeshift court at night during frequent power cuts",
+     "establish the rule that whoever's turn it is must fetch the shuttle if it lands outside the lighted area",
+     "first night: the shuttle lands outside the light, a child goes to fetch it and finds a shadow playing alone",
+     "second night: grandmother warns them about the power cuts and ghosts playing in the dark",
+     "third night: another child loses the shuttle outside the light, finds the shadow waiting again",
+     "days pass: the children continue playing under the dim light, haunted by the shadow",
+     "final confrontation: they discover an old broken racket and realize a previous lonely child's unfinished game",
+     "resolution: they accept the ghost as part of their game, continuing the matches for years"
+    ],
+    "hook": "a mysterious shuttle flying across a dark badminton court at night with no visible players",
+    "setting": "rural village playground at night",
+    "era": "1990s village",
+    "mood": "creepy, nostalgic, eerie",
+    "pacing": "slow-burn atmospheric horror",
+    "characters": [
+     {
+      "role": "narrator",
+      "gender": "male",
+      "age": 12,
+      "build": "average",
+      "height": "average",
+      "skin": "wheatish",
+      "hair": "short black with red beanie",
+      "face": "round face with wide innocent eyes",
+      "clothes": "striped blue-and-white sweater over plaid shirt",
+      "colours": [
+       "#2b4c7e",
+       "#b83232"
+      ],
+      "accessories": "red woolen cap, badminton racket",
+      "manner": "cautious, observant",
+      "ghost_form": null
+     },
+     {
+      "role": "grandmother",
+      "gender": "female",
+      "age": 70,
+      "build": "thin",
+      "height": "short",
+      "skin": "fair",
+      "hair": "white bun",
+      "face": "wrinkled, stern yet wise",
+      "clothes": "white saree with green border",
+      "colours": [
+       "#ffffff",
+       "#2d5a3f"
+      ],
+      "accessories": "hurricane lantern, round spectacles",
+      "manner": "slow, deliberate, storytelling",
+      "ghost_form": null
+     },
+     {
+      "role": "tubu",
+      "gender": "male",
+      "age": 10,
+      "build": "stout",
+      "height": "short",
+      "skin": "brown",
+      "hair": "short black with blue beanie",
+      "clothes": "blue-and-white striped woolen sweater",
+      "colours": [
+       "#1e3d59",
+       "#f5f5f5"
+      ],
+      "accessories": "blue woolen cap",
+      "manner": "playful, slightly scared",
+      "ghost_form": null
+     },
+     {
+      "role": "misti",
+      "gender": "female",
+      "age": 9,
+      "build": "average",
+      "height": "short",
+      "skin": "wheatish",
+      "hair": "pigtails with red ribbons",
+      "face": "round cheerful face",
+      "clothes": "pink dress with white collar",
+      "colours": [
+       "#e2788f",
+       "#ffffff"
+      ],
+      "accessories": "slate board, red ribbons",
+      "manner": "talkative, inquisitive",
+      "ghost_form": null
+     },
+     {
+      "role": "montu",
+      "gender": "male",
+      "age": 11,
+      "build": "average",
+      "height": "average",
+      "skin": "brown",
+      "hair": "short black",
+      "clothes": "green-and-yellow striped sweater",
+      "colours": [
+       "#2e5c31",
+       "#e8c547"
+      ],
+      "accessories": "badminton racket",
+      "manner": "competitive, confident",
+      "ghost_form": null
+     },
+     {
+      "role": "papai",
+      "gender": "male",
+      "age": 13,
+      "build": "tall",
+      "height": "tall",
+      "skin": "wheatish",
+      "hair": "short black",
+      "face": "thin face",
+      "clothes": "striped blue sweater",
+      "colours": [
+       "#3a6b88",
+       "#ffffff"
+      ],
+      "accessories": "badminton racket",
+      "manner": "brave, cautious",
+      "ghost_form": null
+     }
+    ],
+    "places": [
+     {
+      "name": "badminton court",
+      "look": "dirt ground with chalk lines, bamboo poles for net, old mosquito net as badminton net, overhead electric bulb hanging from wire"
+     },
+     {
+      "name": "village house",
+      "look": "single-storey mud house with tiled roof, wooden windows, glowing yellow light inside, palm trees in background"
+     }
+    ],
+    "vehicles": [],
+    "props": [
+     {
+      "name": "hurricane lantern",
+      "look": "metal body with glass chimney, red base, glowing yellow flame inside"
+     },
+     {
+      "name": "badminton racket",
+      "look": "wooden frame with tight gut stringing, classic vintage shape"
+     },
+     {
+      "name": "shuttlecock",
+      "look": "white feather skirt with cork base"
+     },
+     {
+      "name": "slate board",
+      "look": "small black chalkboard with wooden frame and white chalk writing"
+     }
+    ],
+    "look": "2D vector animation style with bold dark outlines, soft gradient shading, atmospheric night lighting with warm pools of light against dark blue background",
+    "backgrounds": [
+     {
+      "place": "badminton court at night",
+      "layers": "dark blue starry sky / distant palm tree silhouettes / village mud huts / dirt court with chalk lines",
+      "colours": [
+       "#0b1026",
+       "#1a2342",
+       "#d4a373"
+      ],
+      "light": "warm overhead bulb casting circular glow on court",
+      "moving": "subtle floating dust particles in light beam"
+     }
+    ],
+    "board": [
+     {
+      "t": "0:00",
+      "shot": "wide",
+      "place": "badminton court",
+      "who": "four children and two onlookers",
+      "action": "children playing badminton under a single bulb at night",
+      "camera": "still"
+     },
+     {
+      "t": "0:09",
+      "shot": "wide",
+      "place": "badminton court",
+      "who": "narrator",
+      "action": "narrator standing alone on court serving the shuttle",
+      "camera": "still"
+     },
+     {
+      "t": "0:18",
+      "shot": "medium close-up",
+      "place": "court edge",
+      "who": "narrator",
+      "action": "narrator looking surprised with breath visible in cold air",
+      "camera": "push-in"
+     },
+     {
+      "t": "0:24",
+      "shot": "wide",
+      "place": "village",
+      "who": "none",
+      "action": "title card 1996 winter vacation appearing over silhouettes of houses",
+      "camera": "still"
+     },
+     {
+      "t": "0:27",
+      "shot": "medium",
+      "place": "village yard",
+      "who": "all five children",
+      "action": "children standing in a row introducing themselves with props",
+      "camera": "pan"
+     },
+     {
+      "t": "0:31",
+      "shot": "wide",
+      "place": "badminton court",
+      "who": "children",
+      "action": "setting up the court with chalk lines, bamboo, and net",
+      "camera": "still"
+     },
+     {
+      "t": "0:44",
+      "shot": "medium",
+      "place": "court edge",
+      "who": "misti and friends",
+      "action": "misti holding chalk collection box and talking about rules",
+      "camera": "still"
+     },
+     {
+      "t": "0:50",
+      "shot": "wide",
+      "place": "badminton court",
+      "who": "narrator and opponent",
+      "action": "playing a match under the light, shuttle falls outside",
+      "camera": "still"
+     },
+     {
+      "t": "1:00",
+      "shot": "medium",
+      "place": "court",
+      "who": "tubu and narrator",
+      "action": "tubu celebrating victory, narrator looking disappointed",
+      "camera": "still"
+     },
+     {
+      "t": "1:04",
+      "shot": "medium",
+      "place": "court",
+      "who": "grandmother",
+      "action": "grandmother holding lantern warning children about power cuts",
+      "camera": "push-in"
+     },
+     {
+      "t": "1:15",
+      "shot": "medium",
+      "place": "court",
+      "who": "tubu and narrator",
+      "action": "asking grandmother why they shouldn't fetch shuttle in dark",
+      "camera": "still"
+     },
+     {
+      "t": "1:19",
+      "shot": "wide",
+      "place": "court",
+      "who": "none",
+      "action": "empty court bathed in dim overhead light at night",
+      "camera": "still"
+     },
+     {
+      "t": "1:24",
+      "shot": "wide",
+      "place": "badminton court",
+      "who": "narrator",
+      "action": "narrator playing during power cut, shuttle flies into darkness",
+      "camera": "still"
+     },
+     {
+      "t": "1:32",
+      "shot": "medium",
+      "place": "court boundary",
+      "who": "narrator",
+      "action": "narrator hesitant to fetch shuttle outside light circle",
+      "camera": "still"
+     },
+     {
+      "t": "1:38",
+      "shot": "wide",
+      "place": "court edge",
+      "who": "other children",
+      "action": "children leaving for dinner, narrator left alone",
+      "camera": "still"
+     },
+     {
+      "t": "1:46",
+      "shot": "wide",
+      "place": "court",
+      "who": "narrator",
+      "action": "narrator going to fetch shuttle, finds it moving on its own",
+      "camera": "still"
+     },
+     {
+      "t": "1:57",
+      "shot": "close-up",
+      "place": "court",
+      "who": "narrator",
+      "action": "narrator looking terrified into the darkness",
+      "camera": "still"
+     },
+     {
+      "t": "2:03",
+      "shot": "wide",
+      "place": "dark court",
+      "who": "ghost shadow",
+      "action": "shadow figure holding racket on chalk line with no person attached",
+      "camera": "still"
+     },
+     {
+      "t": "2:14",
+      "shot": "wide",
+      "place": "court",
+      "who": "ghost shadow",
+      "action": "title card 'opare keu nei' appearing over shadow",
+      "camera": "still"
+     },
+     {
+      "t": "2:21",
+      "shot": "wide",
+      "place": "court",
+      "who": "narrator",
+      "action": "narrator waking up early morning, checking the shuttle left outside",
+      "camera": "still"
+     },
+     {
+      "t": "2:36",
+      "shot": "medium",
+      "place": "court",
+      "who": "misti",
+      "action": "misti checking slate board with player rotation list and mysterious addition",
+      "camera": "still"
+     },
+     {
+      "t": "2:50",
+      "shot": "medium",
+      "place": "court",
+      "who": "misti and tubu",
+      "action": "discussing ghost stories and who wrote on the slate",
+      "camera": "still"
+     },
+     {
+      "t": "3:06",
+      "shot": "wide",
+      "place": "court",
+      "who": "narrator",
+      "action": "second night of playing, narrator waiting for turn",
+      "camera": "still"
+     },
+     {
+      "t": "3:13",
+      "shot": "medium",
+      "place": "court edge",
+      "who": "narrator",
+      "action": "narrator seeing second shadow standing beside his shadow",
+      "camera": "push-in"
+     },
+     {
+      "t": "3:26",
+      "shot": "medium",
+      "place": "court",
+      "who": "narrator and misti",
+      "action": "narrator pointing out the second shadow, misti tells him to be quiet",
+      "camera": "still"
+     }
+    ],
+    "why_watched": "relatable childhood nostalgia blended with spooky atmospheric folklore and mysterious suspense",
+    "plot_two_lines": "children playing badminton during village power cuts discover a lonely ghost child's shadow playing matches with them every night.",
+    "not_our_kind": false
+   }
+  },
+  "2026-12-22@20": {
+   "id": "US2aIRqPC9M",
+   "title": "গেঁওখালির মাঠ || Geonkhalir Math || Bangla Horror Story || Thriller Suspence Golpo",
+   "views": 237084,
+   "day": "2026-12-22",
+   "blueprint": {
+    "premise_kind": "a labourer walks alone through a haunted field at night and encounters a vengeful spirit",
+    "structure": [
+     "introduction of the hardworking labourer and his ailing father",
+     "father warns the son about the haunted field at night",
+     "son finishes work late and starts his journey home through the field",
+     "son meets villagers along the way who caution him about ghost stories",
+     "night deepens and the field becomes eerily dark and desolate",
+     "son hears footsteps behind him and feels a chilling presence",
+     "son ignores the fear and keeps walking, thinking of his sick father",
+     "a woman in white appears from the fog ahead",
+     "the woman turns around revealing her terrifying ghostly form",
+     "son faints in terror upon seeing the spirit",
+     "father wakes up worried and villagers find the son unconscious in the morning"
+    ],
+    "hook": "startling visual and audio warning followed by a chilling introductory narration about a haunted field",
+    "setting": "rural village with paddy fields, narrow mud paths, and a thatched-roof house, set during dusk and deep night",
+    "era": "traditional rural Bengal",
+    "mood": "creepy, suspenseful, and eerie",
+    "pacing": "slow-paced buildup transitioning into sudden suspense and fast horror reveals",
+    "characters": [
+     {
+      "role": "Bhubon",
+      "gender": "male",
+      "age": 24,
+      "build": "average",
+      "height": "average",
+      "skin": "wheatish",
+      "hair": "curly black",
+      "face": "round clean-shaven face",
+      "clothes": "green striped kurta, grey dhoti",
+      "colours": [
+       "#2E8B57",
+       "#D3D3D3"
+      ],
+      "accessories": "wooden carrying pole across shoulders",
+      "manner": "determined, hardworking, dismissive of superstitions",
+      "ghost_form": null
+     },
+     {
+      "role": "Bhubon's father",
+      "gender": "male",
+      "age": 68,
+      "build": "thin",
+      "height": "short",
+      "skin": "dark",
+      "hair": "white curly hair",
+      "face": "white moustache, wrinkled face",
+      "clothes": "grey vest, white dhoti, orange gamchha on shoulder",
+      "colours": [
+       "#808080",
+       "#FF8C00"
+      ],
+      "accessories": "wooden carrying pole",
+      "manner": "frail, weary, cautious",
+      "ghost_form": null
+     },
+     {
+      "role": "female ghost",
+      "gender": "female",
+      "age": 30,
+      "build": "average",
+      "height": "average",
+      "skin": "jet black",
+      "hair": "long messy black hair blowing in the wind",
+      "face": "pitch black skin, glowing red eyes, sharp vampire-like fangs, scary blood-red mouth",
+      "clothes": "white saree with a red border",
+      "colours": [
+       "#000000",
+       "#FF0000"
+      ],
+      "accessories": "black umbrella",
+      "manner": "creepy floating walk, sudden terrifying turns",
+      "ghost_form": "pitch black skin, glowing red eyes, sharp fangs, glowing white teeth, long wild flying hair"
+     }
+    ],
+    "places": [
+     {
+      "name": "Bhubon's house",
+      "look": "mud walls, thatched straw roof, wooden door, earthen floor, wooden cot with a brown cover"
+     },
+     {
+      "name": "Geokhalir math (paddy field)",
+      "look": "vast open green paddy fields, narrow mud pathways dividing the plots, occasional palm trees and banyan trees"
+     },
+     {
+      "name": "wedding tent pandal",
+      "look": "red and yellow fabric awnings, bamboo pillars, cooking cauldrons over clay ovens, crowds of guests"
+     }
+    ],
+    "vehicles": [],
+    "props": [
+     {
+      "name": "wooden carrying pole",
+      "look": "curved wooden pole with ropes hanging pots on both ends"
+     },
+     {
+      "name": "black umbrella",
+      "look": "traditional black cloth umbrella"
+     }
+    ],
+    "look": "2D digital animation with thick black outlines, flat cartoon shading, and detailed painted backgrounds",
+    "backgrounds": [
+     {
+      "place": "paddy field at night",
+      "layers": "dark blue night sky with clouds / distant hazy hills / middle ground green paddy fields and mud path / foreground tall grass and palm tree silhouettes",
+      "colours": [
+       "#191970",
+       "#2F4F4F",
+       "#006400"
+      ],
+      "light": "dim moonlight through clouds",
+      "moving": "drifting fog and wind blowing through grass"
+     }
+    ],
+    "board": [
+     {
+      "t": "0:00",
+      "shot": "static",
+      "place": "warning screen",
+      "who": "none",
+      "action": "warning text displayed in Bengali and English",
+      "camera": "still"
+     },
+     {
+      "t": "0:04",
+      "shot": "animation",
+      "place": "intro logo",
+      "who": "none",
+      "action": "channel logo glowing and glitching",
+      "camera": "zoom-in"
+     },
+     {
+      "t": "0:13",
+      "shot": "medium",
+      "place": "comment showcase",
+      "who": "none",
+      "action": "viewer comments displayed on screen",
+      "camera": "still"
+     },
+     {
+      "t": "0:30",
+      "shot": "wide",
+      "place": "village house",
+      "who": "Harihar Babu",
+      "action": "Harihar Babu stands at the doorway looking worried about his daughter's wedding",
+      "camera": "still"
+     },
+     {
+      "t": "0:59",
+      "shot": "medium",
+      "place": "village house courtyard",
+      "who": "Harihar Babu and old labourer",
+      "action": "old labourer carrying water pots talks to Harihar Babu",
+      "camera": "pan"
+     },
+     {
+      "t": "1:26",
+      "shot": "wide",
+      "place": "river bank",
+      "who": "old labourer",
+      "action": "labourer brings water pots to the river to fill them",
+      "camera": "pan"
+     },
+     {
+      "t": "1:55",
+      "shot": "medium",
+      "place": "Bhubon's house interior",
+      "who": "Bhubon",
+      "action": "Bhubon prepares for household chores while his father is away",
+      "camera": "still"
+     },
+     {
+      "t": "2:31",
+      "shot": "medium",
+      "place": "Bhubon's house",
+      "who": "Bhubon",
+      "action": "Bhubon rests on his bed waiting for his father to return",
+      "camera": "still"
+     },
+     {
+      "t": "2:56",
+      "shot": "medium",
+      "place": "Bhubon's house doorway",
+      "who": "Bhubon and his father",
+      "action": "father returns home late at night, tired and coughing",
+      "camera": "still"
+     },
+     {
+      "t": "4:21",
+      "shot": "medium",
+      "place": "Bhubon's house",
+      "who": "Bhubon and father",
+      "action": "Bhubon wakes up early in the morning and prepares tea for his sick father",
+      "camera": "still"
+     },
+     {
+      "t": "7:34",
+      "shot": "wide",
+      "place": "village path",
+      "who": "Bhubon",
+      "action": "Bhubon sets off walking with his carrying pole towards Geokhalir math",
+      "camera": "pan"
+     },
+     {
+      "t": "8:40",
+      "shot": "medium",
+      "place": "village path",
+      "who": "Bhubon and villagers",
+      "action": "Bhubon asks villagers for directions and they warn him about the haunted field",
+      "camera": "still"
+     },
+     {
+      "t": "9:32",
+      "shot": "wide",
+      "place": "paddy field path",
+      "who": "Bhubon",
+      "action": "Bhubon walks alone through the vast open paddy fields",
+      "camera": "pan"
+     },
+     {
+      "t": "11:04",
+      "shot": "medium",
+      "place": "wedding pandal",
+      "who": "Bhubon and Panchanan Babu",
+      "action": "Bhubon arrives at the wedding house and meets Panchanan Babu for work",
+      "camera": "pan"
+     },
+     {
+      "t": "12:18",
+      "shot": "medium",
+      "place": "wedding kitchen",
+      "who": "Bhubon",
+      "action": "Bhubon helps pour water and does chores at the wedding feast",
+      "camera": "still"
+     },
+     {
+      "t": "12:53",
+      "shot": "medium",
+      "place": "wedding pandal at night",
+      "who": "Bhubon and Panchanan Babu",
+      "action": "Bhubon collects his payment at night and prepares to return home",
+      "camera": "still"
+     },
+     {
+      "t": "14:34",
+      "shot": "wide",
+      "place": "field path at night",
+      "who": "Bhubon and villager",
+      "action": "Bhubon walks back through the dark fields accompanied briefly by another villager",
+      "camera": "pan"
+     },
+     {
+      "t": "16:07",
+      "shot": "wide",
+      "place": "field path",
+      "who": "flashback narration visual",
+      "action": "story told of past dacoit attacks and murders on the field path",
+      "camera": "pan"
+     },
+     {
+      "t": "18:17",
+      "shot": "wide",
+      "place": "field path at night",
+      "who": "Bhubon and female ghost",
+      "action": "Bhubon walks alone in the dark and spots a woman in white walking ahead",
+      "camera": "pan"
+     },
+     {
+      "t": "19:50",
+      "shot": "wide",
+      "place": "paddy field at night",
+      "who": "Bhubon",
+      "action": "Bhubon feels footsteps behind him and senses a chilling presence",
+      "camera": "push-in"
+     },
+     {
+      "t": "22:38",
+      "shot": "over-the-shoulder",
+      "place": "field path",
+      "who": "Bhubon and female ghost",
+      "action": "Bhubon approaches the woman from behind as she walks away",
+      "camera": "tracking"
+     },
+     {
+      "t": "23:51",
+      "shot": "close-up",
+      "place": "field path",
+      "who": "female ghost",
+      "action": "the woman suddenly turns around revealing her terrifying ghostly face with glowing red eyes and fangs",
+      "camera": "zoom-in"
+     },
+     {
+      "t": "24:23",
+      "shot": "wide",
+      "place": "field path",
+      "who": "Bhubon",
+      "action": "Bhubon faints in terror and falls unconscious on the ground",
+      "camera": "still"
+     },
+     {
+      "t": "24:53",
+      "shot": "close-up",
+      "place": "Bhubon's house",
+      "who": "Bhubon's father",
+      "action": "father wakes up anxiously worrying about Bhubon not returning home",
+      "camera": "still"
+     }
+    ],
+    "why_watched": "engaging rural atmosphere, relatable father-son emotional bond, and a genuinely spooky ghostly encounter in an open field",
+    "plot_two_lines": "A hardworking young man named Bhubon walks through a notoriously haunted field late at night after work, ignoring village warnings. He encounters a terrifying female spirit on his way back and faints in fright.",
+    "not_our_kind": false
+   }
   }
  },
  "used": [
   "-_NU-W_CdKY",
   "RYQRi7577fg",
+  "US2aIRqPC9M",
   "b7i6RMiP6Qc",
   "dYBqWWdG4Mg",
   "oA4BHO2tF68",
   "oaAgoq9xpAg",
   "vkVeAtZUwoI",
+  "vsofS9t2SbI",
   "yBaI2LezLiI"
  ]
 }
