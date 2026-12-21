@@ -11,7 +11,7 @@
    "url": "https://en.wikipedia.org/wiki/Bhoota_(supernatural)",
    "day": "2026-12-08",
    "used": 5,
-   "score": -0.4,
+   "score": 0.6,
    "last_used": "2026-12-19@20"
   },
   {
@@ -123,7 +123,7 @@
    "url": "https://en.wikipedia.org/wiki/Kishōtenketsu",
    "day": "2026-12-12",
    "used": 13,
-   "score": 3.8,
+   "score": 4.8,
    "last_used": "2026-12-19@20"
   },
   {
@@ -151,7 +151,7 @@
    "url": "https://en.wikipedia.org/wiki/Cliffhanger",
    "day": "2026-12-14",
    "used": 3,
-   "score": -0.4,
+   "score": 0.6,
    "last_used": "2026-12-19@20"
   },
   {
@@ -165,7 +165,7 @@
    "url": "https://en.wikipedia.org/wiki/Cliffhanger",
    "day": "2026-12-14",
    "used": 9,
-   "score": 3.2,
+   "score": 4.2,
    "last_used": "2026-12-19@20"
   },
   {
@@ -248,6 +248,45 @@
    "day": "2026-12-20",
    "used": 0,
    "score": 0.0
+  },
+  {
+   "id": "d436762c38",
+   "kind": "plot",
+   "name": "Plausible Decoy Threat Framing",
+   "how": "Introduce an overtly hostile human or suspicious supernatural omen early in the narrative, directing all acoustic menace and paranoid scrutiny onto them. Guide the protagonist to invest their protective wards and mental energy entirely against this visible target, blinding them to the genuine, quietly seeded entity that strikes from an unguarded quarter.",
+   "check": "An editor can verify that the narrative directs the protagonist's active precautions toward a specific false menace while the true threat operates without resistance in the background.",
+   "source": "wikipedia",
+   "source_title": "Red herring",
+   "url": "https://en.wikipedia.org/wiki/Red_herring",
+   "day": "2026-12-22",
+   "used": 0,
+   "score": 0.0
+  },
+  {
+   "id": "3753614911",
+   "kind": "suspense",
+   "name": "Sensory Decoy Attention Divergence",
+   "how": "Saturate the audio environment with an intense, localized sensory anomaly—such as violent thumping in an attic or a pungent stench outside a window—that forces the protagonist to fixate on investigating it. Use this overwhelming sensory distraction to mask faint, subtle audio cues that indicate the actual danger is infiltrating the space right behind them.",
+   "check": "An editor can see that a loud or pungent focal disturbance pulls the character's physical orientation away from the subtle approach of the true peril.",
+   "source": "wikipedia",
+   "source_title": "Red herring",
+   "url": "https://en.wikipedia.org/wiki/Red_herring",
+   "day": "2026-12-22",
+   "used": 0,
+   "score": 0.0
+  },
+  {
+   "id": "39b5b5ad8a",
+   "kind": "dialogue",
+   "name": "Erroneous Consensus Deduction Staging",
+   "how": "Have the characters vocally analyze an ambiguous paranormal clue and agree on a coherent, logical theory that misinterprets the entity's motives or rules. Convey this exchange with confident pacing and audible relief so the listener shares their false sense of safety until the horror breaks the supposed rule.",
+   "check": "An editor can confirm that the characters verbally formulate a believable but false deduction that directly leads to their fatal lapse in caution.",
+   "source": "wikipedia",
+   "source_title": "Red herring",
+   "url": "https://en.wikipedia.org/wiki/Red_herring",
+   "day": "2026-12-22",
+   "used": 0,
+   "score": 0.0
   }
  ],
  "days": {
@@ -324,6 +363,12 @@
   "2026-12-21": {
    "sources": [],
    "new": 0
+  },
+  "2026-12-22": {
+   "sources": [
+    "wikipedia"
+   ],
+   "new": 3
   }
  },
  "uses": {
@@ -462,7 +507,8 @@
   "2026-12-17@14",
   "2026-12-17@20",
   "2026-12-18@14",
-  "2026-12-19@14"
+  "2026-12-19@14",
+  "2026-12-19@20"
  ],
  "studied": [
   "wiki:Bhoot (ghost)",
@@ -478,6 +524,8 @@
   "writer:Sharatchandra (Srikanta's cremation-ground night)",
   "wiki:MacGuffin",
   "wiki:Deus ex machina",
-  "writer:Lafcadio Hearn (Kwaidan)"
+  "writer:Lafcadio Hearn (Kwaidan)",
+  "writer:Trailokyanath Mukhopadhyay",
+  "wiki:Red herring"
  ]
 }
