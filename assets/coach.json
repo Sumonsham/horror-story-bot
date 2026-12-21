@@ -1,5 +1,5 @@
 {
- "day": "2026-12-21",
+ "day": "2026-12-22",
  "counts": {
   "2026-11-13": {
    "yt": 4,
@@ -156,6 +156,10 @@
   "2026-12-21": {
    "yt": 18,
    "fb": 13652
+  },
+  "2026-12-22": {
+   "yt": 18,
+   "fb": 13649
   }
  },
  "openings": {
@@ -190,10 +194,10 @@
  },
  "last_report": {
   "lines": [
-   "▶️ YouTube: 18 subscriber (+1 আজ, +3 এই সপ্তাহে)",
-   "📘 Facebook: 13652 follower (+1 আজ, -9 এই সপ্তাহে)",
+   "▶️ YouTube: 18 subscriber (+0 আজ, +3 এই সপ্তাহে)",
+   "📘 Facebook: 13649 follower (-3 আজ, -15 এই সপ্তাহে)",
    "⏱️ ৩০ সেকেন্ড পরেও দেখছেন: জায়গা-সময় 64% | ভয়ের ঝলক 60% | প্রশ্ন 60%",
-   "📺 গড়ে ভিডিওর 5% দেখা হচ্ছে",
+   "📺 গড়ে ভিডিওর 4% দেখা হচ্ছে",
    "📉 বেশিরভাগ লোক চলে যান ভিডিওর ~3%-এ",
    "🏆 সেরা: নোনা বিয়ের লগ্ন 😱 (👁 252)"
   ],
@@ -204,33 +208,34 @@
   "todo": []
  },
  "doctor": {
-  "day": "2026-12-21",
+  "day": "2026-12-22",
   "rows": 20,
   "rules": [
-   "Cut story length down to 12-18 minutes instead of 30-40 minutes until average retention exceeds 30%.",
-   "Hook listeners within the first 15 seconds using the climax soundbite or direct conflict before any intro or credits.",
-   "Keep titles under 60 characters with one clear emotional curiosity hook, removing repetitive tags like 'Horror Story' and serial numbers (#3, #4).",
-   "Limit uploads to 1 high-quality video per day at the 20:00 evening slot instead of splitting audience attention across 2 slots."
+   "Cut story lengths down from 35-40 minutes to 12-15 minutes until retention reaches at least 25%.",
+   "Hook the listener within the first 15 seconds with a dramatic dialogue or climax teaser instead of slow ambient voice openings.",
+   "Stop publishing multi-part series with tags like 'পর্ব ১' or '#6'; make every story standalone and self-contained.",
+   "Remove spammy emoji clusters and series numbering from titles; focus on concrete Bengali intrigue (e.g., location + specific eerie object)."
   ],
   "more": [
    "shohor",
    "sotti",
-   "classic"
+   "classic",
+   "tantrik"
   ],
   "fewer": [
    "karna",
-   "gram",
-   "hospital"
+   "rohoshyo",
+   "gram"
   ],
   "diagnosis_bn": [
-   "অডিয়েন্স রিটেনশন অত্যন্ত কম; অধিকাংশ লং ভিডিওতে গড় ওয়াচ-টাইম মাত্র ৭ থেকে ৪৩ সেকেন্ড (yt_avg_pct ০.৩% থেকে ৫.৬%), যার ফলে প্রথম ১ মিনিটেই সিংহভাগ দর্শক ভিডিও ছেড়ে চলে যাচ্ছে।",
-   "ভিডিওর দৈর্ঘ্য ২০ থেকে ৪০ মিনিট হওয়া সত্ত্বেও শুরুতেই ধরে রাখার মতো হুক না থাকায় দর্শক টিকছে না (যেমন ৩০ মিনিটের ভিডিওতে yt_avg_s মাত্র ১৩ সেকেন্ড)।",
-   "'shohor' ('নিশ্বাস নেওয়া দেওয়াল...', ১২৭ ভিউ) এবং 'sotti' ('নোনা বিয়ের লগ্ন...', ৮৮ ভিউ) ছাড়া বাকি প্রায় সব ভিডিও শূন্য থেকে ৮ ভিউতে আটকে রয়েছে।",
-   "দিনে দুটি করে লং ভিডিও আপলোড করা হলেও রিটেনশন না থাকায় অ্যালগরিদম ভিডিও পুশ করছে না, ফলে ভিউ একদম বাড়ছে না।"
+   "অডিয়েন্স রিটেনশন মারাত্মকভাবে কম; ৩০-৪০ মিনিটের ভিডিওতে দর্শকরা প্রথম ৩% সময়েই (যেমন 'বাঁদরের থাবা'-য় ৯৩ সেকেন্ড, 'নোনা বিয়ের লগ্ন'-তে ২৪ সেকেন্ড) দেখা বন্ধ করে দিচ্ছে।",
+   "ইউটিউবে ভিউয়ের সংখ্যা হতাশাজনক; ২০টি কন্টেন্টের মধ্যে অর্ধেকের বেশি ভিডিওতে ভিউ ০ থেকে ৭-এর মধ্যে সীমাবদ্ধ।",
+   "'নোনা বিয়ের লগ্ন' (মোট ২৫২ ভিউ) এবং 'হরনাথের কঙ্কাল' (১৪৯ ভিউ) স্পষ্ট প্রমাণ করে একক ও কৌতূহলোদ্দীপক রহস্য দর্শকরা তুলনামূলক বেশি ক্লিক করছে।",
+   "ধারাবাহিক বা পর্বভিত্তিক গল্প (যেমন ভৈরব ঠাকুর #4-এ ৭ ভিউ, কর্ণপিশাচিনী পর্ব ২-তে ৩ ভিউ) ইউটিউবে দর্শক একদমই টানতে পারছে না।"
   ],
   "policy_bn": [
-   "প্রতিদিন দুটি করে দীর্ঘ অডিও ড্রামা পোস্ট করায় ইউটিউব এটিকে 'repetitive বা mass-produced content' হিসেবে ফ্ল্যাগ করতে পারে।",
-   "একই শিরোনাম ফরম্যাট এবং স্টক ভিজ্যুয়াল ব্যবহারের কারণে ফেসবুকে 'unoriginal / low-effort content' পেনাল্টির ঝুঁকি রয়েছে।"
+   "স্থির ছবি ও স্বয়ংক্রিয় এআই ভয়েস ব্যবহার করে দীর্ঘ ভিডিও বানালে ইউটিউবের 'Inauthentic/Repetitive Content' পলিসিতে মনিটাইজেশন বাতিল হতে পারে।",
+   "ফেসবুকে একই ধাঁচের কন্টেন্ট ঘনঘন পোস্ট করলে 'Unoriginal/Low-effort Content' ফ্ল্যাগ আসার প্রবল ঝুঁকি রয়েছে।"
   ],
   "data_enough": true
  }
