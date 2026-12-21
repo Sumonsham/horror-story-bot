@@ -220,9 +220,9 @@
    "source_title": "Film noir",
    "url": "https://en.wikipedia.org/wiki/Film_noir",
    "day": "2026-12-18",
-   "used": 4,
+   "used": 5,
    "score": 0.0,
-   "last_used": "2026-12-20@14"
+   "last_used": "2026-12-21@20"
   },
   {
    "id": "e03ac57798",
@@ -234,9 +234,9 @@
    "source_title": "Film noir",
    "url": "https://en.wikipedia.org/wiki/Film_noir",
    "day": "2026-12-18",
-   "used": 1,
+   "used": 2,
    "score": 0.0,
-   "last_used": "2026-12-18@20"
+   "last_used": "2026-12-21@20"
   },
   {
    "id": "9533f89229",
@@ -248,9 +248,9 @@
    "source_title": "Point-of-view shot",
    "url": "https://en.wikipedia.org/wiki/Point-of-view_shot",
    "day": "2026-12-20",
-   "used": 1,
+   "used": 2,
    "score": 0.0,
-   "last_used": "2026-12-20@14"
+   "last_used": "2026-12-21@20"
   },
   {
    "id": "f051184fab",
@@ -276,9 +276,9 @@
    "source_title": "Point-of-view shot",
    "url": "https://en.wikipedia.org/wiki/Point-of-view_shot",
    "day": "2026-12-20",
-   "used": 1,
+   "used": 2,
    "score": 0.0,
-   "last_used": "2026-12-20@14"
+   "last_used": "2026-12-21@20"
   }
  ],
  "days": {
@@ -503,6 +503,12 @@
    "71c63768cd",
    "c3c882e5a4",
    "1c61710c85"
+  ],
+  "2026-12-21@20": [
+   "9533f89229",
+   "d5870b45c4",
+   "e03ac57798",
+   "b667e2c5e1"
   ]
  },
  "studied": [
