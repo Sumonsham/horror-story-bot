@@ -7648,7 +7648,7 @@
    "yt_views": 1,
    "yt_avg_s": 303,
    "yt_avg_pct": 25.5,
-   "checked": "2026-12-17T10:35+00:00"
+   "checked": "2026-12-21T02:34+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -8537,7 +8537,7 @@
    "yt_views": 1,
    "yt_avg_s": 172,
    "yt_avg_pct": 19.7,
-   "checked": "2026-12-17T10:35+00:00"
+   "checked": "2026-12-21T02:34+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -8674,13 +8674,13 @@
   "stats": {
    "likes": 1,
    "comments": 2,
-   "views": 32,
+   "views": 34,
    "length_s": 1086,
-   "yt_views": 32,
-   "yt_avg_s": 171,
-   "yt_avg_pct": 15.8,
-   "yt_drop_at": 6,
-   "checked": "2026-12-17T10:35+00:00"
+   "yt_views": 34,
+   "yt_avg_s": 166,
+   "yt_avg_pct": 15.3,
+   "yt_drop_at": 3,
+   "checked": "2026-12-21T02:34+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -9472,12 +9472,12 @@
   "stats": {
    "likes": 2,
    "comments": 2,
-   "views": 2,
+   "views": 3,
    "length_s": 1390,
-   "yt_views": 2,
+   "yt_views": 3,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-17T10:35+00:00"
+   "checked": "2026-12-21T02:34+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -9501,7 +9501,7 @@
    "yt_views": 38,
    "yt_avg_s": 23,
    "yt_avg_pct": 50.7,
-   "checked": "2026-12-17T10:35+00:00"
+   "checked": "2026-12-21T02:34+00:00"
   }
  },
  {
@@ -9624,7 +9624,7 @@
    "yt_views": 1,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-17T10:35+00:00"
+   "checked": "2026-12-21T02:34+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -10556,12 +10556,12 @@
   "stats": {
    "likes": 0,
    "comments": 2,
-   "views": 1,
+   "views": 3,
    "length_s": 1886,
    "yt_views": 1,
    "yt_avg_s": 83,
    "yt_avg_pct": 4.4,
-   "checked": "2026-12-17T10:35+00:00"
+   "checked": "2026-12-21T02:34+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -10738,13 +10738,13 @@
   "stats": {
    "likes": 2,
    "comments": 2,
-   "views": 48,
+   "views": 54,
    "length_s": 1224,
-   "yt_views": 42,
-   "yt_avg_s": 174,
-   "yt_avg_pct": 14.2,
+   "yt_views": 51,
+   "yt_avg_s": 200,
+   "yt_avg_pct": 16.4,
    "yt_drop_at": 3,
-   "checked": "2026-12-17T10:35+00:00"
+   "checked": "2026-12-21T02:34+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -11403,8 +11403,9 @@
    "views": 3,
    "length_s": 1480,
    "yt_views": 3,
-   "yt_analytics_wait": true,
-   "checked": "2026-12-19T10:35+00:00"
+   "yt_avg_s": 8,
+   "yt_avg_pct": 0.6,
+   "checked": "2026-12-21T02:34+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -11581,7 +11582,7 @@
    "yt_views": 2,
    "yt_avg_s": 1,
    "yt_avg_pct": 0.1,
-   "checked": "2026-12-17T10:35+00:00"
+   "checked": "2026-12-21T02:34+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -11745,7 +11746,7 @@
    "yt_views": 3,
    "yt_avg_s": 16,
    "yt_avg_pct": 0.9,
-   "checked": "2026-12-17T10:35+00:00"
+   "checked": "2026-12-21T02:34+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -11767,7 +11768,7 @@
    "yt_views": 1,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-17T10:35+00:00"
+   "checked": "2026-12-21T02:34+00:00"
   }
  },
  {
@@ -12593,10 +12594,10 @@
    "comments": 2,
    "views": 3,
    "length_s": 2508,
-   "yt_views": 3,
-   "yt_avg_s": 16,
-   "yt_avg_pct": 0.7,
-   "checked": "2026-12-17T10:35+00:00"
+   "yt_views": 2,
+   "yt_avg_s": 5,
+   "yt_avg_pct": 0.2,
+   "checked": "2026-12-21T02:34+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -12766,13 +12767,13 @@
   "stats": {
    "likes": 1,
    "comments": 2,
-   "views": 39,
+   "views": 42,
    "length_s": 1715,
-   "yt_views": 14,
-   "yt_avg_s": 31,
-   "yt_avg_pct": 1.9,
+   "yt_views": 41,
+   "yt_avg_s": 93,
+   "yt_avg_pct": 5.4,
    "yt_drop_at": 3,
-   "checked": "2026-12-17T10:35+00:00"
+   "checked": "2026-12-21T02:34+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -13751,12 +13752,13 @@
   "stats": {
    "likes": 1,
    "comments": 2,
-   "views": 11,
+   "views": 32,
    "length_s": 1344,
-   "yt_views": 0,
-   "yt_avg_s": 0,
-   "yt_avg_pct": 0,
-   "checked": "2026-12-17T10:35+00:00"
+   "yt_views": 29,
+   "yt_avg_s": 45,
+   "yt_avg_pct": 3.4,
+   "yt_drop_at": 3,
+   "checked": "2026-12-21T02:34+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -14421,11 +14423,12 @@
   "stats": {
    "likes": 1,
    "comments": 2,
-   "views": 8,
+   "views": 73,
    "length_s": 2410,
-   "yt_views": 8,
-   "yt_analytics_wait": true,
-   "checked": "2026-12-19T10:35+00:00"
+   "yt_views": 3,
+   "yt_avg_s": 17,
+   "yt_avg_pct": 0.7,
+   "checked": "2026-12-21T02:34+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -14704,7 +14707,20 @@
   "hook_style": "sound",
   "diary": "লোকবিশ্বাস অনুযায়ী, ব্রিটিশ আমলের অবহেলিত ও পরিত্যক্ত নির্জন নীলকুঠি বা বাংলোর আশপাশে অতৃপ্ত আত্মার উপস্থিতি অনুভূত হয় এবং সেখানে পুরনো অভিশপ্ত বস্তু সরালে অমঙ্গল ঘটে।",
   "district": "bankura",
-  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-19-20.mp4"
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-19-20.mp4",
+  "stats": {
+   "likes": 2,
+   "comments": 2,
+   "views": 41,
+   "length_s": 1097,
+   "yt_views": 41,
+   "yt_analytics_wait": true,
+   "checked": "2026-12-21T02:34+00:00"
+  },
+  "title_test": {
+   "result": "kept",
+   "views": 41
+  }
  },
  {
   "date": "2026-12-20T05:22+00:00",
@@ -14849,7 +14865,16 @@
   "hook_style": "voice",
   "diary": "লোকবিশ্বাস অনুযায়ী, কুয়াশাচ্ছন্ন শীতের রাতে নদীর চরে অচেনা মানুষের বা পরিচিতজনের ছদ্মবেশে অশুভ আত্মারা ডাক দেয়। এই ধরনের অলৌকিক ডাকের নির্দিষ্ট সংখ্যা পূর্ণ হওয়ার আগে সাড়া দিলে বিপদের সম্ভাবনা থাকে বলে গ্রামীণ সমাজে প্রচলিত রয়েছে।",
   "district": "kolkata",
-  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-20-14.mp4"
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-20-14.mp4",
+  "stats": {
+   "likes": 1,
+   "comments": 1,
+   "views": 3,
+   "length_s": 1729,
+   "yt_views": 3,
+   "yt_analytics_wait": true,
+   "checked": "2026-12-21T02:34+00:00"
+  }
  },
  {
   "date": "2026-12-20T11:37+00:00",
@@ -14991,5 +15016,171 @@
   "diary": "লোকবিশ্বাস অনুযায়ী, পৌষ মাসের ঘুটঘুটে অন্ধকার অমাবস্যা রাতে গ্রামের ফাঁকা রাস্তা বা জলাভূমির ধার দিয়ে একা যাতায়াত করা অত্যন্ত বিপজ্জনক বলে মনে করা হয়। বাংলার গ্রামীণ লোককথায় এই ধরনের নির্জন রাতে অপার্থিব বা অলৌকিক সত্তার আনাগোনার নানা প্রচলিত গল্প শোনা যায়।",
   "district": "bardhaman_p",
   "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-20-20.mp4"
+ },
+ {
+  "date": "2026-12-21T05:35+00:00",
+  "lang": "bn",
+  "slot": "2026-12-21@14",
+  "pending_comments": [
+   {
+    "id": "1699354111682991",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1936474533858489",
+    "after": 1797842700.0
+   },
+   {
+    "id": "2304138863484485",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1936474533858489",
+    "after": 1797914100.0
+   },
+   {
+    "id": "1936474533858489",
+    "text": "ভাবেশ মোড়লের এই পরিণতি কি তার পাপের উপযুক্ত শাস্তি ছিল? ⚖️\n\n📢 নতুন গল্পের খবর সবার আগে পেতে আমাদের Telegram চ্যানেলে যোগ দিন: https://t.me/dailyhorrorstory\n💬 গল্প নিয়ে রাতের আড্ডা: https://t.me/dailyhorroradda\n\n🗺️ বাংলার ভূতের মানচিত্র - আপনার জেলার গল্প খুঁজুন: https://sumonsham.github.io/horror-story-bot/map/"
+   }
+  ],
+  "pub_off": 0,
+  "source": null,
+  "idea_used": null,
+  "trend_used": null,
+  "len_arm": null,
+  "listener_score": 7.0,
+  "fresh": null,
+  "style_pick": {
+   "sample": "style_sample_2.mp3",
+   "why": "horror, story",
+   "also": null
+  },
+  "discovery_id": null,
+  "story_class": null,
+  "true_sources": null,
+  "crossover": null,
+  "opening": "place",
+  "category": "rail",
+  "question_post": null,
+  "title_b": "ক্যানেলের চটের বস্তা: কুয়াশায় কার কঙ্কাল হাত? 🌾",
+  "theme": "a NEW story modelled on TODAY'S MODEL (the trending video described below)",
+  "format": "two friends telling ghost stories at night, and one story becomes real",
+  "part": 0,
+  "continues": false,
+  "series_id": null,
+  "title": "শিমুলহাটির চটের ফাঁদ: পৌষের কুয়াশায় কার ডাক",
+  "festival": null,
+  "summary": "পৌষের হাড়কাঁপানো শীতে ক্যানেলের পাড় ধরে ঘষটে ঘষটে এগিয়ে আসছে একটা ভিজে চটের বস্তা। তিন বছর আগের এক অনাথ মেয়ের নিখোঁজ হওয়ার নেপথ্যে কী গোপন পাপ লুকিয়ে রেখেছিলেন গ্রামের মোড়ল? মাঝরাতে কুয়াশার ভেতর থেকে কার গোঙানি ভেসে আসছে?",
+  "sequel_of": null,
+  "best_comment_id": null,
+  "special": "",
+  "viewer_story_id": null,
+  "classic_id": null,
+  "episode_summary": null,
+  "karna_origin": null,
+  "hidden": 0,
+  "mystery_answer": 0,
+  "facebook": "1936474533858489",
+  "youtube": "ou2GEfGXHjg",
+  "fb_reel": "1699354111682991",
+  "fb_story": "1862500668227233",
+  "fb_reel2": "2304138863484485",
+  "yt_short": "_OasT8gF3VY",
+  "thumb_src": "bot_repaired",
+  "timeline": {
+   "len": 1716,
+   "parts": [
+    [
+     0,
+     "⚡ ঝলক"
+    ],
+    [
+     12,
+     "শুরু"
+    ],
+    [
+     47,
+     "কুয়াশার অশরীরী টান"
+    ],
+    [
+     130,
+     "আগুনের ওমে পুরনো আতঙ্ক"
+    ],
+    [
+     221,
+     "তিন বছর আগের অমাবস্যা"
+    ],
+    [
+     302,
+     "পচা পাটের সোঁদা গন্ধ"
+    ],
+    [
+     361,
+     "হ্যারিকেনের নীল শিখা"
+    ],
+    [
+     425,
+     "তিন পৌষের গোপন গিঁট"
+    ],
+    [
+     508,
+     "কুয়াশায় সেলিমের দম্ভ"
+    ],
+    [
+     570,
+     "কুয়াশার প্রতিধ্বনি"
+    ],
+    [
+     599,
+     "কুয়াশার প্রতিধ্বনি"
+    ],
+    [
+     675,
+     "সর্ষেখেতে উৎপাত"
+    ],
+    [
+     730,
+     "সর্ষেখেতে উৎপাত"
+    ],
+    [
+     753,
+     "আইলে চটের দাগ"
+    ],
+    [
+     835,
+     "অভিশপ্ত টিপছাপ"
+    ],
+    [
+     909,
+     "বিদ্যুতের ঝলক ও আঁধার"
+    ],
+    [
+     993,
+     "উঠোনে চটের বস্তা"
+    ],
+    [
+     1091,
+     "টিনের চালে বিষাক্ত কাদা"
+    ],
+    [
+     1185,
+     "কাচ ভাঙার শব্দ"
+    ],
+    [
+     1258,
+     "কুয়াশার অবয়ব ও স্বীকারোক্তি"
+    ],
+    [
+     1348,
+     "খুনের স্বীকারোক্তি"
+    ],
+    [
+     1450,
+     "ভোরের আজান ও মুক্তি"
+    ],
+    [
+     1522,
+     "চটের অভিশাপ"
+    ]
+   ]
+  },
+  "hook_style": "sound",
+  "diary": "লোকবিশ্বাস অনুযায়ী, অকালপ্রয়াত বা অপঘাতে মৃত ব্যক্তিদের আত্মা প্রায়শই তাদের মৃত্যুর স্থানের আশেপাশে বা জলাশয়ের ধারে ঘুরে বেড়ায় বলে মনে করা হয়। গ্রামীণ বাংলার লোককথায় এই ধরনের অতৃপ্ত আত্মাদের উপস্থিতি এবং তাদের আর্তনাদকে অশুভ সংকেত হিসেবে গণ্য করার দীর্ঘদিনের প্রচলন রয়েছে।",
+  "district": "nadia",
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-21-14.mp4"
  }
 ]

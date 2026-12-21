@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <!-- Reusable shadow/depth shading for flat cel look -->
+  </defs>
+  
+  <g id="dim-hurricane-lantern-scene">
+    
+    <!-- VERANDA EDGE / FLOOR (Bottom base) -->
+    <!-- Base concrete/brick step -->
+    <path d="M 0 350 L 400 350 L 400 400 L 0 400 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Veranda edge highlight/top plank -->
+    <path d="M 0 335 L 400 335 L 400 350 L 0 350 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Floor texture / cracks in Bengali rural style -->
+    <path d="M 60 365 L 90 380 M 310 360 L 280 390 M 180 355 L 195 385" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 60 338 L 120 338 M 220 338 L 350 338" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- LANTERN BASE STAND (Plate) -->
+    <path d="M 160 335 L 240 335 L 250 322 L 150 322 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 170 335 L 230 335 L 235 329 L 165 329 Z" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- FUEL TANK (Bottom reservoir) -->
+    <path d="M 155 322 L 245 322 C 255 322, 258 290, 245 280 L 155 280 C 142 290, 145 322, 155 322 Z" fill="#b86721" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Tank cel-shade (right side shadow) -->
+    <path d="M 210 280 C 235 285, 250 300, 245 322 L 225 322 C 232 305, 225 290, 210 280 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Tank cap / filler neck -->
+    <path d="M 185 280 L 215 280 L 215 273 L 185 273 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="200" cy="270" r="4" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- BURNER GALLERY & WICK HOUSING -->
+    <path d="M 175 273 L 225 273 L 220 255 L 180 255 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 183 264 L 217 264 L 215 258 L 185 258 Z" fill="#64483a" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- GLASS GLOBE (Chimney) -->
+    <!-- Inner warm glow inside glass -->
+    <path d="M 183 255 C 160 230, 160 180, 185 155 L 215 155 C 240 180, 240 230, 217 255 Z" fill="#b86721" opacity="0.3" stroke="none"/>
+    <!-- Glass outline and shape -->
+    <path d="M 183 255 C 160 230, 160 180, 185 155 L 215 155 C 240 180, 240 230, 217 255 Z" fill="none" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Glass reflection line (battered cartoon look) -->
+    <path d="M 178 220 C 172 205, 175 185, 190 170" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 210 240 C 220 220, 215 195, 202 175" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- FLICKERING ORANGE FLAME -->
+    <!-- Outer vibrant orange flame -->
+    <path d="M 200 245 C 190 235, 185 210, 200 185 C 215 210, 210 235, 200 245 Z" fill="#b86721" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Inner bright yellow-orange core flame -->
+    <path d="M 200 235 C 194 225, 192 210, 200 195 C 208 210, 206 225, 200 235 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+    <!-- Wick stick -->
+    <rect x="197" y="245" width="6" height="12" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- TOP HOOD & CAP -->
+    <!-- Hood base ring -->
+    <path d="M 185 155 L 215 155 L 220 142 L 180 142 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Domed top hood -->
+    <path d="M 180 142 C 180 120, 220 120, 220 142 Z" fill="#b86721" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Hood cel-shade (right) -->
+    <path d="M 200 122 C 212 125, 218 135, 220 142 L 200 142 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+    <!-- Top hanging ring/handle attachment -->
+    <ellipse cx="200" cy="116" rx="8" ry="6" fill="#64483a" stroke="#1b1410" stroke-width="5"/>
+    <ellipse cx="200" cy="116" rx="3" ry="2" fill="#09150d" stroke="none"/>
+
+    <!-- WIRE GUARDS (Side protective cages characteristic of hurricane lanterns) -->
+    <!-- Left wire guard -->
+    <path d="M 178 275 C 150 230, 150 180, 183 145" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 178 275 C 150 230, 150 180, 183 145" fill="none" stroke="#7a6650" stroke-width="2" stroke-linecap="round"/>
+    
+    <!-- Right wire guard -->
+    <path d="M 222 275 C 250 230, 250 180, 217 145" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 222 275 C 250 230, 250 180, 217 145" fill="none" stroke="#7a6650" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- BALANCED WIRE BAIL HANDLE (Arched over top) -->
+    <path d="M 183 145 C 160 100, 240 100, 217 145" fill="none" stroke="#1b1410" stroke-width="6" stroke-linecap="round"/>
+    <path d="M 183 145 C 160 100, 240 100, 217 145" fill="none" stroke="#64483a" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- DENT / BATTERED METAL DETAILS (Scratches & patches characteristic of used rural props) -->
+    <circle cx="165" cy="305" r="5" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+    <path d="M 225 295 L 235 305" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- BACKGROUND VERANDA ELEMENTS (Subtle silhouettes in deep night tones to frame the prop) -->
+    <!-- Wooden pillar on the right edge -->
+    <path d="M 350 0 L 400 0 L 400 350 L 350 350 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Pillar wood grain / panel lines -->
+    <path d="M 375 20 L 375 330" fill="none" stroke="#1b1410" stroke-width="4" stroke-dasharray="25 15"/>
+
+    <!-- Hanging jute rope or corner shadow on left -->
+    <path d="M 0 0 L 50 0 L 20 200 L 0 180 Z" fill="#09150d" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  </g>
+</svg>

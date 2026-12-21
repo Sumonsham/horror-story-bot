@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Definitions for common stroke style -->
+  <g stroke="#1b1410" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    
+    <!-- GROUND BASE -->
+    <path d="M -10,360 Q 90,345 200,350 T 410,355 L 410,405 L -10,405 Z" fill="#09150d" />
+    <path d="M -10,375 Q 110,360 210,368 T 410,365 L 410,405 L -10,405 Z" fill="#284c3a" />
+
+    <!-- SIDE BAMBOO FENCES -->
+    <!-- Left Fence Posts & Slats -->
+    <path d="M 5,240 L 20,240 L 20,370 L 5,370 Z" fill="#64483a" />
+    <path d="M 25,230 L 40,230 L 40,365 L 25,365 Z" fill="#5a4232" />
+    <path d="M 45,245 L 60,245 L 60,365 L 45,365 Z" fill="#64483a" />
+    <!-- Horizontal rails left -->
+    <path d="M -5,260 L 70,260 L 70,275 L -5,275 Z" fill="#7a6650" />
+    <path d="M -5,320 L 70,320 L 70,335 L -5,335 Z" fill="#5a4232" />
+
+    <!-- Right Fence Posts & Slats -->
+    <path d="M 340,245 L 355,245 L 355,365 L 340,365 Z" fill="#64483a" />
+    <path d="M 360,230 L 375,230 L 375,365 L 360,365 Z" fill="#5a4232" />
+    <path d="M 380,240 L 395,240 L 395,370 L 380,370 Z" fill="#64483a" />
+    <!-- Horizontal rails right -->
+    <path d="M 330,260 L 405,260 L 405,275 L 330,275 Z" fill="#7a6650" />
+    <path d="M 330,320 L 405,320 L 405,335 L 330,335 Z" fill="#5a4232" />
+
+    <!-- MAIN GATE PILLARS (Mud/Brick Pillars) -->
+    <!-- Left Main Pillar Shadow/Base -->
+    <path d="M 60,150 L 110,140 L 115,375 L 55,375 Z" fill="#5a4232" />
+    <path d="M 65,145 L 105,138 L 105,375 L 65,375 Z" fill="#64483a" />
+    <!-- Left Pillar Brick Details -->
+    <path d="M 70,170 L 95,166 L 95,185 L 70,189 Z" fill="#7a6650" />
+    <path d="M 75,210 L 100,206 L 100,225 L 75,229 Z" fill="#b86721" />
+    <path d="M 68,260 L 93,256 L 93,275 L 68,279 Z" fill="#7a6650" />
+    <path d="M 72,310 L 98,306 L 98,325 L 72,329 Z" fill="#b86721" />
+
+    <!-- Right Main Pillar Shadow/Base -->
+    <path d="M 290,140 L 340,150 L 345,375 L 285,375 Z" fill="#5a4232" />
+    <path d="M 295,138 L 335,145 L 335,375 L 295,375 Z" fill="#64483a" />
+    <!-- Right Pillar Brick Details -->
+    <path d="M 305,166 L 330,170 L 330,189 L 305,185 Z" fill="#b86721" />
+    <path d="M 300,206 L 325,210 L 325,229 L 300,225 Z" fill="#7a6650" />
+    <path d="M 307,256 L 332,260 L 332,279 L 307,275 Z" fill="#b86721" />
+    <path d="M 302,306 L 327,310 L 327,329 L 302,325 Z" fill="#7a6650" />
+
+    <!-- DARK OPEN VOID (Inside the gate opening) -->
+    <path d="M 105,145 L 295,145 L 295,370 L 105,370 Z" fill="#09150d" />
+
+    <!-- OVERHEAD THATCH ROOF ARCH (Bengali Structure) -->
+    <!-- Supporting Beam -->
+    <path d="M 45,135 L 355,135 L 350,155 L 50,155 Z" fill="#5a4232" />
+    <path d="M 50,138 L 350,138 L 345,148 L 55,148 Z" fill="#b86721" />
+
+    <!-- Thatched Roof Layer 1 (Dark Underneath) -->
+    <path d="M 35,140 Q 200,85 365,140 L 380,125 Q 200,65 20,125 Z" fill="#5a4232" />
+    <!-- Thatched Roof Layer 2 (Main Warm Straw) -->
+    <path d="M 25,128 Q 200,68 375,128 L 365,100 Q 200,45 35,100 Z" fill="#7a6650" />
+    <!-- Thatched Roof Layer 3 (Top Ridge) -->
+    <path d="M 40,102 Q 200,48 360,102 L 345,85 Q 200,35 55,85 Z" fill="#b86721" />
+    
+    <!-- Thatch Fringe Details (Individual Straw Tufts) -->
+    <path d="M 30,135 L 45,148 L 55,133 L 70,146 L 85,132 L 100,147 L 120,132 L 140,148 L 165,131 L 190,147 L 215,131 L 240,147 L 265,132 L 290,148 L 315,133 L 335,147 L 350,134 L 370,145 L 375,130 Z" fill="#7a6650" />
+    <path d="M 50,105 L 60,118 L 75,103 L 90,116 L 110,102 L 130,117 L 155,101 L 180,117 L 210,101 L 235,116 L 260,102 L 285,117 L 310,103 L 330,116 L 345,103 Z" fill="#b86721" />
+
+    <!-- SWUNG OPEN GATE DOORS -->
+    <!-- Left Wooden Gate Door (Swung open inwards/left) -->
+    <g>
+      <path d="M 105,155 L 145,170 L 145,360 L 105,340 Z" fill="#5a4232" />
+      <path d="M 110,160 L 140,171 L 140,353 L 110,338 Z" fill="#64483a" />
+      <!-- Door Planks & Cross Brace -->
+      <path d="M 124,165 L 128,166 L 128,347 L 124,345 Z" fill="#5a4232" />
+      <path d="M 108,185 L 142,295 L 142,310 L 108,200 Z" fill="#b86721" />
+      <path d="M 108,295 L 142,185 L 142,200 L 108,310 Z" fill="#b86721" />
+      <!-- Iron Hinges -->
+      <path d="M 103,175 L 118,180 L 118,190 L 103,185 Z" fill="#09150d" />
+      <path d="M 103,315 L 118,320 L 118,330 L 103,325 Z" fill="#09150d" />
+    </g>
+
+    <!-- Right Wooden Gate Door (Swung open outwards/right) -->
+    <g>
+      <path d="M 295,155 L 245,175 L 240,375 L 295,340 Z" fill="#5a4232" />
+      <path d="M 290,160 L 250,176 L 246,368 L 290,340 Z" fill="#64483a" />
+      <!-- Door Planks & Cross Brace -->
+      <path d="M 270,168 L 266,169 L 263,358 L 267,354 Z" fill="#5a4232" />
+      <path d="M 292,185 L 248,300 L 247,315 L 292,200 Z" fill="#b86721" />
+      <path d="M 292,295 L 249,185 L 250,200 L 293,310 Z" fill="#b86721" />
+      <!-- Iron Hinges -->
+      <path d="M 288,175 L 300,171 L 300,181 L 288,185 Z" fill="#09150d" />
+      <path d="M 288,325 L 300,321 L 300,331 L 288,335 Z" fill="#09150d" />
+    </g>
+
+    <!-- MILKY FOG LEAKING OUT OF THE GATE (Layered 2D Cel Shaded) -->
+    
+    <!-- Deep Back Fog (Darker Muted Teal/Green) -->
+    <path d="M 115,310 C 120,280 150,270 170,290 C 190,260 230,260 250,285 C 270,270 295,290 285,320 C 300,340 270,365 240,355 C 210,370 170,360 150,345 C 130,360 105,340 115,310 Z" fill="#496b58" />
+
+    <!-- Mid-tone Fog Layer (Medium Sage Fog) -->
+    <path d="M 90,340 C 95,305 130,295 150,315 C 170,285 220,280 240,310 C 265,295 295,315 290,345 C 310,365 285,390 250,380 C 220,395 170,385 145,370 C 120,385 85,370 90,340 Z" fill="#8eb09d" />
+    
+    <!-- Swirling Fog Tendrils spilling forward -->
+    <path d="M 130,330 C 140,310 170,310 180,325 C 195,305 225,310 230,330 C 245,320 260,335 255,350 C 240,360 220,350 200,360 C 170,350 150,365 135,350 C 120,345 125,335 130,330 Z" fill="#cbe3d5" />
+
+    <!-- Main Front Fog Layer (Bright Milky Fog spilling into yard) -->
+    <path d="M 65,370 C 70,335 110,325 135,345 C 160,315 210,310 235,340 C 265,325 305,340 305,370 C 325,395 290,415 250,405 C 215,418 165,410 135,395 C 100,410 50,395 65,370 Z" fill="#cbe3d5" />
+
+    <!-- Fog Puffs & Puddles breaking out to the bottom edge -->
+    <path d="M 140,365 C 150,345 180,345 190,360 C 205,345 230,350 235,370 C 215,385 195,375 180,385 C 160,375 145,385 140,365 Z" fill="#ffffff" />
+    <path d="M 40,385 C 50,365 80,365 90,380 C 105,375 120,385 115,398 C 95,405 75,395 60,402 C 45,395 35,395 40,385 Z" fill="#cbe3d5" />
+    <path d="M 270,380 C 280,360 310,365 320,380 C 335,375 350,388 345,400 C 325,405 310,395 290,402 C 275,395 265,392 270,380 Z" fill="#cbe3d5" />
+
+    <!-- FOREGROUND DETAILS (Grass tufts overlapping fog at base) -->
+    <!-- Left Grass Tufts -->
+    <path d="M 15,390 L 25,365 L 35,390 L 45,360 L 55,395 Z" fill="#284c3a" />
+    <path d="M 20,395 L 28,375 L 38,398 Z" fill="#09150d" />
+    
+    <!-- Center-Left Grass Tufts -->
+    <path d="M 105,395 L 115,375 L 125,398 L 135,370 L 145,400 Z" fill="#284c3a" />
+
+    <!-- Center-Right Grass Tufts -->
+    <path d="M 255,400 L 265,372 L 275,395 L 285,368 L 292,398 Z" fill="#284c3a" />
+
+    <!-- Right Grass Tufts -->
+    <path d="M 345,395 L 355,365 L 365,390 L 375,360 L 385,395 Z" fill="#284c3a" />
+    <path d="M 360,398 L 368,375 L 378,398 Z" fill="#09150d" />
+
+  </g>
+</svg>

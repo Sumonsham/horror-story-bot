@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Group with uniform cartoon outlines -->
+  <g stroke="#1b1410" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    
+    <!-- YARD GROUND / BASE SHADOWS (Touches bottom edge y=400) -->
+    <!-- Dark background ground mound -->
+    <path d="M 15 400 C 40 360, 110 350, 200 350 C 290 350, 360 360, 385 400 Z" fill="#284c3a" />
+    
+    <!-- Deep night shadow under sack -->
+    <path d="M 50 395 C 100 365, 300 365, 350 395 C 290 400, 110 400, 50 395 Z" fill="#040b06" />
+
+    <!-- Back Grass Tufts -->
+    <path d="M 35 375 L 25 345 L 48 360 L 42 335 L 60 365 Z" fill="#284c3a" />
+    <path d="M 340 375 L 355 340 L 332 358 L 368 335 L 350 378 Z" fill="#284c3a" />
+
+    <!-- SACK MAIN BACK SHADOW (Cel-shade base layer) -->
+    <path d="M 130 145 C 80 160, 50 230, 60 300 C 68 350, 100 375, 200 375 C 300 375, 332 350, 340 300 C 350 230, 320 160, 270 145 Z" fill="#64483a" />
+
+    <!-- SACK MAIN BULGING BODY (Wet Jute Brown) -->
+    <path d="M 135 145 C 75 170, 55 235, 65 295 C 75 345, 115 370, 195 370 C 275 370, 315 345, 325 295 C 335 235, 315 170, 265 145 Z" fill="#5a4232" />
+
+    <!-- SACK HIGHLIGHT SHAPES (Swollen curves & volume) -->
+    <!-- Left swollen bulge highlight -->
+    <path d="M 135 155 C 85 185, 75 240, 85 290 C 70 240, 85 180, 135 155 Z" fill="#7a6650" />
+    <!-- Center-left upper swell -->
+    <path d="M 145 190 C 110 220, 105 280, 140 330 C 110 280, 120 220, 145 190 Z" fill="#7a6650" />
+    <!-- Lower right sagging belly shadow -->
+    <path d="M 195 370 C 260 370, 310 345, 320 295 C 300 340, 250 360, 195 370 Z" fill="#040b06" />
+
+    <!-- SEAMS AND BURLAP PATCHES -->
+    <!-- Stitched Patch on Belly -->
+    <path d="M 210 240 L 260 230 L 270 275 L 215 285 Z" fill="#7a6650" />
+    <path d="M 220 230 L 220 242 M 240 227 L 240 239 M 258 238 L 248 244 M 267 255 L 255 257 M 263 270 L 251 268 M 245 280 L 245 268 M 225 283 L 225 271 M 212 260 L 224 260" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Drawn Sack Seam Lines -->
+    <path d="M 140 160 Q 180 230 170 365" fill="none" stroke="#1b1410" stroke-width="4" stroke-dasharray="8 6" />
+
+    <!-- FLARED SACK TOP / GATHERED NECK -->
+    <!-- Inside dark opening -->
+    <path d="M 130 110 Q 195 130 265 110 Q 230 80 195 80 Q 160 80 130 110 Z" fill="#040b06" />
+    <!-- Back flared rim cel-shade -->
+    <path d="M 115 75 L 140 120 L 170 85 L 200 125 L 230 85 L 255 120 L 280 70 Q 200 50 115 75 Z" fill="#64483a" />
+    <!-- Front flared gathered neck -->
+    <path d="M 110 70 Q 145 115 135 150 Q 195 165 260 150 Q 250 115 285 70 Q 235 90 195 60 Q 155 90 110 70 Z" fill="#5a4232" />
+    <!-- Neck folds / highlights -->
+    <path d="M 140 85 L 148 140 M 175 75 L 180 145 M 215 75 L 210 145 M 255 85 L 242 140" fill="none" stroke="#1b1410" stroke-width="4" />
+    <path d="M 115 75 Q 135 95 135 145 Z" fill="#7a6650" />
+    <path d="M 275 75 Q 255 95 250 145 Z" fill="#64483a" />
+
+    <!-- THREE TIGHT COILS OF HEMP ROPE (Squeezing the neck) -->
+    <!-- Rope Shadow behind -->
+    <path d="M 120 140 Q 195 165 270 140 L 273 210 Q 195 235 117 210 Z" fill="#040b06" opacity="0.4" stroke="none" />
+
+    <!-- Coil 1 (Top) -->
+    <path d="M 125 145 C 160 160, 230 160, 265 145 C 275 153, 270 165, 265 165 C 230 180, 160 180, 125 165 C 118 158, 118 150, 125 145 Z" fill="#d47522" />
+    <path d="M 140 151 Q 145 164 150 153 M 170 153 Q 175 167 180 155 M 200 154 Q 205 168 210 155 M 230 152 Q 235 165 240 152" fill="none" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Coil 2 (Middle) -->
+    <path d="M 120 165 C 160 180, 230 180, 270 165 C 278 173, 275 185, 270 185 C 230 200, 160 200, 120 185 C 113 178, 113 170, 120 165 Z" fill="#d47522" />
+    <path d="M 135 171 Q 140 184 145 173 M 165 173 Q 170 187 175 175 M 195 174 Q 200 188 205 175 M 225 172 Q 230 185 235 172 M 250 170 Q 255 182 260 170" fill="none" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Coil 3 (Bottom) -->
+    <path d="M 122 185 C 160 200, 230 200, 268 185 C 276 193, 273 205, 268 205 C 230 220, 160 220, 122 205 C 115 198, 115 190, 122 185 Z" fill="#d47522" />
+    <path d="M 137 191 Q 142 204 147 193 M 167 193 Q 172 207 177 195 M 197 194 Q 202 208 207 195 M 227 192 Q 232 205 237 192 M 252 190 Q 257 202 262 190" fill="none" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Heavy Rope Knot and Hanging Ends -->
+    <path d="M 120 165 C 110 160, 100 180, 110 195 C 120 210, 135 195, 125 175 Z" fill="#d47522" />
+    <!-- Hanging rope end 1 -->
+    <path d="M 112 190 Q 95 220 105 260 Q 110 270 100 275 Q 90 265 92 245 Q 85 215 105 185 Z" fill="#d47522" />
+    <!-- Hanging rope end 2 -->
+    <path d="M 122 195 Q 130 230 120 270 Q 125 285 115 288 Q 108 280 110 260 Q 118 225 112 195 Z" fill="#d47522" />
+
+    <!-- BLACK SLIME DRIPS & OOZE (#040b06) -->
+    <!-- Slime soaking under ropes -->
+    <path d="M 130 205 Q 145 225 140 245 Q 130 235 135 210 Z" fill="#040b06" />
+    <path d="M 180 208 Q 190 240 185 270 Q 175 255 175 220 Z" fill="#040b06" />
+    <path d="M 245 200 Q 260 225 252 260 Q 242 240 245 210 Z" fill="#040b06" />
+
+    <!-- Slime dripping down the front belly -->
+    <path d="M 160 260 Q 170 300 165 330 Q 155 310 155 280 Z" fill="#040b06" />
+    <path d="M 215 270 Q 225 320 220 350 Q 208 330 210 290 Z" fill="#040b06" />
+    <path d="M 275 250 Q 290 290 280 335 Q 270 310 270 275 Z" fill="#040b06" />
+
+    <!-- Major drips hanging from bottom of sack -->
+    <path d="M 95 340 Q 90 375 98 385 Q 105 370 110 345 Z" fill="#040b06" />
+    <path d="M 135 360 Q 140 388 145 392 Q 152 385 148 362 Z" fill="#040b06" />
+    <path d="M 175 365 Q 180 392 187 396 Q 192 388 188 365 Z" fill="#040b06" />
+    <path d="M 240 362 Q 248 390 255 395 Q 260 385 252 360 Z" fill="#040b06" />
+    <path d="M 295 340 Q 305 375 312 382 Q 315 365 308 335 Z" fill="#040b06" />
+
+    <!-- Slime puddles on the ground -->
+    <path d="M 85 385 C 100 380, 120 388, 110 395 C 95 398, 75 392, 85 385 Z" fill="#040b06" />
+    <path d="M 170 390 C 190 385, 210 390, 205 398 C 185 400, 160 398, 170 390 Z" fill="#040b06" />
+    <path d="M 235 388 C 260 382, 280 390, 270 397 C 250 400, 225 395, 235 388 Z" fill="#040b06" />
+
+    <!-- FOREGROUND YARD ELEMENTS (Sticking up in front of sack base) -->
+    <!-- Front Left Grass -->
+    <path d="M 60 400 L 75 360 L 88 380 L 100 350 L 112 390 L 125 365 L 135 400 Z" fill="#284c3a" />
+    <path d="M 78 400 L 88 370 L 98 400 Z" fill="#040b06" />
+
+    <!-- Front Right Grass -->
+    <path d="M 265 400 L 280 355 L 292 378 L 310 345 L 320 385 L 338 358 L 350 400 Z" fill="#284c3a" />
+    <path d="M 295 400 L 308 365 L 318 400 Z" fill="#040b06" />
+
+    <!-- Small mud clods at y=400 -->
+    <ellipse cx="160" cy="395" rx="9" ry="4" fill="#64483a" />
+    <ellipse cx="230" cy="394" rx="12" ry="5" fill="#64483a" />
+
+  </g>
+</svg>

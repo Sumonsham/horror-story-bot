@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <g id="hissing-mud-embers-bowl">
+    <!-- Base ground shadow / soil patch -->
+    <ellipse cx="200" cy="385" rx="140" ry="15" fill="#030804" stroke="#1b1410" stroke-width="5" />
+
+    <!-- Terracotta bowl outer body (back rim/base) -->
+    <path d="M 90 270 Q 200 240 310 270 L 340 360 Q 200 405 60 360 Z" fill="#5a4232" stroke="#1b1410" stroke-width="6" />
+    
+    <!-- Terracotta bowl cel-shade / texture band -->
+    <path d="M 105 285 Q 200 265 295 285 L 315 345 Q 200 380 85 345 Z" fill="#64483a" stroke="#1b1410" stroke-width="5" />
+
+    <!-- Bowl rim (thick oval top) -->
+    <ellipse cx="200" cy="270" rx="115" ry="25" fill="#7a6650" stroke="#1b1410" stroke-width="6" />
+    
+    <!-- Bowl interior dark cavity -->
+    <ellipse cx="200" cy="275" rx="95" ry="18" fill="#030804" stroke="#1b1410" stroke-width="6" />
+
+    <!-- Ash layer inside bowl -->
+    <ellipse cx="200" cy="278" rx="80" ry="12" fill="#5a4232" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Dying Embers (red glowing bits) -->
+    <path d="M 150 278 Q 155 273 162 277 T 170 280 Z" fill="#7c281e" stroke="#1b1410" stroke-width="4" />
+    <path d="M 220 275 Q 228 272 235 278 T 245 276 Z" fill="#7c281e" stroke="#1b1410" stroke-width="4" />
+    <circle cx="190" cy="282" r="6" fill="#7c281e" stroke="#1b1410" stroke-width="4" />
+    <circle cx="210" cy="274" r="5" fill="#7c281e" stroke="#1b1410" stroke-width="4" />
+    <polygon points="175,272 185,270 182,279 172,276" fill="#7c281e" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Grey steam rising from extinguished embers -->
+    <path d="M 160 265 Q 150 240 170 215 Q 190 190 165 160" fill="none" stroke="#7a6650" stroke-width="6" stroke-linecap="round" />
+    <path d="M 160 265 Q 150 240 170 215 Q 190 190 165 160" fill="none" stroke="#1b1410" stroke-width="6" stroke-dasharray="1 15" stroke-linecap="round" />
+
+    <path d="M 230 268 Q 245 240 225 210 Q 205 180 230 145" fill="none" stroke="#7a6650" stroke-width="6" stroke-linecap="round" />
+    <path d="M 230 268 Q 245 240 225 210 Q 205 180 230 145" fill="none" stroke="#1b1410" stroke-width="6" stroke-dasharray="1 15" stroke-linecap="round" />
+
+    <path d="M 195 260 Q 205 220 185 190 Q 165 160 190 120" fill="none" stroke="#284c3a" stroke-width="5" stroke-linecap="round" />
+    <path d="M 195 260 Q 205 220 185 190 Q 165 160 190 120" fill="none" stroke="#1b1410" stroke-width="5" stroke-dasharray="1 12" stroke-linecap="round" />
+
+    <!-- Falling drops of black ooze -->
+    <circle cx="200" cy="110" r="8" fill="#030804" stroke="#1b1410" stroke-width="5" />
+    <path d="M 194 110 Q 200 125 200 135 Q 200 125 206 110 Z" fill="#030804" stroke="#1b1410" stroke-width="5" />
+
+    <circle cx="160" cy="70" r="6" fill="#030804" stroke="#1b1410" stroke-width="4" />
+    <path d="M 155 70 Q 160 82 160 90 Q 160 82 165 70 Z" fill="#030804" stroke="#1b1410" stroke-width="4" />
+
+    <circle cx="240" cy="85" r="7" fill="#030804" stroke="#1b1410" stroke-width="5" />
+    <path d="M 235 85 Q 240 98 240 106 Q 240 98 245 85 Z" fill="#030804" stroke="#1b1410" stroke-width="5" />
+
+    <!-- Splatter / Hiss ripples inside bowl -->
+    <ellipse cx="200" cy="276" rx="35" ry="8" fill="none" stroke="#030804" stroke-width="4" />
+    <ellipse cx="200" cy="276" rx="55" ry="10" fill="none" stroke="#030804" stroke-width="4" />
+
+    <!-- Terracotta texture highlights / crack details -->
+    <path d="M 115 310 L 130 330" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round" />
+    <path d="M 285 315 L 270 340" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round" />
+    <path d="M 190 350 L 210 365" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round" />
+
+    <!-- Additional dark mud patches around the base -->
+    <path d="M 120 380 Q 150 365 180 385 Q 160 400 130 395 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" />
+    <path d="M 230 375 Q 260 360 290 380 Q 270 395 240 390 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" />
+  </g>
+</svg>

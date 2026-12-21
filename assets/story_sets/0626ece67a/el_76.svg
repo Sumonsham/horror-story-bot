@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Group for entire scene element -->
+  <g stroke="#1b1410" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    
+    <!-- GROUND / BASE SHADOW PATCH (touches y=400) -->
+    <path d="M 20 400 C 40 345, 140 335, 230 340 C 310 345, 360 360, 385 400 Z" fill="#284c3a" />
+    <path d="M 50 400 C 80 365, 180 355, 260 360 C 320 365, 350 380, 370 400 Z" fill="#040b06" />
+
+    <!-- TRADITIONAL BENGALI CLAY LAMP (KUPI) BASE -->
+    <!-- Lamp Bottom Foot -->
+    <path d="M 150 375 C 150 395, 270 395, 270 375 C 270 360, 150 360, 150 375 Z" fill="#5a4232" />
+    <path d="M 160 378 C 190 390, 240 390, 260 378 C 240 368, 180 368, 160 378 Z" fill="#040b06" />
+
+    <!-- Lamp Main Body (Clay Pot / Kupi) -->
+    <path d="M 130 290 C 100 340, 140 370, 210 370 C 280 370, 320 340, 290 290 C 270 260, 245 250, 245 210 L 175 210 C 175 250, 150 260, 130 290 Z" fill="#64483a" />
+    
+    <!-- Lamp Body Cel-Shading (Dark Right Side) -->
+    <path d="M 210 370 C 280 370, 320 340, 290 290 C 270 260, 245 250, 245 210 L 225 210 C 225 245, 245 265, 260 295 C 280 335, 240 365, 210 370 Z" fill="#5a4232" />
+    <path d="M 245 350 C 285 330, 285 300, 265 280 C 255 310, 225 335, 195 345 C 215 350, 235 352, 245 350 Z" fill="#040b06" />
+
+    <!-- Decorative Raised Ribs on Clay Lamp -->
+    <path d="M 140 310 C 180 335, 240 335, 280 310" fill="none" />
+    <path d="M 155 280 C 185 300, 235 300, 265 280" fill="none" />
+
+    <!-- Lamp Neck Ring -->
+    <ellipse cx="210" cy="210" rx="35" ry="10" fill="#7a6650" />
+    <ellipse cx="210" cy="210" rx="25" ry="6" fill="#5a4232" />
+
+    <!-- Lamp Upper Oil Cup -->
+    <path d="M 165 210 C 155 160, 180 140, 210 140 C 240 140, 265 160, 255 210 Z" fill="#64483a" />
+    <!-- Upper Cup Shade -->
+    <path d="M 210 140 C 240 140, 265 160, 255 210 L 235 210 C 245 170, 230 150, 210 140 Z" fill="#5a4232" />
+
+    <!-- Lamp Top Spout / Nozzle -->
+    <ellipse cx="210" cy="140" rx="45" ry="14" fill="#7a6650" />
+    <ellipse cx="210" cy="140" rx="32" ry="9" fill="#040b06" />
+    <path d="M 235 133 C 245 130, 255 120, 240 115 C 220 110, 200 110, 180 115 C 165 120, 175 130, 185 133 Z" fill="#5a4232" />
+    
+    <!-- Burnt Oil Stain on Lamp Spout -->
+    <path d="M 195 135 C 205 125, 225 125, 230 137 C 220 142, 200 142, 195 135 Z" fill="#040b06" />
+
+    <!-- ==================== MATCHSTICK 1 (Foreground Left - Bent & Burnt) ==================== -->
+    <!-- Unburnt Wood Base -->
+    <path d="M 60 380 L 110 372 L 114 380 L 64 388 Z" fill="#7a6650" />
+    <!-- Scorched Wood Middle -->
+    <path d="M 110 372 L 155 360 L 158 367 L 114 380 Z" fill="#5a4232" />
+    <!-- Burnt Twisted Tip Shaft -->
+    <path d="M 155 360 L 185 348 C 190 346, 192 350, 187 354 L 158 367 Z" fill="#040b06" />
+    <!-- Burnt Match Head 1 -->
+    <path d="M 183 346 C 180 338, 192 332, 198 338 C 204 344, 196 354, 188 352 Z" fill="#040b06" />
+    <path d="M 186 343 C 185 340, 191 336, 194 340 C 196 343, 192 347, 189 346 Z" fill="#d47522" />
+
+
+    <!-- ==================== MATCHSTICK 2 (Foreground Center/Right - Severely Curled spent match) ==================== -->
+    <!-- Unburnt Stick End -->
+    <path d="M 330 385 L 280 370 L 282 363 L 332 378 Z" fill="#7a6650" />
+    <!-- Transition Charred Wood -->
+    <path d="M 280 370 L 235 358 L 233 351 L 282 363 Z" fill="#64483a" />
+    <!-- Burnt Curled Shaft -->
+    <path d="M 235 358 C 215 352, 200 340, 195 325 C 193 318, 198 316, 201 322 C 205 332, 218 343, 233 351 Z" fill="#040b06" />
+    <!-- Burnt Match Head 2 -->
+    <path d="M 193 322 C 186 318, 187 306, 195 304 C 203 302, 208 312, 200 320 Z" fill="#040b06" />
+    <!-- Ember Ash Glow Accent -->
+    <path d="M 194 314 C 192 310, 195 307, 198 308 C 201 310, 199 315, 196 315 Z" fill="#d47522" />
+
+
+    <!-- ==================== MATCHSTICK 3 (Front Center - Broken/Cracked Burnt Match) ==================== -->
+    <!-- Matchstick 3 Bottom Segment -->
+    <path d="M 120 395 L 170 390 L 171 396 L 121 400 Z" fill="#7a6650" />
+    <!-- Matchstick 3 Middle Charred Segment -->
+    <path d="M 170 390 L 220 382 L 219 376 L 171 384 Z" fill="#5a4232" />
+    <!-- Matchstick 3 Burnt Top Segment -->
+    <path d="M 220 382 C 240 378, 255 375, 265 360 L 259 356 C 250 368, 238 372, 219 376 Z" fill="#040b06" />
+    <!-- Burnt Match Head 3 -->
+    <path d="M 264 360 C 272 356, 276 366, 270 372 C 263 376, 256 368, 261 361 Z" fill="#040b06" />
+    <!-- Ash Highlight -->
+    <circle cx="267" cy="365" r="3" fill="#284c3a" />
+    <circle cx="266" cy="364" r="1.5" fill="#d47522" />
+
+    <!-- SPENT ASH / CHARCOAL FLAKES ON GROUND -->
+    <ellipse cx="175" cy="365" rx="5" ry="2.5" fill="#040b06" />
+    <ellipse cx="215" cy="355" rx="4" ry="2" fill="#040b06" />
+    <ellipse cx="255" cy="380" rx="6" ry="3" fill="#040b06" />
+    <ellipse cx="140" cy="385" rx="3" ry="1.5" fill="#040b06" />
+    <path d="M 275 375 C 278 373, 282 376, 279 378 Z" fill="#d47522" />
+
+  </g>
+</svg>

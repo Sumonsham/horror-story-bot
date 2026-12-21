@@ -1,4 +1,12 @@
 {
+ "pitch black darkness": {
+  "n": 3,
+  "examples": [
+   "d1d38a02f6dec601: pitch black darkness",
+   "481012dfa9872777: pitch black darkness",
+   "6d027ce7485359a5: pitch black darkness"
+  ]
+ },
  "sal leaf package": {
   "n": 2,
   "examples": [
@@ -6,11 +14,18 @@
    "bafe7b8edea07dba: sal leaf package"
   ]
  },
- "pitch black darkness": {
+ "trembling hands": {
   "n": 2,
   "examples": [
-   "d1d38a02f6dec601: pitch black darkness",
-   "481012dfa9872777: pitch black darkness"
+   "481012dfa9872777: trembling hands",
+   "6d027ce7485359a5: trembling hands"
+  ]
+ },
+ "red gamcha wrapped around neck": {
+  "n": 2,
+  "examples": [
+   "481012dfa9872777: red gamcha wrapped around neck",
+   "6d027ce7485359a5: red gamcha wrapped around neck"
   ]
  },
  "wooden spinning top with jute": {
@@ -589,18 +604,6 @@
    "481012dfa9872777: bamboo fence poles"
   ]
  },
- "trembling hands": {
-  "n": 1,
-  "examples": [
-   "481012dfa9872777: trembling hands"
-  ]
- },
- "red gamcha wrapped around neck": {
-  "n": 1,
-  "examples": [
-   "481012dfa9872777: red gamcha wrapped around neck"
-  ]
- },
  "bamboo fence perimeter": {
   "n": 1,
   "examples": [
@@ -953,6 +956,270 @@
   "n": 1,
   "examples": [
    "b99377acba6c8660: headphones resting near audio timeline"
+  ]
+ },
+ "dense yellow mustard fields": {
+  "n": 1,
+  "examples": [
+   "6d027ce7485359a5: dense yellow mustard fields"
+  ]
+ },
+ "dark stagnant canal": {
+  "n": 1,
+  "examples": [
+   "6d027ce7485359a5: dark stagnant canal"
+  ]
+ },
+ "thick winter mist": {
+  "n": 1,
+  "examples": [
+   "6d027ce7485359a5: thick winter mist"
+  ]
+ },
+ "muddy ground": {
+  "n": 1,
+  "examples": [
+   "6d027ce7485359a5: muddy ground"
+  ]
+ },
+ "mudded courtyard": {
+  "n": 1,
+  "examples": [
+   "6d027ce7485359a5: mudded courtyard"
+  ]
+ },
+ "red glow of charcoal embers": {
+  "n": 1,
+  "examples": [
+   "6d027ce7485359a5: red glow of charcoal embers in a clay bowl"
+  ]
+ },
+ "account ledger": {
+  "n": 1,
+  "examples": [
+   "6d027ce7485359a5: account ledger"
+  ]
+ },
+ "yellow mustard crop background": {
+  "n": 1,
+  "examples": [
+   "6d027ce7485359a5: yellow mustard crop background"
+  ]
+ },
+ "thick ground mist": {
+  "n": 1,
+  "examples": [
+   "6d027ce7485359a5: thick ground mist"
+  ]
+ },
+ "iron tongs poking charcoal": {
+  "n": 1,
+  "examples": [
+   "6d027ce7485359a5: iron tongs poking charcoal"
+  ]
+ },
+ "kitchen doorway": {
+  "n": 1,
+  "examples": [
+   "6d027ce7485359a5: kitchen doorway"
+  ]
+ },
+ "swirling mist": {
+  "n": 1,
+  "examples": [
+   "6d027ce7485359a5: swirling mist"
+  ]
+ },
+ "flickering dim blue flame": {
+  "n": 1,
+  "examples": [
+   "6d027ce7485359a5: flickering dim blue flame"
+  ]
+ },
+ "red cloth ledger": {
+  "n": 1,
+  "examples": [
+   "6d027ce7485359a5: red cloth ledger"
+  ]
+ },
+ "bamboo fence": {
+  "n": 1,
+  "examples": [
+   "6d027ce7485359a5: bamboo fence"
+  ]
+ },
+ "dark mustard field": {
+  "n": 1,
+  "examples": [
+   "6d027ce7485359a5: dark mustard field"
+  ]
+ },
+ "dead embers in clay bowl": {
+  "n": 1,
+  "examples": [
+   "6d027ce7485359a5: dead embers in clay bowl"
+  ]
+ },
+ "frozen stagnant air": {
+  "n": 1,
+  "examples": [
+   "6d027ce7485359a5: frozen stagnant air"
+  ]
+ },
+ "complete darkness": {
+  "n": 1,
+  "examples": [
+   "6d027ce7485359a5: complete darkness"
+  ]
+ },
+ "distortion in sound waves": {
+  "n": 1,
+  "examples": [
+   "6d027ce7485359a5: distortion in sound waves"
+  ]
+ },
+ "heavy dew drops": {
+  "n": 1,
+  "examples": [
+   "6d027ce7485359a5: heavy dew drops"
+  ]
+ },
+ "wicker gate": {
+  "n": 1,
+  "examples": [
+   "6d027ce7485359a5: wicker gate"
+  ]
+ },
+ "cow tied near field": {
+  "n": 1,
+  "examples": [
+   "6d027ce7485359a5: cow tied near field"
+  ]
+ },
+ "irrigation pump sound": {
+  "n": 1,
+  "examples": [
+   "6d027ce7485359a5: irrigation pump sound"
+  ]
+ },
+ "bamboo club in right hand": {
+  "n": 1,
+  "examples": [
+   "6d027ce7485359a5: bamboo club in right hand"
+  ]
+ },
+ "wicker fence opening": {
+  "n": 1,
+  "examples": [
+   "6d027ce7485359a5: wicker fence opening"
+  ]
+ },
+ "chest high mustard plants": {
+  "n": 1,
+  "examples": [
+   "6d027ce7485359a5: chest-high mustard plants"
+  ]
+ },
+ "yellow flowers soaked in dew": {
+  "n": 1,
+  "examples": [
+   "6d027ce7485359a5: yellow flowers soaked in dew"
+  ]
+ },
+ "long deep trench carved through": {
+  "n": 1,
+  "examples": [
+   "6d027ce7485359a5: long deep trench carved through mud"
+  ]
+ },
+ "drought relief register with thumbprint": {
+  "n": 1,
+  "examples": [
+   "6d027ce7485359a5: drought relief register with thumbprint"
+  ]
+ },
+ "sweaty clothes": {
+  "n": 1,
+  "examples": [
+   "6d027ce7485359a5: sweaty clothes"
+  ]
+ },
+ "electric wire sparking outside": {
+  "n": 1,
+  "examples": [
+   "6d027ce7485359a5: electric wire sparking outside"
+  ]
+ },
+ "matchstick flame lighting up wet": {
+  "n": 1,
+  "examples": [
+   "6d027ce7485359a5: matchstick flame lighting up wet jute sack"
+  ]
+ },
+ "swelling sack breath": {
+  "n": 1,
+  "examples": [
+   "6d027ce7485359a5: swelling sack breath"
+  ]
+ },
+ "tin roof of veranda": {
+  "n": 1,
+  "examples": [
+   "6d027ce7485359a5: tin roof of veranda"
+  ]
+ },
+ "dripping black canal slime": {
+  "n": 1,
+  "examples": [
+   "6d027ce7485359a5: dripping black canal slime"
+  ]
+ },
+ "charcoal embers sizzling out": {
+  "n": 1,
+  "examples": [
+   "6d027ce7485359a5: charcoal embers sizzling out"
+  ]
+ },
+ "toxic vapor": {
+  "n": 1,
+  "examples": [
+   "6d027ce7485359a5: toxic vapor"
+  ]
+ },
+ "wicker gate opening": {
+  "n": 1,
+  "examples": [
+   "6d027ce7485359a5: wicker gate opening"
+  ]
+ },
+ "unusually tall wet figure dripping": {
+  "n": 1,
+  "examples": [
+   "6d027ce7485359a5: unusually tall wet figure dripping canal water"
+  ]
+ },
+ "triple tied jute knot": {
+  "n": 1,
+  "examples": [
+   "6d027ce7485359a5: triple-tied jute knot"
+  ]
+ },
+ "rotting jute sack dropping to": {
+  "n": 1,
+  "examples": [
+   "6d027ce7485359a5: rotting jute sack dropping to mud"
+  ]
+ },
+ "decomposed swollen face of moyna": {
+  "n": 1,
+  "examples": [
+   "6d027ce7485359a5: decomposed swollen face of Moyna"
+  ]
+ },
+ "muddy water hands": {
+  "n": 1,
+  "examples": [
+   "6d027ce7485359a5: muddy water hands"
   ]
  }
 }

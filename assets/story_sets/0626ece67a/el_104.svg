@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- Ground / Base -->
+  <path d="M 0 350 Q 200 340 400 350 L 400 400 L 0 400 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="5" />
+  
+  <!-- Veranda / Mud Platform -->
+  <path d="M 60 350 L 340 350 L 360 400 L 40 400 Z" fill="#7c5640" stroke="#1b1410" stroke-width="5" />
+  <!-- Platform shadow/edge -->
+  <path d="M 40 400 L 360 400 L 360 408 L 40 408 Z" fill="#5e4636" stroke="#1b1410" stroke-width="5" />
+
+  <!-- Main Mud Hut Walls -->
+  <path d="M 90 220 L 310 220 L 320 350 L 80 350 Z" fill="#b0906c" stroke="#1b1410" stroke-width="5" />
+  <!-- Wall Cel-Shading (Right side) -->
+  <path d="M 230 220 L 310 220 L 320 350 L 230 350 Z" fill="#7c5640" stroke="#1b1410" stroke-width="5" />
+
+  <!-- Wooden Doorway -->
+  <path d="M 160 260 L 220 260 L 220 350 L 160 350 Z" fill="#5e4636" stroke="#1b1410" stroke-width="5" />
+
+  <!-- Thatched Roof - Overhang Background Layer -->
+  <path d="M 50 140 L 350 140 L 370 230 L 30 230 Z" fill="#5e4636" stroke="#1b1410" stroke-width="5" />
+
+  <!-- Thatched Roof - Main Gable -->
+  <path d="M 200 70 L 360 210 L 40 210 Z" fill="#b0906c" stroke="#1b1410" stroke-width="5" />
+  <!-- Roof Cel-Shading / Texture Split -->
+  <path d="M 200 70 L 360 210 L 200 210 Z" fill="#7c5640" stroke="#1b1410" stroke-width="5" />
+
+  <!-- Thatched Roof - Foreground Layer (Straw Texture Tufts) -->
+  <path d="M 30 210 Q 70 230 110 210 Q 150 230 190 210 Q 230 230 270 210 Q 310 230 370 210 L 350 140 L 50 140 Z" fill="#b0906c" stroke="#1b1410" stroke-width="5" />
+  
+  <!-- Thatch detailed bundles -->
+  <path d="M 60 210 L 70 225 L 80 210" fill="#7c5640" stroke="#1b1410" stroke-width="4" />
+  <path d="M 100 210 L 115 228 L 125 210" fill="#7c5640" stroke="#1b1410" stroke-width="4" />
+  <path d="M 150 210 L 165 225 L 180 210" fill="#7c5640" stroke="#1b1410" stroke-width="4" />
+  <path d="M 210 210 L 225 228 L 240 210" fill="#7c5640" stroke="#1b1410" stroke-width="4" />
+  <path d="M 270 210 L 285 225 L 300 210" fill="#7c5640" stroke="#1b1410" stroke-width="4" />
+  <path d="M 320 210 L 335 228 L 350 210" fill="#7c5640" stroke="#1b1410" stroke-width="4" />
+
+  <!-- Warm Morning Red Light Glow overlay on hut (semi-flat shapes) -->
+  <path d="M 90 220 L 200 220 L 200 350 L 80 350 Z" fill="#d85a36" fill-opacity="0.35" stroke="none" />
+
+  <!-- Veranda Pillars -->
+  <rect x="70" y="230" width="16" height="120" fill="#5e4636" stroke="#1b1410" stroke-width="5" />
+  <rect x="314" y="230" width="16" height="120" fill="#5e4636" stroke="#1b1410" stroke-width="5" />
+
+  <!-- Foliage / Banana Tree Leaf (Left) -->
+  <path d="M 20 180 Q -10 120 40 90 Q 70 140 30 180 Z" fill="#182a17" stroke="#1b1410" stroke-width="5" />
+  <path d="M 40 190 Q 10 140 70 120 Q 90 160 50 200 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="5" />
+
+  <!-- Foliage / Tropical Leaf (Right) -->
+  <path d="M 340 190 Q 380 130 350 100 Q 310 140 330 180 Z" fill="#182a17" stroke="#1b1410" stroke-width="5" />
+  <path d="M 360 210 Q 410 170 380 140 Q 350 180 340 210 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="5" />
+</svg>

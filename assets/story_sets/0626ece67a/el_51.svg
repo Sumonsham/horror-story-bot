@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <g stroke="#1b1410" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    
+    <!-- Deep background shadow under gate arch -->
+    <path d="M 100 130 L 300 130 L 300 360 L 100 360 Z" fill="#050e07" />
+
+    <!-- Sluice Gate Wooden Doors -->
+    <path d="M 115 140 L 195 140 L 195 345 L 115 345 Z" fill="#614016" />
+    <path d="M 205 140 L 285 140 L 285 345 L 205 345 Z" fill="#614016" />
+
+    <!-- Planks details on Left Door -->
+    <path d="M 135 140 L 155 140 L 155 345 L 135 345 Z" fill="#5a4232" />
+    <path d="M 175 140 L 195 140 L 195 345 L 175 345 Z" fill="#5a4232" />
+    
+    <!-- Planks details on Right Door -->
+    <path d="M 225 140 L 245 140 L 245 345 L 225 345 Z" fill="#5a4232" />
+    <path d="M 265 140 L 285 140 L 285 345 L 265 345 Z" fill="#5a4232" />
+
+    <!-- Iron Cross Bars on Doors -->
+    <path d="M 110 170 L 290 170 L 290 190 L 110 190 Z" fill="#64483a" />
+    <path d="M 110 250 L 290 250 L 290 270 L 110 270 Z" fill="#64483a" />
+    <path d="M 110 320 L 290 320 L 290 340 L 110 340 Z" fill="#64483a" />
+
+    <!-- Rivets / Metal studs on iron bars -->
+    <circle cx="125" cy="180" r="4" fill="#7a6650" />
+    <circle cx="155" cy="180" r="4" fill="#7a6650" />
+    <circle cx="185" cy="180" r="4" fill="#7a6650" />
+    <circle cx="215" cy="180" r="4" fill="#7a6650" />
+    <circle cx="245" cy="180" r="4" fill="#7a6650" />
+    <circle cx="275" cy="180" r="4" fill="#7a6650" />
+
+    <circle cx="125" cy="260" r="4" fill="#7a6650" />
+    <circle cx="155" cy="260" r="4" fill="#7a6650" />
+    <circle cx="185" cy="260" r="4" fill="#7a6650" />
+    <circle cx="215" cy="260" r="4" fill="#7a6650" />
+    <circle cx="245" cy="260" r="4" fill="#7a6650" />
+    <circle cx="275" cy="260" r="4" fill="#7a6650" />
+
+    <!-- Vertical Lifting Screw Rods -->
+    <path d="M 148 20 L 162 20 L 162 170 L 148 170 Z" fill="#5a4232" />
+    <path d="M 238 20 L 252 20 L 252 170 L 238 170 Z" fill="#5a4232" />
+
+    <!-- Screw Thread Details -->
+    <line x1="148" y1="40" x2="162" y2="40" stroke="#1b1410" stroke-width="4" />
+    <line x1="148" y1="55" x2="162" y2="55" stroke="#1b1410" stroke-width="4" />
+    <line x1="148" y1="70" x2="162" y2="70" stroke="#1b1410" stroke-width="4" />
+    <line x1="148" y1="85" x2="162" y2="85" stroke="#1b1410" stroke-width="4" />
+
+    <line x1="238" y1="40" x2="252" y2="40" stroke="#1b1410" stroke-width="4" />
+    <line x1="238" y1="55" x2="252" y2="55" stroke="#1b1410" stroke-width="4" />
+    <line x1="238" y1="70" x2="252" y2="70" stroke="#1b1410" stroke-width="4" />
+    <line x1="238" y1="85" x2="252" y2="85" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Gear / Winch Housings on Top -->
+    <path d="M 130 50 L 180 50 L 175 80 L 135 80 Z" fill="#64483a" />
+    <circle cx="155" cy="65" r="16" fill="#7a6650" />
+    <circle cx="155" cy="65" r="6" fill="#050e07" />
+
+    <path d="M 220 50 L 270 50 L 265 80 L 225 80 Z" fill="#64483a" />
+    <circle cx="245" cy="65" r="16" fill="#7a6650" />
+    <circle cx="245" cy="65" r="6" fill="#050e07" />
+
+    <!-- Top Overhead Support Beam -->
+    <path d="M 100 40 L 300 40 L 300 55 L 100 55 Z" fill="#5a4232" />
+
+    <!-- Concrete Pillar Left -->
+    <path d="M 35 100 L 115 100 L 125 375 L 25 375 Z" fill="#7a6650" />
+    <path d="M 95 100 L 115 100 L 125 375 L 105 375 Z" fill="#5a4232" />
+    <!-- Pillar Left Cap -->
+    <path d="M 25 80 L 125 80 L 120 105 L 30 105 Z" fill="#7a6650" />
+    <path d="M 95 80 L 125 80 L 120 105 L 90 105 Z" fill="#5a4232" />
+
+    <!-- Concrete Pillar Right -->
+    <path d="M 285 100 L 365 100 L 375 375 L 275 375 Z" fill="#7a6650" />
+    <path d="M 285 100 L 305 100 L 295 375 L 275 375 Z" fill="#5a4232" />
+    <!-- Pillar Right Cap -->
+    <path d="M 275 80 L 375 80 L 370 105 L 280 105 Z" fill="#7a6650" />
+    <path d="M 275 80 L 305 80 L 300 105 L 280 105 Z" fill="#5a4232" />
+
+    <!-- Middle Heavy Bridge Beam -->
+    <path d="M 20 105 L 380 105 L 380 140 L 20 140 Z" fill="#5a4232" />
+    <path d="M 20 125 L 380 125 L 380 140 L 20 140 Z" fill="#64483a" />
+
+    <!-- Concrete Bricks Detail on Left Pillar -->
+    <rect x="40" y="120" width="30" height="18" fill="#64483a" />
+    <rect x="75" y="150" width="25" height="18" fill="#5a4232" />
+    <rect x="45" y="190" width="35" height="20" fill="#64483a" />
+    <rect x="50" y="240" width="40" height="22" fill="#5a4232" />
+    <rect x="40" y="290" width="30" height="20" fill="#64483a" />
+    <rect x="75" y="320" width="35" height="22" fill="#5a4232" />
+
+    <!-- Concrete Bricks Detail on Right Pillar -->
+    <rect x="320" y="120" width="35" height="18" fill="#5a4232" />
+    <rect x="295" y="150" width="30" height="18" fill="#64483a" />
+    <rect x="315" y="190" width="40" height="20" fill="#5a4232" />
+    <rect x="300" y="240" width="35" height="22" fill="#64483a" />
+    <rect x="325" y="290" width="35" height="20" fill="#5a4232" />
+    <rect x="290" y="320" width="30" height="22" fill="#64483a" />
+
+    <!-- Moss & Algae on base of pillars -->
+    <path d="M 25 330 Q 50 310 70 335 Q 90 320 105 340 L 125 375 L 25 375 Z" fill="#284c3a" />
+    <path d="M 275 335 Q 295 315 320 330 Q 345 310 375 340 L 375 375 L 275 375 Z" fill="#284c3a" />
+
+    <!-- Water at the Bottom Base -->
+    <path d="M 0 350 Q 100 335 200 350 T 400 340 L 400 400 L 0 400 Z" fill="#050e07" />
+    <path d="M 0 365 Q 110 350 210 365 T 400 355 L 400 400 L 0 400 Z" fill="#284c3a" />
+
+    <!-- Water Trickle from middle sluice gap -->
+    <path d="M 190 335 C 190 350 185 365 180 380 L 220 380 C 215 365 210 350 210 335 Z" fill="#284c3a" />
+
+    <!-- Stylized Cartoon Night Mist Overlays -->
+    <!-- High Drifting Mist Band -->
+    <path d="M -10 70 Q 60 50 140 85 T 290 65 T 410 90 L 410 135 Q 320 110 230 140 T 80 115 T -10 130 Z" fill="#284c3a" opacity="0.85" />
+    
+    <!-- Thick Central Mist Cloud Obscuring Gate -->
+    <path d="M -10 175 Q 90 145 180 190 T 330 165 T 410 205 L 410 260 Q 310 225 210 265 T 70 235 T -10 255 Z" fill="#050e07" opacity="0.88" />
+    
+    <!-- Heavy Low-Lying Canal Mist -->
+    <path d="M -10 285 Q 70 255 160 295 T 310 270 T 410 310 L 410 390 Q 300 370 190 395 T -10 375 Z" fill="#284c3a" opacity="0.85" />
+
+    <!-- Stylized Mist Puff Highlights -->
+    <path d="M 10 215 Q 35 195 65 210 Q 95 225 75 245 Q 40 255 10 235 Z" fill="#050e07" opacity="0.95" />
+    <path d="M 320 225 Q 350 205 380 220 Q 400 240 375 255 Q 340 260 320 240 Z" fill="#050e07" opacity="0.95" />
+
+  </g>
+</svg>

@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Bengali 2D TV Cartoon Slime Pool & River Bank Background -->
+  <g id="slime-pool-element">
+    
+    <!-- Base Ground / Mud Bank -->
+    <path d="M 0 320 Q 80 300 200 315 T 400 310 L 400 400 L 0 400 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    
+    <!-- Cel-shade shadow on mud bank -->
+    <path d="M 0 350 Q 100 340 200 355 T 400 345 L 400 400 L 0 400 Z" fill="#3a2a1f" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Main Foul Slime Pool 1 (Left to Center) -->
+    <path d="M 20 340 Q 90 310 180 330 T 320 350 Q 360 380 280 395 Q 120 410 40 380 Z" fill="#030804" stroke="#1b1410" stroke-width="6" stroke-linejoin="round"/>
+    
+    <!-- Iridescent Oil Slick Layer 1 -->
+    <path d="M 50 350 Q 100 330 150 345 T 250 360 Q 280 380 200 385 Q 90 390 50 350 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    
+    <!-- Iridescent Oil Swirl Highlight -->
+    <path d="M 80 358 Q 120 345 160 355 T 220 370" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 90 365 Q 130 352 170 362 T 210 375" fill="none" stroke="#7c281e" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Secondary Slime Pool (Right) -->
+    <path d="M 240 315 Q 310 290 380 320 T 390 380 Q 340 400 270 380 Z" fill="#030804" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 260 325 Q 310 310 360 335 T 370 365 Q 330 385 280 365 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Crushed River Weeds (Left Cluster) -->
+    <path d="M 10 340 Q 5 310 15 280 Q 25 310 30 340 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 25 345 Q 25 315 38 290 Q 45 320 40 345 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 5 350 Q -2 330 8 305 Q 18 325 20 350 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    
+    <!-- Crushed River Weeds (Center/Bank) -->
+    <path d="M 150 325 Q 155 295 145 270 Q 135 295 130 325 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 165 328 Q 175 300 165 275 Q 155 300 150 328 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 135 322 Q 130 292 120 275 Q 125 300 125 322 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Crushed River Weeds (Right Edge) -->
+    <path d="M 370 315 Q 380 290 395 275 Q 385 300 375 325 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 355 318 Q 360 295 370 280 Q 360 305 350 320 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Fallen / Decaying Reed Stems (Broken horizontals) -->
+    <path d="M 40 338 Q 90 342 140 335" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 40 338 Q 90 342 140 335" fill="none" stroke="#7a6650" stroke-width="2" stroke-linecap="round"/>
+    
+    <path d="M 190 348 Q 230 355 270 345" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 190 348 Q 230 355 270 345" fill="none" stroke="#64483a" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Snail Shells (Scattered in and around the slime) -->
+    <!-- Snail 1 -->
+    <circle cx="75" cy="345" r="10" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+    <path d="M 75 345 Q 70 340 78 338" fill="none" stroke="#1b1410" stroke-width="3" stroke-linecap="round"/>
+    
+    <!-- Snail 2 (Crushed/Broken) -->
+    <path d="M 210 365 Q 225 360 230 370 Q 220 378 205 372 Z" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="218" cy="367" r="4" fill="#7a6650" stroke="#1b1410" stroke-width="3"/>
+
+    <!-- Snail 3 -->
+    <circle cx="310" cy="335" r="12" fill="#64483a" stroke="#1b1410" stroke-width="4"/>
+    <path d="M 310 335 Q 305 328 315 326" fill="none" stroke="#1b1410" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Snail 4 (Small partial) -->
+    <circle cx="140" cy="380" r="8" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Slime Bubbles / Toxic Blobs -->
+    <circle cx="105" cy="365" r="6" fill="#030804" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="105" cy="365" r="2" fill="#7c281e" stroke="none"/>
+    
+    <circle cx="125" cy="375" r="4" fill="#030804" stroke="#1b1410" stroke-width="4"/>
+    
+    <circle cx="255" cy="355" r="7" fill="#030804" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="255" cy="355" r="2.5" fill="#284c3a" stroke="none"/>
+
+    <circle cx="330" cy="348" r="5" fill="#030804" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Rotting Mud Clumps & Detritus on Bank -->
+    <path d="M 100 320 Q 110 310 120 322 Z" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 280 310 Q 290 300 305 312 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 20 325 Q 35 315 45 328 Z" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Additional Slime Drips / Edges -->
+    <path d="M 160 380 Q 165 390 175 385" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 290 385 Q 295 395 305 390" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+
+  </g>
+</svg>

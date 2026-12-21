@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Bengali 2D Cartoon Mud Hut Wall at Night -->
+  
+  <!-- Main Wall Background -->
+  <path d="M 40 80 L 360 80 L 360 400 L 40 400 Z" fill="#5a4232" stroke="#1b1410" stroke-width="6" stroke-linejoin="round" />
+
+  <!-- Cel-Shade Tone on Right Side of Wall -->
+  <path d="M 280 80 L 360 80 L 360 400 L 280 400 Z" fill="#3c2a1e" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+  <!-- Descending Black Pond Muck Streaks -->
+  <path d="M 70 80 Q 75 180 65 280 Q 60 350 75 400 L 95 400 Q 80 350 85 280 Q 95 180 90 80 Z" fill="#030804" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  <path d="M 150 80 Q 140 200 160 300 Q 170 360 155 400 L 135 400 Q 150 360 140 300 Q 120 200 130 80 Z" fill="#030804" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  <path d="M 220 80 Q 235 150 215 250 Q 200 320 230 400 L 250 400 Q 215 320 235 250 Q 255 150 240 80 Z" fill="#030804" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  <path d="M 310 80 Q 300 220 320 330 Q 330 380 315 400 L 295 400 Q 310 380 300 330 Q 280 220 290 80 Z" fill="#030804" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+  <!-- Secondary Mud Stains and Texture Patches -->
+  <path d="M 90 120 Q 110 140 100 180 Q 90 200 70 190 Q 60 150 90 120 Z" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+  <path d="M 180 220 Q 210 210 205 260 Q 200 300 175 290 Q 160 250 180 220 Z" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+  <path d="M 270 100 Q 290 120 285 160 Q 280 200 250 180 Q 240 130 270 100 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+  <path d="M 110 310 Q 140 320 135 360 Q 130 400 100 390 Q 90 350 110 310 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+  <!-- Terracotta Brick/Tile Accent Embedded in Wall -->
+  <polygon points="175,100 215,95 220,125 180,130" fill="#7c281e" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+  <line x1="175" y1="100" x2="220" y2="125" stroke="#1b1410" stroke-width="3" />
+
+  <!-- Foreground Bush / Leafy Growth at Bottom Left -->
+  <path d="M 20 400 Q 30 350 60 360 Q 80 330 100 370 Q 120 340 140 400 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  <!-- Individual Leaf Detail on Bush -->
+  <path d="M 50 365 Q 40 330 65 340 Q 60 360 50 365 Z" fill="#1b3829" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+  <path d="M 90 360 Q 100 320 115 350 Q 105 375 90 360 Z" fill="#1b3829" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+  <!-- Foreground Bush / Leafy Growth at Bottom Right -->
+  <path d="M 380 400 Q 360 340 330 350 Q 310 320 290 370 Q 270 340 250 400 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  <!-- Individual Leaf Detail on Bush -->
+  <path d="M 335 345 Q 350 310 325 320 Q 320 340 335 345 Z" fill="#1b3829" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+  <path d="M 290 360 Q 280 320 265 350 Q 275 375 290 360 Z" fill="#1b3829" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+  <!-- Top Wall Beam/Eave Edge (Thatch/Wood Base) -->
+  <path d="M 30 75 L 370 75 L 380 90 L 20 90 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  <!-- Shadow on Beam -->
+  <path d="M 20 85 L 380 85 L 380 90 L 20 90 Z" fill="#3c2a1e" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+</svg>

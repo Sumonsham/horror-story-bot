@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Far Canal Water Base -->
+  <path d="M 120 340 C 180 330, 290 325, 400 335 L 400 400 L 110 400 Z" fill="#16381e" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  
+  <!-- Stagnant Water Dark Cel-Shade -->
+  <path d="M 170 355 C 240 348, 330 350, 400 358 L 400 400 L 160 400 Z" fill="#0d2314" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Water Surface Night Lantern Reflections -->
+  <path d="M 270 345 C 290 342, 320 343, 335 346 C 315 348, 285 348, 270 345 Z" fill="#e07830" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 230 362 C 265 358, 305 360, 325 365 C 285 367, 250 366, 230 362 Z" fill="#e07830" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 310 375 C 340 372, 370 374, 390 378 C 360 380, 330 379, 310 375 Z" fill="#e07830" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 180 382 C 210 380, 240 381, 260 385 C 230 387, 200 386, 180 382 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Canal Dike Upper Crest Foliage (Night Green) -->
+  <path d="M 0 115 C 25 105, 45 80, 70 85 C 95 90, 110 70, 135 80 C 160 90, 185 115, 205 140 C 180 145, 155 130, 130 135 C 105 140, 80 125, 55 135 C 30 145, 15 135, 0 145 Z" fill="#16381e" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  
+  <path d="M 20 100 C 40 85, 65 70, 85 85 C 105 100, 125 75, 145 95 C 130 115, 100 110, 85 120 C 65 105, 45 115, 20 100 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Steep Muddy Slope Main Mass -->
+  <path d="M 0 140 C 60 135, 130 130, 180 165 C 225 195, 240 250, 210 295 C 180 340, 150 365, 110 400 L 0 400 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Dike Slope Strata & Clay Shelves -->
+  <path d="M 15 160 C 55 150, 105 155, 145 180 C 185 205, 215 245, 195 285 C 170 325, 140 360, 95 395 L 65 400 C 115 350, 150 310, 160 270 C 170 230, 140 190, 95 180 C 55 170, 25 185, 15 160 Z" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <path d="M 0 220 C 35 210, 75 220, 100 245 C 125 270, 120 310, 80 350 C 60 370, 35 385, 0 395 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Mud Shelf Highlights (Dry Clay Patches) -->
+  <path d="M 40 165 C 70 155, 110 165, 130 185 C 110 195, 75 180, 40 165 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 125 225 C 155 235, 175 265, 165 290 C 150 275, 140 250, 125 225 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 30 260 C 60 250, 85 265, 95 285 C 70 285, 45 280, 30 260 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Wet Muddy Waterline Bank Edge -->
+  <path d="M 100 385 C 125 350, 160 335, 210 330 C 265 325, 330 315, 400 320 L 400 345 C 320 340, 250 345, 195 360 C 150 372, 120 395, 105 400 Z" fill="#3c281e" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Exposed Mud Lumps and Stones at Edge -->
+  <path d="M 115 375 C 125 360, 145 360, 150 375 C 145 385, 125 388, 115 375 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 122 368 C 130 363, 140 365, 142 372 C 135 374, 128 373, 122 368 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <path d="M 175 355 C 190 345, 215 348, 220 362 C 210 370, 185 368, 175 355 Z" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 185 350 C 198 347, 208 350, 212 356 C 202 358, 192 355, 185 350 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <path d="M 270 335 C 285 325, 310 328, 315 340 C 300 348, 280 345, 270 335 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Wild Dike Grass Clumps (Middle Slope) -->
+  <path d="M 70 215 C 65 190, 80 170, 85 160 C 95 180, 105 175, 115 165 C 110 185, 125 190, 130 205 C 115 210, 100 205, 95 215 C 90 205, 80 210, 70 215 Z" fill="#16381e" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 80 195 C 85 180, 95 175, 100 185 C 95 195, 90 200, 80 195 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <path d="M 140 260 C 150 235, 170 220, 180 210 C 180 230, 200 230, 210 225 C 195 245, 205 255, 205 270 C 185 265, 175 275, 160 265 C 150 275, 145 270, 140 260 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Deep Stagnant Reed Patch (Canal Water Edge) -->
+  <!-- Back Reeds (Dark Night Green) -->
+  <path d="M 330 340 L 340 180 C 345 220, 355 240, 365 335 Z" fill="#16381e" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 360 335 L 385 150 C 385 200, 390 250, 400 330 Z" fill="#16381e" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 295 345 L 305 210 C 315 240, 318 280, 325 345 Z" fill="#16381e" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Middle Reeds with Cattails / Seed Heads -->
+  <!-- Cattail Stem 1 -->
+  <path d="M 255 350 L 268 200 L 273 200 L 265 350 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Cattail Head 1 -->
+  <path d="M 264 195 C 260 170, 275 170, 271 195 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 267 170 L 268 155 L 270 170 Z" fill="#e07830" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Cattail Stem 2 -->
+  <path d="M 315 345 L 332 170 L 337 170 L 325 345 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Cattail Head 2 -->
+  <path d="M 329 165 C 324 135, 341 135, 336 165 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 332 135 L 333 120 L 335 135 Z" fill="#e07830" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Sharp Arching Reed Leaves -->
+  <path d="M 285 350 C 275 280, 240 230, 205 215 C 235 240, 260 290, 275 350 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 305 345 C 310 270, 280 210, 245 190 C 275 220, 295 270, 295 345 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 320 345 C 335 270, 360 220, 395 195 C 375 235, 350 280, 335 345 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 345 340 C 370 280, 395 250, 400 240 C 400 270, 380 305, 360 340 Z" fill="#16381e" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  
+  <!-- Reed Highlights (Amber Night Sheen) -->
+  <path d="M 245 225 C 230 220, 215 217, 205 215 C 220 225, 235 235, 245 245 Z" fill="#e07830" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 275 205 C 260 198, 250 193, 245 190 C 258 200, 270 212, 278 222 Z" fill="#e07830" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Foreground Sprouting Mud Reeds (Bottom-Left & Center-Water) -->
+  <path d="M 220 370 C 210 320, 185 285, 160 275 C 180 300, 195 330, 205 375 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 235 375 C 240 315, 230 275, 215 255 C 235 285, 245 325, 245 375 Z" fill="#16381e" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Water Lily / Floating Night Weed Pad on Stagnant Water -->
+  <path d="M 345 375 C 345 368, 365 365, 380 368 C 395 372, 395 382, 380 385 C 368 387, 355 385, 350 380 L 365 375 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 275 385 C 275 380, 290 378, 305 380 C 315 382, 315 390, 305 393 C 295 395, 280 395, 275 388 Z" fill="#16381e" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+</svg>

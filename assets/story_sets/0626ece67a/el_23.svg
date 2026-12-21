@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Group with default cartoon outline styles -->
+  <g stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    
+    <!-- 1. MUD HUT OUTER WALL / FRAME -->
+    <!-- Outer Mud Frame -->
+    <path d="M 35 400 L 35 130 Q 35 35 200 35 Q 365 35 365 130 L 365 400 Z" fill="#284c3a"/>
+    <!-- Mud Frame Night Cel-Shade (Right & Top Inner Shadow) -->
+    <path d="M 200 35 Q 365 35 365 130 L 365 400 L 335 400 L 335 140 Q 335 65 200 65 Z" fill="#0f2113"/>
+    
+    <!-- Mud Wall Texture / Cracks (Bengali Hut Details) -->
+    <path d="M 55 90 Q 70 80 65 110" fill="none" stroke="#1b1410" stroke-width="4"/>
+    <path d="M 335 100 Q 345 120 330 135" fill="none" stroke="#1b1410" stroke-width="4"/>
+    <path d="M 50 250 L 65 265 L 55 285" fill="none" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- 2. INNER DOORWAY RECESS (DARK SHADOW AREA) -->
+    <path d="M 75 400 L 75 135 Q 75 75 200 75 Q 325 75 325 135 L 325 400 Z" fill="#0f2113"/>
+
+    <!-- 3. WOODEN DOOR PLANKS -->
+    <!-- Plank 1 (Far Left) -->
+    <path d="M 85 400 L 85 140 Q 85 120 130 102 L 130 400 Z" fill="#5a4232"/>
+    <path d="M 118 107 L 130 102 L 130 400 L 118 400 Z" fill="#0f2113" opacity="0.3"/> <!-- Plank 1 Shade -->
+
+    <!-- Plank 2 (Mid Left) -->
+    <path d="M 130 400 L 130 102 Q 165 90 177 87 L 177 400 Z" fill="#64483a"/>
+    <path d="M 163 91 L 177 87 L 177 400 L 163 400 Z" fill="#0f2113" opacity="0.3"/> <!-- Plank 2 Shade -->
+
+    <!-- Plank 3 (Center) -->
+    <path d="M 177 400 L 177 87 Q 200 85 223 87 L 223 400 Z" fill="#7a6650"/>
+    <path d="M 208 86 L 223 87 L 223 400 L 208 400 Z" fill="#0f2113" opacity="0.3"/> <!-- Plank 3 Shade -->
+
+    <!-- Plank 4 (Mid Right) -->
+    <path d="M 223 400 L 223 87 Q 235 90 270 102 L 270 400 Z" fill="#5a4232"/>
+    <path d="M 255 97 L 270 102 L 270 400 L 255 400 Z" fill="#0f2113" opacity="0.3"/> <!-- Plank 4 Shade -->
+
+    <!-- Plank 5 (Far Right) -->
+    <path d="M 270 400 L 270 102 Q 315 120 315 140 L 315 400 Z" fill="#64483a"/>
+    <path d="M 300 126 L 315 140 L 315 400 L 300 400 Z" fill="#0f2113" opacity="0.3"/> <!-- Plank 5 Shade -->
+
+    <!-- Wood Grain Details & Knots -->
+    <!-- Plank 1 Details -->
+    <ellipse cx="105" cy="220" rx="4" ry="12" fill="#3a281d"/>
+    <path d="M 105 160 L 105 190" fill="none" stroke="#1b1410" stroke-width="4"/>
+    <!-- Plank 2 Details -->
+    <path d="M 152 280 L 152 330" fill="none" stroke="#1b1410" stroke-width="4"/>
+    <!-- Plank 3 Details -->
+    <ellipse cx="200" cy="140" rx="5" ry="15" fill="#3a281d"/>
+    <path d="M 200 290 L 200 350" fill="none" stroke="#1b1410" stroke-width="4"/>
+    <!-- Plank 4 Details -->
+    <path d="M 245 150 L 245 200" fill="none" stroke="#1b1410" stroke-width="4"/>
+    <!-- Plank 5 Details -->
+    <ellipse cx="292" cy="260" rx="4" ry="10" fill="#3a281d"/>
+
+    <!-- 4. HEAVY TIMBER CROSS BRACES (HORIZONTAL BARS) -->
+    <!-- Upper Crossbar -->
+    <path d="M 85 155 L 315 155 L 315 190 L 85 190 Z" fill="#5a4232"/>
+    <path d="M 85 178 L 315 178 L 315 190 L 85 190 Z" fill="#0f2113" opacity="0.35"/> <!-- Shade -->
+    
+    <!-- Lower Crossbar -->
+    <path d="M 85 305 L 315 305 L 315 340 L 85 340 Z" fill="#5a4232"/>
+    <path d="M 85 328 L 315 328 L 315 340 L 85 340 Z" fill="#0f2113" opacity="0.35"/> <!-- Shade -->
+
+    <!-- Iron Studs/Rivets on Crossbars -->
+    <circle cx="105" cy="172" r="5" fill="#46729e"/>
+    <circle cx="152" cy="172" r="5" fill="#46729e"/>
+    <circle cx="248" cy="172" r="5" fill="#46729e"/>
+    <circle cx="295" cy="172" r="5" fill="#46729e"/>
+
+    <circle cx="105" cy="322" r="5" fill="#46729e"/>
+    <circle cx="152" cy="322" r="5" fill="#46729e"/>
+    <circle cx="248" cy="322" r="5" fill="#46729e"/>
+    <circle cx="295" cy="322" r="5" fill="#46729e"/>
+
+    <!-- 5. HEAVY IRON HINGES (LEFT AND RIGHT MOUNTED) -->
+    <!-- Top Left Hinge -->
+    <path d="M 60 162 L 135 162 L 148 172 L 135 182 L 60 182 Z" fill="#46729e"/>
+    <circle cx="80" cy="172" r="4" fill="#0f2113"/>
+    <circle cx="115" cy="172" r="4" fill="#0f2113"/>
+
+    <!-- Bottom Left Hinge -->
+    <path d="M 60 312 L 135 312 L 148 322 L 135 332 L 60 332 Z" fill="#46729e"/>
+    <circle cx="80" cy="322" r="4" fill="#0f2113"/>
+    <circle cx="115" cy="322" r="4" fill="#0f2113"/>
+
+    <!-- Top Right Hinge -->
+    <path d="M 340 162 L 265 162 L 252 172 L 265 182 L 340 182 Z" fill="#46729e"/>
+    <circle cx="320" cy="172" r="4" fill="#0f2113"/>
+    <circle cx="285" cy="172" r="4" fill="#0f2113"/>
+
+    <!-- Bottom Right Hinge -->
+    <path d="M 340 312 L 265 312 L 252 322 L 265 332 L 340 332 Z" fill="#46729e"/>
+    <circle cx="320" cy="322" r="4" fill="#0f2113"/>
+    <circle cx="285" cy="322" r="4" fill="#0f2113"/>
+
+    <!-- Center Door Seam (Double Door Look) -->
+    <path d="M 200 85 L 200 400" fill="none" stroke="#1b1410" stroke-width="5"/>
+
+    <!-- 6. DARK IRON HASP & HEAVY PADLOCK (CENTERPIECE) -->
+    <!-- Left Hasp Base Plate -->
+    <rect x="145" y="222" width="35" height="36" rx="4" fill="#284c3a"/>
+    <circle cx="153" cy="230" r="3" fill="#1b1410"/>
+    <circle cx="153" cy="250" r="3" fill="#1b1410"/>
+
+    <!-- Right Hasp Base Plate with Loop -->
+    <rect x="220" y="222" width="35" height="36" rx="4" fill="#284c3a"/>
+    <circle cx="247" cy="230" r="3" fill="#1b1410"/>
+    <circle cx="247" cy="250" r="3" fill="#1b1410"/>
+
+    <!-- Hasp Hinged Strap (Crosses over center) -->
+    <path d="M 165 230 L 225 230 L 235 240 L 225 250 L 165 250 Z" fill="#46729e"/>
+    <circle cx="175" cy="240" r="4" fill="#0f2113"/> <!-- Strap Hinge Pin -->
+    
+    <!-- Metal Staple Ring/Loop -->
+    <path d="M 212 232 C 202 232 202 248 212 248" fill="none" stroke="#1b1410" stroke-width="6"/>
+
+    <!-- Heavy Iron Padlock Shackle (U-bar) -->
+    <path d="M 190 238 C 190 210 214 210 214 238 L 214 250 L 190 250 Z" fill="#7a6650"/>
+    
+    <!-- Padlock Body -->
+    <path d="M 180 248 L 224 248 L 228 290 Q 202 300 176 290 Z" fill="#46729e"/>
+    <!-- Padlock Cel-Shade -->
+    <path d="M 202 248 L 224 248 L 228 290 Q 215 295 202 293 Z" fill="#0f2113" opacity="0.35"/>
+    
+    <!-- Padlock Brass Faceplate & Keyhole -->
+    <circle cx="202" cy="268" r="8" fill="#7a6650"/>
+    <path d="M 200 265 L 204 265 L 205 273 L 199 273 Z" fill="#1b1410"/>
+    <circle cx="202" cy="265" r="2.5" fill="#1b1410"/>
+
+    <!-- 7. MUD THRESHOLD / GROUND STEP (BASE AT Y=400) -->
+    <!-- Upper Step Shadow -->
+    <path d="M 65 375 L 335 375 L 345 388 L 55 388 Z" fill="#0f2113"/>
+    <!-- Front Mud Step Touch Y=400 -->
+    <path d="M 20 400 L 50 375 L 350 375 L 380 400 Z" fill="#284c3a"/>
+    <!-- Step Cel Shade Bottom -->
+    <path d="M 200 400 L 380 400 L 350 375 L 200 375 Z" fill="#0f2113" opacity="0.4"/>
+
+    <!-- Rural Foliage Tufts at Base (Bengali Village Ambiance) -->
+    <!-- Left Grass Clump -->
+    <path d="M 15 400 Q 10 370 25 365 Q 30 380 35 400 Z" fill="#284c3a"/>
+    <path d="M 28 400 Q 35 375 45 370 Q 42 388 48 400 Z" fill="#0f2113"/>
+    <!-- Right Grass Clump -->
+    <path d="M 355 400 Q 360 375 378 370 Q 372 388 385 400 Z" fill="#284c3a"/>
+
+  </g>
+</svg>

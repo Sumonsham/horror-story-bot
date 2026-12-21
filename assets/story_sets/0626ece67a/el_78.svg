@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Night Sky background strip at top -->
+  <path d="M0 0 H400 V120 H0 Z" fill="#030804" stroke="#1b1410" stroke-width="5"/>
+
+  <!-- Background wooden support beam -->
+  <path d="M40 80 H360 V130 H40 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5"/>
+  <path d="M40 80 H360 V105 H40 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4"/> <!-- cel shade -->
+
+  <!-- Rusted Corrugated Metal Roof Sheets (overlapping angled downward) -->
+  <!-- Sheet 1 (Left) -->
+  <g stroke="#1b1410" stroke-width="5" stroke-linejoin="round">
+    <path d="M -10 110 L 140 160 L 120 220 L -30 170 Z" fill="#7a6650"/>
+    <!-- Corrugation ridges -->
+    <path d="M 15 120 L 165 170" fill="none" stroke="#1b1410" stroke-width="4"/>
+    <path d="M 40 128 L 190 178" fill="none" stroke="#1b1410" stroke-width="4"/>
+    <path d="M 65 135 L 215 185" fill="none" stroke="#1b1410" stroke-width="4"/>
+    <!-- Rust patches -->
+    <path d="M 30 135 C 50 130, 60 150, 40 160 Z" fill="#7c281e"/>
+    <path d="M 80 145 C 90 140, 110 160, 95 170 Z" fill="#7c281e"/>
+  </g>
+
+  <!-- Sheet 2 (Center-Left) -->
+  <g stroke="#1b1410" stroke-width="5" stroke-linejoin="round">
+    <path d="M 110 150 L 260 180 L 240 250 L 90 220 Z" fill="#64483a"/>
+    <path d="M 130 155 L 280 185" fill="none" stroke="#1b1410" stroke-width="4"/>
+    <path d="M 155 162 L 305 192" fill="none" stroke="#1b1410" stroke-width="4"/>
+    <path d="M 180 168 L 330 198" fill="none" stroke="#1b1410" stroke-width="4"/>
+    <!-- Rust and holes -->
+    <path d="M 140 170 C 170 170, 160 200, 135 195 Z" fill="#7c281e"/>
+    <circle cx="200" cy="185" r="7" fill="#030804"/>
+    <circle cx="200" cy="185" r="9" fill="none" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="160" cy="210" r="5" fill="#030804"/>
+    <circle cx="160" cy="210" r="7" fill="none" stroke="#1b1410" stroke-width="4"/>
+  </g>
+
+  <!-- Sheet 3 (Right Overhang) -->
+  <g stroke="#1b1410" stroke-width="5" stroke-linejoin="round">
+    <path d="M 230 175 L 390 140 L 410 210 L 250 245 Z" fill="#7a6650"/>
+    <path d="M 245 180 L 405 145" fill="none" stroke="#1b1410" stroke-width="4"/>
+    <path d="M 270 183 L 430 148" fill="none" stroke="#1b1410" stroke-width="4"/>
+    <path d="M 295 186 L 455 151" fill="none" stroke="#1b1410" stroke-width="4"/>
+    <!-- Cel-shade underside of metal -->
+    <path d="M 230 210 L 390 175 L 410 210 L 250 245 Z" fill="#284c3a"/>
+    <!-- Rust patches -->
+    <path d="M 320 160 C 340 155, 350 175, 330 185 Z" fill="#7c281e"/>
+    <circle cx="350" cy="165" r="8" fill="#030804"/>
+    <circle cx="350" cy="165" r="10" fill="none" stroke="#1b1410" stroke-width="4"/>
+  </g>
+
+  <!-- Rusted Edge Flashing & Dents -->
+  <path d="M -20 168 L 115 218 L 235 246 L 410 208" fill="none" stroke="#1b1410" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 20 175 L 80 195 L 75 205 L 15 185 Z" fill="#7c281e" stroke="#1b1410" stroke-width="4"/>
+  <path d="M 180 230 L 230 240 L 225 248 L 175 238 Z" fill="#7c281e" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Hanging Moss and Vines from the Roof Edge -->
+  <path d="M 50 180 C 45 200, 55 220, 50 240 C 48 220, 38 200, 43 180 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+  <path d="M 130 205 C 125 230, 140 250, 135 270 C 130 250, 115 230, 120 205 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+  <path d="M 280 195 C 275 225, 290 245, 285 275 C 280 245, 265 225, 270 195 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Thick Canal Sludge Dripping from Holes and Edge -->
+  <!-- Drip 1 from hole at (200, 185) -->
+  <path d="M 194 188 C 192 210, 208 210, 206 188 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+  <path d="M 197 220 C 193 250, 207 250, 203 220 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+  <circle cx="200" cy="262" r="5" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Drip 2 from edge around (150, 225) -->
+  <path d="M 145 222 C 143 260, 157 260, 155 222 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+  <path d="M 148 275 C 144 310, 156 310, 152 275 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+  <circle cx="150" cy="322" r="7" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Drip 3 from hole at (350, 165) -->
+  <path d="M 344 169 C 342 190, 358 190, 356 169 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+  <path d="M 347 205 C 343 240, 357 240, 353 205 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+  <path d="M 349 255 C 345 295, 355 295, 351 255 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+  <circle cx="350" cy="310" r="6" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Additional minor drips -->
+  <path d="M 85 190 C 83 210, 93 210, 91 190 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+  <circle cx="86" cy="220" r="4" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+
+  <path d="M 235 240 C 233 265, 243 265, 241 240 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+  <circle cx="238" cy="278" r="5" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Sludge Pool / Splatters at Bottom Edge (touching y=400) -->
+  <path d="M 120 400 C 130 360, 170 360, 180 400 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5"/>
+  <path d="M 135 400 C 142 380, 160 380, 167 400 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+
+  <path d="M 310 400 C 320 340, 380 340, 390 400 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5"/>
+  <path d="M 330 400 C 338 360, 365 360, 375 400 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+
+  <path d="M 170 400 C 180 380, 220 380, 230 400 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5"/>
+</svg>

@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <g stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    
+    <!-- GROUND THRESHOLD BASE (touches y=400) -->
+    <polygon points="10,400 390,400 375,370 25,370" fill="#09150d"/>
+    <polygon points="35,385 365,385 355,370 45,370" fill="#284c3a"/>
+
+    <!-- MUD HUT WALL STRUCTURE -->
+    <path d="M 35 370 L 35 120 Q 35 55 200 55 Q 365 55 365 120 L 365 370 Z" fill="#284c3a"/>
+    <!-- Wall Cel-Shade (Night Shadow Left Side) -->
+    <path d="M 35 370 L 35 120 Q 35 55 200 55 L 200 370 Z" fill="#09150d"/>
+    <!-- Traditional Clay Wall Trim Arch -->
+    <path d="M 60 120 Q 200 70 340 120 L 340 132 Q 200 82 60 132 Z" fill="#b86721"/>
+
+    <!-- THATCH ROOF EAVES / OVERHANG (Top Details) -->
+    <path d="M 15 70 L 200 25 L 385 70 L 365 95 L 200 50 L 35 95 Z" fill="#7a6650"/>
+    <!-- Individual Thatch Straw Bundles / Spikes -->
+    <polygon points="20,72 45,100 65,75" fill="#b86721"/>
+    <polygon points="60,76 85,105 105,74" fill="#5a4232"/>
+    <polygon points="100,74 125,102 145,70" fill="#b86721"/>
+    <polygon points="140,70 165,98 185,65" fill="#64483a"/>
+    <polygon points="180,65 205,98 225,65" fill="#b86721"/>
+    <polygon points="220,65 245,98 265,70" fill="#5a4232"/>
+    <polygon points="260,70 285,102 305,74" fill="#b86721"/>
+    <polygon points="300,74 325,105 345,76" fill="#64483a"/>
+    <polygon points="340,76 360,100 380,72" fill="#b86721"/>
+
+    <!-- NIGHT FOLIAGE / LEAVES DROOPING FROM ROOF -->
+    <path d="M 20 65 Q 5 95 30 115 Q 38 85 20 65 Z" fill="#09150d"/>
+    <path d="M 40 70 Q 25 105 55 125 Q 60 95 40 70 Z" fill="#284c3a"/>
+    <path d="M 355 65 Q 340 95 365 120 Q 375 90 355 65 Z" fill="#284c3a"/>
+
+    <!-- OUTER HEAVY SAL WOOD DOOR FRAME -->
+    <!-- Top Lintel Beam -->
+    <rect x="70" y="115" width="260" height="30" rx="4" fill="#5a4232"/>
+    <rect x="70" y="130" width="260" height="15" rx="2" fill="#64483a"/>
+    <!-- Left Frame Post -->
+    <rect x="70" y="145" width="30" height="230" fill="#64483a"/>
+    <rect x="70" y="145" width="14" height="230" fill="#5a4232"/>
+    <!-- Right Frame Post -->
+    <rect x="300" y="145" width="30" height="230" fill="#5a4232"/>
+    <rect x="316" y="145" width="14" height="230" fill="#64483a"/>
+
+    <!-- DOOR INNER RECESS SHADOW -->
+    <rect x="100" y="145" width="200" height="225" fill="#09150d"/>
+
+    <!-- LEFT SAL WOOD DOOR PANEL -->
+    <g>
+      <!-- Plank 1 (Outer Left) -->
+      <rect x="102" y="147" width="32" height="221" fill="#5a4232"/>
+      <path d="M 102 147 L 116 147 L 112 368 L 102 368 Z" fill="#7a6650"/>
+      <!-- Plank 2 (Middle Left) -->
+      <rect x="134" y="147" width="32" height="221" fill="#64483a"/>
+      <path d="M 134 147 L 146 147 L 142 368 L 134 368 Z" fill="#5a4232"/>
+      <!-- Plank 3 (Inner Left) -->
+      <rect x="166" y="147" width="32" height="221" fill="#b86721"/>
+      <path d="M 166 147 L 178 147 L 174 368 L 166 368 Z" fill="#7a6650"/>
+
+      <!-- Left Door Crossbars (Reinforcement Battens) -->
+      <rect x="102" y="170" width="96" height="22" fill="#7a6650"/>
+      <polygon points="102,192 198,192 198,185 102,185" fill="#5a4232"/>
+      <rect x="102" y="320" width="96" height="22" fill="#7a6650"/>
+      <polygon points="102,342 198,342 198,335 102,335" fill="#5a4232"/>
+
+      <!-- Wood Grain / Detail Cuts -->
+      <polygon points="120,210 125,240 121,240 117,210" fill="#09150d"/>
+      <polygon points="150,260 154,295 151,295 147,260" fill="#09150d"/>
+      <polygon points="180,200 183,225 180,225 177,200" fill="#09150d"/>
+    </g>
+
+    <!-- RIGHT SAL WOOD DOOR PANEL -->
+    <g>
+      <!-- Plank 4 (Inner Right) -->
+      <rect x="202" y="147" width="32" height="221" fill="#b86721"/>
+      <path d="M 202 147 L 214 147 L 210 368 L 202 368 Z" fill="#7a6650"/>
+      <!-- Plank 5 (Middle Right) -->
+      <rect x="234" y="147" width="32" height="221" fill="#64483a"/>
+      <path d="M 234 147 L 246 147 L 242 368 L 234 368 Z" fill="#5a4232"/>
+      <!-- Plank 6 (Outer Right) -->
+      <rect x="266" y="147" width="32" height="221" fill="#5a4232"/>
+      <path d="M 266 147 L 278 147 L 274 368 L 266 368 Z" fill="#7a6650"/>
+
+      <!-- Right Door Crossbars (Reinforcement Battens) -->
+      <rect x="202" y="170" width="96" height="22" fill="#7a6650"/>
+      <polygon points="202,192 298,192 298,185 202,185" fill="#5a4232"/>
+      <rect x="202" y="320" width="96" height="22" fill="#7a6650"/>
+      <polygon points="202,342 298,342 298,335 202,335" fill="#5a4232"/>
+
+      <!-- Wood Grain / Detail Cuts -->
+      <polygon points="218,270 222,300 219,300 215,270" fill="#09150d"/>
+      <polygon points="250,200 254,235 251,235 247,200" fill="#09150d"/>
+      <polygon points="280,250 283,280 280,280 277,250" fill="#09150d"/>
+    </g>
+
+    <!-- CENTER DOOR SEAM SHADOW -->
+    <rect x="197" y="147" width="6" height="221" fill="#09150d"/>
+
+    <!-- HEAVY BLACK IRON HINGES -->
+    <!-- Top-Left Hinge -->
+    <path d="M 70 173 L 140 173 L 130 187 L 70 187 Z" fill="#09150d"/>
+    <circle cx="85" cy="180" r="4" fill="#7a6650"/>
+    <circle cx="115" cy="180" r="4" fill="#7a6650"/>
+
+    <!-- Bottom-Left Hinge -->
+    <path d="M 70 323 L 140 323 L 130 337 L 70 337 Z" fill="#09150d"/>
+    <circle cx="85" cy="330" r="4" fill="#7a6650"/>
+    <circle cx="115" cy="330" r="4" fill="#7a6650"/>
+
+    <!-- Top-Right Hinge -->
+    <path d="M 330 173 L 260 173 L 270 187 L 330 187 Z" fill="#09150d"/>
+    <circle cx="315" cy="180" r="4" fill="#7a6650"/>
+    <circle cx="285" cy="180" r="4" fill="#7a6650"/>
+
+    <!-- Bottom-Right Hinge -->
+    <path d="M 330 323 L 260 323 L 270 337 L 330 337 Z" fill="#09150d"/>
+    <circle cx="315" cy="330" r="4" fill="#7a6650"/>
+    <circle cx="285" cy="330" r="4" fill="#7a6650"/>
+
+    <!-- IRON LOCK LATCH MECHANISM ("KHOONTI & SHIKOL") -->
+    <!-- Iron Mounting Plates -->
+    <rect x="145" y="232" width="42" height="36" rx="4" fill="#09150d"/>
+    <rect x="213" y="232" width="42" height="36" rx="4" fill="#09150d"/>
+    <circle cx="155" cy="250" r="3" fill="#7a6650"/>
+    <circle cx="245" cy="250" r="3" fill="#7a6650"/>
+
+    <!-- Iron Guide Loops / Hasps -->
+    <rect x="172" y="226" width="12" height="48" rx="3" fill="#284c3a"/>
+    <rect x="216" y="226" width="12" height="48" rx="3" fill="#284c3a"/>
+
+    <!-- Heavy Horizontal Sliding Iron Bolt Bar -->
+    <rect x="130" y="240" width="140" height="20" rx="4" fill="#09150d"/>
+    <path d="M 130 240 L 270 240 L 270 246 L 130 246 Z" fill="#284c3a"/>
+    <!-- Bolt Handle Drop -->
+    <path d="M 136 256 L 136 282 L 148 282 L 148 256 Z" fill="#09150d"/>
+
+    <!-- Central Lock Staple & Heavy Padlock -->
+    <!-- Padlock Shackle -->
+    <path d="M 191 252 C 191 236, 209 236, 209 252 L 209 268 L 191 268 Z" fill="#7a6650"/>
+    <!-- Padlock Body -->
+    <rect x="183" y="265" width="34" height="40" rx="6" fill="#b86721"/>
+    <!-- Padlock Cel Shadow -->
+    <rect x="183" y="285" width="34" height="20" rx="4" fill="#64483a"/>
+    <!-- Brass Faceplate -->
+    <circle cx="200" cy="280" r="6" fill="#7a6650"/>
+    <!-- Keyhole -->
+    <circle cx="200" cy="279" r="2.5" fill="#09150d"/>
+    <polygon points="198.5,279 201.5,279 202.5,288 197.5,288" fill="#09150d"/>
+
+  </g>
+</svg>

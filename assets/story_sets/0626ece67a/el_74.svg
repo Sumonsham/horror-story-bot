@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <g stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Outer Amber Glow Ring -->
+    <circle cx="250" cy="245" r="125" fill="#d47522" />
+    <!-- Inner Bright Light Halo -->
+    <circle cx="250" cy="245" r="85" fill="#7a6650" />
+
+    <!-- Dark Night Ground Base -->
+    <path d="M 0 340 Q 160 310 400 330 L 400 400 L 0 400 Z" fill="#040b06" />
+    
+    <!-- Cast Amber Light Pool on Soil -->
+    <path d="M 40 400 Q 210 320 385 400 Z" fill="#d47522" />
+
+    <!-- Soil Mound Layer -->
+    <path d="M 0 370 Q 110 330 240 365 Q 330 340 400 375 L 400 400 L 0 400 Z" fill="#5a4232" />
+
+    <!-- Soil Clumps & Pebbles -->
+    <path d="M 20 375 Q 40 360 60 375 Q 45 388 20 375 Z" fill="#7a6650" />
+    <path d="M 310 370 Q 335 355 355 370 Q 335 385 310 370 Z" fill="#7a6650" />
+    <path d="M 130 382 Q 175 368 215 382 Q 170 395 130 382 Z" fill="#7a6650" />
+
+    <!-- Leaf / Grass Blades on Soil -->
+    <path d="M 10 378 Q -5 340 20 330 Q 15 362 20 378 Z" fill="#284c3a" />
+    <path d="M 25 385 Q 12 350 38 345 Q 28 370 28 385 Z" fill="#284c3a" />
+    <path d="M 350 380 Q 370 335 388 345 Q 368 368 355 385 Z" fill="#d47522" />
+    <path d="M 368 385 Q 388 348 405 362 Q 385 375 372 388 Z" fill="#284c3a" />
+
+    <!-- Jute Bag / Sack Body (Left Side) -->
+    <path d="M 40 270 Q 45 225 85 220 Q 125 215 155 245 Q 175 285 165 350 Q 145 385 85 385 Q 35 375 40 270 Z" fill="#64483a" />
+    <!-- Bag Shadow Side -->
+    <path d="M 40 270 Q 45 225 85 220 Q 68 275 62 330 Q 48 368 40 375 Z" fill="#040b06" />
+    <!-- Bag Amber Light Highlight (Facing Lantern) -->
+    <path d="M 115 225 Q 158 245 163 330 Q 135 382 100 378 Q 130 315 115 225 Z" fill="#d47522" />
+    <!-- Bag Tied Neck & String -->
+    <path d="M 75 225 Q 85 200 98 192 Q 112 202 118 222 Z" fill="#7a6650" />
+    <path d="M 70 225 Q 95 233 122 221 L 118 230 Q 95 240 70 231 Z" fill="#5a4232" />
+
+    <!-- Lantern Carrying Handle (Wire Arch) -->
+    <path d="M 215 170 C 215 45 285 45 285 170 L 273 170 C 273 60 227 60 227 170 Z" fill="#284c3a" />
+
+    <!-- Lantern Side Metal Arms (Tubes) -->
+    <path d="M 210 325 C 155 300 155 205 220 180 L 230 192 C 175 215 175 290 220 318 Z" fill="#284c3a" />
+    <path d="M 290 325 C 345 300 345 205 280 180 L 270 192 C 325 215 325 290 280 318 Z" fill="#284c3a" />
+
+    <!-- Top Chimney Caps / Vents -->
+    <path d="M 242 130 L 258 130 L 255 115 L 245 115 Z" fill="#5a4232" />
+    <path d="M 230 145 L 270 145 L 264 130 L 236 130 Z" fill="#284c3a" />
+    <path d="M 218 165 L 282 165 L 274 145 L 226 145 Z" fill="#284c3a" />
+    <path d="M 225 190 L 275 190 L 270 165 L 230 165 Z" fill="#040b06" />
+
+    <!-- Glass Globe -->
+    <path d="M 220 300 Q 192 245 220 190 L 280 190 Q 308 245 280 300 Z" fill="#d47522" />
+    
+    <!-- Flame & Wick Assembly -->
+    <path d="M 243 300 L 257 300 L 255 282 L 245 282 Z" fill="#5a4232" />
+    <path d="M 240 282 Q 232 245 250 215 Q 268 245 260 282 Z" fill="#7a6650" />
+    <path d="M 245 282 Q 240 255 250 232 Q 260 255 255 282 Z" fill="#d47522" />
+
+    <!-- Glass Highlights & Guard Cage -->
+    <path d="M 224 205 Q 212 245 226 285 Q 218 245 224 205 Z" fill="#7a6650" />
+    <path d="M 206 245 Q 250 262 294 245 Q 250 236 206 245 Z" fill="#284c3a" />
+
+    <!-- Burner Collar -->
+    <path d="M 215 322 L 285 322 L 280 300 L 220 300 Z" fill="#5a4232" />
+    <path d="M 283 308 L 298 308 L 298 316 L 283 316 Z" fill="#7a6650" />
+
+    <!-- Metal Base (Fuel Tank) -->
+    <path d="M 190 375 Q 180 340 200 322 Q 250 312 300 322 Q 320 340 310 375 Z" fill="#284c3a" />
+    <!-- Tank Shadow Cel-Shade -->
+    <path d="M 190 375 Q 182 345 200 330 Q 205 362 190 375 Z" fill="#040b06" />
+    <!-- Tank Light Reflection -->
+    <path d="M 225 322 Q 265 316 295 326 Q 306 345 296 368 Q 260 342 225 322 Z" fill="#d47522" />
+    <!-- Bottom Rim & Fuel Cap -->
+    <path d="M 185 378 L 315 378 L 306 368 L 194 368 Z" fill="#040b06" />
+    <path d="M 205 324 L 218 320 L 221 327 L 208 331 Z" fill="#7a6650" />
+  </g>
+</svg>
