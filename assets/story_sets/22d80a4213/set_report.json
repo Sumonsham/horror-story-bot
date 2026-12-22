@@ -1,0 +1,113 @@
+{
+ "ok": true,
+ "sets": [
+  {
+   "scene": 1,
+   "place": "interior of vintage wooden railway carriage stalled at outer signal",
+   "hour": 22.0,
+   "weather": "clear",
+   "file": "set_01.jpg"
+  },
+  {
+   "scene": 3,
+   "place": "interior of vintage wooden railway carriage stalled at outer signal",
+   "hour": 23.0,
+   "weather": "clear",
+   "file": "set_03.jpg"
+  },
+  {
+   "scene": 4,
+   "place": "interior of vintage wooden railway carriage corner bench",
+   "hour": 23.5,
+   "weather": "clear",
+   "file": "set_04.jpg"
+  },
+  {
+   "scene": 5,
+   "place": "interior of vintage wooden railway carriage corner bench",
+   "hour": 0.0,
+   "weather": "clear",
+   "file": "set_05.jpg"
+  },
+  {
+   "scene": 6,
+   "place": "interior of vintage wooden railway carriage window bay",
+   "hour": 0.5,
+   "weather": "clear",
+   "file": "set_06.jpg"
+  },
+  {
+   "scene": 7,
+   "place": "interior of vintage wooden railway carriage",
+   "hour": 1.0,
+   "weather": "clear",
+   "file": "set_07.jpg"
+  },
+  {
+   "scene": 9,
+   "place": "interior of vintage wooden railway carriage center aisle",
+   "hour": 2.33,
+   "weather": "clear",
+   "file": "set_09.jpg"
+  },
+  {
+   "scene": 11,
+   "place": "interior of vintage wooden railway carriage by sliding iron door",
+   "hour": 3.17,
+   "weather": "clear",
+   "file": "set_11.jpg"
+  },
+  {
+   "scene": 12,
+   "place": "interior of vintage wooden railway carriage floor",
+   "hour": 3.58,
+   "weather": "clear",
+   "file": "set_12.jpg"
+  },
+  {
+   "scene": 13,
+   "place": "interior of vintage wooden railway carriage corner bench",
+   "hour": 4.0,
+   "weather": "clear",
+   "file": "set_13.jpg"
+  },
+  {
+   "scene": 15,
+   "place": "interior of vintage wooden railway carriage near iron floor runner",
+   "hour": 4.42,
+   "weather": "clear",
+   "file": "set_15.jpg"
+  },
+  {
+   "scene": 17,
+   "place": "Joychandi railway station open platform",
+   "hour": 5.25,
+   "weather": "clear",
+   "file": "set_17.jpg"
+  },
+  {
+   "scene": 18,
+   "place": "Joychandi railway station waiting room",
+   "hour": 5.5,
+   "weather": "clear",
+   "file": "set_18.jpg"
+  }
+ ],
+ "elements": {
+  "gemini": 12,
+  "procedural": 44
+ },
+ "dir": "/home/runner/work/horror-story-bot/horror-story-bot/assets/story_sets/22d80a4213",
+ "vehicles": [
+  "vintage Adra-Purulia passenger train carriage",
+  "railway maintenance push trolley"
+ ],
+ "props": [
+  "brass hurricane lantern",
+  "badminton racket with tournament trophy",
+  "stone writing slate with chalk",
+  "carved human bone flute",
+  "earthen tea cups"
+ ],
+ "reference": true
+}

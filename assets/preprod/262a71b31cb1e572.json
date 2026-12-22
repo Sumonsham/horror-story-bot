@@ -1,0 +1,721 @@
+{
+ "era": "1980s",
+ "modern": true,
+ "scenes": [
+  {
+   "i": 0,
+   "world": "train_inside",
+   "room": "",
+   "exterior": "station",
+   "establish": true,
+   "throne": false,
+   "hour": 23.5,
+   "weather": "fog",
+   "setpiece": "bench",
+   "shot_style": "tense",
+   "camera": "medium shot panning across the dark wooden carriage interior",
+   "staging": {
+    "people": {
+     "পাপাই": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "bag"
+     },
+     "মন্টু": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "মিষ্টি": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "wooden passenger carriage",
+    "flickering kerosene lantern",
+    "barred windows with thick fog"
+   ],
+   "variant": 73,
+   "angle": 0
+  },
+  {
+   "i": 1,
+   "world": "train_inside",
+   "room": "",
+   "exterior": "station",
+   "establish": false,
+   "throne": false,
+   "hour": 23.6,
+   "weather": "fog",
+   "setpiece": "bench",
+   "shot_style": "tense",
+   "camera": "close-up on the match being struck in the dark",
+   "staging": {
+    "people": {
+     "পাপাই": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "মন্টু": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "মিষ্টি": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "frost on window glass",
+    "matchbox in hand",
+    "smoke puff in cold air"
+   ],
+   "variant": 54,
+   "angle": 1
+  },
+  {
+   "i": 2,
+   "world": "train_inside",
+   "room": "",
+   "exterior": "station",
+   "establish": false,
+   "throne": false,
+   "hour": 23.7,
+   "weather": "fog",
+   "setpiece": "bench",
+   "shot_style": "tense",
+   "camera": "medium close-up on the foggy window pane",
+   "staging": {
+    "people": {
+     "মন্টু": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "পাপাই": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "মিষ্টি": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "finger drawing triangle on frosted glass",
+    "fog entering window gap"
+   ],
+   "variant": 16,
+   "angle": 2
+  },
+  {
+   "i": 3,
+   "world": "train_inside",
+   "room": "",
+   "exterior": "station",
+   "establish": false,
+   "throne": false,
+   "hour": 23.8,
+   "weather": "fog",
+   "setpiece": "bench",
+   "shot_style": "calm",
+   "camera": "wide shot showing the three siblings sitting together",
+   "staging": {
+    "people": {
+     "পাপাই": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "মন্টু": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "মিষ্টি": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "swinging kerosene lantern on iron roof hook",
+    "breath fogging in air"
+   ],
+   "variant": 26,
+   "angle": 3
+  },
+  {
+   "i": 4,
+   "world": "train_inside",
+   "room": "",
+   "exterior": "station",
+   "establish": false,
+   "throne": false,
+   "hour": 23.9,
+   "weather": "fog",
+   "setpiece": "bench",
+   "shot_style": "tense",
+   "camera": "close-up on Montu's fixed eyes",
+   "staging": {
+    "people": {
+     "মন্টু": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "পাপাই": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "মিষ্টি": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "blanket wrapped around shoulders",
+    "unblinking stare"
+   ],
+   "variant": 91,
+   "angle": 4
+  },
+  {
+   "i": 5,
+   "world": "train_inside",
+   "room": "",
+   "exterior": "station",
+   "establish": false,
+   "throne": false,
+   "hour": 24.0,
+   "weather": "fog",
+   "setpiece": "bench",
+   "shot_style": "tense",
+   "camera": "medium shot focusing on the window from inside",
+   "staging": {
+    "people": {
+     "বৃদ্ধ গ্যাংম্যান": {
+      "where": "roadside",
+      "posture": "stand",
+      "holds": "torch"
+     },
+     "পাপাই": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "",
+    "shelter": true
+   },
+   "show": [
+    "old gangman face at window",
+    "iron rod tapping window bars",
+    "torchlight"
+   ],
+   "variant": 13,
+   "angle": 5
+  },
+  {
+   "i": 6,
+   "world": "train_inside",
+   "room": "",
+   "exterior": "station",
+   "establish": false,
+   "throne": false,
+   "hour": null,
+   "weather": "fog",
+   "setpiece": "bench",
+   "shot_style": "tense",
+   "camera": "low angle close-up on the wooden floor boards",
+   "staging": {
+    "people": {
+     "পাপাই": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "মন্টু": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "wooden floor planks",
+    "boot kicking wood"
+   ],
+   "variant": 55,
+   "angle": 0
+  },
+  {
+   "i": 7,
+   "world": "train_inside",
+   "room": "",
+   "exterior": "station",
+   "establish": false,
+   "throne": false,
+   "hour": null,
+   "weather": "fog",
+   "setpiece": "bench",
+   "shot_style": "tense",
+   "camera": "extreme close-up on the slate and floor marks",
+   "staging": {
+    "people": {
+     "মিষ্টি": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "পাপাই": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "chalk powder forming circles on slate",
+    "three wet finger marks on dusty wood"
+   ],
+   "variant": 33,
+   "angle": 1
+  },
+  {
+   "i": 8,
+   "world": "train_inside",
+   "room": "",
+   "exterior": "station",
+   "establish": false,
+   "throne": false,
+   "hour": 2.33,
+   "weather": "fog",
+   "setpiece": "bench",
+   "shot_style": "tense",
+   "camera": "medium close-up on the wrist watch and changing lantern light",
+   "staging": {
+    "people": {
+     "পাপাই": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "মন্টু": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "wristwatch showing 2:20",
+    "blue-tinted lantern flame",
+    "smell haze"
+   ],
+   "variant": 50,
+   "angle": 2
+  },
+  {
+   "i": 9,
+   "world": "train_inside",
+   "room": "",
+   "exterior": "station",
+   "establish": false,
+   "throne": false,
+   "hour": 2.75,
+   "weather": "fog",
+   "setpiece": "bench",
+   "shot_style": "tense",
+   "camera": "medium shot of the empty seat next to Montu",
+   "staging": {
+    "people": {
+     "মন্টু": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "পাপাই": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "মিষ্টি": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "foggy air near empty bench",
+    "sweater sleeve fluttering"
+   ],
+   "variant": 8,
+   "angle": 3
+  },
+  {
+   "i": 10,
+   "world": "train_inside",
+   "room": "",
+   "exterior": "station",
+   "establish": false,
+   "throne": false,
+   "hour": 3.16,
+   "weather": "fog",
+   "setpiece": "bench",
+   "shot_style": "tense",
+   "camera": "wide shot of Papai trying to force the door",
+   "staging": {
+    "people": {
+     "পাপাই": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "মন্টু": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "মিষ্টি": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "heavy iron sliding door stuck",
+    "badminton racket hitting frosted glass"
+   ],
+   "variant": 28,
+   "angle": 4
+  },
+  {
+   "i": 11,
+   "world": "train_inside",
+   "room": "",
+   "exterior": "station",
+   "establish": false,
+   "throne": false,
+   "hour": 3.58,
+   "weather": "fog",
+   "setpiece": "bench",
+   "shot_style": "tense",
+   "camera": "low angle shot tracking the crawling shadow on the floor",
+   "staging": {
+    "people": {
+     "মিষ্টি": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "পাপাই": {
+      "where": "on_bench",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "মন্টু": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "broken chalk pieces on floor",
+    "shadow crawling against lantern light"
+   ],
+   "variant": 14,
+   "angle": 5
+  },
+  {
+   "i": 12,
+   "world": "train_inside",
+   "room": "",
+   "exterior": "station",
+   "establish": false,
+   "throne": false,
+   "hour": 4.0,
+   "weather": "fog",
+   "setpiece": "bench",
+   "shot_style": "tense",
+   "camera": "close-up of skeletal fingers touching Papai's throat",
+   "staging": {
+    "people": {
+     "পাপাই": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "blue glow on wooden bench",
+    "skeletal hand touching neck"
+   ],
+   "variant": 56,
+   "angle": 0
+  },
+  {
+   "i": 13,
+   "world": "train_inside",
+   "room": "",
+   "exterior": "station",
+   "establish": false,
+   "throne": false,
+   "hour": 4.25,
+   "weather": "fog",
+   "setpiece": "bench",
+   "shot_style": "tense",
+   "camera": "medium close-up on the bone flute emerging from the pocket",
+   "staging": {
+    "people": {
+     "পাপাই": {
+      "where": "on_bench",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "মন্টু": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "yellowed carved bone flute",
+    "sweater pocket torn open"
+   ],
+   "variant": 2,
+   "angle": 1
+  },
+  {
+   "i": 14,
+   "world": "train_inside",
+   "room": "",
+   "exterior": "station",
+   "establish": false,
+   "throne": false,
+   "hour": 4.41,
+   "weather": "fog",
+   "setpiece": "bench",
+   "shot_style": "tense",
+   "camera": "dynamic close-up on the flute hitting the iron floor runner",
+   "staging": {
+    "people": {
+     "পাপাই": {
+      "where": "on_floor",
+      "posture": "squat",
+      "holds": "none"
+     },
+     "মন্টু": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "bone flute smashing on iron beam",
+    "blue sparks and ash bursting"
+   ],
+   "variant": 3,
+   "angle": 2
+  },
+  {
+   "i": 15,
+   "world": "station",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 5.16,
+   "weather": "fog",
+   "setpiece": "bench",
+   "shot_style": "calm",
+   "camera": "wide exterior shot of the train moving away into the fog",
+   "staging": {
+    "people": {
+     "পাপাই": {
+      "where": "roadside",
+      "posture": "stand",
+      "holds": "bag"
+     },
+     "মন্টু": {
+      "where": "roadside",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "মিষ্টি": {
+      "where": "roadside",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "daylight",
+    "shelter": false
+   },
+   "show": [
+    "morning fog clearing near bamboo grove",
+    "train jerking forward"
+   ],
+   "variant": 78,
+   "angle": 0
+  },
+  {
+   "i": 16,
+   "world": "station",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 5.18,
+   "weather": "fog",
+   "setpiece": "bench",
+   "shot_style": "calm",
+   "camera": "medium shot of children stepping down onto the platform",
+   "staging": {
+    "people": {
+     "পাপাই": {
+      "where": "roadside",
+      "posture": "stand",
+      "holds": "bag"
+     },
+     "মন্টু": {
+      "where": "roadside",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "মিষ্টি": {
+      "where": "roadside",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "lamp_post",
+    "shelter": true
+   },
+   "show": [
+    "pale neon platform lights",
+    "wet frosted glass of carriage door"
+   ],
+   "variant": 60,
+   "angle": 1
+  },
+  {
+   "i": 17,
+   "world": "ghar",
+   "room": "bedroom",
+   "exterior": "station",
+   "establish": false,
+   "throne": false,
+   "hour": 5.3,
+   "weather": "clear",
+   "setpiece": "bench",
+   "shot_style": "calm",
+   "camera": "medium close-up on the steaming tea cups and slate",
+   "staging": {
+    "people": {
+     "মিষ্টি": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "পাপাই": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lamp_post",
+    "shelter": true
+   },
+   "show": [
+    "steaming clay cups of tea",
+    "stone slate on wooden bench"
+   ],
+   "variant": 42,
+   "angle": 0
+  },
+  {
+   "i": 18,
+   "world": "ghar",
+   "room": "bedroom",
+   "exterior": "station",
+   "establish": false,
+   "throne": false,
+   "hour": 5.4,
+   "weather": "clear",
+   "setpiece": "bench",
+   "shot_style": "tense",
+   "camera": "extreme close-up on the slate revealing permanent nail scratch marks",
+   "staging": {
+    "people": {
+     "পাপাই": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "মিষ্টি": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lamp_post",
+    "shelter": true
+   },
+   "show": [
+    "deep claw marks etched into black stone slate"
+   ],
+   "variant": 23,
+   "angle": 1
+  }
+ ],
+ "by": "gemini",
+ "key": "262a71b31cb1e572"
+}

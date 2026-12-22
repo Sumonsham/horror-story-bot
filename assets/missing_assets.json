@@ -28,6 +28,20 @@
    "6d027ce7485359a5: red gamcha wrapped around neck"
   ]
  },
+ "matchbox in hand": {
+  "n": 2,
+  "examples": [
+   "fdd7b9a9efebed1a: matchbox in hand",
+   "262a71b31cb1e572: matchbox in hand"
+  ]
+ },
+ "wooden floor planks": {
+  "n": 2,
+  "examples": [
+   "fdd7b9a9efebed1a: wooden floor planks",
+   "262a71b31cb1e572: wooden floor planks"
+  ]
+ },
  "wooden spinning top with jute": {
   "n": 1,
   "examples": [
@@ -1222,12 +1236,6 @@
    "6d027ce7485359a5: muddy water hands"
   ]
  },
- "matchbox in hand": {
-  "n": 1,
-  "examples": [
-   "fdd7b9a9efebed1a: matchbox in hand"
-  ]
- },
  "breath turning to vapor": {
   "n": 1,
   "examples": [
@@ -1250,12 +1258,6 @@
   "n": 1,
   "examples": [
    "fdd7b9a9efebed1a: woolen shawl"
-  ]
- },
- "wooden floor planks": {
-  "n": 1,
-  "examples": [
-   "fdd7b9a9efebed1a: wooden floor planks"
   ]
  },
  "scratch marks under floor": {
@@ -1484,6 +1486,102 @@
   "n": 1,
   "examples": [
    "e2e40aca596d79c5: empty muddy path"
+  ]
+ },
+ "wooden passenger carriage": {
+  "n": 1,
+  "examples": [
+   "262a71b31cb1e572: wooden passenger carriage"
+  ]
+ },
+ "breath fogging in air": {
+  "n": 1,
+  "examples": [
+   "262a71b31cb1e572: breath fogging in air"
+  ]
+ },
+ "blanket wrapped around shoulders": {
+  "n": 1,
+  "examples": [
+   "262a71b31cb1e572: blanket wrapped around shoulders"
+  ]
+ },
+ "unblinking stare": {
+  "n": 1,
+  "examples": [
+   "262a71b31cb1e572: unblinking stare"
+  ]
+ },
+ "torchlight": {
+  "n": 1,
+  "examples": [
+   "262a71b31cb1e572: torchlight"
+  ]
+ },
+ "boot kicking wood": {
+  "n": 1,
+  "examples": [
+   "262a71b31cb1e572: boot kicking wood"
+  ]
+ },
+ "chalk powder forming circles on": {
+  "n": 1,
+  "examples": [
+   "262a71b31cb1e572: chalk powder forming circles on slate"
+  ]
+ },
+ "three wet finger marks on": {
+  "n": 1,
+  "examples": [
+   "262a71b31cb1e572: three wet finger marks on dusty wood"
+  ]
+ },
+ "wristwatch showing": {
+  "n": 1,
+  "examples": [
+   "262a71b31cb1e572: wristwatch showing 2:20"
+  ]
+ },
+ "smell haze": {
+  "n": 1,
+  "examples": [
+   "262a71b31cb1e572: smell haze"
+  ]
+ },
+ "sweater sleeve fluttering": {
+  "n": 1,
+  "examples": [
+   "262a71b31cb1e572: sweater sleeve fluttering"
+  ]
+ },
+ "broken chalk pieces on floor": {
+  "n": 1,
+  "examples": [
+   "262a71b31cb1e572: broken chalk pieces on floor"
+  ]
+ },
+ "skeletal hand touching neck": {
+  "n": 1,
+  "examples": [
+   "262a71b31cb1e572: skeletal hand touching neck"
+  ]
+ },
+ "sweater pocket torn open": {
+  "n": 1,
+  "examples": [
+   "262a71b31cb1e572: sweater pocket torn open"
+  ]
+ },
+ "blue sparks and ash bursting": {
+  "n": 1,
+  "examples": [
+   "262a71b31cb1e572: blue sparks and ash bursting"
+  ]
+ },
+ "deep claw marks etched into": {
+  "n": 1,
+  "examples": [
+   "262a71b31cb1e572: deep claw marks etched into black stone slate"
   ]
  }
 }

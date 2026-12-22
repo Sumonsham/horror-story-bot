@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <!-- Outside dense grey vapor / night sky -->
+  <path d="M40,30 L360,30 L360,250 L40,250 Z" fill="#121b14" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  
+  <!-- Thick spooky vapor clouds outside -->
+  <path d="M70,180 Q100,140 140,170 Q180,130 230,160 Q270,130 310,170 Q350,150 340,210 L60,210 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M90,110 Q120,80 160,100 Q200,70 250,100 Q290,80 320,110 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <!-- Warm interior glow bleeding from the side / sill -->
+  <path d="M40,350 L360,350 L360,380 L40,380 Z" fill="#d8942e" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <!-- Outer window frame (heavy rustic wooden structure) -->
+  <!-- Top frame -->
+  <path d="M25,20 L375,20 L375,50 L25,50 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- Top frame cel-shade -->
+  <path d="M25,40 L375,40 L375,50 L25,50 Z" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <!-- Left vertical frame -->
+  <path d="M25,20 L55,20 L55,390 L25,390 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M25,20 L40,20 L40,390 L25,390 Z" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <!-- Right vertical frame -->
+  <path d="M345,20 L375,20 L375,390 L345,390 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M345,20 L360,20 L360,390 L345,390 Z" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <!-- Bottom massive wooden window sill -->
+  <path d="M15,370 L385,370 L395,400 L5,400 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- Sill highlight/shadow -->
+  <path d="M15,370 L385,370 L385,385 L15,385 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M5,400 L395,400 L395,390 L5,390 Z" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <!-- Central vertical mullion / dividing beam (top half visible) -->
+  <path d="M188,50 L212,50 L212,250 L188,250 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M188,50 L200,50 L200,250 L188,250 Z" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <!-- LOWER HALF: Slanted wooden louvers pushed HALFWAY UP -->
+  <!-- We represent this as a stacked shutter bundle sitting nicely in the middle section (y: 200 to 350) -->
+  <path d="M55,200 L345,200 L345,350 L55,350 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <!-- Individual slanted wooden louvers (stacked tightly, pushed up) -->
+  <!-- Row 1 -->
+  <polygon points="58,206 342,206 342,216 58,216" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="58,211 342,211 342,216 58,216" fill="#5a4232" stroke="none"/>
+  
+  <!-- Row 2 -->
+  <polygon points="58,219 342,219 342,229 58,229" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="58,224 342,224 342,229 58,229" fill="#5a4232" stroke="none"/>
+
+  <!-- Row 3 -->
+  <polygon points="58,232 342,232 342,242 58,242" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="58,237 342,237 342,242 58,242" fill="#5a4232" stroke="none"/>
+
+  <!-- Row 4 -->
+  <polygon points="58,245 342,245 342,255 58,255" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="58,250 342,250 342,255 58,255" fill="#5a4232" stroke="none"/>
+
+  <!-- Row 5 -->
+  <polygon points="58,258 342,258 342,268 58,268" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="58,263 342,263 342,268 58,268" fill="#5a4232" stroke="none"/>
+
+  <!-- Row 6 -->
+  <polygon points="58,271 342,271 342,281 58,281" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="58,276 342,276 342,281 58,281" fill="#5a4232" stroke="none"/>
+
+  <!-- Row 7 -->
+  <polygon points="58,284 342,284 342,294 58,294" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="58,289 342,289 342,294 58,294" fill="#5a4232" stroke="none"/>
+
+  <!-- Row 8 -->
+  <polygon points="58,297 342,297 342,307 58,307" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="58,302 342,302 342,307 58,307" fill="#5a4232" stroke="none"/>
+
+  <!-- Row 9 -->
+  <polygon points="58,310 342,310 342,320 58,320" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="58,315 342,315 342,320 58,320" fill="#5a4232" stroke="none"/>
+
+  <!-- Row 10 -->
+  <polygon points="58,323 342,323 342,333 58,333" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="58,328 342,328 342,333 58,333" fill="#5a4232" stroke="none"/>
+
+  <!-- Row 11 -->
+  <polygon points="58,336 342,336 342,346 58,346" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="58,341 342,341 342,346 58,346" fill="#5a4232" stroke="none"/>
+
+  <!-- Shutter Frame Outer Border & Handle -->
+  <rect x="53" y="198" width="294" height="152" fill="none" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  
+  <!-- Center brass/wooden knob to push the shutter -->
+  <circle cx="200" cy="275" r="12" fill="#d8942e" stroke="#1b1410" stroke-width="5"/>
+  <circle cx="197" cy="272" r="4" fill="#7a6650" stroke="none"/>
+
+  <!-- Iron latch/bolts on the side frames -->
+  <rect x="45" y="100" width="12" height="24" rx="4" fill="#d8942e" stroke="#1b1410" stroke-width="4"/>
+  <rect x="343" y="100" width="12" height="24" rx="4" fill="#d8942e" stroke="#1b1410" stroke-width="4"/>
+  <rect x="45" y="300" width="12" height="24" rx="4" fill="#d8942e" stroke="#1b1410" stroke-width="4"/>
+  <rect x="343" y="300" width="12" height="24" rx="4" fill="#d8942e" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Wooden grain / plank lines on side frames -->
+  <line x1="25" y1="100" x2="55" y2="100" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+  <line x1="25" y1="250" x2="55" y2="250" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+  <line x1="345" y1="120" x2="375" y2="120" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+  <line x1="345" y1="280" x2="375" y2="280" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+</svg>

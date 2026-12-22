@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <g id="bg-station-tap">
+    <!-- Ground / Dirt Base -->
+    <path d="M 0,360 Q 200,340 400,360 L 400,400 L 0,400 Z" fill="#5e4636" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <path d="M 0,375 Q 200,355 400,375 L 400,400 L 0,400 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+    <!-- Square Brick Drain Masonry (Outer Base) -->
+    <path d="M 80,380 L 110,310 L 290,310 L 320,380 Z" fill="#b0906c" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <path d="M 90,375 L 115,318 L 285,318 L 310,375 Z" fill="#7c5640" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+    <!-- Drain Inner Basin / Water pool inside drain -->
+    <path d="M 125,365 L 140,330 L 260,330 L 275,365 Z" fill="#d4e3f7" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <!-- Brick pattern details on drain -->
+    <line x1="100" y1="345" x2="300" y2="345" stroke="#1b1410" stroke-width="4" />
+    <line x1="140" y1="315" x2="130" y2="375" stroke="#1b1410" stroke-width="4" />
+    <line x1="260" y1="315" x2="270" y2="375" stroke="#1b1410" stroke-width="4" />
+    <line x1="200" y1="315" x2="200" y2="375" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Concrete Platform / Standpipe Footing -->
+    <path d="M 160,325 L 175,295 L 225,295 L 240,325 Z" fill="#b0906c" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <path d="M 170,320 L 180,300 L 220,300 L 230,320 Z" fill="#7c5640" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+    <!-- Cast-Iron Standpipe Main Column -->
+    <path d="M 175,90 L 225,90 L 225,300 L 175,300 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <!-- Cel-shading on column (Right side shadow) -->
+    <path d="M 205,90 L 225,90 L 225,300 L 205,300 Z" fill="#213025" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+    <!-- Standpipe Ribs / Joints -->
+    <rect x="170" y="140" width="60" height="15" rx="4" fill="#213025" stroke="#1b1410" stroke-width="5" />
+    <rect x="170" y="220" width="60" height="15" rx="4" fill="#213025" stroke="#1b1410" stroke-width="5" />
+
+    <!-- Standpipe Top Cap -->
+    <path d="M 165,80 L 235,80 L 225,95 L 175,95 Z" fill="#213025" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <circle cx="200" cy="70" r="15" fill="#3e5a42" stroke="#1b1410" stroke-width="5" />
+
+    <!-- Tap Neck and Spout (Facing Forward/Left) -->
+    <path d="M 175,155 L 130,155 L 130,185 L 175,185 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <!-- Spout Underside Shadow -->
+    <path d="M 130,175 L 175,175 L 175,185 L 130,185 Z" fill="#213025" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <!-- Water Tap Nozzle / Opening -->
+    <ellipse cx="130" cy="170" rx="6" ry="10" fill="#213025" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Tap Handle (T-Bar or Wheel on top/side) -->
+    <path d="M 175,145 L 150,130 L 150,120 L 175,135 Z" fill="#213025" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <circle cx="145" cy="120" r="10" fill="#7c5640" stroke="#1b1410" stroke-width="5" />
+
+    <!-- Dripping Water Stream -->
+    <path d="M 128,190 L 132,190 L 130,260 Z" fill="#d4e3f7" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <circle cx="130" cy="275" r="5" fill="#d4e3f7" stroke="#1b1410" stroke-width="4" />
+    <circle cx="130" cy="305" r="3" fill="#d4e3f7" stroke="#1b1410" stroke-width="3" />
+
+    <!-- Moss / Bushes at the base (Traditional Bengali cartoon foliage) -->
+    <path d="M 75,385 Q 60,350 90,330 Q 110,355 125,385 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <path d="M 60,385 Q 45,360 70,345 Q 85,365 95,385 Z" fill="#213025" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+    <path d="M 325,385 Q 340,350 310,330 Q 290,355 275,385 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <path d="M 340,385 Q 355,360 330,345 Q 315,365 305,385 Z" fill="#213025" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  </g>
+</svg>

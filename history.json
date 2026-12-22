@@ -14090,12 +14090,13 @@
   "stats": {
    "likes": 1,
    "comments": 2,
-   "views": 4,
+   "views": 77,
    "length_s": 2078,
-   "yt_views": 0,
-   "yt_avg_s": 0,
-   "yt_avg_pct": 0,
-   "checked": "2026-12-18T10:34+00:00"
+   "yt_views": 38,
+   "yt_avg_s": 184,
+   "yt_avg_pct": 8.9,
+   "yt_drop_at": 3,
+   "checked": "2026-12-22T02:34+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -14115,10 +14116,10 @@
    "likes": 0,
    "comments": 0,
    "views": 2,
-   "yt_views": 0,
+   "yt_views": 2,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-18T10:34+00:00"
+   "checked": "2026-12-22T02:34+00:00"
   }
  },
  {
@@ -14714,11 +14715,12 @@
   "stats": {
    "likes": 2,
    "comments": 2,
-   "views": 41,
+   "views": 54,
    "length_s": 1097,
-   "yt_views": 41,
-   "yt_analytics_wait": true,
-   "checked": "2026-12-21T02:34+00:00"
+   "yt_views": 7,
+   "yt_avg_s": 18,
+   "yt_avg_pct": 1.7,
+   "checked": "2026-12-22T02:34+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -14867,11 +14869,11 @@
   "stats": {
    "likes": 1,
    "comments": 1,
-   "views": 3,
+   "views": 148,
    "length_s": 1729,
-   "yt_views": 3,
+   "yt_views": 148,
    "yt_analytics_wait": true,
-   "checked": "2026-12-21T02:34+00:00"
+   "checked": "2026-12-22T02:34+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -15020,6 +15022,10 @@
    "yt_views": 20,
    "yt_analytics_wait": true,
    "checked": "2026-12-21T08:36+00:00"
+  },
+  "title_test": {
+   "result": "kept",
+   "views": 32
   }
  },
  {
@@ -15177,7 +15183,17 @@
   "hook_style": "sound",
   "diary": "লোকবিশ্বাস অনুযায়ী, অকালপ্রয়াত বা অপঘাতে মৃত ব্যক্তিদের আত্মা প্রায়শই তাদের মৃত্যুর স্থানের আশেপাশে বা জলাশয়ের ধারে ঘুরে বেড়ায় বলে মনে করা হয়। গ্রামীণ বাংলার লোককথায় এই ধরনের অতৃপ্ত আত্মাদের উপস্থিতি এবং তাদের আর্তনাদকে অশুভ সংকেত হিসেবে গণ্য করার দীর্ঘদিনের প্রচলন রয়েছে।",
   "district": "nadia",
-  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-21-14.mp4"
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-21-14.mp4",
+  "stats": {
+   "likes": 1,
+   "comments": 1,
+   "views": 0,
+   "length_s": 1716,
+   "yt_views": 0,
+   "yt_avg_s": 0,
+   "yt_avg_pct": 0,
+   "checked": "2026-12-22T02:34+00:00"
+  }
  },
  {
   "date": "2026-12-21T11:17+00:00",
@@ -15331,5 +15347,163 @@
   "diary": "লোকবিশ্বাস অনুযায়ী, পৌষ মাসের অমাবস্যার রাতে অশুভ শক্তির প্রভাব প্রবল থাকে এবং নির্জন জলাশয়ের আশেপাশে অতৃপ্ত আত্মার আনাগোনা বাড়ে বলে মনে করা হয়। বাংলার লোককথায় এই বিশেষ তিথিকে অশুভ ও রহস্যময় বলে গণ্য করা হয়।",
   "district": "jhargram",
   "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-21-20.mp4"
+ },
+ {
+  "date": "2026-12-22T04:56+00:00",
+  "lang": "bn",
+  "slot": "2026-12-22@14",
+  "pending_comments": [
+   {
+    "id": "3787024234798236",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1193932096493118",
+    "after": 1797929100.0
+   },
+   {
+    "id": "2224088974841060",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1193932096493118",
+    "after": 1798000500.0
+   },
+   {
+    "id": "1193932096493118",
+    "text": "রাত্রে নির্জন স্টেশনে ট্রেন থামলে আপনি কি কাচের জানলা খুলে বাইরে তাকাবেন? 🚂\n\n📢 নতুন গল্পের খবর সবার আগে পেতে আমাদের Telegram চ্যানেলে যোগ দিন: https://t.me/dailyhorrorstory\n💬 গল্প নিয়ে রাতের আড্ডা: https://t.me/dailyhorroradda\n\n🗺️ বাংলার ভূতের মানচিত্র - আপনার জেলার গল্প খুঁজুন: https://sumonsham.github.io/horror-story-bot/map/"
+   }
+  ],
+  "pub_off": 0,
+  "source": null,
+  "idea_used": null,
+  "trend_used": null,
+  "len_arm": null,
+  "listener_score": 9.0,
+  "fresh": null,
+  "style_pick": {
+   "sample": "style_sample_3.mp3",
+   "why": "horror, night",
+   "also": null
+  },
+  "discovery_id": null,
+  "story_class": null,
+  "true_sources": null,
+  "crossover": null,
+  "opening": "place",
+  "category": "hospital",
+  "question_post": null,
+  "title_b": "জয়চণ্ডীর সিগন্যালে কেন থামল ট্রেন? 💀",
+  "theme": "a NEW story modelled on TODAY'S MODEL (the trending video described below)",
+  "format": "two friends telling ghost stories at night, and one story becomes real",
+  "part": 0,
+  "continues": false,
+  "series_id": null,
+  "title": "কুয়াশায় ট্রেনের শেষ কামরা 🚂",
+  "festival": null,
+  "summary": "হাড়কাঁপানো কনকনে শীতে জয়চণ্ডীর নির্জন আউটার সিগন্যালে এসে হঠাৎ আটকে গেল ট্রেন। পেছনের ওই পোড়ো কাঠের কামরায় ছিল শুধু তিনটি ভাইবোন। কিন্তু কুয়াশার অন্ধকার ভেদ করে মেঝের নিচে কিসের ওই আঁচড়ানোর শব্দ? সত্যি কি কামরায় আর কেউ নেই?",
+  "sequel_of": null,
+  "best_comment_id": null,
+  "special": "",
+  "viewer_story_id": null,
+  "classic_id": null,
+  "episode_summary": null,
+  "karna_origin": null,
+  "hidden": 1,
+  "mystery_answer": 0,
+  "facebook": "1193932096493118",
+  "youtube": "Q__LOrAGs9Q",
+  "fb_reel": "3787024234798236",
+  "fb_story": "2273703226575865",
+  "fb_reel2": "2224088974841060",
+  "yt_short": "nhF9Yomq6As",
+  "thumb_src": "bot_repaired",
+  "timeline": {
+   "len": 1231,
+   "parts": [
+    [
+     0,
+     "⚡ ঝলক"
+    ],
+    [
+     17,
+     "শুরু"
+    ],
+    [
+     48,
+     "জয়চণ্ডীর আউটার সিগন্যাল"
+    ],
+    [
+     77,
+     "জয়চণ্ডীর আউটার সিগন্যাল"
+    ],
+    [
+     151,
+     "কুয়াশার ঠান্ডা জলকণা"
+    ],
+    [
+     235,
+     "টিমটিমে লণ্ঠনের আলো"
+    ],
+    [
+     293,
+     "পোড়ো ঘরের রহস্য"
+    ],
+    [
+     356,
+     "বৃদ্ধ গ্যাংম্যানের চাবিকাঠি"
+    ],
+    [
+     433,
+     "মেঝের নিচের আঁচড়"
+    ],
+    [
+     493,
+     "স্লেটের ওপর আঙুলের ছাপ"
+    ],
+    [
+     549,
+     "নরহাড়ের বাঁশি"
+    ],
+    [
+     619,
+     "নীল শিখা ও ছায়া"
+    ],
+    [
+     673,
+     "লোহার দরজা ও র‍্যাকেট"
+    ],
+    [
+     732,
+     "উল্টো ছায়া"
+    ],
+    [
+     802,
+     "কঙ্কালসার আবির্ভাব"
+    ],
+    [
+     866,
+     "নরহাড়ের বাঁশি"
+    ],
+    [
+     935,
+     "বাঁশি ধ্বংস ও মুক্তি"
+    ],
+    [
+     997,
+     "ভোর ও মুক্তি"
+    ],
+    [
+     1064,
+     "শেষ স্টেশনের ছায়া"
+    ],
+    [
+     1123,
+     "ভোরের ওয়েটিং রুম"
+    ],
+    [
+     1174,
+     "চিরস্থায়ী আঁচড়"
+    ]
+   ]
+  },
+  "hook_style": "sound",
+  "diary": "লোকবিশ্বাস অনুযায়ী পুরুলিয়া ও জঙ্গলমহলের নির্জন প্রান্তরে শীতের রাতে প্রকৃতির নানা রূপ ও অজানা শব্দকে ঘিরে গাঠমেও গ্রামীণ ভয় এবং অতীন্দ্রিয় অনুভূতির নানা গল্প প্রচলিত আছে।",
+  "district": "purulia",
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-22-14.mp4"
  }
 ]

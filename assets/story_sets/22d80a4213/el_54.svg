@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Bengali 2D Cartoon Style Wooden Side Table with Tea Kulhad -->
+  
+  <g id="side-table-and-kulhad">
+    <!-- Table Shadow on Floor (Day lighting) -->
+    <ellipse cx="200" cy="385" rx="110" ry="15" fill="#243322" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Table Back Legs (Darker shade) -->
+    <path d="M 105 230 L 95 385 L 115 385 L 122 230 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="5"/>
+    <path d="M 295 230 L 305 385 L 285 385 L 278 230 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="5"/>
+
+    <!-- Table Front Left Leg -->
+    <path d="M 120 230 L 100 395 L 125 395 L 140 230 Z" fill="#5e4636" stroke="#1b1410" stroke-width="5"/>
+    <!-- Cel-shade tone for front left leg -->
+    <path d="M 120 230 L 110 395 L 118 395 L 130 230 Z" fill="#3e5a42" stroke="none"/>
+
+    <!-- Table Front Right Leg -->
+    <path d="M 280 230 L 300 395 L 275 395 L 260 230 Z" fill="#5e4636" stroke="#1b1410" stroke-width="5"/>
+    <!-- Cel-shade tone for front right leg -->
+    <path d="M 270 230 L 290 395 L 282 395 L 255 230 Z" fill="#3e5a42" stroke="none"/>
+
+    <!-- Table Lower Shelf / Stretcher (Traditional Bengali furniture detail) -->
+    <path d="M 112 320 L 288 320 L 295 340 L 105 340 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="5"/>
+    <path d="M 112 320 L 288 320 L 285 328 L 115 328 Z" fill="#5e4636" stroke="none"/>
+
+    <!-- Table Apron (Front) -->
+    <path d="M 110 200 L 290 200 L 280 230 L 120 230 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="5"/>
+    <!-- Wood grain detail on apron -->
+    <path d="M 140 215 L 260 215" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Table Top (Thick Teak Slab - perspective view) -->
+    <!-- Sides/Thickness of table top -->
+    <path d="M 80 185 L 320 185 L 340 200 L 60 200 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="5"/>
+
+    <!-- Top Surface of Table -->
+    <path d="M 70 150 L 330 150 L 320 185 L 80 185 Z" fill="#5e4636" stroke="#1b1410" stroke-width="5"/>
+    <!-- Cel-shade split for top surface (back half darker) -->
+    <path d="M 70 150 L 330 150 L 325 167 L 75 167 Z" fill="#3e5a42" stroke="none"/>
+    
+    <!-- Wood grain / panel lines on table top -->
+    <path d="M 90 167 L 310 167" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Terracotta Tea Kulhad (Clay Cup) on Table -->
+    <!-- Kulhad Shadow on Table -->
+    <ellipse cx="200" cy="162" rx="35" ry="10" fill="#3e5a42" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Kulhad Base -->
+    <path d="M 180 160 L 220 160 L 215 135 L 185 135 Z" fill="#7c5640" stroke="#1b1410" stroke-width="5"/>
+
+    <!-- Kulhad Body (Bulbous traditional shape) -->
+    <path d="M 170 120 C 160 145, 240 145, 230 120 C 235 105, 220 95, 200 95 C 180 95, 165 105, 170 120 Z" fill="#b0906c" stroke="#1b1410" stroke-width="5"/>
+    
+    <!-- Kulhad Cel-shade (Right side shadow) -->
+    <path d="M 200 95 C 220 95, 235 105, 230 120 C 240 145, 200 145, 200 135 C 215 135, 220 120, 215 105 Z" fill="#7c5640" stroke="none"/>
+
+    <!-- Kulhad Rim (Flared top) -->
+    <path d="M 165 95 C 165 102, 235 102, 235 95 C 235 88, 165 88, 165 95 Z" fill="#7c5640" stroke="#1b1410" stroke-width="5"/>
+    <ellipse cx="200" cy="95" rx="35" ry="6" fill="#3e5a42" stroke="#1b1410" stroke-width="5"/>
+
+    <!-- Tea Liquid inside Kulhad -->
+    <ellipse cx="200" cy="96" rx="31" ry="4" fill="#5e4636" stroke="#1b1410" stroke-width="3"/>
+
+    <!-- Steaming Hot Tea Waves (Vivid cartoon style) -->
+    <path d="M 190 85 C 180 70, 210 60, 195 45 C 190 40, 200 30, 195 20" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 210 80 C 220 65, 190 55, 205 40 C 210 35, 200 25, 205 15" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+    
+    <!-- Small accent steam puffs -->
+    <circle cx="190" cy="25" r="5" fill="#ffcf66" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="210" cy="20" r="7" fill="#ffcf66" stroke="#1b1410" stroke-width="4"/>
+
+  </g>
+</svg>

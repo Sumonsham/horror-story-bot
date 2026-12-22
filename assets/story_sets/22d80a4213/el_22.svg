@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Bengali 2D TV Cartoon Style Wooden Wall Panel with Access Hatch (Night Time) -->
+  <g id="wooden-wall-panel">
+    
+    <!-- Base Wall Background (Deep night green-blue/brown) -->
+    <rect x="20" y="20" width="360" height="380" fill="#090e09" stroke="#1b1410" stroke-width="6"/>
+
+    <!-- Vertical Wood Slats (Main body) -->
+    <!-- Slat 1 -->
+    <rect x="20" y="20" width="55" height="380" fill="#5a4232" stroke="#1b1410" stroke-width="5"/>
+    <path d="M 20 20 L 75 20 L 75 400 L 20 400 Z" fill="none" stroke="#1b1410" stroke-width="5"/>
+    <!-- Slat 1 Cel-shade -->
+    <path d="M 20 20 L 40 20 L 40 400 L 20 400 Z" fill="#3b291d" stroke="none"/>
+
+    <!-- Slat 2 -->
+    <rect x="75" y="20" width="55" height="380" fill="#64483a" stroke="#1b1410" stroke-width="5"/>
+    <!-- Slat 2 Cel-shade -->
+    <path d="M 75 20 L 95 20 L 95 400 L 75 400 Z" fill="#463126" stroke="none"/>
+
+    <!-- Slat 3 (Center-Left containing hatch) -->
+    <rect x="130" y="20" width="70" height="380" fill="#5a4232" stroke="#1b1410" stroke-width="5"/>
+
+    <!-- Slat 4 (Center-Right containing hatch) -->
+    <rect x="200" y="20" width="70" height="380" fill="#7a6650" stroke="#1b1410" stroke-width="5"/>
+    <!-- Slat 4 Cel-shade -->
+    <path d="M 200 20 L 220 20 L 220 400 L 200 400 Z" fill="#5a4232" stroke="none"/>
+
+    <!-- Slat 5 -->
+    <rect x="270" y="20" width="55" height="380" fill="#64483a" stroke="#1b1410" stroke-width="5"/>
+    <!-- Slat 5 Cel-shade -->
+    <path d="M 270 20 L 290 20 L 290 400 L 270 400 Z" fill="#463126" stroke="none"/>
+
+    <!-- Slat 6 -->
+    <rect x="325" y="20" width="55" height="380" fill="#5a4232" stroke="#1b1410" stroke-width="5"/>
+    <!-- Slat 6 Cel-shade -->
+    <path d="M 325 20 L 345 20 L 345 400 L 325 400 Z" fill="#3b291d" stroke="none"/>
+
+    <!-- Horizontal Support Beams / Rails -->
+    <!-- Top Rail -->
+    <rect x="20" y="20" width="360" height="35" fill="#284c3a" stroke="#1b1410" stroke-width="5"/>
+    <path d="M 20 55 L 380 55" fill="none" stroke="#1b1410" stroke-width="5"/>
+    <path d="M 20 20 L 380 20 L 380 35 L 20 35 Z" fill="#1b3427" stroke="none"/>
+
+    <!-- Middle Rail -->
+    <rect x="20" y="190" width="360" height="40" fill="#284c3a" stroke="#1b1410" stroke-width="5"/>
+    <path d="M 20 190 L 380 190" fill="none" stroke="#1b1410" stroke-width="5"/>
+    <path d="M 20 230 L 380 230" fill="none" stroke="#1b1410" stroke-width="5"/>
+    <path d="M 20 190 L 380 190 L 380 205 L 20 205 Z" fill="#1b3427" stroke="none"/>
+
+    <!-- Bottom Rail -->
+    <rect x="20" y="360" width="360" height="40" fill="#284c3a" stroke="#1b1410" stroke-width="5"/>
+    <path d="M 20 360 L 380 360" fill="none" stroke="#1b1410" stroke-width="5"/>
+    <path d="M 20 360 L 380 360 L 380 375 L 20 375 Z" fill="#1b3427" stroke="none"/>
+
+    <!-- Square Access Hatch for Undercarriage Wiring -->
+    <!-- Hatch Outer Frame -->
+    <rect x="150" y="250" width="100" height="100" fill="#7a6650" stroke="#1b1410" stroke-width="5"/>
+    
+    <!-- Hatch Recessed Inner -->
+    <rect x="160" y="260" width="80" height="80" fill="#3b291d" stroke="#1b1410" stroke-width="5"/>
+    <!-- Hatch Shadow / Cel-shade -->
+    <path d="M 160 260 L 180 260 L 180 340 L 160 340 Z" fill="#221810" stroke="none"/>
+
+    <!-- Exposed Undercarriage Wiring inside Hatch (Vivid cartoon colors) -->
+    <!-- Wire 1 (Green) -->
+    <path d="M 175 270 Q 200 280 215 320" fill="none" stroke="#284c3a" stroke-width="6"/>
+    <path d="M 175 270 Q 200 280 215 320" fill="none" stroke="#1b1410" stroke-width="2"/>
+
+    <!-- Wire 2 (Orange/Yellow accent #d4882a) -->
+    <path d="M 225 275 Q 190 300 175 330" fill="none" stroke="#d4882a" stroke-width="6"/>
+    <path d="M 225 275 Q 190 300 175 330" fill="none" stroke="#1b1410" stroke-width="2"/>
+
+    <!-- Wire 3 (Dark Blue/Night tone) -->
+    <path d="M 185 325 Q 210 310 225 295" fill="none" stroke="#090e09" stroke-width="6"/>
+    <path d="M 185 325 Q 210 310 225 295" fill="none" stroke="#1b1410" stroke-width="2"/>
+
+    <!-- Wire Junction Box / Terminal -->
+    <rect x="190" y="285" width="20" height="20" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="200" cy="295" r="3" fill="#1b1410" stroke="none"/>
+
+    <!-- Hatch Center Handle / Lock -->
+    <circle cx="200" cy="300" r="8" fill="#d4882a" stroke="#1b1410" stroke-width="4"/>
+    <line x1="195" y1="300" x2="205" y2="300" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Hatch Hinges -->
+    <rect x="156" y="275" width="4" height="12" fill="#d4882a" stroke="#1b1410" stroke-width="3"/>
+    <rect x="156" y="315" width="4" height="12" fill="#d4882a" stroke="#1b1410" stroke-width="3"/>
+
+    <!-- Wooden Planks Nail/Bolt Details (Vivid cartoon style accents) -->
+    <circle cx="45" cy="40" r="4" fill="#d4882a" stroke="#1b1410" stroke-width="3"/>
+    <circle cx="45" cy="170" r="4" fill="#d4882a" stroke="#1b1410" stroke-width="3"/>
+    <circle cx="102" cy="40" r="4" fill="#d4882a" stroke="#1b1410" stroke-width="3"/>
+    <circle cx="102" cy="170" r="4" fill="#d4882a" stroke="#1b1410" stroke-width="3"/>
+    <circle cx="355" cy="40" r="4" fill="#d4882a" stroke="#1b1410" stroke-width="3"/>
+    <circle cx="355" cy="170" r="4" fill="#d4882a" stroke="#1b1410" stroke-width="3"/>
+
+    <circle cx="45" cy="220" r="4" fill="#d4882a" stroke="#1b1410" stroke-width="3"/>
+    <circle cx="45" cy="340" r="4" fill="#d4882a" stroke="#1b1410" stroke-width="3"/>
+    <circle cx="355" cy="220" r="4" fill="#d4882a" stroke="#1b1410" stroke-width="3"/>
+    <circle cx="355" cy="340" r="4" fill="#d4882a" stroke="#1b1410" stroke-width="3"/>
+
+  </g>
+</svg>
