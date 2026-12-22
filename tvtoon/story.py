@@ -24,7 +24,7 @@ PLACE_WORDS = [  # first match wins (inside a vehicle before the station / stree
                     "inside red car", "hatchback", "sedan", "car cabin", "back seat", "driver's seat", "front seat",
                     "গাড়ির ভেতর", "গাড়ির ভিতর", "গাড়িতে বসে", "গাড়ির সিটে", "স্টিয়ারিং"]),
     ("train_inside", ["compartment", "inside the train", "inside train", "in the train", "on the train", "train journey",
-                      "coach of", "ট্রেনের কামরা", "কামরা", "ট্রেনে"]),
+                      "coach of", "railway carriage", "train carriage", "passenger carriage", "ট্রেনের কামরা", "কামরা", "ট্রেনে"]),
     ("bus_inside", ["inside the bus", "in the bus", "on the bus", "bus journey", "night bus", "বাসে", "বাসের ভেতর"]),
     ("tram_inside", ["inside the tram", "in the tram", "on the tram", "tram ride", "ট্রামে"]),
     ("ride", ["auto", "toto", "rickshaw", "e-rickshaw", "টোটো", "অটো", "রিকশা"]),
@@ -248,7 +248,7 @@ def _place_of(text, outdoor_guess=True):
     if "radio station" in t or "police station" in t:
         return "ghar"
     for loc, words in PLACE_WORDS[:4]:                      # inside a train / bus / tram, or riding
-        if loc == "ride":
+        if loc in ("ride", "car_inside"):                   # (22 Dec 2026) whole words: 'inside the carriage' is no car
             if any(re.search(r"(?<![a-z])" + re.escape(w) + r"(?![a-z])", t) for w in words):
                 return loc
         elif any(w in t for w in words):
@@ -262,7 +262,7 @@ def _place_of(text, outdoor_guess=True):
         if any(re.search(r"(?<![a-z])" + re.escape(w) + r"(?![a-z])", t) for w in words):
             return loc
     for loc, words in PLACE_WORDS:
-        if loc == "ride":                                   # whole words only ('auto' is not 'autumn')
+        if loc in ("ride", "car_inside"):                   # whole words only ('auto' is not 'autumn', 'car' not 'carriage')
             if any(re.search(r"(?<![a-z])" + re.escape(w) + r"(?![a-z])", t) for w in words):
                 return loc
         elif any(w in t for w in words):

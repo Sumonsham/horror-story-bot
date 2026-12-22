@@ -1240,3 +1240,20 @@ def test_car_inside_story():
     sc = SC.Scene(dict(sp, size=[480, 270]))
     assert all(pf.sits and not pf.moves for pf in sc.perf.values())
     assert sc.render_frame(1.0) is not None
+
+
+def test_carriage_is_not_a_car():
+    # (22 Dec 2026) 'Inside the carriage' matched 'inside car' - five train scenes were drawn in a red car
+    from tvtoon.story import place_of
+    assert place_of("ENGLISH: Inside the carriage near the sliding iron door") != "car_inside"
+    assert place_of("interior of vintage wooden railway carriage") == "train_inside"
+    assert place_of("inside the car on the highway") == "car_inside"
+    assert place_of("গাড়ির ভেতর রাতে") == "car_inside"
+
+
+def test_small_hours_are_night():
+    from tvtoon import world as W
+    for h in (0.5, 2.33, 3.17):
+        assert W.tod_palette(h)[3] < -0.3, h
+    assert W.tod_palette(4.5)[3] < -0.2
+    assert W.tod_palette(9.0)[3] > 0.9
