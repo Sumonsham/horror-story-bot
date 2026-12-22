@@ -1,5 +1,5 @@
 {
- "day": "2026-12-22",
+ "day": "2026-12-23",
  "counts": {
   "2026-11-13": {
    "yt": 4,
@@ -160,6 +160,10 @@
   "2026-12-22": {
    "yt": 18,
    "fb": 13649
+  },
+  "2026-12-23": {
+   "yt": 18,
+   "fb": 13649
   }
  },
  "openings": {
@@ -173,12 +177,16 @@
    44.0,
    80.0,
    52.9,
-   100.0
+   100.0,
+   44.4
   ],
   "question": [
    50.0,
    69.0,
-   60.0
+   60.0,
+   61.1,
+   50.0,
+   58.3
   ],
   "place": [
    57.1,
@@ -195,8 +203,8 @@
  "last_report": {
   "lines": [
    "▶️ YouTube: 18 subscriber (+0 আজ, +3 এই সপ্তাহে)",
-   "📘 Facebook: 13649 follower (-3 আজ, -15 এই সপ্তাহে)",
-   "⏱️ ৩০ সেকেন্ড পরেও দেখছেন: জায়গা-সময় 64% | ভয়ের ঝলক 60% | প্রশ্ন 60%",
+   "📘 Facebook: 13649 follower (+0 আজ, -11 এই সপ্তাহে)",
+   "⏱️ ৩০ সেকেন্ড পরেও দেখছেন: জায়গা-সময় 64% | ভয়ের ঝলক 58% | প্রশ্ন 58%",
    "📺 গড়ে ভিডিওর 4% দেখা হচ্ছে",
    "📉 বেশিরভাগ লোক চলে যান ভিডিওর ~3%-এ",
    "🏆 সেরা: নোনা বিয়ের লগ্ন 😱 (👁 252)"
@@ -208,34 +216,35 @@
   "todo": []
  },
  "doctor": {
-  "day": "2026-12-22",
+  "day": "2026-12-23",
   "rows": 20,
   "rules": [
-   "Cut story lengths down from 35-40 minutes to 12-15 minutes until retention reaches at least 25%.",
-   "Hook the listener within the first 15 seconds with a dramatic dialogue or climax teaser instead of slow ambient voice openings.",
-   "Stop publishing multi-part series with tags like 'পর্ব ১' or '#6'; make every story standalone and self-contained.",
-   "Remove spammy emoji clusters and series numbering from titles; focus on concrete Bengali intrigue (e.g., location + specific eerie object)."
+   "Cut all long ambient introductions and start the actual narrative within the first 5 seconds to prevent the 3% drop-off.",
+   "Keep story length strictly between 15 and 22 minutes until audience retention stabilizes above 20%.",
+   "Discontinue multi-part series labels (e.g., '#6', 'পর্ব ১', 'পর্ব ২') in titles; make every story a standalone title.",
+   "Prioritize relatable, real-life mystery titles over repetitive formulaic patterns like 'অভিশপ্ত' or 'কুয়াশাপুরের'."
   ],
   "more": [
-   "shohor",
    "sotti",
-   "classic",
-   "tantrik"
+   "shohor",
+   "notun"
   ],
   "fewer": [
    "karna",
+   "gram",
    "rohoshyo",
-   "gram"
+   "rail"
   ],
   "diagnosis_bn": [
-   "অডিয়েন্স রিটেনশন মারাত্মকভাবে কম; ৩০-৪০ মিনিটের ভিডিওতে দর্শকরা প্রথম ৩% সময়েই (যেমন 'বাঁদরের থাবা'-য় ৯৩ সেকেন্ড, 'নোনা বিয়ের লগ্ন'-তে ২৪ সেকেন্ড) দেখা বন্ধ করে দিচ্ছে।",
-   "ইউটিউবে ভিউয়ের সংখ্যা হতাশাজনক; ২০টি কন্টেন্টের মধ্যে অর্ধেকের বেশি ভিডিওতে ভিউ ০ থেকে ৭-এর মধ্যে সীমাবদ্ধ।",
-   "'নোনা বিয়ের লগ্ন' (মোট ২৫২ ভিউ) এবং 'হরনাথের কঙ্কাল' (১৪৯ ভিউ) স্পষ্ট প্রমাণ করে একক ও কৌতূহলোদ্দীপক রহস্য দর্শকরা তুলনামূলক বেশি ক্লিক করছে।",
-   "ধারাবাহিক বা পর্বভিত্তিক গল্প (যেমন ভৈরব ঠাকুর #4-এ ৭ ভিউ, কর্ণপিশাচিনী পর্ব ২-তে ৩ ভিউ) ইউটিউবে দর্শক একদমই টানতে পারছে না।"
+   "দর্শকরা ভিডিওর শুরুতেই বের হয়ে যাচ্ছেন; অধিকাংশ ভিডিওর গড় দেখার হার (yt_avg_pct) ১% থেকে ৩%-এর নিচে এবং ড্রপ হচ্ছে মাত্র ৩% থেকে ৫% সময়েই।",
+   "'sotti' ধরনের ভিডিওগুলো সবচেয়ে বেশি দর্শক টেনেছে, যেমন 'নোনা বিয়ের লগ্ন' (২৫২ ভিউ) এবং 'পৌষের তেরো ডাক' (১৪৮ ভিউ)।",
+   "'karna' ও দীর্ঘ পর্বভিত্তিক ভিডিওগুলোতে ভিউ ও রিটেনশন অত্যন্ত কম (গড় ভিউ ৩-৭ এবং রিটেনশন মাত্র ০.৩% থেকে ০.৭%)।",
+   "'shohor' ক্যাটাগরির ভিডিওতে দর্শক তুলনামূলক বেশি সময় থেকেছেন (yt_avg_pct ১৫.৬%, গড় সময় ২৬৫ সেকেন্ড), যা চ্যানেলের সর্বোচ্চ রিটেনশন।",
+   "'gram' এবং 'rail' বিষয়ের বেশ কিছু ভিডিওতে ভিউ একদম শূন্য (০ ভিউ), যা ইঙ্গিত করে টাইটেল ও থাম্বনেইল দর্শকদের ক্লিক করাতে পারছে না।"
   ],
   "policy_bn": [
-   "স্থির ছবি ও স্বয়ংক্রিয় এআই ভয়েস ব্যবহার করে দীর্ঘ ভিডিও বানালে ইউটিউবের 'Inauthentic/Repetitive Content' পলিসিতে মনিটাইজেশন বাতিল হতে পারে।",
-   "ফেসবুকে একই ধাঁচের কন্টেন্ট ঘনঘন পোস্ট করলে 'Unoriginal/Low-effort Content' ফ্ল্যাগ আসার প্রবল ঝুঁকি রয়েছে।"
+   "অটোমেটেড বা এআই-জেনারেটেড বর্ণনায় বৈচিত্র্য না থাকলে ইউটিউবের 'repetitive/mass-produced content' বিধিমালার আওতায় মনিটাইজেশন বাতিল হতে পারে।",
+   "ভিডিওতে মেটাডাটা ও থাম্বনেইলের সাথে কন্টেন্টের মিল না থাকলে মিসলিডিং মেটাডাটা পলিসি ভঙ্গের ঝুঁকি থাকে।"
   ],
   "data_enough": true
  }
