@@ -94,9 +94,9 @@
    "source_title": "Silhouette",
    "url": "https://en.wikipedia.org/wiki/Silhouette",
    "day": "2026-12-12",
-   "used": 5,
+   "used": 6,
    "score": 0.0,
-   "last_used": "2026-12-19@14"
+   "last_used": "2026-12-22@20"
   },
   {
    "id": "71c63768cd",
@@ -122,9 +122,9 @@
    "source_title": "Foley (filmmaking)",
    "url": "https://en.wikipedia.org/wiki/Foley_(sound_design)",
    "day": "2026-12-14",
-   "used": 3,
+   "used": 4,
    "score": 0.0,
-   "last_used": "2026-12-19@14"
+   "last_used": "2026-12-22@20"
   },
   {
    "id": "d74d923496",
@@ -164,9 +164,9 @@
    "source_title": "Dutch angle",
    "url": "https://en.wikipedia.org/wiki/Dutch_angle",
    "day": "2026-12-16",
-   "used": 4,
+   "used": 5,
    "score": 0.0,
-   "last_used": "2026-12-19@14"
+   "last_used": "2026-12-22@20"
   },
   {
    "id": "9fa2d1d312",
@@ -304,8 +304,9 @@
    "source_title": "Chiaroscuro",
    "url": "https://en.wikipedia.org/wiki/Chiaroscuro",
    "day": "2026-12-22",
-   "used": 0,
-   "score": 0.0
+   "used": 1,
+   "score": 0.0,
+   "last_used": "2026-12-22@20"
   },
   {
    "id": "795920b3ee",
@@ -562,6 +563,12 @@
    "305ebc4dee",
    "795920b3ee",
    "d74d923496"
+  ],
+  "2026-12-22@20": [
+   "7c70fe79ab",
+   "bee840124d",
+   "f006fc1b24",
+   "4ffb461061"
   ]
  },
  "studied": [
