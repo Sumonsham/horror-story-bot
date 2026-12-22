@@ -2518,13 +2518,736 @@
     "plot_two_lines": "A hardworking young man named Bhubon walks through a notoriously haunted field late at night after work, ignoring village warnings. He encounters a terrifying female spirit on his way back and faints in fright.",
     "not_our_kind": false
    }
+  },
+  "2026-12-23@14": {
+   "id": "ZUT8411hekg",
+   "title": "বাইরে আমারই গলা মাকে ডাকছে… আমি তো ঘরে! | নিশির ডাক | Bengali Horror Story",
+   "views": 292796,
+   "day": "2026-12-23",
+   "blueprint": {
+    "premise_kind": "a supernatural entity mimics the voice of a loved one to lure a victim into danger",
+    "structure": [
+     "Protagonist is confined at home due to illness",
+     "Protagonist hears a familiar voice calling from outside",
+     "Protagonist realizes the voice is their own",
+     "The entity attempts to trick the family members",
+     "Family members discover the entity is mimicking their son",
+     "The entity is revealed to be using a recording device",
+     "The entity continues to haunt the family",
+     "Protagonist confronts the entity",
+     "The entity is defeated by the protagonist's cleverness",
+     "The entity is finally silenced"
+    ],
+    "hook": "A mysterious voice calls out in the dead of night, creating immediate tension and curiosity.",
+    "setting": "A rural village house at night.",
+    "era": "1990s rural Bengal.",
+    "mood": "Eerie, suspenseful, and claustrophobic.",
+    "pacing": "Slow-burn, building tension through silence and subtle sounds.",
+    "characters": [
+     {
+      "role": "Montu (Protagonist)",
+      "gender": "male",
+      "age": 10,
+      "build": "thin",
+      "height": "short",
+      "skin": "wheatish",
+      "hair": "short black",
+      "face": "round face, expressive eyes",
+      "clothes": "striped sweater, woolen cap, scarf",
+      "colours": [
+       "#0000FF",
+       "#FFFFFF"
+      ],
+      "accessories": "none",
+      "manner": "timid, observant",
+      "ghost_form": null
+     },
+     {
+      "role": "Mother",
+      "gender": "female",
+      "age": 35,
+      "build": "average",
+      "height": "average",
+      "skin": "wheatish",
+      "hair": "black bun",
+      "face": "round face, bindi",
+      "clothes": "saree, shawl",
+      "colours": [
+       "#008080",
+       "#FF4500"
+      ],
+      "accessories": "bindi",
+      "manner": "caring, anxious",
+      "ghost_form": null
+     },
+     {
+      "role": "Grandmother",
+      "gender": "female",
+      "age": 65,
+      "build": "thin",
+      "height": "short",
+      "skin": "wheatish",
+      "hair": "white hair",
+      "face": "wrinkled, glasses",
+      "clothes": "white saree",
+      "colours": [
+       "#FFFFFF",
+       "#D3D3D3"
+      ],
+      "accessories": "glasses",
+      "manner": "wise, calm",
+      "ghost_form": null
+     },
+     {
+      "role": "Nishi (Ghost)",
+      "gender": "unknown",
+      "age": 10,
+      "build": "thin",
+      "height": "short",
+      "skin": "dark",
+      "hair": "short black",
+      "face": "glowing white eyes",
+      "clothes": "dark silhouette",
+      "colours": [
+       "#000000",
+       "#FFFFFF"
+      ],
+      "accessories": "none",
+      "manner": "mimicking, persistent",
+      "ghost_form": "a dark, featureless silhouette with glowing white eyes"
+     }
+    ],
+    "places": [
+     {
+      "name": "Bedroom",
+      "look": "wooden bed, mosquito net, wall clock, lantern, window with wooden shutters"
+     },
+     {
+      "name": "House Exterior",
+      "look": "thatched roof, mud walls, wooden door, surrounding trees, dark atmosphere"
+     }
+    ],
+    "vehicles": [],
+    "props": [
+     {
+      "name": "Hurricane lantern",
+      "look": "classic metal frame with a glass chimney"
+     },
+     {
+      "name": "Slate",
+      "look": "rectangular with a wooden frame"
+     },
+     {
+      "name": "Cassette player",
+      "look": "portable, rectangular, grey plastic"
+     }
+    ],
+    "look": "2D animation, clean lines, flat colors with minimal shading, simple background designs",
+    "backgrounds": [
+     {
+      "place": "House interior at night",
+      "layers": "walls, bed, window, clock",
+      "colours": [
+       "#1A1A2E",
+       "#16213E"
+      ],
+      "light": "faint glow from a lantern",
+      "moving": "pendulum of the clock"
+     }
+    ],
+    "board": [
+     {
+      "t": "0:00",
+      "shot": "wide",
+      "place": "house exterior",
+      "who": "none",
+      "action": "night scene, fog",
+      "camera": "still"
+     },
+     {
+      "t": "0:05",
+      "shot": "close",
+      "place": "bedroom",
+      "who": "clock",
+      "action": "time passing",
+      "camera": "still"
+     },
+     {
+      "t": "0:09",
+      "shot": "medium",
+      "place": "bedroom",
+      "who": "Montu",
+      "action": "Montu in bed",
+      "camera": "still"
+     },
+     {
+      "t": "0:16",
+      "shot": "medium",
+      "place": "bedroom",
+      "who": "door",
+      "action": "door shaking",
+      "camera": "still"
+     },
+     {
+      "t": "0:22",
+      "shot": "close",
+      "place": "bedroom",
+      "who": "Montu",
+      "action": "Montu reacting",
+      "camera": "still"
+     },
+     {
+      "t": "0:29",
+      "shot": "medium",
+      "place": "bedroom",
+      "who": "Montu, Mother",
+      "action": "Mother enters",
+      "camera": "still"
+     },
+     {
+      "t": "0:34",
+      "shot": "wide",
+      "place": "bedroom",
+      "who": "Montu, Mother",
+      "action": "Mother looking around",
+      "camera": "still"
+     },
+     {
+      "t": "0:37",
+      "shot": "close",
+      "place": "bedroom",
+      "who": "Montu",
+      "action": "Montu trying to speak",
+      "camera": "still"
+     },
+     {
+      "t": "0:44",
+      "shot": "medium",
+      "place": "bedroom",
+      "who": "Montu, Mother",
+      "action": "Mother comforting Montu",
+      "camera": "still"
+     },
+     {
+      "t": "0:51",
+      "shot": "wide",
+      "place": "house exterior",
+      "who": "Nishi",
+      "action": "Nishi standing outside",
+      "camera": "still"
+     },
+     {
+      "t": "0:58",
+      "shot": "medium",
+      "place": "bedroom",
+      "who": "Montu, Mother, Grandmother",
+      "action": "Grandmother enters",
+      "camera": "still"
+     },
+     {
+      "t": "1:05",
+      "shot": "close",
+      "place": "bedroom",
+      "who": "Montu",
+      "action": "Montu crying",
+      "camera": "still"
+     },
+     {
+      "t": "1:08",
+      "shot": "medium",
+      "place": "bedroom",
+      "who": "Mother",
+      "action": "Mother listening",
+      "camera": "still"
+     },
+     {
+      "t": "1:14",
+      "shot": "wide",
+      "place": "bedroom",
+      "who": "Montu, Mother, Grandmother",
+      "action": "Grandmother advising",
+      "camera": "still"
+     },
+     {
+      "t": "1:19",
+      "shot": "medium",
+      "place": "bedroom",
+      "who": "Montu, Mother, Grandmother",
+      "action": "Grandmother observing",
+      "camera": "still"
+     },
+     {
+      "t": "1:24",
+      "shot": "close",
+      "place": "bedroom",
+      "who": "Grandmother",
+      "action": "Grandmother speaking",
+      "camera": "still"
+     },
+     {
+      "t": "1:32",
+      "shot": "medium",
+      "place": "bedroom",
+      "who": "window",
+      "action": "eye at window",
+      "camera": "still"
+     },
+     {
+      "t": "1:39",
+      "shot": "close",
+      "place": "bedroom",
+      "who": "Montu",
+      "action": "Montu realizing",
+      "camera": "still"
+     },
+     {
+      "t": "1:43",
+      "shot": "wide",
+      "place": "house exterior",
+      "who": "Nishi",
+      "action": "Nishi outside",
+      "camera": "still"
+     },
+     {
+      "t": "1:53",
+      "shot": "wide",
+      "place": "house exterior",
+      "who": "Nishi",
+      "action": "Nishi eyes glowing",
+      "camera": "still"
+     },
+     {
+      "t": "1:55",
+      "shot": "wide",
+      "place": "house exterior",
+      "who": "Montu, Mother, Grandmother",
+      "action": "morning scene",
+      "camera": "still"
+     },
+     {
+      "t": "2:02",
+      "shot": "medium",
+      "place": "house exterior",
+      "who": "Grandmother, Montu",
+      "action": "Grandmother treating Montu",
+      "camera": "still"
+     },
+     {
+      "t": "2:07",
+      "shot": "close",
+      "place": "house exterior",
+      "who": "Grandmother",
+      "action": "Grandmother warning",
+      "camera": "still"
+     },
+     {
+      "t": "2:14",
+      "shot": "medium",
+      "place": "house exterior",
+      "who": "Montu, Grandmother",
+      "action": "Montu listening",
+      "camera": "still"
+     },
+     {
+      "t": "2:21",
+      "shot": "close",
+      "place": "house exterior",
+      "who": "Montu",
+      "action": "Montu thinking",
+      "camera": "still"
+     }
+    ],
+    "why_watched": "The story uses a relatable, chilling concept of a supernatural entity mimicking a child's voice, which creates high suspense.",
+    "plot_two_lines": "A young boy, ill and unable to speak, is haunted by a supernatural entity that mimics his voice to trick his family. The family must figure out how to distinguish the real boy from the entity to survive.",
+    "not_our_kind": false
+   }
+  },
+  "2026-12-23@20": {
+   "id": "dW8VH-tB8iQ",
+   "title": "তিনবার ডাকল… তবু মা নয়! 😨 | নিশির ডাক | ভূতের গল্প",
+   "views": 371762,
+   "day": "2026-12-23",
+   "blueprint": {
+    "premise_kind": "a supernatural entity mimics a family member's voice at night to lure people out of the house",
+    "structure": [
+     "Late night eerie atmosphere established with specific time and village setting",
+     "A young boy hears a familiar voice calling him from outside the front door",
+     "Rule of the supernatural encounter is explained through elder's warning",
+     "The voice calls again violating the known pattern",
+     "The boy opens the door or almost does, revealing the trick",
+     "Family members gather to analyze the mysterious occurrences",
+     "An alternative method is tested using a recorded sound device",
+     "The entity adapts and mimics the new recorded sound perfectly",
+     "A realization dawns that human voices change with emotion but the entity just echoes",
+     "Final warning given to viewers about trusting voices at night"
+    ],
+    "hook": "The tension of a cold winter midnight in a rural house combined with an unnatural voice calling from the dark doorway at 2:17 AM.",
+    "setting": "rural Bengali village house, late night and evening",
+    "era": "1990s winter",
+    "mood": "creepy, suspenseful, atmospheric horror",
+    "pacing": "slow burn building to tense dialogue beats",
+    "characters": [
+     {
+      "role": "boy",
+      "gender": "male",
+      "age": 10,
+      "build": "thin",
+      "height": "short",
+      "skin": "wheatish",
+      "hair": "short black under red woolen cap",
+      "face": "round face with wide fearful eyes",
+      "clothes": "brown woolen sweater over striped shirt, woolen cap",
+      "colours": [
+       "#a0522d",
+       "#b22222"
+      ],
+      "accessories": "striped muffler",
+      "manner": "curious, easily startled, huddles under blanket",
+      "ghost_form": ""
+     },
+     {
+      "role": "mother",
+      "gender": "female",
+      "age": 35,
+      "build": "average",
+      "height": "average",
+      "skin": "wheatish",
+      "hair": "black hair tied in a neat bun",
+      "face": "oval face with traditional red bindi",
+      "clothes": "green blouse and orange sari",
+      "colours": [
+       "#006400",
+       "#ff4500"
+      ],
+      "accessories": "gold earrings, glass bangles",
+      "manner": "protective, authoritative, cautious",
+      "ghost_form": ""
+     },
+     {
+      "role": "grandmother",
+      "gender": "female",
+      "age": 70,
+      "build": "thin",
+      "height": "short",
+      "skin": "dark",
+      "hair": "grey bun",
+      "face": "wrinkled face with round wire-rimmed glasses",
+      "clothes": "brown shawl over white sari",
+      "colours": [
+       "#8b4513",
+       "#f5f5f5"
+      ],
+      "accessories": "spectacles, walking stick",
+      "manner": "wise, storytelling, speaks in hushed tones",
+      "ghost_form": ""
+     },
+     {
+      "role": "father",
+      "gender": "male",
+      "age": 40,
+      "build": "average",
+      "height": "tall",
+      "skin": "wheatish",
+      "hair": "short black hair with thin moustache",
+      "face": "calm, mature face",
+      "clothes": "brown woolen vest over white kurta, grey muffler",
+      "colours": [
+       "#d2691e",
+       "#708090"
+      ],
+      "accessories": "hurricane lantern",
+      "manner": "traveler returning late at night",
+      "ghost_form": ""
+     },
+     {
+      "role": "nishi entity",
+      "gender": "female",
+      "age": 30,
+      "build": "slim",
+      "height": "tall",
+      "skin": "dark silhouette",
+      "hair": "long flowing dark hair obscuring face",
+      "face": "shadowy blank face with glowing white eyes",
+      "clothes": "dark flowing robe",
+      "colours": [
+       "#000000",
+       "#ffffff"
+      ],
+      "accessories": "",
+      "manner": "stands motionless in fog, mimics voices",
+      "ghost_form": "shadowy humanoid figure with glowing hollow white eyes standing in mist"
+     }
+    ],
+    "places": [
+     {
+      "name": "rural village house exterior",
+      "look": "single-story mud house with thatched tin roof, wooden double doors, two shuttered windows, straw stack on the left, tree on the right, misty foggy ground with scattered dry leaves"
+     },
+     {
+      "name": "bedroom interior",
+      "look": "mud-plastered blue walls, wooden four-poster bed with polka-dot blanket, hanging wall clock with pendulum, cassette player on shelf, hurricane lantern on bedside table, barred wooden window"
+     },
+     {
+      "name": "verandah",
+      "look": "mud floor, polished mud walls, hanging kerosene lamp, wooden pillars, bamboo grove visible in the background darkness"
+     }
+    ],
+    "vehicles": [
+     {
+      "name": "rural passenger bus",
+      "look": "old red-painted boxy bus with luggage carriers on roof, open front door, glowing headlights in thick fog"
+     }
+    ],
+    "props": [
+     {
+      "name": "hurricane lantern",
+      "look": "red metallic base with clear glass chimney enclosing a warm yellow flame"
+     },
+     {
+      "name": "cassette player",
+      "look": "grey portable radio cassette recorder with twin speakers and 'Sherer Dak' cassette tape inserted"
+     },
+     {
+      "name": "pendulum clock",
+      "look": "dark brown wooden rectangular wall clock with white clock face and swinging brass pendulum"
+     }
+    ],
+    "look": "2D vector animation style with clean dark outlines, flat and gradient shading, atmospheric mist overlays, rich dark night color palette dominated by deep blues and warm lantern glows",
+    "backgrounds": [
+     {
+      "place": "night village exterior with fog",
+      "layers": "dark blue night sky with crescent moon / distant tree silhouettes / single-story mud house / thick ground mist with fallen leaves",
+      "colours": [
+       "#0b1d3a",
+       "#1b365d",
+       "#4a5568",
+       "#1a202c"
+      ],
+      "light": "faint moonlight and warm orange glow from indoor lantern",
+      "moving": "swirling fog mist and falling leaves"
+     },
+     {
+      "place": "dark bedroom at night",
+      "layers": "dark blue wall / wall clock and hanging towel / wooden bed with blanket / foreground shadow overlay",
+      "colours": [
+       "#1a233a",
+       "#283559",
+       "#3f4c6b"
+      ],
+      "light": "dim blue ambient night light with yellow flicker from bedside lantern",
+      "moving": "pendulum swinging back and forth"
+     }
+    ],
+    "board": [
+     {
+      "t": "0:00",
+      "shot": "wide",
+      "place": "rural village house exterior",
+      "who": "none",
+      "action": "Establishing shot of a mud house at night covered in thick fog under a crescent moon",
+      "camera": "still"
+     },
+     {
+      "t": "0:05",
+      "shot": "close",
+      "place": "bedroom interior",
+      "who": "none",
+      "action": "Wall clock shows 2:17 AM with pendulum swinging",
+      "camera": "still"
+     },
+     {
+      "t": "0:09",
+      "shot": "medium",
+      "place": "bedroom interior",
+      "who": "boy (Montu)",
+      "action": "Boy peeks out from under polka-dot blanket with fearful expression, listening",
+      "camera": "push-in"
+     },
+     {
+      "t": "0:20",
+      "shot": "close",
+      "place": "bedroom interior",
+      "who": "none",
+      "action": "Wooden front door with bolt locked tight, faint light glowing through the crack",
+      "camera": "still"
+     },
+     {
+      "t": "0:26",
+      "shot": "medium",
+      "place": "bedroom interior",
+      "who": "boy (Montu)",
+      "action": "Boy hiding under blanket recalling the rules about supernatural calls",
+      "camera": "still"
+     },
+     {
+      "t": "0:40",
+      "shot": "medium",
+      "place": "bedroom interior",
+      "who": "boy (Montu)",
+      "action": "Boy sits up in bed as the voice calls three times, realizing it sounds like his mother",
+      "camera": "still"
+     },
+     {
+      "t": "0:43",
+      "shot": "over-the-shoulder",
+      "place": "bedroom interior",
+      "who": "boy (Montu)",
+      "action": "Boy walks up to the heavy wooden door and reaches for the wooden bolt",
+      "camera": "pan"
+     },
+     {
+      "t": "0:47",
+      "shot": "wide",
+      "place": "bedroom interior",
+      "who": "mother, boy",
+      "action": "Mother wakes up startled with a lantern, scolding the boy for being at the door at night",
+      "camera": "still"
+     },
+     {
+      "t": "1:01",
+      "shot": "wide",
+      "place": "house exterior",
+      "who": "nishi entity",
+      "action": "Title card appears over exterior shot: 'Nishir Dak' with shadowy figure at door",
+      "camera": "still"
+     },
+     {
+      "t": "1:06",
+      "shot": "medium",
+      "place": "bedroom",
+      "who": "grandmother, boy",
+      "action": "Grandmother warns the boy not to open the door, discussing the three-call vs two-call rule",
+      "camera": "still"
+     },
+     {
+      "t": "1:38",
+      "shot": "close",
+      "place": "window",
+      "who": "none",
+      "action": "A single eyeball peers through the wooden window crack from outside in the blue fog",
+      "camera": "push-in"
+     },
+     {
+      "t": "1:44",
+      "shot": "wide",
+      "place": "bedroom interior",
+      "who": "grandmother, mother, boy",
+      "action": "Family sits together realizing the entity doesn't just call, it mimics whatever it hears",
+      "camera": "still"
+     },
+     {
+      "t": "2:04",
+      "shot": "wide",
+      "place": "house exterior",
+      "who": "grandmother, boy",
+      "action": "Next evening sunset scene, grandmother and boy sitting outside discussing a new plan",
+      "camera": "still"
+     },
+     {
+      "t": "2:25",
+      "shot": "close",
+      "place": "verandah",
+      "who": "boy",
+      "action": "Boy presses record on cassette player to record a jackal's call as a test",
+      "camera": "still"
+     },
+     {
+      "t": "2:31",
+      "shot": "medium",
+      "place": "house exterior",
+      "who": "mother",
+      "action": "Mother calls out from the doorway for Montu to come inside as evening falls",
+      "camera": "still"
+     },
+     {
+      "t": "2:58",
+      "shot": "wide",
+      "place": "verandah",
+      "who": "grandmother, mother, boy",
+      "action": "Family sitting together at night discussing father's impending late return and the rules of the door",
+      "camera": "still"
+     },
+     {
+      "t": "3:24",
+      "shot": "close",
+      "place": "bedroom",
+      "who": "none",
+      "action": "Clock strikes 2:17 AM again",
+      "camera": "still"
+     },
+     {
+      "t": "3:34",
+      "shot": "medium",
+      "place": "bedroom",
+      "who": "grandmother, mother, boy",
+      "action": "The voice outside calls again, mimicking the father's exact words",
+      "camera": "still"
+     },
+     {
+      "t": "3:51",
+      "shot": "medium",
+      "place": "bedroom",
+      "who": "mother, boy",
+      "action": "Mother tries to get up to open the door, but the boy stops her, recognizing the trap",
+      "camera": "still"
+     },
+     {
+      "t": "4:32",
+      "shot": "close",
+      "place": "bedroom",
+      "who": "grandmother",
+      "action": "Grandmother explains that human voices change with emotion, but the entity only echoes blindly",
+      "camera": "still"
+     },
+     {
+      "t": "4:50",
+      "shot": "wide",
+      "place": "house exterior",
+      "who": "none",
+      "action": "Morning dawns as the call stops with the sunrise",
+      "camera": "still"
+     },
+     {
+      "t": "4:57",
+      "shot": "medium",
+      "place": "verandah",
+      "who": "grandmother, boy",
+      "action": "Grandmother narrates a childhood memory of a neighbor who opened the door to a mimic",
+      "camera": "still"
+     },
+     {
+      "t": "5:18",
+      "shot": "medium",
+      "place": "road",
+      "who": "father",
+      "action": "Flashback shows father stranded on a foggy road with his bus breakdown at night",
+      "camera": "still"
+     },
+     {
+      "t": "5:26",
+      "shot": "medium",
+      "place": "road",
+      "who": "father",
+      "action": "Father walking through the foggy station road at night with a lantern",
+      "camera": "still"
+     },
+     {
+      "fn": true
+     }
+    ],
+    "why_watched": "Engaging folklore-based horror narrative with suspenseful sound design and relatable family dynamics.",
+    "plot_two_lines": "A rural family discovers a malevolent entity called Nishi that mimics voices at night to lure people out. Using a cassette recorder and ancestral wisdom, they learn to test every voice before opening doors.",
+    "not_our_kind": false
+   }
   }
  },
  "used": [
   "-_NU-W_CdKY",
   "RYQRi7577fg",
   "US2aIRqPC9M",
+  "ZUT8411hekg",
   "b7i6RMiP6Qc",
+  "dW8VH-tB8iQ",
   "dYBqWWdG4Mg",
   "oA4BHO2tF68",
   "oaAgoq9xpAg",

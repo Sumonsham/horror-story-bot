@@ -529,7 +529,7 @@
  },
  "subhash": {
   "motif": "bansuri flute soft",
-  "stories": 1
+  "stories": 2
  },
  "kalipada": {
   "motif": "low tanpura drone",
@@ -664,6 +664,34 @@
   "stories": 1
  },
  "nitai": {
+  "motif": "soft eerie music box melody",
+  "stories": 1
+ },
+ "nishi": {
+  "motif": "low cello drone",
+  "stories": 1
+ },
+ "savitri": {
+  "motif": "glass wind chimes",
+  "stories": 1
+ },
+ "bimala": {
+  "motif": "eerie flute melody",
+  "stories": 1
+ },
+ "nishi entity": {
+  "motif": "distant temple bell",
+  "stories": 1
+ },
+ "subhashish chattopadhyay": {
+  "motif": "soft eerie music box melody",
+  "stories": 1
+ },
+ "saradamoni chattopadhyay": {
+  "motif": "gentle santoor melody",
+  "stories": 1
+ },
+ "minati chattopadhyay": {
   "motif": "soft eerie music box melody",
   "stories": 1
  }

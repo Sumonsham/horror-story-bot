@@ -7,6 +7,14 @@
    "6d027ce7485359a5: pitch black darkness"
   ]
  },
+ "mud walls": {
+  "n": 3,
+  "examples": [
+   "d66ff30d3cac38ec: mud walls",
+   "d66ff30d3cac38ec: mud walls",
+   "d66ff30d3cac38ec: mud walls"
+  ]
+ },
  "sal leaf package": {
   "n": 2,
   "examples": [
@@ -1582,6 +1590,222 @@
   "n": 1,
   "examples": [
    "262a71b31cb1e572: deep claw marks etched into black stone slate"
+  ]
+ },
+ "spinning tape recorder reels": {
+  "n": 1,
+  "examples": [
+   "6510dc8b80bc89d8: spinning tape recorder reels"
+  ]
+ },
+ "cracked plaster wall": {
+  "n": 1,
+  "examples": [
+   "6510dc8b80bc89d8: cracked plaster wall"
+  ]
+ },
+ "audio waveform visual": {
+  "n": 1,
+  "examples": [
+   "6510dc8b80bc89d8: audio waveform visual"
+  ]
+ },
+ "striped woolen sweater": {
+  "n": 1,
+  "examples": [
+   "6510dc8b80bc89d8: striped woolen sweater"
+  ]
+ },
+ "knitted woolen cap": {
+  "n": 1,
+  "examples": [
+   "6510dc8b80bc89d8: knitted woolen cap"
+  ]
+ },
+ "thick muffler": {
+  "n": 1,
+  "examples": [
+   "6510dc8b80bc89d8: thick muffler"
+  ]
+ },
+ "cracked wooden floor": {
+  "n": 1,
+  "examples": [
+   "6510dc8b80bc89d8: cracked wooden floor"
+  ]
+ },
+ "old wooden slate": {
+  "n": 1,
+  "examples": [
+   "6510dc8b80bc89d8: old wooden slate"
+  ]
+ },
+ "faint pale chalk marks": {
+  "n": 1,
+  "examples": [
+   "6510dc8b80bc89d8: faint pale chalk marks"
+  ]
+ },
+ "old cassette player": {
+  "n": 1,
+  "examples": [
+   "6510dc8b80bc89d8: old cassette player"
+  ]
+ },
+ "yellowed wall plaster": {
+  "n": 1,
+  "examples": [
+   "6510dc8b80bc89d8: yellowed wall plaster"
+  ]
+ },
+ "dark curtain": {
+  "n": 1,
+  "examples": [
+   "6510dc8b80bc89d8: dark curtain"
+  ]
+ },
+ "peeling wall plaster": {
+  "n": 1,
+  "examples": [
+   "6510dc8b80bc89d8: peeling wall plaster"
+  ]
+ },
+ "static distortion waves": {
+  "n": 1,
+  "examples": [
+   "6510dc8b80bc89d8: static distortion waves"
+  ]
+ },
+ "open doorway": {
+  "n": 1,
+  "examples": [
+   "6510dc8b80bc89d8: open doorway"
+  ]
+ },
+ "shadowy corridor": {
+  "n": 1,
+  "examples": [
+   "6510dc8b80bc89d8: shadowy corridor"
+  ]
+ },
+ "cracked walls": {
+  "n": 1,
+  "examples": [
+   "6510dc8b80bc89d8: cracked walls"
+  ]
+ },
+ "foggy outside darkness": {
+  "n": 1,
+  "examples": [
+   "6510dc8b80bc89d8: foggy outside darkness"
+  ]
+ },
+ "wooden shutters": {
+  "n": 1,
+  "examples": [
+   "6510dc8b80bc89d8: wooden shutters"
+  ]
+ },
+ "wooden slate": {
+  "n": 1,
+  "examples": [
+   "6510dc8b80bc89d8: wooden slate"
+  ]
+ },
+ "ancient chalk symbols": {
+  "n": 1,
+  "examples": [
+   "6510dc8b80bc89d8: ancient chalk symbols"
+  ]
+ },
+ "wooden slate with glowing marks": {
+  "n": 1,
+  "examples": [
+   "6510dc8b80bc89d8: wooden slate with glowing marks"
+  ]
+ },
+ "sweater sleeve wiping": {
+  "n": 1,
+  "examples": [
+   "6510dc8b80bc89d8: sweater sleeve wiping"
+  ]
+ },
+ "wooden wall surface": {
+  "n": 1,
+  "examples": [
+   "6510dc8b80bc89d8: wooden wall surface"
+  ]
+ },
+ "torn yellowed paper": {
+  "n": 1,
+  "examples": [
+   "6510dc8b80bc89d8: torn yellowed paper"
+  ]
+ },
+ "moonlight through cracks": {
+  "n": 1,
+  "examples": [
+   "6510dc8b80bc89d8: moonlight through cracks"
+  ]
+ },
+ "wooden floor": {
+  "n": 1,
+  "examples": [
+   "6510dc8b80bc89d8: wooden floor"
+  ]
+ },
+ "pale moonlight beam": {
+  "n": 1,
+  "examples": [
+   "6510dc8b80bc89d8: pale moonlight beam"
+  ]
+ },
+ "glowing blue eyes in darkness": {
+  "n": 1,
+  "examples": [
+   "6510dc8b80bc89d8: glowing blue eyes in darkness"
+  ]
+ },
+ "dark shadowy figure": {
+  "n": 1,
+  "examples": [
+   "6510dc8b80bc89d8: dark shadowy figure"
+  ]
+ },
+ "black slate clutched in hands": {
+  "n": 1,
+  "examples": [
+   "6510dc8b80bc89d8: black slate clutched in hands"
+  ]
+ },
+ "moonlight beam": {
+  "n": 1,
+  "examples": [
+   "6510dc8b80bc89d8: moonlight beam"
+  ]
+ },
+ "golden dawn sunlight": {
+  "n": 1,
+  "examples": [
+   "6510dc8b80bc89d8: golden dawn sunlight"
+  ]
+ },
+ "black slate on chest": {
+  "n": 1,
+  "examples": [
+   "6510dc8b80bc89d8: black slate on chest"
+  ]
+ },
+ "creeping mist": {
+  "n": 1,
+  "examples": [
+   "d66ff30d3cac38ec: creeping mist"
+  ]
+ },
+ "dense bamboo grove": {
+  "n": 1,
+  "examples": [
+   "d66ff30d3cac38ec: dense bamboo grove"
   ]
  }
 }

@@ -1,0 +1,510 @@
+{
+ "era": "1980s Bengal",
+ "modern": false,
+ "scenes": [
+  {
+   "i": 0,
+   "world": "village_road",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 0.5,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "wide tracking shot through dense fog over a silent village path",
+   "staging": {
+    "people": {},
+    "light": "moon",
+    "shelter": false
+   },
+   "show": [
+    "thick ground fog",
+    "distant tree silhouettes",
+    "creeping mist"
+   ],
+   "variant": 71,
+   "angle": 0
+  },
+  {
+   "i": 1,
+   "world": "village_road",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 21.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium tracking shot of a man walking with a lantern",
+   "staging": {
+    "people": {
+     "सुभाषীশ": {
+      "where": "roadside",
+      "posture": "walk",
+      "holds": "lantern"
+     }
+    },
+    "light": "lantern",
+    "shelter": false
+   },
+   "show": [
+    "brass lantern",
+    "canvas bag",
+    "dense bamboo grove",
+    "rolling mist"
+   ],
+   "variant": 38,
+   "angle": 1
+  },
+  {
+   "i": 2,
+   "world": "village_courtyard",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 21.5,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium shot moving back as the lantern flickers and goes out",
+   "staging": {
+    "people": {
+     "सुभाषীশ": {
+      "where": "veranda",
+      "posture": "stand",
+      "holds": "lantern"
+     }
+    },
+    "light": "none",
+    "shelter": true
+   },
+   "show": [
+    "mud-walled veranda",
+    "dark banana plants",
+    "extinguished brass lantern",
+    "closed wooden door"
+   ],
+   "variant": 20,
+   "angle": 0
+  },
+  {
+   "i": 3,
+   "world": "ghar",
+   "room": "bedroom",
+   "exterior": "village_courtyard",
+   "establish": true,
+   "throne": false,
+   "hour": 22.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "calm",
+   "camera": "wide interior shot showing family gathered by warm lamplight",
+   "staging": {
+    "people": {
+     "सुभाषীশ": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "bag"
+     },
+     "مينति": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "সারদামণি দেবী": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "stick"
+     }
+    },
+    "light": "lamp_post",
+    "shelter": true
+   },
+   "show": [
+    "clay oil lamp",
+    "hot tea bowl",
+    "heavy wooden walking stick",
+    "mud walls"
+   ],
+   "variant": 47,
+   "angle": 0
+  },
+  {
+   "i": 4,
+   "world": "ghar",
+   "room": "bedroom",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 22.2,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "close up on the vintage wooden tape recorder placed on the table",
+   "staging": {
+    "people": {
+     "सुभाषীশ": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lamp_post",
+    "shelter": true
+   },
+   "show": [
+    "wooden cassette tape recorder",
+    "low wooden table",
+    "canvas bag"
+   ],
+   "variant": 94,
+   "angle": 1
+  },
+  {
+   "i": 5,
+   "world": "ghar",
+   "room": "bedroom",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 22.5,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium push-in on the vibrating window latch",
+   "staging": {
+    "people": {
+     "مينति": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "সারদামণি দেবী": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lamp_post",
+    "shelter": true
+   },
+   "show": [
+    "wooden glass window",
+    "glass bangles",
+    "frost on glass"
+   ],
+   "variant": 8,
+   "angle": 2
+  },
+  {
+   "i": 6,
+   "world": "ghar",
+   "room": "bedroom",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 22.8,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "close up on the window frame reacting to the voice outside",
+   "staging": {
+    "people": {
+     "सुभाषীশ": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "مينति": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "lamp_post",
+    "shelter": true
+   },
+   "show": [
+    "closed wooden window",
+    "glowing crack of light"
+   ],
+   "variant": 18,
+   "angle": 3
+  },
+  {
+   "i": 7,
+   "world": "village_courtyard",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 23.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "pan across the empty veranda floor down to the tangled tape",
+   "staging": {
+    "people": {
+     "सुभाषীশ": {
+      "where": "veranda",
+      "posture": "stand",
+      "holds": "lantern"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "muddy veranda railing",
+    "slimy pond mud",
+    "cassette tape ribbon tangled in hair",
+    "brass lantern"
+   ],
+   "variant": 20,
+   "angle": 0
+  },
+  {
+   "i": 8,
+   "world": "ghar",
+   "room": "bedroom",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 23.2,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium shot of the heavy door being bolted shut from inside",
+   "staging": {
+    "people": {
+     "सुभाषীশ": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "সারদামণি দেবী": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lamp_post",
+    "shelter": true
+   },
+   "show": [
+    "heavy wooden door bolts",
+    "mud walls",
+    "spectacles"
+   ],
+   "variant": 47,
+   "angle": 0
+  },
+  {
+   "i": 9,
+   "world": "ghar",
+   "room": "bedroom",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 23.5,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "wide shot showing room lighting shift from warm yellow to eerie blue",
+   "staging": {
+    "people": {
+     "सुभाषীশ": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "مينति": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "fire",
+    "shelter": true
+   },
+   "show": [
+    "blue glowing flame on lamp",
+    "frost crystals on window",
+    "mud walls"
+   ],
+   "variant": 94,
+   "angle": 1
+  },
+  {
+   "i": 10,
+   "world": "ghar",
+   "room": "bedroom",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 23.7,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "close up on the self-playing tape recorder with no wires",
+   "staging": {
+    "people": {
+     "सुभाषীশ": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "fire",
+    "shelter": true
+   },
+   "show": [
+    "empty battery slot in tape recorder",
+    "spinning plastic wheels",
+    "wooden table"
+   ],
+   "variant": 8,
+   "angle": 2
+  },
+  {
+   "i": 11,
+   "world": "ghar",
+   "room": "bedroom",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 23.8,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "extreme close up as the darkness swallows the room completely",
+   "staging": {
+    "people": {
+     "सुभाषীশ": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "none",
+    "shelter": true
+   },
+   "show": [
+    "blue ghost sparks",
+    "pitch black shadows"
+   ],
+   "variant": 18,
+   "angle": 3
+  },
+  {
+   "i": 12,
+   "world": "ghar",
+   "room": "bedroom",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 23.9,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "wide low-angle shot of the floating spirit in moonlight",
+   "staging": {
+    "people": {
+     "सुभाषীশ": {
+      "where": "on_floor",
+      "posture": "squat",
+      "holds": "none"
+     }
+    },
+    "light": "moon",
+    "shelter": true
+   },
+   "show": [
+    "pale blue moonlight shaft",
+    "floating skeletal entity",
+    "rotting black saree",
+    "soundwave void eyes"
+   ],
+   "variant": 19,
+   "angle": 4
+  },
+  {
+   "i": 13,
+   "world": "ghar",
+   "room": "bedroom",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 23.95,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "action shot of the stick crashing down on the tape recorder",
+   "staging": {
+    "people": {
+     "সারদামণি দেবী": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "stick"
+     },
+     "सुभाषীশ": {
+      "where": "on_floor",
+      "posture": "squat",
+      "holds": "none"
+     }
+    },
+    "light": "moon",
+    "shelter": true
+   },
+   "show": [
+    "heavy iron-tipped walking stick",
+    "smashed wooden table",
+    "shattered plastic and tangled black tape"
+   ],
+   "variant": 37,
+   "angle": 5
+  },
+  {
+   "i": 14,
+   "world": "village_courtyard",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 6.0,
+   "weather": "clear",
+   "setpiece": "",
+   "shot_style": "calm",
+   "camera": "wide establishing shot of the courtyard bathed in sunrise light",
+   "staging": {
+    "people": {
+     "सुभाषীশ": {
+      "where": "open_ground",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "সারদামণি দেবী": {
+      "where": "veranda",
+      "posture": "stand",
+      "holds": "stick"
+     }
+    },
+    "light": "daylight",
+    "shelter": false
+   },
+   "show": [
+    "golden morning sunlight",
+    "clay pot with burning tape debris",
+    "muddy courtyard floor"
+   ],
+   "variant": 20,
+   "angle": 0
+  }
+ ],
+ "by": "gemini",
+ "key": "d66ff30d3cac38ec"
+}

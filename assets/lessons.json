@@ -1,25 +1,24 @@
 {
  "horror_bn": {
-  "made": "2026-12-21T01:00+00:00",
+  "made": "2026-12-23T01:00+00:00",
   "lessons": [
-   "Openings need to drop the listener straight into the core fear within the first 15-30 seconds, as drop-offs heavily cluster around the 'শুরু' (0:36-0:56) chapter mark.",
-   "First-person or deeply localized personal narratives ('নোনা বিয়ের লগ্ন', 'নিশ্বাস নেওয়া দেওয়াল') pull significantly higher organic views than distant third-person or classic adaptations.",
-   "Keep standard narrative videos concise; longer build-ups without an immediate hook cause steep audience drop-offs on YouTube.",
-   "Urban legend and modern setup mashups (hospitals, schools, night trains) perform consistently better than obscure historical or overly folkloric themes.",
-   "Ensure the climax delivers a concrete psychological or supernatural resolution rather than an abrupt fade-out to keep retention stable through the final chapter."
+   "Openings need to grip instantly; multiple videos show viewer drop-off within the first minute (e.g., Chapter 'শুরু'), meaning long descriptive introductions fail to retain audiences.",
+   "First-person and suspenseful personal narration formats (like 'নোনা বিয়ের লগ্ন' and 'পৌষের তেরো ডাক') drive significantly higher view counts than complex third-person radio dramas.",
+   "Shorter, punchy runtime or tightly edited chapters work best, as overall watch percentages drop drastically on longer, meandering sequences.",
+   "Setting stories in familiar, eerie local contexts (such as abandoned railway stations, specific rooms, or rural river banks) generates better viewer investment.",
+   "Ending narratives with unresolved, haunting questions rather than clean, predictable closures leaves a lasting impact on the Bengali horror audience."
   ],
   "titles": [
-   "Titles featuring direct second-person peril or shocking questions (e.g., 'বাইশ তলার পাতাল বাসর 😱') drive higher initial curiosity and clicks.",
-   "Using swapped title tests (Title B) successfully revived dead or low-performing initial ideas by focusing sharply on immediate visual danger markers.",
-   "Short, punchy Bengali phrases with specific location stakes (e.g., 'কার্শিয়াং', 'কালনা') outperform generic atmospheric adjectives."
+   "Titles utilizing strong psychological hooks, direct questions, or urgent mysteries (e.g., 'বাইশ তলার পাতাল বাসর' and 'কুয়াশাপুরের তালপুকুর') achieve higher click-through rates.",
+   "Incorporating specific unsettling objects or numbers in titles (like clocks, tape recorders, or room numbers) spikes immediate curiosity.",
+   "Swapping underperforming titles for action-oriented phrasing ('title_b') helps capture better initial interest from casual scrollers."
   ],
   "requests": [
-   "An old broken tape recorder or cassette playing mysterious voices",
-   "An empty letter or strange message arriving unexpectedly",
-   "A cemetery or cremation ground late-night vlog exploration",
-   "An abandoned spooky bungalow requiring a night alone",
-   "A locked door with someone calling from the other side",
-   "A cursed night bus journey through dense fog"
+   "Stories set in lonely, abandoned bungalows or old ancestral houses at night.",
+   "Encounters behind locked doors where callers or entities knock from the outside.",
+   "Creepy late-night bus or train journeys through heavy fog.",
+   "Consequences of bad moral choices or past sins coming back to haunt characters.",
+   "Unsettling incidents happening at isolated railway stations or platforms late at night."
   ]
  }
 }
