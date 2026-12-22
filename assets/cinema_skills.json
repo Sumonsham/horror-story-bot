@@ -136,9 +136,9 @@
    "source_title": "Foley (filmmaking)",
    "url": "https://en.wikipedia.org/wiki/Foley_(sound_design)",
    "day": "2026-12-14",
-   "used": 3,
+   "used": 4,
    "score": 0.0,
-   "last_used": "2026-12-18@20"
+   "last_used": "2026-12-22@14"
   },
   {
    "id": "546f72ed38",
@@ -248,9 +248,9 @@
    "source_title": "Point-of-view shot",
    "url": "https://en.wikipedia.org/wiki/Point-of-view_shot",
    "day": "2026-12-20",
-   "used": 2,
+   "used": 3,
    "score": 0.0,
-   "last_used": "2026-12-21@20"
+   "last_used": "2026-12-22@14"
   },
   {
    "id": "f051184fab",
@@ -279,6 +279,47 @@
    "used": 2,
    "score": 0.0,
    "last_used": "2026-12-21@20"
+  },
+  {
+   "id": "305ebc4dee",
+   "kind": "lighting",
+   "name": "Constricted Beam Tenebrist Isolation",
+   "how": "Extinguish all ambient fill lighting and direct a tightly flagged, narrow shaft of hard light from an unseen source onto a single focal detail, letting the surrounding architecture and body collapse into pitch-black void.",
+   "check": "A single narrow sliver of illumination cuts across the focal subject while the rest of the frame remains entirely submerged in zero-exposure darkness.",
+   "source": "wikipedia",
+   "source_title": "Chiaroscuro",
+   "url": "https://en.wikipedia.org/wiki/Chiaroscuro",
+   "day": "2026-12-22",
+   "used": 1,
+   "score": 0.0,
+   "last_used": "2026-12-22@14"
+  },
+  {
+   "id": "bee840124d",
+   "kind": "lighting",
+   "name": "Oblique Cross-Contour Form Modelling",
+   "how": "Position a directional key light seventy degrees off-camera axis to rake across curved anatomical surfaces, creating a continuous tonal gradation from bright highlights through mid-tones into soft core shadows.",
+   "check": "Facial features reveal three-dimensional sculptural volume with smooth, gradual falloff along the brow and cheekbones instead of flat or hard binary cutoffs.",
+   "source": "wikipedia",
+   "source_title": "Chiaroscuro",
+   "url": "https://en.wikipedia.org/wiki/Chiaroscuro",
+   "day": "2026-12-22",
+   "used": 0,
+   "score": 0.0
+  },
+  {
+   "id": "795920b3ee",
+   "kind": "colour",
+   "name": "Three-Tone Chiaroscuro Block Separation",
+   "how": "Grade the scene into three discrete luminance layers: an all-encompassing murky mid-tone base for walls and background, crushed opaque blacks for deep recesses, and a single pale accent tone for selective highlights.",
+   "check": "The image visually organizes into three distinct stepped value plates reminiscent of a classical multi-block woodcut print.",
+   "source": "wikipedia",
+   "source_title": "Chiaroscuro",
+   "url": "https://en.wikipedia.org/wiki/Chiaroscuro",
+   "day": "2026-12-22",
+   "used": 1,
+   "score": 0.0,
+   "last_used": "2026-12-22@14"
   }
  ],
  "days": {
@@ -355,6 +396,12 @@
   "2026-12-21": {
    "sources": [],
    "new": 0
+  },
+  "2026-12-22": {
+   "sources": [
+    "wikipedia"
+   ],
+   "new": 3
   }
  },
  "uses": {
@@ -509,6 +556,12 @@
    "d5870b45c4",
    "e03ac57798",
    "b667e2c5e1"
+  ],
+  "2026-12-22@14": [
+   "9533f89229",
+   "305ebc4dee",
+   "795920b3ee",
+   "d74d923496"
   ]
  },
  "studied": [
@@ -525,6 +578,8 @@
   "writer:Val Lewton's RKO horror (Cat People)",
   "wiki:Film noir",
   "wiki:Point-of-view shot",
-  "writer:Gopal Bhar Bengali animated series"
+  "writer:Gopal Bhar Bengali animated series",
+  "writer:Satyajit Ray and Subrata Mitra (bounce light, Pather Panchali, Jalsaghar)",
+  "wiki:Chiaroscuro"
  ]
 }
