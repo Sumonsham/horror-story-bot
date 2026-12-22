@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Bengali Cartoon Thatched Hut (Kutir) -->
+
+  <!-- Mud Plinth / Base (Touches bottom y=400) -->
+  <g stroke="#1b1410" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Bottom Foundation Tier -->
+    <polygon points="15,400 385,400 368,368 32,368" fill="#5e4636" />
+    <polygon points="230,400 385,400 368,368 230,368" fill="#4a372a" />
+
+    <!-- Top Foundation Tier -->
+    <polygon points="32,368 368,368 350,342 50,342" fill="#7c5640" />
+    <polygon points="225,368 368,368 350,342 225,342" fill="#5e4636" />
+
+    <!-- Front Doorstep -->
+    <polygon points="155,400 245,400 240,378 160,378" fill="#7c5640" />
+    <polygon points="160,378 240,378 236,362 164,362" fill="#b0906c" />
+  </g>
+
+  <!-- Mud Walls -->
+  <g stroke="#1b1410" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Main Wall Block -->
+    <polygon points="62,342 338,342 328,210 72,210" fill="#b0906c" />
+    <!-- Cel Shade on Right Wall Side -->
+    <polygon points="220,342 338,342 328,210 220,210" fill="#7c5640" />
+    <!-- Deep Shadow under Eaves -->
+    <path d="M 66,210 Q 200,230 334,210 L 331,228 Q 200,248 69,228 Z" fill="#5e4636" />
+
+    <!-- Supporting Corner Bamboo Posts -->
+    <polygon points="60,342 74,342 78,215 64,215" fill="#5e4636" />
+    <polygon points="326,342 340,342 336,215 322,215" fill="#5e4636" />
+  </g>
+
+  <!-- Window (Left) -->
+  <g stroke="#1b1410" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Outer Frame -->
+    <rect x="92" y="248" width="46" height="52" rx="4" fill="#5e4636" />
+    <!-- Window Opening -->
+    <rect x="99" y="255" width="32" height="38" fill="#1b1410" />
+    <!-- Bamboo Bars -->
+    <line x1="107" y1="255" x2="107" y2="293" stroke="#b0906c" />
+    <line x1="115" y1="255" x2="115" y2="293" stroke="#b0906c" />
+    <line x1="123" y1="255" x2="123" y2="293" stroke="#b0906c" />
+    <line x1="99" y1="274" x2="131" y2="274" stroke="#7c5640" />
+  </g>
+
+  <!-- Doorway (Center) -->
+  <g stroke="#1b1410" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Frame -->
+    <path d="M 166,342 L 166,242 C 166,230 234,230 234,242 L 234,342 Z" fill="#5e4636" />
+    <!-- Dark Interior Cavity -->
+    <path d="M 174,342 L 174,248 C 174,238 226,238 226,248 L 226,342 Z" fill="#1b1410" />
+    <!-- Wooden Door Plank (Ajar) -->
+    <polygon points="176,252 208,260 208,342 176,342" fill="#7c5640" />
+    <line x1="187" y1="257" x2="187" y2="342" stroke="#5e4636" />
+    <line x1="198" y1="260" x2="198" y2="342" stroke="#5e4636" />
+  </g>
+
+  <!-- Gourd Vine Clambering Wall (Lau Gaachh) -->
+  <g stroke="#1b1410" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Vine Stems -->
+    <path d="M 52,350 Q 42,290 56,260 T 54,200" fill="none" stroke="#3e5a42" stroke-width="5" />
+    <!-- Broad Green Leaves -->
+    <path d="M 40,320 C 26,310 24,335 36,340 C 44,344 54,332 40,320 Z" fill="#5a7a50" />
+    <path d="M 44,285 C 28,275 25,302 42,308 C 50,310 56,296 44,285 Z" fill="#5a7a50" />
+    <path d="M 50,250 C 35,236 34,260 48,268 C 56,272 64,258 50,250 Z" fill="#5a7a50" />
+    <path d="M 58,220 C 42,208 42,230 54,236 C 62,240 70,228 58,220 Z" fill="#3e5a42" />
+  </g>
+
+  <!-- Bengali Do-Chala Curved Thatched Roof -->
+  <!-- Under-Eaves Shadow Layer -->
+  <path d="M 22,216 Q 200,186 378,216 Q 200,204 22,216 Z" fill="#5e4636" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+  <!-- Main Roof Body -->
+  <g stroke="#1b1410" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Base Roof Mass (Left - Lit Side) -->
+    <path d="M 200,62 Q 95,125 24,212 Q 200,184 200,62 Z" fill="#ffcc88" />
+    <!-- Base Roof Mass (Right - Shade Side) -->
+    <path d="M 200,62 Q 305,125 376,212 Q 200,184 200,62 Z" fill="#b0906c" />
+
+    <!-- Upper Thatch Layer (Tier 2 Overlap) -->
+    <path d="M 200,62 Q 115,115 54,175 Q 200,150 200,62 Z" fill="#ffcc88" />
+    <path d="M 200,62 Q 285,115 346,175 Q 200,150 200,62 Z" fill="#b0906c" />
+
+    <!-- Top Ridge Cap (Thick Bundle along crest) -->
+    <path d="M 64,120 Q 200,52 336,120 Q 200,68 64,120 Z" fill="#ffcc88" />
+    <path d="M 200,60 Q 275,85 336,120 Q 200,68 200,60 Z" fill="#b0906c" />
+  </g>
+
+  <!-- Decorative Overhanging Straw Tufts (Bengali Thatch Eaves) -->
+  <g stroke="#1b1410" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Middle Tier Fringe Details -->
+    <polygon points="65,170 78,185 88,170" fill="#ffcc88" />
+    <polygon points="98,166 112,182 122,166" fill="#ffcc88" />
+    <polygon points="138,162 152,178 162,162" fill="#ffcc88" />
+    <polygon points="178,158 192,174 202,158" fill="#ffcc88" />
+    <polygon points="218,158 232,174 242,158" fill="#b0906c" />
+    <polygon points="258,162 272,178 282,162" fill="#b0906c" />
+    <polygon points="298,166 312,182 322,166" fill="#b0906c" />
+
+    <!-- Bottom Eaves Fringe Hanging Over Walls -->
+    <polygon points="22,212 36,232 48,212" fill="#ffcc88" />
+    <polygon points="46,212 60,234 72,211" fill="#ffcc88" />
+    <polygon points="70,211 86,235 98,209" fill="#ffcc88" />
+    <polygon points="96,209 112,233 124,206" fill="#ffcc88" />
+    <polygon points="122,206 138,230 150,203" fill="#ffcc88" />
+    <polygon points="148,203 164,228 176,200" fill="#ffcc88" />
+    <polygon points="174,200 190,225 202,198" fill="#ffcc88" />
+    <polygon points="200,198 214,225 226,200" fill="#b0906c" />
+    <polygon points="224,200 240,228 252,203" fill="#b0906c" />
+    <polygon points="250,203 266,230 278,206" fill="#b0906c" />
+    <polygon points="276,206 292,233 304,209" fill="#b0906c" />
+    <polygon points="302,209 318,235 330,211" fill="#b0906c" />
+    <polygon points="328,211 344,234 356,212" fill="#b0906c" />
+    <polygon points="354,212 368,232 378,212" fill="#b0906c" />
+  </g>
+
+  <!-- Bamboo Ties / Ribs Bound Over Thatch -->
+  <g stroke="#1b1410" stroke-width="4.5" stroke-linecap="round" fill="none">
+    <path d="M 45,190 Q 200,164 355,190" stroke="#7c5640" />
+    <path d="M 80,140 Q 200,116 320,140" stroke="#7c5640" />
+    <!-- Thatch Binding Knots -->
+    <circle cx="100" cy="183" r="3.5" fill="#5e4636" stroke="#1b1410" stroke-width="3" />
+    <circle cx="150" cy="177" r="3.5" fill="#5e4636" stroke="#1b1410" stroke-width="3" />
+    <circle cx="200" cy="173" r="3.5" fill="#5e4636" stroke="#1b1410" stroke-width="3" />
+    <circle cx="250" cy="177" r="3.5" fill="#5e4636" stroke="#1b1410" stroke-width="3" />
+    <circle cx="300" cy="183" r="3.5" fill="#5e4636" stroke="#1b1410" stroke-width="3" />
+  </g>
+
+  <!-- Pumpkin/Gourd Leaves & Hanging Gourd on Roof -->
+  <g stroke="#1b1410" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Vine spreading onto roof edge -->
+    <path d="M 52,200 Q 58,160 85,150 Q 110,145 118,170" fill="none" stroke="#3e5a42" stroke-width="5" />
+    <!-- Leaf 1 -->
+    <path d="M 72,175 C 60,158 82,148 90,162 C 98,172 84,185 72,175 Z" fill="#5a7a50" />
+    <!-- Leaf 2 -->
+    <path d="M 95,145 C 80,130 108,122 116,138 C 122,148 108,160 95,145 Z" fill="#5a7a50" />
+    <!-- Hanging Bengali Lau (Bottle Gourd) -->
+    <path d="M 84,185 C 84,195 78,205 78,216 C 78,228 94,228 94,216 C 94,205 88,195 88,185 Z" fill="#5a7a50" />
+    <!-- Gourd Cel Shade -->
+    <path d="M 86,185 C 87,195 89,205 91,216 C 92,224 94,222 94,216 C 94,205 88,195 88,185 Z" fill="#3e5a42" stroke="none" />
+  </g>
+
+  <!-- Clay Water Pitcher (Matir Kolshi) on Plinth -->
+  <g stroke="#1b1410" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Pot Body -->
+    <ellipse cx="282" cy="336" rx="17" ry="14" fill="#7c5640" />
+    <!-- Pot Shade -->
+    <path d="M 282,322 C 291,322 299,328 299,336 C 299,344 291,350 282,350 Z" fill="#5e4636" />
+    <!-- Neck -->
+    <path d="M 276,323 L 274,316 L 290,316 L 288,323 Z" fill="#b0906c" />
+    <!-- Rim -->
+    <ellipse cx="282" cy="316" rx="9" ry="3.5" fill="#7c5640" />
+    <ellipse cx="282" cy="316" rx="5" ry="1.8" fill="#1b1410" />
+  </g>
+</svg>
