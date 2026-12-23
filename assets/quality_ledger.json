@@ -58,5 +58,17 @@
   "faults": {},
   "vs_last": 0.0,
   "best10": 8.0
+ },
+ {
+  "at": "2026-12-23T05:23",
+  "kind": "horror",
+  "score": 8.0,
+  "severe": 0.12,
+  "faults": {
+   "frame": 1,
+   "broken": 1
+  },
+  "vs_last": 0.0,
+  "best10": 8.0
  }
 ]

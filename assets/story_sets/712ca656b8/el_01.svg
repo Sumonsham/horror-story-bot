@@ -1,0 +1,194 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Bengali Cartoon Style Ancestral Outhouse Wall and Terracotta Roof -->
+  <g stroke="#1b1410" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- Overhanging Night Foliage / Banana & Tree Leaves Behind Roof -->
+    <g id="foliage-back">
+      <!-- Dark under-leaves -->
+      <path d="M 10 70 C -10 30, 40 5, 90 20 C 60 40, 40 65, 30 95 Z" fill="#0f2e21" stroke-width="5"/>
+      <path d="M 60 45 C 90 -5, 160 5, 175 40 C 130 45, 100 65, 85 85 Z" fill="#0f2e21" stroke-width="5"/>
+      <path d="M 310 40 C 340 -10, 405 5, 410 45 C 370 50, 345 70, 335 90 Z" fill="#0f2e21" stroke-width="5"/>
+      <!-- Mid-tone green leaves -->
+      <path d="M 20 80 C 10 45, 60 25, 95 38 C 75 55, 55 75, 45 98 Z" fill="#284c3a"/>
+      <path d="M 80 50 C 115 15, 165 20, 180 52 C 145 58, 120 75, 105 92 Z" fill="#284c3a"/>
+      <path d="M 290 65 C 325 15, 385 25, 390 65 C 355 70, 330 85, 315 105 Z" fill="#284c3a"/>
+      <!-- Leaf Veins -->
+      <path d="M 25 75 Q 55 50 85 40" fill="none" stroke-width="3"/>
+      <path d="M 85 52 Q 125 35 165 48" fill="none" stroke-width="3"/>
+      <path d="M 300 65 Q 335 45 375 55" fill="none" stroke-width="3"/>
+    </g>
+
+    <!-- Main Brick Wall Base (Ancestral Weathered Red-Brown Wall) -->
+    <g id="brick-wall">
+      <!-- Wall Block -->
+      <path d="M 55 190 L 345 190 L 355 400 L 45 400 Z" fill="#5a4232" stroke-width="5"/>
+      <!-- Deep Shadow on Right Wall Edge -->
+      <path d="M 315 190 L 345 190 L 355 400 L 325 400 Z" fill="#395b7a"/>
+      
+      <!-- Plaster Peel Patch (revealing rough brickwork) -->
+      <path d="M 60 205 Q 120 195 150 220 Q 140 260 100 270 Q 55 250 60 205 Z" fill="#64483a"/>
+
+      <!-- Individual Exposed Terracotta / Weathered Bricks -->
+      <!-- Row 1 -->
+      <rect x="70" y="210" width="35" height="15" rx="3" fill="#7a6650"/>
+      <rect x="115" y="210" width="38" height="15" rx="3" fill="#64483a"/>
+      <rect x="235" y="205" width="40" height="16" rx="3" fill="#7a6650"/>
+      <rect x="285" y="205" width="32" height="16" rx="3" fill="#64483a"/>
+
+      <!-- Row 2 -->
+      <rect x="52" y="235" width="34" height="16" rx="3" fill="#64483a"/>
+      <rect x="95" y="235" width="42" height="16" rx="3" fill="#7a6650"/>
+      <rect x="250" y="230" width="38" height="16" rx="3" fill="#64483a"/>
+      <rect x="298" y="230" width="30" height="16" rx="3" fill="#5a4232"/>
+
+      <!-- Out-house Ventilation Window (Dark barred rural Bengali niche) -->
+      <rect x="155" y="235" width="80" height="60" rx="6" fill="#0f2e21" stroke-width="5"/>
+      <!-- Window Inset Shadow -->
+      <path d="M 155 235 L 235 235 L 235 250 L 170 250 L 170 295 L 155 295 Z" fill="#395b7a"/>
+      <!-- Wooden Bars -->
+      <rect x="172" y="235" width="7" height="60" fill="#64483a"/>
+      <rect x="192" y="235" width="7" height="60" fill="#7a6650"/>
+      <rect x="212" y="235" width="7" height="60" fill="#64483a"/>
+      <!-- Window Sill -->
+      <rect x="147" y="295" width="96" height="12" rx="3" fill="#7a6650"/>
+
+      <!-- Row 3 & 4 (Lower Bricks) -->
+      <rect x="55" y="275" width="45" height="16" rx="3" fill="#7a6650"/>
+      <rect x="108" y="275" width="38" height="16" rx="3" fill="#64483a"/>
+      <rect x="245" y="270" width="35" height="16" rx="3" fill="#7a6650"/>
+      <rect x="290" y="270" width="45" height="16" rx="3" fill="#5a4232"/>
+
+      <rect x="70" y="310" width="42" height="18" rx="3" fill="#64483a"/>
+      <rect x="122" y="310" width="46" height="18" rx="3" fill="#7a6650"/>
+      <rect x="178" y="315" width="44" height="18" rx="3" fill="#64483a"/>
+      <rect x="232" y="310" width="42" height="18" rx="3" fill="#7a6650"/>
+      <rect x="284" y="310" width="48" height="18" rx="3" fill="#5a4232"/>
+
+      <!-- Row 5 (Base Bricks touching y=400) -->
+      <rect x="50" y="350" width="40" height="20" rx="4" fill="#5a4232"/>
+      <rect x="100" y="350" width="50" height="20" rx="4" fill="#7a6650"/>
+      <rect x="160" y="355" width="45" height="20" rx="4" fill="#64483a"/>
+      <rect x="215" y="350" width="55" height="20" rx="4" fill="#5a4232"/>
+      <rect x="280" y="350" width="50" height="20" rx="4" fill="#7a6650"/>
+
+      <rect x="65" y="380" width="55" height="20" rx="4" fill="#64483a"/>
+      <rect x="130" y="382" width="50" height="18" rx="4" fill="#7a6650"/>
+      <rect x="190" y="380" width="60" height="20" rx="4" fill="#5a4232"/>
+      <rect x="260" y="380" width="55" height="20" rx="4" fill="#64483a"/>
+      <rect x="325" y="375" width="28" height="25" rx="4" fill="#395b7a"/>
+
+      <!-- Night Wall Shadow / Moss Stains at Base -->
+      <path d="M 45 400 L 45 385 Q 90 375 120 395 Q 160 370 210 390 Q 270 375 355 390 L 355 400 Z" fill="#0f2e21"/>
+    </g>
+
+    <!-- Structural Timber Support Beams / Rafter Ends -->
+    <g id="wooden-rafters">
+      <path d="M 35 185 L 365 185 L 355 205 L 45 205 Z" fill="#395b7a" stroke-width="5"/>
+      <rect x="65" y="195" width="16" height="18" rx="2" fill="#5a4232"/>
+      <rect x="115" y="195" width="16" height="18" rx="2" fill="#64483a"/>
+      <rect x="165" y="195" width="16" height="18" rx="2" fill="#5a4232"/>
+      <rect x="215" y="195" width="16" height="18" rx="2" fill="#64483a"/>
+      <rect x="265" y="195" width="16" height="18" rx="2" fill="#5a4232"/>
+      <rect x="315" y="195" width="16" height="18" rx="2" fill="#395b7a"/>
+    </g>
+
+    <!-- Slanted Terracotta Tiled Roof (Bengali Khola/Chala Roof) -->
+    <g id="terracotta-roof">
+      <!-- Roof Under-board Base -->
+      <path d="M 15 180 Q 200 160 385 180 L 365 110 Q 200 90 35 110 Z" fill="#395b7a"/>
+
+      <!-- TILE TIER 3 (Lowest Eaves Row with Rounded Clay Tile Lips) -->
+      <!-- Cel shadow under eaves -->
+      <path d="M 15 185 Q 200 165 385 185 L 380 170 Q 200 150 20 170 Z" fill="#395b7a"/>
+      <!-- Scalloped overhang clay tiles -->
+      <path d="M 12 175 C 15 195, 38 195, 42 175 Z" fill="#7a6650"/>
+      <path d="M 40 173 C 43 193, 66 193, 70 173 Z" fill="#64483a"/>
+      <path d="M 68 172 C 71 192, 94 192, 98 172 Z" fill="#7a6650"/>
+      <path d="M 96 170 C 99 190, 122 190, 126 170 Z" fill="#64483a"/>
+      <path d="M 124 169 C 127 189, 150 189, 154 169 Z" fill="#7a6650"/>
+      <path d="M 152 168 C 155 188, 178 188, 182 168 Z" fill="#64483a"/>
+      <path d="M 180 168 C 183 188, 206 188, 210 168 Z" fill="#7a6650"/>
+      <path d="M 208 168 C 211 188, 234 188, 238 168 Z" fill="#64483a"/>
+      <path d="M 236 169 C 239 189, 262 189, 266 169 Z" fill="#7a6650"/>
+      <path d="M 264 170 C 267 190, 290 190, 294 170 Z" fill="#64483a"/>
+      <path d="M 292 172 C 295 192, 318 192, 322 172 Z" fill="#7a6650"/>
+      <path d="M 320 173 C 323 193, 346 193, 350 173 Z" fill="#5a4232"/>
+      <path d="M 348 175 C 351 195, 374 195, 378 175 Z" fill="#395b7a"/>
+      <path d="M 374 176 C 377 194, 392 190, 394 176 Z" fill="#395b7a"/>
+
+      <!-- TILE TIER 2 (Mid-slope Layer) -->
+      <!-- Shading groove -->
+      <path d="M 22 145 Q 200 125 378 145 L 382 155 Q 200 135 18 155 Z" fill="#5a4232"/>
+      <!-- Individual Curved Tile Barrels -->
+      <path d="M 24 140 C 26 162, 50 162, 53 140 L 49 118 C 46 118, 26 118, 24 140 Z" fill="#7a6650"/>
+      <path d="M 51 138 C 53 160, 77 160, 80 138 L 76 116 C 73 116, 53 116, 51 138 Z" fill="#64483a"/>
+      <path d="M 78 136 C 80 158, 104 158, 107 136 L 103 115 C 100 115, 80 115, 78 136 Z" fill="#7a6650"/>
+      <path d="M 105 135 C 107 157, 131 157, 134 135 L 130 114 C 127 114, 107 114, 105 135 Z" fill="#64483a"/>
+      <path d="M 132 134 C 134 156, 158 156, 161 134 L 157 113 C 154 113, 134 113, 132 134 Z" fill="#7a6650"/>
+      <path d="M 159 133 C 161 155, 185 155, 188 133 L 184 113 C 181 113, 161 113, 159 133 Z" fill="#64483a"/>
+      <path d="M 186 133 C 188 155, 212 155, 215 133 L 211 113 C 208 113, 188 113, 186 133 Z" fill="#7a6650"/>
+      <path d="M 213 134 C 215 156, 239 156, 242 134 L 238 113 C 235 113, 215 113, 213 134 Z" fill="#64483a"/>
+      <path d="M 240 135 C 242 157, 266 157, 269 135 L 265 114 C 262 114, 242 114, 240 135 Z" fill="#7a6650"/>
+      <path d="M 267 136 C 269 158, 293 158, 296 136 L 292 115 C 289 115, 269 115, 267 136 Z" fill="#64483a"/>
+      <path d="M 294 138 C 296 160, 320 160, 323 138 L 319 116 C 316 116, 296 116, 294 138 Z" fill="#7a6650"/>
+      <path d="M 321 140 C 323 162, 347 162, 350 140 L 346 118 C 343 118, 323 118, 321 140 Z" fill="#5a4232"/>
+      <path d="M 348 142 C 350 164, 373 163, 375 142 L 371 120 C 368 120, 350 120, 348 142 Z" fill="#395b7a"/>
+
+      <!-- TILE TIER 1 (Upper Slope) -->
+      <path d="M 35 100 Q 200 78 365 100 L 370 115 Q 200 95 30 115 Z" fill="#5a4232"/>
+
+      <path d="M 38 96 C 40 115, 62 115, 65 96 L 61 74 C 58 74, 40 74, 38 96 Z" fill="#7a6650"/>
+      <path d="M 63 94 C 65 113, 87 113, 90 94 L 86 72 C 83 72, 65 72, 63 94 Z" fill="#64483a"/>
+      <path d="M 88 92 C 90 111, 112 111, 115 92 L 111 71 C 108 71, 90 71, 88 92 Z" fill="#7a6650"/>
+      <path d="M 113 90 C 115 109, 137 109, 140 90 L 136 70 C 133 70, 115 70, 113 90 Z" fill="#64483a"/>
+      <path d="M 138 89 C 140 108, 162 108, 165 89 L 161 69 C 158 69, 140 69, 138 89 Z" fill="#7a6650"/>
+      <path d="M 163 88 C 165 107, 187 107, 190 88 L 186 68 C 183 68, 165 68, 163 88 Z" fill="#64483a"/>
+      <path d="M 188 88 C 190 107, 212 107, 215 88 L 211 68 C 208 68, 190 68, 188 88 Z" fill="#7a6650"/>
+      <path d="M 213 89 C 215 108, 237 108, 240 89 L 236 69 C 233 69, 215 69, 213 89 Z" fill="#64483a"/>
+      <path d="M 238 90 C 240 109, 262 109, 265 90 L 261 70 C 258 70, 240 70, 238 90 Z" fill="#7a6650"/>
+      <path d="M 263 92 C 265 111, 287 111, 290 92 L 286 71 C 283 71, 265 71, 263 92 Z" fill="#64483a"/>
+      <path d="M 288 94 C 290 113, 312 113, 315 94 L 311 72 C 308 72, 290 72, 288 94 Z" fill="#7a6650"/>
+      <path d="M 313 96 C 315 115, 337 115, 340 96 L 336 74 C 333 74, 315 74, 313 96 Z" fill="#5a4232"/>
+      <path d="M 338 98 C 340 117, 360 117, 363 98 L 358 76 C 355 76, 340 76, 338 98 Z" fill="#395b7a"/>
+
+      <!-- MAIN TOP RIDGE CAP (Curved Terracotta Ridge Roll / "Mothka") -->
+      <!-- Shadow along the lower seam of the ridge cap -->
+      <path d="M 40 75 Q 200 55 360 75 L 360 80 Q 200 62 40 80 Z" fill="#1b1410"/>
+      <!-- Interlocking Cap Tiles -->
+      <path d="M 38 68 C 45 56, 75 56, 80 68 L 78 78 C 68 76, 48 76, 38 78 Z" fill="#7a6650"/>
+      <path d="M 75 66 C 82 54, 112 54, 117 66 L 115 76 C 105 74, 85 74, 75 76 Z" fill="#64483a"/>
+      <path d="M 112 64 C 119 52, 149 52, 154 64 L 152 74 C 142 72, 122 72, 112 74 Z" fill="#7a6650"/>
+      <path d="M 149 62 C 156 50, 186 50, 191 62 L 189 72 C 179 70, 159 70, 149 72 Z" fill="#64483a"/>
+      <path d="M 186 62 C 193 50, 223 50, 228 62 L 226 72 C 216 70, 196 70, 186 72 Z" fill="#7a6650"/>
+      <path d="M 223 64 C 230 52, 260 52, 265 64 L 263 74 C 253 72, 233 72, 223 74 Z" fill="#64483a"/>
+      <path d="M 260 66 C 267 54, 297 54, 302 66 L 300 76 C 290 74, 270 74, 260 76 Z" fill="#7a6650"/>
+      <path d="M 297 68 C 304 56, 334 56, 339 68 L 337 78 C 327 76, 307 76, 297 78 Z" fill="#5a4232"/>
+      <path d="M 334 70 C 341 58, 365 60, 368 72 L 364 80 C 356 78, 342 78, 334 80 Z" fill="#395b7a"/>
+      <!-- Decorative pointed clay pinnacle at left ridge peak (Classic rural motif) -->
+      <path d="M 38 68 Q 30 50 33 38 Q 42 48 48 66 Z" fill="#7a6650"/>
+      <path d="M 360 72 Q 368 54 365 42 Q 356 52 350 70 Z" fill="#395b7a"/>
+    </g>
+
+    <!-- Moss and Wild Creepers Overgrowing the Ancestral Roof -->
+    <g id="moss-and-creepers">
+      <!-- Moss patches on terracotta -->
+      <path d="M 140 105 Q 155 95 170 102 Q 185 110 175 118 Q 155 120 140 105 Z" fill="#284c3a"/>
+      <path d="M 70 140 Q 85 130 100 138 Q 95 152 80 150 Q 68 148 70 140 Z" fill="#0f2e21"/>
+      
+      <!-- Creeping Vine dangling over the roof edge -->
+      <path d="M 85 65 Q 70 110 88 150 Q 95 175 90 215 Q 85 240 92 265" fill="none" stroke="#0f2e21" stroke-width="5"/>
+      <!-- Vine Leaves -->
+      <path d="M 82 105 C 65 95, 60 115, 78 118 Z" fill="#284c3a"/>
+      <path d="M 85 135 C 105 125, 110 145, 90 148 Z" fill="#0f2e21"/>
+      <path d="M 82 165 C 62 155, 60 178, 80 175 Z" fill="#284c3a"/>
+      <path d="M 92 195 C 112 188, 110 210, 94 208 Z" fill="#284c3a"/>
+      <path d="M 86 230 C 68 220, 68 245, 88 240 Z" fill="#0f2e21"/>
+      <path d="M 92 260 C 110 255, 105 275, 90 272 Z" fill="#284c3a"/>
+
+      <!-- Small weed growing from the brick seam -->
+      <path d="M 285 310 Q 275 295 260 295 Q 275 305 285 310" fill="#284c3a"/>
+      <path d="M 285 310 Q 300 295 310 300 Q 295 308 285 310" fill="#0f2e21"/>
+    </g>
+
+  </g>
+</svg>

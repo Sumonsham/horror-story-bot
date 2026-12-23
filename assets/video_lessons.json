@@ -1,14 +1,5 @@
 [
  {
-  "at": "2026-12-15T14:22",
-  "kind": "horror",
-  "score": 8.0,
-  "faults": {
-   "weather": 1
-  },
-  "notes": []
- },
- {
   "at": "2026-12-16T06:42",
   "kind": "horror",
   "score": 4.0,
@@ -129,5 +120,18 @@
   "score": 8.0,
   "faults": {},
   "notes": []
+ },
+ {
+  "at": "2026-12-23T05:23",
+  "kind": "horror",
+  "score": 8.0,
+  "faults": {
+   "frame": 1,
+   "broken": 1
+  },
+  "notes": [
+   "Only bottom half of character visible due to cropping",
+   "Screen is completely blank grey static"
+  ]
  }
 ]
