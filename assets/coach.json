@@ -1,5 +1,5 @@
 {
- "day": "2026-12-23",
+ "day": "2026-12-24",
  "counts": {
   "2026-11-13": {
    "yt": 4,
@@ -164,6 +164,10 @@
   "2026-12-23": {
    "yt": 18,
    "fb": 13649
+  },
+  "2026-12-24": {
+   "yt": 20,
+   "fb": 13648
   }
  },
  "openings": {
@@ -202,8 +206,8 @@
  },
  "last_report": {
   "lines": [
-   "▶️ YouTube: 18 subscriber (+0 আজ, +3 এই সপ্তাহে)",
-   "📘 Facebook: 13649 follower (+0 আজ, -11 এই সপ্তাহে)",
+   "▶️ YouTube: 20 subscriber (+2 আজ, +5 এই সপ্তাহে)",
+   "📘 Facebook: 13648 follower (-1 আজ, -11 এই সপ্তাহে)",
    "⏱️ ৩০ সেকেন্ড পরেও দেখছেন: জায়গা-সময় 64% | ভয়ের ঝলক 58% | প্রশ্ন 58%",
    "📺 গড়ে ভিডিওর 4% দেখা হচ্ছে",
    "📉 বেশিরভাগ লোক চলে যান ভিডিওর ~3%-এ",
@@ -216,35 +220,33 @@
   "todo": []
  },
  "doctor": {
-  "day": "2026-12-23",
+  "day": "2026-12-24",
   "rows": 20,
   "rules": [
-   "Cut all long ambient introductions and start the actual narrative within the first 5 seconds to prevent the 3% drop-off.",
-   "Keep story length strictly between 15 and 22 minutes until audience retention stabilizes above 20%.",
-   "Discontinue multi-part series labels (e.g., '#6', 'পর্ব ১', 'পর্ব ২') in titles; make every story a standalone title.",
-   "Prioritize relatable, real-life mystery titles over repetitive formulaic patterns like 'অভিশপ্ত' or 'কুয়াশাপুরের'."
+   "Hook the audience with an intense voice dialogue within the first 5 seconds; never start with empty ambient sound or slow intros.",
+   "Shorten story length from 25-35 minutes down to 10-15 minutes until audience retention crosses at least 25%.",
+   "Discontinue episodic numbering like '#6' or 'পর্ব ১' in titles, making every upload a strictly standalone title.",
+   "Limit titles to under 50 characters focusing on an intriguing mystery, cutting repetitive buzzwords like 'অভিশপ্ত' and excess emojis."
   ],
   "more": [
    "sotti",
-   "shohor",
-   "notun"
+   "classic",
+   "rohoshyo"
   ],
   "fewer": [
    "karna",
-   "gram",
-   "rohoshyo",
-   "rail"
+   "rail",
+   "hospital"
   ],
   "diagnosis_bn": [
-   "দর্শকরা ভিডিওর শুরুতেই বের হয়ে যাচ্ছেন; অধিকাংশ ভিডিওর গড় দেখার হার (yt_avg_pct) ১% থেকে ৩%-এর নিচে এবং ড্রপ হচ্ছে মাত্র ৩% থেকে ৫% সময়েই।",
-   "'sotti' ধরনের ভিডিওগুলো সবচেয়ে বেশি দর্শক টেনেছে, যেমন 'নোনা বিয়ের লগ্ন' (২৫২ ভিউ) এবং 'পৌষের তেরো ডাক' (১৪৮ ভিউ)।",
-   "'karna' ও দীর্ঘ পর্বভিত্তিক ভিডিওগুলোতে ভিউ ও রিটেনশন অত্যন্ত কম (গড় ভিউ ৩-৭ এবং রিটেনশন মাত্র ০.৩% থেকে ০.৭%)।",
-   "'shohor' ক্যাটাগরির ভিডিওতে দর্শক তুলনামূলক বেশি সময় থেকেছেন (yt_avg_pct ১৫.৬%, গড় সময় ২৬৫ সেকেন্ড), যা চ্যানেলের সর্বোচ্চ রিটেনশন।",
-   "'gram' এবং 'rail' বিষয়ের বেশ কিছু ভিডিওতে ভিউ একদম শূন্য (০ ভিউ), যা ইঙ্গিত করে টাইটেল ও থাম্বনেইল দর্শকদের ক্লিক করাতে পারছে না।"
+   "দর্শকরা শুরুতেই ভিডিও ছেড়ে চলে যাচ্ছে; অধিকাংশ ভিডিওর রিটেনশন আশঙ্কাজনকভাবে কম, যেমন karna-তে গড় ওয়াচ টাইম মাত্র ৭ সেকেন্ড (০.৪%) এবং yt_drop_at_pct মাত্র ৩% থেকে ৫% সময়ে ঘটছে।",
+   "'sotti' ধরনের গল্পে ভিউ সবচেয়ে ভালো এসেছে ('পৌষের তেরো ডাক'-এ ৩১৯ এবং 'নোনা বিয়ের লগ্ন'-এ ২৫২ ভিউ), যেখানে 'karna' বা 'rail' প্রায় শূন্য ভিউ পেয়েছে।",
+   "সাউন্ড এফেক্ট দিয়ে শুরু হওয়া ভিডিওগুলো একেবারেই দর্শক ধরে রাখতে পারছে না (যেমন rail ও gram-এ ০ ভিউ, hospital-এ মাত্র ৬ ভিউ)।",
+   "ফেসবুকে ১৩,৬৪৮ ফলোয়ার থাকা সত্ত্বেও মোট ভিউ ৩০০-এর ঘরেই আটকে থাকছে, অর্থাৎ অর্গানিক পুশ বা শেয়ার আসছে না।"
   ],
   "policy_bn": [
-   "অটোমেটেড বা এআই-জেনারেটেড বর্ণনায় বৈচিত্র্য না থাকলে ইউটিউবের 'repetitive/mass-produced content' বিধিমালার আওতায় মনিটাইজেশন বাতিল হতে পারে।",
-   "ভিডিওতে মেটাডাটা ও থাম্বনেইলের সাথে কন্টেন্টের মিল না থাকলে মিসলিডিং মেটাডাটা পলিসি ভঙ্গের ঝুঁকি থাকে।"
+   "এআই দিয়ে তৈরি অডিও বা ছবি হলে মেটাডাটাতে সঠিক 'Altered/Synthetic content' লেবেল না দিলে ইউটিউবে ফ্ল্যাগ হতে পারে।",
+   "একই ধাঁচের থাম্বনেইল ও টাইটেল বারবার ব্যবহারের ফলে ইউটিউবের 'Repetitive / Mass-produced content' পলিসির আওতায় মনিটাইজেশন আটকে যাওয়ার ঝুঁকি আছে।"
   ],
   "data_enough": true
  }
