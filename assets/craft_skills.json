@@ -287,6 +287,58 @@
    "day": "2026-12-22",
    "used": 0,
    "score": 0.0
+  },
+  {
+   "id": "c83d1bc5f7",
+   "kind": "atmosphere",
+   "name": "Thought Verb Elimination Grounding",
+   "how": "Purge all internal cognitive state verbs such as 'realized', 'felt', or 'feared' from both character internal monologues and narrator exposition. Express the terror of the characters exclusively through involuntary physical reflexes, stark light shifts, and sharp tactile micro-details. This forces the audio listener to synthesize the dread organically rather than being informed of it.",
+   "check": "An editor can verify that the script contains zero explicit emotional state verbs, replacing them entirely with concrete physical actions and sensory cues.",
+   "source": "wikipedia",
+   "source_title": "Show, don't tell",
+   "url": "https://en.wikipedia.org/wiki/Show,_don't_tell",
+   "day": "2026-12-24",
+   "used": 0,
+   "score": 0.0
+  },
+  {
+   "id": "a823fde544",
+   "kind": "dialogue",
+   "name": "Conflict Embedded Lore Conveyance",
+   "how": "Deliver essential backstory or supernatural rules through an intensely emotional, high-stakes confrontation between characters rather than a static explanation. Force the characters to reveal critical background facts while actively arguing under immediate physical pressure or performing an urgent task. The audience absorbs necessary world-building facts while remaining engrossed in active dramatic friction.",
+   "check": "An editor can confirm that expositional lore is spoken exclusively during a scene of intense interpersonal conflict rather than passive monologue.",
+   "source": "wikipedia",
+   "source_title": "Show, don't tell",
+   "url": "https://en.wikipedia.org/wiki/Show,_don't_tell",
+   "day": "2026-12-24",
+   "used": 0,
+   "score": 0.0
+  },
+  {
+   "id": "0c9ee627b1",
+   "kind": "suspense",
+   "name": "Subtextual Dread Omission Framing",
+   "how": "Intentionally leave the central supernatural entity's full manifestation and origins unsaid, keeping the vast majority of the true threat beneath the surface. Construct the surrounding environmental shifts, peripheral panic, and altered physical rules so that the audience's mind fills in the catastrophic scale. By refusing to explicitly describe or explain the horror, the unstated threat gains far greater weight in the listener's imagination.",
+   "check": "An editor can check that the primary horror entity is never explicitly explained or described outright, relying entirely on surrounding subtext and environmental effects.",
+   "source": "wikipedia",
+   "source_title": "Show, don't tell",
+   "url": "https://en.wikipedia.org/wiki/Show,_don't_tell",
+   "day": "2026-12-24",
+   "used": 0,
+   "score": 0.0
+  },
+  {
+   "id": "8b58388451",
+   "kind": "structure",
+   "name": "Selective Granular Peril Pacing",
+   "how": "Utilize concise narrative summarization to swiftly bridge low-stakes travel or time jumps between major events to conserve narrative momentum. When a critical supernatural encounter begins, instantly expand into second-by-second real-time sensory dramatization where every sound, breath, and motion is rendered in full detail. This deliberate structural contrast prevents audio fatigue while maximizing the impact of peak dread scenes.",
+   "check": "An editor can observe rapid narrative summary during transitional moments alongside expanded real-time dramatization during high-peril encounters.",
+   "source": "wikipedia",
+   "source_title": "Show, don't tell",
+   "url": "https://en.wikipedia.org/wiki/Show,_don't_tell",
+   "day": "2026-12-24",
+   "used": 0,
+   "score": 0.0
   }
  ],
  "days": {
@@ -373,6 +425,12 @@
   "2026-12-23": {
    "sources": [],
    "new": 0
+  },
+  "2026-12-24": {
+   "sources": [
+    "wikipedia"
+   ],
+   "new": 4
   }
  },
  "uses": {
@@ -530,6 +588,8 @@
   "wiki:Deus ex machina",
   "writer:Lafcadio Hearn (Kwaidan)",
   "writer:Trailokyanath Mukhopadhyay",
-  "wiki:Red herring"
+  "wiki:Red herring",
+  "wiki:Show, don't tell",
+  "writer:Oliver Onions (The Beckoning Fair One)"
  ]
 }
