@@ -66,9 +66,9 @@
    "source_title": "Rule of thirds",
    "url": "https://en.wikipedia.org/wiki/Rule_of_thirds",
    "day": "2026-12-10",
-   "used": 7,
+   "used": 8,
    "score": 0.0,
-   "last_used": "2026-12-19@14"
+   "last_used": "2026-12-23@14"
   },
   {
    "id": "3990e88fef",
@@ -150,9 +150,9 @@
    "source_title": "Foley (filmmaking)",
    "url": "https://en.wikipedia.org/wiki/Foley_(sound_design)",
    "day": "2026-12-14",
-   "used": 3,
+   "used": 4,
    "score": 0.0,
-   "last_used": "2026-12-19@20"
+   "last_used": "2026-12-23@14"
   },
   {
    "id": "7c70fe79ab",
@@ -192,9 +192,9 @@
    "source_title": "Dutch angle",
    "url": "https://en.wikipedia.org/wiki/Dutch_angle",
    "day": "2026-12-16",
-   "used": 4,
+   "used": 5,
    "score": 0.0,
-   "last_used": "2026-12-19@20"
+   "last_used": "2026-12-23@14"
   },
   {
    "id": "20e52cfd28",
@@ -206,9 +206,9 @@
    "source_title": "Film noir",
    "url": "https://en.wikipedia.org/wiki/Film_noir",
    "day": "2026-12-18",
-   "used": 2,
+   "used": 3,
    "score": 0.0,
-   "last_used": "2026-12-19@20"
+   "last_used": "2026-12-23@14"
   },
   {
    "id": "d5870b45c4",
@@ -403,6 +403,10 @@
     "wikipedia"
    ],
    "new": 3
+  },
+  "2026-12-23": {
+   "sources": [],
+   "new": 0
   }
  },
  "uses": {
@@ -569,6 +573,12 @@
    "bee840124d",
    "f006fc1b24",
    "4ffb461061"
+  ],
+  "2026-12-23@14": [
+   "59c4a1505b",
+   "a2824ba43c",
+   "20e52cfd28",
+   "546f72ed38"
   ]
  },
  "studied": [
