@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-16T06:42",
-  "kind": "horror",
-  "score": 4.0,
-  "faults": {
-   "cast": 2
-  },
-  "notes": [
-   "unexpected character appearing in frame",
-   "extra characters showing up incorrectly"
-  ]
- },
- {
   "at": "2026-12-17T08:10",
   "kind": "horror",
   "score": 8.0,
@@ -133,5 +121,12 @@
    "Only bottom half of character visible due to cropping",
    "Screen is completely blank grey static"
   ]
+ },
+ {
+  "at": "2026-12-23T10:58",
+  "kind": "horror",
+  "score": 8.0,
+  "faults": {},
+  "notes": []
  }
 ]

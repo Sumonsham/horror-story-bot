@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <g stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    
+    <!-- BACKGROUND FOLIAGE (Tree behind hut) -->
+    <!-- Large Banana Leaf Left -->
+    <path d="M 90 140 C 40 120 15 70 35 30 C 65 60 95 85 115 125 Z" fill="#5a7a50"/>
+    <path d="M 35 30 Q 75 80 115 125" fill="none" stroke="#1b1410" stroke-width="4"/>
+    <path d="M 55 60 L 40 70 M 70 80 L 55 95 M 85 100 L 70 115" stroke="#1b1410" stroke-width="4" fill="none"/>
+    
+    <!-- Leaf Right -->
+    <path d="M 300 135 C 345 110 380 65 365 25 C 335 55 305 85 285 120 Z" fill="#3e5a42"/>
+    <path d="M 365 25 Q 325 75 285 120" fill="none" stroke="#1b1410" stroke-width="4"/>
+    <path d="M 345 52 L 360 62 M 325 72 L 340 87 M 305 92 L 320 107" stroke="#1b1410" stroke-width="4" fill="none"/>
+
+    <!-- Rear Bush Right -->
+    <path d="M 290 190 C 330 170 375 180 380 220 C 385 250 360 280 330 285 Z" fill="#5a7a50"/>
+
+    <!-- MUD PLINTH / BASE (Stands on bottom edge y=400) -->
+    <!-- Lower Base -->
+    <polygon points="30,400 50,350 350,350 370,400" fill="#7c5640"/>
+    <!-- Shadow side of Base -->
+    <polygon points="250,350 350,350 370,400 260,400" fill="#5e4636"/>
+    <!-- Plinth Top Step -->
+    <polygon points="45,355 60,335 340,335 355,355" fill="#b0906c"/>
+
+    <!-- MAIN MUD WALLS -->
+    <polygon points="65,335 75,200 325,200 335,335" fill="#b0906c"/>
+    <!-- Wall Cel-Shade (Right Side) -->
+    <polygon points="230,200 325,200 335,335 230,335" fill="#7c5640"/>
+
+    <!-- BAMBOO WALL POSTS (Structural accents) -->
+    <polygon points="72,335 80,335 86,200 78,200" fill="#ffcc88"/>
+    <line x1="74" y1="240" x2="84" y2="240" stroke="#1b1410" stroke-width="4"/>
+    <line x1="76" y1="280" x2="82" y2="280" stroke="#1b1410" stroke-width="4"/>
+
+    <polygon points="320,335 328,335 322,200 314,200" fill="#ffcc88"/>
+    <line x1="316" y1="240" x2="326" y2="240" stroke="#1b1410" stroke-width="4"/>
+    <line x1="318" y1="280" x2="324" y2="280" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- WOODEN DOOR -->
+    <!-- Door Frame Shadow -->
+    <rect x="175" y="225" width="60" height="110" rx="3" fill="#5e4636"/>
+    <!-- Door Left Plank -->
+    <rect x="180" y="230" width="23" height="105" fill="#7c5640"/>
+    <!-- Door Right Plank -->
+    <rect x="206" y="230" width="23" height="105" fill="#b0906c"/>
+    <!-- Door Plank Lines & Latch -->
+    <line x1="203" y1="230" x2="203" y2="335" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="196" cy="285" r="4" fill="#ffcc88"/>
+    <!-- Door Step Ramp -->
+    <polygon points="170,335 178,325 232,325 240,335" fill="#ffcc88"/>
+
+    <!-- BENGALI STYLE WINDOW (Left Wall) -->
+    <rect x="100" y="230" width="46" height="46" rx="4" fill="#5e4636"/>
+    <rect x="106" y="236" width="34" height="34" fill="#3e5a42"/>
+    <!-- Bamboo Window Bars -->
+    <rect x="113" y="236" width="5" height="34" fill="#ffcc88"/>
+    <rect x="126" y="236" width="5" height="34" fill="#ffcc88"/>
+
+    <!-- MUD WALL PATCH DETAILS -->
+    <path d="M 105 300 C 115 295 130 300 135 310 C 125 315 110 315 105 300 Z" fill="#7c5640"/>
+    <path d="M 270 240 C 285 235 295 245 290 255 C 280 260 270 250 270 240 Z" fill="#5e4636"/>
+
+    <!-- THATCHED ROOF (MULTI-LAYERED BENGALI DO-CHALA CURVED STYLE) -->
+    
+    <!-- Roof Eave Under-Shadow -->
+    <path d="M 35 210 Q 200 175 365 210 L 350 195 Q 200 160 50 195 Z" fill="#5e4636"/>
+
+    <!-- LAYER 1: Bottom Dark Thatch Fringe (#7c5640) -->
+    <path d="M 25 210 
+             L 40 198 L 50 213 L 65 197 L 78 212 L 92 196 L 108 213 L 122 195 L 138 212 L 155 194 L 172 211 L 190 193 
+             L 210 211 L 228 194 L 245 212 L 260 195 L 278 213 L 292 196 L 308 212 L 322 197 L 338 213 L 348 198 L 375 210 
+             Q 200 150 25 210 Z" fill="#7c5640"/>
+
+    <!-- LAYER 2: Middle Thatch Tier (#b0906c) -->
+    <path d="M 40 170 
+             L 55 158 L 68 172 L 82 156 L 98 173 L 112 155 L 128 172 L 145 154 L 162 171 L 180 153 
+             L 200 171 L 220 154 L 238 172 L 255 155 L 272 173 L 288 156 L 302 172 L 318 158 L 330 171 L 360 170 
+             Q 200 115 40 170 Z" fill="#b0906c"/>
+
+    <!-- LAYER 3: Top Bright Golden Straw Tier (#ffcc88) -->
+    <path d="M 50 130 
+             L 68 120 L 82 133 L 100 118 L 118 132 L 138 116 L 158 131 L 180 115 
+             L 200 131 L 222 115 L 242 131 L 262 116 L 282 132 L 300 118 L 318 133 L 350 130 
+             Q 200 45 50 130 Z" fill="#ffcc88"/>
+
+    <!-- ROOF RIDGE CROWN (Tied Top Straw Ridge) -->
+    <path d="M 130 75 Q 200 45 270 75 Q 200 60 130 75 Z" fill="#b0906c"/>
+    <!-- Ridge Caps / Bamboo Ties -->
+    <path d="M 140 73 C 140 60 150 55 150 71" fill="#7c5640"/>
+    <path d="M 175 66 C 175 52 185 47 185 64" fill="#7c5640"/>
+    <path d="M 215 64 C 215 47 225 52 225 66" fill="#7c5640"/>
+    <path d="M 250 71 C 250 55 260 60 260 73" fill="#7c5640"/>
+
+    <!-- THATCH OVERHANG SHADINGS & TONE LINES -->
+    <path d="M 110 145 Q 150 135 190 145" fill="none" stroke="#7c5640" stroke-width="4"/>
+    <path d="M 220 145 Q 260 135 300 145" fill="none" stroke="#7c5640" stroke-width="4"/>
+
+    <!-- CLAY WATER POT (Outside Hut) -->
+    <ellipse cx="135" cy="348" rx="14" ry="11" fill="#7c5640"/>
+    <ellipse cx="135" cy="338" rx="8" ry="3" fill="#5e4636"/>
+    <path d="M 127 348 Q 135 354 143 348" fill="none" stroke="#ffcc88" stroke-width="4"/>
+
+    <!-- FOREGROUND GRASS TUFTS (Touching y=400 bottom) -->
+    <!-- Grass Left -->
+    <path d="M 15 400 L 22 365 L 32 385 L 42 360 L 50 390 L 60 370 L 68 400 Z" fill="#5a7a50"/>
+    <!-- Grass Right -->
+    <path d="M 330 400 L 338 370 L 348 388 L 358 362 L 368 390 L 378 372 L 385 400 Z" fill="#5a7a50"/>
+    <!-- Grass Center Small -->
+    <path d="M 150 400 L 155 380 L 163 392 L 172 375 L 180 395 L 188 400 Z" fill="#3e5a42"/>
+
+  </g>
+</svg>
