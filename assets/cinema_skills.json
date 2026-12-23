@@ -10,9 +10,9 @@
    "source_title": "Japanese horror",
    "url": "https://en.wikipedia.org/wiki/Japanese_horror",
    "day": "2026-12-08",
-   "used": 7,
+   "used": 8,
    "score": 0.0,
-   "last_used": "2026-12-20@14"
+   "last_used": "2026-12-23@20"
   },
   {
    "id": "1c61710c85",
@@ -262,9 +262,9 @@
    "source_title": "Point-of-view shot",
    "url": "https://en.wikipedia.org/wiki/Point-of-view_shot",
    "day": "2026-12-20",
-   "used": 2,
+   "used": 3,
    "score": 0.0,
-   "last_used": "2026-12-21@14"
+   "last_used": "2026-12-23@20"
   },
   {
    "id": "b667e2c5e1",
@@ -276,9 +276,9 @@
    "source_title": "Point-of-view shot",
    "url": "https://en.wikipedia.org/wiki/Point-of-view_shot",
    "day": "2026-12-20",
-   "used": 2,
+   "used": 3,
    "score": 0.0,
-   "last_used": "2026-12-21@20"
+   "last_used": "2026-12-23@20"
   },
   {
    "id": "305ebc4dee",
@@ -290,9 +290,9 @@
    "source_title": "Chiaroscuro",
    "url": "https://en.wikipedia.org/wiki/Chiaroscuro",
    "day": "2026-12-22",
-   "used": 1,
+   "used": 2,
    "score": 0.0,
-   "last_used": "2026-12-22@14"
+   "last_used": "2026-12-23@20"
   },
   {
    "id": "bee840124d",
@@ -579,6 +579,12 @@
    "a2824ba43c",
    "20e52cfd28",
    "546f72ed38"
+  ],
+  "2026-12-23@20": [
+   "f051184fab",
+   "305ebc4dee",
+   "9814c489e9",
+   "b667e2c5e1"
   ]
  },
  "studied": [
