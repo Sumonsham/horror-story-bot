@@ -1,0 +1,669 @@
+{
+ "era": "1990s rural Bengal",
+ "modern": true,
+ "scenes": [
+  {
+   "i": 0,
+   "world": "bus_inside",
+   "room": "",
+   "exterior": "pukur_ghat",
+   "establish": false,
+   "throne": false,
+   "hour": 22.5,
+   "weather": "fog",
+   "setpiece": "bench",
+   "shot_style": "tense",
+   "camera": "Close-up on the wooden floorboards where frost and dark sludge appear near the aisle.",
+   "staging": {
+    "people": {
+     "Subir": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "bag"
+     }
+    },
+    "light": "lamp_post",
+    "shelter": true
+   },
+   "show": [
+    "dim yellow hurricane bulb",
+    "foggy cracked windows",
+    "wet floorboards",
+    "scratching marks on wood"
+   ],
+   "variant": 54,
+   "angle": 0
+  },
+  {
+   "i": 1,
+   "world": "village_courtyard",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 21.75,
+   "weather": "fog",
+   "setpiece": "busstop",
+   "shot_style": "tense",
+   "camera": "Wide shot of the dimly lit rural bus stand swallowed by thick winter fog.",
+   "staging": {
+    "people": {
+     "Subir": {
+      "where": "roadside",
+      "posture": "stand",
+      "holds": "bag"
+     },
+     "Driver": {
+      "where": "on_vehicle",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": false
+   },
+   "show": [
+    "dense winter fog",
+    "old wooden bus",
+    "leather travel bag",
+    "hurricane lantern"
+   ],
+   "variant": 26,
+   "angle": 0
+  },
+  {
+   "i": 2,
+   "world": "bus_inside",
+   "room": "",
+   "exterior": "bus_inside",
+   "establish": false,
+   "throne": false,
+   "hour": 22.0,
+   "weather": "fog",
+   "setpiece": "bench",
+   "shot_style": "calm",
+   "camera": "Medium pan across the four passengers sitting inside the dim rattling bus.",
+   "staging": {
+    "people": {
+     "Subir": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "bag"
+     },
+     "Chakku": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "basket"
+     },
+     "Mariyam Khala": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "basket"
+     },
+     "Motaleb": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "umbrella"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "yellow jersey and blue lungi",
+    "bamboo cage with live native hens",
+    "cracked glass windows",
+    "cloth bundle"
+   ],
+   "variant": 54,
+   "angle": 0
+  },
+  {
+   "i": 3,
+   "world": "bus_inside",
+   "room": "",
+   "exterior": "bus_inside",
+   "establish": false,
+   "throne": false,
+   "hour": 22.1,
+   "weather": "fog",
+   "setpiece": "bench",
+   "shot_style": "tense",
+   "camera": "Close-up on Chakku's cloth bundle revealing the carved wooden stick.",
+   "staging": {
+    "people": {
+     "Subir": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "Chakku": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "stick"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "four-toed webbed paw print carved on a stick",
+    "cloth bundle",
+    "damp wooden planks",
+    "foggy windows"
+   ],
+   "variant": 92,
+   "angle": 1
+  },
+  {
+   "i": 4,
+   "world": "bus_inside",
+   "room": "",
+   "exterior": "bus_inside",
+   "establish": false,
+   "throne": false,
+   "hour": 22.2,
+   "weather": "fog",
+   "setpiece": "bench",
+   "shot_style": "tense",
+   "camera": "Over-the-shoulder shot tracking Chakku's fixed gaze toward the dark empty aisle.",
+   "staging": {
+    "people": {
+     "Chakku": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "Subir": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "dark empty aisle",
+    "glowing eerie grin",
+    "shivering hands",
+    "wooden floorboards"
+   ],
+   "variant": 34,
+   "angle": 2
+  },
+  {
+   "i": 5,
+   "world": "bus_inside",
+   "room": "",
+   "exterior": "bus_inside",
+   "establish": false,
+   "throne": false,
+   "hour": 22.25,
+   "weather": "fog",
+   "setpiece": "bench",
+   "shot_style": "tense",
+   "camera": "Close-up on Motaleb's hand trembling while gripping the brass handle of his umbrella.",
+   "staging": {
+    "people": {
+     "Motaleb": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "umbrella"
+     },
+     "Mariyam Khala": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "basket"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "brass umbrella handle",
+    "shaking fingers",
+    "bamboo chicken cage",
+    "hurricane lantern"
+   ],
+   "variant": 24,
+   "angle": 3
+  },
+  {
+   "i": 6,
+   "world": "bus_inside",
+   "room": "",
+   "exterior": "bus_inside",
+   "establish": false,
+   "throne": false,
+   "hour": 22.3,
+   "weather": "fog",
+   "setpiece": "bench",
+   "shot_style": "tense",
+   "camera": "Low-angle tracking shot of black river sludge bubbling up between the wooden floor planks.",
+   "staging": {
+    "people": {
+     "Subir": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "Motaleb": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "umbrella"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "dark sludge seeping through floor planks",
+    "frantic fluttering chickens",
+    "rotten fish odor",
+    "brass lantern"
+   ],
+   "variant": 53,
+   "angle": 4
+  },
+  {
+   "i": 7,
+   "world": "bus_inside",
+   "room": "",
+   "exterior": "bus_inside",
+   "establish": false,
+   "throne": false,
+   "hour": 22.35,
+   "weather": "fog",
+   "setpiece": "bench",
+   "shot_style": "tense",
+   "camera": "Extreme close-up on the four fresh muddy paw prints pressed into the dry bus floor.",
+   "staging": {
+    "people": {
+     "Motaleb": {
+      "where": "on_floor",
+      "posture": "squat",
+      "holds": "lantern"
+     },
+     "Subir": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "four massive muddy paw prints on wood",
+    "curved sharp claws in mud",
+    "lowered brass lantern",
+    "shaking hands"
+   ],
+   "variant": 67,
+   "angle": 5
+  },
+  {
+   "i": 8,
+   "world": "bus_inside",
+   "room": "",
+   "exterior": "bus_inside",
+   "establish": false,
+   "throne": false,
+   "hour": 22.4,
+   "weather": "fog",
+   "setpiece": "bench",
+   "shot_style": "tense",
+   "camera": "Medium shot of Motaleb inspecting the wet kelp and fish scales on his umbrella tip.",
+   "staging": {
+    "people": {
+     "Motaleb": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "umbrella"
+     },
+     "Chakku": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "stick"
+     }
+    },
+    "light": "none",
+    "shelter": true
+   },
+   "show": [
+    "grey kelp and fish scales on umbrella tip",
+    "broken brass lantern flame",
+    "cloth bundle",
+    "shattered ceiling shadow"
+   ],
+   "variant": 25,
+   "angle": 0
+  },
+  {
+   "i": 9,
+   "world": "bus_inside",
+   "room": "",
+   "exterior": "bus_inside",
+   "establish": false,
+   "throne": false,
+   "hour": 22.45,
+   "weather": "fog",
+   "setpiece": "bench",
+   "shot_style": "tense",
+   "camera": "Close-up of Subir's face in sudden total darkness as the lantern snuffs out.",
+   "staging": {
+    "people": {
+     "Subir": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "Chakku": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "none",
+    "shelter": true
+   },
+   "show": [
+    "dense pitch darkness",
+    "smoke from wick",
+    "wooden driver bulkhead",
+    "sweat beads"
+   ],
+   "variant": 79,
+   "angle": 1
+  },
+  {
+   "i": 10,
+   "world": "bus_inside",
+   "room": "",
+   "exterior": "bansh_bon",
+   "establish": false,
+   "throne": false,
+   "hour": 22.5,
+   "weather": "fog",
+   "setpiece": "busstop",
+   "shot_style": "tense",
+   "camera": "Medium shot from inside looking out the frosted window smeared with wet mud.",
+   "staging": {
+    "people": {
+     "Motaleb": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "umbrella"
+     },
+     "Subir": {
+      "where": "on_bench",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "none",
+    "shelter": true
+   },
+   "show": [
+    "frozen metal door handle",
+    "mud and river weed smeared on window glass",
+    "bamboo thicket outside",
+    "halted steering wheel"
+   ],
+   "variant": 64,
+   "angle": 2
+  },
+  {
+   "i": 11,
+   "world": "bus_inside",
+   "room": "",
+   "exterior": "bus_inside",
+   "establish": false,
+   "throne": false,
+   "hour": 22.55,
+   "weather": "fog",
+   "setpiece": "bench",
+   "shot_style": "tense",
+   "camera": "Medium shot focusing on Chakku's altered posture facing the empty dark bus corner.",
+   "staging": {
+    "people": {
+     "Chakku": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "Subir": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "none",
+    "shelter": true
+   },
+   "show": [
+    "empty dark seat corner",
+    "frozen moisture on glass",
+    "bent posture",
+    "chilling shadow"
+   ],
+   "variant": 74,
+   "angle": 3
+  },
+  {
+   "i": 12,
+   "world": "bus_inside",
+   "room": "",
+   "exterior": "bus_inside",
+   "establish": false,
+   "throne": false,
+   "hour": 22.6,
+   "weather": "fog",
+   "setpiece": "bench",
+   "shot_style": "tense",
+   "camera": "Close-up of a damp matchstick failing to strike in the freezing cabin air.",
+   "staging": {
+    "people": {
+     "Subir": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "none",
+    "shelter": true
+   },
+   "show": [
+    "damp unlit matchstick",
+    "ice-cold unseen hand",
+    "pitch black aisle",
+    "shivering shoulders"
+   ],
+   "variant": 25,
+   "angle": 4
+  },
+  {
+   "i": 13,
+   "world": "bus_inside",
+   "room": "",
+   "exterior": "bus_inside",
+   "establish": false,
+   "throne": false,
+   "hour": 22.65,
+   "weather": "fog",
+   "setpiece": "bench",
+   "shot_style": "tense",
+   "camera": "Point-of-view shot looking down at the middle passenger seat shrouded in darkness.",
+   "staging": {
+    "people": {
+     "Chakku": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "Subir": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "none",
+    "shelter": true
+   },
+   "show": [
+    "scratching claw marks on middle seat",
+    "wet muddy aisle",
+    "dark shadows",
+    "groping hands"
+   ],
+   "variant": 15,
+   "angle": 5
+  },
+  {
+   "i": 14,
+   "world": "bus_inside",
+   "room": "",
+   "exterior": "bus_inside",
+   "establish": false,
+   "throne": false,
+   "hour": 22.7,
+   "weather": "fog",
+   "setpiece": "bench",
+   "shot_style": "tense",
+   "camera": "Wide chaotic shot of the rear bus section as the chicken cage splinters apart.",
+   "staging": {
+    "people": {
+     "Mariyam Khala": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "basket"
+     },
+     "Motaleb": {
+      "where": "on_bench",
+      "posture": "stand",
+      "holds": "umbrella"
+     }
+    },
+    "light": "none",
+    "shelter": true
+   },
+   "show": [
+    "shattered bamboo chicken cage",
+    "scattered feathers",
+    "snapped wooden umbrella",
+    "muddy claws"
+   ],
+   "variant": 53,
+   "angle": 0
+  },
+  {
+   "i": 15,
+   "world": "bus_inside",
+   "room": "",
+   "exterior": "bus_inside",
+   "establish": false,
+   "throne": false,
+   "hour": 22.75,
+   "weather": "fog",
+   "setpiece": "bench",
+   "shot_style": "tense",
+   "camera": "Medium shot of Motaleb's sturdy umbrella snapping in two under unseen pressure.",
+   "staging": {
+    "people": {
+     "Motaleb": {
+      "where": "on_bench",
+      "posture": "stand",
+      "holds": "umbrella"
+     }
+    },
+    "light": "none",
+    "shelter": true
+   },
+   "show": [
+    "snapped heavy brass-handled umbrella",
+    "splintered wood pieces",
+    "dark centre aisle",
+    "sludge tracks"
+   ],
+   "variant": 35,
+   "angle": 1
+  },
+  {
+   "i": 16,
+   "world": "bus_inside",
+   "room": "",
+   "exterior": "bansh_bon",
+   "establish": false,
+   "throne": false,
+   "hour": 22.8,
+   "weather": "fog",
+   "setpiece": "bench",
+   "shot_style": "tense",
+   "camera": "Dynamic action shot capturing a wet four-toed hand dragging Motaleb through the broken window.",
+   "staging": {
+    "people": {
+     "Motaleb": {
+      "where": "on_bench",
+      "posture": "run",
+      "holds": "none"
+     },
+     "Subir": {
+      "where": "on_bench",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "none",
+    "shelter": true
+   },
+   "show": [
+    "smashed rear window glass",
+    "four-toed wet muddy giant hand",
+    "torn shirt fabric",
+    "bamboo thicket outside"
+   ],
+   "variant": 2,
+   "angle": 2
+  },
+  {
+   "i": 17,
+   "world": "bus_inside",
+   "room": "",
+   "exterior": "bansh_bon",
+   "establish": false,
+   "throne": false,
+   "hour": 5.5,
+   "weather": "clear",
+   "setpiece": "bench",
+   "shot_style": "calm",
+   "camera": "Wide morning establishing shot of the ruined bus interior under pale dawn light.",
+   "staging": {
+    "people": {
+     "Subir": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "Chakku": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "daylight",
+    "shelter": true
+   },
+   "show": [
+    "dawn light filtering through broken windows",
+    "axed wooden bus door",
+    "torn shirt on bamboo bush",
+    "broken umbrella"
+   ],
+   "variant": 24,
+   "angle": 3
+  }
+ ],
+ "by": "gemini",
+ "key": "a31859d013c3dfd2"
+}

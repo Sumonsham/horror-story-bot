@@ -1,0 +1,693 @@
+{
+ "era": "19th century",
+ "modern": false,
+ "scenes": [
+  {
+   "i": 0,
+   "world": "ghar",
+   "room": "hall",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 23.5,
+   "weather": "rain",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium shot pushing in on the hurricane lantern as a muddy scratch appears on the glass",
+   "staging": {
+    "people": {
+     "সুজন": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "গৌতম": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "yellow hurricane lantern on wooden table",
+    "rain-streaked damp walls",
+    "muddy handprint scratch on wet glass",
+    "two brothers standing in shadows"
+   ],
+   "variant": 18,
+   "angle": 0
+  },
+  {
+   "i": 1,
+   "world": "ghar",
+   "room": "hall",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 23.8,
+   "weather": "wind",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "close-up of the red-threaded envelope next to the lantern, tracking to Gautam's face",
+   "staging": {
+    "people": {
+     "সুজন": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "গৌতম": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "red thread tied around legal notice envelope",
+    "dim flickering lantern flame",
+    "damp wooden furniture",
+    "dusty old windows rattled by winter wind"
+   ],
+   "variant": 12,
+   "angle": 1
+  },
+  {
+   "i": 2,
+   "world": "ghar",
+   "room": "hall",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 0.0,
+   "weather": "rain",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "low angle tracking shot following fresh muddy footprints emerging from the doorway",
+   "staging": {
+    "people": {
+     "সুজন": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "গৌতম": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "overturned heavy wooden stool on brick floor",
+    "fresh wet muddy footprints on dry brick",
+    "flickering yellow lantern light casting long shadows"
+   ],
+   "variant": 18,
+   "angle": 2
+  },
+  {
+   "i": 3,
+   "world": "ghar",
+   "room": "corridor",
+   "exterior": "zamindar_bari",
+   "establish": true,
+   "throne": false,
+   "hour": 0.2,
+   "weather": "rain",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "over-the-shoulder shot opening the creaking wooden door to reveal Matangi Ma in the misty veranda",
+   "staging": {
+    "people": {
+     "গৌতম": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "মাতঙ্গী মা": {
+      "where": "veranda",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "সুজন": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "matangi ma wearing wet saffron saree and rudraksha beads",
+    "dark misty porch outside wooden door",
+    "pouring rain in background"
+   ],
+   "variant": 96,
+   "angle": 0
+  },
+  {
+   "i": 4,
+   "world": "ghar",
+   "room": "hall",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 0.4,
+   "weather": "rain",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "wide shot tilting up as the warm lantern light turns an unearthly ice-blue color",
+   "staging": {
+    "people": {
+     "মাতঙ্গী মা": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "সুজন": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "গৌতম": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "unnatural icy blue lantern flame",
+    "wet red gamcha falling from ceiling rafters",
+    "wooden almirah half-open in background"
+   ],
+   "variant": 18,
+   "angle": 0
+  },
+  {
+   "i": 5,
+   "world": "ghar",
+   "room": "hall",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 0.6,
+   "weather": "rain",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "close-up tracking shot as Gautam empties the bag and the empty medicine bottle rolls out",
+   "staging": {
+    "people": {
+     "গৌতম": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "মাতঙ্গী মা": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "সুজন": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "empty flattened medicine bottle on wooden floor",
+    "jute travel bag emptied out on dusty bricks",
+    "blue lantern illumination casting eerie glows"
+   ],
+   "variant": 12,
+   "angle": 1
+  },
+  {
+   "i": 6,
+   "world": "bansh_bon",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 0.9,
+   "weather": "storm",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "tracking shot walking through the dark bamboo forest with rain and mist swirling around",
+   "staging": {
+    "people": {
+     "মাতঙ্গী মা": {
+      "where": "roadside",
+      "posture": "walk",
+      "holds": "none"
+     },
+     "গৌতম": {
+      "where": "roadside",
+      "posture": "walk",
+      "holds": "none"
+     },
+     "সুজন": {
+      "where": "roadside",
+      "posture": "walk",
+      "holds": "none"
+     }
+    },
+    "light": "none",
+    "shelter": false
+   },
+   "show": [
+    "dark bending bamboo stalks whipping in storm",
+    "thick swirling river fog rolling over muddy path",
+    "red gamcha held in hand"
+   ],
+   "variant": 54,
+   "angle": 0
+  },
+  {
+   "i": 7,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 1.2,
+   "weather": "fog",
+   "setpiece": "shrine",
+   "shot_style": "tense",
+   "camera": "medium panning shot across the rows of glowing clay lamps inside the gloomy stone cave",
+   "staging": {
+    "people": {
+     "মাতঙ্গী মা": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "সুজন": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "গৌতম": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "fire",
+    "shelter": true
+   },
+   "show": [
+    "row of small clay oil lamps flickering on stone floor",
+    "damp cave rock walls reflecting dancing flames",
+    "red woolen gamcha spread out on rock"
+   ],
+   "variant": 28,
+   "angle": 0
+  },
+  {
+   "i": 8,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 1.5,
+   "weather": "fog",
+   "setpiece": "shrine",
+   "shot_style": "tense",
+   "camera": "push-in tracking shot on the cave wall as a towering dark shadow with glowing white eyes detaches",
+   "staging": {
+    "people": {
+     "মাতঙ্গী মা": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "সুজন": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "গৌতম": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "fire",
+    "shelter": true
+   },
+   "show": [
+    "glowing white-eyed spectral shadow rising from cave wall",
+    "flickering clay oil lamps casting elongated distorted shapes",
+    "misty blue aura filling cave chamber"
+   ],
+   "variant": 17,
+   "angle": 1
+  },
+  {
+   "i": 9,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 1.8,
+   "weather": "fog",
+   "setpiece": "shrine",
+   "shot_style": "tense",
+   "camera": "wide dark shot as all lamps extinguish simultaneously leaving only glowing ghostly white eyes",
+   "staging": {
+    "people": {
+     "গৌতম": {
+      "where": "on_floor",
+      "posture": "run",
+      "holds": "lantern"
+     },
+     "সুজন": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "none",
+    "shelter": true
+   },
+   "show": [
+    "pitch black cave interior with single floating white ghostly eyes",
+    "shattered clay lamps emitting dying sparks",
+    "thick dense fog choking the entrance"
+   ],
+   "variant": 75,
+   "angle": 2
+  },
+  {
+   "i": 10,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 2.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "close-up of bleeding hand on shattered glass illuminated by a tiny matchstick flame",
+   "staging": {
+    "people": {
+     "গৌতম": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "সুজন": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "fire",
+    "shelter": true
+   },
+   "show": [
+    "shattered glass pieces of hurricane lantern on stone threshold",
+    "blood dripping from Gautam's palm",
+    "faint matchstick spark in Sujon's hand"
+   ],
+   "variant": 93,
+   "angle": 3
+  },
+  {
+   "i": 11,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 2.2,
+   "weather": "fog",
+   "setpiece": "shrine",
+   "shot_style": "tense",
+   "camera": "medium low-angle shot revealing ash-covered feet hovering directly in front of Gautam",
+   "staging": {
+    "people": {
+     "সুজন": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "গৌতম": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "fire",
+    "shelter": true
+   },
+   "show": [
+    "ash-covered spectral feet floating above stone floor",
+    "legal will document glowing under match light",
+    "blue mist swirling around ghostly figure"
+   ],
+   "variant": 32,
+   "angle": 4
+  },
+  {
+   "i": 12,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 2.4,
+   "weather": "fog",
+   "setpiece": "shrine",
+   "shot_style": "tense",
+   "camera": "dynamic action shot of Gautam being thrown violently against the cave wall",
+   "staging": {
+    "people": {
+     "গৌতম": {
+      "where": "on_floor",
+      "posture": "lie",
+      "holds": "none"
+     },
+     "সুজন": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "fire",
+    "shelter": true
+   },
+   "show": [
+    "Gautam hurled against stone wall by invisible force",
+    "dark muddy river silt pouring from phantom grasp",
+    "eerie blue spectral mist filling cavern"
+   ],
+   "variant": 74,
+   "angle": 5
+  },
+  {
+   "i": 13,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 2.6,
+   "weather": "fog",
+   "setpiece": "shrine",
+   "shot_style": "tense",
+   "camera": "close-up tracking shot of the crushed medicine bottle rolling out of Gautam's torn pocket",
+   "staging": {
+    "people": {
+     "গৌতম": {
+      "where": "on_floor",
+      "posture": "lie",
+      "holds": "none"
+     },
+     "সুজন": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "fire",
+    "shelter": true
+   },
+   "show": [
+    "crushed plastic medicine bottle rolling across stone floor",
+    "phantom blue fire reflecting on bottle surface",
+    "Gautam gasping on ground"
+   ],
+   "variant": 52,
+   "angle": 0
+  },
+  {
+   "i": 14,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 2.9,
+   "weather": "fog",
+   "setpiece": "shrine",
+   "shot_style": "intimate",
+   "camera": "medium shot as the spectral form crumbles into a swirling pile of cold grey ash",
+   "staging": {
+    "people": {
+     "সুজন": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "গৌতম": {
+      "where": "on_floor",
+      "posture": "lie",
+      "holds": "none"
+     }
+    },
+    "light": "fire",
+    "shelter": true
+   },
+   "show": [
+    "ash cloud dissolving into stone floor",
+    "will document and crushed bottle held in ghostly palm before dropping",
+    "solitary flickering wick of broken lantern"
+   ],
+   "variant": 70,
+   "angle": 1
+  },
+  {
+   "i": 15,
+   "world": "bansh_bon",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 5.5,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "intimate",
+   "camera": "wide morning shot slowly pushing in on Gautam sitting in the dirt with a blank, vacant expression",
+   "staging": {
+    "people": {
+     "মাতঙ্গী মা": {
+      "where": "roadside",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "সুজন": {
+      "where": "roadside",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "গৌতম": {
+      "where": "roadside",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "daylight",
+    "shelter": false
+   },
+   "show": [
+    "pale dawn sunlight piercing through thick winter river mist",
+    "Gautam staring blankly with empty glazed eyes",
+    "damp stone cave entrance"
+   ],
+   "variant": 54,
+   "angle": 0
+  },
+  {
+   "i": 16,
+   "world": "ghar",
+   "room": "corridor",
+   "exterior": "zamindar_bari",
+   "establish": false,
+   "throne": false,
+   "hour": 7.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "intimate",
+   "camera": "medium tracking shot of Sujon holding his deranged brother's hand on the sunny veranda",
+   "staging": {
+    "people": {
+     "সুজন": {
+      "where": "veranda",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "গৌতম": {
+      "where": "veranda",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "daylight",
+    "shelter": true
+   },
+   "show": [
+    "open ancestral veranda overlooking misty riverbank",
+    "torn property sale notice fluttering in winter breeze",
+    "morning sunlight filtering through ancient pillars"
+   ],
+   "variant": 96,
+   "angle": 0
+  },
+  {
+   "i": 17,
+   "world": "pukur_ghat",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 17.5,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "wide atmospheric drone shot drifting low over the misty Ganges riverbank at dusk",
+   "staging": {
+    "people": {
+     "সুজন": {
+      "where": "in_water_edge",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "গৌতম": {
+      "where": "in_water_edge",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "none",
+    "shelter": false
+   },
+   "show": [
+    "thick winter fog rolling over gloomy Ganges riverbank",
+    "barren trees silhouetted against pale morning sky",
+    "two figures seated quietly by the misty water edge"
+   ],
+   "variant": 22,
+   "angle": 0
+  }
+ ],
+ "by": "gemini",
+ "key": "bcd20ee1771ffaaf"
+}

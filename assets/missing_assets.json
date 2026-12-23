@@ -15,6 +15,14 @@
    "d66ff30d3cac38ec: mud walls"
   ]
  },
+ "cloth bundle": {
+  "n": 3,
+  "examples": [
+   "a31859d013c3dfd2: cloth bundle",
+   "a31859d013c3dfd2: cloth bundle",
+   "a31859d013c3dfd2: cloth bundle"
+  ]
+ },
  "sal leaf package": {
   "n": 2,
   "examples": [
@@ -48,6 +56,13 @@
   "examples": [
    "fdd7b9a9efebed1a: wooden floor planks",
    "262a71b31cb1e572: wooden floor planks"
+  ]
+ },
+ "bamboo thicket outside": {
+  "n": 2,
+  "examples": [
+   "a31859d013c3dfd2: bamboo thicket outside",
+   "a31859d013c3dfd2: bamboo thicket outside"
   ]
  },
  "wooden spinning top with jute": {
@@ -1794,18 +1809,6 @@
   "n": 1,
   "examples": [
    "6510dc8b80bc89d8: black slate on chest"
-  ]
- },
- "creeping mist": {
-  "n": 1,
-  "examples": [
-   "d66ff30d3cac38ec: creeping mist"
-  ]
- },
- "dense bamboo grove": {
-  "n": 1,
-  "examples": [
-   "d66ff30d3cac38ec: dense bamboo grove"
   ]
  }
 }

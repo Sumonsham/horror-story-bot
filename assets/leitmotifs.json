@@ -129,7 +129,7 @@
  },
  "haradhan": {
   "motif": "soft ghostly choir",
-  "stories": 1
+  "stories": 2
  },
  "ritam": {
   "motif": "bansuri flute soft",
@@ -693,6 +693,38 @@
  },
  "minati chattopadhyay": {
   "motif": "soft eerie music box melody",
+  "stories": 1
+ },
+ "subir das": {
+  "motif": "soft ghostly choir",
+  "stories": 1
+ },
+ "motaleb": {
+  "motif": "soft eerie music box melody",
+  "stories": 1
+ },
+ "chakku": {
+  "motif": "low cello drone",
+  "stories": 1
+ },
+ "khala": {
+  "motif": "soft eerie music box melody",
+  "stories": 1
+ },
+ "the paw-marked figure": {
+  "motif": "single piano note reverb",
+  "stories": 1
+ },
+ "sujon": {
+  "motif": "slow harmonium chord",
+  "stories": 1
+ },
+ "gautam": {
+  "motif": "glass wind chimes",
+  "stories": 1
+ },
+ "tantric mother": {
+  "motif": "soft ghostly choir",
   "stories": 1
  }
 }

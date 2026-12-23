@@ -3239,10 +3239,728 @@
     "plot_two_lines": "A rural family discovers a malevolent entity called Nishi that mimics voices at night to lure people out. Using a cassette recorder and ancestral wisdom, they learn to test every voice before opening doors.",
     "not_our_kind": false
    }
+  },
+  "2026-12-24@14": {
+   "id": "ALJL9PiyJQU",
+   "title": "মুরগি চোর দুই পেয়ে শিয়াল! আসল চোর কে? | Murgi Chor Bangla Cartoon Golpo | Bengali Ghost Story",
+   "views": 596290,
+   "day": "2026-12-24",
+   "blueprint": {
+    "premise_kind": "an old woman discovers her chickens are being stolen and suspects a fox, but it turns out to be a clever thief",
+    "structure": [
+     "old woman counts chickens at night and notices a few missing",
+     "she talks to villagers who warn her about a fox ghost",
+     "she stays up at night with a drum to guard",
+     "a clever thief steals more chickens disguised as a fox",
+     "she traps the thief in a bamboo cage",
+     "she confronts him and realizes the truth",
+     "the thief begs for forgiveness",
+     "she punishes him with hard labor and makes him guard her farm"
+    ],
+    "hook": "an old woman frantic in the dead of night, swinging a broom at a mysterious fox",
+    "setting": "rural village farm, night and morning",
+    "era": "traditional rural Bengal",
+    "mood": "suspenseful and humorous",
+    "pacing": "medium",
+    "characters": [
+     {
+      "role": "old woman (Jamila)",
+      "gender": "female",
+      "age": 65,
+      "build": "thin",
+      "height": "short",
+      "skin": "wheatish",
+      "hair": "white bun",
+      "face": "wrinkled, sharp eyes",
+      "clothes": "white saree with red border, green shawl",
+      "colours": [
+       "#ffffff",
+       "#cc3333",
+       "#556622"
+      ],
+      "accessories": "broom, hurricane lantern",
+      "manner": "talkative, suspicious, energetic"
+     },
+     {
+      "role": "thief (Sekander)",
+      "gender": "male",
+      "age": 40,
+      "build": "average",
+      "height": "average",
+      "skin": "brown",
+      "hair": "short grey",
+      "face": "grey beard",
+      "clothes": "grey kurta, lungi",
+      "colours": [
+       "#888888",
+       "#555555"
+      ],
+      "accessories": "wooden stick with paw print",
+      "manner": "sneaky, clever"
+     },
+     {
+      "role": "villager 1 (Chakku)",
+      "gender": "male",
+      "age": 30,
+      "build": "thin",
+      "height": "average",
+      "skin": "brown",
+      "hair": "short black",
+      "face": "mole on cheek, moustache",
+      "clothes": "yellow sleeveless vest, blue lungi",
+      "colours": [
+       "#ffff00",
+       "#0088cc"
+      ],
+      "accessories": "checked gamchha",
+      "manner": "gossipy, fearful"
+     },
+     {
+      "role": "villager 2 (Motaleb)",
+      "gender": "male",
+      "age": 45,
+      "build": "stout",
+      "height": "tall",
+      "skin": "brown",
+      "hair": "black with grey",
+      "face": "thick moustache",
+      "clothes": "red kurta, blue lungi",
+      "colours": [
+       "#aa2222",
+       "#3366cc"
+      ],
+      "accessories": "wooden umbrella",
+      "manner": "authoritative, skeptical"
+     },
+     {
+      "role": "villager woman (Khala)",
+      "gender": "female",
+      "age": 35,
+      "build": "average",
+      "height": "average",
+      "skin": "wheatish",
+      "hair": "long black",
+      "face": "round face, large eyes",
+      "clothes": "orange and teal saree",
+      "colours": [
+       "#ff6600",
+       "#008888"
+      ],
+      "accessories": "gold earrings",
+      "manner": "helpful, talkative"
+     }
+    ],
+    "places": [
+     {
+      "name": "chicken coop",
+      "look": "thatched roof, bamboo wall, wire mesh, wooden door with lock, dirt floor, chicken roosts inside"
+     },
+     {
+      "name": "old woman's courtyard",
+      "look": "mud floor, large banyan tree, hay stack, clay house with tiled roof"
+     }
+    ],
+    "vehicles": [],
+    "props": [
+     {
+      "name": "hurricane lantern",
+      "look": "glass chimney, metal handle, yellow glow"
+     },
+     {
+      "name": "bamboo cage",
+      "look": "woven bamboo strips, rope ties, trapdoor"
+     },
+     {
+      "name": "walking stick",
+      "look": "wooden shaft, carved paw print on top, rope wrap"
+     }
+    ],
+    "look": "vibrant 2D cartoon animation, clean black outlines, soft shading, detailed background vegetation",
+    "backgrounds": [
+     {
+      "place": "village at night",
+      "layers": "dark blue sky with moon / distant dark hills / village huts / large banyan tree and bushes",
+      "colours": [
+       "#112244",
+       "#334466",
+       "#556644",
+       "#223322"
+      ],
+      "light": "bright full moon, warm lantern glow",
+      "moving": "fireflies, mist"
+     }
+    ],
+    "board": [
+     {
+      "t": "0:04",
+      "shot": "wide",
+      "place": "village at night",
+      "who": "none",
+      "action": "moon shining over thatched roofs and trees",
+      "camera": "still"
+     },
+     {
+      "t": "0:10",
+      "shot": "close",
+      "place": "courtyard",
+      "who": "Jamila",
+      "action": "Jamila sweeping the ground with a broom at night",
+      "camera": "still"
+     },
+     {
+      "t": "0:13",
+      "shot": "wide",
+      "place": "village path",
+      "who": "Jamila and fox",
+      "action": "Jamila chases a fox with a broom, shouting",
+      "camera": "pan left"
+     },
+     {
+      "t": "0:16",
+      "shot": "close",
+      "place": "chicken coop",
+      "who": "Jamila",
+      "action": "Jamila threatens the chickens about the fox",
+      "camera": "still"
+     },
+     {
+      "t": "0:23",
+      "shot": "wide",
+      "place": "forest path",
+      "who": "fox",
+      "action": "fox runs away into the dark forest",
+      "camera": "pan right"
+     },
+     {
+      "t": "0:25",
+      "shot": "medium",
+      "place": "forest path",
+      "who": "Jamila",
+      "action": "Jamila runs after the fox holding a lantern and broom",
+      "camera": "tracking"
+     },
+     {
+      "t": "0:30",
+      "shot": "close",
+      "place": "forest",
+      "who": "fox",
+      "action": "fox holding a stolen chicken in its mouth",
+      "camera": "still"
+     },
+     {
+      "t": "0:34",
+      "shot": "close",
+      "place": "courtyard",
+      "who": "Jamila",
+      "action": "Jamila talks to herself, suspicious about the fox's eyes",
+      "camera": "still"
+     },
+     {
+      "t": "0:38",
+      "shot": "wide",
+      "place": "courtyard",
+      "who": "Jamila",
+      "action": "Jamila walks around holding her lantern",
+      "camera": "pan right"
+     },
+     {
+      "t": "0:47",
+      "shot": "close",
+      "place": "courtyard",
+      "who": "Jamila",
+      "action": "Jamila ponders the age and her missing chickens",
+      "camera": "still"
+     },
+     {
+      "t": "0:55",
+      "shot": "wide",
+      "place": "chicken coop",
+      "who": "Jamila",
+      "action": "Jamila enters the coop to count chickens",
+      "camera": "still"
+     },
+     {
+      "t": "0:58",
+      "shot": "close",
+      "place": "chicken coop",
+      "who": "Jamila",
+      "action": "Jamila counts chickens one by one",
+      "camera": "still"
+     },
+     {
+      "t": "1:03",
+      "shot": "medium",
+      "place": "chicken coop",
+      "who": "Jamila and chickens",
+      "action": "Jamila realizes numbers don't match last evening",
+      "camera": "still"
+     },
+     {
+      "t": "1:14",
+      "shot": "wide",
+      "place": "village at dawn",
+      "who": "rooster",
+      "action": "rooster crows on a wooden fence as sunrise begins",
+      "camera": "still"
+     },
+     {
+      "t": "1:18",
+      "shot": "wide",
+      "place": "courtyard",
+      "who": "Jamila",
+      "action": "Jamila stands outside her house in the morning",
+      "camera": "still"
+     },
+     {
+      "t": "1:23",
+      "shot": "medium",
+      "place": "village path",
+      "who": "Khala",
+      "action": "Khala walks towards Jamila",
+      "camera": "still"
+     },
+     {
+      "t": "1:26",
+      "shot": "two-shot",
+      "place": "courtyard",
+      "who": "Jamila and Khala",
+      "action": "Jamila and Khala converse about the morning and the fox",
+      "camera": "still"
+     },
+     {
+      "t": "1:33",
+      "shot": "close",
+      "place": "courtyard",
+      "who": "Jamila",
+      "action": "Jamila describes how the fox looked at her like a human",
+      "camera": "still"
+     },
+     {
+      "t": "1:45",
+      "shot": "two-shot",
+      "place": "courtyard",
+      "who": "Jamila and Khala",
+      "action": "Khala laughs it off, saying it must be a ghost",
+      "camera": "still"
+     },
+     {
+      "t": "2:01",
+      "shot": "close",
+      "place": "courtyard",
+      "who": "Jamila",
+      "action": "Jamila talks about her named chickens with red dots on feet",
+      "camera": "still"
+     },
+     {
+      "t": "2:16",
+      "shot": "wide",
+      "place": "village path",
+      "who": "Motaleb and Chakku",
+      "action": "Motaleb and Chakku walk by carrying an umbrella",
+      "camera": "pan right"
+     },
+     {
+      "t": "2:19",
+      "shot": "close",
+      "place": "village path",
+      "who": "Motaleb",
+      "action": "Motaleb greets Jamila and asks for eggs",
+      "camera": "still"
+     },
+     {
+      "t": "2:28",
+      "shot": "two-shot",
+      "place": "courtyard",
+      "who": "Jamila and Motaleb",
+      "action": "Jamila complains that chickens are disappearing",
+      "camera": "still"
+     },
+     {
+      "t": "2:36",
+      "shot": "close",
+      "place": "ground",
+      "who": "none",
+      "action": "close up of fox paw prints on the ground",
+      "camera": "still"
+     },
+     {
+      "t": "2:37",
+      "shot": "medium",
+      "place": "courtyard",
+      "who": "Motaleb",
+      "action": "Motaleb points out the fox footprints and offers to buy the farm",
+      "camera": "still"
+     }
+    ],
+    "why_watched": "engaging village mystery with a humorous twist blending superstition and clever trickery",
+    "plot_two_lines": "An old woman thinks a ghost fox is stealing her chickens, but discovers it's a cunning neighbor.\nShe traps him and turns the tables by making him work off his debt as a farm guard.",
+    "not_our_kind": false
+   }
+  },
+  "2026-12-24@20": {
+   "id": "GVR8LQXY5Tc",
+   "title": "জ্বলন | Grambanglar vuther golpo | Bangla Voutik Animation | Bhoot Ghar",
+   "views": 238343,
+   "day": "2026-12-24",
+   "blueprint": {
+    "premise_kind": "an orphan adopted by a wealthy man struggles through failure and jealousy until supernatural intervention changes his fortune",
+    "structure": [
+     "haradhan adopts the orphan sujon and treats him like his own son alongside gautam",
+     "years pass and both grow up under haradhan's care with sujon treated as an equal",
+     "sujon and gautam await exam results by the river, both anxious about their future",
+     "results arrive: gautam passes and gets a job while sujon fails",
+     "haradhan consoles sujon and reassures him he is still part of the family",
+     "years go by; sujon works hard in the city while gautam struggles at home",
+     "haradhan feels the strain of gautam's failures and the village gossip",
+     "haradhan and sujon visit a tantric woman in the forest cave for help",
+     "the tantric woman reveals gautam's bad fortune cannot be reversed",
+     "gautam gets married and settled, increasing the tension in the household",
+     "haradhan, burdened by grief and age, falls ill on the path and passes away",
+     "haradhan returns as a ghost to comfort sujon before departing"
+    ],
+    "hook": "a ghostly apparition rises over a forest clearing where an old man sits by a corpse at night",
+    "setting": "rural village and forest cave, set at dawn, dusk, and night",
+    "era": "1970s rural India",
+    "mood": "melancholic, tense, and eerie",
+    "pacing": "slow and emotional, building up dramatic tension",
+    "characters": [
+     {
+      "role": "haradhan (guardian/father)",
+      "gender": "male",
+      "age": 60,
+      "build": "average",
+      "height": "average",
+      "skin": "brown",
+      "hair": "short grey hair",
+      "face": "grey moustache, wrinkles",
+      "clothes": "red kurta, white dhoti, orange gamchha on shoulder",
+      "colours": [
+       "#b83232",
+       "#ffffff",
+       "#f39c12"
+      ],
+      "accessories": "none",
+      "manner": "stoic, caring, firm voice",
+      "ghost_form": "grey ash skin, white glowing eyes, floating slightly above ground"
+     },
+     {
+      "role": "sujon (adopted son)",
+      "gender": "male",
+      "age": 22,
+      "build": "average",
+      "height": "average",
+      "skin": "wheatish",
+      "hair": "short black wavy hair",
+      "face": "thin moustache, expressive sad eyes",
+      "clothes": "green kurta, white dhoti, red waistband",
+      "colours": [
+       "#27ae60",
+       "#ffffff",
+       "#e74c3c"
+      ],
+      "accessories": "none",
+      "manner": "anxious, hardworking, emotional",
+      "ghost_form": ""
+     },
+     {
+      "role": "gautam (biological son)",
+      "gender": "male",
+      "age": 23,
+      "build": "average",
+      "height": "average",
+      "skin": "wheatish",
+      "hair": "short black hair",
+      "face": "thin moustache",
+      "clothes": "light blue kurta, white dhoti",
+      "colours": [
+       "#5dade2",
+       "#ffffff"
+      ],
+      "accessories": "none",
+      "manner": "calm, supportive",
+      "ghost_form": ""
+     },
+     {
+      "role": "tantric mother",
+      "gender": "female",
+      "age": 50,
+      "build": "stout",
+      "height": "average",
+      "skin": "dark",
+      "hair": "long black messy hair",
+      "face": "red bindi, stern fierce expression",
+      "clothes": "orange saree, rudraksha necklace",
+      "colours": [
+       "#d35400",
+       "#7f8c8d"
+      ],
+      "accessories": "rudraksha beads, gold earrings",
+      "manner": "authoritative, cryptic, intense voice",
+      "ghost_form": ""
+     }
+    ],
+    "places": [
+     {
+      "name": "village house courtyard",
+      "look": "mud house with thatched roof, wooden doors, clay pots, earthen floor, wooden fence"
+     },
+     {
+      "name": "forest cave",
+      "look": "dark rocky cave interior, stone altar, tiger skin rug, burning torches, red pentagram symbol on wall with skull"
+     },
+     {
+      "name": "riverbank",
+      "look": "sandy river shore, palm trees, stone steps into water, clear blue river"
+     }
+    ],
+    "vehicles": [],
+    "props": [
+     {
+      "name": "official envelope",
+      "look": "brown paper envelope with government stamps and red wax seal"
+     },
+     {
+      "name": "hurricane lantern",
+      "look": "metal body with glass chimney, burning orange flame"
+     }
+    ],
+    "look": "vibrant 2D digital animation with bold black outlines, cel shading, and detailed painted backgrounds",
+    "backgrounds": [
+     {
+      "place": "forest at night",
+      "layers": "dark blue sky with moon / silhouetted palm trees and dense jungle / misty ground",
+      "colours": [
+       "#1a252f",
+       "#2c3e50",
+       "#34495e"
+      ],
+      "light": "moonlight and mist glow",
+      "moving": "drifting mist and glowing ghostly wisps"
+     },
+     {
+      "place": "village at sunset",
+      "layers": "orange red sky with sun / distant hills / mud huts with thatched roofs / muddy pathway",
+      "colours": [
+       "#d35400",
+       "#e67e22",
+       "#27ae60"
+      ],
+      "light": "setting sun orange glow",
+      "moving": "birds flying across sky"
+     }
+    ],
+    "board": [
+     {
+      "t": "0:12",
+      "shot": "drone",
+      "place": "dense forest at night",
+      "who": "haradhan",
+      "action": "haradhan lies motionless on the ground in the forest",
+      "camera": "slow push-in"
+     },
+     {
+      "t": "0:18",
+      "shot": "medium",
+      "place": "forest at night",
+      "who": "haradhan's ghost",
+      "action": "haradhan's ghostly form rises from his body, glowing white",
+      "camera": "still"
+     },
+     {
+      "t": "0:21",
+      "shot": "medium",
+      "place": "forest at night",
+      "who": "haradhan and his ghost",
+      "action": "haradhan's living self looks in shock at his spirit form",
+      "camera": "pan"
+     },
+     {
+      "t": "0:32",
+      "shot": "drone",
+      "place": "forest clearing",
+      "who": "villagers",
+      "action": "villagers gather around a funeral pyre in the woods at dusk",
+      "camera": "slow zoom out"
+     },
+     {
+      "t": "0:41",
+      "shot": "medium",
+      "place": "forest clearing",
+      "who": "sujon",
+      "action": "sujon stands by the fire, weeping and lamenting his loss",
+      "camera": "still"
+     },
+     {
+      "t": "0:45",
+      "shot": "wide",
+      "place": "forest clearing",
+      "who": "sujon, haradhan, gautam",
+      "action": "haradhan stands by the fire comforting grieving family members",
+      "camera": "pan"
+     },
+     {
+      "t": "1:03",
+      "shot": "close",
+      "place": "funeral pyre",
+      "who": "none",
+      "action": "flames engulf the funeral pyre as the sun sets",
+      "camera": "still"
+     },
+     {
+      "t": "1:13",
+      "shot": "over-the-shoulder",
+      "place": "forest clearing",
+      "who": "haradhan and sujon",
+      "action": "haradhan puts a reassuring hand on sujon's shoulder",
+      "camera": "push-in"
+     },
+     {
+      "t": "1:58",
+      "shot": "wide",
+      "place": "village aerial view",
+      "who": "none",
+      "action": "scenic view of the village showing passage of time",
+      "camera": "pan"
+     },
+     {
+      "t": "2:00",
+      "shot": "medium",
+      "place": "village house bedroom",
+      "who": "haradhan, sujon, gautam",
+      "action": "haradhan sits on a bed talking with sujon and gautam",
+      "camera": "still"
+     },
+     {
+      "t": "2:06",
+      "shot": "medium",
+      "place": "village house dining",
+      "who": "haradhan, sujon, gautam",
+      "action": "the three sit on the floor eating a meal together",
+      "camera": "pan"
+     },
+     {
+      "t": "2:18",
+      "shot": "wide",
+      "place": "college building",
+      "who": "sujon and gautam",
+      "action": "sujon and gautam walk together outside the college building",
+      "camera": "tracking"
+     },
+     {
+      "t": "2:30",
+      "shot": "medium",
+      "place": "river beach",
+      "who": "sujon and gautam",
+      "action": "storks fly overhead as sujon sits gloomily on a rock by the river",
+      "camera": "still"
+     },
+     {
+      "t": "2:40",
+      "shot": "over-the-shoulder",
+      "place": "river beach",
+      "who": "gautam and sujon",
+      "action": "gautam talks to sujon, trying to cheer him up about exam results",
+      "camera": "shot-reverse-shot"
+     },
+     {
+      "t": "3:19",
+      "shot": "wide",
+      "place": "village house exterior",
+      "who": "haradhan, sujon, gautam",
+      "action": "gautam and sujon return home and talk to haradhan",
+      "camera": "pan"
+     },
+     {
+      "t": "3:56",
+      "shot": "close",
+      "place": "house doorstep",
+      "who": "postman and sujon",
+      "action": "the postman hands official result envelopes to sujon",
+      "camera": "push-in"
+     },
+     {
+      "t": "4:03",
+      "shot": "close",
+      "place": "house courtyard",
+      "who": "sujon",
+      "action": "sujon opens the envelope and reads the PASS stamp on his result sheet",
+      "camera": "still"
+     },
+     {
+      "t": "4:33",
+      "shot": "medium",
+      "place": "house courtyard",
+      "who": "haradhan and sujon",
+      "action": "haradhan happily holds up his envelope while sujon looks devastated",
+      "camera": "pan"
+     },
+     {
+      "t": "6:12",
+      "shot": "medium",
+      "place": "city office",
+      "who": "sujon",
+      "action": "sujon works diligently at a desk in a city office",
+      "camera": "still"
+     },
+     {
+      "t": "6:14",
+      "shot": "medium",
+      "place": "city balcony",
+      "who": "sujon",
+      "action": "sujon relaxes in a chair on a balcony overlooking Calcutta",
+      "camera": "pan"
+     },
+     {
+      "t": "6:25",
+      "shot": "wide",
+      "place": "village road",
+      "who": "haradhan",
+      "action": "haradhan walks along the village path at sunset",
+      "camera": "tracking"
+     },
+     {
+      "t": "6:38",
+      "shot": "medium",
+      "place": "village path",
+      "who": "haradhan and sujon",
+      "action": "haradhan runs into sujon returning to the village",
+      "camera": "shot-reverse-shot"
+     },
+     {
+      "t": "7:11",
+      "shot": "wide",
+      "place": "village house night",
+      "who": "haradhan and sujon",
+      "action": "haradhan and sujon arrive home together under moonlight",
+      "camera": "pan"
+     },
+     {
+      "t": "7:18",
+      "shot": "medium",
+      "place": "house doorway",
+      "who": "gautam, haradhan, sujon",
+      "action": "gautam greets them at the doorway with a smile",
+      "camera": "still"
+     },
+     {
+      "t": "9:08",
+      "shot": "medium",
+      "place": "riverbank / temple",
+      "who": "sujon",
+      "action": "sujon sits alone by the riverbank looking depressed, then visits a temple",
+      "camera": "pan"
+     }
+    ],
+    "why_watched": "engaging emotional drama about family sacrifice and supernatural twists",
+    "plot_two_lines": "an adopted son struggles with failure while his brother succeeds, leading their guardian to seek mystical help. however, fate cannot be forced, resulting in tragic consequences for the family.",
+    "not_our_kind": false
+   }
   }
  },
  "used": [
   "-_NU-W_CdKY",
+  "ALJL9PiyJQU",
+  "GVR8LQXY5Tc",
   "RYQRi7577fg",
   "US2aIRqPC9M",
   "ZUT8411hekg",

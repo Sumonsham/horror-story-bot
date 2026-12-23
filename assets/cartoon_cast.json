@@ -12865,5 +12865,726 @@
    "missing_fields": [],
    "complete": true
   }
+ },
+ "84eea235e1c1": {
+  "name": "Subir Das",
+  "look": "32 years old, thin build, pale wheatish skin, short black hair combed sideways, wearing a thick grey woollen sweater over a white shirt and dark trousers, carrying his leather bag",
+  "design": {
+   "skin": [
+    196,
+    206,
+    214
+   ],
+   "skin_dark": [
+    152,
+    160,
+    166
+   ],
+   "hair": [
+    22,
+    22,
+    26
+   ],
+   "hair_style": "side_part",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    130,
+    132,
+    136
+   ],
+   "shirt_dark": [
+    101,
+    102,
+    106
+   ],
+   "lower": [
+    90,
+    90,
+    96
+   ],
+   "shawl": null,
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 1.0,
+   "build": 0.86,
+   "hem": 22,
+   "sleeve": "elbow",
+   "bag": [
+    70,
+    110,
+    140
+   ]
+  },
+  "evidence": [
+   "পুরুষ, প্রাপ্তবয়স্ক",
+   "skin: 'pale'",
+   "hair: neatly combed",
+   "hair colour: black",
+   "shirt",
+   "trousers",
+   "build: thin",
+   "bag",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "32 years old",
+    "thin build",
+    "pale wheatish skin",
+    "short black hair combed sideways",
+    "wearing a thick grey woollen sweater over a white shirt",
+    "dark trousers",
+    "carrying his leather bag"
+   ],
+   "not_drawn": [],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": true
+  }
+ },
+ "092786b5f05e": {
+  "name": "Chakku",
+  "look": "30 years old, gaunt frame, dark brown skin, small mole on left cheek, thin moustache, wearing a mustard yellow vest over a faded blue lungi and carrying a wrapped cloth bundle, restless nature, wrapped his gamchha tight over his lap",
+  "design": {
+   "skin": [
+    104,
+    142,
+    186
+   ],
+   "skin_dark": [
+    74,
+    104,
+    142
+   ],
+   "hair": [
+    20,
+    20,
+    24
+   ],
+   "hair_style": "short",
+   "beard": null,
+   "moustache": [
+    20,
+    20,
+    24
+   ],
+   "shirt": [
+    60,
+    190,
+    230
+   ],
+   "shirt_dark": [
+    46,
+    148,
+    179
+   ],
+   "lower": [
+    150,
+    96,
+    52
+   ],
+   "shawl": null,
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 0.97,
+   "build": 0.86,
+   "moustache_thick": false,
+   "hem": 22,
+   "sleeve": "elbow",
+   "dhoti": true
+  },
+  "evidence": [
+   "পুরুষ, তরুণ",
+   "moustache",
+   "upper",
+   "dhoti",
+   "build: thin",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "30 years old",
+    "dark brown skin",
+    "thin moustache",
+    "wearing a mustard yellow vest over a faded blue lungi",
+    "carrying a wrapped cloth bundle"
+   ],
+   "not_drawn": [
+    "gaunt frame",
+    "small mole on left cheek",
+    "restless nature",
+    "wrapped his gamchha tight over his lap"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "d91551f0b84c": {
+  "name": "Motaleb",
+  "look": "45 years old, stout build, tall frame, dark skin, thick grey-streaked moustache, wearing a maroon cotton kurta and dark lungi, clutching a heavy wooden-handled umbrella, holding a heavy brass-bound wooden umbrella",
+  "design": {
+   "skin": [
+    64,
+    94,
+    132
+   ],
+   "skin_dark": [
+    49,
+    73,
+    102
+   ],
+   "hair": [
+    22,
+    22,
+    26
+   ],
+   "hair_style": "short",
+   "beard": null,
+   "moustache": [
+    22,
+    22,
+    26
+   ],
+   "shirt": [
+    40,
+    30,
+    110
+   ],
+   "shirt_dark": [
+    31,
+    23,
+    85
+   ],
+   "lower": [
+    228,
+    230,
+    232
+   ],
+   "shawl": null,
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 1.07,
+   "build": 1.22,
+   "moustache_thick": true,
+   "hem": 52,
+   "sleeve": "long",
+   "dhoti": true
+  },
+  "evidence": [
+   "পুরুষ, প্রাপ্তবয়স্ক",
+   "skin: 'dark skin'",
+   "moustache",
+   "kurta",
+   "dhoti",
+   "build: chubby",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "45 years old",
+    "tall frame",
+    "dark skin",
+    "thick grey-streaked moustache",
+    "wearing a maroon cotton kurta",
+    "dark lungi"
+   ],
+   "not_drawn": [
+    "stout build",
+    "clutching a heavy wooden-handled umbrella",
+    "holding a heavy brass-bound wooden umbrella"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "be8d35775f05": {
+  "name": "Khala",
+  "look": "35 years old, average height, wheatish skin, large fearful eyes, dark hair tied tight, wearing an orange saree with a green shawl, clutching a square bamboo chicken cage, wrapped in a shawl with three live country chickens in a bamboo cage on her lap",
+  "design": {
+   "skin": [
+    98,
+    136,
+    182
+   ],
+   "skin_dark": [
+    76,
+    106,
+    141
+   ],
+   "hair": [
+    18,
+    18,
+    22
+   ],
+   "hair_style": "bun",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    30,
+    120,
+    220
+   ],
+   "shirt_dark": [
+    23,
+    93,
+    171
+   ],
+   "lower": [
+    30,
+    120,
+    220
+   ],
+   "shawl": [
+    60,
+    130,
+    60
+   ],
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 0.94,
+   "build": 0.9,
+   "sari": true
+  },
+  "evidence": [
+   "মহিলা, প্রাপ্তবয়স্ক",
+   "skin: 'wheat'",
+   "saree (রং লেখা আছে)",
+   "shawl",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "35 years old",
+    "wheatish skin",
+    "large fearful eyes",
+    "dark hair tied tight",
+    "wearing an orange saree",
+    "a green shawl",
+    "wrapped in a shawl"
+   ],
+   "not_drawn": [
+    "average height",
+    "clutching a square bamboo chicken cage",
+    "three live country chickens in a bamboo cage on her lap"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "4b33c8cd883f": {
+  "name": "The Paw-Marked Figure",
+  "look": "An unseen swamp entity manifesting as slimy wet claw marks, grey fish scales, and cold breath behind wooden benches, giant webbed four-clawed footprints of a swamp beast, associated with gray rotting algae and sticky fish scales",
+  "design": {
+   "skin": [
+    196,
+    206,
+    214
+   ],
+   "skin_dark": [
+    156,
+    164,
+    171
+   ],
+   "hair": [
+    225,
+    228,
+    230
+   ],
+   "hair_style": "bald",
+   "beard": [
+    215,
+    218,
+    222
+   ],
+   "moustache": null,
+   "shirt": [
+    210,
+    214,
+    218
+   ],
+   "shirt_dark": [
+    170,
+    175,
+    180
+   ],
+   "lower": [
+    130,
+    132,
+    136
+   ],
+   "shawl": null,
+   "feet": [
+    40,
+    48,
+    60
+   ],
+   "height": 1.0,
+   "build": 1.05,
+   "ghost": true,
+   "alpha": 0.78,
+   "float": 16.0,
+   "ink": [
+    60,
+    40,
+    50
+   ],
+   "glow_eyes": [
+    210,
+    240,
+    250
+   ],
+   "pale": true,
+   "mist": true
+  },
+  "evidence": [
+   "পুরুষ, বৃদ্ধ",
+   "ghost: see-through, floating, glowing eyes",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [],
+   "not_drawn": [
+    "grey fish scales",
+    "cold breath behind wooden benches",
+    "giant webbed four-clawed footprints of a swamp beast",
+    "associated",
+    "gray rotting algae",
+    "sticky fish scales"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "4233f1fc3181": {
+  "name": "Sujon",
+  "look": "A 25-year-old Bengali man with medium brown skin, dark wavy hair, expressive anxious eyes, wearing a modest off-white cotton kurta and dark brown trousers.",
+  "design": {
+   "skin": [
+    104,
+    142,
+    186
+   ],
+   "skin_dark": [
+    74,
+    104,
+    142
+   ],
+   "hair": [
+    20,
+    20,
+    24
+   ],
+   "hair_style": "short",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    210,
+    222,
+    230
+   ],
+   "shirt_dark": [
+    163,
+    173,
+    179
+   ],
+   "lower": [
+    40,
+    70,
+    110
+   ],
+   "shawl": null,
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 0.97,
+   "build": 0.92,
+   "hem": 52,
+   "sleeve": "long"
+  },
+  "evidence": [
+   "পুরুষ, তরুণ",
+   "kurta",
+   "trousers",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "medium brown skin",
+    "dark wavy hair",
+    "expressive anxious eyes",
+    "wearing a modest off-white cotton kurta",
+    "dark brown trousers"
+   ],
+   "not_drawn": [],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": true
+  }
+ },
+ "bb42b4ac1108": {
+  "name": "Gautam",
+  "look": "A 28-year-old arrogant Bengali man with sharp features, short black hair, wearing a stylish light blue kurta, black shawl, and a cold greedy stare.",
+  "design": {
+   "skin": [
+    104,
+    142,
+    186
+   ],
+   "skin_dark": [
+    74,
+    104,
+    142
+   ],
+   "hair": [
+    22,
+    22,
+    26
+   ],
+   "hair_style": "short",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    150,
+    96,
+    52
+   ],
+   "shirt_dark": [
+    117,
+    74,
+    40
+   ],
+   "lower": [
+    34,
+    32,
+    36
+   ],
+   "shawl": [
+    34,
+    32,
+    36
+   ],
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 0.97,
+   "build": 0.92,
+   "hem": 52,
+   "sleeve": "long"
+  },
+  "evidence": [
+   "পুরুষ, তরুণ",
+   "hair colour: black",
+   "kurta",
+   "shawl",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "short black hair",
+    "wearing a stylish light blue kurta",
+    "black shawl"
+   ],
+   "not_drawn": [
+    "sharp features",
+    "a cold greedy stare"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "d219804af765": {
+  "name": "Tantric Mother",
+  "look": "An elderly Bengali woman in her late 60s with silver-gray hair tied in a bun, vermilion on her forehead, wearing wet saffron saree and rudraksha beads around her neck.",
+  "design": {
+   "skin": [
+    106,
+    144,
+    186
+   ],
+   "skin_dark": [
+    78,
+    108,
+    146
+   ],
+   "hair": [
+    225,
+    228,
+    230
+   ],
+   "hair_style": "bun",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    40,
+    130,
+    230
+   ],
+   "shirt_dark": [
+    31,
+    101,
+    179
+   ],
+   "lower": [
+    40,
+    130,
+    230
+   ],
+   "shawl": [
+    215,
+    218,
+    222
+   ],
+   "feet": [
+    40,
+    48,
+    60
+   ],
+   "height": 0.9,
+   "build": 0.88,
+   "sari": true,
+   "tilak": [
+    30,
+    30,
+    190
+   ],
+   "beads": true
+  },
+  "evidence": [
+   "মহিলা, বৃদ্ধ",
+   "hair: bun / braid",
+   "hair colour: silver",
+   "tilak / sindoor",
+   "saree (রং লেখা আছে)",
+   "mala",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "silver-gray hair tied in a bun",
+    "vermilion on her forehead",
+    "wearing wet saffron saree",
+    "rudraksha beads around her neck"
+   ],
+   "not_drawn": [],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": true
+  }
+ },
+ "e2ed74660875": {
+  "name": "Haradhan",
+  "look": "The dark shadowy spectral form of an elderly Bengali man with glowing ice-white eyes, covered in wet river mud, hollow cheeks, wearing a damp torn white dhoti.",
+  "design": {
+   "skin": [
+    110,
+    150,
+    196
+   ],
+   "skin_dark": [
+    80,
+    112,
+    150
+   ],
+   "hair": [
+    225,
+    228,
+    230
+   ],
+   "hair_style": "bald",
+   "beard": [
+    215,
+    218,
+    222
+   ],
+   "moustache": null,
+   "shirt": [
+    210,
+    214,
+    218
+   ],
+   "shirt_dark": [
+    170,
+    175,
+    180
+   ],
+   "lower": [
+    228,
+    230,
+    232
+   ],
+   "shawl": null,
+   "feet": [
+    40,
+    48,
+    60
+   ],
+   "height": 1.0,
+   "build": 1.05,
+   "dhoti": true,
+   "ghost": true,
+   "alpha": 0.78,
+   "float": 16.0,
+   "ink": [
+    60,
+    40,
+    50
+   ],
+   "glow_eyes": [
+    210,
+    240,
+    250
+   ],
+   "mist": true
+  },
+  "evidence": [
+   "পুরুষ, বৃদ্ধ",
+   "dhoti",
+   "ghost: see-through, floating, glowing eyes",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "glowing ice-white eyes",
+    "wearing a damp torn white dhoti"
+   ],
+   "not_drawn": [
+    "covered in wet river mud",
+    "hollow cheeks"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
  }
 }
