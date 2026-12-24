@@ -13590,13 +13590,13 @@
   "stats": {
    "likes": 1,
    "comments": 2,
-   "views": 252,
+   "views": 263,
    "length_s": 1392,
-   "yt_views": 88,
-   "yt_avg_s": 24,
-   "yt_avg_pct": 1.8,
-   "yt_drop_at": 3,
-   "checked": "2026-12-20T08:36+00:00"
+   "yt_views": 259,
+   "yt_avg_s": 51,
+   "yt_avg_pct": 3.7,
+   "yt_drop_at": 6,
+   "checked": "2026-12-24T02:33+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -14573,12 +14573,11 @@
   "stats": {
    "likes": 1,
    "comments": 2,
-   "views": 0,
+   "views": 3,
    "length_s": 1732,
-   "yt_views": 0,
-   "yt_avg_s": 0,
-   "yt_avg_pct": 0,
-   "checked": "2026-12-20T08:36+00:00"
+   "yt_views": 3,
+   "yt_analytics_wait": true,
+   "checked": "2026-12-24T02:33+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -15679,6 +15678,10 @@
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
    "checked": "2026-12-23T08:35+00:00"
+  },
+  "title_test": {
+   "result": "kept",
+   "views": 21
   }
  },
  {
@@ -15830,7 +15833,16 @@
   "hook_style": "voice",
   "diary": "লোকবিশ্বাস অনুযায়ী, নিশি নামের এক রহস্যময় আত্মা গভীর রাতে পরিচিত গলায় মানুষকে ডেকে ফাঁদে ফেলে এবং অসতর্কভাবে সাড়া দিলে সে পথ ভুলে নিরুদ্দেশ হয়ে যায়। পৌষ অমাবস্যার রাতে গ্রামের প্রাচীন ও পরিত্যক্ত ভিটেবাড়িতে অশুভ শক্তির প্রভাব বাড়ে বলে গ্রামীণ সমাজে প্রচলিত ধারণা রয়েছে।",
   "district": "murshidabad",
-  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-23-14.mp4"
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-23-14.mp4",
+  "stats": {
+   "likes": 0,
+   "comments": 1,
+   "views": 4,
+   "length_s": 1244,
+   "yt_views": 4,
+   "yt_analytics_wait": true,
+   "checked": "2026-12-24T02:33+00:00"
+  }
  },
  {
   "date": "2026-12-23T11:00+00:00",
@@ -15968,5 +15980,159 @@
   "diary": "লোকবিশ্বাস অনুযায়ী, গভীর রাতে অপরিচিত বা মৃত মানুষের গলায় নাম ধরে ডাকলে সাড়া দিতে নেই, কারণ একে 'নিতি-ডাক' বা অশরীরীর মায়াবী আহ্বান মনে করা হয়। বাংলার গ্রামীণ সংস্কৃতিতে কুয়াশাচ্ছন্ন রাতে বা নির্জন বাঁশবাগানের পাশে এই ধরণের শব্দ শোনার নানা আতঙ্ক প্রচলিত আছে।",
   "district": "nadia",
   "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-23-20.mp4"
+ },
+ {
+  "date": "2026-12-24T04:41+00:00",
+  "lang": "bn",
+  "slot": "2026-12-24@14",
+  "pending_comments": [
+   {
+    "id": "3034080730301480",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=4686117158381313",
+    "after": 1798101900.0
+   },
+   {
+    "id": "1608551064651277",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=4686117158381313",
+    "after": 1798173300.0
+   },
+   {
+    "id": "4686117158381313",
+    "text": "এমন বন্ধ বাসে অতর্কিতে আলো নিভে গেলে আপনি কী করতেন? কমেন্টে জানান! 😱\n\n📢 নতুন গল্পের খবর সবার আগে পেতে আমাদের Telegram চ্যানেলে যোগ দিন: https://t.me/dailyhorrorstory\n💬 গল্প নিয়ে রাতের আড্ডা: https://t.me/dailyhorroradda\n\n🗺️ বাংলার ভূতের মানচিত্র - আপনার জেলার গল্প খুঁজুন: https://sumonsham.github.io/horror-story-bot/map/"
+   }
+  ],
+  "pub_off": 0,
+  "source": null,
+  "idea_used": null,
+  "trend_used": null,
+  "len_arm": null,
+  "listener_score": 5.0,
+  "fresh": null,
+  "style_pick": {
+   "sample": "style_sample_3.mp3",
+   "why": "horror, room",
+   "also": null
+  },
+  "discovery_id": null,
+  "story_class": null,
+  "true_sources": null,
+  "crossover": null,
+  "opening": "place",
+  "category": "hostel",
+  "question_post": null,
+  "title_b": "রাতের শেষ বাস ও পাঞ্জার ছাপ 🕯️",
+  "theme": "a NEW story modelled on TODAY'S MODEL (the trending video described below)",
+  "format": "told in first person by someone who lived through it ('that night I...'), as if sharing a true experience",
+  "part": 0,
+  "continues": false,
+  "series_id": null,
+  "title": "ইছামতীর শেষ বাসে নিশির ডাক 🚌",
+  "festival": null,
+  "summary": "Chapter 1: On a freezing Poush night, clerk Subir Das boards the final shuttle bus from Bongaon to Ichhamati along with farmhand Chakku, trader Motaleb, and poultry vendor Khala. During the journey through heavy fog, Chakku acts strangely while clutching a cloth bundle containing a wooden stick carved with a four-toed webbed paw print. An unexplainable freezing draft and foul river sludge seep into the cabin, accompanied by wet animal paw marks appearing on the floorboards. When Motaleb's umbrel",
+  "sequel_of": null,
+  "best_comment_id": null,
+  "special": "",
+  "viewer_story_id": null,
+  "classic_id": null,
+  "episode_summary": null,
+  "karna_origin": null,
+  "hidden": 0,
+  "mystery_answer": 0,
+  "facebook": "4686117158381313",
+  "youtube": "fjjioiG1s3k",
+  "fb_reel": "3034080730301480",
+  "fb_story": "1907465547374210",
+  "fb_reel2": "1608551064651277",
+  "yt_short": "qoyHj-CzbkE",
+  "thumb_src": "bot",
+  "timeline": {
+   "len": 940,
+   "parts": [
+    [
+     0,
+     "⚡ ঝলক"
+    ],
+    [
+     9,
+     "শুরু"
+    ],
+    [
+     45,
+     "অন্ধকারের নিশ্বাস"
+    ],
+    [
+     125,
+     "পৌষ রাতের শেষ গাড়ি"
+    ],
+    [
+     187,
+     "চারজন যাত্রী"
+    ],
+    [
+     245,
+     "মেঝের হিমস্রোত"
+    ],
+    [
+     301,
+     "অহেতুক হাসি"
+    ],
+    [
+     362,
+     "নোনা চরের নিশি"
+    ],
+    [
+     406,
+     "নোনা কাদার টান"
+    ],
+    [
+     461,
+     "পাঞ্জার দাগ"
+    ],
+    [
+     518,
+     "আঁশটে রহস্য ও শেষ বাঁক"
+    ],
+    [
+     589,
+     "রহস্যের খোলস"
+    ],
+    [
+     620,
+     "আটকে পড়া যান"
+    ],
+    [
+     659,
+     "দ্বি-স্বর"
+    ],
+    [
+     699,
+     "হিমশ্বাস"
+    ],
+    [
+     725,
+     "মাঝখানের সিট"
+    ],
+    [
+     763,
+     "খাঁচার মড়মড়"
+    ],
+    [
+     788,
+     "ভাঙা ছাতা"
+    ],
+    [
+     829,
+     "গুণিনের পাপ"
+    ],
+    [
+     860,
+     "ভোরের ফর্সা"
+    ]
+   ]
+  },
+  "hook_style": "voice",
+  "diary": "লোকবিশ্বাস অনুযায়ী, নদীর আশপাশে বা কুয়াশাচ্ছন্ন রাতে অশুভ শক্তি বা নিশির ডাক মানুষকে বিভ্রান্ত করে ভুল পথে টানে।",
+  "district": "n24",
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-24-14.mp4"
  }
 ]
