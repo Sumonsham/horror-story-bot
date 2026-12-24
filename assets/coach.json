@@ -1,5 +1,5 @@
 {
- "day": "2026-12-24",
+ "day": "2026-12-25",
  "counts": {
   "2026-11-13": {
    "yt": 4,
@@ -168,6 +168,10 @@
   "2026-12-24": {
    "yt": 20,
    "fb": 13648
+  },
+  "2026-12-25": {
+   "yt": 22,
+   "fb": 13647
   }
  },
  "openings": {
@@ -198,7 +202,9 @@
    51.4,
    100.0,
    43.8,
-   106.2
+   106.2,
+   52.0,
+   52.6
   ]
  },
  "rules": {
@@ -206,12 +212,12 @@
  },
  "last_report": {
   "lines": [
-   "▶️ YouTube: 20 subscriber (+2 আজ, +5 এই সপ্তাহে)",
-   "📘 Facebook: 13648 follower (-1 আজ, -11 এই সপ্তাহে)",
-   "⏱️ ৩০ সেকেন্ড পরেও দেখছেন: জায়গা-সময় 64% | ভয়ের ঝলক 58% | প্রশ্ন 58%",
+   "▶️ YouTube: 22 subscriber (+2 আজ, +6 এই সপ্তাহে)",
+   "📘 Facebook: 13647 follower (-1 আজ, -10 এই সপ্তাহে)",
+   "⏱️ ৩০ সেকেন্ড পরেও দেখছেন: জায়গা-সময় 61% | ভয়ের ঝলক 58% | প্রশ্ন 58%",
    "📺 গড়ে ভিডিওর 4% দেখা হচ্ছে",
    "📉 বেশিরভাগ লোক চলে যান ভিডিওর ~3%-এ",
-   "🏆 সেরা: নোনা বিয়ের লগ্ন 😱 (👁 252)"
+   "🏆 সেরা: নোনা বিয়ের লগ্ন 😱 (👁 263)"
   ],
   "did": [
    "গল্পের শুরু বেশিরভাগ সময় 'জায়গা-সময়' ধাঁচে হবে - এতে সবচেয়ে বেশি লোক থেকে যাচ্ছেন",
@@ -220,33 +226,36 @@
   "todo": []
  },
  "doctor": {
-  "day": "2026-12-24",
+  "day": "2026-12-25",
   "rows": 20,
   "rules": [
-   "Hook the audience with an intense voice dialogue within the first 5 seconds; never start with empty ambient sound or slow intros.",
-   "Shorten story length from 25-35 minutes down to 10-15 minutes until audience retention crosses at least 25%.",
-   "Discontinue episodic numbering like '#6' or 'পর্ব ১' in titles, making every upload a strictly standalone title.",
-   "Limit titles to under 50 characters focusing on an intriguing mystery, cutting repetitive buzzwords like 'অভিশপ্ত' and excess emojis."
+   "Cut upload frequency to maximum 3 high-quality stories per week instead of posting twice daily.",
+   "Hook the audience within the first 15 seconds with an intense teaser dialogue or ambient scare before the main story begins.",
+   "Limit story duration strictly to 15-20 minutes until average view duration rises above 25%.",
+   "Eliminate duplicate title patterns; avoid repeating words like 'পৌষ', 'অভিশপ্ত', and 'নিশি-ডাক' back-to-back.",
+   "Design thumbnails with a clear focal horror element and large, readable Bengali text under 4 words."
   ],
   "more": [
    "sotti",
+   "karna",
    "classic",
    "rohoshyo"
   ],
   "fewer": [
-   "karna",
    "rail",
-   "hospital"
+   "gram",
+   "tantrik",
+   "lokkotha"
   ],
   "diagnosis_bn": [
-   "দর্শকরা শুরুতেই ভিডিও ছেড়ে চলে যাচ্ছে; অধিকাংশ ভিডিওর রিটেনশন আশঙ্কাজনকভাবে কম, যেমন karna-তে গড় ওয়াচ টাইম মাত্র ৭ সেকেন্ড (০.৪%) এবং yt_drop_at_pct মাত্র ৩% থেকে ৫% সময়ে ঘটছে।",
-   "'sotti' ধরনের গল্পে ভিউ সবচেয়ে ভালো এসেছে ('পৌষের তেরো ডাক'-এ ৩১৯ এবং 'নোনা বিয়ের লগ্ন'-এ ২৫২ ভিউ), যেখানে 'karna' বা 'rail' প্রায় শূন্য ভিউ পেয়েছে।",
-   "সাউন্ড এফেক্ট দিয়ে শুরু হওয়া ভিডিওগুলো একেবারেই দর্শক ধরে রাখতে পারছে না (যেমন rail ও gram-এ ০ ভিউ, hospital-এ মাত্র ৬ ভিউ)।",
-   "ফেসবুকে ১৩,৬৪৮ ফলোয়ার থাকা সত্ত্বেও মোট ভিউ ৩০০-এর ঘরেই আটকে থাকছে, অর্থাৎ অর্গানিক পুশ বা শেয়ার আসছে না।"
+   "দর্শকরা ভিডিও শুরুর ৩% থেকে ৫% সময়ের মধ্যেই ড্রপ করছেন, ফলে গড় ওয়াচটাইম মাত্র ১.৬% থেকে ৬.১% এ আটকে আছে।",
+   "'sotti' (৩১৯ ভিউ) ও 'karna' পর্ব-২ (১১৫ ভিউ) বেশি সাড়া পেলেও 'rail' (০ ভিউ) এবং 'gram' (৩ ভিউ) সম্পূর্ণ ব্যর্থ হয়েছে।",
+   "একই দিনে দুটি করে ২০-৪০ মিনিটের গল্প আপলোড করায় দর্শক আগ্রহ হারিয়ে ফেলছে এবং শেষের ভিডিওগুলো ০-৪ ভিউতে নেমেছে।",
+   "ফেসবুকে ১৩,৬৪৭ ফলোয়ার থাকা সত্ত্বেও 'ঝাড়গ্রাম ডাকবাংলা'র মতো ভিডিওতে মাত্র ১০৭ ভিউ এসেছে, যা অত্যন্ত দুর্বল এনগেজমেন্ট নির্দেশ করে।"
   ],
   "policy_bn": [
-   "এআই দিয়ে তৈরি অডিও বা ছবি হলে মেটাডাটাতে সঠিক 'Altered/Synthetic content' লেবেল না দিলে ইউটিউবে ফ্ল্যাগ হতে পারে।",
-   "একই ধাঁচের থাম্বনেইল ও টাইটেল বারবার ব্যবহারের ফলে ইউটিউবের 'Repetitive / Mass-produced content' পলিসির আওতায় মনিটাইজেশন আটকে যাওয়ার ঝুঁকি আছে।"
+   "দিনে ২টি দীর্ঘ ভিডিও আপলোড ইউটিউব ও ফেসবুকের কাছে 'mass-produced / spam' হিসেবে গণ্য হতে পারে, যা মনিটাইজেশনে বাধা দেবে।",
+   "একই ধরণের থাম্বনেইল ও টাইটেল পুনরাবৃত্তি ফেসবুকের 'unoriginal content' নীতি লঙ্ঘনের ঝুঁকি বাড়ায়।"
   ],
   "data_enough": true
  }
