@@ -38,9 +38,9 @@
    "source_title": "Japanese horror",
    "url": "https://en.wikipedia.org/wiki/Japanese_horror",
    "day": "2026-12-08",
-   "used": 8,
+   "used": 9,
    "score": 0.0,
-   "last_used": "2026-12-20@20"
+   "last_used": "2026-12-24@14"
   },
   {
    "id": "c3c882e5a4",
@@ -80,9 +80,9 @@
    "source_title": "Rule of thirds",
    "url": "https://en.wikipedia.org/wiki/Rule_of_thirds",
    "day": "2026-12-10",
-   "used": 6,
+   "used": 7,
    "score": 0.0,
-   "last_used": "2026-12-20@20"
+   "last_used": "2026-12-24@14"
   },
   {
    "id": "f006fc1b24",
@@ -178,9 +178,9 @@
    "source_title": "Dutch angle",
    "url": "https://en.wikipedia.org/wiki/Dutch_angle",
    "day": "2026-12-16",
-   "used": 3,
+   "used": 4,
    "score": 0.0,
-   "last_used": "2026-12-20@20"
+   "last_used": "2026-12-24@14"
   },
   {
    "id": "59c4a1505b",
@@ -248,9 +248,9 @@
    "source_title": "Point-of-view shot",
    "url": "https://en.wikipedia.org/wiki/Point-of-view_shot",
    "day": "2026-12-20",
-   "used": 3,
+   "used": 4,
    "score": 0.0,
-   "last_used": "2026-12-22@14"
+   "last_used": "2026-12-24@14"
   },
   {
    "id": "f051184fab",
@@ -406,6 +406,12 @@
   },
   "2026-12-23": {
    "sources": [],
+   "new": 0
+  },
+  "2026-12-24": {
+   "sources": [
+    "wikipedia"
+   ],
    "new": 0
   }
  },
@@ -585,6 +591,12 @@
    "305ebc4dee",
    "9814c489e9",
    "b667e2c5e1"
+  ],
+  "2026-12-24@14": [
+   "9533f89229",
+   "e89e4c9abf",
+   "3990e88fef",
+   "9fa2d1d312"
   ]
  },
  "studied": [
@@ -603,6 +615,8 @@
   "wiki:Point-of-view shot",
   "writer:Gopal Bhar Bengali animated series",
   "writer:Satyajit Ray and Subrata Mitra (bounce light, Pather Panchali, Jalsaghar)",
-  "wiki:Chiaroscuro"
+  "wiki:Chiaroscuro",
+  "wiki:Jump scare",
+  "writer:Mario Bava (Black Sabbath colour lighting)"
  ]
 }
