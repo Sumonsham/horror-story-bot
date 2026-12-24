@@ -1,24 +1,24 @@
 {
  "horror_bn": {
-  "made": "2026-12-23T01:00+00:00",
+  "made": "2026-12-25T01:00+00:00",
   "lessons": [
-   "Openings need to grip instantly; multiple videos show viewer drop-off within the first minute (e.g., Chapter 'শুরু'), meaning long descriptive introductions fail to retain audiences.",
-   "First-person and suspenseful personal narration formats (like 'নোনা বিয়ের লগ্ন' and 'পৌষের তেরো ডাক') drive significantly higher view counts than complex third-person radio dramas.",
-   "Shorter, punchy runtime or tightly edited chapters work best, as overall watch percentages drop drastically on longer, meandering sequences.",
-   "Setting stories in familiar, eerie local contexts (such as abandoned railway stations, specific rooms, or rural river banks) generates better viewer investment.",
-   "Ending narratives with unresolved, haunting questions rather than clean, predictable closures leaves a lasting impact on the Bengali horror audience."
+   "Openings need to be immediate: chapters labeled as 'শুরু' (start) or early markers around 0:38 to 0:56 show notable drop-offs, meaning the hook must land faster before viewers leave.",
+   "First-person narratives and localized rural mysteries like 'নোনা বিয়ের লগ্ন' (263 views) and 'পৌষের তেরো ডাক' (319 views) dramatically outperform abstract or third-person radio dramas.",
+   "Shorter, intense storytelling formats work best; overly long setup chapters cause viewers to abandon the video by chapter 3.",
+   "Characters facing immediate, relatable dilemmas (like missing the last bus, night travel, or eerie home intrusions) retain attention longer than complex corporate or auditing investigations.",
+   "Endings should tie up atmospheric tension cleanly rather than trailing off into ambiguous notes, preventing mid-to-late drop-offs."
   ],
   "titles": [
-   "Titles utilizing strong psychological hooks, direct questions, or urgent mysteries (e.g., 'বাইশ তলার পাতাল বাসর' and 'কুয়াশাপুরের তালপুকুর') achieve higher click-through rates.",
-   "Incorporating specific unsettling objects or numbers in titles (like clocks, tape recorders, or room numbers) spikes immediate curiosity.",
-   "Swapping underperforming titles for action-oriented phrasing ('title_b') helps capture better initial interest from casual scrollers."
+   "Titles featuring direct questions about survival or immediate danger (e.g., about opening doors at night or missing buses) drive higher engagement and clicks.",
+   "Using specific local landmarks, dates, or vivid objects (like a cursed train, a notebook, or a specific village name) outperforms generic horror titles.",
+   "Shorter, punchier B-titles created through title testing often capture immediate curiosity better than long descriptive phrases."
   ],
   "requests": [
-   "Stories set in lonely, abandoned bungalows or old ancestral houses at night.",
-   "Encounters behind locked doors where callers or entities knock from the outside.",
-   "Creepy late-night bus or train journeys through heavy fog.",
-   "Consequences of bad moral choices or past sins coming back to haunt characters.",
-   "Unsettling incidents happening at isolated railway stations or platforms late at night."
+   "Stories involving deserted railway stations and night trains",
+   "Incidents happening inside isolated night buses or during late-night commutes",
+   "Creepy encounters involving familiar voices calling from outside closed doors at night",
+   "Local village mysteries tied to specific rural districts and water bodies like canals or rivers",
+   "Consequences faced by characters who ignore supernatural warnings or make fatal mistakes"
   ]
  }
 }

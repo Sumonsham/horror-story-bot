@@ -41,7 +41,7 @@
  },
  "animesh": {
   "motif": "soft eerie music box melody",
-  "stories": 1
+  "stories": 2
  },
  "kishori": {
   "motif": "soft ghostly choir",
@@ -213,7 +213,7 @@
  },
  "sourav": {
   "motif": "eerie flute melody",
-  "stories": 1
+  "stories": 2
  },
  "tarun": {
   "motif": "glass wind chimes",
@@ -725,6 +725,42 @@
  },
  "tantric mother": {
   "motif": "soft ghostly choir",
+  "stories": 1
+ },
+ "somnath": {
+  "motif": "low tanpura drone",
+  "stories": 1
+ },
+ "lata": {
+  "motif": "soft eerie music box melody",
+  "stories": 1
+ },
+ "dinonath": {
+  "motif": "low tanpura drone",
+  "stories": 1
+ },
+ "ghost": {
+  "motif": "slow harmonium chord",
+  "stories": 1
+ },
+ "arpan": {
+  "motif": "low tanpura drone",
+  "stories": 1
+ },
+ "riya": {
+  "motif": "eerie flute melody",
+  "stories": 1
+ },
+ "sampa": {
+  "motif": "slow harmonium chord",
+  "stories": 1
+ },
+ "pooja": {
+  "motif": "soft ghostly choir",
+  "stories": 1
+ },
+ "clerk": {
+  "motif": "eerie flute melody",
   "stories": 1
  }
 }
