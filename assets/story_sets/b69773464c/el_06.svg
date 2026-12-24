@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <g stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    
+    <!-- CAVE INTERIOR (Deep Hollow & Morning Light Floor) -->
+    <!-- Dark deep interior wall -->
+    <path d="M 85 395 C 80 240 105 135 155 110 C 200 90 250 100 285 130 C 320 165 325 260 320 395 Z" fill="#5e4636" />
+    
+    <!-- Deep inner cave shadow tone -->
+    <path d="M 120 395 C 105 260 125 160 170 125 C 205 105 240 115 260 135 C 220 145 190 200 180 280 C 175 325 178 370 180 395 Z" fill="#3e5a42" />
+    
+    <!-- Morning daylight beam pouring onto interior floor & back wall -->
+    <polygon points="175,120 220,115 295,395 195,395" fill="#fef08a" />
+    <polygon points="205,120 220,115 295,395 265,395" fill="#b0906c" />
+
+    <!-- Hanging stalactites inside arch rim -->
+    <polygon points="140,125 152,185 162,125" fill="#7c5640" />
+    <polygon points="140,125 152,185 147,125" fill="#5e4636" />
+    
+    <polygon points="175,110 182,165 192,108" fill="#b0906c" />
+    <polygon points="175,110 182,165 178,110" fill="#7c5640" />
+
+    <polygon points="240,120 246,170 258,125" fill="#7c5640" />
+    <polygon points="246,170 258,125 252,122" fill="#5e4636" />
+
+    <polygon points="268,135 272,175 282,142" fill="#b0906c" />
+
+    <!-- LEFT ROCK WALL / PILLAR (Layered faceted boulders) -->
+    <!-- Base Left Boulder -->
+    <path d="M 15 400 L 25 320 L 75 295 L 115 330 L 110 400 Z" fill="#7c5640" />
+    <polygon points="25,320 75,295 115,330 70,335" fill="#b0906c" />
+    <polygon points="25,320 15,400 55,400 70,335" fill="#5e4636" />
+
+    <!-- Mid Left Boulder -->
+    <path d="M 20 325 L 35 215 L 85 190 L 125 230 L 110 305 L 70 300 Z" fill="#7c5640" />
+    <polygon points="35,215 85,190 125,230 80,240" fill="#b0906c" />
+    <polygon points="35,215 20,325 65,310 80,240" fill="#5e4636" />
+
+    <!-- Upper Left Shoulder Boulder -->
+    <path d="M 30 220 L 50 120 L 110 100 L 140 145 L 120 210 L 75 200 Z" fill="#7c5640" />
+    <polygon points="50,120 110,100 140,145 95,150" fill="#b0906c" />
+    <polygon points="50,120 30,220 75,200 95,150" fill="#5e4636" />
+
+    <!-- RIGHT ROCK WALL / PILLAR -->
+    <!-- Base Right Boulder -->
+    <path d="M 290 400 L 285 325 L 335 290 L 385 320 L 390 400 Z" fill="#7c5640" />
+    <polygon points="285,325 335,290 385,320 340,330" fill="#b0906c" />
+    <polygon points="335,290 385,320 390,400 350,400" fill="#5e4636" />
+
+    <!-- Mid Right Boulder -->
+    <path d="M 280 330 L 275 220 L 325 185 L 375 210 L 380 305 L 330 300 Z" fill="#7c5640" />
+    <polygon points="275,220 325,185 375,210 330,230" fill="#b0906c" />
+    <polygon points="325,185 375,210 380,305 330,230" fill="#5e4636" />
+
+    <!-- Upper Right Shoulder Boulder -->
+    <path d="M 265 225 L 260 135 L 310 95 L 360 125 L 370 215 L 320 195 Z" fill="#7c5640" />
+    <polygon points="260,135 310,95 360,125 315,145" fill="#b0906c" />
+    <polygon points="310,95 360,125 370,215 315,145" fill="#5e4636" />
+
+    <!-- MAIN ARCH ROOF SPAN (Central Massive Lintel) -->
+    <path d="M 95 125 L 145 55 L 255 50 L 315 110 L 270 145 L 200 115 L 130 140 Z" fill="#7c5640" />
+    <!-- Sunlit Top Surface of Arch -->
+    <polygon points="145,55 255,50 240,85 160,90" fill="#fef08a" />
+    <polygon points="95,125 145,55 160,90 120,135" fill="#b0906c" />
+    <polygon points="255,50 315,110 270,125 240,85" fill="#b0906c" />
+    <!-- Underside Cave-Mouth Shadow of Arch -->
+    <polygon points="120,135 160,90 240,85 270,125 270,145 200,115 130,140" fill="#5e4636" />
+
+    <!-- GROUND THRESHOLD & STEPPING ROCKS -->
+    <!-- Foreground central rock left -->
+    <path d="M 80 400 L 95 360 L 165 355 L 180 400 Z" fill="#7c5640" />
+    <polygon points="95,360 165,355 155,375 105,380" fill="#b0906c" />
+    <!-- Foreground central rock right -->
+    <path d="M 220 400 L 235 360 L 305 365 L 315 400 Z" fill="#7c5640" />
+    <polygon points="235,360 305,365 295,380 245,375" fill="#fef08a" />
+    <!-- Small ground stone -->
+    <ellipse cx="198" cy="388" rx="22" ry="11" fill="#b0906c" />
+    <path d="M 176 388 C 176 394 198 399 220 388 Z" fill="#5e4636" />
+
+    <!-- OVERGROWTH: SHRUBS & BUSHES ON ARCH CREST -->
+    <!-- Left top shrub -->
+    <path d="M 70 120 C 50 110 50 80 70 70 C 70 50 100 45 115 65 C 130 45 160 55 160 75 C 175 80 175 105 155 115 Z" fill="#15803d" />
+    <path d="M 70 120 C 60 115 60 95 75 85 C 90 95 105 85 115 95 C 135 85 150 105 155 115 Z" fill="#3e5a42" />
+
+    <!-- Right top shrub -->
+    <path d="M 240 75 C 245 50 270 40 290 55 C 305 40 335 45 340 70 C 360 75 365 100 345 115 C 335 125 310 120 300 110 C 285 120 255 110 250 95 Z" fill="#15803d" />
+    <path d="M 250 95 C 265 95 280 85 295 95 C 315 85 335 95 345 115 C 320 120 275 115 250 95 Z" fill="#3e5a42" />
+
+    <!-- Crown bush atop center arch -->
+    <path d="M 175 60 C 170 40 190 25 210 30 C 225 15 250 25 250 45 C 265 50 260 70 245 75 C 230 70 190 75 175 60 Z" fill="#15803d" />
+    <circle cx="215" cy="38" r="7" fill="#fef08a" />
+
+    <!-- HANGING JUNGLE VINES (Classic Bengali Cartoon Detail) -->
+    <!-- Long vine left -->
+    <path d="M 125 135 Q 110 180 120 230 Q 125 250 118 275" fill="none" stroke="#1b1410" stroke-width="5" />
+    <!-- Leaves on left vine -->
+    <path d="M 120 170 C 100 165 95 180 115 185 Z" fill="#15803d" />
+    <path d="M 122 200 C 140 195 145 210 123 216 Z" fill="#15803d" />
+    <path d="M 118 235 C 98 235 98 250 119 250 Z" fill="#15803d" />
+    <path d="M 118 275 C 105 290 125 300 125 280 Z" fill="#15803d" />
+
+    <!-- Center-left hanging vine -->
+    <path d="M 155 120 Q 165 160 155 195" fill="none" stroke="#1b1410" stroke-width="5" />
+    <path d="M 158 145 C 175 140 175 155 160 160 Z" fill="#15803d" />
+    <path d="M 156 175 C 140 170 140 185 155 190 Z" fill="#fef08a" />
+
+    <!-- Center-right dangling vine -->
+    <path d="M 235 110 Q 225 150 235 180 Q 240 200 232 225" fill="none" stroke="#1b1410" stroke-width="5" />
+    <path d="M 232 135 C 215 130 215 145 231 150 Z" fill="#15803d" />
+    <path d="M 232 165 C 250 160 250 175 233 180 Z" fill="#15803d" />
+    <path d="M 234 195 C 218 195 218 210 233 210 Z" fill="#fef08a" />
+
+    <!-- Long vine right -->
+    <path d="M 275 135 Q 290 180 280 220 Q 275 245 282 265" fill="none" stroke="#1b1410" stroke-width="5" />
+    <path d="M 283 160 C 300 155 300 170 284 175 Z" fill="#15803d" />
+    <path d="M 280 190 C 262 185 262 200 280 205 Z" fill="#15803d" />
+    <path d="M 280 225 C 298 225 295 240 279 240 Z" fill="#15803d" />
+    <path d="M 282 265 C 295 280 275 290 275 270 Z" fill="#15803d" />
+
+    <!-- BASE MOSS & FOLIAGE TUFTS -->
+    <!-- Left base bush -->
+    <path d="M 10 400 C 5 375 25 365 35 375 C 45 360 65 365 70 385 C 80 375 95 385 90 400 Z" fill="#15803d" />
+    <path d="M 35 375 C 45 385 60 380 70 400 Z" fill="#3e5a42" />
+
+    <!-- Right base bush -->
+    <path d="M 325 400 C 325 380 340 370 355 380 C 365 365 385 370 395 385 C 400 390 395 400 395 400 Z" fill="#15803d" />
+    <polygon points="355,380 370,400 345,400" fill="#3e5a42" />
+
+    <!-- Rock Moss Patches -->
+    <path d="M 45 215 C 60 205 75 210 80 220 C 70 225 55 225 45 215 Z" fill="#3e5a42" />
+    <path d="M 325 210 C 340 200 355 205 360 215 C 350 220 335 220 325 210 Z" fill="#3e5a42" />
+    <path d="M 115 328 C 125 320 135 325 135 335 C 125 340 118 335 115 328 Z" fill="#15803d" />
+
+  </g>
+</svg>

@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Background Upper Mud Shelf (Cel Shadow) -->
+  <path d="M 15 400 L 15 220 C 35 190 85 170 140 185 C 195 200 230 160 285 150 C 340 140 375 165 390 185 L 390 400 Z" 
+        fill="#3e5a42" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+  <!-- Upper Mud Tier Main Body -->
+  <path d="M 20 400 L 20 205 C 50 175 95 155 145 170 C 200 185 240 145 290 135 C 345 125 375 150 385 170 L 385 400 Z" 
+        fill="#5e4636" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+  <!-- River Algae / Moss Patches on Upper Bank -->
+  <path d="M 65 170 C 75 155 95 155 105 165 C 115 150 135 155 140 168 C 130 175 80 180 65 170 Z" 
+        fill="#14532d" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  <path d="M 255 142 C 265 130 285 130 295 140 C 305 128 325 132 330 145 C 315 152 270 152 255 142 Z" 
+        fill="#14532d" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  <path d="M 20 210 C 28 195 40 198 48 208 C 42 218 28 220 20 210 Z" 
+        fill="#3e5a42" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+  <!-- Mid-level Silt Shelf Shadow -->
+  <path d="M 10 400 L 10 260 C 60 240 110 260 165 245 C 225 230 270 250 330 220 C 365 200 385 215 395 235 L 395 400 Z" 
+        fill="#5e4636" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+  <!-- Mid-level Silt Shelf Surface -->
+  <path d="M 10 400 L 10 275 C 65 255 115 272 170 258 C 230 242 275 262 335 232 C 365 218 385 228 395 245 L 395 400 Z" 
+        fill="#7c5640" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+  <!-- Silt Ripple Ridge 1 (Upper) -->
+  <path d="M 60 240 C 100 230 135 245 175 235 C 205 228 230 215 260 220 C 240 232 195 242 165 248 C 125 255 90 250 60 240 Z" 
+        fill="#b0906c" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+  <!-- Wet Clay Slick / River Water Reflection Hollow 1 -->
+  <path d="M 190 200 C 230 190 265 195 285 205 C 265 215 225 218 190 208 C 180 205 182 202 190 200 Z" 
+        fill="#818cf8" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+  <!-- Wet Clay Cel Shadow for Hollow 1 -->
+  <path d="M 210 212 C 245 212 270 208 285 205 C 275 214 245 220 215 218 Z" 
+        fill="#3e5a42" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+  <!-- Lower Mud Terrace Shadow -->
+  <path d="M 5 400 L 5 320 C 55 295 120 320 185 300 C 250 280 305 315 395 285 L 395 400 Z" 
+        fill="#3e5a42" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+  <!-- Lower Mud Terrace Face -->
+  <path d="M 5 400 L 5 332 C 60 310 125 332 190 312 C 255 295 310 328 395 298 L 395 400 Z" 
+        fill="#5e4636" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+  <!-- Broad Mud Ripple Formations (Terraced Silt Striations) -->
+  <path d="M 40 310 C 85 295 130 310 175 300 C 215 290 245 275 285 282 C 245 295 205 308 165 312 C 120 318 75 322 40 310 Z" 
+        fill="#7c5640" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+  <path d="M 235 285 C 275 270 320 280 360 268 C 340 280 305 290 270 292 C 255 292 242 290 235 285 Z" 
+        fill="#b0906c" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+  <!-- Large Wet Mud Puddle / River Water Slump (Sky Reflecting Silt Pool) -->
+  <path d="M 85 335 C 140 320 210 325 270 310 C 310 300 335 312 315 325 C 265 342 195 352 135 350 C 95 348 75 342 85 335 Z" 
+        fill="#818cf8" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+  <!-- Puddle Wet Edge Shadow -->
+  <path d="M 120 348 C 180 350 250 342 300 328 C 315 325 320 328 305 334 C 255 348 185 355 125 352 C 115 351 112 349 120 348 Z" 
+        fill="#3e5a42" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+  <!-- Foreground Wet Bank & Ripple Clods (Base Edge touching y=400) -->
+  <path d="M 0 400 L 0 365 C 45 355 90 375 145 360 C 205 345 260 370 325 350 C 365 338 385 350 400 358 L 400 400 Z" 
+        fill="#3e5a42" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+  <path d="M 0 400 L 0 375 C 50 368 95 385 150 372 C 210 358 265 380 330 362 C 370 352 388 362 400 370 L 400 400 Z" 
+        fill="#5e4636" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+  <!-- Silt Ripple Crest Highlights near base -->
+  <path d="M 30 380 C 65 372 95 380 130 375 C 105 385 70 388 30 380 Z" 
+        fill="#7c5640" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+  <path d="M 180 375 C 220 365 260 375 295 368 C 265 380 230 382 180 375 Z" 
+        fill="#7c5640" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+  <!-- Wet Silt Clay Balls / Clumps (Polimati Gutke) -->
+  <ellipse cx="65" cy="358" rx="14" ry="8" fill="#7c5640" stroke="#1b1410" stroke-width="4" />
+  <path d="M 55 360 C 62 353 73 353 77 358 C 73 363 60 364 55 360 Z" fill="#b0906c" stroke="#1b1410" stroke-width="4" />
+
+  <ellipse cx="160" cy="285" rx="16" ry="9" fill="#5e4636" stroke="#1b1410" stroke-width="5" />
+  <ellipse cx="340" cy="340" rx="20" ry="10" fill="#7c5640" stroke="#1b1410" stroke-width="5" />
+  <path d="M 326 341 C 335 334 350 334 356 340 C 350 346 334 347 326 341 Z" fill="#b0906c" stroke="#1b1410" stroke-width="4" />
+
+  <ellipse cx="230" cy="360" rx="12" ry="7" fill="#3e5a42" stroke="#1b1410" stroke-width="4" />
+
+  <!-- River Algae Sprout on Wet Edge -->
+  <path d="M 345 385 C 340 370 352 362 358 372 C 365 360 378 365 375 380 C 385 372 395 380 390 390 Z" 
+        fill="#14532d" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+  <path d="M 125 382 C 122 372 130 368 135 375 C 140 368 148 370 146 380 Z" 
+        fill="#14532d" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+  <!-- Mud Crack / Water Inflow Ripple Grooves -->
+  <path d="M 110 270 Q 125 285 115 298" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round" />
+  <path d="M 280 235 Q 295 250 290 262" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round" />
+  <path d="M 205 325 Q 212 338 222 345" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round" />
+</svg>

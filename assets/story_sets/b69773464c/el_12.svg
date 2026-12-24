@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Water Background Layer at Base -->
+  <path d="M 120,380 Q 200,350 280,355 Q 350,360 405,345 L 405,400 L 120,400 Z" fill="#818cf8" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M 140,400 Q 220,370 310,375 Q 365,378 405,370 L 405,400 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Riverbank Mud Base (Touches bottom y=400) -->
+  <path d="M -5,400 L -5,315 Q 50,310 95,335 Q 135,355 165,400 Z" fill="#5e4636" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M -5,400 L -5,350 Q 40,345 80,365 Q 120,385 135,400 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Grass Tufts on Riverbank (Behind Mooring Post) -->
+  <path d="M 10,320 Q 5,280 20,260 Q 25,290 30,320 Z" fill="#14532d" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 25,320 Q 30,270 45,250 Q 45,285 40,322 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 38,325 Q 55,275 70,265 Q 62,295 52,328 Z" fill="#14532d" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Mooring Wooden Post -->
+  <g>
+    <!-- Post Shadow / Back -->
+    <path d="M 52,365 L 45,200 L 62,196 L 73,360 Z" fill="#5e4636" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Post Front Cel Shade -->
+    <path d="M 52,365 L 45,200 L 53,198 L 62,363 Z" fill="#7c5640" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Post Cut Top Flat Surface -->
+    <ellipse cx="53" cy="198" rx="9" ry="5" fill="#b0906c" stroke="#1b1410" stroke-width="4"/>
+  </g>
+
+  <!-- Foreground Grass on Bank -->
+  <path d="M 70,345 Q 85,300 105,290 Q 95,325 85,352 Z" fill="#14532d" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 85,355 Q 110,315 125,310 Q 115,340 100,365 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Boat Structure -->
+  <!-- Interior Dark Void of Hull -->
+  <path d="M 75,230 Q 130,290 230,295 Q 320,290 380,215 Q 310,270 225,270 Q 140,265 75,230 Z" fill="#1b1410" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Inner Deck Ribs / Wood Planks -->
+  <path d="M 88,242 L 105,266 L 98,268 L 82,244 Z" fill="#5e4636" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 112,256 L 132,277 L 125,279 L 106,258 Z" fill="#7c5640" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 330,274 L 350,250 L 356,253 L 336,276 Z" fill="#7c5640" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 352,248 L 370,225 L 375,228 L 358,251 Z" fill="#5e4636" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Main Boat Outer Hull: Bottom Plank (Cel Shade Dark) -->
+  <path d="M 75,230 Q 130,325 220,360 Q 305,350 380,215 Q 295,320 215,330 Q 135,315 75,230 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Main Boat Outer Hull: Middle Plank -->
+  <path d="M 75,230 Q 135,315 215,330 Q 295,320 380,215 Q 300,295 220,305 Q 140,295 75,230 Z" fill="#5e4636" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Main Boat Outer Hull: Top Sheer Plank -->
+  <path d="M 75,230 Q 140,295 220,305 Q 300,295 380,215 Q 315,280 220,285 Q 135,275 75,230 Z" fill="#7c5640" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Pointed Bow and Stern Caps (Pithali/Tin plates traditional to country boats) -->
+  <path d="M 75,230 Q 90,240 102,250 L 96,258 Q 82,245 75,230 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 380,215 Q 365,228 350,240 L 354,248 Q 370,233 380,215 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Long Steering Oar (Boitha) Resting on Boat -->
+  <g>
+    <!-- Handle extending forward -->
+    <path d="M 195,268 L 345,185 L 350,192 L 200,275 Z" fill="#b0906c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Heart / Leaf Shaped Paddle Blade sticking out at Stern -->
+    <path d="M 345,185 Q 360,150 385,140 Q 380,170 350,192 Z" fill="#b0906c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 350,182 Q 365,155 385,140 Q 375,160 350,192 Z" fill="#7c5640" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Woven Bamboo Canopy (Chhoi / Hood) -->
+  <!-- Dark Interior under Canopy -->
+  <path d="M 155,270 Q 150,185 185,145 Q 195,190 190,272 Z" fill="#1b1410" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Roof Segments (Bamboo slats arched over bamboo frame) -->
+  <!-- Arch Segment 1 -->
+  <path d="M 165,271 C 160,180 185,140 205,140 L 225,140 C 205,140 180,180 185,273 Z" fill="#b0906c" stroke="#1b1410" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M 175,272 C 170,230 185,200 195,195 L 205,273 Z" fill="#7c5640" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Arch Segment 2 -->
+  <path d="M 205,140 L 235,140 C 215,185 220,240 225,274 L 185,273 C 180,180 205,140 205,140 Z" fill="#b0906c" stroke="#1b1410" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M 215,274 C 210,225 220,185 235,180 L 225,274 Z" fill="#7c5640" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Arch Segment 3 -->
+  <path d="M 235,140 L 265,142 C 245,185 250,240 255,274 L 225,274 C 220,240 215,185 235,140 Z" fill="#b0906c" stroke="#1b1410" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M 245,274 C 240,225 250,185 265,182 L 255,274 Z" fill="#7c5640" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Arch Segment 4 -->
+  <path d="M 265,142 L 295,148 C 280,190 280,240 285,272 L 255,274 C 250,240 245,185 265,142 Z" fill="#b0906c" stroke="#1b1410" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M 275,273 C 270,225 280,190 295,187 L 285,272 Z" fill="#7c5640" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Arch Segment 5 (Aft Back Curve) -->
+  <path d="M 295,148 C 315,155 320,195 308,268 L 285,272 C 280,240 280,190 295,148 Z" fill="#7c5640" stroke="#1b1410" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M 302,152 C 318,175 315,225 308,268 L 298,270 C 308,220 305,175 295,148 Z" fill="#5e4636" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Horizontal Bamboo Reinforcing Ribs across Canopy -->
+  <path d="M 172,175 Q 235,170 310,182" fill="none" stroke="#1b1410" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M 180,225 Q 240,225 298,232" fill="none" stroke="#1b1410" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Mooring Ring on Boat Prow -->
+  <ellipse cx="80" cy="235" rx="5" ry="7" fill="#3e5a42" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Mooring Rope (Jute Rope Tied from Post to Boat Prow) -->
+  <!-- Turns wrapped around post -->
+  <path d="M 43,235 C 40,245 65,248 65,238 C 65,230 42,230 43,242 C 43,252 68,252 67,242" fill="none" stroke="#1b1410" stroke-width="7" stroke-linecap="round"/>
+  <path d="M 43,235 C 40,245 65,248 65,238 C 65,230 42,230 43,242 C 43,252 68,252 67,242" fill="none" stroke="#b0906c" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Hanging Slack Rope Drape -->
+  <path d="M 64,245 Q 65,280 78,237" fill="none" stroke="#1b1410" stroke-width="7" stroke-linecap="round"/>
+  <path d="M 64,245 Q 65,280 78,237" fill="none" stroke="#b0906c" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Loose Rope Tail dangling down Post -->
+  <path d="M 52,248 Q 48,275 55,295" fill="none" stroke="#1b1410" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 52,248 Q 48,275 55,295" fill="none" stroke="#b0906c" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Water Surface Details & Cel Ripples near Boat Base -->
+  <path d="M 180,368 Q 230,360 270,365" fill="none" stroke="#1b1410" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M 285,362 Q 330,358 375,368" fill="none" stroke="#1b1410" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M 210,388 Q 260,382 310,386" fill="none" stroke="#1b1410" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- River Droplet/Highlight Shape -->
+  <path d="M 150,382 Q 170,378 185,384 Q 170,388 150,382 Z" fill="#818cf8" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 330,380 Q 355,376 370,382 Q 350,386 330,380 Z" fill="#818cf8" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+</svg>

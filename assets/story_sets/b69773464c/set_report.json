@@ -1,0 +1,47 @@
+{
+ "ok": true,
+ "sets": [
+  {
+   "scene": 8,
+   "place": "dark bamboo forest trail to cave",
+   "hour": 1.0,
+   "weather": "clear",
+   "file": "set_08.jpg"
+  },
+  {
+   "scene": 17,
+   "place": "forest cave mouth exterior",
+   "hour": 5.5,
+   "weather": "clear",
+   "file": "set_17.jpg"
+  },
+  {
+   "scene": 19,
+   "place": "Radhanagar Ganges riverbank",
+   "hour": 18.0,
+   "weather": "clear",
+   "file": "set_19.jpg"
+  }
+ ],
+ "elements": {
+  "gemini": 9,
+  "procedural": 7
+ },
+ "dir": "/home/runner/work/horror-story-bot/horror-story-bot/assets/story_sets/b69773464c",
+ "vehicles": [
+  "moored wooden boat"
+ ],
+ "props": [
+  "hurricane lantern",
+  "court legal notice brown envelope tied with red thread",
+  "wet red cotton gamchha",
+  "flat plastic heart medicine pill bottle",
+  "rudraksha beads necklace",
+  "terracotta clay oil lamps (pradip)",
+  "wooden matchbox and matchstick",
+  "canvas shoulder bag",
+  "unfolded paper land deed document",
+  "earthenware water kalash"
+ ],
+ "reference": true
+}

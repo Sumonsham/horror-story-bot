@@ -8537,7 +8537,7 @@
    "yt_views": 1,
    "yt_avg_s": 172,
    "yt_avg_pct": 19.7,
-   "checked": "2026-12-21T02:34+00:00"
+   "checked": "2026-12-24T08:35+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -8680,7 +8680,7 @@
    "yt_avg_s": 166,
    "yt_avg_pct": 15.3,
    "yt_drop_at": 3,
-   "checked": "2026-12-21T02:34+00:00"
+   "checked": "2026-12-24T08:35+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -9477,7 +9477,7 @@
    "yt_views": 3,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-21T02:34+00:00"
+   "checked": "2026-12-24T08:35+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -9501,7 +9501,7 @@
    "yt_views": 38,
    "yt_avg_s": 23,
    "yt_avg_pct": 50.7,
-   "checked": "2026-12-21T02:34+00:00"
+   "checked": "2026-12-24T08:35+00:00"
   }
  },
  {
@@ -9624,7 +9624,7 @@
    "yt_views": 1,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-21T02:34+00:00"
+   "checked": "2026-12-24T08:35+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -10556,12 +10556,12 @@
   "stats": {
    "likes": 0,
    "comments": 2,
-   "views": 3,
+   "views": 5,
    "length_s": 1886,
-   "yt_views": 1,
-   "yt_avg_s": 83,
-   "yt_avg_pct": 4.4,
-   "checked": "2026-12-21T02:34+00:00"
+   "yt_views": 3,
+   "yt_avg_s": 669,
+   "yt_avg_pct": 35.5,
+   "checked": "2026-12-24T08:35+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -10738,13 +10738,13 @@
   "stats": {
    "likes": 2,
    "comments": 2,
-   "views": 54,
+   "views": 63,
    "length_s": 1224,
-   "yt_views": 51,
-   "yt_avg_s": 200,
-   "yt_avg_pct": 16.4,
+   "yt_views": 58,
+   "yt_avg_s": 201,
+   "yt_avg_pct": 16.5,
    "yt_drop_at": 3,
-   "checked": "2026-12-21T02:34+00:00"
+   "checked": "2026-12-24T08:35+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -11400,12 +11400,12 @@
   "stats": {
    "likes": 0,
    "comments": 2,
-   "views": 3,
+   "views": 6,
    "length_s": 1480,
-   "yt_views": 3,
+   "yt_views": 4,
    "yt_avg_s": 8,
    "yt_avg_pct": 0.6,
-   "checked": "2026-12-21T02:34+00:00"
+   "checked": "2026-12-24T08:35+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -11582,7 +11582,7 @@
    "yt_views": 2,
    "yt_avg_s": 1,
    "yt_avg_pct": 0.1,
-   "checked": "2026-12-21T02:34+00:00"
+   "checked": "2026-12-24T08:35+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -11746,7 +11746,7 @@
    "yt_views": 3,
    "yt_avg_s": 16,
    "yt_avg_pct": 0.9,
-   "checked": "2026-12-21T02:34+00:00"
+   "checked": "2026-12-24T08:35+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -11768,7 +11768,7 @@
    "yt_views": 1,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-21T02:34+00:00"
+   "checked": "2026-12-24T08:35+00:00"
   }
  },
  {
@@ -12594,10 +12594,10 @@
    "comments": 2,
    "views": 3,
    "length_s": 2508,
-   "yt_views": 2,
-   "yt_avg_s": 5,
-   "yt_avg_pct": 0.2,
-   "checked": "2026-12-21T02:34+00:00"
+   "yt_views": 3,
+   "yt_avg_s": 10,
+   "yt_avg_pct": 0.4,
+   "checked": "2026-12-24T08:35+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -12767,13 +12767,13 @@
   "stats": {
    "likes": 1,
    "comments": 2,
-   "views": 42,
+   "views": 43,
    "length_s": 1715,
-   "yt_views": 41,
+   "yt_views": 42,
    "yt_avg_s": 93,
    "yt_avg_pct": 5.4,
    "yt_drop_at": 3,
-   "checked": "2026-12-21T02:34+00:00"
+   "checked": "2026-12-24T08:35+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -13753,13 +13753,13 @@
   "stats": {
    "likes": 1,
    "comments": 2,
-   "views": 32,
+   "views": 36,
    "length_s": 1344,
-   "yt_views": 29,
-   "yt_avg_s": 45,
-   "yt_avg_pct": 3.4,
+   "yt_views": 35,
+   "yt_avg_s": 42,
+   "yt_avg_pct": 3.1,
    "yt_drop_at": 3,
-   "checked": "2026-12-21T02:34+00:00"
+   "checked": "2026-12-24T08:35+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -14427,12 +14427,13 @@
   "stats": {
    "likes": 1,
    "comments": 2,
-   "views": 73,
+   "views": 115,
    "length_s": 2410,
-   "yt_views": 3,
-   "yt_avg_s": 17,
-   "yt_avg_pct": 0.7,
-   "checked": "2026-12-21T02:34+00:00"
+   "yt_views": 107,
+   "yt_avg_s": 66,
+   "yt_avg_pct": 2.8,
+   "yt_drop_at": 3,
+   "checked": "2026-12-24T08:35+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -15362,11 +15363,12 @@
   "stats": {
    "likes": 0,
    "comments": 1,
-   "views": 71,
+   "views": 115,
    "length_s": 1337,
-   "yt_views": 71,
-   "yt_analytics_wait": true,
-   "checked": "2026-12-23T08:35+00:00"
+   "yt_views": 8,
+   "yt_avg_s": 64,
+   "yt_avg_pct": 4.8,
+   "checked": "2026-12-24T08:35+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -15516,13 +15518,13 @@
   "district": "purulia",
   "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-22-14.mp4",
   "stats": {
-   "likes": 0,
+   "likes": 1,
    "comments": 1,
-   "views": 6,
+   "views": 26,
    "length_s": 1231,
-   "yt_views": 6,
+   "yt_views": 26,
    "yt_analytics_wait": true,
-   "checked": "2026-12-23T02:34+00:00"
+   "checked": "2026-12-24T08:35+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -15706,13 +15708,7 @@
   "date": "2026-12-23T05:25+00:00",
   "lang": "bn",
   "slot": "2026-12-23@14",
-  "pending_comments": [
-   {
-    "id": "1512562437687134",
-    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1615768857251715",
-    "after": 1798086900.0
-   }
-  ],
+  "pending_comments": [],
   "pub_off": 0,
   "source": null,
   "idea_used": null,
@@ -15842,6 +15838,10 @@
    "yt_views": 4,
    "yt_analytics_wait": true,
    "checked": "2026-12-24T02:33+00:00"
+  },
+  "title_test": {
+   "result": "kept",
+   "views": 24
   }
  },
  {
@@ -15979,7 +15979,16 @@
   "hook_style": "voice",
   "diary": "লোকবিশ্বাস অনুযায়ী, গভীর রাতে অপরিচিত বা মৃত মানুষের গলায় নাম ধরে ডাকলে সাড়া দিতে নেই, কারণ একে 'নিতি-ডাক' বা অশরীরীর মায়াবী আহ্বান মনে করা হয়। বাংলার গ্রামীণ সংস্কৃতিতে কুয়াশাচ্ছন্ন রাতে বা নির্জন বাঁশবাগানের পাশে এই ধরণের শব্দ শোনার নানা আতঙ্ক প্রচলিত আছে।",
   "district": "nadia",
-  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-23-20.mp4"
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-23-20.mp4",
+  "stats": {
+   "likes": 0,
+   "comments": 1,
+   "views": 2,
+   "length_s": 1085,
+   "yt_views": 2,
+   "yt_analytics_wait": true,
+   "checked": "2026-12-24T08:35+00:00"
+  }
  },
  {
   "date": "2026-12-24T04:41+00:00",
@@ -15995,10 +16004,6 @@
     "id": "1608551064651277",
     "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=4686117158381313",
     "after": 1798173300.0
-   },
-   {
-    "id": "4686117158381313",
-    "text": "এমন বন্ধ বাসে অতর্কিতে আলো নিভে গেলে আপনি কী করতেন? কমেন্টে জানান! 😱\n\n📢 নতুন গল্পের খবর সবার আগে পেতে আমাদের Telegram চ্যানেলে যোগ দিন: https://t.me/dailyhorrorstory\n💬 গল্প নিয়ে রাতের আড্ডা: https://t.me/dailyhorroradda\n\n🗺️ বাংলার ভূতের মানচিত্র - আপনার জেলার গল্প খুঁজুন: https://sumonsham.github.io/horror-story-bot/map/"
    }
   ],
   "pub_off": 0,
@@ -16134,5 +16139,172 @@
   "diary": "লোকবিশ্বাস অনুযায়ী, নদীর আশপাশে বা কুয়াশাচ্ছন্ন রাতে অশুভ শক্তি বা নিশির ডাক মানুষকে বিভ্রান্ত করে ভুল পথে টানে।",
   "district": "n24",
   "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-24-14.mp4"
+ },
+ {
+  "date": "2026-12-24T11:55+00:00",
+  "lang": "bn",
+  "slot": "2026-12-24@20",
+  "pending_comments": [
+   {
+    "id": "1185321404010756",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1012034574923001",
+    "after": 1798123500.0
+   },
+   {
+    "id": "1919453652401713",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1012034574923001",
+    "after": 1798194900.0
+   },
+   {
+    "id": "1012034574923001",
+    "text": "গৌতমের কি এই শাস্তি পাওয়া উচিত ছিল? আপনার মন্তব্য লিখে জানান! 💀\n\n📢 নতুন গল্পের খবর সবার আগে পেতে আমাদের Telegram চ্যানেলে যোগ দিন: https://t.me/dailyhorrorstory\n💬 গল্প নিয়ে রাতের আড্ডা: https://t.me/dailyhorroradda\n\n🗺️ বাংলার ভূতের মানচিত্র - আপনার জেলার গল্প খুঁজুন: https://sumonsham.github.io/horror-story-bot/map/"
+   }
+  ],
+  "pub_off": 0,
+  "source": null,
+  "idea_used": null,
+  "trend_used": null,
+  "len_arm": null,
+  "listener_score": 4.6,
+  "fresh": null,
+  "style_pick": {
+   "sample": "style_sample_2.mp3",
+   "why": "horror, story",
+   "also": null
+  },
+  "discovery_id": null,
+  "story_class": null,
+  "true_sources": null,
+  "crossover": null,
+  "opening": "place",
+  "category": "notun",
+  "question_post": null,
+  "title_b": "পৌষের অভিশপ্ত রাত: হরধন আচার্যের উইল | 💀",
+  "theme": "a NEW story modelled on TODAY'S MODEL (the trending video described below)",
+  "format": "classic third-person radio-drama narration",
+  "part": 0,
+  "continues": false,
+  "series_id": null,
+  "title": "পৌষের শেষ উইল | The Riverbank Curse | 💀 Bengali Horror Story",
+  "festival": null,
+  "summary": "পৌষের কনকনে শীতের রাতে গঙ্গার কোলঘেঁষা রাধানগর গ্রামের পুরোনো বাড়িতে ফিরল দুই ভাই। কিন্তু পৈতৃক ভিটে বিক্রির নোটিশ খুলতেই শুরু হলো আতঙ্কের রূপকথা! হরধন আচার্যের অকালমৃত্যুর নেপথ্যে কি লুকিয়ে আছে ভাইয়ের কোনো গোপন চক্রান্ত? নাকি গঙ্গার তলের অভিশপ্ত কাদা আজ ছিনিয়ে নেবে সব?",
+  "sequel_of": null,
+  "best_comment_id": null,
+  "special": "",
+  "viewer_story_id": null,
+  "classic_id": null,
+  "episode_summary": null,
+  "karna_origin": null,
+  "hidden": 0,
+  "mystery_answer": 0,
+  "facebook": "1012034574923001",
+  "youtube": "go_Zz2trLw4",
+  "fb_reel": "1185321404010756",
+  "fb_story": "1190777493709619",
+  "fb_reel2": "1919453652401713",
+  "yt_short": "RfdXtGYi3Fo",
+  "thumb_src": "bot",
+  "timeline": {
+   "len": 1213,
+   "parts": [
+    [
+     0,
+     "⚡ ঝলক"
+    ],
+    [
+     6,
+     "শুরু"
+    ],
+    [
+     32,
+     "পৌষের অভিশাপ"
+    ],
+    [
+     125,
+     "পৈতৃক ভিটে"
+    ],
+    [
+     181,
+     "কাদার পায়ের ছাপ"
+    ],
+    [
+     251,
+     "মাতঙ্গী মার আগমন"
+    ],
+    [
+     296,
+     "মাতঙ্গী মার আগমন"
+    ],
+    [
+     338,
+     "ভেজা গামছার সুতো"
+    ],
+    [
+     397,
+     "খালি ওষুধের শিশি"
+    ],
+    [
+     453,
+     "অন্ধকার বনের পথ"
+    ],
+    [
+     524,
+     "গুহার ভিতর সাধনা"
+    ],
+    [
+     587,
+     "প্রেতাত্মার আবির্ভাব"
+    ],
+    [
+     656,
+     "রুদ্ধ গুহা ও পলায়ন"
+    ],
+    [
+     706,
+     "সত্য প্রকাশ ও রক্তচিহ্ন"
+    ],
+    [
+     765,
+     "উইলের গোপন চুক্তি"
+    ],
+    [
+     825,
+     "প্রতিশোধের গ্রাস"
+    ],
+    [
+     890,
+     "প্রমাণ ও অট্টহাসি"
+    ],
+    [
+     935,
+     "আত্মার মুক্তি ও অভিশাপ"
+    ],
+    [
+     994,
+     "ভোরের পথ ও অশুভ ভিটে"
+    ],
+    [
+     1056,
+     "পৌষের শেষ পরিণাম"
+    ],
+    [
+     1123,
+     "উপসংহার"
+    ]
+   ]
+  },
+  "hook_style": "voice",
+  "diary": "লোকবিশ্বাস অনুযায়ী, পৌষ সংক্রান্তি বা শীতের শেষ লগ্নে নদী ও শ্মশানের সংযোগস্থলের আশেপাশে অশরীরী আত্মারা ঘোরাফেরা করে এবং পৈতৃক সম্পত্তি বা উইল নিয়ে লোভ করলে বংশের অপমৃত্যু ঘটে।",
+  "district": "hooghly",
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-24-20.mp4"
+ },
+ {
+  "date": "2026-12-24T11:57+00:00",
+  "lang": "bn",
+  "kind": "old_short",
+  "from_video": "bXOFGINP0qc",
+  "title": "নিংঘার অভিশপ্ত রেশন ঘর 😱 #shorts",
+  "youtube": "yHp6AqFFqMI",
+  "facebook": null
  }
 ]

@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Far River Water & Silt Flow -->
+  <path d="M 20 250 C 90 235 180 255 270 240 C 330 230 380 240 400 245 L 400 310 C 350 305 280 320 200 310 C 110 320 50 300 10 315 Z" fill="#b0906c" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Distant Morning Ganges Fog Bank -->
+  <path d="M 50 220 C 65 200 95 200 115 215 C 135 195 175 190 195 210 C 220 195 260 200 275 220 C 300 210 335 215 350 235 C 310 245 250 240 210 248 C 160 240 100 250 50 220 Z" fill="#fef08a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  
+  <!-- Midground Misty Water Sheet -->
+  <path d="M 0 285 C 80 270 170 295 250 275 C 320 260 370 275 400 270 L 400 345 C 360 350 320 330 260 345 C 180 350 110 335 0 355 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M 30 295 C 90 285 150 300 220 290 C 270 282 320 292 360 285" fill="none" stroke="#fef08a" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Bamboo Mooring Posts Driven into Silt -->
+  <g>
+    <!-- Left Small Pole -->
+    <polygon points="95,245 107,243 97,330 87,330" fill="#7c5640" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <line x1="93" y1="265" x2="105" y2="263" stroke="#1b1410" stroke-width="4"/>
+    <line x1="90" y1="295" x2="101" y2="293" stroke="#1b1410" stroke-width="4"/>
+    <!-- Tilted Mooring Bamboo -->
+    <polygon points="135,210 148,206 132,325 120,323" fill="#b0906c" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="127,250 141,246 138,268 125,271" fill="#7c5640" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <line x1="133" y1="230" x2="145" y2="226" stroke="#1b1410" stroke-width="5"/>
+    <line x1="123" y1="295" x2="135" y2="292" stroke="#1b1410" stroke-width="5"/>
+    <!-- Mooring Rope Loop -->
+    <path d="M 127 258 C 110 265 110 285 126 280 C 135 278 145 285 140 295 C 135 305 115 305 110 295" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Mid-River Low Drifting Fog -->
+  <path d="M -10 325 C 20 310 50 310 70 325 C 95 315 130 315 145 330 C 175 320 210 325 225 340 C 185 348 135 342 105 350 C 65 345 25 355 -10 340 Z" fill="#fef08a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Ganges Mud Shoreline (Main Bank Structure) -->
+  <!-- Deep Bottom Mud Layer -->
+  <path d="M 0 350 C 90 340 160 355 230 335 C 295 320 350 325 400 310 L 400 400 L 0 400 Z" fill="#5e4636" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Upper Mud Step / Alluvial Ridge (Char) -->
+  <path d="M 120 365 C 180 345 250 330 320 310 C 365 298 385 285 400 280 L 400 380 C 340 385 270 375 210 395 C 170 400 140 400 120 400 Z" fill="#7c5640" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Sandy Clay Bank Top Surface -->
+  <path d="M 175 350 C 230 330 290 315 355 290 C 380 280 395 275 400 270 L 400 335 C 360 345 310 340 260 355 C 220 368 195 365 175 350 Z" fill="#b0906c" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Wet Shoreline Clay Lumps / Silt Slabs -->
+  <ellipse cx="80" cy="375" rx="35" ry="12" fill="#5e4636" stroke="#1b1410" stroke-width="5"/>
+  <ellipse cx="75" cy="373" rx="22" ry="6" fill="#7c5640" stroke="#1b1410" stroke-width="4"/>
+
+  <ellipse cx="165" cy="385" rx="28" ry="9" fill="#5e4636" stroke="#1b1410" stroke-width="5"/>
+  <ellipse cx="255" cy="375" rx="40" ry="12" fill="#7c5640" stroke="#1b1410" stroke-width="5"/>
+  <ellipse cx="260" cy="372" rx="25" ry="6" fill="#b0906c" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- River Water Lapping Foreground Edge -->
+  <path d="M 0 382 C 40 375 75 390 115 382 C 140 378 155 388 175 395 L 175 400 L 0 400 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M 15 388 C 45 382 70 392 95 388" fill="none" stroke="#fef08a" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Foreground Morning Mist Wisp over Mud -->
+  <path d="M 85 395 C 110 380 140 382 160 392 C 180 385 210 388 230 400 L 85 400 Z" fill="#fef08a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Riverside Reeds and Tall Grass (Kash Grass & Marsh Bush) -->
+  <!-- Deep Cel-shaded Grass Blades (Back) -->
+  <g>
+    <path d="M 320 310 C 305 250 280 210 240 180 C 270 210 285 255 295 310 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 335 305 C 330 230 320 180 290 140 C 315 185 325 240 325 305 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 360 290 C 370 210 350 160 310 115 C 345 160 365 220 350 290 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 380 280 C 400 200 395 150 370 100 C 400 150 405 220 375 280 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Main Bright Green Grass Blades / Sedges (Foreground Leaves) -->
+  <g>
+    <!-- Left Arcing Leaf -->
+    <path d="M 310 320 C 280 270 240 240 180 225 C 235 245 270 285 290 325 Z" fill="#15803d" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Leaf Spine Shading -->
+    <path d="M 290 325 C 270 285 235 245 180 225 C 210 245 245 280 265 325 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Upright Tall Reeds -->
+    <path d="M 330 315 C 325 245 300 190 260 150 C 295 195 315 250 315 315 Z" fill="#15803d" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 350 300 C 355 220 340 165 300 120 C 335 165 345 225 335 300 Z" fill="#15803d" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    
+    <!-- Arching Kash Grass Feathery Plumes (Wild River Grass Spikes) -->
+    <path d="M 300 120 C 295 105 285 95 270 90 C 280 105 285 115 285 125 Z" fill="#fef08a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 260 150 C 250 140 235 135 220 135 C 235 145 245 155 248 165 Z" fill="#fef08a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Right Drooping Broad Marsh Foliage -->
+    <path d="M 355 310 C 380 260 405 240 420 235 C 405 255 385 285 370 315 Z" fill="#15803d" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 340 325 C 365 285 380 275 410 265 C 385 285 370 305 355 330 Z" fill="#15803d" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Center Bush Clump at Mud Base -->
+    <path d="M 295 340 C 285 315 295 295 315 290 C 325 285 340 285 350 295 C 365 285 385 290 390 305 C 400 315 395 335 380 345 C 350 355 320 350 295 340 Z" fill="#15803d" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Bush Cel Shade Tone -->
+    <path d="M 310 342 C 325 330 350 330 375 345 C 350 352 325 350 310 342 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Kash Phool (Bengali White/Cream River Reed Fluff) -->
+  <g>
+    <path d="M 370 100 C 365 80 350 70 335 65 C 350 80 355 95 355 110 Z" fill="#fef08a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 335 65 C 345 60 355 55 350 45 C 340 52 335 58 330 65 Z" fill="#fef08a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Small Shrub on Left Shore Edge -->
+  <g>
+    <path d="M 60 370 C 50 350 60 335 75 335 C 85 330 100 335 105 345 C 115 340 125 350 120 365 C 110 375 80 380 60 370 Z" fill="#15803d" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 75 372 C 85 362 100 365 112 368 C 100 375 85 376 75 372 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+</svg>
