@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <g id="bg-signal-post">
+    <!-- Concrete base / foundation on the ground -->
+    <path d="M160,370 L240,370 L250,400 L150,400 Z" fill="#5e4636" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M170,370 L230,370 L235,385 L165,385 Z" fill="#7c5640" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Main iron lattice pole (vertical outer beams) -->
+    <path d="M185,50 L195,50 L195,370 L185,370 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M205,50 L215,50 L215,370 L205,370 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Cross bracing / lattice structure -->
+    <!-- Segment 1 (bottom) -->
+    <path d="M195,370 L205,330" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+    <path d="M205,370 L195,330" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+    <!-- Segment 2 -->
+    <path d="M195,330 L205,290" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+    <path d="M205,330 L195,290" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+    <!-- Segment 3 -->
+    <path d="M195,290 L205,250" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+    <path d="M205,290 L195,250" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+    <!-- Segment 4 -->
+    <path d="M195,250 L205,210" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+    <path d="M205,250 L195,210" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+    <!-- Segment 5 -->
+    <path d="M195,210 L205,170" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+    <path d="M205,210 L195,170" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+    <!-- Segment 6 -->
+    <path d="M195,170 L205,130" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+    <path d="M205,170 L195,130" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+    <!-- Segment 7 -->
+    <path d="M195,130 L205,90" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+    <path d="M205,130 L195,90" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+    <!-- Segment 8 (top) -->
+    <path d="M195,90 L205,50" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+    <path d="M205,90 L195,50" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+
+    <!-- Horizontal reinforcement bars -->
+    <rect x="182" y="328" width="36" height="6" fill="#284a2c" stroke="#1b1410" stroke-width="4" rx="2"/>
+    <rect x="182" y="248" width="36" height="6" fill="#284a2c" stroke="#1b1410" stroke-width="4" rx="2"/>
+    <rect x="182" y="168" width="36" height="6" fill="#284a2c" stroke="#1b1410" stroke-width="4" rx="2"/>
+    <rect x="182" y="88" width="36" height="6" fill="#284a2c" stroke="#1b1410" stroke-width="4" rx="2"/>
+
+    <!-- Maintenance ladder running up one side -->
+    <line x1="222" y1="60" x2="222" y2="360" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+    <line x1="212" y1="80" x2="222" y2="80" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+    <line x1="212" y1="120" x2="222" y2="120" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+    <line x1="212" y1="160" x2="222" y2="160" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+    <line x1="212" y1="200" x2="222" y2="200" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+    <line x1="212" y1="240" x2="222" y2="240" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+    <line x1="212" y1="280" x2="222" y2="280" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+    <line x1="212" y1="320" x2="222" y2="320" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Platform / catwalk near the top -->
+    <path d="M165,110 L235,110 L240,125 L160,125 Z" fill="#b0906c" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M165,125 L175,145 L225,145 L235,125 Z" fill="#7c5640" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Catwalk railing -->
+    <path d="M160,110 L160,90 L240,90 L240,110" fill="none" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+    <line x1="185" y1="90" x2="185" y2="110" stroke="#1b1410" stroke-width="4"/>
+    <line x1="215" y1="90" x2="215" y2="110" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Signal arm mechanism bracket mounted near top -->
+    <path d="M200,50 L200,30 L230,30 L230,50 Z" fill="#284a2c" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Semaphore Signal Arm (extended horizontally to the right) -->
+    <path d="M225,35 L330,25 L330,65 L225,55 Z" fill="#ffd9a6" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Cel-shade detail on signal arm -->
+    <path d="M275,30 L330,25 L330,45 L275,50 Z" fill="#b0906c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Diagonal white/contrast stripe typical of semaphore arms -->
+    <polygon points="255,33 280,31 270,53 245,55" fill="#3e5a42" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Unlit Signal Lamp Housing (mounted above the arm) -->
+    <path d="M185,15 L215,15 L220,35 L180,35 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Lamp Visor / Hood -->
+    <path d="M175,15 L225,15 L215,5 L185,5 Z" fill="#284a2c" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Unlit Lens (dark muted tone) -->
+    <circle cx="200" cy="25" r="10" fill="#5e4636" stroke="#1b1410" stroke-width="4"/>
+  </g>
+</svg>

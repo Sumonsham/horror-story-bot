@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Night Wall Background Panels Between Pilasters -->
+  <rect x="75" y="210" width="250" height="190" fill="#0d1f12" stroke="#1b1410" stroke-width="5"/>
+  <rect x="95" y="235" width="95" height="165" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+  <rect x="210" y="235" width="95" height="165" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+  
+  <!-- Wall Arch Insets (Bengali Folk Arch Profile) -->
+  <path d="M 105 400 L 105 285 Q 142 245 180 285 L 180 400 Z" fill="#0d1f12" stroke="#1b1410" stroke-width="4"/>
+  <path d="M 220 400 L 220 285 Q 257 245 295 285 L 295 400 Z" fill="#0d1f12" stroke="#1b1410" stroke-width="4"/>
+  
+  <!-- Inset Decorative Red Rosettes in Wall Niches -->
+  <circle cx="142" cy="300" r="14" fill="#ff2244" stroke="#1b1410" stroke-width="4"/>
+  <circle cx="142" cy="300" r="6" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+  <circle cx="257" cy="300" r="14" fill="#ff2244" stroke="#1b1410" stroke-width="4"/>
+  <circle cx="257" cy="300" r="6" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Left Pilaster Base and Shaft (touching bottom y=400) -->
+  <rect x="15" y="375" width="65" height="25" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="22" y="355" width="51" height="20" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="25" y="210" width="45" height="145" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="35" y="225" width="25" height="115" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+  <polygon points="47,245 57,260 47,275 37,260" fill="#ff2244" stroke="#1b1410" stroke-width="4"/>
+  <polygon points="47,290 57,305 47,320 37,305" fill="#ff2244" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Right Pilaster Base and Shaft (touching bottom y=400) -->
+  <rect x="320" y="375" width="65" height="25" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="327" y="355" width="51" height="20" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="330" y="210" width="45" height="145" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="340" y="225" width="25" height="115" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+  <polygon points="352,245 362,260 352,275 342,260" fill="#ff2244" stroke="#1b1410" stroke-width="4"/>
+  <polygon points="352,290 362,305 352,320 342,305" fill="#ff2244" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Ornate Wooden Brackets (Corbels) -->
+  <!-- Left Bracket -->
+  <path d="M 70 215 Q 85 240 78 270 Q 70 285 55 270 Q 72 245 70 215 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="68" cy="275" r="7" fill="#ff2244" stroke="#1b1410" stroke-width="4"/>
+  <!-- Right Bracket -->
+  <path d="M 330 215 Q 315 240 322 270 Q 330 285 345 270 Q 328 245 330 215 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="332" cy="275" r="7" fill="#ff2244" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Center Decorative Hanging Pendant -->
+  <path d="M 190 210 L 210 210 L 205 240 L 200 252 L 195 240 Z" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="200" cy="260" r="9" fill="#ff2244" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Frieze Lower Molding & Hanging Scallop Fringe -->
+  <rect x="8" y="195" width="384" height="20" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  
+  <!-- Carved Wooden Drops/Fringes along the bottom of the beam -->
+  <path d="M 18 215 L 28 227 L 38 215 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 45 215 L 55 227 L 65 215 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 95 215 L 105 227 L 115 215 Z" fill="#ff2244" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 122 215 L 132 227 L 142 215 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 149 215 L 159 227 L 169 215 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 176 215 L 186 227 L 196 215 Z" fill="#ff2244" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 204 215 L 214 227 L 224 215 Z" fill="#ff2244" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 231 215 L 241 227 L 251 215 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 258 215 L 268 227 L 278 215 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 285 215 L 295 227 L 305 215 Z" fill="#ff2244" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 335 215 L 345 227 L 355 215 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 362 215 L 372 227 L 382 215 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Mid Rail Molding -->
+  <rect x="12" y="178" width="376" height="17" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <line x1="12" y1="186" x2="388" y2="186" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- MAIN CARVED FRIEZE PANEL (Nakshi Woodwork Band) -->
+  <rect x="14" y="105" width="372" height="73" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Background recesses of carved band -->
+  <rect x="20" y="112" width="64" height="58" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+  <rect x="94" y="112" width="64" height="58" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+  <rect x="168" y="112" width="64" height="58" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+  <rect x="242" y="112" width="64" height="58" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+  <rect x="316" y="112" width="64" height="58" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Lotus Carvings inside the 5 Frieze Sections -->
+  <!-- Flower 1 (x: 52) -->
+  <path d="M 52 118 C 45 128 45 154 52 164 C 59 154 59 128 52 118 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+  <path d="M 29 141 C 39 134 65 134 75 141 C 65 148 39 148 29 141 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+  <circle cx="52" cy="141" r="10" fill="#ff2244" stroke="#1b1410" stroke-width="4"/>
+  <circle cx="52" cy="141" r="4" fill="#0d1f12" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Flower 2 (x: 126) -->
+  <path d="M 126 118 C 119 128 119 154 126 164 C 133 154 133 128 126 118 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+  <path d="M 103 141 C 113 134 139 134 149 141 C 139 148 113 148 103 141 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+  <circle cx="126" cy="141" r="10" fill="#ff2244" stroke="#1b1410" stroke-width="4"/>
+  <circle cx="126" cy="141" r="4" fill="#0d1f12" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Flower 3 - Centerpiece (x: 200) -->
+  <circle cx="200" cy="141" r="24" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+  <path d="M 200 118 C 192 128 192 154 200 164 C 208 154 208 128 200 118 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+  <path d="M 177 141 C 187 134 213 134 223 141 C 213 148 187 148 177 141 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+  <circle cx="200" cy="141" r="12" fill="#ff2244" stroke="#1b1410" stroke-width="4"/>
+  <circle cx="200" cy="141" r="5" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Flower 4 (x: 274) -->
+  <path d="M 274 118 C 267 128 267 154 274 164 C 281 154 281 128 274 118 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+  <path d="M 251 141 C 261 134 287 134 297 141 C 287 148 261 148 251 141 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+  <circle cx="274" cy="141" r="10" fill="#ff2244" stroke="#1b1410" stroke-width="4"/>
+  <circle cx="274" cy="141" r="4" fill="#0d1f12" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Flower 5 (x: 348) -->
+  <path d="M 348 118 C 341 128 341 154 348 164 C 355 154 355 128 348 118 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+  <path d="M 325 141 C 335 134 361 134 371 141 C 361 148 335 148 325 141 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+  <circle cx="348" cy="141" r="10" fill="#ff2244" stroke="#1b1410" stroke-width="4"/>
+  <circle cx="348" cy="141" r="4" fill="#0d1f12" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Upper Dentil Molding / Carved Teeth Layer -->
+  <rect x="10" y="88" width="380" height="17" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Dentil Blocks -->
+  <rect x="18" y="91" width="16" height="12" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+  <rect x="44" y="91" width="16" height="12" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+  <rect x="70" y="91" width="16" height="12" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+  <rect x="96" y="91" width="16" height="12" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+  <rect x="122" y="91" width="16" height="12" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+  <rect x="148" y="91" width="16" height="12" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+  <rect x="174" y="91" width="16" height="12" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+  <rect x="200" y="91" width="16" height="12" fill="#ff2244" stroke="#1b1410" stroke-width="4"/>
+  <rect x="210" y="91" width="16" height="12" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+  <rect x="236" y="91" width="16" height="12" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+  <rect x="262" y="91" width="16" height="12" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+  <rect x="288" y="91" width="16" height="12" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+  <rect x="314" y="91" width="16" height="12" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+  <rect x="340" y="91" width="16" height="12" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+  <rect x="366" y="91" width="16" height="12" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Projecting Cornice Beam (Sloped Eave) -->
+  <polygon points="12,88 2,58 398,58 388,88" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Cornice Panel Relief -->
+  <polygon points="26,82 18,64 382,64 374,82" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Repeating Red Diamond Insets in Cornice -->
+  <polygon points="50,73 58,67 66,73 58,79" fill="#ff2244" stroke="#1b1410" stroke-width="4"/>
+  <polygon points="110,73 118,67 126,73 118,79" fill="#ff2244" stroke="#1b1410" stroke-width="4"/>
+  <polygon points="170,73 178,67 186,73 178,79" fill="#ff2244" stroke="#1b1410" stroke-width="4"/>
+  <polygon points="230,73 238,67 246,73 238,79" fill="#ff2244" stroke="#1b1410" stroke-width="4"/>
+  <polygon points="290,73 298,67 306,73 298,79" fill="#ff2244" stroke="#1b1410" stroke-width="4"/>
+  <polygon points="350,73 358,67 366,73 358,79" fill="#ff2244" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Top Ceiling Crown Molding & Crested Edge -->
+  <rect x="0" y="44" width="400" height="15" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Topmost Carved Lotus Crests (Meeting the Ceiling) -->
+  <path d="M 0 44 Q 15 25 30 44 Q 45 25 60 44 Q 75 25 90 44 Q 105 25 120 44 Q 135 25 150 44 Q 165 25 180 44 Q 195 20 200 15 Q 205 20 220 44 Q 235 25 250 44 Q 265 25 280 44 Q 295 25 310 44 Q 325 25 340 44 Q 355 25 370 44 Q 385 25 400 44 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  
+  <!-- Center Kalash/Pinnacle Crest on Ceiling Edge -->
+  <path d="M 190 44 C 190 28 193 20 200 15 C 207 20 210 28 210 44 Z" fill="#ff2244" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="200" cy="13" r="5" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+</svg>

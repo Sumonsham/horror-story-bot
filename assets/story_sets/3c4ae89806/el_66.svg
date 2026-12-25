@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Outer & Inner Vault Shadows (Night Atmosphere) -->
+  <g id="vault-background" stroke="#1b1410" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Deep Vault Interior Wall -->
+    <path d="M 15 400 L 15 220 Q 15 90 200 35 Q 385 90 385 220 L 385 400 Z" fill="#142416" />
+    
+    <!-- Rear Ceiling Vault Sections (Cross Vaulting) -->
+    <path d="M 200 35 Q 110 130 15 220 L 200 240 L 385 220 Q 290 130 200 35 Z" fill="#284c3a" />
+    <path d="M 200 35 L 200 240" fill="none" stroke-width="6" />
+    
+    <!-- Rear Wall Arch Lines -->
+    <path d="M 60 400 L 60 250 Q 200 120 340 250 L 340 400" fill="#142416" />
+  </g>
+
+  <!-- Deep Ceiling Ribs & Wall Bricks -->
+  <g id="vault-ribs-and-bricks" stroke="#1b1410" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Secondary Diagonal Ribs -->
+    <path d="M 200 35 Q 115 110 60 210" fill="none" stroke="#1b1410" stroke-width="8" />
+    <path d="M 200 35 Q 115 110 60 210" fill="none" stroke="#5a4232" stroke-width="4" />
+    
+    <path d="M 200 35 Q 285 110 340 210" fill="none" stroke="#1b1410" stroke-width="8" />
+    <path d="M 200 35 Q 285 110 340 210" fill="none" stroke="#5a4232" stroke-width="4" />
+
+    <!-- Left Wall Masonry Blocks -->
+    <rect x="0" y="240" width="60" height="30" fill="#5a4232" />
+    <rect x="0" y="270" width="60" height="35" fill="#64483a" />
+    <rect x="0" y="305" width="60" height="30" fill="#7a6650" />
+    <rect x="0" y="335" width="60" height="35" fill="#5a4232" />
+    <rect x="0" y="370" width="60" height="30" fill="#284c3a" />
+
+    <!-- Right Wall Masonry Blocks -->
+    <rect x="340" y="240" width="60" height="30" fill="#64483a" />
+    <rect x="340" y="270" width="60" height="35" fill="#5a4232" />
+    <rect x="340" y="305" width="60" height="30" fill="#284c3a" />
+    <rect x="340" y="335" width="60" height="35" fill="#7a6650" />
+    <rect x="340" y="370" width="60" height="30" fill="#5a4232" />
+  </g>
+
+  <!-- Side Columns / Pillars (Front Support) -->
+  <g id="pillars" stroke="#1b1410" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Left Pillar Base & Shaft -->
+    <path d="M 0 400 L 75 400 L 75 210 L 0 210 Z" fill="#5a4232" />
+    <!-- Cel Shade Left Pillar -->
+    <path d="M 50 210 L 75 210 L 75 400 L 50 400 Z" fill="#284c3a" />
+    <!-- Pillar Capital Left -->
+    <path d="M -5 210 L 85 210 L 75 185 L 5 185 Z" fill="#7a6650" />
+    <path d="M -5 185 L 85 185 L 85 170 L -5 170 Z" fill="#64483a" />
+
+    <!-- Right Pillar Base & Shaft -->
+    <path d="M 325 400 L 400 400 L 400 210 L 325 210 Z" fill="#5a4232" />
+    <!-- Cel Shade Right Pillar -->
+    <path d="M 325 210 L 350 210 L 350 400 L 325 400 Z" fill="#142416" />
+    <!-- Pillar Capital Right -->
+    <path d="M 315 210 L 405 210 L 395 185 L 325 185 Z" fill="#7a6650" />
+    <path d="M 315 185 L 405 185 L 405 170 L 315 170 Z" fill="#64483a" />
+  </g>
+
+  <!-- Main Front Gothic Arch Voussoirs (Granite Arch Stones) -->
+  <g id="front-arch-stones" stroke="#1b1410" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Keystone (Center Top) -->
+    <polygon points="175,10 225,10 230,65 170,65" fill="#7a6650" />
+    <polygon points="175,10 200,10 195,65 170,65" fill="#ffcc00" opacity="0.3" />
+
+    <!-- Left Arch Stones -->
+    <polygon points="135,25 177,12 172,67 138,77" fill="#5a4232" />
+    <polygon points="98,48 137,27 140,80 106,96" fill="#64483a" />
+    <polygon points="65,80 100,50 108,100 77,122" fill="#7a6650" />
+    <polygon points="40,120 67,82 80,124 55,152" fill="#284c3a" />
+    <polygon points="20,165 42,122 57,154 38,188" fill="#5a4232" />
+    <polygon points="5,170 22,167 39,189 0,185" fill="#64483a" />
+
+    <!-- Right Arch Stones -->
+    <polygon points="223,12 265,25 262,77 228,67" fill="#64483a" />
+    <polygon points="263,27 302,48 294,96 260,80" fill="#7a6650" />
+    <polygon points="300,50 335,80 323,122 292,100" fill="#5a4232" />
+    <polygon points="333,82 360,120 345,152 320,124" fill="#284c3a" />
+    <polygon points="358,122 380,165 362,188 343,154" fill="#64483a" />
+    <polygon points="378,167 395,170 400,185 361,189" fill="#5a4232" />
+  </g>
+
+  <!-- Individual Stone Texture/Details on Arch -->
+  <g id="stone-details" stroke="#1b1410" stroke-width="4" stroke-linecap="round">
+    <line x1="185" y1="25" x2="215" y2="25" />
+    <line x1="115" y1="50" x2="130" y2="60" />
+    <line x1="270" y1="60" x2="285" y2="50" />
+    <line x1="50" y1="110" x2="65" y2="120" />
+    <line x1="335" y1="120" x2="350" y2="110" />
+  </g>
+
+  <!-- Hanging Chains -->
+  <g id="chains" stroke="#1b1410" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Left Decorative Chain -->
+    <g fill="#64483a">
+      <ellipse cx="100" cy="115" rx="6" ry="10" />
+      <ellipse cx="100" cy="130" rx="6" ry="10" />
+      <ellipse cx="100" cy="145" rx="6" ry="10" />
+      <ellipse cx="100" cy="160" rx="6" ry="10" />
+      <ellipse cx="100" cy="175" rx="6" ry="10" />
+      <!-- Iron Ring Hook -->
+      <circle cx="100" cy="193" r="10" fill="#5a4232" />
+    </g>
+
+    <!-- Right Decorative Chain -->
+    <g fill="#64483a">
+      <ellipse cx="300" cy="115" rx="6" ry="10" />
+      <ellipse cx="300" cy="130" rx="6" ry="10" />
+      <ellipse cx="300" cy="145" rx="6" ry="10" />
+      <ellipse cx="300" cy="160" rx="6" ry="10" />
+      <ellipse cx="300" cy="175" rx="6" ry="10" />
+      <ellipse cx="300" cy="190" rx="6" ry="10" />
+      <ellipse cx="300" cy="205" rx="6" ry="10" />
+      <!-- Iron Weight Ring -->
+      <circle cx="300" cy="223" r="11" fill="#284c3a" />
+    </g>
+
+    <!-- Center Main Lamp Chain -->
+    <g fill="#5a4232">
+      <ellipse cx="200" cy="65" rx="7" ry="11" />
+      <ellipse cx="200" cy="82" rx="7" ry="11" />
+      <ellipse cx="200" cy="99" rx="7" ry="11" />
+      <ellipse cx="200" cy="116" rx="7" ry="11" />
+      <ellipse cx="200" cy="133" rx="7" ry="11" />
+      <ellipse cx="200" cy="150" rx="7" ry="11" />
+      <ellipse cx="200" cy="167" rx="7" ry="11" />
+      <ellipse cx="200" cy="184" rx="7" ry="11" />
+    </g>
+  </g>
+
+  <!-- Center Hanging Lantern (Night Light Source) -->
+  <g id="hanging-lantern" stroke="#1b1410" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Top Cap Hook Ring -->
+    <path d="M 190 195 C 190 185 210 185 210 195 Z" fill="#64483a" />
+    
+    <!-- Lantern Dome / Roof -->
+    <path d="M 165 215 L 200 195 L 235 215 Z" fill="#5a4232" />
+    <path d="M 160 215 L 240 215 L 235 223 L 165 223 Z" fill="#7a6650" />
+
+    <!-- Glowing Glass Chamber -->
+    <path d="M 170 223 L 230 223 L 220 275 L 180 275 Z" fill="#ffcc00" />
+    
+    <!-- Inner Flame -->
+    <path d="M 193 265 Q 190 245 200 235 Q 210 245 207 265 Z" fill="#ffffff" stroke="#ffcc00" stroke-width="3" />
+
+    <!-- Iron Cage Frame Over Glass -->
+    <path d="M 170 223 L 180 275" fill="none" />
+    <path d="M 230 223 L 220 275" fill="none" />
+    <path d="M 200 223 L 200 275" fill="none" />
+    <path d="M 173 248 L 227 248" fill="none" />
+
+    <!-- Lantern Base & Spike -->
+    <path d="M 175 275 L 225 275 L 215 287 L 185 287 Z" fill="#5a4232" />
+    <polygon points="193,287 207,287 200,310" fill="#64483a" />
+  </g>
+
+  <!-- Ambient Light Spill Accent from Lantern -->
+  <g id="light-glow-accents" stroke="#1b1410" stroke-width="5" opacity="0.9">
+    <!-- Subtle cartoon light highlights on nearby arches -->
+    <path d="M 170 65 L 180 77 L 173 85" fill="none" stroke="#ffcc00" stroke-width="4" stroke-linecap="round" />
+    <path d="M 230 65 L 220 77 L 227 85" fill="none" stroke="#ffcc00" stroke-width="4" stroke-linecap="round" />
+  </g>
+</svg>

@@ -97,5 +97,17 @@
   "faults": {},
   "vs_last": 0.0,
   "best10": 8.0
+ },
+ {
+  "at": "2026-12-25T13:43",
+  "kind": "horror",
+  "score": 4.0,
+  "severe": 0.5,
+  "faults": {
+   "story": 8,
+   "weather": 7
+  },
+  "vs_last": -4.0,
+  "best10": 8.0
  }
 ]

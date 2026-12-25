@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Deep Night Crevice Base & Red Glow Channels -->
+  <g id="crevices-and-glows">
+    <!-- Deep Crevice Base Fill -->
+    <path d="M 10 100 L 390 110 L 395 400 L 5 400 Z" fill="#0a170d" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    
+    <!-- Red Lava / Energy Channels in Gaps -->
+    <path d="M 35 125 L 365 120 L 375 270 L 390 400 L 10 400 L 20 270 Z" fill="#ff3344" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    
+    <!-- Dark Soil Accents in Gaps -->
+    <polygon points="140,100 175,100 165,180 135,180" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="270,110 300,110 295,190 265,185" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="150,185 185,180 180,285 145,280" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="180,285 215,280 210,400 175,400" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+
+  <!-- ROW 1 (BACK FLAGSTONES) -->
+  <!-- Stone 1 (Back Left) -->
+  <g id="stone-1">
+    <!-- Side / Front Thickness -->
+    <polygon points="25,160 135,145 135,162 25,177" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Main Top Face -->
+    <polygon points="25,115 130,100 145,145 25,160" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Cel Shadow -->
+    <polygon points="25,160 145,145 140,135 25,148" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Glowing Red Crack -->
+    <polygon points="60,110 75,125 65,140 85,142 78,150 55,135 68,122" fill="#ff3344" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Stone 2 (Back Center) -->
+  <g id="stone-2">
+    <!-- Thickness -->
+    <polygon points="150,140 265,130 265,148 150,158" fill="#0a170d" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Main Top Face -->
+    <polygon points="145,95 260,85 270,130 150,140" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Cel Shadow -->
+    <polygon points="150,140 270,130 265,118 148,128" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Glowing Red Crack -->
+    <polygon points="185,92 205,108 195,122 220,126 210,135 188,118 198,105" fill="#ff3344" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Stone 3 (Back Right) -->
+  <g id="stone-3">
+    <!-- Thickness -->
+    <polygon points="285,145 375,155 375,170 285,160" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Main Top Face -->
+    <polygon points="280,100 370,110 380,155 285,145" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Cel Shadow -->
+    <polygon points="285,145 380,155 375,140 282,132" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Glowing Red Crack -->
+    <polygon points="315,105 330,120 320,135 345,142 335,150 310,130" fill="#ff3344" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+
+  <!-- ROW 2 (MIDDLE FLAGSTONES) -->
+  <!-- Stone 4 (Mid Left) -->
+  <g id="stone-4">
+    <!-- Thickness -->
+    <polygon points="20,255 145,240 145,258 20,273" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Main Top Face -->
+    <polygon points="15,180 140,165 150,240 20,255" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Cel Shadow -->
+    <polygon points="20,255 150,240 145,222 18,238" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Glowing Red Crack Branch -->
+    <polygon points="45,190 75,205 60,220 95,228 85,240 50,225 62,208" fill="#ff3344" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Stone 5 (Mid Right) -->
+  <g id="stone-5">
+    <!-- Thickness -->
+    <polygon points="165,245 285,235 285,253 165,263" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Main Top Face -->
+    <polygon points="160,165 280,155 290,235 165,245" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Cel Shadow -->
+    <polygon points="165,245 290,235 285,218 162,228" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Major Glowing Red Fissure -->
+    <polygon points="200,160 225,185 210,205 245,215 235,230 195,200 212,182" fill="#ff3344" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Stone 6 (Mid Far Right) -->
+  <g id="stone-6">
+    <!-- Thickness -->
+    <polygon points="305,245 385,255 385,270 305,260" fill="#0a170d" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Main Top Face -->
+    <polygon points="300,170 380,180 390,245 305,245" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Cel Shadow -->
+    <polygon points="305,245 390,245 385,230 302,230" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Glowing Red Crack -->
+    <polygon points="330,180 350,195 340,215 365,225 352,235 328,210" fill="#ff3344" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+
+  <!-- ROW 3 (FRONT FLAGSTONES - TOUCHING Y=400) -->
+  <!-- Stone 7 (Front Left) -->
+  <g id="stone-7">
+    <!-- Side / Front Bevel Edge touching bottom -->
+    <polygon points="10,385 180,370 180,400 10,400" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Main Top Face -->
+    <polygon points="5,280 175,265 185,370 10,385" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Cel Shadow Tone -->
+    <polygon points="10,385 185,370 180,345 8,360" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Large Glowing Fissure across Stone 7 -->
+    <polygon points="40,300 75,290 95,315 130,310 145,335 120,345 85,328 65,340 30,315" fill="#ff3344" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Inner Red Glow Core Accent -->
+    <polygon points="50,305 72,298 90,318 122,316 112,335 88,322 68,332" fill="#ff3344" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Stone 8 (Front Right) -->
+  <g id="stone-8">
+    <!-- Side / Front Bevel Edge touching bottom -->
+    <polygon points="200,365 390,355 390,400 200,400" fill="#0a170d" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Main Top Face -->
+    <polygon points="195,260 385,250 395,355 200,365" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Cel Shadow Tone -->
+    <polygon points="200,365 395,355 390,330 195,340" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Large Glowing Fissure across Stone 8 -->
+    <polygon points="240,275 270,295 255,320 290,335 275,350 240,325 252,300 228,288" fill="#ff3344" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Secondary Crack Branch -->
+    <polygon points="310,270 335,280 325,300 350,310 340,320 315,302" fill="#ff3344" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+
+  <!-- LOOSE DEBRIS & SMALL STONE CHIPS WITH GLOW -->
+  <g id="stone-chips">
+    <!-- Floating Chip 1 -->
+    <polygon points="148,260 162,255 158,270 142,268" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Floating Chip 2 -->
+    <polygon points="288,248 302,242 298,258 284,255" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Glowing Ember / Fragment 1 -->
+    <polygon points="172,375 182,370 185,380 174,382" fill="#ff3344" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Glowing Ember / Fragment 2 -->
+    <polygon points="188,272 196,268 200,276 190,280" fill="#ff3344" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Small Stone Chip 3 -->
+    <polygon points="128,172 138,168 135,178 124,179" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+</svg>

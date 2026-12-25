@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Bengali Cartoon Style Ancient Basalt Platform Dais (Night) -->
+  <g stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    
+    <!-- Courtyard Pavement Base Layer (Ground Level at y=400) -->
+    <!-- Left flagstone -->
+    <polygon points="12,400 12,376 95,372 108,400" fill="#5a4232" />
+    <polygon points="12,376 95,372 90,380 12,386" fill="#7a6650" />
+    
+    <!-- Center-left flagstone -->
+    <polygon points="108,400 95,372 205,370 200,400" fill="#64483a" />
+    <polygon points="95,372 205,370 195,376 100,378" fill="#7a6650" />
+
+    <!-- Center-right flagstone -->
+    <polygon points="200,400 205,370 305,373 295,400" fill="#5a4232" />
+    <polygon points="205,370 305,373 298,379 202,377" fill="#7799bb" />
+
+    <!-- Right flagstone -->
+    <polygon points="295,400 305,373 388,378 388,400" fill="#64483a" />
+    <polygon points="305,373 388,378 388,385 301,380" fill="#7a6650" />
+
+    <!-- Moss patches on ground crevices -->
+    <path d="M90,395 Q102,368 114,395 Z" fill="#284c3a" />
+    <path d="M192,398 Q202,372 212,398 Z" fill="#0c1710" />
+    <path d="M290,396 Q300,375 310,396 Z" fill="#284c3a" />
+
+    <!-- LOWER DAIS STEP (TIER 1) -->
+    <!-- Lower Step Front Shadow Wall -->
+    <polygon points="35,372 35,335 365,335 365,372" fill="#0c1710" />
+    
+    <!-- Front Chiseled Basalt Blocks -->
+    <!-- Block 1 (Left) -->
+    <polygon points="38,370 38,338 120,338 116,370" fill="#5a4232" />
+    <polygon points="42,342 116,342 114,350 42,350" fill="#7a6650" />
+    <line x1="68" y1="350" x2="65" y2="370" />
+
+    <!-- Block 2 (Center-Left) -->
+    <polygon points="120,338 202,338 198,370 116,370" fill="#64483a" />
+    <polygon points="122,342 198,342 196,350 120,350" fill="#7a6650" />
+    <!-- Chiseled Relief Groove -->
+    <line x1="155" y1="345" x2="160" y2="368" />
+
+    <!-- Block 3 (Center-Right) -->
+    <polygon points="202,338 282,338 280,370 198,370" fill="#5a4232" />
+    <polygon points="204,342 278,342 274,352 202,352" fill="#7799bb" />
+    <circle cx="240" cy="358" r="5" fill="#0c1710" />
+
+    <!-- Block 4 (Right) -->
+    <polygon points="282,338 362,338 362,370 280,370" fill="#64483a" />
+    <polygon points="284,342 358,342 358,350 282,350" fill="#7a6650" />
+    <line x1="325" y1="345" x2="320" y2="370" />
+
+    <!-- Tier 1 Top Tread Surface (Moonlit Stone) -->
+    <polygon points="35,338 65,302 335,302 365,338" fill="#5a4232" />
+    <polygon points="50,338 74,306 326,306 350,338" fill="#7a6650" />
+    <!-- Cool moonlight sheen on the right corner tread -->
+    <polygon points="250,338 268,306 326,306 350,338" fill="#7799bb" />
+
+    <!-- Creeping Bengal Ivy / Moss on Tier 1 -->
+    <path d="M45,348 Q55,320 62,336 Q75,315 80,340 Z" fill="#284c3a" />
+    <ellipse cx="60" cy="328" rx="5" ry="4" fill="#0c1710" />
+
+    <!-- MIDDLE DAIS (TIER 2 - Main Plinth) -->
+    <!-- Front Under-shadow -->
+    <polygon points="65,302 65,232 335,232 335,302" fill="#0c1710" />
+
+    <!-- Left Corner Buttress -->
+    <polygon points="65,302 65,232 105,232 100,302" fill="#64483a" />
+    <polygon points="68,236 102,236 98,252 68,252" fill="#7a6650" />
+    <!-- Vertical decorative bevel cut -->
+    <path d="M78,258 L90,258 L86,295 L78,295 Z" fill="#5a4232" />
+
+    <!-- Right Corner Buttress -->
+    <polygon points="295,232 335,232 335,302 300,302" fill="#5a4232" />
+    <polygon points="298,236 332,236 332,252 298,252" fill="#7799bb" />
+    <path d="M308,258 L320,258 L320,295 L310,295 Z" fill="#64483a" />
+
+    <!-- Central Sculpted Wall Face -->
+    <polygon points="105,232 295,232 300,302 100,302" fill="#5a4232" />
+    
+    <!-- Carved Bas-Relief Panel Border -->
+    <rect x="115" y="240" width="170" height="54" fill="#0c1710" />
+    <rect x="120" y="244" width="160" height="46" fill="#64483a" />
+
+    <!-- Traditional Bengali Temple Lotus Petal Relief Carving (Chiseled Stone) -->
+    <polygon points="128,268 140,248 152,268 140,282" fill="#7a6650" />
+    <polygon points="152,268 164,248 176,268 164,282" fill="#5a4232" />
+    <polygon points="176,268 188,248 200,268 188,282" fill="#7a6650" />
+    <polygon points="200,268 212,248 224,268 212,282" fill="#7799bb" />
+    <polygon points="224,268 236,248 248,268 236,282" fill="#7a6650" />
+    <polygon points="248,268 260,248 272,268 260,282" fill="#7799bb" />
+
+    <!-- Chiseled Cracks on Central Plinth -->
+    <polyline points="135,244 142,255 138,265" fill="none" />
+    <polyline points="262,280 268,272 274,275" fill="none" />
+
+    <!-- Overhanging Cornice / Tread of Main Dais -->
+    <polygon points="56,234 90,185 310,185 344,234" fill="#0c1710" />
+    <polygon points="60,230 92,187 308,187 340,230" fill="#64483a" />
+    <polygon points="80,224 105,190 295,190 320,224" fill="#7a6650" />
+    <!-- Moon reflection on dais surface -->
+    <polygon points="215,224 235,190 295,190 320,224" fill="#7799bb" />
+
+    <!-- Left Pillar Base / Corner Stele -->
+    <polygon points="76,195 76,138 106,138 106,195" fill="#5a4232" />
+    <polygon points="72,138 91,114 110,138" fill="#7a6650" />
+    <polygon points="76,162 106,162 106,170 76,170" fill="#0c1710" />
+    <polygon points="91,114 110,138 106,138 88,114" fill="#7799bb" />
+    <!-- Moss on left post -->
+    <circle cx="76" cy="182" r="7" fill="#284c3a" />
+    <circle cx="80" cy="178" r="5" fill="#0c1710" />
+
+    <!-- Right Pillar Base / Corner Stele -->
+    <polygon points="294,195 294,138 324,138 324,195" fill="#64483a" />
+    <polygon points="290,138 309,114 328,138" fill="#7799bb" />
+    <polygon points="294,162 324,162 324,170 294,170" fill="#0c1710" />
+    <polygon points="309,114 328,138 324,138 305,114" fill="#7a6650" />
+
+    <!-- UPPER ALTAR / INNER DAIS (TIER 3) -->
+    <!-- Pedestal Base Molding -->
+    <polygon points="125,195 142,158 258,158 275,195" fill="#0c1710" />
+    <polygon points="130,192 145,160 255,160 270,192" fill="#5a4232" />
+    <polygon points="180,192 195,160 255,160 270,192" fill="#7799bb" />
+
+    <!-- Central Raised Offering Slab / Monolith Platform -->
+    <polygon points="136,160 136,118 264,118 264,160" fill="#0c1710" />
+    <!-- Front face of altar block -->
+    <polygon points="140,158 140,122 260,122 260,158" fill="#64483a" />
+    <polygon points="140,122 200,122 200,158 140,158" fill="#5a4232" />
+    <!-- Carved niche in altar face -->
+    <rect x="182" y="130" width="36" height="24" rx="10" fill="#0c1710" />
+    <circle cx="200" cy="142" r="7" fill="#7a6650" />
+
+    <!-- Altar Slab Top Surface (Faceted Basalt Capstone) -->
+    <polygon points="126,122 152,86 248,86 274,122" fill="#0c1710" />
+    <polygon points="130,120 154,88 246,88 270,120" fill="#7a6650" />
+    <!-- Bright Moonlight highlight facet -->
+    <polygon points="190,120 206,88 246,88 270,120" fill="#7799bb" />
+
+    <!-- Ancient Monolithic Basalt Bowl / Relic Vessel on Top -->
+    <ellipse cx="200" cy="88" rx="34" ry="14" fill="#0c1710" />
+    <path d="M166,88 C166,108 234,108 234,88 Z" fill="#5a4232" />
+    <path d="M195,88 C195,108 234,108 234,88 Z" fill="#7799bb" />
+    <ellipse cx="200" cy="86" rx="28" ry="9" fill="#0c1710" />
+    <ellipse cx="200" cy="85" rx="22" ry="6" fill="#284c3a" />
+
+    <!-- Deep Ancient Cracks on Altar Top -->
+    <line x1="160" y1="96" x2="175" y2="108" />
+    <line x1="175" y1="108" x2="168" y2="118" />
+
+    <!-- Creeping Vine Foliage Clinging to Stone Platform -->
+    <!-- Left vine -->
+    <path d="M110,230 Q120,210 115,195" fill="none" stroke="#1b1410" stroke-width="5" />
+    <polygon points="106,215 118,206 122,218" fill="#284c3a" />
+    <polygon points="112,198 126,192 124,204" fill="#0c1710" />
+
+    <!-- Right vine cascading down middle tier -->
+    <path d="M285,225 Q295,245 288,270" fill="none" stroke="#1b1410" stroke-width="5" />
+    <polygon points="280,240 292,234 290,248" fill="#284c3a" />
+    <polygon points="284,260 298,255 292,268" fill="#0c1710" />
+    <polygon points="278,272 290,274 282,284" fill="#284c3a" />
+
+  </g>
+</svg>

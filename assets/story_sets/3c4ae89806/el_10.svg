@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Night Foliage behind Wood Base -->
+  <g id="background-leaves" stroke="#1b1410" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Left Bush Leaves -->
+    <path d="M 45 400 C 35 365 50 330 85 320 C 85 345 75 375 65 400 Z" fill="#1c4022"/>
+    <path d="M 15 400 C 10 370 30 345 60 345 C 50 370 40 388 35 400 Z" fill="#284c3a"/>
+    <path d="M 70 400 C 75 370 95 345 125 340 C 120 365 105 385 95 400 Z" fill="#284c3a"/>
+    <path d="M 85 320 C 70 340 70 365 72 385" fill="none"/>
+    <!-- Right Bush Leaves -->
+    <path d="M 355 400 C 365 365 350 330 315 320 C 315 345 325 375 335 400 Z" fill="#1c4022"/>
+    <path d="M 385 400 C 390 370 370 345 340 345 C 350 370 360 388 365 400 Z" fill="#284c3a"/>
+    <path d="M 330 400 C 325 370 305 345 275 340 C 280 365 295 385 305 400 Z" fill="#284c3a"/>
+    <path d="M 315 320 C 330 340 330 365 328 385" fill="none"/>
+  </g>
+
+  <!-- Wooden Log/Plinth (Touches y=400) -->
+  <g id="wood-stump" stroke="#1b1410" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Main Stump Body -->
+    <path d="M 95 355 L 80 400 L 320 400 L 305 355 Z" fill="#5a4232"/>
+    <!-- Bark Shadow Side -->
+    <path d="M 80 400 L 95 355 C 130 365 160 368 185 368 L 180 400 Z" fill="#64483a"/>
+    <!-- Bark Texture Grooves -->
+    <path d="M 130 365 Q 125 385 120 400" fill="none"/>
+    <path d="M 230 365 Q 235 382 240 400" fill="none"/>
+    <path d="M 275 360 Q 280 380 285 400" fill="none"/>
+    <!-- Top Cut Surface of Log -->
+    <ellipse cx="200" cy="355" rx="105" ry="20" fill="#7a6650"/>
+    <ellipse cx="200" cy="355" rx="80" ry="14" fill="#64483a"/>
+    <ellipse cx="200" cy="355" rx="50" ry="8" fill="#7a6650"/>
+    <path d="M 200 355 L 235 352" fill="none"/>
+  </g>
+
+  <!-- Big Warm Night Glow Aura -->
+  <g id="light-glow">
+    <ellipse cx="200" cy="225" rx="105" ry="95" fill="#ffb703" fill-opacity="0.28" stroke="#1b1410" stroke-width="5" stroke-dasharray="12 10"/>
+  </g>
+
+  <!-- Wire Swing Handle (Behind) -->
+  <g id="handle" stroke="#1b1410" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 125 210 C 120 70 145 22 200 22 C 255 22 280 70 275 210" fill="none"/>
+    <!-- Handle Top Grip -->
+    <path d="M 180 22 C 180 16 220 16 220 22 C 220 28 180 28 180 22 Z" fill="#5a4232"/>
+  </g>
+
+  <!-- Hurricane Lantern Body -->
+  <g id="lantern" stroke="#1b1410" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Red Side Circulation Tubes -->
+    <!-- Left Tube -->
+    <path d="M 152 318 C 105 315 90 240 92 210 C 94 175 115 140 160 135" fill="none"/>
+    <path d="M 152 318 C 105 315 90 240 92 210 C 94 175 115 140 160 135 L 158 147 C 125 150 108 178 106 210 C 104 235 118 302 152 305 Z" fill="#b71c1c"/>
+    <path d="M 152 305 C 128 302 112 265 110 225" fill="none" stroke="#7f1010"/>
+
+    <!-- Right Tube -->
+    <path d="M 248 318 C 295 315 310 240 308 210 C 306 175 285 140 240 135" fill="none"/>
+    <path d="M 248 318 C 295 315 310 240 308 210 C 306 175 285 140 240 135 L 242 147 C 275 150 292 178 294 210 C 296 235 282 302 248 305 Z" fill="#d32f2f"/>
+    <path d="M 248 305 C 272 302 288 265 290 225" fill="none" stroke="#e57373"/>
+
+    <!-- Bottom Fuel Tank (Red Painted Metal) -->
+    <!-- Base Skirt rim -->
+    <path d="M 140 348 C 140 340 260 340 260 348 L 268 355 C 268 360 132 360 132 355 Z" fill="#800f14"/>
+    <!-- Tank Lower Body -->
+    <path d="M 136 348 C 136 315 264 315 264 348 Z" fill="#b71c1c"/>
+    <!-- Tank Shade Half -->
+    <path d="M 136 348 C 136 318 200 316 200 348 Z" fill="#800f14"/>
+    <!-- Tank Filler Cap -->
+    <rect x="232" y="322" width="16" height="10" rx="3" fill="#d32f2f"/>
+
+    <!-- Glass Base Collar / Burner Gallery -->
+    <rect x="160" y="295" width="80" height="15" rx="3" fill="#7a6650"/>
+    <path d="M 166 295 L 166 310 M 178 295 L 178 310 M 190 295 L 190 310 M 202 295 L 202 310 M 214 295 L 214 310 M 226 295 L 226 310 M 234 295 L 234 310" fill="none"/>
+    <ellipse cx="200" cy="295" rx="38" ry="7" fill="#5a4232"/>
+
+    <!-- Glass Chimney / Globe -->
+    <!-- Glass Background / Outer Tone -->
+    <path d="M 166 292 C 140 270 130 225 142 185 C 148 165 165 152 174 150 L 226 150 C 235 152 252 165 258 185 C 270 225 260 270 234 292 Z" fill="#ffb703"/>
+    <!-- Glass Inner Hot Glow Core -->
+    <path d="M 174 285 C 152 265 146 225 155 192 C 160 174 172 162 182 160 L 218 160 C 228 162 240 174 245 192 C 254 225 248 265 226 285 Z" fill="#ffe066"/>
+
+    <!-- Flame Assembly inside Glass -->
+    <!-- Wick Spout -->
+    <rect x="193" y="275" width="14" height="12" fill="#5a4232"/>
+    <!-- Outer Orange Flame -->
+    <path d="M 200 215 C 185 242 186 265 193 275 L 207 275 C 214 265 215 242 200 215 Z" fill="#fb8500"/>
+    <!-- Inner Yellow Core Flame -->
+    <path d="M 200 228 C 192 247 192 265 196 273 L 204 273 C 208 265 208 247 200 228 Z" fill="#ffffff"/>
+
+    <!-- Glass Reflection Highlights -->
+    <path d="M 152 200 C 146 230 154 260 162 275" fill="none" stroke="#ffffff" stroke-width="4"/>
+    <path d="M 160 175 C 156 185 155 195 156 200" fill="none" stroke="#ffffff" stroke-width="4"/>
+
+    <!-- Glass Wire Guard Casing -->
+    <path d="M 140 225 C 170 236 230 236 260 225" fill="none"/>
+    <path d="M 148 255 C 175 265 225 265 252 255" fill="none"/>
+    <path d="M 180 152 L 175 292" fill="none"/>
+    <path d="M 220 152 L 225 292" fill="none"/>
+
+    <!-- Lantern Top Cap / Ventilator Canopy -->
+    <!-- Lower Cap Flange -->
+    <path d="M 162 152 C 162 144 238 144 238 152 L 246 160 C 246 166 154 166 154 160 Z" fill="#800f14"/>
+    <!-- Tiered Ventilator Hood -->
+    <path d="M 160 144 L 170 115 L 230 115 L 240 144 Z" fill="#b71c1c"/>
+    <path d="M 160 144 L 170 115 L 200 115 L 200 144 Z" fill="#800f14"/>
+    <!-- Ventilation Holes / Slots -->
+    <rect x="178" y="124" width="8" height="12" rx="3" fill="#1b1410"/>
+    <rect x="196" y="124" width="8" height="12" rx="3" fill="#1b1410"/>
+    <rect x="214" y="124" width="8" height="12" rx="3" fill="#1b1410"/>
+    <!-- Upper Dome Cap -->
+    <path d="M 172 115 C 172 95 228 95 228 115 Z" fill="#d32f2f"/>
+    <path d="M 172 115 C 172 95 200 95 200 115 Z" fill="#b71c1c"/>
+    <!-- Top Carry Ring Mount -->
+    <rect x="193" y="88" width="14" height="10" rx="2" fill="#800f14"/>
+    <ellipse cx="200" cy="74" rx="14" ry="16" fill="none" stroke="#1b1410" stroke-width="5"/>
+    <ellipse cx="200" cy="74" rx="8" ry="10" fill="#7a6650"/>
+  </g>
+
+  <!-- Foreground Crawling Leaves at Base of Post -->
+  <g id="foreground-creepers" stroke="#1b1410" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Creeping Vine Over Wood Left -->
+    <path d="M 90 400 Q 110 380 125 382" fill="none"/>
+    <path d="M 110 380 C 100 370 112 355 125 365 C 130 380 118 388 110 380 Z" fill="#284c3a"/>
+    <path d="M 125 382 C 122 368 140 365 145 376 C 145 388 132 392 125 382 Z" fill="#1c4022"/>
+    <!-- Right Leaf Peeking -->
+    <path d="M 285 392 C 295 375 315 375 315 388 C 310 402 292 402 285 392 Z" fill="#284c3a"/>
+    <path d="M 285 392 Q 302 386 312 384" fill="none"/>
+  </g>
+</svg>

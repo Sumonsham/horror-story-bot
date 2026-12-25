@@ -1,0 +1,194 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- Bengali Cartoon Style: Damp Ash Soil & Mossy Flagstones (Night) -->
+  
+  <!-- BACK LAYER: Deep Ash Ground / Wet Earth Mounds -->
+  <g id="back-earth" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Upper wet ash soil bank -->
+    <path d="M 45,185 Q 110,105 210,115 Q 315,125 365,175 Q 385,215 375,260 L 25,260 Q 20,215 45,185 Z" fill="#0c1710"/>
+    <path d="M 90,140 Q 170,110 255,125 Q 330,140 355,185 L 340,210 Q 250,160 170,165 Q 105,170 70,205 Z" fill="#242b26"/>
+    
+    <!-- Muddy embankment left -->
+    <path d="M 15,225 Q 40,150 115,155 Q 155,190 145,245 Q 85,265 15,225 Z" fill="#38312c"/>
+    <path d="M 35,215 Q 60,175 110,175 Q 130,205 125,235 Z" fill="#5a4232"/>
+    
+    <!-- Muddy embankment right -->
+    <path d="M 270,145 Q 345,135 385,195 Q 395,250 345,260 Q 285,245 270,145 Z" fill="#38312c"/>
+    <path d="M 290,160 Q 345,150 370,195 Q 375,230 335,240 Z" fill="#5a4232"/>
+  </g>
+
+  <!-- MID-BACK: Rear Flagstones embedded in ash soil -->
+  <g id="rear-stones" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Back Center-Left Flagstone -->
+    <!-- Drop shadow/wet rim -->
+    <polygon points="118,178 182,168 212,198 192,228 128,228 108,203" fill="#0c1710"/>
+    <!-- Stone face -->
+    <polygon points="120,172 180,162 208,190 188,220 130,222 110,198" fill="#7a6650"/>
+    <!-- Cel shade on stone -->
+    <polygon points="155,200 208,190 188,220 130,222 145,208" fill="#5a4232"/>
+    <!-- Moss cap on rear stone -->
+    <path d="M 120,172 Q 135,160 150,170 Q 165,162 180,162 L 175,178 Q 155,172 140,182 Q 125,180 120,172 Z" fill="#284c3a"/>
+
+    <!-- Back Center-Right Flagstone -->
+    <polygon points="228,168 292,173 318,208 288,238 223,233 208,198" fill="#0c1710"/>
+    <polygon points="230,162 290,167 314,200 284,230 225,227 210,192" fill="#64483a"/>
+    <polygon points="265,195 314,200 284,230 225,227 245,215" fill="#5a4232"/>
+    <!-- Moss on edge -->
+    <path d="M 284,230 Q 295,215 314,200 L 305,195 Q 285,210 270,220 Z" fill="#284c3a"/>
+  </g>
+
+  <!-- MAIN DAMP ASH SOIL LAYER (Spanning midground down to foreground) -->
+  <g id="mid-soil" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Large damp ash base plate -->
+    <path d="M 10,240 Q 60,205 155,215 Q 260,205 390,230 Q 400,310 395,400 L 5,400 Q 0,310 10,240 Z" fill="#3d3630"/>
+    
+    <!-- Wet dark ash earth patches (heavy wet soil) -->
+    <path d="M 25,260 Q 95,230 180,250 Q 150,300 80,310 Q 20,310 25,260 Z" fill="#0c1710"/>
+    <path d="M 220,235 Q 310,225 375,255 Q 380,315 305,310 Q 235,305 220,235 Z" fill="#0c1710"/>
+    <path d="M 120,320 Q 205,295 285,325 Q 275,385 190,395 Q 115,385 120,320 Z" fill="#0c1710"/>
+
+    <!-- Ashy grey mud fills -->
+    <path d="M 30,270 Q 90,250 150,265 Q 130,295 75,298 Q 35,298 30,270 Z" fill="#5a4232"/>
+    <path d="M 240,250 Q 300,240 355,265 Q 350,295 295,295 Q 250,290 240,250 Z" fill="#5a4232"/>
+  </g>
+
+  <!-- NIGHT PUDDLES IN DAMP SOIL (Reflecting #7799bb night sky) -->
+  <g id="puddles" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Puddle Left -->
+    <path d="M 38,285 C 55,275 80,275 95,285 C 105,295 85,308 65,308 C 45,308 30,298 38,285 Z" fill="#7799bb"/>
+    <path d="M 48,287 Q 70,280 88,288 Q 70,294 52,293 Z" fill="#aaccdd"/>
+    <ellipse cx="85" cy="300" rx="12" ry="4" fill="#557799"/>
+
+    <!-- Puddle Far Right -->
+    <path d="M 315,268 C 335,260 360,265 368,275 C 375,285 355,293 338,292 C 320,290 308,280 315,268 Z" fill="#7799bb"/>
+    <path d="M 326,270 Q 345,266 360,273 Q 345,278 330,276 Z" fill="#aaccdd"/>
+
+    <!-- Small puddle foreground center -->
+    <path d="M 185,365 C 205,358 230,360 238,370 C 242,378 225,386 210,385 C 192,384 180,375 185,365 Z" fill="#7799bb"/>
+    <path d="M 193,368 Q 212,363 228,370 Q 212,373 198,372 Z" fill="#aaccdd"/>
+  </g>
+
+  <!-- FOREGROUND LARGE MOSSY FLAGSTONES -->
+  <g id="main-flagstones" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    
+    <!-- FLAGSTONE 1: Middle-Left -->
+    <!-- Base Shadow -->
+    <polygon points="50,230 140,215 175,265 145,325 55,315 25,270" fill="#0c1710"/>
+    <!-- Main Stone Slab -->
+    <polygon points="55,225 138,210 170,255 140,315 60,305 32,265" fill="#7a6650"/>
+    <!-- Cel-shade edge -->
+    <polygon points="95,290 140,315 60,305 32,265 52,280" fill="#5a4232"/>
+    <!-- Surface crack -->
+    <path d="M 90,245 L 110,265 L 105,285" fill="none"/>
+    <!-- Chipped inner facet -->
+    <polygon points="138,210 170,255 155,265 125,230" fill="#64483a"/>
+    <!-- Moss clump on Stone 1 -->
+    <path d="M 32,265 Q 40,240 60,245 Q 75,230 90,245 Q 85,265 70,270 Q 45,280 32,265 Z" fill="#284c3a"/>
+    <path d="M 45,250 Q 60,240 70,250 Q 65,265 50,265 Z" fill="#3a6b52"/>
+    <path d="M 120,300 Q 130,285 145,295 Q 150,315 140,315 Q 128,318 120,300 Z" fill="#284c3a"/>
+
+    <!-- FLAGSTONE 2: Center Stepping Stone -->
+    <!-- Base Shadow -->
+    <polygon points="160,230 248,220 275,270 240,320 155,310 135,265" fill="#0c1710"/>
+    <!-- Main Stone Slab -->
+    <polygon points="165,225 245,215 270,262 235,312 160,305 140,260" fill="#64483a"/>
+    <!-- Cel shade -->
+    <polygon points="160,305 235,312 270,262 250,270 220,295 165,290" fill="#5a4232"/>
+    <!-- Crack -->
+    <path d="M 210,235 L 205,260 L 225,275" fill="none"/>
+    <!-- Moss on Center Stone -->
+    <path d="M 165,225 Q 185,215 205,225 Q 215,238 200,245 Q 180,240 165,248 Z" fill="#284c3a"/>
+    <path d="M 175,226 Q 190,220 200,228 Q 192,238 180,236 Z" fill="#3a6b52"/>
+    <path d="M 235,312 Q 220,300 235,285 Q 255,285 255,302 Z" fill="#284c3a"/>
+
+    <!-- FLAGSTONE 3: Right Mid Stone -->
+    <!-- Shadow -->
+    <polygon points="265,240 350,235 385,285 365,340 280,335 250,285" fill="#0c1710"/>
+    <!-- Main Slab -->
+    <polygon points="270,235 348,230 380,278 360,330 285,325 255,280" fill="#7a6650"/>
+    <!-- Cel shade -->
+    <polygon points="285,325 360,330 380,278 360,285 335,315 285,310" fill="#5a4232"/>
+    <!-- Chipped corner -->
+    <polygon points="270,235 295,240 285,260 255,280" fill="#64483a"/>
+    <!-- Moss overgrowth -->
+    <path d="M 330,232 Q 355,225 365,245 Q 380,260 375,275 Q 360,265 345,265 Q 335,245 330,232 Z" fill="#284c3a"/>
+    <path d="M 345,238 Q 360,235 368,252 Q 358,258 348,252 Z" fill="#3a6b52"/>
+    <path d="M 285,325 Q 275,305 290,295 Q 305,310 300,325 Z" fill="#284c3a"/>
+
+    <!-- FLAGSTONE 4: Foreground Left Slab (Touches bottom edge y=400) -->
+    <!-- Shadow -->
+    <polygon points="-5,350 115,310 160,380 120,400 -10,400" fill="#0c1710"/>
+    <!-- Slab -->
+    <polygon points="-5,342 110,305 152,370 120,400 -10,400" fill="#64483a"/>
+    <!-- Cel Shade -->
+    <polygon points="50,380 120,400 152,370 135,350 75,370" fill="#5a4232"/>
+    <!-- Moss carpet on lower stone -->
+    <path d="M 50,323 Q 75,310 95,325 Q 115,320 125,335 Q 105,355 80,345 Q 60,355 45,340 Z" fill="#284c3a"/>
+    <path d="M 65,325 Q 85,318 100,330 Q 85,342 70,338 Z" fill="#3a6b52"/>
+    <path d="M -5,375 Q 20,365 30,385 L 20,400 L -5,400 Z" fill="#284c3a"/>
+
+    <!-- FLAGSTONE 5: Foreground Right Giant Slab (Touches bottom edge y=400) -->
+    <!-- Shadow -->
+    <polygon points="225,335 355,320 405,375 405,400 220,400 190,380" fill="#0c1710"/>
+    <!-- Slab -->
+    <polygon points="230,328 350,315 400,368 400,400 225,400 198,375" fill="#7a6650"/>
+    <!-- Cel Shade -->
+    <polygon points="225,400 400,400 400,368 370,365 315,385 235,385" fill="#5a4232"/>
+    <!-- Crack lines -->
+    <path d="M 300,335 L 320,360 L 350,365" fill="none"/>
+    <path d="M 320,360 L 315,385" fill="none"/>
+    <!-- Moss spreading across the flagstone -->
+    <path d="M 230,328 Q 255,320 270,335 Q 290,325 300,342 Q 285,360 260,355 Q 240,365 220,350 Q 215,335 230,328 Z" fill="#284c3a"/>
+    <path d="M 245,332 Q 265,326 278,338 Q 265,350 248,346 Z" fill="#3a6b52"/>
+    <!-- Moss clump bottom right edge -->
+    <path d="M 355,370 Q 380,355 400,370 L 400,395 Q 380,395 365,388 Z" fill="#284c3a"/>
+  </g>
+
+  <!-- SCATTERED WET ASH PEBBLES & EMBEDDED STONES -->
+  <g id="pebbles" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Small stones nestled in the wet mud -->
+    <ellipse cx="145" cy="245" rx="10" ry="7" fill="#7a6650"/>
+    <ellipse cx="143" cy="243" rx="5" ry="3" fill="#9c8770"/>
+
+    <ellipse cx="218" cy="235" rx="8" ry="5" fill="#5a4232"/>
+    <ellipse cx="258" cy="325" rx="11" ry="6" fill="#64483a"/>
+    <ellipse cx="256" cy="323" rx="6" ry="3" fill="#7a6650"/>
+
+    <ellipse cx="170" cy="330" rx="9" ry="6" fill="#5a4232"/>
+    <ellipse cx="168" cy="328" rx="5" ry="3" fill="#7a6650"/>
+
+    <ellipse cx="275" cy="360" rx="13" ry="7" fill="#64483a"/>
+    <ellipse cx="273" cy="358" rx="7" ry="3" fill="#7a6650"/>
+
+    <ellipse cx="105" cy="370" rx="12" ry="7" fill="#5a4232"/>
+    <ellipse cx="103" cy="368" rx="6" ry="3" fill="#7a6650"/>
+
+    <ellipse cx="310" cy="235" rx="7" ry="4" fill="#0c1710"/>
+    <ellipse cx="75" cy="225" rx="8" ry="5" fill="#0c1710"/>
+  </g>
+
+  <!-- NIGHT VEGETATION: Sharp damp grass tufts poking through ash soil -->
+  <g id="night-grass" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Grass cluster near back left -->
+    <path d="M 22,235 L 18,205 L 28,232 L 35,195 L 40,233 L 48,212 L 46,236 Z" fill="#284c3a"/>
+    <path d="M 26,232 L 35,195 L 38,233 Z" fill="#3a6b52"/>
+
+    <!-- Grass between center stones -->
+    <path d="M 148,225 L 152,192 L 160,222 L 168,188 L 172,223 L 180,205 L 178,226 Z" fill="#284c3a"/>
+    <path d="M 158,220 L 168,188 L 170,223 Z" fill="#3a6b52"/>
+
+    <!-- Grass tuft near puddle left -->
+    <path d="M 102,285 L 115,255 L 118,285 L 128,262 L 126,290 Z" fill="#284c3a"/>
+    <path d="M 112,285 L 115,255 L 118,285 Z" fill="#3a6b52"/>
+
+    <!-- Grass tuft mid-right -->
+    <path d="M 270,235 L 265,205 L 276,232 L 285,198 L 288,234 L 298,215 L 294,236 Z" fill="#284c3a"/>
+    <path d="M 276,232 L 285,198 L 288,234 Z" fill="#3a6b52"/>
+
+    <!-- Foreground wild sprout right (near bottom) -->
+    <path d="M 215,335 L 210,298 L 222,330 L 230,290 L 234,332 L 244,308 L 238,337 Z" fill="#284c3a"/>
+    <path d="M 220,330 L 230,290 L 233,332 Z" fill="#3a6b52"/>
+
+    <!-- Foreground wild blade edge left -->
+    <path d="M 8,348 L 2,315 L 14,342 L 22,308 L 24,346 Z" fill="#284c3a"/>
+  </g>
+</svg>

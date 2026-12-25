@@ -1,0 +1,151 @@
+{
+ "ok": true,
+ "sets": [
+  {
+   "scene": 1,
+   "place": "interior of vintage dark train carriage with brass bell",
+   "hour": 0.0,
+   "weather": "clear",
+   "file": "set_01.jpg"
+  },
+  {
+   "scene": 2,
+   "place": "dilapidated roadside tea stall near Katwa railway line junction",
+   "hour": 23.0,
+   "weather": "clear",
+   "file": "set_02.jpg"
+  },
+  {
+   "scene": 3,
+   "place": "overgrown path leading to abandoned railway station",
+   "hour": 23.2,
+   "weather": "clear",
+   "file": "set_03.jpg"
+  },
+  {
+   "scene": 4,
+   "place": "abandoned platform 3 with peeled brick ticket counter window",
+   "hour": 23.4,
+   "weather": "clear",
+   "file": "set_04.jpg"
+  },
+  {
+   "scene": 5,
+   "place": "ticket counter wooden window sill on platform 3",
+   "hour": 23.5,
+   "weather": "clear",
+   "file": "set_05.jpg"
+  },
+  {
+   "scene": 6,
+   "place": "abandoned platform 3 beside frost covered railway tracks",
+   "hour": 23.7,
+   "weather": "clear",
+   "file": "set_06.jpg"
+  },
+  {
+   "scene": 7,
+   "place": "interior of vintage wooden train coach with green seats",
+   "hour": 23.8,
+   "weather": "clear",
+   "file": "set_07.jpg"
+  },
+  {
+   "scene": 8,
+   "place": "interior of vintage train carriage under dim red lighting",
+   "hour": 23.9,
+   "weather": "clear",
+   "file": "set_08.jpg"
+  },
+  {
+   "scene": 9,
+   "place": "interior of frost covered vintage train compartment",
+   "hour": 0.0,
+   "weather": "clear",
+   "file": "set_09.jpg"
+  },
+  {
+   "scene": 10,
+   "place": "subterranean temple entrance in ghost realm",
+   "hour": 0.2,
+   "weather": "clear",
+   "file": "set_10.jpg"
+  },
+  {
+   "scene": 11,
+   "place": "subterranean temple trial chamber with howling mist",
+   "hour": 0.3,
+   "weather": "clear",
+   "file": "set_11.jpg"
+  },
+  {
+   "scene": 12,
+   "place": "subterranean temple altar with red glowing aura",
+   "hour": 0.4,
+   "weather": "clear",
+   "file": "set_12.jpg"
+  },
+  {
+   "scene": 13,
+   "place": "temple altar chamber glowing with blue light",
+   "hour": 0.5,
+   "weather": "clear",
+   "file": "set_13.jpg"
+  },
+  {
+   "scene": 14,
+   "place": "temple chamber near giant golden bell",
+   "hour": 0.6,
+   "weather": "clear",
+   "file": "set_14.jpg"
+  },
+  {
+   "scene": 15,
+   "place": "collapsing subterranean temple chamber",
+   "hour": 0.7,
+   "weather": "clear",
+   "file": "set_15.jpg"
+  },
+  {
+   "scene": 16,
+   "place": "deserted railway cement platform 3 at dawn",
+   "hour": 5.5,
+   "weather": "clear",
+   "file": "set_16.jpg"
+  },
+  {
+   "scene": 17,
+   "place": "abandoned ticket counter on station platform in predawn fog",
+   "hour": 5.8,
+   "weather": "clear",
+   "file": "set_17.jpg"
+  },
+  {
+   "scene": 18,
+   "place": "highway road near foggy forest and old railway tracks at dawn",
+   "hour": 6.0,
+   "weather": "clear",
+   "file": "set_18.jpg"
+  }
+ ],
+ "elements": {
+  "gemini": 38,
+  "procedural": 55
+ },
+ "dir": "/home/runner/work/horror-story-bot/horror-story-bot/assets/story_sets/3c4ae89806",
+ "vehicles": [
+  "ancient wooden train",
+  "vintage train coach"
+ ],
+ "props": [
+  "brass lantern",
+  "heavy brass bell",
+  "hurricane lantern",
+  "yellow paper train ticket",
+  "oil kupi lamp",
+  "leather bound ledger",
+  "blue glowing crystal stone",
+  "terracotta kulhar cups"
+ ],
+ "reference": true
+}

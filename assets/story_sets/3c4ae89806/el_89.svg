@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <g id="bg-elements">
+    <!-- Distant foliage / background bushes to fit the 2D cartoon rural highway vibe -->
+    <path d="M 0 380 Q 40 320 90 350 T 200 340 T 310 360 T 400 330 L 400 400 L 0 400 Z" fill="#2d5231" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <path d="M 50 380 Q 90 330 130 370 T 260 355 T 350 375 L 400 400 L 0 400 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+    <!-- Road shoulder / Earth base -->
+    <path d="M 0 370 C 120 360, 280 365, 400 370 L 400 400 L 0 400 Z" fill="#b0906c" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <!-- Earth cel-shade tone -->
+    <path d="M 0 385 C 120 375, 280 380, 400 385 L 400 400 L 0 400 Z" fill="#7c5640" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  </g>
+
+  <g id="highway-milestone">
+    <!-- Base shadow / dirt pile around the post -->
+    <ellipse cx="200" cy="385" rx="55" ry="12" fill="#5e4636" stroke="#1b1410" stroke-width="5" />
+    
+    <!-- Main curved milestone post (Concrete body) -->
+    <!-- The prompt asks for a curved white and yellow distance marker post, typical of Indian/Bangladeshi highways (top curved dome, yellow/white bands). -->
+    <!-- We draw the main white body with a rounded/curved top -->
+    <path d="M 160 385 
+             L 165 140 
+             C 165 90, 235 90, 235 140 
+             L 240 385 
+             Z" 
+          fill="#ffe3b3" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+    <!-- Cel-shade shadow on the right side of the concrete post for 2D volume -->
+    <path d="M 200 385 
+             L 202 142 
+             C 202 110, 235 110, 235 140 
+             L 240 385 
+             Z" 
+          fill="#b0906c" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+    <!-- Yellow top band (characteristic of km stones in the region) -->
+    <path d="M 164 165 
+             L 165 140 
+             C 165 90, 235 90, 235 140 
+             L 236 165 
+             Z" 
+          fill="#ffcc00" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+    <!-- Cel-shade on yellow top band -->
+    <path d="M 200 165
+             L 202 142
+             C 202 110, 235 110, 235 140
+             L 236 165
+             Z"
+          fill="#cca300" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+    <!-- Weathering cracks / cartoon texture lines on the post -->
+    <path d="M 175 220 Q 180 230 173 245" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round" />
+    <path d="M 225 310 Q 218 320 222 335" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round" />
+    
+    <!-- Small weed/grass tufts growing at the base of the milestone -->
+    <path d="M 155 385 Q 150 370 145 385" fill="#2d5231" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <path d="M 150 385 Q 142 365 138 385" fill="#3e5a42" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    
+    <path d="M 245 385 Q 252 368 258 385" fill="#2d5231" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <path d="M 252 385 Q 260 365 265 385" fill="#3e5a42" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+  </g>
+</svg>

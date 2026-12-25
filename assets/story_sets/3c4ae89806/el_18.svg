@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- WALL BASE STRUCTURE -->
+  <g stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Main Wall Block -->
+    <path d="M 45,75 L 355,75 L 355,395 L 45,395 Z" fill="#284c3a" />
+
+    <!-- Cel-shade shadow on wall left side -->
+    <path d="M 45,75 L 125,75 L 125,395 L 45,395 Z" fill="#19331e" />
+
+    <!-- Exposed Rustic Bricks in Wall -->
+    <rect x="58" y="100" width="26" height="14" rx="2" fill="#5a4232" />
+    <rect x="58" y="122" width="32" height="14" rx="2" fill="#64483a" />
+    <rect x="58" y="260" width="22" height="13" rx="2" fill="#5a4232" />
+    <rect x="58" y="280" width="27" height="14" rx="2" fill="#64483a" />
+    <rect x="316" y="96" width="30" height="14" rx="2" fill="#64483a" />
+    <rect x="326" y="118" width="22" height="14" rx="2" fill="#5a4232" />
+    <rect x="315" y="255" width="32" height="14" rx="2" fill="#64483a" />
+    <rect x="322" y="277" width="24" height="13" rx="2" fill="#5a4232" />
+
+    <!-- Stone/Brick Plinth Foundation at Ground -->
+    <polygon points="40,375 360,375 368,400 32,400" fill="#19331e" />
+    <line x1="120" y1="375" x2="115" y2="400" />
+    <line x1="200" y1="375" x2="200" y2="400" />
+    <line x1="280" y1="375" x2="285" y2="400" />
+
+    <!-- TICKET COUNTER SHELF (LOWER SILL) -->
+    <!-- Shelf Wooden Brackets -->
+    <polygon points="90,326 125,326 90,366" fill="#5a4232" />
+    <polygon points="310,326 275,326 310,366" fill="#64483a" />
+    <!-- Shelf Top Plate -->
+    <polygon points="52,306 72,292 328,292 348,306" fill="#7a6650" />
+    <!-- Shelf Front Edge -->
+    <rect x="52" y="306" width="296" height="20" rx="2" fill="#5a4232" />
+
+    <!-- MAIN WINDOW TIMBER FRAME -->
+    <!-- Frame Outer Architrave -->
+    <rect x="80" y="82" width="240" height="210" rx="3" fill="#5a4232" />
+    <!-- Outer Frame Lintel (Top Overhang of Frame) -->
+    <rect x="72" y="74" width="256" height="22" rx="3" fill="#64483a" />
+
+    <!-- Inner Window Cavity (Recessed Wall Frame) -->
+    <rect x="96" y="96" width="208" height="196" fill="#19331e" />
+
+    <!-- CLOSED WOODEN SHUTTERS -->
+    <!-- Left Shutter Panel -->
+    <rect x="102" y="102" width="95" height="184" fill="#5a4232" />
+    <!-- Left Shutter Planks (Vertical Cel-shaded slats) -->
+    <rect x="102" y="102" width="31" height="184" fill="#5a4232" />
+    <rect x="133" y="102" width="32" height="184" fill="#64483a" />
+    <rect x="165" y="102" width="32" height="184" fill="#5a4232" />
+
+    <!-- Right Shutter Panel -->
+    <rect x="203" y="102" width="95" height="184" fill="#64483a" />
+    <!-- Right Shutter Planks -->
+    <rect x="203" y="102" width="32" height="184" fill="#7a6650" />
+    <rect x="235" y="102" width="32" height="184" fill="#64483a" />
+    <rect x="267" y="102" width="31" height="184" fill="#5a4232" />
+
+    <!-- Shutter Cross-Battens (Horizontal bracing boards) -->
+    <rect x="102" y="110" width="95" height="18" fill="#5a4232" />
+    <rect x="203" y="110" width="95" height="18" fill="#64483a" />
+    <rect x="102" y="258" width="95" height="18" fill="#5a4232" />
+    <rect x="203" y="258" width="95" height="18" fill="#64483a" />
+
+    <!-- SMALL GLASS PANE (Ticket Wicket Aperture) -->
+    <!-- Outer Pane Frame -->
+    <rect x="156" y="142" width="88" height="74" rx="4" fill="#5a4232" />
+    <rect x="160" y="146" width="80" height="66" rx="2" fill="#7a6650" />
+    <!-- Glowing Interior Glass (Night Contrast) -->
+    <rect x="166" y="152" width="68" height="54" fill="#ffaa22" />
+    <!-- Glass Pane Cel-Shade Triangle (Inner reflection) -->
+    <polygon points="166,152 206,152 166,192" fill="#7a6650" />
+    <!-- Window Security Grille (Dark vertical iron bar) -->
+    <line x1="200" y1="152" x2="200" y2="206" stroke="#1b1410" stroke-width="5" />
+    <line x1="166" y1="179" x2="234" y2="179" stroke="#1b1410" stroke-width="4" />
+
+    <!-- HARDWARE & FASTENERS -->
+    <!-- Heavy Metal Hinges Left -->
+    <rect x="92" y="116" width="22" height="10" rx="2" fill="#19331e" />
+    <circle cx="97" cy="121" r="2" fill="#7a6650" />
+    <rect x="92" y="254" width="22" height="10" rx="2" fill="#19331e" />
+    <circle cx="97" cy="259" r="2" fill="#7a6650" />
+
+    <!-- Heavy Metal Hinges Right -->
+    <rect x="286" y="116" width="22" height="10" rx="2" fill="#19331e" />
+    <circle cx="303" cy="121" r="2" fill="#7a6650" />
+    <rect x="286" y="254" width="22" height="10" rx="2" fill="#19331e" />
+    <circle cx="303" cy="259" r="2" fill="#7a6650" />
+
+    <!-- Central Lock-Bar (Sliding Latch & Padlock Hasp) -->
+    <rect x="150" y="224" width="100" height="14" rx="2" fill="#19331e" />
+    <rect x="188" y="220" width="24" height="22" rx="3" fill="#5a4232" />
+    <!-- Heavy Iron Padlock -->
+    <path d="M 195,236 Q 195,229 200,229 Q 205,229 205,236" fill="none" stroke="#1b1410" stroke-width="4" />
+    <rect x="193" y="235" width="14" height="15" rx="2" fill="#ffaa22" />
+
+    <!-- Structural Rivets / Nails on battens -->
+    <circle cx="112" cy="119" r="2" fill="#1b1410" />
+    <circle cx="186" cy="119" r="2" fill="#1b1410" />
+    <circle cx="214" cy="119" r="2" fill="#1b1410" />
+    <circle cx="286" cy="119" r="2" fill="#1b1410" />
+    <circle cx="112" cy="267" r="2" fill="#1b1410" />
+    <circle cx="186" cy="267" r="2" fill="#1b1410" />
+    <circle cx="214" cy="267" r="2" fill="#1b1410" />
+    <circle cx="286" cy="267" r="2" fill="#1b1410" />
+
+    <!-- RUSTIC CHHAJJA (WINDOW SHED/AWNING) -->
+    <!-- Support Brackets Under Eaves -->
+    <polygon points="56,74 80,74 56,48" fill="#5a4232" />
+    <polygon points="344,74 320,74 344,48" fill="#64483a" />
+
+    <!-- Corrugated Wooden Roof Top Slant -->
+    <polygon points="25,48 375,48 360,20 40,20" fill="#5a4232" />
+    <polygon points="25,48 200,48 185,20 40,20" fill="#19331e" />
+
+    <!-- Overhang Eaves Fascia Board -->
+    <rect x="20" y="46" width="360" height="16" rx="2" fill="#64483a" />
+
+    <!-- Tile / Plank Grooves on Awning -->
+    <line x1="85" y1="20" x2="75" y2="48" stroke="#1b1410" stroke-width="4" />
+    <line x1="140" y1="20" x2="135" y2="48" stroke="#1b1410" stroke-width="4" />
+    <line x1="200" y1="20" x2="200" y2="48" stroke="#1b1410" stroke-width="4" />
+    <line x1="260" y1="20" x2="265" y2="48" stroke="#1b1410" stroke-width="4" />
+    <line x1="315" y1="20" x2="325" y2="48" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Scalloped Lower Decorative Drops of Bengali Eaves -->
+    <path d="M 30,62 Q 45,74 60,62 Q 75,74 90,62 Q 105,74 120,62 Q 135,74 150,62 Q 165,74 180,62 Q 195,74 210,62 Q 225,74 240,62 Q 255,74 270,62 Q 285,74 300,62 Q 315,74 330,62 Q 345,74 360,62" fill="#7a6650" />
+
+    <!-- NIGHT VINE / OVERHANGING LEAVES (Bengali Rural Detail) -->
+    <!-- Creeping Vine Stems -->
+    <path d="M 35,28 Q 65,35 60,68 Q 55,90 40,105" fill="none" stroke="#1b1410" stroke-width="5" />
+    <!-- Individual Cartoon Leaves -->
+    <path d="M 38,32 C 28,30 20,40 32,44 C 40,42 42,34 38,32 Z" fill="#19331e" />
+    <path d="M 58,42 C 68,36 78,44 68,52 C 60,52 56,46 58,42 Z" fill="#284c3a" />
+    <path d="M 64,68 C 76,68 78,82 66,84 C 58,80 60,72 64,68 Z" fill="#19331e" />
+    <path d="M 45,95 C 55,94 58,106 46,110 C 38,106 40,98 45,95 Z" fill="#284c3a" />
+    <path d="M 32,106 C 22,108 24,122 34,120 C 40,116 38,108 32,106 Z" fill="#19331e" />
+  </g>
+</svg>

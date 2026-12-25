@@ -1,0 +1,27 @@
+<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+  <!-- Base platform -->
+  <path d="M40 400 L360 400 L340 340 L60 340 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5"/>
+  <path d="M60 340 L340 340 L320 310 L80 310 Z" fill="#64483a" stroke="#1b1410" stroke-width="5"/>
+  
+  <!-- Main Altar Structure -->
+  <path d="M100 310 L300 310 L290 200 L110 200 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5"/>
+  
+  <!-- Top surface -->
+  <ellipse cx="200" cy="200" rx="100" ry="25" fill="#5a4232" stroke="#1b1410" stroke-width="5"/>
+  
+  <!-- Red stone inlay/accents -->
+  <path d="M120 200 L280 200 L270 220 L130 220 Z" fill="#ff1133" stroke="#1b1410" stroke-width="5"/>
+  
+  <!-- Central Socket -->
+  <circle cx="200" cy="190" r="30" fill="#0d1a10" stroke="#1b1410" stroke-width="5"/>
+  <circle cx="200" cy="190" r="15" fill="#284c3a" stroke="#1b1410" stroke-width="5"/>
+  
+  <!-- Decorative carved brick details -->
+  <rect x="140" y="240" width="20" height="30" fill="#64483a" stroke="#1b1410" stroke-width="4"/>
+  <rect x="180" y="240" width="40" height="30" fill="#64483a" stroke="#1b1410" stroke-width="4"/>
+  <rect x="240" y="240" width="20" height="30" fill="#64483a" stroke="#1b1410" stroke-width="4"/>
+  
+  <!-- Shadow/Cel shading details -->
+  <path d="M100 310 L110 200 L125 200 L115 310 Z" fill="#284c3a" fill-opacity="0.3" stroke="none"/>
+  <path d="M290 200 L300 310 L285 310 L275 200 Z" fill="#0d1a10" fill-opacity="0.3" stroke="none"/>
+</svg>

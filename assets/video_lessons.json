@@ -1,24 +1,5 @@
 [
  {
-  "at": "2026-12-18T14:12",
-  "kind": "horror",
-  "score": 4.0,
-  "faults": {
-   "background": 3,
-   "scale": 1,
-   "mood": 5,
-   "story": 2
-  },
-  "notes": [
-   "character is sitting in mid-air with no chair or stool beneath him",
-   "corpse description does not match normal clean character",
-   "no foul black mud or inverted feet visible as described in dialogue",
-   "gruesome body horror dialogue portrayed as completely calm conversation",
-   "evil spirit looks like an ordinary calm woman",
-   "spirit screaming in agony is shown standing placidly"
-  ]
- },
- {
   "at": "2026-12-19T06:01",
   "kind": "horror",
   "score": 8.0,
@@ -115,5 +96,24 @@
   "score": 8.0,
   "faults": {},
   "notes": []
+ },
+ {
+  "at": "2026-12-25T13:43",
+  "kind": "horror",
+  "score": 4.0,
+  "faults": {
+   "story": 8,
+   "weather": 7
+  },
+  "notes": [
+   "Shows only a red soccer ball on the ground instead of the station platform walk.",
+   "Stray floating circles near the ground.",
+   "Characters standing outside in an open field instead of the vintage train ticket window.",
+   "Stray red ball object floating near characters.",
+   "Shows a white dome structure in the rain instead of the train carriage and frost.",
+   "Rain visible indoors or inside structural components.",
+   "Shows tea stall or outdoor structure instead of the subterranean temple altar.",
+   "Unnatural rain particles floating randomly."
+  ]
  }
 ]

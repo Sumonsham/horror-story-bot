@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- BACKGROUND FLASH & GLOW EFFECT -->
+  <g id="bright-flash">
+    <!-- Outer Flash Rays -->
+    <polygon points="200,160 160,40 185,75 140,10 190,60 200,-20 210,60 260,10 215,75 240,40" fill="#ffee66" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="200,160 110,100 150,125 70,120 145,145 60,170 140,170" fill="#ffee66" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="200,160 290,100 250,125 330,120 255,145 340,170 260,170" fill="#ffee66" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Central Energy Burst -->
+    <polygon points="200,210 175,175 140,195 165,155 125,130 170,125 170,80 195,110 220,70 220,115 265,110 230,145 265,175 220,170" fill="#ffee66" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+
+  <!-- BACKGROUND VOID / INNER ARCH SHADOW WITH FLASH -->
+  <g id="arch-interior">
+    <path d="M 120,400 L 120,270 Q 120,170 200,160 Q 280,170 280,270 L 280,400 Z" fill="#1a2b1b" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Core Bright Light inside Void -->
+    <path d="M 170,400 L 175,260 Q 190,175 200,175 Q 210,175 225,260 L 230,400 Z" fill="#ffee66" stroke="#1b1410" stroke-width="5"/>
+    <polygon points="190,400 180,240 200,180 220,240 210,400" fill="#ffee66" stroke="#1b1410" stroke-width="4"/>
+  </g>
+
+  <!-- LEFT TEMPLE STRUCTURE (Tilted Left from Crack) -->
+  <g id="left-pillar" transform="rotate(-5, 100, 400)">
+    <!-- Base Plinth -->
+    <rect x="20" y="370" width="120" height="30" rx="2" fill="#5a4232" stroke="#1b1410" stroke-width="5"/>
+    <rect x="15" y="385" width="130" height="15" rx="2" fill="#64483a" stroke="#1b1410" stroke-width="5"/>
+    <rect x="30" y="345" width="100" height="25" fill="#7a6650" stroke="#1b1410" stroke-width="5"/>
+    
+    <!-- Main Wall / Pillar Shaft -->
+    <path d="M 35,190 L 125,190 L 130,345 L 30,345 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Shadow side -->
+    <path d="M 105,190 L 125,190 L 130,345 L 110,345 Z" fill="#64483a" stroke="#1b1410" stroke-width="5"/>
+
+    <!-- Terracotta Carved Panels (Bengali Style) -->
+    <rect x="45" y="210" width="22" height="35" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+    <rect x="75" y="210" width="22" height="35" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+    <rect x="45" y="255" width="22" height="35" fill="#64483a" stroke="#1b1410" stroke-width="4"/>
+    <rect x="75" y="255" width="22" height="35" fill="#64483a" stroke="#1b1410" stroke-width="4"/>
+    <rect x="45" y="300" width="22" height="30" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+    <rect x="75" y="300" width="22" height="30" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Left Arch Capital / Pillar Top -->
+    <path d="M 25,190 L 135,190 L 140,170 L 20,170 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5"/>
+
+    <!-- Left Curved Roof (Do-Chala style roof half) -->
+    <path d="M 15,170 Q 75,70 185,100 L 180,135 Q 100,110 30,170 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Roof Decorative Band -->
+    <path d="M 15,170 Q 75,70 185,100 L 188,80 Q 70,45 10,150 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    
+    <!-- Roof Ridge Tiles -->
+    <path d="M 30,140 Q 40,120 55,135" stroke="#1b1410" stroke-width="4" fill="none"/>
+    <path d="M 65,120 Q 75,100 90,115" stroke="#1b1410" stroke-width="4" fill="none"/>
+    <path d="M 100,105 Q 110,85 125,100" stroke="#1b1410" stroke-width="4" fill="none"/>
+    <path d="M 135,95 Q 145,78 160,93" stroke="#1b1410" stroke-width="4" fill="none"/>
+
+    <!-- Left Temple Spire Top (Kalasha fragment) -->
+    <path d="M 60,75 L 50,30 L 75,45 L 80,70 Z" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Left Side Crack Lines -->
+    <path d="M 185,100 L 160,125 L 175,145 L 140,170" stroke="#1b1410" stroke-width="5" fill="none"/>
+    <path d="M 125,190 L 105,230 L 120,270 L 100,345" stroke="#1b1410" stroke-width="4" fill="none"/>
+  </g>
+
+  <!-- RIGHT TEMPLE STRUCTURE (Tilted Right from Crack) -->
+  <g id="right-pillar" transform="rotate(6, 300, 400)">
+    <!-- Base Plinth -->
+    <rect x="260" y="370" width="120" height="30" rx="2" fill="#5a4232" stroke="#1b1410" stroke-width="5"/>
+    <rect x="255" y="385" width="130" height="15" rx="2" fill="#64483a" stroke="#1b1410" stroke-width="5"/>
+    <rect x="270" y="345" width="100" height="25" fill="#7a6650" stroke="#1b1410" stroke-width="5"/>
+    
+    <!-- Main Wall / Pillar Shaft -->
+    <path d="M 270,190 L 360,190 L 365,345 L 265,345 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Shadow side -->
+    <path d="M 270,190 L 290,190 L 285,345 L 265,345 Z" fill="#3d2b20" opacity="0.3" stroke="#1b1410" stroke-width="5"/>
+    <path d="M 345,190 L 360,190 L 365,345 L 345,345 Z" fill="#64483a" stroke="#1b1410" stroke-width="5"/>
+
+    <!-- Terracotta Carved Panels -->
+    <rect x="298" y="210" width="22" height="35" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+    <rect x="328" y="210" width="22" height="35" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+    <rect x="298" y="255" width="22" height="35" fill="#64483a" stroke="#1b1410" stroke-width="4"/>
+    <rect x="328" y="255" width="22" height="35" fill="#64483a" stroke="#1b1410" stroke-width="4"/>
+    <rect x="298" y="300" width="22" height="30" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+    <rect x="328" y="300" width="22" height="30" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Right Arch Capital / Pillar Top -->
+    <path d="M 260,190 L 370,190 L 375,170 L 255,170 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5"/>
+
+    <!-- Right Curved Roof (Do-Chala style roof half) -->
+    <path d="M 215,100 Q 325,70 385,170 L 370,170 Q 300,110 220,135 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Roof Decorative Band -->
+    <path d="M 212,80 Q 330,45 390,150 L 385,170 Q 325,70 215,100 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Roof Ridge Tiles -->
+    <path d="M 370,140 Q 360,120 345,135" stroke="#1b1410" stroke-width="4" fill="none"/>
+    <path d="M 335,120 Q 325,100 310,115" stroke="#1b1410" stroke-width="4" fill="none"/>
+    <path d="M 300,105 Q 290,85 275,100" stroke="#1b1410" stroke-width="4" fill="none"/>
+    <path d="M 265,95 Q 255,78 240,93" stroke="#1b1410" stroke-width="4" fill="none"/>
+
+    <!-- Right Temple Spire Top (Kalasha fragment tilted) -->
+    <path d="M 325,70 L 340,30 L 315,45 L 305,75 Z" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Right Side Crack Lines -->
+    <path d="M 215,100 L 235,130 L 220,155 L 260,190" stroke="#1b1410" stroke-width="5" fill="none"/>
+    <path d="M 270,190 L 290,240 L 275,280 L 295,345" stroke="#1b1410" stroke-width="4" fill="none"/>
+  </g>
+
+  <!-- CENTRAL ARCHWAY ORNAMENT (BROKEN & SPLITTING) -->
+  <g id="arch-keystone-debris">
+    <!-- Center Terracotta Arch Trim Left Piece -->
+    <path d="M 125,185 Q 160,150 185,155 L 180,180 Q 155,175 130,200 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5"/>
+    <!-- Center Terracotta Arch Trim Right Piece -->
+    <path d="M 275,185 Q 240,150 215,155 L 220,180 Q 245,175 270,200 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5"/>
+  </g>
+
+  <!-- FLYING DEBRIS AND ROCKS FROM EXPLOSION -->
+  <g id="flying-debris">
+    <!-- Rock 1 -->
+    <polygon points="190,90 205,80 215,95 198,105" fill="#64483a" stroke="#1b1410" stroke-width="4"/>
+    <!-- Rock 2 -->
+    <polygon points="170,130 185,120 180,140 165,142" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+    <!-- Rock 3 -->
+    <polygon points="220,125 235,135 225,150 210,140" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+    <!-- Rock 4 -->
+    <polygon points="195,160 210,155 205,170 190,168" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+    <!-- Small Shards -->
+    <polygon points="150,80 160,75 155,88" fill="#7a6650" stroke="#1b1410" stroke-width="3"/>
+    <polygon points="245,85 255,95 240,98" fill="#64483a" stroke="#1b1410" stroke-width="3"/>
+    <polygon points="180,50 190,40 195,55 182,60" fill="#ffee66" stroke="#1b1410" stroke-width="4"/>
+    <polygon points="215,45 230,50 220,65" fill="#ffee66" stroke="#1b1410" stroke-width="4"/>
+  </g>
+
+  <!-- OVERGROWN NIGHT FOLIAGE / VINES (BENGALI JUNGLE TOUCH) -->
+  <g id="foliage">
+    <!-- Left Base Bush -->
+    <path d="M 0,400 Q 10,360 35,365 Q 55,340 75,365 Q 95,355 105,385 Q 120,375 125,400 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 15,400 Q 25,375 45,380 Q 60,360 80,380 Q 95,385 100,400 Z" fill="#1a2b1b" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Right Base Bush -->
+    <path d="M 275,400 Q 285,370 305,375 Q 320,350 345,365 Q 370,355 385,380 Q 395,365 400,400 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 295,400 Q 310,380 330,385 Q 350,370 370,385 Q 385,380 390,400 Z" fill="#1a2b1b" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Hanging Vines Left Roof -->
+    <path d="M 20,165 Q 10,190 25,210 Q 15,225 20,240" stroke="#1b1410" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <circle cx="25" cy="210" r="7" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="15" cy="225" r="6" fill="#1a2b1b" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="20" cy="242" r="5" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+
+    <path d="M 60,185 Q 70,210 60,230" stroke="#1b1410" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <circle cx="60" cy="230" r="7" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="68" cy="215" r="5" fill="#1a2b1b" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Hanging Vines Right Wall -->
+    <path d="M 360,185 Q 375,210 365,240 Q 375,265 370,290" stroke="#1b1410" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <circle cx="365" cy="240" r="8" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="375" cy="265" r="6" fill="#1a2b1b" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="370" cy="292" r="6" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Creepers on Crack -->
+    <path d="M 110,345 Q 100,320 115,300" stroke="#1b1410" stroke-width="4" fill="none"/>
+    <circle cx="115" cy="300" r="5" fill="#284c3a" stroke="#1b1410" stroke-width="3"/>
+    <circle cx="103" cy="320" r="5" fill="#1a2b1b" stroke="#1b1410" stroke-width="3"/>
+  </g>
+</svg>

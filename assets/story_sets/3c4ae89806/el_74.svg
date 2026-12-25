@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Ground Debris Base -->
+  <g id="ground-base">
+    <polygon points="10,400 390,400 395,365 340,355 280,370 210,355 140,365 70,350 5,370" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="30,400 140,370 190,395 10,400" fill="#1a2b1b" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="210,400 320,365 385,395 390,400" fill="#1a2b1b" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Left Pillar Base Fragment -->
+  <g id="base-fragment">
+    <polygon points="35,375 115,360 125,290 45,305" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="115,360 155,345 160,280 125,290" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="40,305 125,290 118,270 32,285" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="125,290 160,280 152,260 118,270" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="32,285 65,270 80,280 118,270 100,245 60,250 40,240" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="60,250 100,245 130,265 118,270" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polyline points="60,355 75,325 65,310" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Main Slanted Broken Column Shaft -->
+  <g id="main-column-shaft">
+    <!-- Shadow / Under Face -->
+    <polygon points="175,365 315,145 350,170 210,390" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Middle Face -->
+    <polygon points="145,345 285,125 315,145 175,365" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Highlight Face -->
+    <polygon points="115,325 255,105 285,125 145,345" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Fluting Grooves -->
+    <polygon points="130,320 263,115 268,118 135,323" fill="#1b1410" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="160,340 293,135 298,138 165,343" fill="#1b1410" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="190,360 323,155 328,158 195,363" fill="#1b1410" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Jagged Shattered Top End -->
+    <polygon points="255,105 280,65 310,85 335,70 360,115 350,170 315,145 285,125" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="280,65 310,85 300,115 270,100" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="310,85 335,70 345,105 315,120" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Moonlight Rim Accent -->
+    <polygon points="255,105 262,95 280,110 273,118" fill="#ffee66" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Right Fallen Capital Fragment -->
+  <g id="capital-fragment">
+    <polygon points="250,360 350,330 380,250 290,270" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="250,360 290,270 270,240 220,320" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="350,330 380,250 390,290 365,370" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Carved Temple Molding Motifs -->
+    <polygon points="270,330 330,310 345,270 290,285" fill="#ffee66" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="280,315 320,300 330,275 295,285" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Leaning Middle Broken Block -->
+  <g id="mid-fragment">
+    <polygon points="100,220 150,185 175,225 125,260" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="150,185 175,225 190,210 165,170" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="180,140 210,120 225,145 195,165" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Scattered Rubble & Bricks -->
+  <g id="rubble-stones">
+    <polygon points="15,385 50,375 60,395 20,400" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="135,385 170,375 180,395 145,400" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="320,380 360,370 375,395 330,400" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="75,370 95,362 105,378 85,382" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="205,375 225,365 235,382 215,388" fill="#ffee66" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="290,365 310,355 318,370 298,375" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Night Foliage & Creeping Leaves -->
+  <g id="night-foliage">
+    <!-- Tuft Left -->
+    <polygon points="50,380 40,345 58,355 65,340 75,360 82,348 88,382" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Tuft Center -->
+    <polygon points="180,385 172,350 188,360 198,342 208,362 218,352 222,388" fill="#1a2b1b" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Tuft Right -->
+    <polygon points="300,380 292,345 306,355 315,338 325,358 335,345 340,382" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Vine Leaves -->
+    <path d="M 30,320 C 15,310 10,290 30,295 C 45,290 40,310 30,320 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 45,285 C 30,275 35,255 50,265 C 65,260 60,280 45,285 Z" fill="#1a2b1b" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 70,255 C 60,240 75,225 85,240 C 100,240 90,260 70,255 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 160,300 C 145,285 155,270 170,280 C 185,275 180,295 160,300 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 220,210 C 205,195 215,180 230,190 C 245,185 240,205 220,210 Z" fill="#1a2b1b" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 270,120 C 255,105 265,90 280,100 C 295,95 290,115 270,120 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 310,290 C 295,275 305,260 320,270 C 335,265 330,285 310,290 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 350,340 C 335,325 345,310 360,320 C 375,315 370,335 350,340 Z" fill="#1a2b1b" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Glow Accents / Fireflies -->
+  <g id="fireflies">
+    <circle cx="90" cy="220" r="7" fill="#ffee66" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="140" cy="150" r="5" fill="#ffee66" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="250" cy="70" r="8" fill="#ffee66" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="360" cy="210" r="6" fill="#ffee66" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="200" cy="280" r="5" fill="#ffee66" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="40" cy="330" r="6" fill="#ffee66" stroke="#1b1410" stroke-width="4"/>
+  </g>
+</svg>

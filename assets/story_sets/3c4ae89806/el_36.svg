@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Bengali 2D Cartoon Night Interior Teak Floorboard Base -->
+
+  <!-- Wall Skirting / Baseboard at Far End -->
+  <g id="skirting-board">
+    <!-- Top Skirting Trim -->
+    <polygon points="45,70 355,70 350,85 50,85" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Main Skirting Board -->
+    <polygon points="50,85 350,85 342,110 58,110" fill="#102615" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Shadow Cast by Skirting on Floor -->
+    <polygon points="58,110 342,110 345,122 55,122" fill="#102615" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Parallel Teak Floorboards (Receding Perspective) -->
+  <g id="floorboards">
+
+    <!-- PLANK 1 (Far Left) -->
+    <!-- Segment 1A (Top) -->
+    <polygon points="58,110 102,110 90,215 42,215" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="44,195 92,195 90,215 42,215" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <ellipse cx="70" cy="155" rx="8" ry="16" fill="#102615" stroke="#1b1410" stroke-width="4"/>
+    <!-- Segment 1B (Bottom) -->
+    <polygon points="42,215 90,215 72,400 15,400" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="17,370 75,370 72,400 15,400" fill="#102615" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Grain Knot -->
+    <ellipse cx="48" cy="290" rx="10" ry="24" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+    <ellipse cx="48" cy="290" rx="4" ry="10" fill="#102615" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- PLANK 2 -->
+    <!-- Segment 2A (Top) -->
+    <polygon points="102,110 150,110 144,175 94,175" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="95,160 145,160 144,175 94,175" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Segment 2B (Middle) -->
+    <polygon points="94,175 144,175 132,305 78,305" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="80,285 134,285 132,305 78,305" fill="#102615" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 112,210 Q 118,245 106,270 Q 100,245 112,210 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+    <!-- Segment 2C (Bottom) -->
+    <polygon points="78,305 132,305 125,400 68,400" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="70,375 127,375 125,400 68,400" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- PLANK 3 (Center-Left) -->
+    <!-- Segment 3A (Top) -->
+    <polygon points="150,110 200,110 198,255 140,255" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="142,238 198,238 198,255 140,255" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <ellipse cx="172" cy="180" rx="9" ry="20" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+    <!-- Segment 3B (Bottom) -->
+    <polygon points="140,255 198,255 198,400 125,400" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="127,372 198,372 198,400 125,400" fill="#102615" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <ellipse cx="165" cy="335" rx="12" ry="26" fill="#64483a" stroke="#1b1410" stroke-width="4"/>
+    <ellipse cx="165" cy="335" rx="5" ry="12" fill="#102615" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- PLANK 4 (Center-Right) -->
+    <!-- Segment 4A (Top) -->
+    <polygon points="200,110 250,110 258,195 200,195" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="200,180 257,180 258,195 200,195" fill="#102615" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Segment 4B (Middle) -->
+    <polygon points="200,195 258,195 268,320 200,320" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="200,302 267,302 268,320 200,320" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <ellipse cx="232" cy="255" rx="10" ry="22" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+    <!-- Segment 4C (Bottom) -->
+    <polygon points="200,320 268,320 275,400 198,400" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="198,375 273,375 275,400 198,400" fill="#102615" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- PLANK 5 -->
+    <!-- Segment 5A (Top) -->
+    <polygon points="250,110 298,110 310,230 259,230" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="260,214 309,214 310,230 259,230" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <ellipse cx="282" cy="165" rx="8" ry="18" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+    <!-- Segment 5B (Bottom) -->
+    <polygon points="259,230 310,230 338,400 275,400" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="273,370 333,370 338,400 275,400" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <ellipse cx="300" cy="315" rx="11" ry="25" fill="#64483a" stroke="#1b1410" stroke-width="4"/>
+    <ellipse cx="300" cy="315" rx="4" ry="11" fill="#102615" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- PLANK 6 (Far Right) -->
+    <!-- Segment 6A (Top) -->
+    <polygon points="298,110 342,110 360,185 305,185" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="306,170 357,170 360,185 305,185" fill="#102615" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Segment 6B (Bottom) -->
+    <polygon points="305,185 360,185 385,400 338,400" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="334,372 382,372 385,400 338,400" fill="#102615" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <ellipse cx="348" cy="275" rx="9" ry="20" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+  </g>
+
+  <!-- Brass Mending Straps & Plates at Plank Seams -->
+  <g id="brass-plates">
+    <!-- Plate on Plank 1 Joint -->
+    <polygon points="46,207 88,207 86,223 44,223" fill="#ffaa22" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Plate on Plank 3 Joint -->
+    <polygon points="146,247 192,247 192,263 146,263" fill="#ffaa22" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Plate on Plank 4 Joint -->
+    <polygon points="206,312 262,312 262,328 206,328" fill="#ffaa22" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Brass Rivets along Joints and Edges -->
+  <g id="brass-rivets">
+    <!-- Skirting Baseboard Rivets -->
+    <circle cx="75" cy="98" r="5" fill="#ffaa22" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="140" cy="98" r="5" fill="#ffaa22" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="200" cy="98" r="5" fill="#ffaa22" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="260" cy="98" r="5" fill="#ffaa22" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="325" cy="98" r="5" fill="#ffaa22" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Plank 1 Rivets -->
+    <circle cx="78" cy="122" r="5" fill="#ffaa22" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="54" cy="215" r="5" fill="#ffaa22" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="78" cy="215" r="5" fill="#ffaa22" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="35" cy="388" r="6" fill="#ffaa22" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="58" cy="388" r="6" fill="#ffaa22" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Plank 2 Rivets -->
+    <circle cx="125" cy="122" r="5" fill="#ffaa22" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="106" cy="182" r="5" fill="#ffaa22" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="132" cy="182" r="5" fill="#ffaa22" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="92" cy="312" r="6" fill="#ffaa22" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="120" cy="312" r="6" fill="#ffaa22" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="85" cy="388" r="6" fill="#ffaa22" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="112" cy="388" r="6" fill="#ffaa22" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Plank 3 Rivets -->
+    <circle cx="175" cy="122" r="5" fill="#ffaa22" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="156" cy="255" r="5" fill="#ffaa22" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="182" cy="255" r="5" fill="#ffaa22" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="145" cy="388" r="6" fill="#ffaa22" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="180" cy="388" r="6" fill="#ffaa22" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Plank 4 Rivets -->
+    <circle cx="225" cy="122" r="5" fill="#ffaa22" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="212" cy="202" r="5" fill="#ffaa22" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="245" cy="202" r="5" fill="#ffaa22" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="218" cy="320" r="6" fill="#ffaa22" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="250" cy="320" r="6" fill="#ffaa22" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="220" cy="388" r="6" fill="#ffaa22" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="255" cy="388" r="6" fill="#ffaa22" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Plank 5 Rivets -->
+    <circle cx="274" cy="122" r="5" fill="#ffaa22" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="272" cy="238" r="5" fill="#ffaa22" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="298" cy="238" r="5" fill="#ffaa22" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="292" cy="388" r="6" fill="#ffaa22" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="324" cy="388" r="6" fill="#ffaa22" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Plank 6 Rivets -->
+    <circle cx="320" cy="122" r="5" fill="#ffaa22" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="318" cy="192" r="5" fill="#ffaa22" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="345" cy="192" r="5" fill="#ffaa22" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="355" cy="388" r="6" fill="#ffaa22" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="375" cy="388" r="6" fill="#ffaa22" stroke="#1b1410" stroke-width="4"/>
+  </g>
+</svg>

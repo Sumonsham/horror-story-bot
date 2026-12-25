@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Bengali Cartoon Style Tiered Basalt Altar Base -->
+  <g stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    
+    <!-- === BOTTOM TIER (Step 1) === -->
+    <!-- Foundation Base Shadow / Crevice -->
+    <path d="M 25 400 L 375 400 L 365 340 L 35 340 Z" fill="#0a170d" />
+    
+    <!-- Base Blocks -->
+    <polygon points="35,400 35,348 115,348 110,400" fill="#64483a" />
+    <polygon points="110,400 115,348 190,348 185,400" fill="#7a6650" />
+    <polygon points="185,400 190,348 265,348 260,400" fill="#5a4232" />
+    <polygon points="260,400 265,348 365,348 365,400" fill="#5a4232" />
+
+    <!-- Step 1 Cornice / Ledge -->
+    <polygon points="25,348 200,348 200,332 20,332" fill="#7a6650" />
+    <polygon points="200,348 375,348 380,332 200,332" fill="#5a4232" />
+    <polygon points="20,332 200,332 195,318 45,318" fill="#7a6650" />
+    <polygon points="200,332 380,332 355,318 195,318" fill="#64483a" />
+
+    <!-- === MIDDLE TIER (Step 2) === -->
+    <!-- Shadow under Middle Tier -->
+    <polygon points="45,318 355,318 345,306 55,306" fill="#0a170d" />
+    
+    <!-- Main Wall of Middle Tier -->
+    <polygon points="55,306 200,306 200,225 65,225" fill="#7a6650" />
+    <polygon points="200,306 345,306 335,225 200,225" fill="#5a4232" />
+    
+    <!-- Carved Basalt Stone Relief Insets (Left & Right) -->
+    <polygon points="75,292 135,292 135,240 75,240" fill="#64483a" />
+    <polygon points="145,292 190,292 190,240 145,240" fill="#5a4232" />
+    <polygon points="210,292 255,292 255,240 210,240" fill="#0a170d" />
+    <polygon points="265,292 325,292 325,240 265,240" fill="#0a170d" />
+
+    <!-- Step 2 Cornice / Ledge -->
+    <polygon points="50,225 200,225 200,210 45,210" fill="#7a6650" />
+    <polygon points="200,225 350,225 355,210 200,210" fill="#5a4232" />
+    <polygon points="45,210 200,210 195,198 75,198" fill="#7a6650" />
+    <polygon points="200,210 355,210 325,198 195,198" fill="#64483a" />
+
+    <!-- === TOP TIER (Altar Body) === -->
+    <!-- Under-slab Shadow -->
+    <polygon points="75,198 325,198 315,188 85,188" fill="#0a170d" />
+
+    <!-- Top Tier Upright Pillars -->
+    <polygon points="85,188 200,188 200,126 95,126" fill="#7a6650" />
+    <polygon points="200,188 315,188 305,126 200,126" fill="#5a4232" />
+
+    <!-- Sacred Niche on Altar Face -->
+    <path d="M 160 188 L 160 150 Q 200 135 240 150 L 240 188 Z" fill="#0a170d" />
+
+    <!-- === HEAVY ALTAR CAPSTONE SLAB === -->
+    <!-- Lower Capstone Rim -->
+    <polygon points="70,126 200,126 200,108 65,108" fill="#7a6650" />
+    <polygon points="200,126 330,126 335,108 200,108" fill="#5a4232" />
+    
+    <!-- Upper Capstone Surface -->
+    <polygon points="65,108 100,88 200,88 200,108" fill="#7a6650" />
+    <polygon points="200,108 200,88 300,88 335,108" fill="#64483a" />
+
+    <!-- Sacrificial Offering Pedestal / Pitha on Top -->
+    <polygon points="125,88 200,88 200,74 135,74" fill="#64483a" />
+    <polygon points="200,88 275,88 265,74 200,74" fill="#5a4232" />
+    <polygon points="135,74 200,74 200,60 145,60" fill="#7a6650" />
+    <polygon points="200,74 265,74 255,60 200,60" fill="#64483a" />
+
+    <!-- Offering Basin Hollow -->
+    <ellipse cx="200" cy="60" rx="45" ry="12" fill="#0a170d" />
+    <ellipse cx="200" cy="60" rx="32" ry="7" fill="#ff3344" />
+
+    <!-- === RITUAL CRIMSON SULPHUR/CLOTH RUNNER (#ff3344) === -->
+    <!-- Altar Cloth Drape -->
+    <path d="M 180 88 
+             L 220 88 
+             L 225 130 
+             L 218 200 
+             L 222 250 
+             L 210 242 
+             L 200 255 
+             L 190 242 
+             L 178 250 
+             L 182 200 
+             L 175 130 Z" fill="#ff3344" />
+    <!-- Cloth Crease Shade -->
+    <polygon points="195,108 205,108 203,245 197,245" fill="#0a170d" />
+
+    <!-- Sacred Vermilion / Sindoor Dots -->
+    <circle cx="105" cy="155" r="7" fill="#ff3344" />
+    <circle cx="295" cy="155" r="7" fill="#ff3344" />
+    <circle cx="200" cy="165" r="9" fill="#ff3344" />
+    <polygon points="194,375 206,375 200,360" fill="#ff3344" />
+
+    <!-- === NIGHT MOSS & CREEPING JUNGLE LEAVES === -->
+    <!-- Base Left Moss -->
+    <path d="M 20 400 C 15 375 40 370 50 380 C 65 365 85 385 80 400 Z" fill="#284c3a" />
+    <circle cx="42" cy="382" r="10" fill="#0a170d" />
+    <circle cx="62" cy="388" r="8" fill="#284c3a" />
+
+    <!-- Left Corner Vine & Foliage (Step 1 to Step 2) -->
+    <path d="M 40 340 C 30 315 55 305 50 290 C 65 285 70 305 60 325 Z" fill="#284c3a" />
+    <polygon points="28,328 42,310 46,326" fill="#0a170d" />
+    <polygon points="52,298 68,285 64,304" fill="#284c3a" />
+    <polygon points="68,285 82,272 82,290" fill="#284c3a" />
+    <polygon points="76,310 92,308 82,322" fill="#0a170d" />
+
+    <!-- Right Base Overgrown Moss & Lichen -->
+    <path d="M 320 400 C 325 380 345 375 355 385 C 370 370 385 385 380 400 Z" fill="#0a170d" />
+    <path d="M 335 400 C 340 385 355 382 365 390 C 375 382 385 390 380 400 Z" fill="#284c3a" />
+    <polygon points="340,345 355,325 362,342" fill="#284c3a" />
+    <polygon points="330,332 342,315 350,330" fill="#0a170d" />
+
+    <!-- Middle Tier Ledge Creepers (Right) -->
+    <path d="M 315 235 C 330 220 345 235 340 250 C 355 245 350 265 335 260 Z" fill="#284c3a" />
+    <polygon points="325,220 340,205 345,224" fill="#0a170d" />
+
+    <!-- Top Capstone Left Creeping Vine -->
+    <path d="M 68 115 C 60 95 80 92 82 105 C 95 96 100 110 92 118 Z" fill="#284c3a" />
+    <polygon points="85,95 98,82 102,98" fill="#0a170d" />
+    
+    <!-- Stone Carving Crevices / Ancient Cracks -->
+    <path d="M 100 245 L 110 260 L 105 280" fill="none" />
+    <path d="M 285 245 L 280 265 L 290 275" fill="none" />
+    <path d="M 240 355 L 245 375 L 238 390" fill="none" />
+    <path d="M 150 355 L 155 370 L 148 385" fill="none" />
+  </g>
+</svg>

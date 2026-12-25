@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Background Outer Cave Wall Structure -->
+  <g id="cavern-outer-frame">
+    <!-- Dark background rock layer -->
+    <path d="M 10 400 L 20 90 L 65 45 L 140 15 L 260 15 L 335 45 L 380 90 L 390 400 Z" fill="#0a1914" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    
+    <!-- Outer cavern rock highlights -->
+    <path d="M 20 90 L 65 45 L 140 15 L 200 15 L 170 40 L 90 70 L 40 130 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 380 90 L 335 45 L 260 15 L 230 15 L 265 45 L 320 80 L 355 140 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    
+    <!-- Heavy Side Rock Pillars -->
+    <path d="M 10 400 L 25 150 L 60 180 L 45 280 L 70 320 L 50 400 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 390 400 L 375 150 L 340 180 L 355 280 L 330 320 L 350 400 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 10 400 L 30 290 L 50 400 Z" fill="#0a1914" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 390 400 L 370 290 L 350 400 Z" fill="#0a1914" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Ancient Carved Wall Structure -->
+  <g id="carved-temple-wall">
+    <!-- Main Stone Wall Facade -->
+    <path d="M 50 400 L 50 85 L 350 85 L 350 400 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Arch Cornice Top -->
+    <path d="M 40 85 L 60 55 L 340 55 L 360 85 Z" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 60 55 L 80 35 L 320 35 L 340 55 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    
+    <!-- Top Cornice Frieze Blocks -->
+    <rect x="75" y="62" width="30" height="16" rx="3" fill="#5a4232" stroke="#1b1410" stroke-width="5"/>
+    <rect x="125" y="62" width="30" height="16" rx="3" fill="#5a4232" stroke="#1b1410" stroke-width="5"/>
+    <rect x="185" y="62" width="30" height="16" rx="3" fill="#5a4232" stroke="#1b1410" stroke-width="5"/>
+    <rect x="245" y="62" width="30" height="16" rx="3" fill="#5a4232" stroke="#1b1410" stroke-width="5"/>
+    <rect x="295" y="62" width="30" height="16" rx="3" fill="#5a4232" stroke="#1b1410" stroke-width="5"/>
+
+    <!-- Left Fluted Pillar -->
+    <path d="M 60 85 L 110 85 L 110 350 L 60 350 Z" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 72 105 L 82 105 L 82 330 L 72 330 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5"/>
+    <path d="M 88 105 L 98 105 L 98 330 L 88 330 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5"/>
+    <!-- Pillar Capital & Base Left -->
+    <rect x="55" y="85" width="60" height="20" fill="#7a6650" stroke="#1b1410" stroke-width="5"/>
+    <rect x="55" y="330" width="60" height="20" fill="#7a6650" stroke="#1b1410" stroke-width="5"/>
+
+    <!-- Right Fluted Pillar -->
+    <path d="M 290 85 L 340 85 L 340 350 L 290 350 Z" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 302 105 L 312 105 L 312 330 L 302 330 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5"/>
+    <path d="M 318 105 L 328 105 L 328 330 L 318 330 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5"/>
+    <!-- Pillar Capital & Base Right -->
+    <rect x="285" y="85" width="60" height="20" fill="#7a6650" stroke="#1b1410" stroke-width="5"/>
+    <rect x="285" y="330" width="60" height="20" fill="#7a6650" stroke="#1b1410" stroke-width="5"/>
+
+    <!-- Center Niche Arch -->
+    <path d="M 110 350 L 110 170 Q 200 100 290 170 L 290 350 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 120 350 L 120 180 Q 200 118 280 180 L 280 350 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    
+    <!-- Stone Wall Blocks Pattern (Left Side) -->
+    <path d="M 50 140 L 110 140" stroke="#1b1410" stroke-width="5"/>
+    <path d="M 50 200 L 110 200" stroke="#1b1410" stroke-width="5"/>
+    <path d="M 50 260 L 110 260" stroke="#1b1410" stroke-width="5"/>
+    <!-- Stone Wall Blocks Pattern (Right Side) -->
+    <path d="M 290 140 L 350 140" stroke="#1b1410" stroke-width="5"/>
+    <path d="M 290 200 L 350 200" stroke="#1b1410" stroke-width="5"/>
+    <path d="M 290 260 L 350 260" stroke="#1b1410" stroke-width="5"/>
+
+    <!-- Wall Plinth / Pedestal Base -->
+    <rect x="40" y="350" width="320" height="50" fill="#64483a" stroke="#1b1410" stroke-width="5"/>
+    <path d="M 30 375 L 370 375" stroke="#1b1410" stroke-width="5"/>
+    <!-- Pedestal Block Details -->
+    <rect x="60" y="375" width="60" height="25" fill="#5a4232" stroke="#1b1410" stroke-width="5"/>
+    <rect x="140" y="375" width="50" height="25" fill="#7a6650" stroke="#1b1410" stroke-width="5"/>
+    <rect x="210" y="375" width="50" height="25" fill="#7a6650" stroke="#1b1410" stroke-width="5"/>
+    <rect x="280" y="375" width="60" height="25" fill="#5a4232" stroke="#1b1410" stroke-width="5"/>
+  </g>
+
+  <!-- Relief Carvings (Traditional Bengali Lotus & Mandala Motifs) -->
+  <g id="relief-carvings">
+    <!-- Top Arch Carved Mandala / Sun Relief -->
+    <circle cx="200" cy="90" r="22" fill="#5a4232" stroke="#1b1410" stroke-width="5"/>
+    <circle cx="200" cy="90" r="12" fill="#7a6650" stroke="#1b1410" stroke-width="5"/>
+    <!-- Rays around top circle -->
+    <path d="M 200 60 L 200 68" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 200 112 L 200 120" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 170 90 L 178 90" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 222 90 L 230 90" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 179 69 L 185 75" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 215 105 L 221 111" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 179 111 L 185 105" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 215 75 L 221 69" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+
+    <!-- Main Niche Lotus Carving (Layered Relief Petals) -->
+    <g id="central-lotus-relief">
+      <!-- Outer Petals Base -->
+      <path d="M 200 170 C 160 190 140 240 140 260 C 170 260 190 245 200 230 C 210 245 230 260 260 260 C 260 240 240 190 200 170 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+      
+      <!-- Large Outer Petals -->
+      <path d="M 200 160 C 165 195 130 225 130 255 C 165 255 185 240 200 215 C 215 240 235 255 270 255 C 270 225 235 195 200 160 Z" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+      
+      <!-- Side Relief Petals Left -->
+      <path d="M 140 240 C 110 230 100 260 120 280 C 140 280 155 265 160 245 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+      <!-- Side Relief Petals Right -->
+      <path d="M 260 240 C 290 230 300 260 280 280 C 260 280 245 265 240 245 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+      <!-- Inner Elevated Petals Layer -->
+      <path d="M 200 180 C 175 205 155 230 160 255 C 180 250 190 235 200 215 C 210 235 220 250 240 255 C 245 230 225 205 200 180 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+      
+      <!-- Lotus Center Bud / Shrine Core -->
+      <path d="M 200 195 C 185 215 180 235 200 250 C 220 235 215 215 200 195 Z" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+      <circle cx="200" cy="230" r="10" fill="#5a4232" stroke="#1b1410" stroke-width="5"/>
+    </g>
+
+    <!-- Lower Relief Panel: Ancient Kalasa / Sacred Pot Motif -->
+    <g id="kalasa-relief">
+      <path d="M 170 350 L 175 315 L 225 315 L 230 350 Z" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+      <ellipse cx="200" cy="315" rx="30" ry="10" fill="#7a6650" stroke="#1b1410" stroke-width="5"/>
+      <path d="M 175 310 C 160 290 170 270 200 270 C 230 270 240 290 225 310 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+      <!-- Coconut / Spire leaves on pot -->
+      <path d="M 200 270 L 185 255 L 200 245 L 215 255 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Side Wall Kalka (Paisley) Relief Carvings -->
+    <!-- Left Kalka -->
+    <path d="M 85 170 C 65 190 65 220 85 230 C 105 240 110 210 95 190 C 90 180 85 160 85 170 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <circle cx="85" cy="210" r="5" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Right Kalka -->
+    <path d="M 315 170 C 335 190 335 220 315 230 C 295 240 290 210 305 190 C 310 180 315 160 315 170 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <circle cx="315" cy="210" r="5" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+  </g>
+
+  <!-- Azure Glow Magic Highlights (Ancient Glow in Night Cavern) -->
+  <g id="azure-highlights">
+    <!-- Glowing Runes / Carved Lines on Pillars -->
+    <path d="M 75 130 L 95 130 L 95 145" fill="none" stroke="#00aaff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 75 270 L 95 270 L 75 295" fill="none" stroke="#00aaff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 325 130 L 305 130 L 305 145" fill="none" stroke="#00aaff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 325 270 L 305 270 L 325 295" fill="none" stroke="#00aaff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Azure Light Rim on Central Lotus Petals -->
+    <path d="M 200 160 C 180 180 155 205 148 230 C 158 220 180 200 200 185 C 220 200 242 220 252 230 C 245 205 220 180 200 160 Z" fill="#00aaff" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <circle cx="200" cy="230" r="6" fill="#00aaff" stroke="#1b1410" stroke-width="4"/>
+    <path d="M 200 195 C 192 208 190 220 200 228 C 210 220 208 208 200 195 Z" fill="#00aaff" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Azure Glowing Cracks in Stone Wall -->
+    <path d="M 120 140 L 135 155 L 130 175 L 145 185" fill="none" stroke="#00aaff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 280 140 L 265 155 L 270 170 L 255 185" fill="none" stroke="#00aaff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 200 280 L 200 300" fill="none" stroke="#00aaff" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 160 365 L 175 365 L 185 375" fill="none" stroke="#00aaff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 240 365 L 225 365 L 215 375" fill="none" stroke="#00aaff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Azure Highlights on Rock Edges -->
+    <path d="M 65 45 L 85 45 L 60 70 L 50 110" fill="none" stroke="#00aaff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 335 45 L 315 45 L 340 70 L 350 110" fill="none" stroke="#00aaff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    
+    <!-- Glowing Gems/Inlays in Relief Frieze -->
+    <polygon points="200,40 205,48 200,56 195,48" fill="#00aaff" stroke="#1b1410" stroke-width="4"/>
+    <polygon points="140,50 144,56 140,62 136,56" fill="#00aaff" stroke="#1b1410" stroke-width="4"/>
+    <polygon points="260,50 264,56 260,62 256,56" fill="#00aaff" stroke="#1b1410" stroke-width="4"/>
+  </g>
+
+  <!-- Dark Cel-Shading Overlay Shapes -->
+  <g id="cel-shading">
+    <!-- Shadow under top arch cornice -->
+    <path d="M 50 85 L 350 85 L 340 95 L 60 95 Z" fill="#0a1914" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Shadow inside arch niche top -->
+    <path d="M 120 180 Q 200 118 280 180 Q 200 135 120 180 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5"/>
+    <!-- Shadow under main plinth -->
+    <path d="M 40 390 L 360 390 L 370 400 L 30 400 Z" fill="#0a1914" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+</svg>

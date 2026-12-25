@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Sacred Ash Rings Altar Floor Element -->
+  <g id="sacred-ash-rings-platform">
+    
+    <!-- Top Step / Back Edge of Altar -->
+    <polygon points="60,50 340,50 350,80 50,80" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="50,80 350,80 345,68 55,68" fill="#0d1a10" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Main Stone Floor Surface -->
+    <polygon points="50,80 350,80 380,350 20,350" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Stone Floor Slabs & Cel-Shading -->
+    <polygon points="50,80 160,80 130,350 20,350" fill="#1e3b2d" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="240,80 350,80 380,350 270,350" fill="#1e3b2d" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    
+    <!-- Large Night Cel-Shadow across bottom of floor -->
+    <polygon points="20,350 380,350 355,260 45,260" fill="#0d1a10" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Etched Stone Floor Cracks / Texture -->
+    <polygon points="70,120 95,125 85,140 65,130" fill="#0d1a10" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="310,135 330,145 320,160 300,150" fill="#0d1a10" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="160,315 180,320 175,330 155,325" fill="#0d1a10" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Outer Sacred Ash Ring (Ash Circle 1) -->
+    <ellipse cx="200" cy="210" rx="145" ry="85" fill="#e2eae6" stroke="#1b1410" stroke-width="5"/>
+    <ellipse cx="200" cy="210" rx="130" ry="74" fill="#284c3a" stroke="#1b1410" stroke-width="5"/>
+    <path d="M 70,210 A 130 74 0 0 0 330,210 L 320,210 A 120 68 0 0 1 80,210 Z" fill="#0d1a10" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Middle Sacred Ash Ring (Ash Circle 2) -->
+    <ellipse cx="200" cy="210" rx="110" ry="60" fill="#f0f5f2" stroke="#1b1410" stroke-width="5"/>
+    <ellipse cx="200" cy="210" rx="96" ry="50" fill="#284c3a" stroke="#1b1410" stroke-width="5"/>
+
+    <!-- Inner Sacred Ash Ring (Ash Circle 3) -->
+    <ellipse cx="200" cy="210" rx="76" ry="38" fill="#e2eae6" stroke="#1b1410" stroke-width="5"/>
+    <ellipse cx="200" cy="210" rx="64" ry="30" fill="#1e3b2d" stroke="#1b1410" stroke-width="5"/>
+
+    <!-- Central Ash Lotus Motif -->
+    <ellipse cx="200" cy="210" rx="38" ry="19" fill="#f0f5f2" stroke="#1b1410" stroke-width="4"/>
+    <ellipse cx="200" cy="210" rx="20" ry="10" fill="#ff1133" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Radial Ash Rays / Petals -->
+    <polygon points="194,148 200,132 206,148 200,144" fill="#f0f5f2" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="194,272 200,288 206,272 200,276" fill="#f0f5f2" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="95,206 75,210 95,214 90,210" fill="#f0f5f2" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="305,206 325,210 305,214 310,210" fill="#f0f5f2" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    
+    <polygon points="125,160 110,148 133,166 127,161" fill="#f0f5f2" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="275,160 290,148 267,166 273,161" fill="#f0f5f2" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="125,260 110,272 133,254 127,259" fill="#f0f5f2" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="275,260 290,272 267,254 273,259" fill="#f0f5f2" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Inner Ash Triangular Spikes -->
+    <polygon points="195,172 200,164 205,172" fill="#e2eae6" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="195,248 200,256 205,248" fill="#e2eae6" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="132,206 122,210 132,214" fill="#e2eae6" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="268,206 278,210 268,214" fill="#e2eae6" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Vermilion (Sindoor) Red Dots (#ff1133) -->
+    <circle cx="200" cy="125" r="6" fill="#ff1133" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="200" cy="295" r="6" fill="#ff1133" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="55" cy="210" r="6" fill="#ff1133" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="345" cy="210" r="6" fill="#ff1133" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="92" cy="148" r="5" fill="#ff1133" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="308" cy="148" r="5" fill="#ff1133" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="92" cy="272" r="5" fill="#ff1133" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="308" cy="272" r="5" fill="#ff1133" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Sacred Bel Leaf Cluster Offering -->
+    <path d="M 145,315 C 135,305 150,290 160,300 C 170,290 185,305 175,315 C 180,330 160,335 145,315 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    
+    <!-- Red Hibiscus Offerings -->
+    <!-- Flower 1 -->
+    <ellipse cx="115" cy="275" rx="8" ry="6" fill="#ff1133" stroke="#1b1410" stroke-width="4"/>
+    <ellipse cx="125" cy="275" rx="8" ry="6" fill="#ff1133" stroke="#1b1410" stroke-width="4"/>
+    <ellipse cx="120" cy="283" rx="6" ry="8" fill="#ff1133" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="120" cy="277" r="4" fill="#ffe100" stroke="#1b1410" stroke-width="4"/>
+    <!-- Flower 2 -->
+    <ellipse cx="275" cy="275" rx="8" ry="6" fill="#ff1133" stroke="#1b1410" stroke-width="4"/>
+    <ellipse cx="285" cy="275" rx="8" ry="6" fill="#ff1133" stroke="#1b1410" stroke-width="4"/>
+    <ellipse cx="280" cy="283" rx="6" ry="8" fill="#ff1133" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="280" cy="277" r="4" fill="#ffe100" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Terracotta Diyas (Ritual Oil Lamps) -->
+    <!-- Diya 1 (Front Left) -->
+    <path d="M 60,310 C 60,332 100,332 100,310 C 100,298 60,298 60,310 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <ellipse cx="80" cy="305" rx="20" ry="6" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+    <ellipse cx="80" cy="293" rx="9" ry="13" fill="#ff1133" stroke="#1b1410" stroke-width="4"/>
+    <ellipse cx="80" cy="295" rx="4" ry="7" fill="#ffe100" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Diya 2 (Front Right) -->
+    <path d="M 300,310 C 300,332 340,332 340,310 C 340,298 300,298 300,310 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <ellipse cx="320" cy="305" rx="20" ry="6" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+    <ellipse cx="320" cy="293" rx="9" ry="13" fill="#ff1133" stroke="#1b1410" stroke-width="4"/>
+    <ellipse cx="320" cy="295" rx="4" ry="7" fill="#ffe100" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Diya 3 (Back Left) -->
+    <path d="M 90,110 C 90,122 120,122 120,110 C 120,102 90,102 90,110 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <ellipse cx="105" cy="107" rx="14" ry="4" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+    <ellipse cx="105" cy="98" rx="6" ry="10" fill="#ff1133" stroke="#1b1410" stroke-width="4"/>
+    <ellipse cx="105" cy="99" rx="3" ry="5" fill="#ffe100" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Diya 4 (Back Right) -->
+    <path d="M 280,110 C 280,122 310,122 310,110 C 310,102 280,102 280,110 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <ellipse cx="295" cy="107" rx="14" ry="4" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+    <ellipse cx="295" cy="98" rx="6" ry="10" fill="#ff1133" stroke="#1b1410" stroke-width="4"/>
+    <ellipse cx="295" cy="99" rx="3" ry="5" fill="#ffe100" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Platform Front Base Blocks (Standing at bottom edge y=400) -->
+    <polygon points="20,350 140,350 140,400 20,400" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="140,350 260,350 260,400 140,400" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="260,350 380,350 380,400 260,400" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Base Front Shading (Cel Shade) -->
+    <polygon points="20,375 140,375 140,400 20,400" fill="#0d1a10" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="140,375 260,375 260,400 140,400" fill="#0d1a10" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="260,375 380,375 380,400 260,400" fill="#0d1a10" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  </g>
+</svg>
