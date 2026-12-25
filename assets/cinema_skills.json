@@ -136,9 +136,9 @@
    "source_title": "Foley (filmmaking)",
    "url": "https://en.wikipedia.org/wiki/Foley_(sound_design)",
    "day": "2026-12-14",
-   "used": 4,
+   "used": 5,
    "score": 0.0,
-   "last_used": "2026-12-22@14"
+   "last_used": "2026-12-25@20"
   },
   {
    "id": "546f72ed38",
@@ -248,9 +248,9 @@
    "source_title": "Point-of-view shot",
    "url": "https://en.wikipedia.org/wiki/Point-of-view_shot",
    "day": "2026-12-20",
-   "used": 4,
+   "used": 5,
    "score": 0.0,
-   "last_used": "2026-12-24@14"
+   "last_used": "2026-12-25@20"
   },
   {
    "id": "f051184fab",
@@ -304,9 +304,9 @@
    "source_title": "Chiaroscuro",
    "url": "https://en.wikipedia.org/wiki/Chiaroscuro",
    "day": "2026-12-22",
-   "used": 1,
+   "used": 2,
    "score": 0.0,
-   "last_used": "2026-12-22@20"
+   "last_used": "2026-12-25@20"
   },
   {
    "id": "795920b3ee",
@@ -318,9 +318,9 @@
    "source_title": "Chiaroscuro",
    "url": "https://en.wikipedia.org/wiki/Chiaroscuro",
    "day": "2026-12-22",
-   "used": 1,
+   "used": 2,
    "score": 0.0,
-   "last_used": "2026-12-22@14"
+   "last_used": "2026-12-25@20"
   }
  ],
  "days": {
@@ -613,6 +613,12 @@
    "d5870b45c4",
    "e03ac57798",
    "b667e2c5e1"
+  ],
+  "2026-12-25@20": [
+   "9533f89229",
+   "bee840124d",
+   "795920b3ee",
+   "d74d923496"
   ]
  },
  "studied": [
