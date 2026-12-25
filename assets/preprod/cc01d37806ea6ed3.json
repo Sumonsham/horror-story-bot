@@ -1,0 +1,703 @@
+{
+ "era": "19th century",
+ "modern": false,
+ "scenes": [
+  {
+   "i": 0,
+   "world": "village_road",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 0.0,
+   "weather": "fog",
+   "setpiece": "cart",
+   "shot_style": "tense",
+   "camera": "medium shot inside the dark cart with dim match light glowing on Animesh's terrified face",
+   "staging": {
+    "people": {
+     "অনিমেষ": {
+      "where": "on_vehicle",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "সোমনাথ": {
+      "where": "on_vehicle",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "none",
+    "shelter": true
+   },
+   "show": [
+    "enclosed wooden bullock cart",
+    "broken matchstick",
+    "pitch black dark interior",
+    "tattered jute curtain"
+   ],
+   "variant": 57,
+   "angle": 0
+  },
+  {
+   "i": 1,
+   "world": "village_road",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 0.5,
+   "weather": "fog",
+   "setpiece": "cart",
+   "shot_style": "tense",
+   "camera": "close-up of the passengers looking out anxiously through the cart opening",
+   "staging": {
+    "people": {
+     "অনিমেষ": {
+      "where": "on_vehicle",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "সোমনাথ": {
+      "where": "on_vehicle",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "none",
+    "shelter": true
+   },
+   "show": [
+    "moving bullock cart wheels",
+    "dense midnight fog outside",
+    "jute curtain blowing"
+   ],
+   "variant": 85,
+   "angle": 1
+  },
+  {
+   "i": 2,
+   "world": "village_road",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 1.0,
+   "weather": "fog",
+   "setpiece": "cart",
+   "shot_style": "tense",
+   "camera": "two-shot focusing on Animesh's stone-cold gaze staring past Somnath",
+   "staging": {
+    "people": {
+     "অনিমেষ": {
+      "where": "on_vehicle",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "সোমনাথ": {
+      "where": "on_vehicle",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "none",
+    "shelter": true
+   },
+   "show": [
+    "straw on the cart floor",
+    "staring blank eyes",
+    "dim atmospheric shadows"
+   ],
+   "variant": 15,
+   "angle": 2
+  },
+  {
+   "i": 3,
+   "world": "village_road",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 1.2,
+   "weather": "fog",
+   "setpiece": "cart",
+   "shot_style": "tense",
+   "camera": "close-up of the sputtering green lantern casting eerie shadows on the canvas wall",
+   "staging": {
+    "people": {
+     "অনিমেষ": {
+      "where": "on_vehicle",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "সোমনাথ": {
+      "where": "on_vehicle",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "hanging hurricane lamp",
+    "sputtering sickly green flame",
+    "black smoke on chimney glass"
+   ],
+   "variant": 89,
+   "angle": 3
+  },
+  {
+   "i": 4,
+   "world": "village_road",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 1.3,
+   "weather": "fog",
+   "setpiece": "cart",
+   "shot_style": "tense",
+   "camera": "over-the-shoulder shot looking out at the silent, motionless driver figure",
+   "staging": {
+    "people": {
+     "অনিমেষ": {
+      "where": "on_vehicle",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "সোমনাথ": {
+      "where": "on_vehicle",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "front opening of the cart",
+    "coarse blanket on driver seat",
+    "desolate foggy road outside"
+   ],
+   "variant": 28,
+   "angle": 4
+  },
+  {
+   "i": 5,
+   "world": "village_road",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 1.4,
+   "weather": "fog",
+   "setpiece": "cart",
+   "shot_style": "tense",
+   "camera": "medium close-up of Animesh gripping his shawl and talking into the dark",
+   "staging": {
+    "people": {
+     "অনিমেষ": {
+      "where": "on_vehicle",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "সোমনাথ": {
+      "where": "on_vehicle",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "Animesh's trembling hands",
+    "sopping wet kashmiri shawl",
+    "darkness closing in"
+   ],
+   "variant": 78,
+   "angle": 5
+  },
+  {
+   "i": 6,
+   "world": "village_road",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 1.5,
+   "weather": "fog",
+   "setpiece": "cart",
+   "shot_style": "tense",
+   "camera": "low angle close-up of the antique brass thali being pulled out from the hay",
+   "staging": {
+    "people": {
+     "অনিমেষ": {
+      "where": "on_vehicle",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "সোমনাথ": {
+      "where": "on_vehicle",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "hay stack on cart floor",
+    "heavy brass puja thali with sindoor",
+    "sticky bloodstains"
+   ],
+   "variant": 24,
+   "angle": 0
+  },
+  {
+   "i": 7,
+   "world": "village_road",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 1.6,
+   "weather": "fog",
+   "setpiece": "cart",
+   "shot_style": "tense",
+   "camera": "medium shot of the shattered flask and panicked expressions",
+   "staging": {
+    "people": {
+     "অনিমেষ": {
+      "where": "on_vehicle",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "সোমনাথ": {
+      "where": "on_vehicle",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "shattered water flask",
+    "sweat dripping down Animesh's forehead",
+    "wooden floorboards"
+   ],
+   "variant": 66,
+   "angle": 1
+  },
+  {
+   "i": 8,
+   "world": "village_road",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 1.7,
+   "weather": "fog",
+   "setpiece": "cart",
+   "shot_style": "tense",
+   "camera": "close-up shot on Animesh's face as his voice suddenly alters into a stern woman's tone",
+   "staging": {
+    "people": {
+     "অনিমেষ": {
+      "where": "on_vehicle",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "সোমনাথ": {
+      "where": "on_vehicle",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "flickering lantern light",
+    "strained throat muscles",
+    "shadows on canvas"
+   ],
+   "variant": 49,
+   "angle": 2
+  },
+  {
+   "i": 9,
+   "world": "village_road",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 1.8,
+   "weather": "fog",
+   "setpiece": "cart",
+   "shot_style": "tense",
+   "camera": "medium shot of Animesh covering his face while the cart rumbles forward",
+   "staging": {
+    "people": {
+     "অনিমেষ": {
+      "where": "on_vehicle",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "সোমনাথ": {
+      "where": "on_vehicle",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "Animesh hiding his face in his hands",
+    "cart wheels dragging on sand",
+    "dim interior glow"
+   ],
+   "variant": 71,
+   "angle": 3
+  },
+  {
+   "i": 10,
+   "world": "zamindar_bari",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 1.9,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "wide tracking shot revealing the massive, ominous ruins of Mallick mansion through thick fog",
+   "staging": {
+    "people": {
+     "অনিমেষ": {
+      "where": "on_vehicle",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "সোমনাথ": {
+      "where": "on_vehicle",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "moon",
+    "shelter": false
+   },
+   "show": [
+    "huge ruined stone gate",
+    "dense freezing fog",
+    "decaying ancestral courtyard"
+   ],
+   "variant": 27,
+   "angle": 0
+  },
+  {
+   "i": 11,
+   "world": "zamindar_bari",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 2.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium shot pointing at the vacant driver seat with only an empty blanket on sand",
+   "staging": {
+    "people": {
+     "সোমনাথ": {
+      "where": "on_vehicle",
+      "posture": "stand",
+      "holds": "lantern"
+     }
+    },
+    "light": "lantern",
+    "shelter": false
+   },
+   "show": [
+    "empty driver seat",
+    "coarse wool blanket",
+    "mound of dry river sand"
+   ],
+   "variant": 38,
+   "angle": 1
+  },
+  {
+   "i": 12,
+   "world": "zamindar_bari",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 2.1,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "wide panning shot of the courtyard as the main gate slams shut by itself",
+   "staging": {
+    "people": {
+     "অনিমেষ": {
+      "where": "veranda",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "সোমনাথ": {
+      "where": "veranda",
+      "posture": "stand",
+      "holds": "lantern"
+     }
+    },
+    "light": "moon",
+    "shelter": false
+   },
+   "show": [
+    "heavy wooden lion gate shutting",
+    "rope clothesline on veranda",
+    "white-pink striped saree fluttering"
+   ],
+   "variant": 96,
+   "angle": 2
+  },
+  {
+   "i": 13,
+   "world": "ghar",
+   "room": "bedroom",
+   "exterior": "zamindar_bari",
+   "establish": true,
+   "throne": false,
+   "hour": 2.2,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium shot moving inside the dark bedroom, revealing portrait frames on the peeling wall",
+   "staging": {
+    "people": {
+     "অনিমেষ": {
+      "where": "open_ground",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "সোমনাথ": {
+      "where": "open_ground",
+      "posture": "stand",
+      "holds": "lantern"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "rotting teak wood door",
+    "framed pictures with dried tulsi garlands",
+    "dusty ancient chamber"
+   ],
+   "variant": 63,
+   "angle": 0
+  },
+  {
+   "i": 14,
+   "world": "ghar",
+   "room": "bedroom",
+   "exterior": "zamindar_bari",
+   "establish": false,
+   "throne": false,
+   "hour": 2.3,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium shot panning to the corner where a figure in red benarasi sits huddled",
+   "staging": {
+    "people": {
+     "অনিমেষ": {
+      "where": "on_floor",
+      "posture": "",
+      "holds": "none"
+     },
+     "সোমনাথ": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "lantern"
+     },
+     "শ্যামা": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "heavy iron bolt dropping",
+    "red benarasi saree clad figure",
+    "drooping veiled head"
+   ],
+   "variant": 69,
+   "angle": 1
+  },
+  {
+   "i": 15,
+   "world": "ghar",
+   "room": "bedroom",
+   "exterior": "zamindar_bari",
+   "establish": false,
+   "throne": false,
+   "hour": 2.4,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "close-up of the red veil lifting to reveal the horrifying, bloated face of the dead bride",
+   "staging": {
+    "people": {
+     "অনিমেষ": {
+      "where": "on_floor",
+      "posture": "lie",
+      "holds": "none"
+     },
+     "সোমনাথ": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "lantern"
+     },
+     "শ্যামা": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "fingers without nails",
+    "decomposed white swollen face",
+    "wide empty eye sockets"
+   ],
+   "variant": 31,
+   "angle": 2
+  },
+  {
+   "i": 16,
+   "world": "ghar",
+   "room": "bedroom",
+   "exterior": "zamindar_bari",
+   "establish": false,
+   "throne": false,
+   "hour": 2.5,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "close-up of skeletal hands bursting from the shawl and clutching Animesh's throat",
+   "staging": {
+    "people": {
+     "অনিমেষ": {
+      "where": "on_floor",
+      "posture": "lie",
+      "holds": "none"
+     },
+     "সোমনাথ": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "lantern"
+     },
+     "লতাদেবী": {
+      "where": "on_floor",
+      "posture": "",
+      "holds": "none"
+     },
+     "শ্যামা": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "heavy seven-string gold necklace",
+    "ash-gray skeleton hands",
+    "broken window glass"
+   ],
+   "variant": 9,
+   "angle": 3
+  },
+  {
+   "i": 17,
+   "world": "village_road",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 9.0,
+   "weather": "clear",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium shot at the police station with the doctor examining the fatal golden mark",
+   "staging": {
+    "people": {
+     "সোমনাথ": {
+      "where": "at_counter",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "ডাক্তারবাবু": {
+      "where": "at_counter",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "daylight",
+    "shelter": true
+   },
+   "show": [
+    "broken window glass cut",
+    "police station desk",
+    "fused gold necklace mark on throat"
+   ],
+   "variant": 57,
+   "angle": 0
+  },
+  {
+   "i": 18,
+   "world": "ghar",
+   "room": "bedroom",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 0.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "calm",
+   "camera": "wide slow push-in shot of Somnath sitting alone in his quiet room at midnight",
+   "staging": {
+    "people": {
+     "সোমনাথ": {
+      "where": "on_cot",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "window",
+    "shelter": true
+   },
+   "show": [
+    "quiet Behrampore quarters",
+    "frost on window pane",
+    "brass thali sound in distance"
+   ],
+   "variant": 63,
+   "angle": 0
+  }
+ ],
+ "by": "gemini",
+ "key": "cc01d37806ea6ed3"
+}

@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Main Container with Global Outlines -->
+  <g stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    
+    <!-- 1. DEEP SHADOWY BACKGROUND CORNER -->
+    <!-- Far Background Dark Shadow Corner -->
+    <path d="M 10 400 L 10 90 L 130 35 L 270 70 L 270 400 Z" fill="#0d1710"/>
+    
+    <!-- Mud Wall / Barn Pillar Back Layer -->
+    <path d="M 20 110 L 125 55 L 125 400 L 20 400 Z" fill="#284c3a"/>
+    <!-- Mud Wall Shadow Overlay (Cel-shade) -->
+    <path d="M 20 210 L 125 160 L 125 400 L 20 400 Z" fill="#0d1710"/>
+    
+    <!-- Wall Beam Detail -->
+    <path d="M 125 55 L 260 90 L 260 140 L 125 105 Z" fill="#5a4232"/>
+    <path d="M 125 85 L 260 120 L 260 140 L 125 105 Z" fill="#0d1710"/>
+
+    <!-- 2. CART WHEEL (Behind Straw Pile, Left Side) -->
+    <g id="cart-wheel">
+      <!-- Wheel Back Shadow -->
+      <circle cx="115" cy="305" r="66" fill="#0d1710"/>
+      <!-- Outer Wooden Rim -->
+      <circle cx="115" cy="305" r="60" fill="#5a4232"/>
+      <!-- Rim Inner Cutout -->
+      <circle cx="115" cy="305" r="44" fill="#0d1710"/>
+      
+      <!-- Spokes -->
+      <path d="M 110 245 L 120 245 L 120 365 L 110 365 Z" fill="#64483a"/>
+      <path d="M 55 300 L 55 310 L 175 310 L 175 300 Z" fill="#64483a"/>
+      <path d="M 73 263 L 80 256 L 157 333 L 150 340 Z" fill="#64483a"/>
+      <path d="M 150 263 L 157 256 L 80 333 L 73 340 Z" fill="#64483a"/>
+      
+      <!-- Spoke Cel Shading -->
+      <path d="M 115 245 L 120 245 L 120 365 L 115 365 Z" fill="#0d1710"/>
+      <path d="M 55 305 L 55 310 L 175 310 L 175 305 Z" fill="#0d1710"/>
+
+      <!-- Wheel Hub -->
+      <circle cx="115" cy="305" r="18" fill="#64483a"/>
+      <circle cx="115" cy="305" r="12" fill="#5a4232"/>
+      <circle cx="115" cy="305" r="6" fill="#0d1710"/>
+    </g>
+
+    <!-- 3. WOODEN CART REAR STRUCTURE -->
+    <!-- Cart Side Planks (Left Perspective) -->
+    <!-- Plank 1 (Top) -->
+    <path d="M 35 150 L 205 110 L 205 145 L 35 185 Z" fill="#64483a"/>
+    <path d="M 35 170 L 205 130 L 205 145 L 35 185 Z" fill="#5a4232"/>
+    
+    <!-- Plank 2 (Middle) -->
+    <path d="M 30 195 L 205 155 L 205 190 L 30 230 Z" fill="#64483a"/>
+    <path d="M 30 215 L 205 175 L 205 190 L 30 230 Z" fill="#5a4232"/>
+    
+    <!-- Plank 3 (Bottom) -->
+    <path d="M 25 240 L 205 200 L 205 235 L 25 275 Z" fill="#64483a"/>
+    <path d="M 25 260 L 205 220 L 205 235 L 25 275 Z" fill="#5a4232"/>
+
+    <!-- Vertical Corner Post (Main Pillar) -->
+    <path d="M 195 90 L 235 80 L 235 345 L 195 355 Z" fill="#64483a"/>
+    <!-- Vertical Post Shadow Side -->
+    <path d="M 215 85 L 235 80 L 235 345 L 215 350 Z" fill="#0d1710"/>
+    <!-- Post Top Cap -->
+    <polygon points="195,90 215,80 235,80 215,90" fill="#7a6650"/>
+
+    <!-- Horizontal Tailgate Planks (Right Side Extension) -->
+    <!-- Tailgate Plank 1 -->
+    <path d="M 235 105 L 375 135 L 375 170 L 235 140 Z" fill="#64483a"/>
+    <path d="M 235 125 L 375 155 L 375 170 L 235 140 Z" fill="#5a4232"/>
+    
+    <!-- Tailgate Plank 2 -->
+    <path d="M 235 150 L 380 180 L 380 215 L 235 185 Z" fill="#64483a"/>
+    <path d="M 235 170 L 380 200 L 380 215 L 235 185 Z" fill="#5a4232"/>
+
+    <!-- Metal Brackets / Iron Plates on Corner Frame -->
+    <path d="M 185 115 L 245 102 L 245 125 L 185 138 Z" fill="#0d1710"/>
+    <circle cx="200" cy="123" r="3" fill="#7a6650"/>
+    <circle cx="230" cy="112" r="3" fill="#7a6650"/>
+
+    <path d="M 185 160 L 245 147 L 245 170 L 185 183 Z" fill="#0d1710"/>
+    <circle cx="200" cy="168" r="3" fill="#7a6650"/>
+    <circle cx="230" cy="157" r="3" fill="#7a6650"/>
+
+    <!-- 4. MASSIVE STRAW PILE (Right Foreground & Spilling Over Cart) -->
+    <!-- Layer 1: Darkest Background Straw Shadow -->
+    <path d="M 130 395 C 140 260 220 190 280 180 C 340 170 385 210 395 400 Z" fill="#5a4232"/>
+
+    <!-- Layer 2: Mid-tone Straw Base -->
+    <path d="M 155 400 C 165 280 230 200 300 200 C 360 200 385 240 395 400 Z" fill="#7a6650"/>
+
+    <!-- Layer 3: Straw Crown Tufts (Jagged Tops) -->
+    <path d="M 240 210 L 250 160 L 265 200 L 285 150 L 298 195 L 320 145 L 332 195 L 355 155 L 362 205 L 385 175 L 388 230 Z" fill="#7a6650"/>
+    <path d="M 250 215 L 260 170 L 272 205 L 290 160 L 302 200 L 325 155 L 335 200 L 358 165 L 366 210 L 385 185 L 388 245 Z" fill="#cc7700"/>
+
+    <!-- Layer 4: Main Saturated Golden Straw Body -->
+    <path d="M 170 400 C 180 300 230 230 295 225 C 355 220 380 260 390 400 Z" fill="#cc7700"/>
+
+    <!-- Golden Straw Cel-Shade Accent (Bottom Right Shadow) -->
+    <path d="M 280 330 C 320 325 365 345 390 400 L 290 400 Z" fill="#7a6650"/>
+
+    <!-- Layer 5: Individual Loose Straw Strands (Rich Detailed Thatch Look) -->
+    <!-- Top & Left Spilling Strands -->
+    <path d="M 190 265 Q 140 240 115 250 L 122 258 Q 145 250 193 273 Z" fill="#cc7700"/>
+    <path d="M 215 240 Q 165 195 140 200 L 144 208 Q 168 204 218 248 Z" fill="#cc7700"/>
+    <path d="M 235 230 Q 195 170 180 165 L 185 173 Q 198 177 238 238 Z" fill="#7a6650"/>
+    <path d="M 260 205 Q 235 140 220 135 L 226 130 Q 240 137 266 198 Z" fill="#cc7700"/>
+    <path d="M 300 190 Q 305 125 315 115 L 321 119 Q 312 128 306 193 Z" fill="#cc7700"/>
+    <path d="M 335 195 Q 370 135 385 130 L 389 137 Q 375 141 341 202 Z" fill="#cc7700"/>
+    <path d="M 355 210 Q 395 175 400 170 L 400 179 Q 392 183 360 218 Z" fill="#7a6650"/>
+
+    <!-- Mid-body Straw Tufts Overlapping Cart Frame -->
+    <path d="M 205 285 L 160 295 L 200 305 Z" fill="#cc7700"/>
+    <path d="M 225 315 L 175 330 L 220 340 Z" fill="#7a6650"/>
+    <path d="M 245 270 L 200 260 L 240 285 Z" fill="#cc7700"/>
+    
+    <!-- Straw Strands Spilling onto Ground -->
+    <path d="M 180 345 Q 135 355 110 380 L 115 387 Q 139 363 183 353 Z" fill="#cc7700"/>
+    <path d="M 200 360 Q 150 380 120 395 L 124 400 L 132 400 Q 158 387 204 369 Z" fill="#7a6650"/>
+    <path d="M 230 375 Q 190 395 160 400 L 172 400 Q 198 396 235 383 Z" fill="#cc7700"/>
+    <path d="M 270 365 Q 240 390 210 400 L 222 400 Q 248 392 276 373 Z" fill="#cc7700"/>
+    <path d="M 315 360 Q 350 385 385 398 L 380 400 Q 346 390 310 370 Z" fill="#cc7700"/>
+    <path d="M 340 340 Q 375 360 398 370 L 395 378 Q 370 367 335 348 Z" fill="#7a6650"/>
+
+    <!-- 5. NIGHT FOLIAGE & GROUND SHADOWS AT BASE -->
+    <!-- Left Night Weeds / Wild Grass -->
+    <path d="M 10 400 L 20 335 L 35 380 L 48 325 L 60 385 L 75 340 L 88 395 L 98 350 L 110 400 Z" fill="#284c3a"/>
+    <!-- Grass Shadow Overlay -->
+    <path d="M 10 400 L 20 335 L 35 380 L 42 400 Z" fill="#0d1710"/>
+    <path d="M 60 385 L 75 340 L 88 395 L 72 400 Z" fill="#0d1710"/>
+
+    <!-- Right Foreground Small Night Grass -->
+    <path d="M 230 400 L 240 360 L 252 390 L 265 350 L 278 392 L 288 365 L 298 400 Z" fill="#284c3a"/>
+    <path d="M 230 400 L 240 360 L 252 390 L 248 400 Z" fill="#0d1710"/>
+
+    <!-- Dark Base Ground Contact Shadows (Anchoring to y=400) -->
+    <path d="M 0 392 Q 100 382 200 388 Q 300 380 400 390 L 400 400 L 0 400 Z" fill="#0d1710"/>
+  </g>
+</svg>

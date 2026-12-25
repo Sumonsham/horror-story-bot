@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Bengali 2D TV Cartoon Style: Dry Stone Courtyard Floor -->
+  
+  <g id="courtyard-floor">
+    <!-- Base ground / soil fill under stones (warm brown) -->
+    <path d="M 0 150 L 400 150 L 400 400 L 0 400 Z" fill="#7c5640" stroke="#1b1410" stroke-width="6" stroke-linejoin="round" />
+    
+    <!-- Dirt texture / soil patches between slabs (cel-shade dark brown) -->
+    <path d="M 20 200 L 60 220 L 50 250 L 10 240 Z" fill="#5e4636" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <path d="M 180 180 L 230 190 L 220 220 L 170 210 Z" fill="#5e4636" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <path d="M 310 280 L 360 270 L 380 310 L 330 320 Z" fill="#5e4636" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <path d="M 80 330 L 140 320 L 150 360 L 90 370 Z" fill="#5e4636" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Moss / grass tufts growing between stones (vivid green & cel-shade) -->
+    <path d="M 130 235 L 140 215 L 145 230 L 155 210 L 160 235 Z" fill="#22aa44" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <path d="M 138 235 L 143 222 L 147 232 L 153 218 L 157 235 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="3" stroke-linejoin="round" />
+    
+    <path d="M 255 315 L 265 295 L 272 310 L 280 292 L 288 318 Z" fill="#22aa44" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <path d="M 262 315 L 268 302 L 274 312 L 279 298 L 285 315 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="3" stroke-linejoin="round" />
+
+    <path d="M 55 290 L 62 272 L 68 288 L 75 270 L 82 292 Z" fill="#22aa44" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Stone Slabs (Grey sunlit tones: #b0906c mixed with cool greys as requested, main palette fits warm sunlit look) -->
+    
+    <!-- Slab 1: Top Left -->
+    <polygon points="15,155 145,160 135,230 25,225" fill="#b0906c" stroke="#1b1410" stroke-width="6" stroke-linejoin="round" />
+    <polygon points="25,165 135,168 128,218 35,215" fill="#ffee88" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" opacity="0.4" />
+    
+    <!-- Slab 2: Top Center -->
+    <polygon points="155,162 285,158 275,215 145,220" fill="#b0906c" stroke="#1b1410" stroke-width="6" stroke-linejoin="round" />
+    <polygon points="165,170 275,168 268,208 155,210" fill="#ffee88" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" opacity="0.4" />
+
+    <!-- Slab 3: Top Right -->
+    <polygon points="295,156 390,160 385,225 285,215" fill="#b0906c" stroke="#1b1410" stroke-width="6" stroke-linejoin="round" />
+    <polygon points="305,164 380,168 375,215 295,205" fill="#ffee88" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" opacity="0.4" />
+
+    <!-- Slab 4: Mid Left -->
+    <polygon points="15,238 125,232 115,315 20,310" fill="#b0906c" stroke="#1b1410" stroke-width="6" stroke-linejoin="round" />
+    <polygon points="25,246 115,242 108,302 30,298" fill="#ffee88" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" opacity="0.4" />
+
+    <!-- Slab 5: Center (Irregular cracked stone) -->
+    <polygon points="135,232 265,225 255,305 125,312" fill="#b0906c" stroke="#1b1410" stroke-width="6" stroke-linejoin="round" />
+    <polygon points="145,240 255,235 245,295 135,298" fill="#ffee88" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" opacity="0.4" />
+
+    <!-- Slab 6: Mid Right -->
+    <polygon points="275,225 385,230 375,305 265,300" fill="#b0906c" stroke="#1b1410" stroke-width="6" stroke-linejoin="round" />
+    <polygon points="285,233 375,238 365,295 275,290" fill="#ffee88" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" opacity="0.4" />
+
+    <!-- Slab 7: Bottom Left -->
+    <polygon points="15,325 135,320 125,395 10,395" fill="#b0906c" stroke="#1b1410" stroke-width="6" stroke-linejoin="round" />
+    <polygon points="25,333 125,330 115,385 20,385" fill="#ffee88" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" opacity="0.4" />
+
+    <!-- Slab 8: Bottom Center-Right -->
+    <polygon points="145,325 275,318 265,395 135,395" fill="#b0906c" stroke="#1b1410" stroke-width="6" stroke-linejoin="round" />
+    <polygon points="155,333 265,328 255,385 145,385" fill="#ffee88" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" opacity="0.4" />
+
+    <!-- Slab 9: Bottom Right -->
+    <polygon points="285,315 390,320 385,395 275,395" fill="#b0906c" stroke="#1b1410" stroke-width="6" stroke-linejoin="round" />
+    <polygon points="295,323 380,328 375,385 285,385" fill="#ffee88" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" opacity="0.4" />
+
+    <!-- Cel-shading & cracks on stones for rich cartoon texture -->
+    <!-- Crack 1 -->
+    <path d="M 80 160 L 95 190 L 70 210" fill="none" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <!-- Crack 2 -->
+    <path d="M 200 170 L 220 190" fill="none" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <!-- Crack 3 -->
+    <path d="M 310 250 L 330 260 L 320 285" fill="none" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <!-- Crack 4 -->
+    <path d="M 180 340 L 160 360 L 190 370" fill="none" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Shadow overlays (cel-shade tone #5e4636 on bottom/right of select slabs) -->
+    <polygon points="125,232 135,230 135,312 115,315 115,245 125,245" fill="#5e4636" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <polygon points="265,225 275,225 275,300 265,300 265,235 275,235" fill="#5e4636" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <polygon points="135,160 145,160 145,220 135,220" fill="#5e4636" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <polygon points="285,158 295,156 295,215 285,215" fill="#5e4636" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Extra pebbles / gravel details on the floor -->
+    <circle cx="180" cy="270" r="6" fill="#ffee88" stroke="#1b1410" stroke-width="4" />
+    <circle cx="200" cy="285" r="8" fill="#b0906c" stroke="#1b1410" stroke-width="4" />
+    <circle cx="70" cy="350" r="7" fill="#b0906c" stroke="#1b1410" stroke-width="4" />
+    <circle cx="330" cy="350" r="9" fill="#ffee88" stroke="#1b1410" stroke-width="4" />
+    <circle cx="310" cy="370" r="5" fill="#5e4636" stroke="#1b1410" stroke-width="4" />
+  </g>
+</svg>

@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Earth / Courtyard Foundation Base -->
+  <path d="M -10 145 Q 120 135 210 150 Q 310 135 410 150 L 410 405 L -10 405 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  
+  <!-- Ground Night Cel-Shadow -->
+  <path d="M -10 270 Q 150 290 280 260 Q 360 300 410 285 L 410 405 L -10 405 Z" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Loose River Sand Accumulation Patches -->
+  <path d="M 10 155 Q 90 142 170 165 Q 100 180 10 155 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 210 150 Q 310 140 395 160 Q 300 178 210 150 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 100 230 Q 200 215 290 240 Q 210 260 100 230 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 240 330 Q 330 315 405 345 L 405 405 L 220 405 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- TOP LAYER STONE SLABS (Background Slabs) -->
+  <!-- Top Left Slab -->
+  <g>
+    <path d="M 25 170 L 145 160 L 160 215 L 35 228 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 25 170 L 145 160 L 140 173 L 30 182 Z" fill="#112619" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 75 166 L 90 190 L 115 196" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Top Right Slab -->
+  <g>
+    <path d="M 175 160 L 365 155 L 380 210 L 190 220 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 190 220 L 380 210 L 373 198 L 183 208 Z" fill="#112619" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 285 158 L 270 185 L 298 212" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- MID LAYER STONE SLABS -->
+  <!-- Mid Left Slab -->
+  <g>
+    <path d="M 15 238 L 155 228 L 170 295 L 25 310 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 25 310 L 170 295 L 164 282 L 20 296 Z" fill="#112619" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 85 233 L 70 265 L 105 285" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 70 265 L 35 270" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Mid Right Slab -->
+  <g>
+    <path d="M 190 232 L 385 222 L 395 288 L 200 302 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 200 302 L 395 288 L 390 275 L 195 288 Z" fill="#112619" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 305 226 L 290 258 L 325 294" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- FOREGROUND LAYER STONE SLABS -->
+  <!-- Foreground Left Slab -->
+  <g>
+    <path d="M -5 325 L 170 315 L 180 405 L -5 405 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M -5 405 L 180 405 L 175 385 L -5 390 Z" fill="#112619" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 75 319 L 100 350 L 65 390" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 100 350 L 135 360" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Foreground Right Slab -->
+  <g>
+    <path d="M 205 318 L 405 302 L 405 405 L 215 405 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 215 405 L 405 405 L 405 385 L 210 390 Z" fill="#112619" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 315 310 L 295 348 L 335 388" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- MOSS PATCHES ON STONES -->
+  <path d="M 35 228 C 50 220 60 230 75 225 C 65 233 45 235 35 228 Z" fill="#44aa77" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 200 302 C 215 295 228 305 245 300 C 235 309 215 311 200 302 Z" fill="#44aa77" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 25 310 C 38 302 48 312 60 307 C 50 315 35 317 25 310 Z" fill="#44aa77" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 310 157 C 320 152 335 160 345 156 C 338 163 322 163 310 157 Z" fill="#44aa77" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- LOOSE RIVER PEBBLES & GRAVEL -->
+  <ellipse cx="165" cy="223" rx="8" ry="5" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+  <ellipse cx="177" cy="227" rx="5" ry="3" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+  <ellipse cx="180" cy="308" rx="9" ry="5" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+  <ellipse cx="192" cy="312" rx="5" ry="3" fill="#64483a" stroke="#1b1410" stroke-width="4"/>
+  <ellipse cx="388" cy="216" rx="7" ry="4" fill="#64483a" stroke="#1b1410" stroke-width="4"/>
+  <ellipse cx="195" cy="385" rx="10" ry="6" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+  <ellipse cx="9" cy="235" rx="6" ry="4" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- SCATTERED DEAD LEAVES (Bengali Courtyard Tropical Leaves) -->
+  <!-- Leaf 1 (Vivid Green - Foreground Left) -->
+  <g>
+    <path d="M 45 340 C 25 328 20 352 45 362 C 70 372 75 348 45 340 Z" fill="#44aa77" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 32 342 Q 45 352 58 359" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Leaf 2 (Warm Brown - Mid Ground Center) -->
+  <g>
+    <path d="M 150 250 C 132 238 126 260 150 272 C 174 284 180 260 150 250 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 138 248 Q 150 261 162 269" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Leaf 3 (Vivid Green - Mid Right) -->
+  <g>
+    <path d="M 275 265 C 262 248 240 260 265 282 C 290 304 300 282 275 265 Z" fill="#44aa77" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 260 258 Q 270 272 282 287" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Leaf 4 (Reddish Brown - Top Left) -->
+  <g>
+    <path d="M 80 185 C 62 178 62 196 85 202 C 102 208 102 190 80 185 Z" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 70 181 Q 82 193 94 199" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Leaf 5 (Vivid Green - Top Right) -->
+  <g>
+    <path d="M 325 180 C 308 168 300 190 325 202 C 348 214 352 192 325 180 Z" fill="#44aa77" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 312 175 Q 325 190 338 197" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Leaf 6 (Dark Moss Green - Foreground Center Right) -->
+  <g>
+    <path d="M 250 350 C 232 338 226 360 250 372 C 274 384 280 360 250 350 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 238 346 Q 250 361 262 369" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Leaf 7 (Reddish Brown - Center Slabs Gap) -->
+  <g>
+    <path d="M 200 295 C 188 280 170 295 192 312 C 214 329 222 308 200 295 Z" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 186 287 Q 197 300 207 309" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Leaf 8 (Small Leaf - Far Right) -->
+  <g>
+    <path d="M 360 330 C 348 318 340 335 360 342 C 378 348 378 336 360 330 Z" fill="#44aa77" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+</svg>

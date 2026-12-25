@@ -1,25 +1,5 @@
 [
  {
-  "at": "2026-12-18T07:13",
-  "kind": "horror",
-  "score": 4.0,
-  "faults": {
-   "story": 7,
-   "scale": 8,
-   "broken": 1
-  },
-  "notes": [
-   "Static character walking instead of developing photographic plates in red light.",
-   "Same repeating character loop instead of showing chemical shadow reaction.",
-   "Character is awkwardly floating or cut off above the floor base.",
-   "Character standing on small stool while pointing upward.",
-   "Lower half of character is clipped or hidden behind furniture.",
-   "Two characters standing outdoors instead of opening cellar vent with handkerchief.",
-   "Character pointing inside empty room instead of talking about hammer sounds.",
-   "Outdoor palm tree scene instead of outbuilding interior pocket sounds."
-  ]
- },
- {
   "at": "2026-12-18T14:12",
   "kind": "horror",
   "score": 4.0,
@@ -124,6 +104,13 @@
  },
  {
   "at": "2026-12-24T04:36",
+  "kind": "horror",
+  "score": 8.0,
+  "faults": {},
+  "notes": []
+ },
+ {
+  "at": "2026-12-25T05:33",
   "kind": "horror",
   "score": 8.0,
   "faults": {},

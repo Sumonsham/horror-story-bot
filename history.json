@@ -13920,13 +13920,13 @@
   "stats": {
    "likes": 2,
    "comments": 2,
-   "views": 47,
+   "views": 52,
    "length_s": 2139,
-   "yt_views": 20,
-   "yt_avg_s": 33,
-   "yt_avg_pct": 1.6,
-   "yt_drop_at": 5,
-   "checked": "2026-12-21T08:36+00:00"
+   "yt_views": 49,
+   "yt_avg_s": 50,
+   "yt_avg_pct": 2.4,
+   "yt_drop_at": 3,
+   "checked": "2026-12-25T02:33+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -14574,11 +14574,12 @@
   "stats": {
    "likes": 1,
    "comments": 2,
-   "views": 3,
+   "views": 4,
    "length_s": 1732,
-   "yt_views": 3,
-   "yt_analytics_wait": true,
-   "checked": "2026-12-24T02:33+00:00"
+   "yt_views": 2,
+   "yt_avg_s": 24,
+   "yt_avg_pct": 1.4,
+   "checked": "2026-12-25T02:33+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -15842,11 +15843,11 @@
   "stats": {
    "likes": 0,
    "comments": 1,
-   "views": 4,
+   "views": 113,
    "length_s": 1244,
-   "yt_views": 4,
+   "yt_views": 113,
    "yt_analytics_wait": true,
-   "checked": "2026-12-24T02:33+00:00"
+   "checked": "2026-12-25T02:33+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -15991,6 +15992,10 @@
    "yt_views": 2,
    "yt_analytics_wait": true,
    "checked": "2026-12-24T08:35+00:00"
+  },
+  "title_test": {
+   "result": "kept",
+   "views": 63
   }
  },
  {
@@ -16136,7 +16141,16 @@
   "hook_style": "voice",
   "diary": "লোকবিশ্বাস অনুযায়ী, নদীর আশপাশে বা কুয়াশাচ্ছন্ন রাতে অশুভ শক্তি বা নিশির ডাক মানুষকে বিভ্রান্ত করে ভুল পথে টানে।",
   "district": "n24",
-  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-24-14.mp4"
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-24-14.mp4",
+  "stats": {
+   "likes": 1,
+   "comments": 1,
+   "views": 6,
+   "length_s": 940,
+   "yt_views": 6,
+   "yt_analytics_wait": true,
+   "checked": "2026-12-25T02:33+00:00"
+  }
  },
  {
   "date": "2026-12-24T11:55+00:00",
@@ -16295,5 +16309,163 @@
   "title": "নিংঘার অভিশপ্ত রেশন ঘর 😱 #shorts",
   "youtube": "yHp6AqFFqMI",
   "facebook": null
+ },
+ {
+  "date": "2026-12-25T05:36+00:00",
+  "lang": "bn",
+  "slot": "2026-12-25@14",
+  "pending_comments": [
+   {
+    "id": "1517248770372983",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1640825523990791",
+    "after": 1798188300.0
+   },
+   {
+    "id": "1176599681444940",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1640825523990791",
+    "after": 1798259700.0
+   },
+   {
+    "id": "1640825523990791",
+    "text": "আপনার কি মনে হয় অনিমেষের পরিণতি যা হয়েছে তা ঠিক ছিল? 😱\n\n📢 নতুন গল্পের খবর সবার আগে পেতে আমাদের Telegram চ্যানেলে যোগ দিন: https://t.me/dailyhorrorstory\n💬 গল্প নিয়ে রাতের আড্ডা: https://t.me/dailyhorroradda\n\n🗺️ বাংলার ভূতের মানচিত্র - আপনার জেলার গল্প খুঁজুন: https://sumonsham.github.io/horror-story-bot/map/"
+   }
+  ],
+  "pub_off": 0,
+  "source": null,
+  "idea_used": null,
+  "trend_used": null,
+  "len_arm": null,
+  "listener_score": 6.0,
+  "fresh": null,
+  "style_pick": {
+   "sample": "style_sample_3.mp3",
+   "why": "highway, horror, night",
+   "also": null
+  },
+  "discovery_id": null,
+  "story_class": null,
+  "true_sources": null,
+  "crossover": null,
+  "opening": "flash",
+  "category": "highway",
+  "question_post": null,
+  "title_b": "পৌষের রাতে কেন বাজত সেই অভিশপ্ত থালা? 🪔",
+  "theme": "a NEW story modelled on TODAY'S MODEL (the trending video described below)",
+  "format": "two friends telling ghost stories at night, and one story becomes real",
+  "part": 0,
+  "continues": false,
+  "series_id": null,
+  "title": "রাধানগরের অভিশপ্ত থালা 🪙 | পৌষের সেই শেষ রাত",
+  "festival": null,
+  "summary": "পৌষের এক কনকনে রাতে অনিমেষ ও সোমনাথ চলেছে রাধানগরের মল্লিকবাড়িতে। কিন্তু গরুর গাড়ির খড়ের নিচে হঠাৎ পাওয়া গেল রক্তমাখা এক পিতলের থালা! শ্যামার মৃত্যুর আসল সত্যটা কি অবশেষে সামনে আসবে?",
+  "sequel_of": null,
+  "best_comment_id": null,
+  "special": "",
+  "viewer_story_id": null,
+  "classic_id": null,
+  "episode_summary": null,
+  "karna_origin": null,
+  "hidden": 0,
+  "mystery_answer": 0,
+  "facebook": "1640825523990791",
+  "youtube": "V93-It3XAPQ",
+  "fb_reel": "1517248770372983",
+  "fb_story": "1655781055765627",
+  "fb_reel2": "1176599681444940",
+  "yt_short": "gJqjV2gBYts",
+  "thumb_src": "bot",
+  "timeline": {
+   "len": 1201,
+   "parts": [
+    [
+     0,
+     "⚡ ঝলক"
+    ],
+    [
+     9,
+     "শুরু"
+    ],
+    [
+     45,
+     "অভিশপ্ত যাত্রা"
+    ],
+    [
+     116,
+     "নিঝুম রাতের ইতিহাস"
+    ],
+    [
+     194,
+     "পাঁকের গন্ধ ও অশুভ হাসি"
+    ],
+    [
+     258,
+     "সবুজ আলো ও তৃতীয় ছায়া"
+    ],
+    [
+     320,
+     "মৌন গাড়োয়ান"
+    ],
+    [
+     380,
+     "নোনা জল ও চুড়ির শব্দ"
+    ],
+    [
+     433,
+     "সিঁদুরমাখা পুজোর থালা"
+    ],
+    [
+     489,
+     "অভিশপ্ত গোপন সত্যি"
+    ],
+    [
+     543,
+     "অভিশপ্ত অতীত"
+    ],
+    [
+     604,
+     "দরজার আঁচড়"
+    ],
+    [
+     675,
+     "মল্লিকবাড়ির সিংহদ্বার"
+    ],
+    [
+     709,
+     "মল্লিকবাড়ির সিংহদ্বার"
+    ],
+    [
+     731,
+     "বন্ধ উঠোন"
+    ],
+    [
+     786,
+     "আশ্বিনের মৃত্যু"
+    ],
+    [
+     850,
+     "ঘোমটা পরা মূর্তি"
+    ],
+    [
+     902,
+     "শ্যামার প্রতিশোধ"
+    ],
+    [
+     972,
+     "সোনার হারের অভিশাপ"
+    ],
+    [
+     1041,
+     "অভিশাপের পরিণতি"
+    ],
+    [
+     1111,
+     "অফুরান অভিশাপ"
+    ]
+   ]
+  },
+  "hook_style": "voice",
+  "diary": "লোকবিশ্বাস অনুযায়ী, বাংলার গ্রামীণ সমাজে গভীর রাতে বা নির্জন প্রান্তরে চলা গরুর গাড়ির খড়ের নিচে বা পরিত্যক্ত জমিদারবাড়িতে কোনো অমীমাংসিত মৃত্যুর স্মৃতিবিজড়িত ধাতব পাত্র পাওয়া গেলে তা অতীতে ঘটা কোনো অপরাধ বা বলিদানের রহস্যের ইঙ্গিত দেয়।",
+  "district": "hooghly",
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-25-14.mp4"
  }
 ]

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- Wooden Cart Floor Background -->
+  <rect x="20" y="280" width="360" height="120" fill="#0d1710" stroke="#1b1410" stroke-width="6"/>
+  <rect x="40" y="300" width="320" height="90" fill="#284c3a" stroke="#1b1410" stroke-width="5"/>
+  <rect x="60" y="320" width="280" height="60" fill="#0d1710" stroke="#1b1410" stroke-width="5"/>
+
+  <!-- Wooden Planks and Shadow Lines -->
+  <line x1="40" y1="330" x2="360" y2="330" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+  <line x1="120" y1="300" x2="100" y2="390" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+  <line x1="220" y1="300" x2="240" y2="390" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+  <line x1="300" y1="300" x2="320" y2="390" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Matted Dry Straw Base Layer -->
+  <path d="M40 380 Q 90 320 180 350 T 360 370 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5"/>
+  <path d="M60 360 Q 140 290 240 340 T 340 350 Z" fill="#64483a" stroke="#1b1410" stroke-width="5"/>
+  <path d="M80 340 Q 170 270 280 320 T 320 330 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5"/>
+
+  <!-- Scattered Individual Straw Stalks (Yellow Paddy Straw) -->
+  <path d="M 50 380 Q 90 310 130 390 Z" fill="#cc7700" stroke="#1b1410" stroke-width="5"/>
+  <path d="M 70 350 Q 110 280 160 370 Z" fill="#cc7700" stroke="#1b1410" stroke-width="5"/>
+  <path d="M 100 390 Q 150 300 200 380 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5"/>
+  <path d="M 130 330 Q 180 260 220 360 Z" fill="#cc7700" stroke="#1b1410" stroke-width="5"/>
+  <path d="M 160 370 Q 210 290 250 400 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5"/>
+  <path d="M 190 340 Q 240 270 280 370 Z" fill="#cc7700" stroke="#1b1410" stroke-width="5"/>
+  <path d="M 220 380 Q 270 300 310 390 Z" fill="#cc7700" stroke="#1b1410" stroke-width="5"/>
+  <path d="M 250 350 Q 290 280 330 360 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5"/>
+  <path d="M 280 370 Q 320 310 360 400 Z" fill="#cc7700" stroke="#1b1410" stroke-width="5"/>
+
+  <!-- Crossing / Matted Straw Details -->
+  <path d="M 60 390 Q 150 350 240 390 Z" fill="#cc7700" stroke="#1b1410" stroke-width="5"/>
+  <path d="M 90 330 Q 180 310 270 370 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5"/>
+  <path d="M 120 370 Q 200 330 300 380 Z" fill="#cc7700" stroke="#1b1410" stroke-width="5"/>
+  <path d="M 150 320 Q 230 300 330 360 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5"/>
+
+  <!-- Top Stray Straws for Organic Edge -->
+  <path d="M 80 320 L 140 290" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 130 300 L 190 270" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 180 310 L 230 280" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 220 290 L 290 310" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 260 320 L 320 290" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Foreground Short Straw Bits -->
+  <path d="M 70 390 Q 90 370 110 395 Z" fill="#cc7700" stroke="#1b1410" stroke-width="4"/>
+  <path d="M 140 385 Q 160 365 180 390 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+  <path d="M 210 390 Q 230 360 250 395 Z" fill="#cc7700" stroke="#1b1410" stroke-width="4"/>
+  <path d="M 290 380 Q 310 355 330 390 Z" fill="#64483a" stroke="#1b1410" stroke-width="4"/>
+</svg>

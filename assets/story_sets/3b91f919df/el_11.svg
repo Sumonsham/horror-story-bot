@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Background Eerie Glow (Night Green) -->
+  <g id="lantern-glow">
+    <path d="M 120 210 C 120 140, 160 110, 200 110 C 240 110, 280 140, 280 210 C 280 270, 240 300, 200 300 C 160 300, 120 270, 120 210 Z" fill="#0a1f12" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 140 210 C 140 160, 165 135, 200 135 C 235 135, 260 160, 260 210 C 260 255, 235 280, 200 280 C 165 280, 140 255, 140 210 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Black Soot Smoke (Back Layer) -->
+  <g id="smoke-back">
+    <path d="M 160 85 C 130 70, 110 40, 135 20 C 165 0, 210 10, 220 35 C 230 60, 200 90, 160 85 Z" fill="#0d0a08" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 230 45 C 220 25, 240 5, 270 10 C 300 15, 320 40, 295 60 C 270 75, 240 60, 230 45 Z" fill="#1b1410" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Wire Handle Loop -->
+  <g id="handle">
+    <path d="M 135 145 C 80 110, 85 25, 200 25 C 315 25, 320 110, 265 145" fill="none" stroke="#1b1410" stroke-width="12" stroke-linecap="round"/>
+    <path d="M 135 145 C 80 110, 85 25, 200 25 C 315 25, 320 110, 265 145" fill="none" stroke="#5a4232" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Brass Lantern Frame - Back Parts -->
+  <g id="frame-tubes">
+    <!-- Left Hurricane Tube -->
+    <path d="M 130 345 C 80 330, 75 190, 145 160 L 160 178 C 105 198, 105 305, 145 322 Z" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Right Hurricane Tube -->
+    <path d="M 270 345 C 320 330, 325 190, 255 160 L 240 178 C 295 198, 295 305, 255 322 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Sickly Green Flame (Inside Glass) -->
+  <g id="sickly-flame">
+    <path d="M 180 255 C 165 220, 175 185, 200 160 C 225 185, 235 220, 220 255 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 185 255 C 172 230, 180 200, 200 175 C 220 200, 228 230, 215 255 Z" fill="#33aa55" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 192 255 C 185 240, 190 215, 200 195 C 210 215, 215 240, 208 255 Z" fill="#aeffa0" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Flame Core Dark Base -->
+    <ellipse cx="200" cy="255" rx="12" ry="6" fill="#0a1f12" stroke="#1b1410" stroke-width="4"/>
+  </g>
+
+  <!-- Glass Globe -->
+  <g id="glass-globe">
+    <!-- Inner Back Shadow -->
+    <path d="M 155 275 C 135 235, 140 185, 165 165 L 235 165 C 260 185, 265 235, 245 275 Z" fill="none" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Soot Stains inside Top Glass -->
+    <path d="M 165 165 C 175 195, 225 195, 235 165 C 215 175, 185 175, 165 165 Z" fill="#1b1410" stroke="#1b1410" stroke-width="4"/>
+    <path d="M 175 165 C 185 188, 215 188, 225 165 Z" fill="#2a201c" stroke="#1b1410" stroke-width="3"/>
+    <!-- Glass Reflections / Highlights -->
+    <path d="M 162 250 C 150 225, 153 195, 168 178" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+    <path d="M 172 263 C 168 255, 166 245, 166 235" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Burner Assembly Base Collar -->
+  <g id="burner">
+    <path d="M 145 290 L 255 290 L 250 270 L 150 270 Z" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Cel Shade Burner -->
+    <path d="M 145 290 L 200 290 L 200 270 L 150 270 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Air Slots -->
+    <rect x="160" y="275" width="10" height="10" rx="2" fill="#1b1410" stroke="#1b1410" stroke-width="2"/>
+    <rect x="180" y="275" width="10" height="10" rx="2" fill="#1b1410" stroke="#1b1410" stroke-width="2"/>
+    <rect x="200" y="275" width="10" height="10" rx="2" fill="#1b1410" stroke="#1b1410" stroke-width="2"/>
+    <rect x="230" y="275" width="10" height="10" rx="2" fill="#1b1410" stroke="#1b1410" stroke-width="2"/>
+    <!-- Wick Key Knob -->
+    <path d="M 252 280 L 278 278 L 280 286 L 254 288 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="282" cy="282" r="8" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="282" cy="282" r="3" fill="#1b1410" stroke="#1b1410" stroke-width="2"/>
+  </g>
+
+  <!-- Brass Chimney Cap & Hood -->
+  <g id="chimney-cap">
+    <!-- Lower Cap Ring -->
+    <path d="M 160 165 L 240 165 L 235 145 L 165 145 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Vent Tier -->
+    <path d="M 168 145 L 232 145 L 228 120 L 172 120 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Cel Shade Vent Tier -->
+    <path d="M 168 145 L 200 145 L 200 120 L 172 120 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Vent Holes -->
+    <circle cx="185" cy="132" r="4" fill="#1b1410" stroke="#1b1410" stroke-width="2"/>
+    <circle cx="200" cy="132" r="4" fill="#1b1410" stroke="#1b1410" stroke-width="2"/>
+    <circle cx="215" cy="132" r="4" fill="#1b1410" stroke="#1b1410" stroke-width="2"/>
+    <!-- Top Dome Cap -->
+    <path d="M 155 122 C 155 95, 245 95, 245 122 Z" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 155 122 C 155 95, 200 95, 200 122 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Top Loop Attachment Ring -->
+    <path d="M 188 98 C 188 75, 212 75, 212 98" fill="none" stroke="#1b1410" stroke-width="6" stroke-linecap="round"/>
+    <path d="M 188 98 C 188 75, 212 75, 212 98" fill="none" stroke="#7a6650" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Brass Main Fuel Tank (Base Container) -->
+  <g id="fuel-tank">
+    <!-- Tank Body -->
+    <path d="M 125 365 C 120 315, 150 288, 200 288 C 250 288, 280 315, 275 365 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Tank Cel-Shade (Left side shadow) -->
+    <path d="M 125 365 C 120 315, 150 288, 200 288 L 200 365 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Tank Brass Highlight Curved Stripe -->
+    <path d="M 220 300 C 240 310, 255 330, 252 355" fill="none" stroke="#947e66" stroke-width="6" stroke-linecap="round"/>
+    <!-- Fuel Cap on Tank -->
+    <path d="M 235 300 L 250 295 L 256 303 L 241 308 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Lantern Base Rim (Touches y=400) -->
+  <g id="lantern-base-bottom">
+    <path d="M 105 400 L 295 400 L 280 360 C 280 350, 240 345, 200 345 C 160 345, 120 350, 120 360 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Base Cel Shade -->
+    <path d="M 105 400 L 200 400 L 200 345 C 160 345, 120 350, 120 360 L 105 400 Z" fill="#3b291d" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Base Ridge Detail -->
+    <path d="M 115 380 C 150 372, 250 372, 285 380" fill="none" stroke="#1b1410" stroke-width="5"/>
+    <path d="M 123 365 C 155 358, 245 358, 277 365" fill="none" stroke="#7a6650" stroke-width="4"/>
+  </g>
+
+  <!-- Thick Black Soot Smoke Billows (Front Layer) -->
+  <g id="smoke-front">
+    <!-- Main Soot Puff from Chimney -->
+    <path d="M 180 100 C 150 85, 140 60, 160 45 C 180 30, 215 35, 225 55 C 240 75, 210 105, 180 100 Z" fill="#1b1410" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 175 60 C 165 48, 175 35, 195 32 C 215 28, 235 42, 225 60 C 215 72, 185 70, 175 60 Z" fill="#2c2420" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Puff Billow 2 (Mid Right) -->
+    <path d="M 210 70 C 190 50, 200 25, 230 20 C 260 15, 290 35, 275 60 C 260 80, 230 75, 210 70 Z" fill="#1b1410" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 225 45 C 220 35, 235 25, 255 25 C 270 28, 275 42, 265 52 C 250 62, 230 55, 225 45 Z" fill="#3a302a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Top Floating Soot Puff 3 -->
+    <path d="M 255 35 C 250 15, 270 0, 295 5 C 320 10, 335 30, 315 45 C 295 55, 265 48, 255 35 Z" fill="#0d0a08" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Small Floating Soot Particles & Embers -->
+    <circle cx="125" cy="35" r="7" fill="#1b1410" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="108" cy="20" r="4" fill="#0a1f12" stroke="#1b1410" stroke-width="3"/>
+    <circle cx="310" cy="65" r="5" fill="#1b1410" stroke="#1b1410" stroke-width="3"/>
+    <circle cx="340" cy="18" r="6" fill="#1b1410" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="355" cy="30" r="3" fill="#33aa55" stroke="#1b1410" stroke-width="2"/>
+    <path d="M 140 18 C 145 10, 155 12, 150 22 Z" fill="#1b1410" stroke="#1b1410" stroke-width="3"/>
+    <path d="M 285 75 C 290 65, 305 70, 300 80 Z" fill="#1b1410" stroke="#1b1410" stroke-width="3"/>
+  </g>
+</svg>
