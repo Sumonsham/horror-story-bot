@@ -339,6 +339,45 @@
    "day": "2026-12-24",
    "used": 0,
    "score": 0.0
+  },
+  {
+   "id": "bbbdb016fc",
+   "kind": "delivery",
+   "name": "Procatalectic Skepticism Disarmament",
+   "how": "Have the audio narrator open the broadcast by explicitly articulating the listener's probable disbelief, openly mocking how ludicrous and impossible the upcoming supernatural event sounds to an educated, rational mind. By validating and voicing the audience's natural cynicism before detailing the horror, the speaker disarms skepticism and creates a reluctant, sober persona that makes uncanny claims feel terrifyingly authentic.",
+   "check": "The narrator directly confronts and validates rational counterarguments or audience disbelief in the opening lines before recounting the supernatural event.",
+   "source": "wikipedia",
+   "source_title": "Narrative hook",
+   "url": "https://en.wikipedia.org/wiki/Narrative_hook",
+   "day": "2026-12-26",
+   "used": 0,
+   "score": 0.0
+  },
+  {
+   "id": "0a7da41f17",
+   "kind": "opening",
+   "name": "Axiomatic Premise Terror Inversion",
+   "how": "Begin the audio tale with a calm, authoritative philosophical generalization or universal societal truth delivered without any immediate character or plot context. Immediately follow this civilized declaration with an unsettling implication that demonstrates how that very rule breaks down or breeds horror under supernatural conditions, forcing the listener to perceive mundane everyday logic as inherently dangerous.",
+   "check": "The script opens with a broad, declarative thematic rule or societal generalization before any character, setting, or plot action is introduced.",
+   "source": "wikipedia",
+   "source_title": "Narrative hook",
+   "url": "https://en.wikipedia.org/wiki/Narrative_hook",
+   "day": "2026-12-26",
+   "used": 0,
+   "score": 0.0
+  },
+  {
+   "id": "7c76785081",
+   "kind": "suspense",
+   "name": "Binary Jeopardy Stake Framing",
+   "how": "Articulate the central supernatural conflict early in the story as an explicit, high-stakes binary dilemma where the protagonist's survival demands an impossible choice between two devastating outcomes. Reintroduce this explicit either-or condition through narration during transitional silences and investigative moments to maintain dread even when active peril is off-screen.",
+   "check": "The narrative explicitly articulates a two-pronged, mutually perilous dilemma early on and reiterates this exact binary stake across scene transitions.",
+   "source": "wikipedia",
+   "source_title": "Narrative hook",
+   "url": "https://en.wikipedia.org/wiki/Narrative_hook",
+   "day": "2026-12-26",
+   "used": 0,
+   "score": 0.0
   }
  ],
  "days": {
@@ -435,6 +474,12 @@
   "2026-12-25": {
    "sources": [],
    "new": 0
+  },
+  "2026-12-26": {
+   "sources": [
+    "wikipedia"
+   ],
+   "new": 3
   }
  },
  "uses": {
@@ -594,6 +639,8 @@
   "writer:Trailokyanath Mukhopadhyay",
   "wiki:Red herring",
   "wiki:Show, don't tell",
-  "writer:Oliver Onions (The Beckoning Fair One)"
+  "writer:Oliver Onions (The Beckoning Fair One)",
+  "writer:Henry James (The Turn of the Screw)",
+  "wiki:Narrative hook"
  ]
 }
