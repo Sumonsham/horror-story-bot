@@ -15545,7 +15545,8 @@
    "views_before": 6,
    "at": "2026-12-23T08:35+00:00",
    "thumb": true
-  }
+  },
+  "keep30": 47.8
  },
  {
   "date": "2026-12-22T10:50+00:00",
@@ -15698,6 +15699,14 @@
   "title_test": {
    "result": "kept",
    "views": 21
+  },
+  "keep30": 36.4,
+  "second_chance": {
+   "day": "2026-12-26",
+   "old": "গেওখালির চরের অভিশপ্ত ছাতা 👻 | Geokhali Math Horror Story #HorrorStory",
+   "new": "গেওখালির চরের অভিশপ্ত ছাতা ও এক ভয়ংকর রাত | Bengali Horror Story",
+   "views_then": 0,
+   "ok": true
   }
  },
  {
@@ -15856,7 +15865,9 @@
   "title_test": {
    "result": "kept",
    "views": 24
-  }
+  },
+  "keep30": 29.4,
+  "hook_done": true
  },
  {
   "date": "2026-12-23T11:00+00:00",
@@ -16160,13 +16171,7 @@
   "date": "2026-12-24T11:55+00:00",
   "lang": "bn",
   "slot": "2026-12-24@20",
-  "pending_comments": [
-   {
-    "id": "1919453652401713",
-    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1012034574923001",
-    "after": 1798194900.0
-   }
-  ],
+  "pending_comments": [],
   "pub_off": 0,
   "source": null,
   "idea_used": null,
@@ -16337,11 +16342,6 @@
   "slot": "2026-12-25@14",
   "pending_comments": [
    {
-    "id": "1517248770372983",
-    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1640825523990791",
-    "after": 1798188300.0
-   },
-   {
     "id": "1176599681444940",
     "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1640825523990791",
     "after": 1798259700.0
@@ -16491,18 +16491,9 @@
   "slot": "2026-12-25@20",
   "pending_comments": [
    {
-    "id": "1903075267538815",
-    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1703913247903625",
-    "after": 1798209900.0
-   },
-   {
     "id": "1189150027308601",
     "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1703913247903625",
     "after": 1798281300.0
-   },
-   {
-    "id": "1703913247903625",
-    "text": "আপনি যদি ওই শুনশান প্ল্যাটফর্মে হলুদ টিকিটটা পেতেন, তবে কি ট্রেনে উঠতেন? 🚂\n\n📢 নতুন গল্পের খবর সবার আগে পেতে আমাদের Telegram চ্যানেলে যোগ দিন: https://t.me/dailyhorrorstory\n💬 গল্প নিয়ে রাতের আড্ডা: https://t.me/dailyhorroradda\n\n🗺️ বাংলার ভূতের মানচিত্র - আপনার জেলার গল্প খুঁজুন: https://sumonsham.github.io/horror-story-bot/map/"
    }
   ],
   "pub_off": 0,

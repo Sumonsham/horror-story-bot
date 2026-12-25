@@ -23,18 +23,19 @@
    "a31859d013c3dfd2: cloth bundle"
   ]
  },
+ "trembling hands": {
+  "n": 3,
+  "examples": [
+   "481012dfa9872777: trembling hands",
+   "6d027ce7485359a5: trembling hands",
+   "35901291ec9e02fb: trembling hands"
+  ]
+ },
  "sal leaf package": {
   "n": 2,
   "examples": [
    "bafe7b8edea07dba: sal leaf package",
    "bafe7b8edea07dba: sal leaf package"
-  ]
- },
- "trembling hands": {
-  "n": 2,
-  "examples": [
-   "481012dfa9872777: trembling hands",
-   "6d027ce7485359a5: trembling hands"
   ]
  },
  "red gamcha wrapped around neck": {

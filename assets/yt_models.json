@@ -4725,12 +4725,729 @@
     "plot_two_lines": "Five girls board a midnight ghost train and enter a mystical realm where they must overcome supernatural challenges and solve tests to find their way back home.",
     "not_our_kind": false
    }
+  },
+  "2026-12-26@14": {
+   "id": "NvG-lReibC4",
+   "title": "ডাইনির আনারস চুরি🍍| Dainir Cartoon | Bhuter Cartoon | Notun Bangla Golpo | Horror Stories",
+   "views": 290290,
+   "day": "2026-12-26",
+   "blueprint": {
+    "premise_kind": "a pineapple field owner hires a guard for night patrols because someone keeps stealing fruit and damaging the crops, but it turns out to be a wild animal",
+    "structure": [
+     "owner sits on watchtower at night",
+     "strange sounds and movement in the field",
+     "owner discovers damaged plants and giant footprints in the morning",
+     "owner puts up a recruitment sign outside her pineapple house",
+     "a local man looking for work sees the sign and applies",
+     "owner hires him for day and night watch",
+     "he begins work, rests under a tree, and eats a pineapple",
+     "at night the wild animal strikes again, causing chaos",
+     "owner and guard investigate together and track the footprints",
+     "they track to a hidden mound and encounter a sleeping wild boar",
+     "guard uses a cage trap to finally capture the wild boar",
+     "owner rewards the guard and they resume normal patrol"
+    ],
+    "hook": "a watchman sitting alert on a bamboo platform under a full moon at night, followed by sudden rustling in the pineapple crop",
+    "setting": "rural village pineapple farm at night and day",
+    "era": "modern village setting",
+    "mood": "mysterious and slightly suspenseful rural comedy-horror",
+    "pacing": "steady conversational pacing with comedic ghost-human misunderstandings",
+    "characters": [
+     {
+      "role": "pineapple field owner (zombie-witch)",
+      "gender": "female",
+      "age": 55,
+      "build": "thin skeleton",
+      "height": "tall",
+      "skin": "green",
+      "hair": "covered in a white veil",
+      "face": "large round white eyes with blue pupils, small red bindi, green bony face",
+      "clothes": "purple blouse with white-bordered saree",
+      "colours": [
+       "#32CD32",
+       "#800080",
+       "#FFFFFF"
+      ],
+      "accessories": "glass bangles, red bindi",
+      "manner": "dramatic, nervous, and quick-tempered",
+      "ghost_form": "green skeletal face with huge white eyes and purple-white saree"
+     },
+     {
+      "role": "night guard (Ruhim)",
+      "gender": "male",
+      "age": 40,
+      "build": "average",
+      "height": "average",
+      "skin": "wheatish",
+      "hair": "short black with a thin mustache and goatee",
+      "face": "expressive eyes, sharp mustache",
+      "clothes": "black half-sleeve t-shirt and white lungi",
+      "colours": [
+       "#000000",
+       "#FFFFFF",
+       "#FF0000"
+      ],
+      "accessories": "red and white checked gamchha tied around head",
+      "manner": "confident, talkative, and slightly lazy during work"
+     }
+    ],
+    "places": [
+     {
+      "name": "pineapple house",
+      "look": "shaped like a giant pineapple with yellow-orange patterned walls, a green leafy crown on top, round wooden door, circular glass window, and a hanging bell on a wooden post outside"
+     },
+     {
+      "name": "pineapple field",
+      "look": "vast rows of ripe yellow pineapples with long serrated green leaves under moonlight and daylight"
+     },
+     {
+      "name": "watchtower",
+      "look": "elevated bamboo platform with a thatched roof, woven mat floor, and a blue checked pillow"
+     }
+    ],
+    "vehicles": [],
+    "props": [
+     {
+      "name": "wooden stick",
+      "look": "simple brown wooden baton carried by the guard"
+     },
+     {
+      "name": "recruitment sign board",
+      "look": "wooden hanging sign with Bengali text in red and yellow"
+     },
+     {
+      "name": "iron cage",
+      "look": "sturdy grey metal wire cage used for trapping animals"
+     }
+    ],
+    "look": "2D digital animation with bright saturated colors, thick black outlines, soft gradient shading, and detailed lush backgrounds",
+    "backgrounds": [
+     {
+      "place": "pineapple farm at night",
+      "layers": "dark night sky with big white moon / distant dark green tree silhouettes / rows of ripe pineapples / grassy mud path",
+      "colours": [
+       "#191970",
+       "#006400",
+       "#FFA500",
+       "#228B22"
+      ],
+      "light": "soft moonlight",
+      "moving": "rustling pineapple leaves and fireflies"
+     },
+     {
+      "place": "pineapple farm in daytime",
+      "layers": "bright blue sky with fluffy white clouds / lush green trees / rows of yellow pineapples",
+      "colours": [
+       "#87CEEB",
+       "#228B22",
+       "#FFA500",
+       "#8B4513"
+      ],
+      "light": "bright daylight",
+      "moving": "none"
+     }
+    ],
+    "board": [
+     {
+      "t": "0:00",
+      "shot": "medium shot",
+      "place": "watchtower",
+      "who": "Ruhim",
+      "action": "Ruhim sits on a bamboo watchtower holding a wooden stick, keeping watch over the field at night",
+      "camera": "still"
+     },
+     {
+      "t": "0:04",
+      "shot": "wide shot",
+      "place": "pineapple field",
+      "who": "none",
+      "action": "Full view of the pineapple field under a bright full moon with silent dark surroundings",
+      "camera": "pan left"
+     },
+     {
+      "t": "0:06",
+      "shot": "close-up",
+      "place": "watchtower",
+      "who": "Ruhim",
+      "action": "Ruhim looks around alertly with a serious expression",
+      "camera": "still"
+     },
+     {
+      "t": "0:07",
+      "shot": "medium shot",
+      "place": "pineapple field",
+      "who": "none",
+      "action": "Distant pineapple leaves suddenly start shaking violently in the dark",
+      "camera": "push-in"
+     },
+     {
+      "t": "0:11",
+      "shot": "wide shot",
+      "place": "pineapple field",
+      "who": "none",
+      "action": "Wide view of dense dark trees behind the vast pineapple plantation under moonlight",
+      "camera": "still"
+     },
+     {
+      "t": "0:13",
+      "shot": "wide shot",
+      "place": "pineapple house",
+      "who": "none",
+      "action": "The unique pineapple-shaped house standing in the middle of the glowing crop field at night",
+      "camera": "still"
+     },
+     {
+      "t": "0:17",
+      "shot": "medium shot",
+      "place": "pineapple field",
+      "who": "none",
+      "action": "Close-up of ripe pineapples swaying gently in the night breeze",
+      "camera": "pan"
+     },
+     {
+      "t": "0:21",
+      "shot": "medium shot",
+      "place": "pineapple house exterior",
+      "who": "none",
+      "action": "Exterior of the pineapple house with a hanging bell and circular window under moonlight",
+      "camera": "still"
+     },
+     {
+      "t": "0:30",
+      "shot": "medium shot",
+      "place": "pineapple field",
+      "who": "none",
+      "action": "A rustling sound is heard as leaves shake on one side of the field",
+      "camera": "still"
+     },
+     {
+      "t": "0:37",
+      "shot": "medium shot",
+      "place": "pineapple field",
+      "who": "none",
+      "action": "Several ripe pineapples vanish from their stalks while leaves move",
+      "camera": "pan"
+     },
+     {
+      "t": "0:42",
+      "shot": "medium shot",
+      "place": "pineapple house interior",
+      "who": "zombie-witch owner",
+      "action": "The zombie-witch owner wakes up inside, opens her eyes wide, and looks toward the window in alarm",
+      "camera": "push-in"
+     },
+     {
+      "t": "0:52",
+      "shot": "medium shot",
+      "place": "pineapple house exterior",
+      "who": "zombie-witch owner",
+      "action": "The owner steps out of her house, looking around frantically at her missing pineapples",
+      "camera": "pan"
+     },
+     {
+      "t": "1:01",
+      "shot": "close-up",
+      "place": "pineapple field ground",
+      "who": "none",
+      "action": "Giant footprint impressions left in the muddy soil between the pineapple plants",
+      "camera": "still"
+     },
+     {
+      "t": "1:05",
+      "shot": "medium shot",
+      "place": "pineapple house exterior",
+      "who": "zombie-witch owner",
+      "action": "The owner examines the giant footprints in shock and disbelief",
+      "camera": "still"
+     },
+     {
+      "t": "1:24",
+      "shot": "medium shot",
+      "place": "pineapple field",
+      "who": "zombie-witch owner",
+      "action": "The owner walks through the rows shouting into the dark to catch the intruder",
+      "camera": "pan"
+     },
+     {
+      "t": "1:39",
+      "shot": "wide shot",
+      "place": "village",
+      "who": "none",
+      "action": "Morning light breaks over the rural village with huts and a large banyan tree",
+      "camera": "still"
+     },
+     {
+      "t": "1:41",
+      "shot": "wide shot",
+      "place": "pineapple house",
+      "who": "zombie-witch owner",
+      "action": "Daytime view of the pineapple farm as the owner walks around inspecting the damage",
+      "camera": "pan"
+     },
+     {
+      "t": "1:48",
+      "shot": "medium shot",
+      "place": "pineapple field",
+      "who": "zombie-witch owner",
+      "action": "Owner checks broken plants and missing fruit on the ground in daylight",
+      "camera": "still"
+     },
+     {
+      "t": "2:19",
+      "shot": "close-up",
+      "place": "pineapple house door",
+      "who": "zombie-witch owner",
+      "action": "The owner hangs a wooden recruitment sign board outside her front door",
+      "camera": "push-in"
+     },
+     {
+      "t": "2:42",
+      "shot": "medium shot",
+      "place": "pineapple field",
+      "who": "Ruhim",
+      "action": "Ruhim walks through the village farm looking for employment",
+      "camera": "pan"
+     },
+     {
+      "t": "2:52",
+      "shot": "medium shot",
+      "place": "pineapple house exterior",
+      "who": "Ruhim, zombie-witch owner",
+      "action": "Ruhim notices the recruitment sign and knocks on the door; the owner comes out to talk",
+      "camera": "still"
+     },
+     {
+      "t": "3:03",
+      "shot": "two-shot",
+      "place": "pineapple house door",
+      "who": "Ruhim, zombie-witch owner",
+      "action": "They negotiate the job terms where Ruhim agrees to guard both day and night",
+      "camera": "still"
+     },
+     {
+      "t": "4:00",
+      "shot": "medium shot",
+      "place": "pineapple field",
+      "who": "Ruhim",
+      "action": "Ruhim starts clearing weeds and tending to the pineapple plants with his sickle",
+      "camera": "still"
+     },
+     {
+      "t": "4:09",
+      "shot": "medium shot",
+      "place": "under banyan tree",
+      "who": "Ruhim",
+      "action": "Ruhim sits under a tree taking a break, slicing and eating a ripe pineapple",
+      "camera": "still"
+     },
+     {
+      "t": "4:32",
+      "shot": "two-shot",
+      "place": "pineapple field",
+      "who": "Ruhim, zombie-witch owner",
+      "action": "The owner rushes over upon hearing noise, discovering some plants cut down by mistake",
+      "camera": "still"
+     }
+    ],
+    "why_watched": "engaging rural mystery featuring a spooky green-skinned witch owner and a quirky human guard dealing with nighttime crop raids",
+    "plot_two_lines": "A ghostly green-faced witch who owns a pineapple farm hires a village guard to catch whoever is stealing her fruit at night. After investigating mysterious footprints and damage, they discover a giant wild boar is the culprit and trap it.",
+    "not_our_kind": false
+   }
+  },
+  "2026-12-26@20": {
+   "id": "FrPK2igQO04",
+   "title": "দাদু নেই এক বছর… সেই গলায় ডাকল, ‘দোর খোলো’ 😨 | নিশির ডাক | ৯০-এর দশকের ভূতের গল্প | Bhuter Cartoon",
+   "views": 253516,
+   "day": "2026-12-26",
+   "blueprint": {
+    "premise_kind": "a supernatural entity mimics the voice of a deceased family member at night to lure someone out of the house",
+    "structure": [
+     "establish a gloomy winter night at 2:17 AM in an old village home where the grandfather passed away a year ago",
+     "a mysterious voice calls out the grandmother's name (\"Sorola\") from outside the locked front door",
+     "the grandson wakes up, recognizing the voice as his late grandfather, while the faithful dog growls and refuses to wag its tail",
+     "the grandmother wakes up calmly, unbothered by the voice, and heads towards the door because she always answers calls",
+     "the family stops her, reminding her of her own rule: never answer someone calling at night",
+     "next morning, grandmother reflects on fifty years of marriage, taking out her late husband's shawl and cane",
+     "grandson tests the dog in the afternoon by mimicking the grandfather's voice, but the dog just yawns and ignores it",
+     "at night, grandmother prepares a lantern and leaves the grandfather's folded shawl near the pillow, anticipating the cold",
+     "at 2:17 AM, the voice returns, calling Sorola again, but the grandmother's bed is empty",
+     "grandson finds grandmother standing right by the locked door with the shawl, about to answer",
+     "dog refuses to move, staring at the door; they realize the voice is not human because the grandfather never called her by name",
+     "morning breaks, the bird stops singing, and grandmother folds the shawl away forever with the realization that voices can be mimicked, but not souls"
+    ],
+    "hook": "a ticking clock at 2:17 AM, a portrait of a deceased grandfather with a garland, and a sudden chilling whisper calling a woman's name from outside a locked door",
+    "setting": "a rural village home with an open courtyard, surrounded by trees and a bamboo fence, set during a foggy winter night",
+    "era": "1990s rural village in Bengal",
+    "mood": "eerie, suspenseful, melancholy, and chilling",
+    "pacing": "slow and atmospheric, building tension through silence, heavy breathing, and sudden vocal cues",
+    "characters": [
+     {
+      "role": "grandson (Montu)",
+      "gender": "male",
+      "age": 10,
+      "build": "thin",
+      "height": "short",
+      "skin": "wheatish",
+      "hair": "short black under a red woolen winter cap",
+      "face": "round face with wide, fearful eyes",
+      "clothes": "checked woolen sweater over a striped winter vest",
+      "colours": [
+       "#a52a2a",
+       "#d2b48c",
+       "#4169e1"
+      ],
+      "accessories": "winter beanie cap",
+      "manner": "curious, easily startled, observant",
+      "ghost_form": null
+     },
+     {
+      "role": "grandmother (Sorola)",
+      "gender": "female",
+      "age": 65,
+      "build": "average",
+      "height": "average",
+      "skin": "brown",
+      "hair": "white hair tied in a neat bun",
+      "face": "wrinkled round face, calm expression behind spectacles",
+      "clothes": "white saree with a brown woolen shawl wrapped around her shoulders",
+      "colours": [
+       "#ffffff",
+       "#8b4513",
+       "#dcdcdc"
+      ],
+      "accessories": "round spectacles, red bindi",
+      "manner": "stoic, nostalgic, calm even in terror",
+      "ghost_form": null
+     },
+     {
+      "role": "mother",
+      "gender": "female",
+      "age": 35,
+      "build": "average",
+      "height": "average",
+      "skin": "wheatish",
+      "hair": "black hair tied in a bun",
+      "face": "expressive round face",
+      "clothes": "green blouse with a dark teal shawl",
+      "colours": [
+       "#008080",
+       "#2f4f4f"
+      ],
+      "accessories": "red bindi, gold earrings",
+      "manner": "cautious, protective, watchful",
+      "ghost_form": null
+     },
+     {
+      "role": "grandfather (ghost)",
+      "gender": "male",
+      "age": 70,
+      "build": "thin",
+      "height": "tall",
+      "skin": "dark silhouette with glowing white eyes in ghost form",
+      "hair": "short white hair",
+      "face": "round face with a thick white moustache",
+      "clothes": "white panjabi and lungi with a brown shawl",
+      "colours": [
+       "#ffffff",
+       "#d3d3d3",
+       "#2f4f4f"
+      ],
+      "accessories": "round glasses, walking cane",
+      "manner": "slow, deliberate movements, standing motionless in the dark doorway",
+      "ghost_form": "a dark silhouette with glowing white eyes and a wooden cane standing outside the front door"
+     },
+     {
+      "role": "dog (Bhulu)",
+      "gender": "male",
+      "age": 5,
+      "build": "lean",
+      "height": "short",
+      "skin": "light brown fur",
+      "hair": "short brown coat",
+      "face": "sharp canine snout with expressive ears",
+      "clothes": "none",
+      "colours": [
+       "#cd853f",
+       "#8b4513"
+      ],
+      "accessories": "none",
+      "manner": "sleepy during the day, growls and bares teeth at the sound of the fake grandfather at night",
+      "ghost_form": null
+     }
+    ],
+    "places": [
+     {
+      "name": "bedroom",
+      "look": "mud walls painted dark blue at night, wooden four-poster bed with brown polka-dot blanket, pendulum clock on the wall, framed portrait of grandfather with marigold garland, portable radio, tin trunk, window with vertical bars, and a red hurricane lantern."
+     },
+     {
+      "name": "front porch and courtyard",
+      "look": "mud-plastered veranda, double wooden front doors with heavy iron bolts and a wooden latch (khil), scattered dry autumn leaves on the ground, bamboo fence gate, hay bale stack on the left, and a large dark tree on the right."
+     }
+    ],
+    "vehicles": [],
+    "props": [
+     {
+      "name": "hurricane lantern",
+      "look": "red metal base and top with a clear glass chimney enclosing a warm yellow flickering flame"
+     },
+     {
+      "name": "grandfather's walking cane",
+      "look": "dark polished curved wooden stick"
+     },
+     {
+      "name": "grandfather's woolen shawl",
+      "look": "coarse brown-and-grey checkered winter shawl"
+     },
+     {
+      "name": "tin trunk",
+      "look": "teal blue rectangular metal box with floral painted circles on the front"
+     },
+     {
+      "name": "pendulum wall clock",
+      "look": "brown wooden rectangular clock face with Roman numerals and a swinging circular bronze pendulum"
+     }
+    ],
+    "look": "2D digital vector animation with clean dark outlines, flat shading, moody night palettes dominated by deep blues and warm lantern glows, and atmospheric fog effects",
+    "backgrounds": [
+     {
+      "place": "village house exterior at night",
+      "layers": "sky with crescent moon / distant dark trees / mud house with thatched roof and two lit windows / foggy ground with scattered autumn leaves",
+      "colours": [
+       "#0b132b",
+       "#1c2541",
+       "#3a506b",
+       "#4a4e69"
+      ],
+      "light": "crescent moonlight and faint yellow glow from windows",
+      "moving": "slow-moving ground fog and falling autumn leaves"
+     },
+     {
+      "place": "indoor bedroom at night",
+      "layers": "dark blue background wall / hanging clock and portrait / wooden bed with blanket / floor mat with sleeping dog",
+      "colours": [
+       "#1d2d44",
+       "#3e5c76",
+       "#748cab"
+      ],
+      "light": "dim blue ambient night light with occasional warm glow from an oil lamp",
+      "moving": "swinging clock pendulum"
+     }
+    ],
+    "board": [
+     {
+      "t": "0:00",
+      "shot": "wide",
+      "place": "house exterior",
+      "who": "none",
+      "action": "foggy night scene of the mud house under a crescent moon with the title card 'মাঘ মাস - কুয়াশার রাত'",
+      "camera": "still"
+     },
+     {
+      "t": "0:04",
+      "shot": "medium",
+      "place": "bedroom",
+      "who": "none",
+      "action": "pendulum clock ticking on the wall showing 2:17 AM",
+      "camera": "still"
+     },
+     {
+      "t": "0:08",
+      "shot": "medium",
+      "place": "bedroom",
+      "who": "none",
+      "action": "framed portrait of the grandfather hanging above the wooden wardrobe with a marigold garland",
+      "camera": "still"
+     },
+     {
+      "t": "0:14",
+      "shot": "wide",
+      "place": "bedroom floor",
+      "who": "dog Bhulu",
+      "action": "dog sleeping peacefully on a small mat near the front wooden door and walking cane",
+      "camera": "still"
+     },
+     {
+      "t": "0:18",
+      "shot": "medium",
+      "place": "front door",
+      "who": "none",
+      "action": "heavy wooden door bolted shut while a ghostly voice whispers 'Sorola... o Sorola... open the door...'",
+      "camera": "still"
+     },
+     {
+      "t": "0:25",
+      "shot": "close-up",
+      "place": "bedroom bed",
+      "who": "Montu",
+      "action": "Montu pops his head over the blanket with wide, startled eyes, recognizing the voice",
+      "camera": "still"
+     },
+     {
+      "t": "0:31",
+      "shot": "medium",
+      "place": "bedroom floor",
+      "who": "Bhulu",
+      "action": "dog Bhulu lifts its head, ears perked up, refusing to wag its tail, and starts growling 'grrrrr...'",
+      "camera": "still"
+     },
+     {
+      "t": "0:48",
+      "shot": "medium",
+      "place": "bedroom bed",
+      "who": "grandmother and Montu",
+      "action": "grandmother sits straight up in bed with a calm expression, unafraid, saying it's time to open the door",
+      "camera": "still"
+     },
+     {
+      "t": "0:56",
+      "shot": "medium",
+      "place": "bedroom",
+      "who": "grandmother",
+      "action": "grandmother gets out of bed and walks straight toward the front door",
+      "camera": "pan left"
+     },
+     {
+      "t": "1:14",
+      "shot": "wide",
+      "place": "house exterior",
+      "who": "grandfather (ghost)",
+      "action": "dark silhouette of a man with glowing white eyes and a walking cane standing in the open doorway amid fog",
+      "camera": "still"
+     },
+     {
+      "t": "1:20",
+      "shot": "medium",
+      "place": "bedroom bed",
+      "who": "Montu and mother",
+      "action": "Montu and mother look on in shock, asking grandmother what she is doing since nighttime callers shouldn't be answered",
+      "camera": "still"
+     },
+     {
+      "t": "1:26",
+      "shot": "medium",
+      "place": "front door",
+      "who": "grandmother",
+      "action": "grandmother stands by the door, gently touching the latch, answering softly 'I know, bouma, I know...'",
+      "camera": "still"
+     },
+     {
+      "t": "1:45",
+      "shot": "wide",
+      "place": "house exterior",
+      "who": "grandfather (ghost)",
+      "action": "dark silhouette with glowing white eyes standing in the doorway as the voice calls out again",
+      "camera": "still"
+     },
+     {
+      "t": "2:08",
+      "shot": "wide",
+      "place": "house exterior (morning)",
+      "who": "grandmother and Montu",
+      "action": "next morning sunlight hits the porch; grandmother and Montu sit outside while Bhulu sunbathes",
+      "camera": "still"
+     },
+     {
+      "t": "2:26",
+      "shot": "medium",
+      "place": "porch",
+      "who": "grandmother",
+      "action": "grandmother opens the teal tin trunk in daylight, pulling out grandfather's shawl, glasses, and cane",
+      "camera": "still"
+     },
+     {
+      "t": "2:44",
+      "shot": "wide",
+      "place": "yard (flashback/illustration)",
+      "who": "grandfather",
+      "action": "grandfather standing by the bamboo gate with a jilapi cone, calling out to everyone",
+      "camera": "still"
+     },
+     {
+      "t": "3:34",
+      "shot": "medium",
+      "place": "porch (afternoon)",
+      "who": "Montu and Bhulu",
+      "action": "Montu tests Bhulu in the afternoon by mimicking the grandfather's voice, but Bhulu just yawns and lies back down",
+      "camera": "still"
+     },
+     {
+      "t": "4:10",
+      "shot": "close-up",
+      "place": "bedroom window",
+      "who": "none",
+      "action": "night falls; grandmother lights a small clay oil lamp on the window sill and folds the grandfather's shawl by the pillow",
+      "camera": "still"
+     },
+     {
+      "t": "4:33",
+      "shot": "medium",
+      "place": "bedroom",
+      "who": "none",
+      "action": "clock strikes 2:17 AM again with the pendulum swinging",
+      "camera": "still"
+     },
+     {
+      "t": "4:48",
+      "shot": "medium",
+      "place": "bedroom",
+      "who": "Montu",
+      "action": "Montu wakes up, opens his eyes, and notices grandmother's bed is empty",
+      "camera": "still"
+     },
+     {
+      "t": "4:57",
+      "shot": "medium",
+      "place": "front door",
+      "who": "Montu and grandmother",
+      "action": "Montu rushes to the door and catches grandmother by her shawl right before she unlatches it",
+      "camera": "still"
+     },
+     {
+      "t": "5:14",
+      "shot": "medium",
+      "place": "front door",
+      "who": "Bhulu, grandmother, Montu",
+      "action": "Bhulu wakes up, trots to the door, stares silently with bared teeth, refusing to wag its tail",
+      "camera": "still"
+     },
+     {
+      "t": "5:56",
+      "shot": "medium",
+      "place": "front door",
+      "who": "grandmother",
+      "action": "grandmother stops, her hand trembling on the iron latch, realizing the truth: the real grandfather never called her by name",
+      "camera": "still"
+     },
+     {
+      "t": "6:49",
+      "shot": "wide",
+      "place": "house exterior (dawn)",
+      "who": "black bird",
+      "action": "dawn breaks, a black bird sings on the thatched roof, and the window lamp extinguishes",
+      "camera": "still"
+     },
+     {
+      "t": "7:30",
+      "shot": "medium",
+      "place": "bedroom",
+      "who": "Montu",
+      "action": "another night passes; Montu sleeps securely under the blanket as the clock ticks past 2:17 AM",
+      "camera": "still"
+     }
+    ],
+    "why_watched": "expert blend of rural nostalgia, emotional depth, and chilling psychological horror rooted in folklore about voice mimicry",
+    "plot_two_lines": "A supernatural entity mimics a deceased grandfather's voice at night to lure an elderly woman to open her door. Through her faithful dog's reaction and a wise realization, the family learns that a voice can be copied, but the soul cannot.",
+    "not_our_kind": false
+   }
   }
  },
  "used": [
   "-_NU-W_CdKY",
   "ALJL9PiyJQU",
+  "FrPK2igQO04",
   "GVR8LQXY5Tc",
+  "NvG-lReibC4",
   "RYQRi7577fg",
   "US2aIRqPC9M",
   "ZUT8411hekg",

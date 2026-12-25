@@ -1,0 +1,606 @@
+{
+ "era": "modern",
+ "modern": true,
+ "scenes": [
+  {
+   "i": 0,
+   "world": "zamindar_bari",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 0.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "wide tracking shot approaching the decaying mansion gate",
+   "staging": {
+    "people": {},
+    "light": "",
+    "shelter": false
+   },
+   "show": [
+    "dense winter fog over the Hooghly riverbank",
+    "dilapidated century-old mansion facade",
+    "dim flashlight beam cutting through the dark"
+   ],
+   "variant": 19,
+   "angle": 0
+  },
+  {
+   "i": 1,
+   "world": "ghar",
+   "room": "hall",
+   "exterior": "zamindar_bari",
+   "establish": true,
+   "throne": false,
+   "hour": 0.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium shot of the two young men setting up equipment",
+   "staging": {
+    "people": {
+     "অনির্বাণ": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "শুভঙ্কর": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "bag"
+     }
+    },
+    "light": "",
+    "shelter": true
+   },
+   "show": [
+    "dim yellow kerosene lamp on the floor",
+    "tripod with microphone",
+    "frost and condensation on broken window glass",
+    "heavy wooden doors"
+   ],
+   "variant": 83,
+   "angle": 0
+  },
+  {
+   "i": 2,
+   "world": "ghar",
+   "room": "corridor",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 0.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium shot tracking Haranda entering with a lantern",
+   "staging": {
+    "people": {
+     "হরানদা": {
+      "where": "doorway",
+      "posture": "walk",
+      "holds": "lantern"
+     },
+     "অনির্বাণ": {
+      "where": "veranda",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "শুভঙ্কর": {
+      "where": "veranda",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "old hurricane lantern casting flickering light",
+    "brass vessel and antique items in the corner",
+    "heavy boots stepping on the verandah floor"
+   ],
+   "variant": 28,
+   "angle": 0
+  },
+  {
+   "i": 3,
+   "world": "ghar",
+   "room": "hall",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 0.5,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "close-up on the clock dial showing hands moving in reverse",
+   "staging": {
+    "people": {
+     "শুভঙ্কর": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "অনির্বাণ": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "",
+    "shelter": true
+   },
+   "show": [
+    "blinking red light on the sound recorder",
+    "antique wall clock with hands moving backward",
+    "pendulum swinging slowly"
+   ],
+   "variant": 83,
+   "angle": 0
+  },
+  {
+   "i": 4,
+   "world": "ghar",
+   "room": "corridor",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 0.75,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium low-angle shot focusing on the tense dog",
+   "staging": {
+    "people": {
+     "অনির্বাণ": {
+      "where": "veranda",
+      "posture": "walk",
+      "holds": "none"
+     },
+     "শুভঙ্কর": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "moon",
+    "shelter": true
+   },
+   "show": [
+    "stray dog Bhulu staring rigidly into the dark",
+    "hair standing on end along the dog's back",
+    "thick fog covering the outer verandah"
+   ],
+   "variant": 28,
+   "angle": 0
+  },
+  {
+   "i": 5,
+   "world": "ghar",
+   "room": "hall",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 1.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium close-up on the eerie framed portrait",
+   "staging": {
+    "people": {
+     "অনির্বাণ": {
+      "where": "on_floor",
+      "posture": "squat",
+      "holds": "none"
+     },
+     "শুভঙ্কর": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "",
+    "shelter": true
+   },
+   "show": [
+    "old mahogany wooden chest",
+    "property sale deeds of the estate",
+    "framed portrait with empty eye sockets"
+   ],
+   "variant": 83,
+   "angle": 0
+  },
+  {
+   "i": 6,
+   "world": "ghar",
+   "room": "hall",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 1.25,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "close-up on the wooden walking cane inside the bag",
+   "staging": {
+    "people": {
+     "শুভঙ্কর": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "অনির্বাণ": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "bag"
+     }
+    },
+    "light": "",
+    "shelter": true
+   },
+   "show": [
+    "ornate wooden walking cane peeking from the bag",
+    "antique clock ticking on the wall",
+    "open shoulder bag"
+   ],
+   "variant": 9,
+   "angle": 1
+  },
+  {
+   "i": 7,
+   "world": "ghar",
+   "room": "hall",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 1.5,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "sudden jump-cut to total darkness with breath fog visible",
+   "staging": {
+    "people": {
+     "শুভঙ্কর": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "অনির্বাণ": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "none",
+    "shelter": true
+   },
+   "show": [
+    "shattering sound and sudden pitch blackness",
+    "white visible breath vapor in freezing air",
+    "dead electric bulb"
+   ],
+   "variant": 19,
+   "angle": 2
+  },
+  {
+   "i": 8,
+   "world": "ghar",
+   "room": "hall",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 1.75,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "wide shot showing the heavy door locking itself",
+   "staging": {
+    "people": {
+     "শুভঙ্কর": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "অনির্বাণ": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "none",
+    "shelter": true
+   },
+   "show": [
+    "heavy teak wood main door slamming shut",
+    "iron latch sliding into place by itself",
+    "darkness enveloping the room"
+   ],
+   "variant": 5,
+   "angle": 3
+  },
+  {
+   "i": 9,
+   "world": "ghar",
+   "room": "hall",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 2.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "low-angle close-up of mist seeping under the door",
+   "staging": {
+    "people": {
+     "শুভঙ্কর": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "অনির্বাণ": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "bag"
+     }
+    },
+    "light": "none",
+    "shelter": true
+   },
+   "show": [
+    "mist creeping in through the narrow gap under the door",
+    "sound recorder blinking with red light",
+    "wooden cane tapping sound on the outer floor"
+   ],
+   "variant": 8,
+   "angle": 4
+  },
+  {
+   "i": 10,
+   "world": "ghar",
+   "room": "hall",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 2.1,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium shot tracking the floating ghostly figure",
+   "staging": {
+    "people": {
+     "অনির্বাণ": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "শুভঙ্কর": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "",
+    "shelter": true
+   },
+   "show": [
+    "tall spectral shadow near the mahogany wardrobe",
+    "old man wearing dhoti and pirhan",
+    "feet floating one foot above the wet floor"
+   ],
+   "variant": 50,
+   "angle": 5
+  },
+  {
+   "i": 11,
+   "world": "ghar",
+   "room": "hall",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 2.15,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "close-up on the wooden cane dropping on the floor",
+   "staging": {
+    "people": {
+     "অনির্বাণ": {
+      "where": "on_floor",
+      "posture": "squat",
+      "holds": "none"
+     },
+     "শুভঙ্কর": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "",
+    "shelter": true
+   },
+   "show": [
+    "wooden walking cane dropped on the wooden floor",
+    "spectral bony fingers reaching toward the sound recorder",
+    "trembling hands"
+   ],
+   "variant": 44,
+   "angle": 0
+  },
+  {
+   "i": 12,
+   "world": "ghar",
+   "room": "hall",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 2.18,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium shot focusing on the self-spinning cassette recorder",
+   "staging": {
+    "people": {
+     "শুভঙ্কর": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "অনির্বাণ": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "",
+    "shelter": true
+   },
+   "show": [
+    "grandfather clock chiming the thirteenth hour",
+    "cassette tape spinning by itself in the recorder",
+    "speaker emitting terrified screams"
+   ],
+   "variant": 30,
+   "angle": 1
+  },
+  {
+   "i": 13,
+   "world": "ghar",
+   "room": "hall",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 2.25,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "extreme close-up on Anirban's terrifying physical transformation",
+   "staging": {
+    "people": {
+     "শুভঙ্কর": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "অনির্বাণ": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "",
+    "shelter": true
+   },
+   "show": [
+    "Anirban's skin wrinkling, aging and decaying rapidly",
+    "eyeballs dissolving into empty sockets",
+    "sound of rushing muddy water and roaring demonic laughter"
+   ],
+   "variant": 13,
+   "angle": 2
+  },
+  {
+   "i": 14,
+   "world": "pukur_ghat",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 2.3,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "dynamic action shot of jumping out the window into the mud",
+   "staging": {
+    "people": {
+     "শুভঙ্কর": {
+      "where": "in_water_edge",
+      "posture": "run",
+      "holds": "bag"
+     }
+    },
+    "light": "moon",
+    "shelter": false
+   },
+   "show": [
+    "shattering wooden window glass",
+    "bleeding cuts from sharp glass shards",
+    "muddy riverbank and cold Hooghly mud",
+    "sound recorder clutched tightly in hand"
+   ],
+   "variant": 55,
+   "angle": 0
+  },
+  {
+   "i": 15,
+   "world": "zamindar_bari",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 6.0,
+   "weather": "clear",
+   "setpiece": "",
+   "shot_style": "calm",
+   "camera": "wide morning shot showing police arriving at the mansion gate",
+   "staging": {
+    "people": {
+     "শুভঙ্কর": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "হরানদা": {
+      "where": "veranda",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "daylight",
+    "shelter": false
+   },
+   "show": [
+    "early morning sunlight on the mansion porch",
+    "broken tape recorder on the dusty floor",
+    "Haran Khaskel standing with police"
+   ],
+   "variant": 19,
+   "angle": 0
+  },
+  {
+   "i": 16,
+   "world": "ghar",
+   "room": "studio",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 0.0,
+   "weather": "clear",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium shot panning slowly toward the self-closing studio door",
+   "staging": {
+    "people": {
+     "শুভঙ্কর": {
+      "where": "",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "",
+    "shelter": true
+   },
+   "show": [
+    "warm desk light in a modern quiet studio",
+    "headphones resting on the wooden desk",
+    "heavy wooden door closing by itself"
+   ],
+   "variant": 9,
+   "angle": 0
+  }
+ ],
+ "by": "gemini",
+ "key": "35901291ec9e02fb"
+}

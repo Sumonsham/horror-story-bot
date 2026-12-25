@@ -1,5 +1,5 @@
 {
- "read_day": "2026-12-19",
+ "read_day": "2026-12-26",
  "ideas": [
   {
    "idea": "Getting trapped alone at a desolate midnight railway station",
@@ -35,6 +35,38 @@
    "day": "2026-12-05",
    "used": true,
    "used_day": "2026-12-07"
+  },
+  {
+   "idea": "A story set in an abandoned bungalow where someone spends the night alone",
+   "count": 1,
+   "day": "2026-12-26",
+   "used": true,
+   "used_day": "2026-12-26"
+  },
+  {
+   "idea": "A horror story involving a cursed bus traveling through a foggy night",
+   "count": 1,
+   "day": "2026-12-26",
+   "used": true,
+   "used_day": "2026-12-26"
+  },
+  {
+   "idea": "A spooky train station encounter where someone looks out from a stopped train",
+   "count": 1,
+   "day": "2026-12-26",
+   "used": false
+  },
+  {
+   "idea": "A chilling night incident involving a voice mimicking a mother calling from behind a closed door on a dark moonless night",
+   "count": 1,
+   "day": "2026-12-26",
+   "used": false
+  },
+  {
+   "idea": "A suspenseful story about finding a mysterious ticket on a desolate railway platform",
+   "count": 1,
+   "day": "2026-12-26",
+   "used": false
   }
  ]
 }

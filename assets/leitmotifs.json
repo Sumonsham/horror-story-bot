@@ -85,7 +85,7 @@
  },
  "subhankar": {
   "motif": "low tanpura drone",
-  "stories": 2
+  "stories": 3
  },
  "caller": {
   "motif": "soft ghostly choir",
@@ -97,7 +97,7 @@
  },
  "anirban": {
   "motif": "dark sitar drone",
-  "stories": 2
+  "stories": 3
  },
  "rini": {
   "motif": "soft eerie music box melody",
@@ -301,7 +301,7 @@
  },
  "subrata": {
   "motif": "soft eerie music box melody",
-  "stories": 1
+  "stories": 2
  },
  "paresh": {
   "motif": "single piano note reverb",
@@ -361,7 +361,7 @@
  },
  "haran": {
   "motif": "slow harmonium chord",
-  "stories": 2
+  "stories": 3
  },
  "arka roy": {
   "motif": "low tanpura drone",
@@ -485,7 +485,7 @@
  },
  "debu": {
   "motif": "distant temple bell",
-  "stories": 1
+  "stories": 2
  },
  "rimi": {
   "motif": "low cello drone",
@@ -761,6 +761,18 @@
  },
  "clerk": {
   "motif": "eerie flute melody",
+  "stories": 1
+ },
+ "ruhim": {
+  "motif": "dark sitar drone",
+  "stories": 1
+ },
+ "manada debi": {
+  "motif": "slow harmonium chord",
+  "stories": 1
+ },
+ "bipadraksha": {
+  "motif": "bansuri flute soft",
   "stories": 1
  }
 }

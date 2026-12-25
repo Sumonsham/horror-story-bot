@@ -13586,5 +13586,364 @@
    "missing_fields": [],
    "complete": false
   }
+ },
+ "6f3830aeef10": {
+  "name": "Subhankar",
+  "look": "28 years old, light brown skin, short black hair, wearing denim jacket over a grey t-shirt, carrying sound recording gear, intense worried eyes, hands and feet cut with sharp glass pieces and covered in blood, fallen on the freezing mud and wet soil of the Hooghly river",
+  "design": {
+   "skin": [
+    98,
+    136,
+    182
+   ],
+   "skin_dark": [
+    70,
+    100,
+    138
+   ],
+   "hair": [
+    22,
+    22,
+    26
+   ],
+   "hair_style": "short",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    130,
+    132,
+    136
+   ],
+   "shirt_dark": [
+    101,
+    102,
+    106
+   ],
+   "lower": [
+    60,
+    70,
+    82
+   ],
+   "shawl": null,
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 1.0,
+   "build": 1.0,
+   "hem": 22,
+   "sleeve": "elbow"
+  },
+  "evidence": [
+   "পুরুষ, প্রাপ্তবয়স্ক",
+   "hair colour: black",
+   "shirt",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "28 years old",
+    "light brown skin",
+    "short black hair",
+    "wearing denim jacket over a grey t-shirt",
+    "intense worried eyes",
+    "feet cut"
+   ],
+   "not_drawn": [
+    "carrying sound recording gear",
+    "hands",
+    "sharp glass pieces",
+    "covered in blood",
+    "fallen on the freezing mud",
+    "wet soil of the Hooghly river"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "926172c67ecb": {
+  "name": "Anirban",
+  "look": "27 years old, pale beige skin, neat black hair, dark flannel shirt, wearing dark jeans, holding a leather satchel, eyes becoming hollow and dark, fresh skin drying, wrinkling, rotting and falling off, pupils of both eyes disappearing and revealing two boundless black empty blind sockets, rotting skeletal hands",
+  "design": {
+   "skin": [
+    196,
+    206,
+    214
+   ],
+   "skin_dark": [
+    156,
+    164,
+    171
+   ],
+   "hair": [
+    22,
+    22,
+    26
+   ],
+   "hair_style": "short",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    150,
+    96,
+    52
+   ],
+   "shirt_dark": [
+    112,
+    70,
+    38
+   ],
+   "lower": [
+    140,
+    90,
+    50
+   ],
+   "shawl": null,
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 1.0,
+   "build": 1.0,
+   "hem": 22,
+   "sleeve": "elbow",
+   "ghost": true,
+   "alpha": 0.78,
+   "float": 16.0,
+   "ink": [
+    60,
+    40,
+    50
+   ],
+   "glow_eyes": [
+    210,
+    240,
+    250
+   ],
+   "pale": true,
+   "mist": true
+  },
+  "evidence": [
+   "পুরুষ, প্রাপ্তবয়স্ক",
+   "skin: 'pale'",
+   "hair colour: black",
+   "shirt",
+   "trousers",
+   "ghost: see-through, floating, glowing eyes",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "27 years old",
+    "pale beige skin",
+    "neat black hair",
+    "dark flannel shirt",
+    "wearing dark jeans",
+    "eyes becoming hollow",
+    "dark",
+    "fresh skin drying",
+    "pupils of both eyes disappearing"
+   ],
+   "not_drawn": [
+    "holding a leather satchel",
+    "wrinkling",
+    "rotting",
+    "falling off",
+    "revealing two boundless black empty blind sockets",
+    "rotting skeletal hands"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "141e734a9d47": {
+  "name": "Haran",
+  "look": "62 years old, deeply wrinkled dark skin, thin grey hair, wearing a worn cotton dhoti and coarse shawl, holding a rusty hurricane lantern, holding an old hurricane lantern in one hand, making the sound of heavy boots and a sharp cough",
+  "design": {
+   "skin": [
+    64,
+    94,
+    132
+   ],
+   "skin_dark": [
+    49,
+    73,
+    102
+   ],
+   "hair": [
+    150,
+    154,
+    160
+   ],
+   "hair_style": "short",
+   "beard": [
+    215,
+    218,
+    222
+   ],
+   "moustache": null,
+   "shirt": [
+    210,
+    214,
+    218
+   ],
+   "shirt_dark": [
+    170,
+    175,
+    180
+   ],
+   "lower": [
+    228,
+    230,
+    232
+   ],
+   "shawl": [
+    60,
+    70,
+    90
+   ],
+   "feet": [
+    40,
+    48,
+    60
+   ],
+   "height": 1.0,
+   "build": 0.86,
+   "dhoti": true,
+   "carry": "lantern"
+  },
+  "evidence": [
+   "পুরুষ, বৃদ্ধ",
+   "skin: 'dark skin'",
+   "hair: short",
+   "hair colour: grey",
+   "dhoti",
+   "shawl",
+   "build: thin",
+   "carries a lantern",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "62 years old",
+    "deeply wrinkled dark skin",
+    "thin grey hair",
+    "wearing a worn cotton dhoti",
+    "coarse shawl",
+    "holding a rusty hurricane lantern",
+    "holding an old hurricane lantern in one hand"
+   ],
+   "not_drawn": [
+    "making the sound of heavy boots",
+    "a sharp cough"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "700a07250acb": {
+  "name": "Bipadraksha",
+  "look": "70 years old spectral man, translucent grey skin, hollow eye sockets with no pupils, wearing traditional zamindari silk dhoti and kurta, hovering slightly off the ground, feet floating in the air at least a foot above the damp floor, eye sockets in the picture completely empty with no pupils, holding a carved wooden stick in his hand",
+  "design": {
+   "skin": [
+    196,
+    206,
+    214
+   ],
+   "skin_dark": [
+    156,
+    164,
+    171
+   ],
+   "hair": [
+    225,
+    228,
+    230
+   ],
+   "hair_style": "bald",
+   "beard": [
+    215,
+    218,
+    222
+   ],
+   "moustache": null,
+   "shirt": [
+    210,
+    214,
+    218
+   ],
+   "shirt_dark": [
+    170,
+    175,
+    180
+   ],
+   "lower": [
+    228,
+    230,
+    232
+   ],
+   "shawl": null,
+   "feet": [
+    40,
+    48,
+    60
+   ],
+   "height": 1.0,
+   "build": 1.05,
+   "hem": 52,
+   "sleeve": "long",
+   "dhoti": true,
+   "ghost": true,
+   "alpha": 0.78,
+   "float": 16.0,
+   "ink": [
+    60,
+    40,
+    50
+   ],
+   "glow_eyes": [
+    210,
+    240,
+    250
+   ],
+   "pale": true,
+   "mist": true
+  },
+  "evidence": [
+   "পুরুষ, বৃদ্ধ",
+   "kurta",
+   "dhoti",
+   "ghost: see-through, floating, glowing eyes",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "70 years old spectral man",
+    "translucent grey skin",
+    "hollow eye sockets",
+    "wearing traditional zamindari silk dhoti",
+    "kurta",
+    "feet floating in the air at least a foot above the damp floor",
+    "eye sockets in the picture completely empty"
+   ],
+   "not_drawn": [
+    "no pupils",
+    "hovering slightly off the ground",
+    "no pupils",
+    "holding a carved wooden stick in his hand"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
  }
 }
