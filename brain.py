@@ -400,6 +400,9 @@ def rule(assets_dir, today_topics=()):
     if mem.get("engine_notes"):                   # (16 Dec 2026, growth_engines: competitors, audience, length, ideas)
         out.append("The growth engines (search phrases, this week's most watched of our kind, our audience): "
                    + " ".join(f"- {r}" for r in mem["engine_notes"]))
+    if mem.get("target_notes"):                   # (26 Dec 2026, target_gap: what the trending target video does better)
+        out.append("What the TARGET (trending) video of our kind does better - take the CRAFT, never its plot / names / lines: "
+                   + " ".join(f"- {r}" for r in mem["target_notes"]))
     gaps = [g for g in mem.get("gaps") or [] if g.get("offered", 0) < 2]
     if gaps:
         g = gaps[0]

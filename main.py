@@ -16809,6 +16809,8 @@ def main():
     try:                                             # (owner, 14 Dec 2026) the last film's faults are cured now
         import video_review as _VRn
         _VRn.apply_next("horror", log)
+        import target_gap as _TG0                     # (26 Dec 2026) the trending target video's lessons
+        _TG0.apply_next("horror", log)
     except Exception as e:
         log("  lessons from the last film skipped:", str(e)[:100])
     if env("MODE") == "compilation":
@@ -17830,6 +17832,13 @@ def main():
                     if s_[0] <= t_:
                         ln_ = s_[3]
                 return sc_.get("place", ""), ln_
+            try:                                      # (26 Dec 2026) the same film against the trending TARGET video
+                import target_gap as _TG
+                _tg_ = _TG.compare(video, "horror", _TG.pick_target("horror", None, log), WORK, str(story.get("title", "")), log)
+                if _tg_:
+                    (extras.telegram if hasattr(extras, "telegram") else extras.note)(_TG.telegram_line(_tg_))
+            except Exception as e_tg:
+                log("  target comparison skipped:", str(e_tg)[:100])
             vrep_ = _VR.review(video, story, _moment, WORK, "horror", log=log)
             if vrep_:
                 STATE["video_review"] = {k_: vrep_[k_] for k_ in ("score", "severe_share", "pass", "summary_bn")}

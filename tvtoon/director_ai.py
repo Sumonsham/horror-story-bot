@@ -69,7 +69,8 @@ def ask(lines, people, place="", sky=False, log=print, cache_dir=None):
     if os.environ.get("TVTOON_AI_DIRECTOR") == "0" or os.environ.get("MOCK") == "1" or not key or not lines or not people:
         return {}
     import hashlib
-    sig = hashlib.sha1(json.dumps([lines, sorted(people.items()), place, sky], ensure_ascii=False).encode()).hexdigest()[:14]
+    note = os.environ.get("TARGET_MOVE_NOTE", "")[:320]        # (26 Dec 2026, target_gap) how the trending target acts
+    sig = hashlib.sha1(json.dumps([lines, sorted(people.items()), place, sky, note], ensure_ascii=False).encode()).hexdigest()[:14]
     cpath = os.path.join(cache_dir, f"director_{sig}.json") if cache_dir else None
     if cpath and os.path.exists(cpath):
         try:
@@ -80,6 +81,8 @@ def ask(lines, people, place="", sky=False, log=print, cache_dir=None):
                         sky=" (IN THE SKY: everyone is in the air)" if sky else "",
                         people="; ".join(f"{k}: {v}" for k, v in people.items()),
                         lines="\n".join(f"{i}. {sp}: {str(tx)[:300]}" for i, (sp, tx) in enumerate(lines)))
+    if note:
+        prompt += "\nACTING STYLE to reach (from the trending target video; use it to choose richer acts): " + note
     js = None
     from tvtoon import gkeys as _GK
     for k_ in _GK.keys() or [key]:                     # (19 Dec 2026) the next key when one gives no answer
