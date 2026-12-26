@@ -1,12 +1,12 @@
 {
- "day": "2026-12-20",
+ "day": "2026-12-27",
  "rules": {
-  "writer": "Replace at least 3 repetitive dialogue lines and maintain story doctor ratings above 8.0 for all draft sessions.",
-  "editor": "Fix all spelling errors and ensure zero lines exceed maximum speed thresholds during subtitle editing.",
-  "art": "Re-render all AI-inspected clips flagged for weather, scale, and story inconsistencies securely.",
-  "sound": "Trigger the returning character's signature musical theme precisely according to department notes.",
-  "voice": "Match emotional delivery across all dialogue lines and maintain requested request volumes without shortfall.",
-  "thumbnail": "Maintain clear, uncensored video titles and optimize view counts for all newly published horror episodes."
+  "writer": "Revise repetitive plot lines and ensure all character dialogue matches the emotional tone.",
+  "editor": "Maintain zero spelling errors and keep zero lines from being spoken too quickly.",
+  "art": "Re-render AI inspector clips flagged for weather, float, and frame issues securely.",
+  "sound": "Ensure returning characters have their own distinct recurring musical themes.",
+  "voice": "Match the emotional intensity of all lines and maintain consistent dialogue delivery.",
+  "thumbnail": "Verify titles and scene counts for all storyboard entries without using real people or institutions."
  },
- "summary_bn": "এই সপ্তাহে আমাদের প্রোডাকশন হাউসে গল্প লেখা, এডিটিং এবং এআই পরিদর্শনের কাজ সফলভাবে সম্পন্ন হয়েছে। দর্শকদের প্যানেল থেকে গড় রেটিং ভালো পাওয়া গেছে এবং সমস্ত নিয়ম মেনে ভিডিওগুলি সেন্সর বোর্ডের অনুমোদন পেয়েছে।"
+ "summary_bn": "এই সপ্তাহে আমাদের প্রোডাকশন হাউসের সমস্ত বিভাগের কাজ সফলভাবে সম্পন্ন হয়েছে। AI পরিদর্শক ক্লিপগুলি নিরাপদে পুনরায় তৈরি করেছে এবং গল্পগুলির মান ও দর্শকদের রেটিং সন্তোষজনক রয়েছে।"
 }

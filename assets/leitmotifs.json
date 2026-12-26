@@ -129,7 +129,7 @@
  },
  "haradhan": {
   "motif": "soft ghostly choir",
-  "stories": 2
+  "stories": 3
  },
  "ritam": {
   "motif": "bansuri flute soft",
@@ -265,7 +265,7 @@
  },
  "haripada": {
   "motif": "soft ghostly choir",
-  "stories": 4
+  "stories": 5
  },
  "mandira": {
   "motif": "soft eerie music box melody",
@@ -301,7 +301,7 @@
  },
  "subrata": {
   "motif": "soft eerie music box melody",
-  "stories": 2
+  "stories": 3
  },
  "paresh": {
   "motif": "single piano note reverb",
@@ -773,6 +773,26 @@
  },
  "bipadraksha": {
   "motif": "bansuri flute soft",
+  "stories": 1
+ },
+ "moutusi": {
+  "motif": "soft ghostly choir",
+  "stories": 1
+ },
+ "sotto": {
+  "motif": "slow harmonium chord",
+  "stories": 1
+ },
+ "ginni": {
+  "motif": "soft eerie music box melody",
+  "stories": 1
+ },
+ "mahadev baba": {
+  "motif": "bansuri flute soft",
+  "stories": 1
+ },
+ "ghost of minati": {
+  "motif": "distant temple bell",
   "stories": 1
  }
 }

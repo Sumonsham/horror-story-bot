@@ -1,24 +1,24 @@
 {
  "horror_bn": {
-  "made": "2026-12-25T01:00+00:00",
+  "made": "2026-12-27T01:00+00:00",
   "lessons": [
-   "Openings need to be immediate: chapters labeled as 'শুরু' (start) or early markers around 0:38 to 0:56 show notable drop-offs, meaning the hook must land faster before viewers leave.",
-   "First-person narratives and localized rural mysteries like 'নোনা বিয়ের লগ্ন' (263 views) and 'পৌষের তেরো ডাক' (319 views) dramatically outperform abstract or third-person radio dramas.",
-   "Shorter, intense storytelling formats work best; overly long setup chapters cause viewers to abandon the video by chapter 3.",
-   "Characters facing immediate, relatable dilemmas (like missing the last bus, night travel, or eerie home intrusions) retain attention longer than complex corporate or auditing investigations.",
-   "Endings should tie up atmospheric tension cleanly rather than trailing off into ambiguous notes, preventing mid-to-late drop-offs."
+   "Openings need to be tighter as viewers frequently drop off around the 38-second to 1-minute mark (e.g., 'শুরু' or early chapter drop-offs).",
+   "Stories blending local geography, railway/bus journeys, and winter mist (Poush fog) attract higher view counts.",
+   "First-person and classic radio-drama style narrations hold viewer attention much better than complex third-person investigative formats.",
+   "Keep story length moderate; excessively long setups cause immediate drop-offs in retention.",
+   "Deliver ambiguous, haunting resolutions rather than neat moral endings to keep comment engagement high."
   ],
   "titles": [
-   "Titles featuring direct questions about survival or immediate danger (e.g., about opening doors at night or missing buses) drive higher engagement and clicks.",
-   "Using specific local landmarks, dates, or vivid objects (like a cursed train, a notebook, or a specific village name) outperforms generic horror titles.",
-   "Shorter, punchier B-titles created through title testing often capture immediate curiosity better than long descriptive phrases."
+   "Titles using specific localized settings combined with immediate danger (e.g., train stations, fog, night buses) drive higher clicks.",
+   "Swapping weak titles to highlight specific eerie objects or supernatural sounds (e.g., 'নিশির ডাক', 'টেপ রেকর্ডার') improved performance.",
+   "Using emojis like 💀, 🚂, and 🩸 at the end of titles acts as a strong visual hook for horror audiences."
   ],
   "requests": [
-   "Stories involving deserted railway stations and night trains",
-   "Incidents happening inside isolated night buses or during late-night commutes",
-   "Creepy encounters involving familiar voices calling from outside closed doors at night",
-   "Local village mysteries tied to specific rural districts and water bodies like canals or rivers",
-   "Consequences faced by characters who ignore supernatural warnings or make fatal mistakes"
+   "Stories featuring mysterious night calls or voices in the dark",
+   "Incidents happening inside isolated or broken-down public transport (night buses and trains)",
+   "Creepy anomalies involving household or personal objects (wall clocks, notebooks, tickets)",
+   "Rural and foggy village settings during winter nights (Poush fog)",
+   "Uncanny experiences in old hospitals and abandoned rooms"
   ]
  }
 }
