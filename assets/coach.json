@@ -1,5 +1,5 @@
 {
- "day": "2026-12-26",
+ "day": "2026-12-27",
  "counts": {
   "2026-11-13": {
    "yt": 4,
@@ -176,6 +176,10 @@
   "2026-12-26": {
    "yt": 25,
    "fb": 13645
+  },
+  "2026-12-27": {
+   "yt": 27,
+   "fb": 13641
   }
  },
  "openings": {
@@ -202,7 +206,6 @@
    58.3
   ],
   "place": [
-   57.1,
    25.0,
    51.4,
    100.0,
@@ -211,7 +214,10 @@
    52.0,
    52.6,
    47.8,
-   36.4
+   36.4,
+   33.3,
+   25.6,
+   23.5
   ]
  },
  "rules": {
@@ -219,10 +225,10 @@
  },
  "last_report": {
   "lines": [
-   "▶️ YouTube: 25 subscriber (+3 আজ, +9 এই সপ্তাহে)",
-   "📘 Facebook: 13645 follower (-2 আজ, -11 এই সপ্তাহে)",
-   "⏱️ ৩০ সেকেন্ড পরেও দেখছেন: প্রশ্ন 58% | জায়গা-সময় 57% | ভয়ের ঝলক 56%",
-   "📺 গড়ে ভিডিওর 7% দেখা হচ্ছে",
+   "▶️ YouTube: 27 subscriber (+2 আজ, +10 এই সপ্তাহে)",
+   "📘 Facebook: 13641 follower (-4 আজ, -10 এই সপ্তাহে)",
+   "⏱️ ৩০ সেকেন্ড পরেও দেখছেন: প্রশ্ন 58% | ভয়ের ঝলক 56% | জায়গা-সময় 50%",
+   "📺 গড়ে ভিডিওর 6% দেখা হচ্ছে",
    "📉 বেশিরভাগ লোক চলে যান ভিডিওর ~3%-এ",
    "🏆 সেরা: নোনা বিয়ের লগ্ন 😱 (👁 263)"
   ],
@@ -233,33 +239,35 @@
   "todo": []
  },
  "doctor": {
-  "day": "2026-12-26",
+  "day": "2026-12-27",
   "rows": 20,
   "rules": [
-   "Hook the listener within the first 15 seconds by starting directly with the horror incident, eliminating long musical intros or greetings.",
-   "Reduce story length to 10-15 minutes until yt_avg_pct reaches at least 25%.",
-   "Ban repeated buzzwords ('পৌষের', 'অভিশপ্ত', 'নিশি-ডাক') and limit emoji usage to zero or one per title.",
-   "Fix category mismatch before publishing: ensure story theme matches the kind tag (e.g., do not tag train stories as 'hospital')."
+   "Cut the video length down to 8-12 minutes until average view duration crosses at least 35%.",
+   "Start the story within the first 5 seconds with dialogue or high-stakes action instead of slow intro voiceover.",
+   "Ban the repetitive words 'পৌষ', 'অভিশপ্ত', and 'নিশি-ডাক' from the next 5 video titles.",
+   "Write concise titles under 50 characters focusing on a single intriguing mystery or location.",
+   "Ensure thumbnail text matches the exact core conflict of the title without generic ghost emojis."
   ],
   "more": [
    "sotti",
-   "rail",
-   "classic"
+   "classic",
+   "rail"
   ],
   "fewer": [
    "gram",
-   "hostel",
-   "hospital"
+   "highway",
+   "karna"
   ],
   "diagnosis_bn": [
-   "গল্পগুলো ২০ থেকে ৪০ মিনিটের হলেও দর্শকরা গড়ে মাত্র ১ থেকে ২ মিনিট (yt_avg_pct ১.৪% - ৭.৮%) দেখেই বের হয়ে যাচ্ছেন।",
-   "ভিডিওর মাত্র ৩% থেকে ৪% চলার মধ্যেই (yt_drop_at_pct ৩-৪%) সিংহভাগ দর্শক ড্রপ করছেন, অর্থাৎ শুরুর হুক পুরোপুরি ব্যর্থ হচ্ছে।",
-   "'sotti' (৩১৯ ভিউ) ও 'rail' (২০৯ ভিউ) কিছুটা দর্শক পেলেও 'gram' (৪ ভিউ) এবং 'hostel' (৬ ভিউ) চরমভাবে ব্যর্থ হয়েছে।",
-   "টাইটেলে বারবার 'পৌষ', 'অভিশপ্ত', 'নিশি-ডাক' এবং ইমোজি ব্যবহারে সব ভিডিও একই রকম মনে হচ্ছে, ফলে ক্লিকে অনীহা তৈরি হচ্ছে।"
+   "অধিকাংশ ভিডিওতে গড়ে মাত্র ৩% থেকে ৫% অডিয়েন্স রিটেনশন আসছে এবং ৩% সময়ের মধ্যেই (yt_drop_at_pct: 3) দর্শকরা ভিডিও ছেড়ে চলে যাচ্ছেন।",
+   "২০ থেকে ৪০ মিনিটের বড় ভিডিও হলেও দর্শকরা গড়ে মাত্র ৩০ থেকে ৯০ সেকেন্ড শুনছেন (যেমন Karna #6 তে ৪০ মিনিটে গড় ভিউ মাত্র ৬৬ সেকেন্ড)।",
+   "সত্তি (sotti: ৩৫৯ ভিউ) এবং ক্লাসিক (classic: ২৯৯ ভিউ) কিছুটা ভিউ পেলেও গ্রাম বা হাইওয়ে ভিত্তিক গল্পগুলোতে ভিউ একদম তলানিতে (২ থেকে ৬ ভিউ)।",
+   "ফেসবুকে ১৩ হাজারের বেশি ফলোয়ার থাকা সত্ত্বেও সাম্প্রতিক ভিডিওগুলোতে ফেসবুক থেকে ভিউ প্রায় আসছেই না (যেমন ২৫ ডিসেম্বরের ভিডিওতে মোট ভিউ মাত্র ৬)।",
+   "প্রতিটি টাইটেলে বারবার 'পৌষ', 'অভিশপ্ত', 'নিশি-ডাক' শব্দগুলো ব্যবহার করায় দর্শকদের কাছে সব গল্প একই রকম ও স্প্যামি মনে হচ্ছে।"
   ],
   "policy_bn": [
-   "একাধিক ভিডিওতে একই ধরণের টেমপ্লেট ও টাইটেল পুনরাবৃত্তি করায় ইউটিউবে 'Repetitive Content' পলিসি ঝুঁকির মুখে পড়তে পারে।",
-   "ট্যাগ বা বিষয়ের সাথে কন্টেন্টের অসামঞ্জস্যতা (যেমন 'hospital' ক্যাটাগরিতে ট্রেনের গল্প) মেটাডেটা ভায়োলেশনের আওতায় পড়তে পারে।"
+   "একই ধাঁচের থাম্বনেল, টাইটেল ও অডিও টেমপ্লেট বারবার ব্যবহারে ইউটিউবের 'Repetitive / Inauthentic Content' নীতি লঙ্ঘনের ঝুঁকি রয়েছে।",
+   "ফেসবুকে নিয়মিত পোস্ট সত্ত্বেও এনগেজমেন্ট না থাকা এবং রোবোটিক কন্টেন্টের কারণে 'Limited Originality of Content' ফ্ল্যাগ আসতে পারে।"
   ],
   "data_enough": true
  }
