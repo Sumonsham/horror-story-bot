@@ -1,0 +1,33 @@
+{
+ "ok": true,
+ "sets": [
+  {
+   "scene": 15,
+   "place": "exterior riverbank mud below mansion window",
+   "hour": 2.3,
+   "weather": "clear",
+   "file": "set_15.jpg"
+  }
+ ],
+ "elements": {
+  "gemini": 7,
+  "procedural": 1
+ },
+ "dir": "/home/runner/work/horror-story-bot/horror-story-bot/assets/story_sets/c11c64143c",
+ "vehicles": [],
+ "props": [
+  "kerosene hurricane lantern",
+  "tin kuppi oil lamp",
+  "carved bel-wood walking cane",
+  "portable cassette tape recorder",
+  "microphone on mini tripod",
+  "monumental mahogany grandfather clock",
+  "antique brass floor urn",
+  "brass-bound iron sinduk",
+  "sepia framed zamindar portrait",
+  "green canvas travel knapsack",
+  "studio monitor headphones",
+  "brass desk gooseneck lamp"
+ ],
+ "reference": true
+}

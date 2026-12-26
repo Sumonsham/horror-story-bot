@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-19T12:45",
-  "kind": "horror",
-  "score": 8.0,
-  "faults": {},
-  "notes": []
- },
- {
   "at": "2026-12-20T05:20",
   "kind": "horror",
   "score": 8.0,
@@ -115,5 +108,25 @@
   "score": 8.0,
   "faults": {},
   "notes": []
+ },
+ {
+  "at": "2026-12-26T11:26",
+  "kind": "horror",
+  "score": 4.0,
+  "faults": {
+   "background": 2,
+   "cast": 1,
+   "broken": 1,
+   "scale": 1,
+   "mood": 1
+  },
+  "notes": [
+   "giant ghostly face superimposed behind character",
+   "character proportions look mismatched",
+   "empty checkerboard frame without characters",
+   "tape recorder looks too large relative to the floor grid",
+   "creepy antagonist design looks somewhat cartoonish rather than terrifying",
+   "ghostly overlay figures look poorly blended"
+  ]
  }
 ]

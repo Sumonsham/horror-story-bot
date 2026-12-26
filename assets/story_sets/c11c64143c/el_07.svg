@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Back Silt Ridge and Bank -->
+  <g stroke="#1b1410" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Tall Upper Riverbank Silt Mound -->
+    <path d="M 25 240 Q 35 120 120 100 Q 185 85 255 110 Q 330 95 375 160 Q 395 210 390 320 L 400 400 L 0 400 L 0 310 Z" fill="#0e2417"/>
+    
+    <!-- Secondary Upper Mud Layer / Cel Shade -->
+    <path d="M 50 210 Q 90 120 165 115 Q 240 110 300 135 Q 360 160 375 240 Q 330 220 270 230 Q 180 215 110 240 Z" fill="#284c3a"/>
+
+    <!-- Riverbank Silt Terraces (Earthy Mud Shelves) -->
+    <path d="M 15 290 Q 70 210 160 215 Q 250 220 330 190 Q 380 200 395 260 L 400 400 L 0 400 Z" fill="#5a4232"/>
+    <path d="M 120 220 Q 210 225 285 200 Q 340 210 375 255 L 390 350 Q 320 340 240 350 Q 140 330 90 370 L 15 290 Z" fill="#64483a"/>
+
+    <!-- Mud Silt Clods & Stones on Riverbank -->
+    <path d="M 45 190 Q 70 175 95 190 Q 90 215 65 215 Q 40 210 45 190 Z" fill="#7a6650"/>
+    <path d="M 65 190 Q 85 180 95 195 Q 85 215 65 205 Z" fill="#5a4232"/>
+
+    <path d="M 305 145 Q 340 135 360 155 Q 350 175 325 175 Q 300 170 305 145 Z" fill="#7a6650"/>
+    <path d="M 330 145 Q 355 140 360 160 Q 340 170 325 165 Z" fill="#5a4232"/>
+
+    <path d="M 240 130 Q 270 120 285 135 Q 275 155 250 150 Q 235 145 240 130 Z" fill="#5a4232"/>
+
+    <path d="M 140 140 Q 175 130 190 145 Q 185 165 160 165 Q 135 160 140 140 Z" fill="#7a6650"/>
+
+    <!-- Wet Black Silt Beds (Hollows for puddles) -->
+    <path d="M 40 300 C 60 250 160 240 230 255 C 310 245 365 270 380 320 C 390 365 340 395 240 395 C 130 400 40 385 40 300 Z" fill="#0e2417"/>
+
+    <!-- Main Cold River Water Puddle (Deep night water) -->
+    <path d="M 55 315 C 70 270 155 260 220 270 C 295 265 345 285 360 325 C 370 365 315 385 235 385 C 135 390 55 370 55 315 Z" fill="#284c3a"/>
+    <!-- Water Cel-Shade / Reflection -->
+    <path d="M 90 325 C 135 285 210 285 275 290 C 330 295 345 320 345 340 C 300 365 210 375 140 370 C 95 360 85 340 90 325 Z" fill="#94b8db"/>
+    <path d="M 120 335 C 160 305 220 305 265 315 C 305 325 315 345 295 355 C 240 365 170 365 125 350 C 115 342 115 340 120 335 Z" fill="#284c3a"/>
+
+    <!-- Small Upper Cold Puddle -->
+    <path d="M 130 185 C 160 170 215 170 240 185 C 260 200 245 215 215 220 C 170 225 125 210 130 185 Z" fill="#0e2417"/>
+    <path d="M 145 190 C 170 178 205 180 225 190 C 235 200 220 210 195 212 C 165 215 140 205 145 190 Z" fill="#94b8db"/>
+
+    <!-- Upper Puddle Froth & Scum Rims -->
+    <path d="M 125 195 Q 130 180 145 185 Q 160 175 175 185 Q 195 175 215 182 Q 235 180 242 195 Q 235 205 220 200 Q 200 210 180 205 Q 160 212 145 202 Q 130 210 125 195 Z" fill="#cbe0ee"/>
+    <path d="M 135 192 Q 145 185 158 190 Q 172 182 188 188 Q 202 185 218 192 Q 210 200 198 198 Q 175 202 155 198 Q 142 202 135 192 Z" fill="#ffffff"/>
+
+    <!-- Froth Stream Connecting Shelves (Cold water dripping/frothing down silt) -->
+    <path d="M 210 210 Q 225 235 215 260 Q 205 262 200 245 Q 195 225 210 210 Z" fill="#cbe0ee"/>
+    <path d="M 207 218 Q 218 238 212 255 Q 205 250 204 235 Q 202 225 207 218 Z" fill="#ffffff"/>
+
+    <!-- Massive Froth Puddles / Foam Formations across main water -->
+    <!-- Foam Body 1 - Left Bank Froth Cluster (Greyish-White Cold Foam) -->
+    <path d="M 45 330 C 35 305 60 280 80 295 C 95 275 125 280 135 300 C 155 295 170 315 160 335 C 175 350 160 375 140 370 C 125 385 95 385 85 365 C 65 375 45 355 45 330 Z" fill="#94b8db"/>
+    <path d="M 52 328 C 45 310 65 290 82 302 C 95 285 120 288 128 305 C 145 302 158 318 150 335 C 160 348 150 368 132 362 C 120 375 95 372 88 358 C 70 365 52 350 52 328 Z" fill="#cbe0ee"/>
+    <path d="M 60 325 C 55 312 70 300 85 308 C 98 295 115 298 122 312 C 135 310 145 322 138 335 C 148 345 138 358 125 355 C 115 365 98 362 90 350 C 78 355 62 342 60 325 Z" fill="#ffffff"/>
+
+    <!-- Foam Body 2 - Center Right Swirling Foam Patch -->
+    <path d="M 190 320 C 185 295 215 280 240 295 C 260 280 295 285 305 310 C 330 305 350 330 335 355 C 350 375 325 400 300 390 C 275 405 240 395 235 375 C 210 385 190 360 200 340 C 185 335 185 325 190 320 Z" fill="#94b8db"/>
+    <path d="M 200 322 C 195 302 220 290 240 302 C 258 290 288 295 298 315 C 320 312 338 332 325 352 C 338 370 318 390 295 382 C 275 395 245 388 240 370 C 218 378 202 358 210 340 C 198 335 195 328 200 322 Z" fill="#cbe0ee"/>
+    <path d="M 210 322 C 208 310 225 300 242 310 C 255 300 280 305 288 320 C 305 320 318 335 310 350 C 320 362 308 378 290 372 C 272 382 252 375 248 362 C 230 368 218 352 225 338 C 212 335 208 328 210 322 Z" fill="#ffffff"/>
+
+    <!-- Foam Body 3 - Trailing Froth Edge along Bottom Bank (touches y=400) -->
+    <path d="M 110 380 C 120 360 145 360 160 370 C 175 355 205 358 215 375 C 230 368 255 375 260 390 C 270 395 275 400 260 400 L 95 400 C 90 390 98 382 110 380 Z" fill="#94b8db"/>
+    <path d="M 120 385 C 128 368 148 368 160 378 C 175 365 200 368 208 382 C 220 378 242 382 248 395 L 105 400 C 102 392 110 385 120 385 Z" fill="#ffffff"/>
+
+    <!-- Floating Foam Bubbles & Froth Clumps -->
+    <!-- Clump A -->
+    <circle cx="175" cy="285" r="10" fill="#cbe0ee"/>
+    <circle cx="173" cy="283" r="7" fill="#ffffff"/>
+
+    <circle cx="192" cy="278" r="7" fill="#cbe0ee"/>
+    <circle cx="191" cy="277" r="4.5" fill="#ffffff"/>
+
+    <circle cx="160" cy="275" r="5" fill="#ffffff"/>
+
+    <!-- Clump B -->
+    <circle cx="280" cy="270" r="11" fill="#cbe0ee"/>
+    <circle cx="278" cy="268" r="8" fill="#ffffff"/>
+
+    <circle cx="298" cy="268" r="6" fill="#ffffff"/>
+    <circle cx="265" cy="272" r="5" fill="#cbe0ee"/>
+
+    <!-- Clump C (Right water edge) -->
+    <circle cx="345" cy="305" r="12" fill="#cbe0ee"/>
+    <circle cx="343" cy="303" r="8" fill="#ffffff"/>
+    
+    <circle cx="362" cy="320" r="9" fill="#cbe0ee"/>
+    <circle cx="360" cy="318" r="6" fill="#ffffff"/>
+
+    <circle cx="330" cy="310" r="6" fill="#ffffff"/>
+
+    <!-- Clump D (Scattered single bubbles) -->
+    <circle cx="105" cy="268" r="8" fill="#cbe0ee"/>
+    <circle cx="104" cy="266" r="5" fill="#ffffff"/>
+
+    <circle cx="85" cy="278" r="6" fill="#ffffff"/>
+    
+    <circle cx="180" cy="375" r="7" fill="#ffffff"/>
+    <circle cx="225" cy="290" r="5" fill="#ffffff"/>
+    <circle cx="315" cy="340" r="6" fill="#ffffff"/>
+
+    <!-- Mud Silt Details / Foreground Mud Clods near y=400 -->
+    <path d="M 0 380 Q 25 365 45 385 Q 35 400 0 400 Z" fill="#5a4232"/>
+    <path d="M 12 382 Q 28 372 40 388 Q 32 400 12 400 Z" fill="#7a6650"/>
+
+    <path d="M 360 375 Q 380 360 400 370 L 400 400 L 350 400 Q 345 388 360 375 Z" fill="#5a4232"/>
+    <path d="M 370 375 Q 388 368 400 378 L 400 400 L 365 400 Q 360 385 370 375 Z" fill="#64483a"/>
+
+    <!-- Mud cracks and silt ridges (Bold Cartoon Markings) -->
+    <path d="M 75 145 Q 95 155 110 148" fill="none"/>
+    <path d="M 280 170 Q 295 180 320 172" fill="none"/>
+    <path d="M 15 250 Q 40 240 65 255" fill="none"/>
+    <path d="M 330 230 Q 355 240 380 225" fill="none"/>
+
+    <!-- Silt Sediment Ripples around Puddles -->
+    <path d="M 150 248 Q 175 240 200 248" fill="none"/>
+    <path d="M 245 240 Q 270 235 295 245" fill="none"/>
+  </g>
+</svg>

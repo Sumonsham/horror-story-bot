@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <g stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Deep Mist Background Bank (Distant Winter Fog over the Hooghly) -->
+    <path d="M 30,195 C 20,165 45,140 75,145 C 95,120 135,115 160,135 C 190,110 240,115 260,140 C 295,125 340,135 350,165 C 375,170 395,195 380,225 C 360,235 50,235 30,195 Z" fill="#94b8db" />
+    <path d="M 90,150 C 115,130 150,130 170,148 C 205,125 250,130 270,155 C 300,140 335,150 345,175 C 320,185 105,185 90,150 Z" fill="#7a6650" />
+    
+    <!-- Dense Front Mist Puffs Rising off the Water -->
+    <path d="M 10,210 C 25,185 60,180 80,195 C 105,175 145,175 165,195 C 195,175 235,175 255,198 C 285,180 330,180 350,205 C 380,200 400,220 395,245 L 5,245 C 0,230 0,220 10,210 Z" fill="#94b8db" />
+    <path d="M 60,205 C 80,190 115,190 135,205 C 165,190 205,190 225,208 C 245,218 55,225 60,205 Z" fill="#284c3a" />
+
+    <!-- Distant River Water Body -->
+    <path d="M -10,235 L 410,235 L 410,280 L -10,280 Z" fill="#0e2417" />
+    <path d="M 30,248 C 70,242 120,252 165,248 C 210,244 260,252 300,247 C 340,243 370,250 405,246 L 410,265 C 365,270 320,260 275,266 C 225,272 175,260 125,266 C 75,272 30,262 -10,268 L -10,248 Z" fill="#284c3a" />
+
+    <!-- Distant Bamboo Mooring Poles (Baansh / Khuti) Emerging from Water -->
+    <polygon points="85,190 92,188 88,270 81,270" fill="#64483a" />
+    <polygon points="88,188 92,188 88,270 85,270" fill="#5a4232" />
+    <line x1="75" y1="220" x2="100" y2="225" />
+    <polygon points="315,180 322,178 318,265 311,265" fill="#7a6650" />
+    <polygon points="318,178 322,178 318,265 315,265" fill="#5a4232" />
+    <polygon points="328,195 334,193 328,260 322,260" fill="#64483a" />
+
+    <!-- Midground Flowing Dark Current -->
+    <path d="M -10,275 C 60,268 130,282 200,274 C 270,266 340,280 410,273 L 410,325 C 330,335 250,315 170,328 C 100,338 40,320 -10,330 Z" fill="#0e2417" />
+    
+    <!-- Midground River Swirls and Cold Reflections -->
+    <path d="M 40,288 C 90,282 140,295 190,287 C 220,282 250,290 280,285 C 260,297 220,298 190,294 C 140,302 90,290 40,288 Z" fill="#284c3a" />
+    <path d="M 230,300 C 270,293 320,305 365,297 C 385,293 395,298 410,295 C 390,308 360,307 335,304 C 295,312 260,305 230,300 Z" fill="#94b8db" />
+    <path d="M -5,310 C 35,305 75,318 115,311 C 95,322 55,322 25,318 C 10,321 0,320 -5,310 Z" fill="#284c3a" />
+
+    <!-- Foreground Powerful Dark Waters -->
+    <path d="M -10,323 C 50,315 120,332 195,320 C 270,308 340,328 410,316 L 410,375 C 350,385 270,368 200,382 C 130,392 50,372 -10,385 Z" fill="#0e2417" />
+    
+    <!-- Large Carved Muddy Waves / Dark Eddies -->
+    <path d="M 80,332 C 140,324 190,342 260,330 C 230,344 180,344 140,338 C 110,344 95,338 80,332 Z" fill="#284c3a" />
+    <path d="M 270,342 C 310,334 350,346 390,338 C 370,350 340,350 320,346 C 300,351 285,348 270,342 Z" fill="#94b8db" />
+
+    <!-- Foreground Silted Riverbed Bank (Touching y=400 bottom edge) -->
+    <path d="M -10,370 Q 40,360 90,368 Q 150,378 210,364 Q 280,350 340,366 Q 380,374 410,362 L 410,400 L -10,400 Z" fill="#5a4232" />
+    
+    <!-- Mudbank Silt Layers & Clods (Kada Mati) -->
+    <path d="M -10,385 C 40,375 90,388 140,378 C 200,368 270,385 330,375 C 370,382 395,376 410,380 L 410,400 L -10,400 Z" fill="#64483a" />
+    <path d="M 20,390 C 60,382 110,395 160,386 C 140,396 90,397 50,394 L 20,390 Z" fill="#7a6650" />
+    <path d="M 230,388 C 270,380 320,392 370,384 C 350,396 310,396 280,392 L 230,388 Z" fill="#7a6650" />
+    
+    <!-- Silted Clay Lumps at Waterline -->
+    <ellipse cx="65" cy="374" rx="16" ry="6" fill="#7a6650" />
+    <ellipse cx="68" cy="375" rx="10" ry="3" fill="#5a4232" />
+    <ellipse cx="185" cy="370" rx="22" ry="7" fill="#7a6650" />
+    <ellipse cx="188" cy="371" rx="14" ry="4" fill="#64483a" />
+    <ellipse cx="305" cy="362" rx="18" ry="6" fill="#7a6650" />
+
+    <!-- Water Lapping Wavelets along Mudbank Edge -->
+    <path d="M 10,368 C 30,362 50,368 70,364" fill="none" stroke="#94b8db" stroke-width="4" />
+    <path d="M 120,372 C 145,365 170,373 195,366" fill="none" stroke="#94b8db" stroke-width="4" />
+    <path d="M 240,360 C 265,354 285,363 310,357" fill="none" stroke="#94b8db" stroke-width="4" />
+    <path d="M 345,366 C 365,360 385,368 405,363" fill="none" stroke="#94b8db" stroke-width="4" />
+  </g>
+</svg>

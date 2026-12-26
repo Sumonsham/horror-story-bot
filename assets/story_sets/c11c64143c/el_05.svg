@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Swamp Mud Mound Base -->
+  <g id="mud-base">
+    <!-- Back Mud Layer -->
+    <path d="M-10,380 Q60,355 150,365 Q240,375 330,350 Q380,360 410,375 L410,400 L-10,400 Z" 
+          fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Deep Shadow Mud Base -->
+    <path d="M-10,390 Q90,375 190,382 Q290,390 410,380 L410,400 L-10,400 Z" 
+          fill="#0e2417" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Mud Clods -->
+    <polygon points="50,385 75,372 95,385 85,395 55,392" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="170,388 200,375 225,384 210,396 180,395" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="295,382 320,370 345,380 335,392 305,390" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Background Reeds (Deep Night Shade #0e2417) -->
+  <g id="reeds-back">
+    <!-- Far sweeping leaf 1 -->
+    <path d="M70,380 Q100,240 250,160 Q290,140 330,135 Q250,170 140,270 Q95,330 85,385 Z" 
+          fill="#0e2417" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Far sweeping leaf 2 -->
+    <path d="M120,380 Q160,200 300,105 Q350,75 385,70 Q325,105 210,210 Q145,290 135,385 Z" 
+          fill="#0e2417" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Far upright bent stem -->
+    <path d="M190,380 Q210,260 270,170 Q310,110 370,80 Q320,120 255,200 Q215,270 205,385 Z" 
+          fill="#0e2417" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Cattail Stem Far -->
+    <path d="M160,380 Q190,250 250,150 L260,155 Q200,255 170,385 Z" 
+          fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Cattail Head Far -->
+    <g transform="rotate(32, 275, 120)">
+      <rect x="255" y="95" width="18" height="60" rx="9" fill="#5a4232" stroke="#1b1410" stroke-width="5"/>
+      <path d="M264,95 L264,155 A9,9 0 0,0 273,146 L273,104 A9,9 0 0,0 264,95 Z" fill="#0e2417"/>
+      <!-- Spike tip -->
+      <polygon points="262,95 266,60 268,95" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+    </g>
+  </g>
+
+  <!-- Midground Reeds & Bent Cattails (#284c3a, #5a4232, #64483a) -->
+  <g id="reeds-mid">
+    <!-- Jagged wind-whipped reed left -->
+    <path d="M40,385 Q60,280 140,210 Q190,170 260,140 L245,152 Q180,185 125,235 L135,220 Q80,285 55,390 Z" 
+          fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    
+    <!-- Long bent Cattail Main 1 -->
+    <path d="M100,385 Q130,220 220,110 L230,116 Q145,225 112,390 Z" 
+          fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Cattail Head 1 -->
+    <g transform="rotate(40, 245, 80)">
+      <path d="M232,50 L236,25 L238,50 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+      <rect x="225" y="50" width="22" height="75" rx="11" fill="#64483a" stroke="#1b1410" stroke-width="5"/>
+      <!-- Cel shadow -->
+      <path d="M236,50 L236,125 A11,11 0 0,0 247,114 L247,61 A11,11 0 0,0 236,50 Z" fill="#5a4232"/>
+      <!-- Fluff tuft base -->
+      <polygon points="228,124 236,132 244,124" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+    </g>
+
+    <!-- Strong whipping blade with blue wind-rim -->
+    <path d="M80,390 Q120,230 260,125 Q315,85 365,65 Q310,100 220,185 L235,170 Q160,240 105,390 Z" 
+          fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Breeze highlight cel on blade -->
+    <path d="M85,370 Q122,235 260,125 Q315,85 365,65 Q310,92 235,165 Q135,245 95,365 Z" 
+          fill="#94b8db" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Sharp jagged broken leaf center -->
+    <path d="M140,390 Q170,290 270,220 L240,232 Q275,210 320,185 Q260,230 195,295 L205,280 Q165,335 152,395 Z" 
+          fill="#0e2417" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Cattail Main 2 (Bent severely rightwards) -->
+    <path d="M150,390 Q180,270 275,200 L283,207 Q195,275 162,395 Z" 
+          fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Cattail Head 2 -->
+    <g transform="rotate(55, 305, 175)">
+      <path d="M293,150 L296,128 L298,150 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+      <rect x="286" y="150" width="20" height="70" rx="10" fill="#5a4232" stroke="#1b1410" stroke-width="5"/>
+      <path d="M296,150 L296,220 A10,10 0 0,0 306,210 L306,160 A10,10 0 0,0 296,150 Z" fill="#0e2417"/>
+    </g>
+  </g>
+
+  <!-- Foreground Reeds & Sharp River-Grass (#284c3a, #94b8db, #7a6650) -->
+  <g id="reeds-fore">
+    <!-- Low sweeping wind-blade left -->
+    <path d="M15,395 Q40,310 130,250 Q180,220 240,205 Q170,240 100,300 Q50,350 35,400 Z" 
+          fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- River breeze cold glint edge -->
+    <path d="M18,393 Q43,313 130,250 Q180,220 240,205 Q180,230 115,280 Q55,340 35,398 Z" 
+          fill="#94b8db" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Arching blade right-curving low -->
+    <path d="M180,395 Q230,300 320,245 Q365,225 395,220 Q345,245 285,295 Q230,350 205,400 Z" 
+          fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Shadow side of arching blade -->
+    <path d="M205,400 Q230,350 285,295 Q345,245 395,220 Q355,235 300,285 Q245,345 215,400 Z" 
+          fill="#0e2417" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Sharp wild reed tuft center-left -->
+    <polygon points="100,400 120,330 135,355 155,310 160,360 175,340 165,400" 
+             fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="105,400 120,330 130,360 115,395" 
+             fill="#94b8db" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Cattail Head 3 - Foreground Low -->
+    <path d="M220,400 Q250,330 315,280 L323,287 Q265,335 235,400 Z" 
+          fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <g transform="rotate(50, 340, 260)">
+      <path d="M331,235 L334,215 L336,235 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+      <rect x="324" y="235" width="22" height="65" rx="11" fill="#64483a" stroke="#1b1410" stroke-width="5"/>
+      <path d="M335,235 L335,300 A11,11 0 0,0 346,289 L346,246 A11,11 0 0,0 335,235 Z" fill="#5a4232"/>
+    </g>
+
+    <!-- Jagged cold-wind whipping spike foreground center -->
+    <path d="M125,400 Q180,310 270,265 L295,250 Q230,285 175,345 L150,400 Z" 
+          fill="#94b8db" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Wild Swamp Water/Mud Edge Sprouts -->
+    <polygon points="5,400 25,365 40,385 50,350 65,400" 
+             fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="260,400 280,360 295,380 315,355 330,400" 
+             fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="340,400 365,365 375,385 390,360 400,400" 
+             fill="#0e2417" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+</svg>

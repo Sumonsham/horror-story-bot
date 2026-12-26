@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <g stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    
+    <!-- Background Dark River Mud Base -->
+    <path d="M 10,400 L 10,340 Q 60,310 130,320 Q 200,290 280,310 Q 350,290 390,330 L 390,400 Z" fill="#0e2417" />
+    <path d="M 25,400 Q 40,280 110,260 Q 180,240 250,250 Q 330,230 375,290 L 375,400 Z" fill="#284c3a" />
+
+    <!-- Main Wet Clay Bank -->
+    <path d="M 35,400 C 45,260 110,210 200,200 C 290,190 355,240 365,400 Z" fill="#5a4232" />
+    
+    <!-- Secondary Clay Layer & Ridges -->
+    <path d="M 50,400 C 60,300 110,250 180,245 C 250,240 320,270 350,400 Z" fill="#64483a" />
+    <path d="M 80,400 Q 110,310 170,300 Q 240,290 290,320 L 330,400 Z" fill="#7a6650" />
+
+    <!-- Bengali Rural Night Grass / Reeds at Bottom Corners -->
+    <path d="M 15,400 Q 5,340 0,310 Q 20,335 30,400 Z" fill="#0e2417" />
+    <path d="M 25,400 Q 20,320 10,290 Q 30,320 42,400 Z" fill="#284c3a" />
+    <path d="M 365,400 Q 380,330 395,300 Q 385,340 380,400 Z" fill="#0e2417" />
+    <path d="M 350,400 Q 365,340 375,320 Q 365,355 358,400 Z" fill="#284c3a" />
+
+    <!-- Deep Mud Slots / Insertion Shadows for Glass -->
+    <ellipse cx="85" cy="285" rx="22" ry="8" fill="#0e2417" />
+    <ellipse cx="145" cy="255" rx="30" ry="10" fill="#0e2417" />
+    <ellipse cx="240" cy="245" rx="35" ry="12" fill="#0e2417" />
+    <ellipse cx="315" cy="280" rx="25" ry="9" fill="#0e2417" />
+    <ellipse cx="200" cy="330" rx="18" ry="6" fill="#0e2417" />
+
+    <!-- SHARD 1: Left Far Small Shard (Tilted Left) -->
+    <g>
+      <polygon points="65,290 40,210 90,250 85,295" fill="#284c3a" />
+      <polygon points="65,290 40,210 75,245" fill="#94b8db" />
+      <polygon points="75,245 40,210 90,250" fill="#7a6650" opacity="0.3" />
+    </g>
+
+    <!-- SHARD 2: Main Center-Left Large Glass Fragment -->
+    <g>
+      <!-- Back Shadow Facet -->
+      <polygon points="120,265 105,110 175,170 165,265" fill="#284c3a" />
+      <!-- Front Main Reflection Facet -->
+      <polygon points="120,265 105,110 148,255" fill="#94b8db" />
+      <!-- Sharp Sky Highlight Slice -->
+      <polygon points="148,255 105,110 175,170" fill="#94b8db" />
+      <!-- Inner Dark Shimmer Polygon -->
+      <polygon points="130,220 115,140 150,185" fill="#0e2417" />
+    </g>
+
+    <!-- SHARD 3: Main Center-Right Tall Glass Fragment (Stuck Deep) -->
+    <g>
+      <!-- Base shape -->
+      <polygon points="210,255 245,60 285,160 260,255" fill="#284c3a" />
+      <!-- Pale Blue Front Facet -->
+      <polygon points="210,255 245,60 252,245" fill="#94b8db" />
+      <!-- Secondary Facet -->
+      <polygon points="252,245 245,60 285,160" fill="#94b8db" />
+      <!-- Dark Shading Line Facet -->
+      <polygon points="230,200 245,60 248,205" fill="#0e2417" />
+      <!-- Bright Glare Strip -->
+      <polygon points="255,140 245,60 265,120" fill="#94b8db" />
+    </g>
+
+    <!-- SHARD 4: Right Tilted Sharp Spike -->
+    <g>
+      <polygon points="295,285 345,140 330,260 320,290" fill="#284c3a" />
+      <polygon points="295,285 345,140 320,270" fill="#94b8db" />
+      <polygon points="320,270 345,140 330,260" fill="#0e2417" />
+    </g>
+
+    <!-- SHARD 5: Foreground Embedded Small Glass Triangle -->
+    <g>
+      <polygon points="185,335 200,275 215,335" fill="#94b8db" />
+      <polygon points="185,335 200,275 202,335" fill="#284c3a" />
+    </g>
+
+    <!-- SHARD 6: Tiny Scattered Flat Shards -->
+    <polygon points="130,345 145,320 150,348" fill="#94b8db" />
+    <polygon points="265,330 280,310 285,335" fill="#94b8db" />
+    <polygon points="95,330 110,315 105,335" fill="#284c3a" />
+
+    <!-- Mud Clumps Overlapping Glass Base (Stuck Deep Effect) -->
+    <!-- Clumps on Shard 1 -->
+    <path d="M 55,295 C 60,280 75,280 80,295 Z" fill="#5a4232" />
+    
+    <!-- Clumps on Shard 2 -->
+    <path d="M 115,265 C 120,250 140,245 145,265 Z" fill="#64483a" />
+    <path d="M 140,270 C 150,255 168,255 170,270 Z" fill="#5a4232" />
+    <circle cx="132" cy="258" r="5" fill="#7a6650" />
+
+    <!-- Clumps on Shard 3 -->
+    <path d="M 200,260 C 210,240 235,245 240,260 Z" fill="#5a4232" />
+    <path d="M 235,260 C 245,242 270,245 275,260 Z" fill="#7a6650" />
+    <circle cx="222" cy="248" r="6" fill="#64483a" />
+    <circle cx="255" cy="250" r="4" fill="#5a4232" />
+
+    <!-- Clumps on Shard 4 -->
+    <path d="M 290,290 C 300,275 318,275 325,290 Z" fill="#64483a" />
+
+    <!-- Wet Mud Droplets & Mud Splatters on Glass Surface -->
+    <circle cx="125" cy="210" r="4" fill="#5a4232" />
+    <circle cx="140" cy="180" r="5" fill="#64483a" />
+    <circle cx="230" cy="160" r="6" fill="#5a4232" />
+    <circle cx="235" cy="120" r="4" fill="#7a6650" />
+    <circle cx="250" cy="180" r="5" fill="#64483a" />
+    <circle cx="320" cy="220" r="4" fill="#5a4232" />
+
+    <!-- Wet Mud Ripples & Texture Strokes in Foreground Clay -->
+    <path d="M 80,360 Q 120,350 160,365" fill="none" />
+    <path d="M 220,365 Q 260,355 310,370" fill="none" />
+    <path d="M 140,385 Q 190,375 240,388" fill="none" />
+    
+    <!-- Wet Surface Highlights on Mud (Bengali 2D Flat Cel Style) -->
+    <ellipse cx="120" cy="310" rx="15" ry="4" fill="#7a6650" />
+    <ellipse cx="270" cy="295" rx="20" ry="5" fill="#7a6650" />
+    <ellipse cx="190" cy="360" rx="25" ry="6" fill="#64483a" />
+    <ellipse cx="310" cy="340" rx="18" ry="5" fill="#64483a" />
+
+  </g>
+</svg>

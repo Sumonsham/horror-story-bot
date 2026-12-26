@@ -118,5 +118,20 @@
   "faults": {},
   "vs_last": 4.0,
   "best10": 8.0
+ },
+ {
+  "at": "2026-12-26T11:26",
+  "kind": "horror",
+  "score": 4.0,
+  "severe": 0.12,
+  "faults": {
+   "background": 2,
+   "cast": 1,
+   "broken": 1,
+   "scale": 1,
+   "mood": 1
+  },
+  "vs_last": -4.0,
+  "best10": 8.0
  }
 ]

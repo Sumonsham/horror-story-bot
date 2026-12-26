@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <g stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    
+    <!-- Base Mud Slope Layer (Dark background clay) -->
+    <path d="M -10,60 L 60,50 Q 150,110 250,220 Q 320,300 410,340 L 410,410 L -10,410 Z" fill="#5a4232"/>
+
+    <!-- Main Clay Embankment (Steep slope) -->
+    <path d="M -10,90 Q 70,80 140,150 Q 220,230 310,320 Q 360,350 410,370 L 410,410 L -10,410 Z" fill="#64483a"/>
+
+    <!-- Dark Night Shadow Tone on Lower Embankment -->
+    <path d="M -10,180 Q 60,170 130,220 Q 200,280 290,350 L 410,390 L 410,410 L -10,410 Z" fill="#0e2417"/>
+
+    <!-- Wet Mud Layer Patches (Slippery clay banks) -->
+    <path d="M 25,105 Q 65,100 95,130 Q 65,160 20,135 Z" fill="#7a6650"/>
+    <path d="M 105,175 Q 165,170 185,205 Q 145,235 90,200 Z" fill="#7a6650"/>
+    <path d="M 200,250 Q 250,245 270,280 Q 220,310 185,275 Z" fill="#7a6650"/>
+
+    <!-- Slippery Wet Gloss Sheens (Pale Night Blue sheen) -->
+    <path d="M 45,115 Q 70,110 80,125 Q 60,140 35,127 Z" fill="#94b8db"/>
+    <path d="M 125,187 Q 150,183 160,197 Q 140,213 115,200 Z" fill="#94b8db"/>
+    <path d="M 218,262 Q 242,258 250,270 Q 232,284 210,273 Z" fill="#94b8db"/>
+
+    <!-- Broken Terracotta / Stone Ghat Steps embedded in clay -->
+    <!-- Step 1 (Top) -->
+    <path d="M 40,130 L 115,145 L 125,135 L 50,120 Z" fill="#7a6650"/>
+    <path d="M 40,130 L 115,145 L 110,162 L 35,147 Z" fill="#5a4232"/>
+    <path d="M 35,147 L 110,162 L 107,168 L 32,153 Z" fill="#0e2417"/>
+
+    <!-- Step 2 (Middle) -->
+    <path d="M 105,190 L 195,208 L 205,196 L 115,178 Z" fill="#7a6650"/>
+    <path d="M 105,190 L 195,208 L 190,228 L 100,210 Z" fill="#5a4232"/>
+    <path d="M 100,210 L 190,228 L 186,235 L 96,217 Z" fill="#0e2417"/>
+
+    <!-- Step 3 (Lower) -->
+    <path d="M 180,255 L 280,275 L 292,260 L 192,240 Z" fill="#7a6650"/>
+    <path d="M 180,255 L 280,275 L 273,298 L 173,278 Z" fill="#5a4232"/>
+    <path d="M 173,278 L 273,298 L 269,305 L 169,285 Z" fill="#0e2417"/>
+
+    <!-- Step 4 (Partially submerged edge step) -->
+    <path d="M 260,320 L 355,338 L 365,325 L 270,307 Z" fill="#64483a"/>
+    <path d="M 260,320 L 355,338 L 348,358 L 253,340 Z" fill="#5a4232"/>
+
+    <!-- Crack & Brick Details on Steps -->
+    <path d="M 75,125 L 70,153" fill="none"/>
+    <path d="M 150,184 L 145,217" fill="none"/>
+    <path d="M 230,247 L 223,285" fill="none"/>
+
+    <!-- Eroded Mud Clumps around stairs -->
+    <path d="M 20,155 Q 32,145 42,160 Q 28,175 16,165 Z" fill="#64483a"/>
+    <path d="M 85,220 Q 100,210 110,225 Q 95,240 80,230 Z" fill="#5a4232"/>
+    <path d="M 155,285 Q 170,275 182,292 Q 165,305 150,295 Z" fill="#64483a"/>
+    <path d="M 235,350 Q 250,340 262,358 Q 245,370 230,360 Z" fill="#5a4232"/>
+
+    <!-- Slanted Bamboo Mooring Poles (Classic Bengali riverbank element) -->
+    <!-- Pole 2 (Behind) -->
+    <path d="M 330,190 L 343,188 L 310,355 L 297,357 Z" fill="#64483a"/>
+    <path d="M 336,189 L 343,188 L 310,355 L 303,356 Z" fill="#5a4232"/>
+
+    <!-- Pole 1 (Front main pole) -->
+    <path d="M 290,170 L 304,166 L 330,340 L 316,344 Z" fill="#7a6650"/>
+    <path d="M 297,168 L 304,166 L 330,340 L 323,342 Z" fill="#5a4232"/>
+    <path d="M 294,210 L 308,206" fill="none"/>
+    <path d="M 302,260 L 316,256" fill="none"/>
+    <path d="M 310,300 L 324,296" fill="none"/>
+
+    <!-- Tied Coir Rope on Bamboo Pole -->
+    <ellipse cx="304" cy="235" rx="10" ry="6" fill="#7a6650"/>
+    <ellipse cx="305" cy="242" rx="11" ry="6" fill="#64483a"/>
+
+    <!-- Churning Night Water at Bottom Edge -->
+    <!-- Deep Water Shadow Layer -->
+    <path d="M 70,410 Q 160,340 260,325 Q 340,315 410,310 L 410,410 Z" fill="#0e2417"/>
+
+    <!-- Main Churning Night Water Body -->
+    <path d="M 120,410 Q 200,360 290,345 Q 350,335 410,330 L 410,410 Z" fill="#284c3a"/>
+
+    <!-- Water Surface Churn Ripples & Foam (Light blue highlights) -->
+    <path d="M 140,390 Q 175,375 215,380 Q 180,398 140,390 Z" fill="#94b8db"/>
+    <path d="M 220,365 Q 260,350 300,358 Q 265,375 220,365 Z" fill="#94b8db"/>
+    <path d="M 300,345 Q 340,335 380,342 Q 345,358 300,345 Z" fill="#94b8db"/>
+    <path d="M 270,385 Q 310,372 350,380 Q 315,398 270,385 Z" fill="#94b8db"/>
+
+    <!-- Foam Splash Circles -->
+    <circle cx="130" cy="380" r="6" fill="#94b8db"/>
+    <circle cx="205" cy="358" r="7" fill="#94b8db"/>
+    <circle cx="290" cy="338" r="6" fill="#94b8db"/>
+    <circle cx="365" cy="365" r="5" fill="#94b8db"/>
+
+    <!-- Night Vegetation & Reed Weeds at Top Bank Edge -->
+    <!-- Left Tuft -->
+    <path d="M -5,80 Q 15,30 30,35 Q 20,65 15,85 Z" fill="#284c3a"/>
+    <path d="M 15,85 Q 35,25 50,32 Q 40,68 32,90 Z" fill="#0e2417"/>
+    <path d="M 32,90 Q 55,40 68,48 Q 52,75 45,95 Z" fill="#284c3a"/>
+    <path d="M 45,95 Q 75,55 85,65 Q 68,88 60,105 Z" fill="#0e2417"/>
+
+    <!-- Middle Tuft -->
+    <path d="M 100,140 Q 120,100 135,108 Q 122,130 115,148 Z" fill="#284c3a"/>
+    <path d="M 115,148 Q 140,95 155,105 Q 138,132 130,152 Z" fill="#0e2417"/>
+
+    <!-- Overhanging Wet Reeds near Water Edge -->
+    <path d="M 205,290 Q 195,320 180,335 Q 190,310 210,292 Z" fill="#284c3a"/>
+    <path d="M 285,340 Q 275,365 260,380 Q 273,358 290,342 Z" fill="#0e2417"/>
+
+  </g>
+</svg>

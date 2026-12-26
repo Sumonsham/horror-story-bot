@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- LOOMING RAJBARI MANSION UPPER WALL -->
+
+  <!-- Wall Base Structure (Double-Story Exterior) -->
+  <path d="M 45 400 L 45 65 L 70 65 L 70 45 L 120 45 L 135 25 L 265 25 L 280 45 L 330 45 L 330 65 L 355 65 L 355 400 Z"
+        fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+  <!-- Shadow / Cel-Shade Side of Main Wall -->
+  <path d="M 45 65 L 90 65 L 90 400 L 45 400 Z"
+        fill="#0e2417" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" opacity="0.35" />
+
+  <!-- Top Roof Parapet & Ornate Zamindar Cornice -->
+  <path d="M 135 25 L 265 25 L 255 45 L 145 45 Z"
+        fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  <path d="M 60 65 L 340 65 L 340 85 L 60 85 Z"
+        fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  <path d="M 50 85 L 350 85 L 340 100 L 60 100 Z"
+        fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+  <!-- Parapet Dentils / Brackets -->
+  <rect x="80" y="85" width="16" height="15" fill="#5a4232" stroke="#1b1410" stroke-width="4" />
+  <rect x="120" y="85" width="16" height="15" fill="#5a4232" stroke="#1b1410" stroke-width="4" />
+  <rect x="160" y="85" width="16" height="15" fill="#5a4232" stroke="#1b1410" stroke-width="4" />
+  <rect x="224" y="85" width="16" height="15" fill="#5a4232" stroke="#1b1410" stroke-width="4" />
+  <rect x="264" y="85" width="16" height="15" fill="#5a4232" stroke="#1b1410" stroke-width="4" />
+  <rect x="304" y="85" width="16" height="15" fill="#5a4232" stroke="#1b1410" stroke-width="4" />
+
+  <!-- Decorative Wall Pillars / Pilasters -->
+  <path d="M 70 100 L 95 100 L 95 250 L 70 250 Z"
+        fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  <path d="M 305 100 L 330 100 L 330 250 L 305 250 Z"
+        fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  <path d="M 70 270 L 95 270 L 95 400 L 70 400 Z"
+        fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  <path d="M 305 270 L 330 270 L 330 400 L 305 400 Z"
+        fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+  <!-- Mid-Story Heavy Dividing Cornice / Stringcourse -->
+  <path d="M 40 250 L 360 250 L 350 270 L 50 270 Z"
+        fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  <path d="M 50 265 L 350 265 L 345 278 L 55 278 Z"
+        fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+  <!-- Exposed Bengali Thin Bricks Patches (Peeling Plaster) -->
+  <!-- Upper Left Exposed Bricks -->
+  <polygon points="105,115 135,110 140,145 100,150" fill="#64483a" stroke="#1b1410" stroke-width="4" />
+  <rect x="105" y="116" width="14" height="6" fill="#7a6650" stroke="#1b1410" stroke-width="4" />
+  <rect x="122" y="115" width="12" height="6" fill="#7a6650" stroke="#1b1410" stroke-width="4" />
+  <rect x="103" y="125" width="15" height="6" fill="#5a4232" stroke="#1b1410" stroke-width="4" />
+  <rect x="121" y="124" width="15" height="6" fill="#7a6650" stroke="#1b1410" stroke-width="4" />
+  <rect x="106" y="134" width="14" height="6" fill="#7a6650" stroke="#1b1410" stroke-width="4" />
+  <rect x="123" y="133" width="13" height="6" fill="#5a4232" stroke="#1b1410" stroke-width="4" />
+
+  <!-- Upper Right Exposed Bricks -->
+  <polygon points="265,130 295,120 300,165 260,170" fill="#64483a" stroke="#1b1410" stroke-width="4" />
+  <rect x="268" y="128" width="13" height="6" fill="#7a6650" stroke="#1b1410" stroke-width="4" />
+  <rect x="284" y="127" width="12" height="6" fill="#5a4232" stroke="#1b1410" stroke-width="4" />
+  <rect x="265" y="137" width="15" height="6" fill="#5a4232" stroke="#1b1410" stroke-width="4" />
+  <rect x="282" y="136" width="14" height="6" fill="#7a6650" stroke="#1b1410" stroke-width="4" />
+  <rect x="267" y="146" width="13" height="6" fill="#7a6650" stroke="#1b1410" stroke-width="4" />
+  <rect x="283" y="145" width="13" height="6" fill="#5a4232" stroke="#1b1410" stroke-width="4" />
+  <rect x="265" y="155" width="15" height="6" fill="#5a4232" stroke="#1b1410" stroke-width="4" />
+
+  <!-- Lower Story Brick Patches -->
+  <rect x="220" y="310" width="18" height="8" fill="#64483a" stroke="#1b1410" stroke-width="4" />
+  <rect x="242" y="310" width="18" height="8" fill="#7a6650" stroke="#1b1410" stroke-width="4" />
+  <rect x="210" y="322" width="18" height="8" fill="#7a6650" stroke="#1b1410" stroke-width="4" />
+  <rect x="232" y="322" width="20" height="8" fill="#64483a" stroke="#1b1410" stroke-width="4" />
+  <rect x="220" y="334" width="18" height="8" fill="#64483a" stroke="#1b1410" stroke-width="4" />
+  <rect x="242" y="334" width="16" height="8" fill="#7a6650" stroke="#1b1410" stroke-width="4" />
+
+  <!-- Lower Story Slit Ventilator / Grate -->
+  <path d="M 140 310 C 140 295 170 295 170 310 L 170 365 L 140 365 Z"
+        fill="#0e2417" stroke="#1b1410" stroke-width="5" />
+  <line x1="150" y1="300" x2="150" y2="365" stroke="#1b1410" stroke-width="4" />
+  <line x1="160" y1="300" x2="160" y2="365" stroke="#1b1410" stroke-width="4" />
+
+  <!-- Massive Jagged Wall Cracks -->
+  <path d="M 175 75 L 180 95 L 170 110 L 185 125" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round" />
+  <path d="M 230 250 L 220 270 L 235 295 L 225 320 L 230 350" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round" />
+
+  <!-- GRAND SECOND-FLOOR SHATTERED WINDOW -->
+  <!-- Outer Arch Molding -->
+  <path d="M 130 235 L 130 150 C 130 100 270 100 270 150 L 270 235 Z"
+        fill="#64483a" stroke="#1b1410" stroke-width="6" stroke-linejoin="round" />
+  <path d="M 140 235 L 140 155 C 140 115 260 115 260 155 L 260 235 Z"
+        fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+  <!-- Keystone on Arch -->
+  <polygon points="190,105 210,105 215,125 185,125" fill="#7a6650" stroke="#1b1410" stroke-width="4" />
+
+  <!-- Gaping Black Abyss Interior -->
+  <path d="M 150 235 L 150 160 C 150 125 250 125 250 160 L 250 235 Z"
+        fill="#0e2417" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+  <!-- Broken Window Sill -->
+  <polygon points="120,232 280,232 275,248 125,248"
+           fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  <polygon points="125,248 275,248 265,256 135,256"
+           fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+  <!-- Broken Glass Shards in Frame Rim (Cold Moonlight Reflection) -->
+  <polygon points="150,160 168,165 155,180" fill="#94b8db" stroke="#1b1410" stroke-width="4" />
+  <polygon points="150,210 165,200 170,235 150,235" fill="#94b8db" stroke="#1b1410" stroke-width="4" />
+  <polygon points="250,155 235,170 250,185" fill="#94b8db" stroke="#1b1410" stroke-width="4" />
+  <polygon points="230,235 242,215 250,225 250,235" fill="#94b8db" stroke="#1b1410" stroke-width="4" />
+  <polygon points="185,130 200,145 215,130 200,128" fill="#94b8db" stroke="#1b1410" stroke-width="4" />
+
+  <!-- Splintered Inner Wooden Frame Mullions -->
+  <path d="M 200 130 L 200 175 L 195 185 L 205 180 L 200 160"
+        fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+  <path d="M 150 190 L 175 190 L 185 185 L 175 195 Z"
+        fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+  <path d="M 250 190 L 220 190 L 210 195 L 225 185 Z"
+        fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+  <!-- Hanging Broken Left Shutter (Khorkhori / Louvered Blind askew) -->
+  <g transform="rotate(14 135 170)">
+    <polygon points="110,140 145,145 138,245 103,240"
+             fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <polygon points="115,148 140,152 135,237 110,233"
+             fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <!-- Slats -->
+    <line x1="115" y1="165" x2="138" y2="168" stroke="#1b1410" stroke-width="4" />
+    <line x1="113" y1="180" x2="136" y2="183" stroke="#1b1410" stroke-width="4" />
+    <line x1="111" y1="195" x2="134" y2="198" stroke="#1b1410" stroke-width="4" />
+    <line x1="109" y1="210" x2="132" y2="213" stroke="#1b1410" stroke-width="4" />
+  </g>
+
+  <!-- Splintered Dangling Right Shutter Piece -->
+  <g transform="rotate(-18 265 190)">
+    <polygon points="260,170 288,165 285,225 272,215 268,230 258,195"
+             fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <line x1="262" y1="185" x2="285" y2="180" stroke="#1b1410" stroke-width="4" />
+    <line x1="261" y1="200" x2="280" y2="196" stroke="#1b1410" stroke-width="4" />
+  </g>
+
+  <!-- OVERGROWN NIGHT IVY & CREEPERS (Bengali Spooky Atmosphere) -->
+  <!-- Left Side Creepers Rising from Bottom -->
+  <path d="M 45 400 Q 30 350 55 310 T 40 240 Q 60 180 50 140"
+        fill="none" stroke="#0e2417" stroke-width="6" stroke-linecap="round" />
+  <path d="M 50 370 Q 75 350 70 320 T 95 280"
+        fill="none" stroke="#284c3a" stroke-width="5" stroke-linecap="round" />
+
+  <!-- Foliage / Leaves on Left Creepers -->
+  <circle cx="35" cy="360" r="12" fill="#284c3a" stroke="#1b1410" stroke-width="4" />
+  <circle cx="50" cy="345" r="10" fill="#0e2417" stroke="#1b1410" stroke-width="4" />
+  <circle cx="65" cy="325" r="14" fill="#284c3a" stroke="#1b1410" stroke-width="4" />
+  <circle cx="45" cy="305" r="11" fill="#0e2417" stroke="#1b1410" stroke-width="4" />
+  <circle cx="80" cy="295" r="13" fill="#284c3a" stroke="#1b1410" stroke-width="4" />
+  <circle cx="60" cy="270" r="12" fill="#0e2417" stroke="#1b1410" stroke-width="4" />
+  <circle cx="40" cy="245" r="14" fill="#284c3a" stroke="#1b1410" stroke-width="4" />
+  <circle cx="55" cy="225" r="10" fill="#0e2417" stroke="#1b1410" stroke-width="4" />
+  <circle cx="70" cy="200" r="13" fill="#284c3a" stroke="#1b1410" stroke-width="4" />
+  <circle cx="45" cy="180" r="12" fill="#284c3a" stroke="#1b1410" stroke-width="4" />
+  <circle cx="55" cy="145" r="14" fill="#0e2417" stroke="#1b1410" stroke-width="4" />
+
+  <!-- Right Side Vines Overhanging Cornice & Wall -->
+  <path d="M 335 45 Q 355 90 340 140 T 360 210 Q 330 240 335 290"
+        fill="none" stroke="#0e2417" stroke-width="6" stroke-linecap="round" />
+  <path d="M 320 65 Q 310 110 325 150"
+        fill="none" stroke="#284c3a" stroke-width="5" stroke-linecap="round" />
+
+  <!-- Foliage / Leaves on Right Vines -->
+  <circle cx="330" cy="65" r="12" fill="#284c3a" stroke="#1b1410" stroke-width="4" />
+  <circle cx="350" cy="80" r="14" fill="#0e2417" stroke="#1b1410" stroke-width="4" />
+  <circle cx="320" cy="105" r="11" fill="#284c3a" stroke="#1b1410" stroke-width="4" />
+  <circle cx="345" cy="125" r="15" fill="#0e2417" stroke="#1b1410" stroke-width="4" />
+  <circle cx="330" cy="155" r="13" fill="#284c3a" stroke="#1b1410" stroke-width="4" />
+  <circle cx="355" cy="180" r="12" fill="#0e2417" stroke="#1b1410" stroke-width="4" />
+  <circle cx="340" cy="210" r="14" fill="#284c3a" stroke="#1b1410" stroke-width="4" />
+  <circle cx="350" cy="250" r="13" fill="#0e2417" stroke="#1b1410" stroke-width="4" />
+  <circle cx="330" cy="275" r="11" fill="#284c3a" stroke="#1b1410" stroke-width="4" />
+
+  <!-- Ivy Creeping onto Window Sill Edge -->
+  <path d="M 125 255 Q 135 240 145 248" fill="none" stroke="#0e2417" stroke-width="5" stroke-linecap="round" />
+  <circle cx="130" cy="242" r="8" fill="#284c3a" stroke="#1b1410" stroke-width="4" />
+  <circle cx="145" cy="245" r="9" fill="#0e2417" stroke="#1b1410" stroke-width="4" />
+
+  <!-- Base Moss Mounds Along Bottom Wall Edge -->
+  <path d="M 35 400 C 40 375 75 375 85 400 Z" fill="#0e2417" stroke="#1b1410" stroke-width="5" />
+  <path d="M 75 400 C 85 380 115 380 125 400 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" />
+  <path d="M 275 400 C 285 380 315 380 325 400 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" />
+  <path d="M 315 400 C 325 375 360 375 365 400 Z" fill="#0e2417" stroke="#1b1410" stroke-width="5" />
+</svg>
