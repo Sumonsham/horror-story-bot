@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-19T06:01",
-  "kind": "horror",
-  "score": 8.0,
-  "faults": {},
-  "notes": []
- },
- {
   "at": "2026-12-19T12:45",
   "kind": "horror",
   "score": 8.0,
@@ -115,5 +108,12 @@
    "Shows tea stall or outdoor structure instead of the subterranean temple altar.",
    "Unnatural rain particles floating randomly."
   ]
+ },
+ {
+  "at": "2026-12-26T04:44",
+  "kind": "horror",
+  "score": 8.0,
+  "faults": {},
+  "notes": []
  }
 ]

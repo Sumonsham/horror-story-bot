@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <g id="plantation_office_cottage">
+    <!-- Ground / Base -->
+    <path d="M 0,380 L 400,380 L 400,400 L 0,400 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="5"/>
+    
+    <!-- Main Mud House Body -->
+    <path d="M 70,380 L 70,230 L 330,230 L 330,380 Z" fill="#b0906c" stroke="#1b1410" stroke-width="5"/>
+    
+    <!-- Whitewashed Lower Walls -->
+    <path d="M 70,300 L 70,380 L 330,380 L 330,300 Z" fill="#ffffff" stroke="#1b1410" stroke-width="5"/>
+    <path d="M 72,300 L 328,300 L 328,308 L 72,308 Z" fill="#5e4636" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Verandah Floor/Base -->
+    <path d="M 50,380 L 50,340 L 350,340 L 350,380 Z" fill="#7c5640" stroke="#1b1410" stroke-width="5"/>
+
+    <!-- Verandah Posts -->
+    <rect x="70" y="240" width="20" height="100" fill="#7c5640" stroke="#1b1410" stroke-width="5"/>
+    <rect x="200" y="240" width="20" height="100" fill="#7c5640" stroke="#1b1410" stroke-width="5"/>
+    <rect x="310" y="240" width="20" height="100" fill="#7c5640" stroke="#1b1410" stroke-width="5"/>
+
+    <!-- Windows and Doors (Office look) -->
+    <!-- Door -->
+    <path d="M 125,270 L 125,380 L 175,380 L 175,270 Z" fill="#5e4636" stroke="#1b1410" stroke-width="5"/>
+    <line x1="150" y1="270" x2="150" y2="380" stroke="#1b1410" stroke-width="4"/>
+    
+    <!-- Windows -->
+    <path d="M 235,280 L 235,340 L 285,340 L 285,280 Z" fill="#0f2e1e" stroke="#1b1410" stroke-width="5"/>
+    <line x1="260" y1="280" x2="260" y2="340" stroke="#1b1410" stroke-width="4"/>
+    <line x1="235" y1="310" x2="285" y2="310" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Office Signboard hanging -->
+    <path d="M 130,220 L 130,245 L 170,245 L 170,220 Z" fill="#ffaa33" stroke="#1b1410" stroke-width="5"/>
+    <line x1="140" y1="210" x2="140" y2="220" stroke="#1b1410" stroke-width="4"/>
+    <line x1="160" y1="210" x2="160" y2="220" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Roof Overhang / Thatch Structure -->
+    <path d="M 40,240 L 200,120 L 360,240 Z" fill="#7c5640" stroke="#1b1410" stroke-width="5"/>
+
+    <!-- Thatch Texture Layers -->
+    <path d="M 45,230 L 200,135 L 355,230 Z" fill="#b0906c" stroke="#1b1410" stroke-width="5"/>
+    <path d="M 55,215 L 200,150 L 345,215 Z" fill="#7c5640" stroke="#1b1410" stroke-width="5"/>
+    <path d="M 65,200 L 200,165 L 335,200 Z" fill="#b0906c" stroke="#1b1410" stroke-width="5"/>
+
+    <!-- Foliage / Plantation Background Elements -->
+    <circle cx="50" cy="180" r="40" fill="#0f2e1e" stroke="#1b1410" stroke-width="5"/>
+    <circle cx="30" cy="140" r="35" fill="#3e5a42" stroke="#1b1410" stroke-width="5"/>
+    <circle cx="350" cy="180" r="45" fill="#0f2e1e" stroke="#1b1410" stroke-width="5"/>
+    <circle cx="370" cy="130" r="40" fill="#3e5a42" stroke="#1b1410" stroke-width="5"/>
+
+    <!-- Palm/Plantation fronds details -->
+    <path d="M 20,220 C 10,180 40,150 60,180 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="4"/>
+    <path d="M 340,220 C 330,170 370,160 380,200 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="4"/>
+  </g>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <g id="wooden-gate-post-and-muddy-soil">
+    <!-- Base Ground / Earth Layer -->
+    <path d="M 0 340 Q 100 320 200 335 T 400 340 L 400 400 L 0 400 Z" fill="#b0906c" stroke="#1b1410" stroke-width="5" />
+    <path d="M 0 365 Q 120 355 230 370 T 400 365 L 400 400 L 0 400 Z" fill="#5e4636" stroke="#1b1410" stroke-width="5" />
+
+    <!-- Wooden Gate Post (Vertical Beam) -->
+    <path d="M 150 60 L 250 60 L 250 400 L 150 400 Z" fill="#7c5640" stroke="#1b1410" stroke-width="6" />
+    <!-- Post Cel-Shading (Right half shadow) -->
+    <path d="M 210 60 L 250 60 L 250 400 L 210 400 Z" fill="#5e4636" stroke="#1b1410" stroke-width="5" />
+    <!-- Wood grain details -->
+    <path d="M 170 80 L 170 380" fill="none" stroke="#1b1410" stroke-width="4" />
+    <path d="M 230 100 L 230 350" fill="none" stroke="#1b1410" stroke-width="4" />
+    <path d="M 190 120 L 190 280" fill="none" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Iron Bracket on Post -->
+    <path d="M 140 120 L 260 120 L 260 150 L 140 150 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="5" />
+    <circle cx="165" cy="135" r="5" fill="#1b1410" />
+    <circle cx="235" cy="135" r="5" fill="#1b1410" />
+
+    <!-- Stained Damp Soil / Dark Muddy Patches around post base -->
+    <path d="M 110 330 Q 140 320 160 340 T 130 390 L 80 380 Q 90 340 110 330 Z" fill="#143d2b" stroke="#1b1410" stroke-width="5" />
+    <path d="M 240 325 Q 280 310 310 340 T 290 390 L 230 385 Q 220 340 240 325 Z" fill="#143d2b" stroke="#1b1410" stroke-width="5" />
+    <path d="M 130 370 Q 200 350 270 375 T 200 400 L 130 400 Z" fill="#143d2b" stroke="#1b1410" stroke-width="5" />
+
+    <!-- Mud Texture Patches / Wet Gloss Highlights -->
+    <path d="M 135 345 Q 150 340 155 355 T 130 365 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="4" />
+    <path d="M 260 340 Q 280 335 285 350 T 255 360 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="4" />
+    <path d="M 170 380 Q 200 370 230 385 T 170 395 Z" fill="#5e4636" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Moss / Small Weeds growing at base (Bengali cartoon style foliage) -->
+    <path d="M 125 335 Q 115 315 135 305 Q 140 325 125 335 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="5" />
+    <path d="M 133 320 Q 145 300 155 315 Q 145 330 133 320 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="5" />
+    <path d="M 265 330 Q 280 310 290 325 Q 275 340 265 330 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="5" />
+    <path d="M 278 322 Q 295 305 305 320 Q 290 335 278 322 Z" fill="#ff9900" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Additional soil clumps -->
+    <circle cx="100" cy="360" r="10" fill="#5e4636" stroke="#1b1410" stroke-width="4" />
+    <circle cx="310" cy="355" r="12" fill="#5e4636" stroke="#1b1410" stroke-width="4" />
+    <circle cx="120" cy="390" r="8" fill="#7c5640" stroke="#1b1410" stroke-width="4" />
+  </g>
+</svg>

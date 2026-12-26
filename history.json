@@ -15856,11 +15856,13 @@
   "stats": {
    "likes": 0,
    "comments": 1,
-   "views": 113,
+   "views": 212,
    "length_s": 1244,
-   "yt_views": 113,
-   "yt_analytics_wait": true,
-   "checked": "2026-12-25T02:33+00:00"
+   "yt_views": 41,
+   "yt_avg_s": 37,
+   "yt_avg_pct": 3,
+   "yt_drop_at": 3,
+   "checked": "2026-12-26T02:33+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -16152,13 +16154,13 @@
   "district": "n24",
   "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-24-14.mp4",
   "stats": {
-   "likes": 1,
+   "likes": 2,
    "comments": 1,
-   "views": 6,
+   "views": 111,
    "length_s": 940,
-   "yt_views": 6,
+   "yt_views": 111,
    "yt_analytics_wait": true,
-   "checked": "2026-12-25T02:33+00:00"
+   "checked": "2026-12-26T02:33+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -16317,6 +16319,10 @@
    "yt_views": 24,
    "yt_analytics_wait": true,
    "checked": "2026-12-25T08:36+00:00"
+  },
+  "title_test": {
+   "result": "kept",
+   "views": 79
   }
  },
  {
@@ -16483,7 +16489,16 @@
   "hook_style": "voice",
   "diary": "লোকবিশ্বাস অনুযায়ী, বাংলার গ্রামীণ সমাজে গভীর রাতে বা নির্জন প্রান্তরে চলা গরুর গাড়ির খড়ের নিচে বা পরিত্যক্ত জমিদারবাড়িতে কোনো অমীমাংসিত মৃত্যুর স্মৃতিবিজড়িত ধাতব পাত্র পাওয়া গেলে তা অতীতে ঘটা কোনো অপরাধ বা বলিদানের রহস্যের ইঙ্গিত দেয়।",
   "district": "hooghly",
-  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-25-14.mp4"
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-25-14.mp4",
+  "stats": {
+   "likes": 0,
+   "comments": 1,
+   "views": 6,
+   "length_s": 1201,
+   "yt_views": 6,
+   "yt_analytics_wait": true,
+   "checked": "2026-12-26T02:33+00:00"
+  }
  },
  {
   "date": "2026-12-25T13:46+00:00",
@@ -16628,5 +16643,159 @@
   "diary": "লোকবিশ্বাস অনুযায়ী, পৌষ মাসের কুয়াশাচ্ছন্ন রাতে নিস্তব্ধ প্রান্তরে বা পরিত্যক্ত রেললাইনে অলৌকিক বা নিশি-আহ্বানের প্রচলন রয়েছে, যা পথিককে দিশেহারা করে টানে। এছাড়া প্রাচীন বাংলার গ্রামবাংলায় দেবালয়ের বা মন্দিরের রত্ন বা সম্পত্তি অপবিত্র করার পরিণতি অত্যন্ত ভয়ঙ্কর বলে মানা হয়।",
   "district": "bardhaman_p",
   "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-25-20.mp4"
+ },
+ {
+  "date": "2026-12-26T04:46+00:00",
+  "lang": "bn",
+  "slot": "2026-12-26@14",
+  "pending_comments": [
+   {
+    "id": "1993108298333954",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1538208708237134",
+    "after": 1798274700.0
+   },
+   {
+    "id": "2077207650349772",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1538208708237134",
+    "after": 1798346100.0
+   },
+   {
+    "id": "1538208708237134",
+    "text": "পৌষ রাতের কুয়াশায় ওই বাগানে আটকা পড়লে আপনি কী করতেন? 🍍\n\n📢 নতুন গল্পের খবর সবার আগে পেতে আমাদের Telegram চ্যানেলে যোগ দিন: https://t.me/dailyhorrorstory\n💬 গল্প নিয়ে রাতের আড্ডা: https://t.me/dailyhorroradda\n\n🗺️ বাংলার ভূতের মানচিত্র - আপনার জেলার গল্প খুঁজুন: https://sumonsham.github.io/horror-story-bot/map/"
+   }
+  ],
+  "pub_off": 0,
+  "source": null,
+  "idea_used": null,
+  "trend_used": null,
+  "len_arm": null,
+  "listener_score": 6.0,
+  "fresh": null,
+  "style_pick": {
+   "sample": "style_sample_1.mp3",
+   "why": "forest, jungle, travel",
+   "also": null
+  },
+  "discovery_id": null,
+  "story_class": null,
+  "true_sources": null,
+  "crossover": null,
+  "opening": "flash",
+  "category": "jongol",
+  "question_post": null,
+  "title_b": "উত্তরবঙ্গের অভিশপ্ত আনারস বাগান 🍍",
+  "theme": "a NEW story modelled on TODAY'S MODEL (the trending video described below)",
+  "format": "a listener's letter read out by the narrator, then the events play out",
+  "part": 0,
+  "continues": false,
+  "series_id": null,
+  "title": "আনারস বাগানের পাহারাদার | উত্তরবঙ্গের পৌষ রাতের রহস্য",
+  "festival": null,
+  "summary": "উত্তরবঙ্গের নিঝুম আনারস বাগানে পৌষ রাতের পাহারাদারিতে গিয়ে সুব্রত আর দেবু মুখোমুখি এক ভয়ঙ্কর রহস্যের। লোহার খাঁচায় বন্দি সেই অতীত কার? রক্ত হিম করা বাস্তব ঘটনাটি শুনতে শেষ পর্যন্ত সাথে থাকুন। ওই রাতে খাঁচায় কে ছিল?",
+  "sequel_of": null,
+  "best_comment_id": null,
+  "special": "",
+  "viewer_story_id": null,
+  "classic_id": null,
+  "episode_summary": null,
+  "karna_origin": null,
+  "hidden": 0,
+  "mystery_answer": 0,
+  "facebook": "1538208708237134",
+  "youtube": "036Ia8_CaD0",
+  "fb_reel": "1993108298333954",
+  "fb_story": "1718362270076525",
+  "fb_reel2": "2077207650349772",
+  "yt_short": "PEOmGIQQ9Mg",
+  "thumb_src": "bot_repaired",
+  "timeline": {
+   "len": 1655,
+   "parts": [
+    [
+     0,
+     "⚡ ঝলক"
+    ],
+    [
+     13,
+     "শুরু"
+    ],
+    [
+     45,
+     "কলকাতার রেডিও স্টুডিও"
+    ],
+    [
+     139,
+     "উত্তরবঙ্গের কুয়াশাচ্ছন্ন পথ"
+    ],
+    [
+     231,
+     "আনারস বাগানের প্রবেশদ্বার"
+    ],
+    [
+     317,
+     "আঙিনার পচা গন্ধ"
+    ],
+    [
+     429,
+     "পাহারাদার রুহিম সেখ"
+    ],
+    [
+     563,
+     "অন্ধকার ঘরের রহস্য"
+    ],
+    [
+     641,
+     "এগারোটি জুতো ও খাতা"
+    ],
+    [
+     759,
+     "তালাবন্ধ ঘর"
+    ],
+    [
+     856,
+     "হিমশীতল উপস্থিতি"
+    ],
+    [
+     946,
+     "অভিশপ্ত খাঁচা"
+    ],
+    [
+     1052,
+     "চৌম্বক তরঙ্গ"
+    ],
+    [
+     1107,
+     "অতীতের অভিশাপ"
+    ],
+    [
+     1181,
+     "মৃত্যুপাশ"
+    ],
+    [
+     1279,
+     "পলায়ন ও শোধ"
+    ],
+    [
+     1345,
+     "শেষ চিৎকার"
+    ],
+    [
+     1378,
+     "শেষ চিৎকার"
+    ],
+    [
+     1409,
+     "রক্তাক্ত নথি"
+    ],
+    [
+     1507,
+     "অভিশাপের প্রতিধ্বনি"
+    ]
+   ]
+  },
+  "hook_style": "voice",
+  "diary": "লোকবিশ্বাস অনুযায়ী, উত্তরবঙ্গের নিঝুম চা-বাগান বা আনারস ক্ষেতের আশেপাশের কুয়াশাচ্ছন্ন প্রান্তরে পৌষ মাসের কনকনে ঠান্ডায় অতীতে ঘটে যাওয়া কোনো মর্মান্তিক ঘটনার অদৃশ্য স্মৃতি বা ছায়া ঘুরে বেড়ায় বলে গ্রামীণ সমাজে প্রচলিত আছে।",
+  "district": "kolkata",
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-26-14.mp4"
  }
 ]

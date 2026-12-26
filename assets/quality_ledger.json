@@ -109,5 +109,14 @@
   },
   "vs_last": -4.0,
   "best10": 8.0
+ },
+ {
+  "at": "2026-12-26T04:44",
+  "kind": "horror",
+  "score": 8.0,
+  "severe": 0.0,
+  "faults": {},
+  "vs_last": 4.0,
+  "best10": 8.0
  }
 ]
