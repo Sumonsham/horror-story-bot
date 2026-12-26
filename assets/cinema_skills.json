@@ -122,9 +122,9 @@
    "source_title": "Foley (filmmaking)",
    "url": "https://en.wikipedia.org/wiki/Foley_(sound_design)",
    "day": "2026-12-14",
-   "used": 4,
+   "used": 5,
    "score": 0.0,
-   "last_used": "2026-12-22@20"
+   "last_used": "2026-12-26@14"
   },
   {
    "id": "d74d923496",
@@ -164,9 +164,9 @@
    "source_title": "Dutch angle",
    "url": "https://en.wikipedia.org/wiki/Dutch_angle",
    "day": "2026-12-16",
-   "used": 5,
+   "used": 6,
    "score": 0.0,
-   "last_used": "2026-12-22@20"
+   "last_used": "2026-12-26@14"
   },
   {
    "id": "9fa2d1d312",
@@ -321,6 +321,47 @@
    "used": 2,
    "score": 0.0,
    "last_used": "2026-12-25@20"
+  },
+  {
+   "id": "be094be717",
+   "kind": "lighting",
+   "name": "Low Horizon Elongated Shadow Key",
+   "how": "Position a soft, warm directional key light low to the horizon plane to project unnaturally long, stretched shadows across the environment while softly lighting subject faces.",
+   "check": "The subject casts extended, dramatic shadows across the ground without creating harsh facial highlights.",
+   "source": "wikipedia",
+   "source_title": "Golden hour (photography)",
+   "url": "https://en.wikipedia.org/wiki/Golden_hour_(photography)",
+   "day": "2026-12-26",
+   "used": 1,
+   "score": 0.0,
+   "last_used": "2026-12-26@14"
+  },
+  {
+   "id": "0a6fe4e6d8",
+   "kind": "colour",
+   "name": "Shadowless Twilight Blue Ambient Wash",
+   "how": "Eliminate all hard direct key lights and flood the scene in soft, indirect deep-blue overhead ambient illumination to create an eerie twilight atmosphere.",
+   "check": "The frame exhibits a uniform, cold blue color scheme completely free of sharp shadow cast lines.",
+   "source": "wikipedia",
+   "source_title": "Golden hour (photography)",
+   "url": "https://en.wikipedia.org/wiki/Golden_hour_(photography)",
+   "day": "2026-12-26",
+   "used": 1,
+   "score": 0.0,
+   "last_used": "2026-12-26@14"
+  },
+  {
+   "id": "07d36eeb7e",
+   "kind": "lighting",
+   "name": "Low Contrast Diffuse Skylight Balance",
+   "how": "Use a broad indirect overhead bounce to closely match a gentle low-angle key, narrowing the lighting ratio to prevent deep shadow crushing.",
+   "check": "Shadowed background regions retain subtle texture and tone without overexposing frontal highlights.",
+   "source": "wikipedia",
+   "source_title": "Golden hour (photography)",
+   "url": "https://en.wikipedia.org/wiki/Golden_hour_(photography)",
+   "day": "2026-12-26",
+   "used": 0,
+   "score": 0.0
   }
  ],
  "days": {
@@ -417,6 +458,12 @@
   "2026-12-25": {
    "sources": [],
    "new": 0
+  },
+  "2026-12-26": {
+   "sources": [
+    "wikipedia"
+   ],
+   "new": 3
   }
  },
  "uses": {
@@ -619,6 +666,12 @@
    "bee840124d",
    "795920b3ee",
    "d74d923496"
+  ],
+  "2026-12-26@14": [
+   "7c70fe79ab",
+   "be094be717",
+   "0a6fe4e6d8",
+   "4ffb461061"
   ]
  },
  "studied": [
@@ -639,6 +692,8 @@
   "writer:Satyajit Ray and Subrata Mitra (bounce light, Pather Panchali, Jalsaghar)",
   "wiki:Chiaroscuro",
   "wiki:Jump scare",
-  "writer:Mario Bava (Black Sabbath colour lighting)"
+  "writer:Mario Bava (Black Sabbath colour lighting)",
+  "writer:Bengali film Bhooter Bhabishyat",
+  "wiki:Golden hour (photography)"
  ]
 }
