@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <g id="bg-ground">
+    <!-- Ground / road base -->
+    <path d="M0 320 H400 V400 H0 Z" fill="#4f7a4a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <path d="M0 340 H400 V400 H0 Z" fill="#285c3b" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  </g>
+
+  <g id="gate-structure">
+    <!-- Brick/concrete gate pillars in warm browns & cdb592 -->
+    <path d="M20 120 H90 V400 H20 Z" fill="#8e5e44" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <path d="M30 130 H80 V390 H30 Z" fill="#cdb592" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <!-- Pillar top cap -->
+    <path d="M10 100 H100 V120 H10 Z" fill="#6e5440" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    
+    <!-- Iron gate bars -->
+    <path d="M90 180 H140 V380 H90 Z" fill="none" />
+    <line x1="90" y1="180" x2="90" y2="400" stroke="#1b1410" stroke-width="5" />
+    <line x1="105" y1="180" x2="105" y2="400" stroke="#1b1410" stroke-width="5" />
+    <line x1="120" y1="180" x2="120" y2="400" stroke="#1b1410" stroke-width="5" />
+    <line x1="135" y1="180" x2="135" y2="400" stroke="#1b1410" stroke-width="5" />
+    <line x1="90" y1="220" x2="140" y2="220" stroke="#1b1410" stroke-width="5" />
+    <line x1="90" y1="300" x2="140" y2="300" stroke="#1b1410" stroke-width="5" />
+  </g>
+
+  <g id="police-van">
+    <!-- Drop shadow underneath van -->
+    <ellipse cx="270" cy="385" rx="100" ry="15" fill="#1b1410" opacity="0.3" />
+
+    <!-- Wheels -->
+    <circle cx="200" cy="365" r="30" fill="#1b1410" stroke="#1b1410" stroke-width="5" />
+    <circle cx="200" cy="365" r="15" fill="#cdb592" stroke="#1b1410" stroke-width="5" />
+
+    <circle cx="330" cy="365" r="30" fill="#1b1410" stroke="#1b1410" stroke-width="5" />
+    <circle cx="330" cy="365" r="15" fill="#cdb592" stroke="#1b1410" stroke-width="5" />
+
+    <!-- Main van body (Dark Blue - Indian Police style) -->
+    <path d="M 150 350 
+             L 150 260 
+             Q 150 240 170 240 
+             L 360 240 
+             Q 380 240 380 260 
+             L 380 350 
+             Z" 
+          fill="#1a3550" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+    <!-- Cel-shading / lower panel tone -->
+    <path d="M 150 310 H 380 V 350 H 150 Z" fill="#122436" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+    <!-- Cabin / Windshield & Windows -->
+    <!-- Front windshield area -->
+    <path d="M 310 245 L 360 245 Q 375 245 375 260 L 375 305 L 310 305 Z" fill="#fff5cc" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    
+    <!-- Side windows -->
+    <path d="M 230 245 H 295 V 305 H 230 Z" fill="#fff5cc" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <path d="M 160 245 H 215 V 305 H 160 Z" fill="#fff5cc" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+    <!-- Van Doors & Panels details -->
+    <line x1="223" y1="245" x2="223" y2="350" stroke="#1b1410" stroke-width="5" />
+    <line x1="302" y1="245" x2="302" y2="350" stroke="#1b1410" stroke-width="5" />
+
+    <!-- Headlight -->
+    <path d="M 375 290 H 385 V 315 H 375 Z" fill="#fff5cc" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+    <!-- Front Grille -->
+    <path d="M 378 320 H 388 V 345 H 378 Z" fill="#6e5440" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <line x1="383" y1="320" x2="383" y2="345" stroke="#1b1410" stroke-width="3" />
+
+    <!-- Police Roof Light Bar -->
+    <path d="M 255 220 H 285 V 240 H 255 Z" fill="#6e5440" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <!-- Red/Blue emergency lenses -->
+    <path d="M 258 223 H 269 V 237 H 258 Z" fill="#d93838" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <path d="M 271 223 H 282 V 237 H 271 Z" fill="#387cd9" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Bumpers -->
+    <path d="M 145 335 H 153 V 355 H 145 Z" fill="#6e5440" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <path d="M 377 335 H 385 V 355 H 377 Z" fill="#6e5440" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  </g>
+</svg>

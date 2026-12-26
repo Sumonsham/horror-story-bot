@@ -1,0 +1,679 @@
+{
+ "era": "modern",
+ "modern": true,
+ "scenes": [
+  {
+   "i": 0,
+   "world": "ghar",
+   "room": "studio",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 23.5,
+   "weather": "clear",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium shot of the sound recordist and photographer in a dim studio",
+   "staging": {
+    "people": {
+     "সুব্রত": {
+      "where": "at_counter",
+      "posture": "sit",
+      "holds": "phone"
+     },
+     "দেবু": {
+      "where": "at_counter",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "lamp_post",
+    "shelter": true
+   },
+   "show": [
+    "red glowing ON AIR lamp on audio console",
+    "black headphones resting on the mixing desk",
+    "audio waveform moving across computer monitor",
+    "soundproof acoustic foam panels on walls"
+   ],
+   "variant": 34,
+   "angle": 0
+  },
+  {
+   "i": 1,
+   "world": "village_road",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 16.5,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "wide tracking shot of a broken-down motorbike on a misty dirt road",
+   "staging": {
+    "people": {
+     "সুব্রত": {
+      "where": "roadside",
+      "posture": "stand",
+      "holds": "bag"
+     },
+     "দেবু": {
+      "where": "roadside",
+      "posture": "",
+      "holds": "stick"
+     }
+    },
+    "light": "daylight",
+    "shelter": false
+   },
+   "show": [
+    "thick white winter fog covering a dirt track",
+    "flat motorcycle tire stuck in muddy cart ruts",
+    "metal camera tripod leaning against a bamboo fence",
+    "dry wild grass lining the roadside"
+   ],
+   "variant": 84,
+   "angle": 0
+  },
+  {
+   "i": 2,
+   "world": "zamindar_bari",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 17.5,
+   "weather": "fog",
+   "setpiece": "lamppost",
+   "shot_style": "tense",
+   "camera": "medium push-in shot toward a rusty iron gate in the fog",
+   "staging": {
+    "people": {
+     "সুব্রত": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "bag"
+     },
+     "দেবু": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "stick"
+     }
+    },
+    "light": "moon",
+    "shelter": false
+   },
+   "show": [
+    "rusted iron plantation gate covered in moss",
+    "fading tin signboard mounted over rotten wood",
+    "endless rows of pineapple plants fading into fog",
+    "distant dim lantern glowing inside a shed"
+   ],
+   "variant": 78,
+   "angle": 0
+  },
+  {
+   "i": 3,
+   "world": "village_courtyard",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 18.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "low angle medium shot of a watchman emerging from thick courtyard fog",
+   "staging": {
+    "people": {
+     "সুব্রত": {
+      "where": "open_ground",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "দেবু": {
+      "where": "open_ground",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "রুহিম": {
+      "where": "open_ground",
+      "posture": "walk",
+      "holds": "stick"
+     }
+    },
+    "light": "lantern",
+    "shelter": false
+   },
+   "show": [
+    "rotting pineapples scattered on muddy ground",
+    "thick swirling ground fog across the courtyard",
+    "rough bamboo machaan scaffolding overhead",
+    "wooden staff held by an approaching watchman"
+   ],
+   "variant": 70,
+   "angle": 0
+  },
+  {
+   "i": 4,
+   "world": "ghar",
+   "room": "office",
+   "exterior": "zamindar_bari",
+   "establish": true,
+   "throne": false,
+   "hour": 18.5,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "two-shot on a damp plantation veranda under dim lantern light",
+   "staging": {
+    "people": {
+     "সুব্রত": {
+      "where": "veranda",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "রুহিম": {
+      "where": "veranda",
+      "posture": "stand",
+      "holds": "stick"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "peeling wooden porch pillars",
+    "hurricane lantern casting long shadows",
+    "muddy boot prints stamped on the veranda floor",
+    "sharp pointed iron spike attached to a wooden walking stick"
+   ],
+   "variant": 22,
+   "angle": 0
+  },
+  {
+   "i": 5,
+   "world": "ghar",
+   "room": "office",
+   "exterior": "zamindar_bari",
+   "establish": false,
+   "throne": false,
+   "hour": 19.75,
+   "weather": "wind",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "close-up panning shot following a flashlight beam across a dirty window",
+   "staging": {
+    "people": {
+     "সুব্রত": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "torch"
+     },
+     "দেবু": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "",
+    "shelter": true
+   },
+   "show": [
+    "cracked glass window pane facing pineapple fields",
+    "LED pocket torch beam cutting through darkness",
+    "peeling whitewashed walls with damp patches",
+    "shattered window latch swinging in cold wind"
+   ],
+   "variant": 56,
+   "angle": 1
+  },
+  {
+   "i": 6,
+   "world": "ghar",
+   "room": "office",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 20.25,
+   "weather": "clear",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "high-angle medium shot revealing dusty shoes piled beneath a wooden table",
+   "staging": {
+    "people": {
+     "সুব্রত": {
+      "where": "on_floor",
+      "posture": "",
+      "holds": "none"
+     },
+     "দেবু": {
+      "where": "on_floor",
+      "posture": "squat",
+      "holds": "torch"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "old teak wooden table with broken drawer",
+    "leather-bound register book filled with thumbprints",
+    "eleven pairs of dusty rubber slippers and canvas shoes",
+    "dark sticky bloodstain smudged on the register page"
+   ],
+   "variant": 78,
+   "angle": 2
+  },
+  {
+   "i": 7,
+   "world": "ghar",
+   "room": "office",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 21.0,
+   "weather": "clear",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium shot from inside an office room looking out as a padlock clicks shut",
+   "staging": {
+    "people": {
+     "সুব্রত": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "রুহিম": {
+      "where": "doorway",
+      "posture": "walk",
+      "holds": "lantern"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "heavy iron latch sliding across wooden door frame",
+    "rusty padlock hanging from outside door hasp",
+    "flickering lantern casting distorted shadow on wall",
+    "dark hallway leading into the plantation interior"
+   ],
+   "variant": 28,
+   "angle": 3
+  },
+  {
+   "i": 8,
+   "world": "ghar",
+   "room": "office",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 22.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium tracking shot of a white-shrouded figure appearing in a dark room",
+   "staging": {
+    "people": {
+     "সুব্রত": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "দেবু": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "frost crystals forming geometric patterns on glass",
+    "heavy iron door bolt sliding open by itself",
+    "white burial shroud draped over a skeletal figure",
+    "hollow black eye sockets gleaming in pale lantern light"
+   ],
+   "variant": 25,
+   "angle": 4
+  },
+  {
+   "i": 9,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "zamindar_bari",
+   "establish": false,
+   "throne": false,
+   "hour": 22.5,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "wide angle shot inside a dark fruit-packing shed illuminated by camera flash",
+   "staging": {
+    "people": {
+     "দেবু": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "torch"
+     }
+    },
+    "light": "",
+    "shelter": true
+   },
+   "show": [
+    "broken wooden door of the fruit packing shed",
+    "heavy iron cage bars twisted with deep claw marks",
+    "dark wet mud caked across the interior floor",
+    "camera flash burst revealing terrifying cage interior"
+   ],
+   "variant": 60,
+   "angle": 0
+  },
+  {
+   "i": 10,
+   "world": "ghar",
+   "room": "office",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 23.0,
+   "weather": "clear",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "close-up shot of a running cassette recorder capturing faint static audio",
+   "staging": {
+    "people": {
+     "সুব্রত": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "দেবু": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "portable cassette tape recorder spinning reels",
+    "black audio headphones lying on wooden tabletop",
+    "sweat droplets glistening on frightened forehead",
+    "thick iron padlock securing the heavy wooden door"
+   ],
+   "variant": 22,
+   "angle": 0
+  },
+  {
+   "i": 11,
+   "world": "ghar",
+   "room": "studio",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 23.25,
+   "weather": "clear",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "extreme close-up on spinning tape recorder reels and audio waveforms",
+   "staging": {
+    "people": {
+     "সুব্রত": {
+      "where": "at_counter",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lamp_post",
+    "shelter": true
+   },
+   "show": [
+    "audio console meters pulsing with static noise",
+    "magnetic cassette tape reels spinning slowly",
+    "headphone cord coiled across a dusty desk",
+    "faint electromagnetic sine wave on a small screen"
+   ],
+   "variant": 34,
+   "angle": 0
+  },
+  {
+   "i": 12,
+   "world": "ghar",
+   "room": "office",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 23.75,
+   "weather": "wind",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium action shot of two men using a crowbar to smash window bars",
+   "staging": {
+    "people": {
+     "সুব্রত": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "stick"
+     },
+     "দেবু": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "stick"
+     },
+     "রুহিম": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "stick"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "rusted iron window grilles bending under heavy force",
+    "heavy metal tire iron smashing against wooden frame",
+    "long skeletal green arms reaching through window fog",
+    "shattered wooden splinters flying across the room"
+   ],
+   "variant": 22,
+   "angle": 0
+  },
+  {
+   "i": 13,
+   "world": "zamindar_bari",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 24.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "wide dynamic shot of a shadowy figure being dragged into the foggy yard",
+   "staging": {
+    "people": {
+     "সুব্রত": {
+      "where": "veranda",
+      "posture": "run",
+      "holds": "none"
+     },
+     "দেবু": {
+      "where": "veranda",
+      "posture": "run",
+      "holds": "none"
+     },
+     "রুহিম": {
+      "where": "veranda",
+      "posture": "lie",
+      "holds": "none"
+     }
+    },
+    "light": "moon",
+    "shelter": false
+   },
+   "show": [
+    "shattered wooden walking stick snapped in half",
+    "skeletal green hands lifting a screaming man into air",
+    "thick ground fog swirling around plantation veranda",
+    "broken window frame with hanging iron shards"
+   ],
+   "variant": 78,
+   "angle": 0
+  },
+  {
+   "i": 14,
+   "world": "zamindar_bari",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": null,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "low-angle tracking shot running through sharp pineapple bushes",
+   "staging": {
+    "people": {
+     "সুব্রত": {
+      "where": "open_ground",
+      "posture": "run",
+      "holds": "none"
+     },
+     "দেবু": {
+      "where": "open_ground",
+      "posture": "run",
+      "holds": "none"
+     }
+    },
+    "light": "moon",
+    "shelter": false
+   },
+   "show": [
+    "sharp pineapple leaf edges tearing fabric and skin",
+    "blood droplets staining wild grass along dirt path",
+    "dense foggy darkness swallowing plantation rows",
+    "heavy iron cage door slamming shut in the distance"
+   ],
+   "variant": 27,
+   "angle": 1
+  },
+  {
+   "i": 15,
+   "world": "village_road",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": null,
+   "weather": "fog",
+   "setpiece": "lamppost",
+   "shot_style": "tense",
+   "camera": "wide shot of two figures breaking through plantation bushes onto a highway",
+   "staging": {
+    "people": {
+     "সুব্রত": {
+      "where": "roadside",
+      "posture": "run",
+      "holds": "none"
+     },
+     "দেবু": {
+      "where": "roadside",
+      "posture": "run",
+      "holds": "none"
+     }
+    },
+    "light": "",
+    "shelter": false
+   },
+   "show": [
+    "asphalt highway shining under dim roadside lights",
+    "concrete entrance archway of the pineapple farm",
+    "thick swirling mist parting near the highway edge",
+    "dark forest silhouette against a pale night sky"
+   ],
+   "variant": 84,
+   "angle": 0
+  },
+  {
+   "i": 16,
+   "world": "ghar",
+   "room": "office",
+   "exterior": "zamindar_bari",
+   "establish": false,
+   "throne": false,
+   "hour": 9.0,
+   "weather": "clear",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium shot inside a packing shed showing police inspecting an iron cage in daylight",
+   "staging": {
+    "people": {
+     "সুব্রত": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "দেবু": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "daylight",
+    "shelter": true
+   },
+   "show": [
+    "police officer examining broken iron cage bars",
+    "human skeletal remains piled inside rusted cage",
+    "blood-soaked cloth amulet lying on damp soil",
+    "rotten wooden signboard collapsing from plantation arch"
+   ],
+   "variant": 22,
+   "angle": 0
+  },
+  {
+   "i": 17,
+   "world": "ghar",
+   "room": "studio",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": null,
+   "weather": "clear",
+   "setpiece": "",
+   "shot_style": "reverent",
+   "camera": "close-up shot focusing on red studio warning light fading into darkness",
+   "staging": {
+    "people": {
+     "সুব্রত": {
+      "where": "at_counter",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "দেবু": {
+      "where": "at_counter",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "lamp_post",
+    "shelter": true
+   },
+   "show": [
+    "soundproof recording booth with acoustic foam walls",
+    "glowing red ON AIR studio warning lamp",
+    "cassette tape recorder resting on sound mixing desk",
+    "pair of glowing red eyes peering through glass window"
+   ],
+   "variant": 34,
+   "angle": 0
+  }
+ ],
+ "by": "gemini",
+ "key": "344e0ab047bf7e2e"
+}

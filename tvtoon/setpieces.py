@@ -42,7 +42,8 @@ LINE = (0.12, 0.09, 0.07)
 
 SHOPS = {   # kind: (place words, seller words)
     "tea": (r"চায়ের দোকান|চা-দোকান|চা দোকান|চায়ের ঠেক|চায়ের গুমটি|চা-এর দোকান|চাওয়ালা|চা-ওয়ালা|চা বিক্রি|"
-            r"tea stall|tea shop|tea-stall|tea-shop|chai stall|tea seller|चाय की दुकान|चाय की टपरी|चायवाला",
+            r"tea stall|tea shop|tea-stall|tea-shop|tea shack|tea hut|tea kiosk|chai stall|tea seller|চায়ের ঝুপড়ি|"
+            r"ঝুপড়ি চায়ের|চায়ের স্টল|চায়ের কেবিন|चाय की दुकान|चाय की टपरी|चायवाला",
             r"চাওয়ালা|চা-ওয়ালা|tea seller|चायवाला"),
     "sweets": (r"মিষ্টির দোকান|মিষ্টান্ন ভাণ্ডার|ময়রা|ময়রার|মিষ্টির দোকানে|sweet shop|sweetshop|sweet stall|halwai|"
                r"मिठाई की दुकान|हलवाई", r"ময়রা|halwai|हलवाई|sweet seller"),
@@ -80,7 +81,7 @@ SELLER_RX = {k: re.compile(v[1], re.I) for k, v in SHOPS.items()}
 THING_RX = {k: re.compile(v, re.I) for k, v in THINGS.items()}
 CITY = re.compile(r"(শহর|কলকাতা|মোড়|বাজার|city|town|kolkata|market|street)", re.I)
 SELLERS = ("ramu_chowkidar", "haripada", "bhattacharya", "abhishek", "ojha")
-INDOOR_LOCS = ("ghar", "sky", "boat", "train_inside", "bus_inside", "tram_inside")
+INDOOR_LOCS = ("ghar", "sky", "boat", "train_inside", "bus_inside", "tram_inside", "car_inside")
 NAMES_EN = {"tea": "tea stall", "sweets": "sweet shop", "grocery": "grocery shop", "paan": "paan shop",
             "vegetables": "vegetable stall", "fish": "fish stall", "tailor": "tailor's shop", "shop": "small shop",
             "foodcart": "street-food cart",

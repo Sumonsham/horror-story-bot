@@ -1223,3 +1223,37 @@ def test_raja_sits_on_his_throne_and_rooms_have_own_things():
                       "size": [320, 180], "cast": [], "beats": [{"pause": 3}], "look": "horror", "part_text": "",
                       "subtitles": False}).render_frame(1.0).astype(int)
     assert np.abs(room(3) - room(10)).mean() > 0.5
+
+
+def test_car_inside_story():
+    """(19 Dec 2026) a story inside a car is drawn inside a car: seated, the driver at the wheel, a tea stall outside"""
+    from tvtoon import story as ST, scene as SC
+    story = {"title": "লাল গাড়ি", "characters": [{"name": "Subho", "gender": "male", "age": 24},
+                                                   {"name": "Rik", "gender": "male", "age": 20}],
+             "scenes": [{"place": "Inside parked red car near a tea shack at night",
+                         "action": "Subho drives the car; Rik sips tea",
+                         "lines": [{"speaker": "Rik", "text": "শুভ, চা শেষ কর।"},
+                                   {"speaker": "Subho", "text": "চল, এবার যাই।"}]}]}
+    ep = ST.episode_from_story(story)
+    sp = ep["scenes"][0]
+    assert sp["location"] == "car_inside" and sp["world"]["colour"] == "#b3262a" and not sp["world"]["moving"]
+    sc = SC.Scene(dict(sp, size=[480, 270]))
+    assert all(pf.sits and not pf.moves for pf in sc.perf.values())
+    assert sc.render_frame(1.0) is not None
+
+
+def test_carriage_is_not_a_car():
+    # (22 Dec 2026) 'Inside the carriage' matched 'inside car' - five train scenes were drawn in a red car
+    from tvtoon.story import place_of
+    assert place_of("ENGLISH: Inside the carriage near the sliding iron door") != "car_inside"
+    assert place_of("interior of vintage wooden railway carriage") == "train_inside"
+    assert place_of("inside the car on the highway") == "car_inside"
+    assert place_of("গাড়ির ভেতর রাতে") == "car_inside"
+
+
+def test_small_hours_are_night():
+    from tvtoon import world as W
+    for h in (0.5, 2.33, 3.17):
+        assert W.tod_palette(h)[3] < -0.3, h
+    assert W.tod_palette(4.5)[3] < -0.2
+    assert W.tod_palette(9.0)[3] > 0.9

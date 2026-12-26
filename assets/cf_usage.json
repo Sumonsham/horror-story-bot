@@ -79,5 +79,96 @@
   "accounts": {
    "1": 14
   }
+ },
+ "2026-12-19": {
+  "requests": 10,
+  "ok": 9,
+  "errors": {
+   "quota": 1
+  },
+  "models": {
+   "flux-2-klein-4b": 10
+  },
+  "accounts": {
+   "1": 4,
+   "2": 6
+  }
+ },
+ "2026-12-20": {
+  "requests": 10,
+  "ok": 10,
+  "errors": {},
+  "models": {
+   "flux-2-klein-4b": 10
+  },
+  "accounts": {
+   "1": 10
+  }
+ },
+ "2026-12-21": {
+  "requests": 15,
+  "ok": 15,
+  "errors": {},
+  "models": {
+   "flux-2-klein-4b": 15
+  },
+  "accounts": {
+   "1": 15
+  }
+ },
+ "2026-12-22": {
+  "requests": 10,
+  "ok": 10,
+  "errors": {},
+  "models": {
+   "flux-2-klein-4b": 10
+  },
+  "accounts": {
+   "1": 10
+  }
+ },
+ "2026-12-23": {
+  "requests": 10,
+  "ok": 10,
+  "errors": {},
+  "models": {
+   "flux-2-klein-4b": 10
+  },
+  "accounts": {
+   "1": 10
+  }
+ },
+ "2026-12-24": {
+  "requests": 12,
+  "ok": 12,
+  "errors": {},
+  "models": {
+   "flux-2-klein-4b": 12
+  },
+  "accounts": {
+   "1": 12
+  }
+ },
+ "2026-12-25": {
+  "requests": 10,
+  "ok": 10,
+  "errors": {},
+  "models": {
+   "flux-2-klein-4b": 10
+  },
+  "accounts": {
+   "1": 10
+  }
+ },
+ "2026-12-26": {
+  "requests": 7,
+  "ok": 7,
+  "errors": {},
+  "models": {
+   "flux-2-klein-4b": 7
+  },
+  "accounts": {
+   "1": 7
+  }
  }
 }

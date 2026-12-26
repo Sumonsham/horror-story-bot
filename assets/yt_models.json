@@ -722,10 +722,4744 @@
     "plot_two_lines": "Four friends go to a haunted cremation ground at midnight to play the Charlie Charlie game inside their car. They face escalating paranormal events, mysterious handprints, and a dead car battery as the spirit refuses to let them leave.",
     "not_our_kind": false
    }
+  },
+  "2026-12-20@14": {
+   "id": "-_NU-W_CdKY",
+   "title": "চার বার ডাকলে মানুষ? আমাকে ডাকল ১৩ বার | নিশির ডাক",
+   "views": 1066070,
+   "day": "2026-12-20",
+   "blueprint": {
+    "premise_kind": "a family in a remote village learns a lethal rule about night ghosts calling their names, but a twist in the counting claims a victim",
+    "structure": [
+     "introduction of the 13-call legend",
+     "the mother teaches the protagonist the counting rule: three calls mean ghost, four mean human",
+     "an eerie winter night in a village house with no electricity",
+     "the father returns home late after a bus breakdown in fog",
+     "a voice calls the boy's name from outside the door",
+     "the boy counts the calls as they increase past the safe number",
+     "the mother intervenes, realizing the voice touched the boy or used the wrong number",
+     "the final tragic realization that the ghost touches rather than calls safely"
+    ],
+    "hook": "an eerie narrator voice whispers a terrifying legend of a nocturnal ghost that calls your name 13 times, establishing an immediate spine-chilling atmosphere.",
+    "setting": "a remote village house surrounded by bamboo groves and a pond, during cold winter nights.",
+    "era": "modern rural Bengal with electricity outages and mobile phones.",
+    "mood": "suspenseful, claustrophobic, eerie, and tragic.",
+    "pacing": "slow burn building tension through counting and silence.",
+    "characters": [
+     {
+      "role": "montu (boy)",
+      "gender": "male",
+      "age": 11,
+      "build": "average",
+      "height": "short",
+      "skin": "brown",
+      "hair": "short black under red wool cap",
+      "face": "round innocent face with wide terrified eyes",
+      "clothes": "beige sweater, striped shawl",
+      "colours": [
+       "#d4a373",
+       "#e63946",
+       "#1d3557"
+      ],
+      "accessories": "wool cap, hurricane lantern",
+      "manner": "nervous, obedient, counts silently",
+      "ghost_form": null
+     },
+     {
+      "role": "mother",
+      "gender": "female",
+      "age": 35,
+      "build": "average",
+      "height": "average",
+      "skin": "wheatish",
+      "hair": "black tied in a bun with red bindi",
+      "face": "caring yet stern",
+      "clothes": "green blouse, maroon saree",
+      "colours": [
+       "#2b9348",
+       "#9b2226",
+       "#001219"
+      ],
+      "accessories": "red bindi, gold hoop earrings",
+      "manner": "protective, strict about village rules",
+      "ghost_form": null
+     },
+     {
+      "role": "dadi (grandmother)",
+      "gender": "female",
+      "age": 70,
+      "build": "thin",
+      "height": "short",
+      "skin": "dark",
+      "hair": "white hair covered with white veil",
+      "face": "wrinkled, sharp observant eyes",
+      "clothes": "purple wrapper with golden border",
+      "colours": [
+       "#560bad",
+       "#480caef",
+       "#f77f00"
+      ],
+      "accessories": "white veil",
+      "manner": "wise, strict, carries generational ghost lore",
+      "ghost_form": null
+     },
+     {
+      "role": "father",
+      "gender": "male",
+      "age": 40,
+      "build": "average",
+      "height": "tall",
+      "skin": "brown",
+      "hair": "short black with grey temples",
+      "face": "thin moustache, kind eyes",
+      "clothes": "white kurta, grey vest, green muffler",
+      "colours": [
+       "#f8f9fa",
+       "#6c757d",
+       "#2d6a4f"
+      ],
+      "accessories": "jilapi basket, jhola bag",
+      "manner": "tired worker returning home late",
+      "ghost_form": null
+     }
+    ],
+    "places": [
+     {
+      "name": "village mud house interior",
+      "look": "brown wooden walls, wooden door with horizontal bolt, raised wooden beds (khat), shelf with clay pots, warm yellow glow from hurricane lantern."
+     },
+     {
+      "name": "bamboo grove pathway",
+      "look": "dense green vertical bamboo stalks under a starry night sky, misty path, dim moonlight."
+     },
+     {
+      "name": "jute mill in khulna",
+      "look": "large brown brick industrial building with tall twin chimneys and small barred windows."
+     }
+    ],
+    "vehicles": [
+     {
+      "name": "local bus",
+      "look": "green body with yellow tinted windows, rural passenger transport."
+     }
+    ],
+    "props": [
+     {
+      "name": "hurricane lantern",
+      "look": "brown metallic frame with glass chimney emitting warm yellow-white flame."
+     },
+     {
+      "name": "wooden spinning top (latim)",
+      "look": "colorful wooden top with red, yellow, green bands and a metal tip."
+     },
+     {
+      "name": "jilapi basket",
+      "look": "woven bamboo container filled with orange spiral sweet jilapis."
+     }
+    ],
+    "look": "2D vector cartoon animation with clean dark outlines, flat coloring with minimal soft gradients, and atmospheric dark background lighting.",
+    "backgrounds": [
+     {
+      "place": "night village exterior",
+      "layers": "dark blue gradient sky with stars / distant dark grey hills / mud house with lit yellow windows / foreground grass and misty fog",
+      "colours": [
+       "#0b090a",
+       "#161a1d",
+       "#374151",
+       "#d4a373"
+      ],
+      "light": "warm yellow window glow and hurricane lantern",
+      "moving": "drifting white mist and falling rain/dew drops"
+     }
+    ],
+    "board": [
+     {
+      "t": "0:00",
+      "shot": "medium",
+      "place": "indoor house",
+      "who": "montu and door",
+      "action": "montu stands near a closed wooden door with sound waves emanating from outside",
+      "camera": "still"
+     },
+     {
+      "t": "0:02",
+      "shot": "wide",
+      "place": "village house exterior",
+      "who": "house and lemon tree",
+      "action": "night view of house with glowing windows and a dark shadowy figure appearing at the door",
+      "camera": "still"
+     },
+     {
+      "t": "0:07",
+      "shot": "close-up",
+      "place": "outdoor",
+      "who": "father",
+      "action": "father looks directly with worried eyes",
+      "camera": "still"
+     },
+     {
+      "t": "0:09",
+      "shot": "close-up",
+      "place": "indoor",
+      "who": "montu",
+      "action": "montu sweats in fear beside a lantern",
+      "camera": "still"
+     },
+     {
+      "t": "0:14",
+      "shot": "close-up",
+      "place": "indoor",
+      "who": "dadi",
+      "action": "dadi stares blankly with wide eyes",
+      "camera": "still"
+     },
+     {
+      "t": "0:18",
+      "shot": "close-up",
+      "place": "abstract dark",
+      "who": "two hands",
+      "action": "a ghost hand places itself over a human hand",
+      "camera": "still"
+     },
+     {
+      "t": "0:22",
+      "shot": "wide",
+      "place": "village exterior",
+      "who": "house",
+      "action": "sound waves pulse from the front door at night",
+      "camera": "still"
+     },
+     {
+      "t": "0:24",
+      "shot": "medium",
+      "place": "indoor bedroom",
+      "who": "montu",
+      "action": "montu stands inside looking up at a barred window",
+      "camera": "still"
+     },
+     {
+      "t": "0:27",
+      "shot": "wide",
+      "place": "bamboo grove",
+      "who": "montu from behind",
+      "action": "montu walks alone down a path flanked by bamboo stalks",
+      "camera": "still"
+     },
+     {
+      "t": "0:32",
+      "shot": "medium",
+      "place": "indoor",
+      "who": "mother and montu",
+      "action": "mother stands talking to montu about the ghost calling rules",
+      "camera": "still"
+     }
+    ],
+    "why_watched": "engaging rural folklore premise combined with a clever counting puzzle and high suspense storytelling.",
+    "plot_two_lines": "a young boy in a village learns the lethal ghost rule where a spirit calls three times but a human calls four times. tragedy strikes on a cold winter night when the ghost tricks the family.",
+    "not_our_kind": false
+   }
+  },
+  "2026-12-20@20": {
+   "id": "oaAgoq9xpAg",
+   "title": "ডাইনির পিঠে ও ৭ বাঁদর | Dainir Pithe O 7 Bador | Bangla Bhuter Cartoon | Bangla Notun Cartoon |Daini",
+   "views": 263128,
+   "day": "2026-12-20",
+   "blueprint": {
+    "premise_kind": "ghostly caretakers hunting food for their demon master in a haunted village",
+    "structure": [
+     "demon master demands human children as food",
+     "ghosts hunt children across the village at night",
+     "ghosts capture children and lock them up",
+     "ghosts cook special dishes using children as ingredients",
+     "heroes try to rescue the children",
+     "epic battle between ghosts and heroes in the underworld",
+     "ghosts defeated and trapped in the underworld",
+     "children rescued and reunited with families"
+    ],
+    "hook": "a terrifying green-skulled demon with a gaping mouth threatens children in the dark village",
+    "setting": "village forest at night",
+    "era": "mythological rural setting",
+    "mood": "horrific and tense",
+    "pacing": "fast-paced and thrilling",
+    "characters": [
+     {
+      "role": "demon master",
+      "gender": "female",
+      "age": 100,
+      "build": "skeletal",
+      "height": "tall",
+      "skin": "green",
+      "hair": "covered",
+      "face": "skull face with gaping jaw",
+      "clothes": "white saree with red border",
+      "colours": [
+       "#228B22",
+       "#FFFFFF"
+      ],
+      "accessories": "red bindi, bangles",
+      "manner": "creepy floating movement, loud roaring laughs",
+      "ghost_form": "skeleton with green rotting flesh and sharp teeth"
+     },
+     {
+      "role": "hero monkey",
+      "gender": "male",
+      "age": 30,
+      "build": "athletic",
+      "height": "average",
+      "skin": "blue",
+      "hair": "short blue hair",
+      "face": "determined monkey face",
+      "clothes": "yellow skirt, white vest",
+      "colours": [
+       "#0000FF",
+       "#FFFF00"
+      ],
+      "accessories": "white necklace, bag",
+      "manner": "quick running, brave fighting",
+      "ghost_form": null
+     },
+     {
+      "role": "demon assistant 1",
+      "gender": "male",
+      "age": 80,
+      "build": "thin",
+      "height": "short",
+      "skin": "blue",
+      "hair": "white hair",
+      "face": "wrinkled old face with long teeth",
+      "clothes": "white dhoti",
+      "colours": [
+       "#0000FF",
+       "#FFFFFF"
+      ],
+      "accessories": "sacred thread",
+      "manner": "sluggish crawling",
+      "ghost_form": "blue-skinned old ghost with sharp nails"
+     },
+     {
+      "role": "demon assistant 2",
+      "gender": "male",
+      "age": 70,
+      "build": "average",
+      "height": "average",
+      "skin": "dark grey",
+      "hair": "spiky hair",
+      "face": "large pointy ears, wide eyes",
+      "clothes": "black tunic with red belt",
+      "colours": [
+       "#333333",
+       "#FF0000"
+      ],
+      "accessories": "clay pots, axe",
+      "manner": "sneaking and flying",
+      "ghost_form": "grey spirit with giant ears and axe"
+     }
+    ],
+    "places": [
+     {
+      "name": "village courtyard",
+      "look": "thatched roof huts, bamboo fence, clay pots, hanging lanterns, mud floor"
+     },
+     {
+      "name": "underworld cave",
+      "look": "dark rocky cave, glowing blue crystals, stone altar, lava pools"
+     },
+     {
+      "name": "cookie village",
+      "look": "houses made of biscuits, cookie trees, sweet wells, colorful candy flowers"
+     }
+    ],
+    "vehicles": [],
+    "props": [
+     {
+      "name": "clay cooking pot",
+      "look": "brown clay pot over a wood fire"
+     },
+     {
+      "name": "axe",
+      "look": "iron blade with wooden handle"
+     },
+     {
+      "name": "metal cage",
+      "look": "round iron bars with golden lock"
+     }
+    ],
+    "look": "vibrant 2D digital animation, thick black outlines, dramatic shading, detailed rich backgrounds",
+    "backgrounds": [
+     {
+      "place": "forest at night",
+      "layers": "night sky / dark tree canopy / dense bushes / mud path",
+      "colours": [
+       "#001133",
+       "#003366",
+       "#006600"
+      ],
+      "light": "bright full moon and flickering lantern light",
+      "moving": "drifting smoke, swaying leaves, falling fireflies"
+     }
+    ],
+    "board": [
+     {
+      "t": "0:00",
+      "shot": "medium",
+      "place": "village courtyard",
+      "who": "demon master",
+      "action": "stands with wide open mouth laughing menacingly",
+      "camera": "still"
+     },
+     {
+      "t": "0:02",
+      "shot": "wide",
+      "place": "village courtyard",
+      "who": "demon master and monkey children",
+      "action": "demon throws children away one by one",
+      "camera": "pan"
+     },
+     {
+      "t": "0:05",
+      "shot": "close",
+      "place": "village courtyard",
+      "who": "demon master",
+      "action": "laughing with glowing red eyes",
+      "camera": "push-in"
+     },
+     {
+      "t": "0:11",
+      "shot": "wide",
+      "place": "underworld cave",
+      "who": "hero monkey and blue demon",
+      "action": "monkey runs towards blue demon in the cave",
+      "camera": "still"
+     },
+     {
+      "t": "0:15",
+      "shot": "medium",
+      "place": "underworld cave",
+      "who": "hero monkey",
+      "action": "monkey runs frantically across rocky ground",
+      "camera": "pan"
+     },
+     {
+      "t": "0:17",
+      "shot": "medium",
+      "place": "underworld cave",
+      "who": "blue demon",
+      "action": "demon grabs monkey by the waist",
+      "camera": "still"
+     },
+     {
+      "t": "0:21",
+      "shot": "close",
+      "place": "underworld cave",
+      "who": "blue demon",
+      "action": "demon gets rice powder thrown in his eyes",
+      "camera": "push-in"
+     },
+     {
+      "t": "0:24",
+      "shot": "wide",
+      "place": "underwater world",
+      "who": "hero monkey",
+      "action": "monkey arrives in underwater fish city",
+      "camera": "pan"
+     },
+     {
+      "t": "0:28",
+      "shot": "medium",
+      "place": "underwater world",
+      "who": "hero monkey",
+      "action": "monkey looks around confused at swimming crocodiles",
+      "camera": "still"
+     },
+     {
+      "t": "0:34",
+      "shot": "medium",
+      "place": "underwater world",
+      "who": "hero monkey and dolphin",
+      "action": "monkey rides on dolphin back",
+      "camera": "pan"
+     },
+     {
+      "t": "0:36",
+      "shot": "wide",
+      "place": "underwater throne room",
+      "who": "hero monkey and black fish monster",
+      "action": "monkey fights black fish monster with sword",
+      "camera": "still"
+     },
+     {
+      "t": "0:42",
+      "shot": "wide",
+      "place": "underworld cave",
+      "who": "demon master and assistants",
+      "action": "demons set themselves and captive on fire",
+      "camera": "still"
+     },
+     {
+      "t": "0:50",
+      "shot": "wide",
+      "place": "forest at night",
+      "who": "hero monkey and demon master",
+      "action": "monkey talks to demon master cooking food",
+      "camera": "still"
+     },
+     {
+      "t": "0:58",
+      "shot": "close",
+      "place": "forest at night",
+      "who": "food platters",
+      "action": "close up of tiger print pitha cakes",
+      "camera": "push-in"
+     },
+     {
+      "t": "1:00",
+      "shot": "medium",
+      "place": "forest at night",
+      "who": "hero monkey",
+      "action": "monkey boasts about winter food preparation",
+      "camera": "still"
+     },
+     {
+      "t": "1:09",
+      "shot": "medium",
+      "place": "forest at night",
+      "who": "demon master",
+      "action": "demon stirs cooking pot happily",
+      "camera": "still"
+     },
+     {
+      "t": "1:27",
+      "shot": "wide",
+      "place": "forest at night",
+      "who": "grey demon assistant",
+      "action": "grey demon arrives balancing clay pots on head",
+      "camera": "pan"
+     },
+     {
+      "t": "1:37",
+      "shot": "medium",
+      "place": "forest at night",
+      "who": "demons and monkey",
+      "action": "characters eating and celebrating",
+      "camera": "still"
+     },
+     {
+      "t": "1:45",
+      "shot": "drone",
+      "place": "forest village",
+      "who": "flying crow",
+      "action": "crow flies over village huts at night",
+      "camera": "pan"
+     },
+     {
+      "t": "1:49",
+      "shot": "medium",
+      "place": "village hut",
+      "who": "monkey children",
+      "action": "monkey children working with rice husker",
+      "camera": "still"
+     },
+     {
+      "t": "2:09",
+      "shot": "medium",
+      "place": "coconut yard",
+      "who": "monkey children",
+      "action": "children grating coconuts",
+      "camera": "still"
+     },
+     {
+      "t": "2:31",
+      "shot": "wide",
+      "place": "village courtyard",
+      "who": "monkey children",
+      "action": "children carrying supplies to cooking station",
+      "camera": "pan"
+     },
+     {
+      "t": "2:36",
+      "shot": "medium",
+      "place": "cooking station",
+      "who": "hero monkey",
+      "action": "monkey cooking pitha cakes in large pot",
+      "camera": "still"
+     },
+     {
+      "t": "3:01",
+      "shot": "close",
+      "place": "thatched roof",
+      "who": "black crow",
+      "action": "crow sits on roof talking maliciously",
+      "camera": "push-in"
+     },
+     {
+      "t": "3:34",
+      "shot": "wide",
+      "place": "village courtyard",
+      "who": "hero monkey and children",
+      "action": "monkey leaves to fetch jaggery, children stay back",
+      "camera": "still"
+     }
+    ],
+    "why_watched": "engaging mix of folk horror, colorful animation, and humorous demon antics",
+    "plot_two_lines": "a group of ghost caretakers try to feed their demon master with children, but monkey heroes defeat them and save the village kids.",
+    "not_our_kind": false
+   }
+  },
+  "2026-12-21@14": {
+   "id": "vkVeAtZUwoI",
+   "title": "হিম ভূত | Him  Vut । bangla new funny video | ab bangla tv",
+   "views": 953003,
+   "day": "2026-12-21",
+   "blueprint": {
+    "premise_kind": "a villager claims he roams at night with a female ghost, but the truth is revealed when villagers investigate",
+    "structure": [
+     "villagers mock a man who brags about roaming with a ghost",
+     "flashback to daytime farm work where men discuss ghosts",
+     "flashback to night when the braggart talks to his wife about his late-night habits",
+     "flashback to night on the road where another villager meets a ghost",
+     "present day: women discuss ghost sightings at the water tank",
+     "village meeting called by the leader",
+     "night raid on the banyan tree where the ghost is tied",
+     "unmasking the ghost and the braggart",
+     "twist reveal that the ghost was just a woman and the braggart was lying",
+     "comic resolution and dance celebration"
+    ],
+    "hook": "A dramatic opening confrontation in the dark village street sets up the ghost mystery immediately.",
+    "setting": "rural Bengali village, day and night",
+    "era": "modern rural",
+    "mood": "comedic horror",
+    "pacing": "fast comedic cuts",
+    "characters": [
+     {
+      "role": "village leader (moral)",
+      "gender": "male",
+      "age": 42,
+      "build": "stout",
+      "height": "average",
+      "skin": "wheatish",
+      "hair": "short curly black",
+      "face": "fake moustache, round glasses",
+      "clothes": "red kurta, white uttariya",
+      "colours": [
+       "#b22222",
+       "#ffffff"
+      ],
+      "accessories": "glasses",
+      "manner": "authoritative and dramatic"
+     },
+     {
+      "role": "braggart man (salim)",
+      "gender": "male",
+      "age": 20,
+      "build": "thin",
+      "height": "short",
+      "skin": "brown",
+      "hair": "short messy black",
+      "face": "young face",
+      "clothes": "purple t-shirt, check lungi, pink gamchha",
+      "colours": [
+       "#800080",
+       "#ffc0cb"
+      ],
+      "accessories": "gamchha",
+      "manner": "cocky and scared"
+     },
+     {
+      "role": "salim's wife (suraiya)",
+      "gender": "female",
+      "age": 18,
+      "build": "average",
+      "height": "short",
+      "skin": "wheatish",
+      "hair": "long black braid",
+      "face": "round face",
+      "clothes": "red-brown patterned saree",
+      "colours": [
+       "#a52a2a",
+       "#ffd700"
+      ],
+      "accessories": "gold earrings, bangles",
+      "manner": "scolding and curious"
+     },
+     {
+      "role": "female ghost",
+      "gender": "female",
+      "age": 20,
+      "build": "thin",
+      "height": "tall",
+      "skin": "fair",
+      "hair": "long loose black hair",
+      "face": "pale ghost makeup",
+      "clothes": "white saree",
+      "colours": [
+       "#ffffff",
+       "#f0f8ff"
+      ],
+      "accessories": "none",
+      "manner": "silent and eerie",
+      "ghost_form": "pale skin, white saree, long hair, tied to a banyan tree with jute sacks over head"
+     }
+    ],
+    "places": [
+     {
+      "name": "village banyan tree spot",
+      "look": "huge banyan tree with aerial roots, dark muddy ground, ropes tied around trunk, night lighting"
+     },
+     {
+      "name": "village house courtyard",
+      "look": "mud walls, thatched roof, cloth line with clothes, clay floor, hurricane lamp"
+     },
+     {
+      "name": "mustard field",
+      "look": "bright yellow mustard flowers, green crops, clear blue sky, distant trees"
+     }
+    ],
+    "vehicles": [],
+    "props": [
+     {
+      "name": "jute sack",
+      "look": "brown burlap grain sack used to cover the ghost's head"
+     },
+     {
+      "name": "hurricane lantern",
+      "look": "glass chimney with metal frame and handle"
+     }
+    ],
+    "look": "vibrant saturated colours, sharp digital video look, standard cartoon YouTube editing style",
+    "backgrounds": [
+     {
+      "place": "banyan tree at night",
+      "layers": "dark sky / massive tree branches / ground crowd",
+      "colours": [
+       "#000000",
+       "#006400",
+       "#191970"
+      ],
+      "light": "spotlight from below, moonlight",
+      "moving": "crowd shifting, wind in tree leaves"
+     }
+    ],
+    "board": [
+     {
+      "t": "0:00",
+      "shot": "medium",
+      "place": "village street at night",
+      "who": "village leader and crowd",
+      "action": "leader pointing and shouting at salim",
+      "camera": "still"
+     },
+     {
+      "t": "0:04",
+      "shot": "wide",
+      "place": "banyan tree",
+      "who": "salim and ghost",
+      "action": "ghost dancing under the tree while salim watches",
+      "camera": "pan"
+     },
+     {
+      "t": "0:09",
+      "shot": "medium",
+      "place": "village path",
+      "who": "villager boy and girl in red shawl",
+      "action": "boy pointing at ghost in fear",
+      "camera": "still"
+     },
+     {
+      "t": "0:15",
+      "shot": "wide",
+      "place": "banyan tree",
+      "who": "boy and ghost",
+      "action": "ghost standing silently by the tree",
+      "camera": "still"
+     },
+     {
+      "t": "0:20",
+      "shot": "medium",
+      "place": "village courtyard",
+      "who": "villagers capturing ghost",
+      "action": "villagers throwing a blanket over the ghost",
+      "camera": "shake"
+     },
+     {
+      "t": "0:28",
+      "shot": "wide",
+      "place": "mustard field",
+      "who": "three farmers",
+      "action": "farmers hoeing the field in daylight",
+      "camera": "drone"
+     }
+    ],
+    "why_watched": "combines village ghost lore with comical local humor and a twist reveal.",
+    "plot_two_lines": "A villager boasts about roaming with a female ghost at night, leading the village to investigate and tie the ghost to a tree. The grand unmasking reveals the ghost is just a human and the braggart was making it all up.",
+    "not_our_kind": false
+   }
+  },
+  "2026-12-21@20": {
+   "id": "b7i6RMiP6Qc",
+   "title": "লুল্লুর অভয়ারণ্য | Lullur Abhayaranya | Lullu Bhuter Mojar Golpo | Ssoftoons New Video",
+   "views": 281975,
+   "day": "2026-12-21",
+   "blueprint": {
+    "premise_kind": "ghosts run a haunted tour business in the woods for humans, charging for spooky thrills",
+    "structure": [
+     "ghosts complain about how urbanization has ruined their old haunt sites",
+     "the main ghost pitches a business idea: monetize their spookiness by charging humans",
+     "they set up a haunted forest park and lure visitors",
+     "visitors pay to see ghosts and take photos",
+     "business booms, ghosts make money and buy luxuries",
+     "other foreign ghosts arrive asking for shelter",
+     "the main ghost opens a franchise of bottled foreign ghosts",
+     "success peaks until humans stop getting scared",
+     "all ghosts are sent back home empty-handed"
+    ],
+    "hook": "ghosts casually reviewing a map of their demolished ancient haunts like corporate office workers",
+    "setting": "deep haunted forest and ancient ruins at night and day",
+    "era": "modern",
+    "mood": "satirical, comic horror",
+    "pacing": "fast, gag-driven",
+    "characters": [
+     {
+      "role": "main ghost entrepreneur",
+      "gender": "male",
+      "age": 300,
+      "build": "thin",
+      "height": "average",
+      "skin": "light blue",
+      "hair": "antenna on head",
+      "face": "long thin moustache, fangs",
+      "clothes": "bare torso, skull necklace, red loincloth",
+      "colours": [
+       "#7ec8e3",
+       "#ff0000"
+      ],
+      "accessories": "skull necklace, red light antenna",
+      "manner": "boastful, entrepreneurial, fast-talking",
+      "ghost_form": "light blue goblin with antenna and fangs"
+     },
+     {
+      "role": "fat ghost companion",
+      "gender": "male",
+      "age": 300,
+      "build": "stout",
+      "height": "short",
+      "skin": "purple",
+      "hair": "sparse tuft",
+      "face": "wide eyes, big fangs",
+      "clothes": "bare torso, skull belt",
+      "colours": [
+       "#8a2be2",
+       "#ffffff"
+      ],
+      "accessories": "skull belt",
+      "manner": "lazy, complaining",
+      "ghost_form": "purple fat goblin with fangs"
+     },
+     {
+      "role": "long-haired female ghost",
+      "gender": "female",
+      "age": 250,
+      "build": "thin",
+      "height": "tall",
+      "skin": "greyish blue",
+      "hair": "long black hair",
+      "face": "big round eyes",
+      "clothes": "purple gown",
+      "colours": [
+       "#4682b4",
+       "#800080"
+      ],
+      "accessories": "long hair",
+      "manner": "vain, obsessed with selfies",
+      "ghost_form": "long-haired female water ghost"
+     }
+    ],
+    "places": [
+     {
+      "name": "underground ghost den",
+      "look": "brick arched ceiling, cobwebs, iron bed with skulls, old television, notice board with sticky notes, green floor mat with map"
+     },
+     {
+      "name": "haunted forest",
+      "look": "dense green trees, dark shadows, winding dirt path, bamboo thickets, a pond with dark blue water"
+     }
+    ],
+    "vehicles": [
+     {
+      "name": "cars",
+      "look": "black and red modern sedans parked near the forest edge"
+     }
+    ],
+    "props": [
+     {
+      "name": "collection box",
+      "look": "dark wooden box with a slot on top"
+     },
+     {
+      "name": "glass bottles",
+      "look": "transparent glass bottles with cork stoppers containing tiny ghosts"
+     }
+    ],
+    "look": "bright 2D vector animation, clean black outlines, flat shading with simple gradient highlights, moderately filled backgrounds",
+    "backgrounds": [
+     {
+      "place": "haunted forest path",
+      "layers": "dark blue sky, tall tree silhouettes, dense green bushes, dirt pathway",
+      "colours": [
+       "#1a3a4b",
+       "#2e8b57",
+       "#006400"
+      ],
+      "light": "moonlight filtering through canopy",
+      "moving": "swaying branches and fireflies"
+     }
+    ],
+    "board": [
+     {
+      "t": "0:04",
+      "shot": "wide",
+      "place": "underground ghost den",
+      "who": "main ghost, fat ghost, female ghost",
+      "action": "main ghost points at a map on the floor complaining about lost haunts",
+      "camera": "still"
+     },
+     {
+      "t": "0:10",
+      "shot": "close-up",
+      "place": "underground ghost den",
+      "who": "main ghost",
+      "action": "main ghost talks about old banyan tree turned into shopping mall",
+      "camera": "push-in"
+     },
+     {
+      "t": "0:12",
+      "shot": "medium",
+      "place": "underground ghost den",
+      "who": "main ghost's hand",
+      "action": "pointing at map locations",
+      "camera": "still"
+     },
+     {
+      "t": "0:14",
+      "shot": "close-up",
+      "place": "underground ghost den",
+      "who": "main ghost",
+      "action": "complaining about pond turned into parking lot",
+      "camera": "still"
+     },
+     {
+      "t": "0:18",
+      "shot": "medium",
+      "place": "underground ghost den",
+      "who": "main ghost's hand",
+      "action": "pointing at broken temple",
+      "camera": "still"
+     },
+     {
+      "t": "0:21",
+      "shot": "close-up",
+      "place": "underground ghost den",
+      "who": "main ghost",
+      "action": "complaining about temple turned into flat",
+      "camera": "still"
+     },
+     {
+      "t": "0:22",
+      "shot": "close-up",
+      "place": "underground ghost den",
+      "who": "fat ghost",
+      "action": "fat ghost laments losing his temple for 300 years",
+      "camera": "still"
+     },
+     {
+      "t": "0:27",
+      "shot": "close-up",
+      "place": "underground ghost den",
+      "who": "female ghost",
+      "action": "female ghost complains cars park in her pond",
+      "camera": "still"
+     },
+     {
+      "t": "0:37",
+      "shot": "wide",
+      "place": "underground ghost den",
+      "who": "all ghosts",
+      "action": "new ghosts enter the room",
+      "camera": "still"
+     },
+     {
+      "t": "0:39",
+      "shot": "medium",
+      "place": "underground ghost den",
+      "who": "grey ghost",
+      "action": "grey ghost speaks about making money from humans",
+      "camera": "still"
+     },
+     {
+      "t": "0:55",
+      "shot": "wide",
+      "place": "underground ghost den",
+      "who": "all ghosts",
+      "action": "group discussion about space and food problems",
+      "camera": "still"
+     },
+     {
+      "t": "0:57",
+      "shot": "close-up",
+      "place": "underground ghost den",
+      "who": "blue ghost",
+      "action": "blue ghost rejects idea, citing lack of living space",
+      "camera": "still"
+     },
+     {
+      "t": "1:09",
+      "shot": "medium",
+      "place": "underground ghost den",
+      "who": "main ghost",
+      "action": "main ghost expresses utter despair",
+      "camera": "still"
+     },
+     {
+      "t": "1:17",
+      "shot": "medium",
+      "place": "underground ghost den",
+      "who": "grey ghost",
+      "action": "grey ghost pitches business plan to monetize ghost sightings",
+      "camera": "still"
+     },
+     {
+      "t": "1:29",
+      "shot": "wide",
+      "place": "underground ghost den",
+      "who": "all ghosts",
+      "action": "ghosts react with excitement and laughter",
+      "camera": "still"
+     },
+     {
+      "t": "1:36",
+      "shot": "wide",
+      "place": "haunted forest",
+      "who": "grey ghost",
+      "action": "grey ghost stands alone in the forest planning",
+      "camera": "still"
+     },
+     {
+      "t": "1:41",
+      "shot": "close-up",
+      "place": "haunted forest",
+      "who": "grey ghost",
+      "action": "light bulb graphic appears above head with an idea",
+      "camera": "still"
+     },
+     {
+      "t": "1:46",
+      "shot": "medium",
+      "place": "haunted forest",
+      "who": "grey ghost",
+      "action": "magical portal opens up",
+      "camera": "still"
+     },
+     {
+      "t": "1:56",
+      "shot": "wide",
+      "place": "haunted forest",
+      "who": "all ghosts",
+      "action": "ghosts gather to hear the plan",
+      "camera": "still"
+     },
+     {
+      "t": "1:58",
+      "shot": "medium",
+      "place": "haunted forest",
+      "who": "grey ghost",
+      "action": "grey ghost explains the forest rules to everyone",
+      "camera": "still"
+     },
+     {
+      "t": "2:06",
+      "shot": "close-up",
+      "place": "haunted forest",
+      "who": "blue ghost",
+      "action": "blue ghost questions if forest is too spooky",
+      "camera": "still"
+     },
+     {
+      "t": "2:10",
+      "shot": "medium",
+      "place": "haunted forest",
+      "who": "grey ghost",
+      "action": "grey ghost explains the forest is already cleaned by public",
+      "camera": "still"
+     },
+     {
+      "t": "2:19",
+      "shot": "close-up",
+      "place": "haunted forest",
+      "who": "main ghost",
+      "action": "main ghost doubts the plan",
+      "camera": "still"
+     },
+     {
+      "t": "2:23",
+      "shot": "medium",
+      "place": "haunted forest",
+      "who": "fat ghost",
+      "action": "fat ghost tests tree climbing and falls",
+      "camera": "still"
+     },
+     {
+      "t": "2:30",
+      "shot": "medium",
+      "place": "haunted forest",
+      "who": "female ghost",
+      "action": "female ghost claims the pond",
+      "camera": "still"
+     }
+    ],
+    "why_watched": "humorous twist on traditional ghost tropes combined with sharp social satire on monetization",
+    "plot_two_lines": "Jobless ghosts set up a paid tourist attraction in a forest to scare humans and earn money. The business booms until the ghosts commercialize too much and lose their scary charm.",
+    "not_our_kind": false
+   }
+  },
+  "2026-12-22@14": {
+   "id": "vsofS9t2SbI",
+   "title": "নেটের ওপারে কেউ নেই… তবু কর্কটা ফিরে এল 😨 | রাতের ব্যাডমিন্টন | Bhuter Cartoon",
+   "views": 542342,
+   "day": "2026-12-22",
+   "blueprint": {
+    "premise_kind": "kids playing badminton in a village during power cuts encounter an invisible entity returning the shuttle",
+    "structure": [
+     "introduce children playing badminton in a makeshift court at night during frequent power cuts",
+     "establish the rule that whoever's turn it is must fetch the shuttle if it lands outside the lighted area",
+     "first night: the shuttle lands outside the light, a child goes to fetch it and finds a shadow playing alone",
+     "second night: grandmother warns them about the power cuts and ghosts playing in the dark",
+     "third night: another child loses the shuttle outside the light, finds the shadow waiting again",
+     "days pass: the children continue playing under the dim light, haunted by the shadow",
+     "final confrontation: they discover an old broken racket and realize a previous lonely child's unfinished game",
+     "resolution: they accept the ghost as part of their game, continuing the matches for years"
+    ],
+    "hook": "a mysterious shuttle flying across a dark badminton court at night with no visible players",
+    "setting": "rural village playground at night",
+    "era": "1990s village",
+    "mood": "creepy, nostalgic, eerie",
+    "pacing": "slow-burn atmospheric horror",
+    "characters": [
+     {
+      "role": "narrator",
+      "gender": "male",
+      "age": 12,
+      "build": "average",
+      "height": "average",
+      "skin": "wheatish",
+      "hair": "short black with red beanie",
+      "face": "round face with wide innocent eyes",
+      "clothes": "striped blue-and-white sweater over plaid shirt",
+      "colours": [
+       "#2b4c7e",
+       "#b83232"
+      ],
+      "accessories": "red woolen cap, badminton racket",
+      "manner": "cautious, observant",
+      "ghost_form": null
+     },
+     {
+      "role": "grandmother",
+      "gender": "female",
+      "age": 70,
+      "build": "thin",
+      "height": "short",
+      "skin": "fair",
+      "hair": "white bun",
+      "face": "wrinkled, stern yet wise",
+      "clothes": "white saree with green border",
+      "colours": [
+       "#ffffff",
+       "#2d5a3f"
+      ],
+      "accessories": "hurricane lantern, round spectacles",
+      "manner": "slow, deliberate, storytelling",
+      "ghost_form": null
+     },
+     {
+      "role": "tubu",
+      "gender": "male",
+      "age": 10,
+      "build": "stout",
+      "height": "short",
+      "skin": "brown",
+      "hair": "short black with blue beanie",
+      "clothes": "blue-and-white striped woolen sweater",
+      "colours": [
+       "#1e3d59",
+       "#f5f5f5"
+      ],
+      "accessories": "blue woolen cap",
+      "manner": "playful, slightly scared",
+      "ghost_form": null
+     },
+     {
+      "role": "misti",
+      "gender": "female",
+      "age": 9,
+      "build": "average",
+      "height": "short",
+      "skin": "wheatish",
+      "hair": "pigtails with red ribbons",
+      "face": "round cheerful face",
+      "clothes": "pink dress with white collar",
+      "colours": [
+       "#e2788f",
+       "#ffffff"
+      ],
+      "accessories": "slate board, red ribbons",
+      "manner": "talkative, inquisitive",
+      "ghost_form": null
+     },
+     {
+      "role": "montu",
+      "gender": "male",
+      "age": 11,
+      "build": "average",
+      "height": "average",
+      "skin": "brown",
+      "hair": "short black",
+      "clothes": "green-and-yellow striped sweater",
+      "colours": [
+       "#2e5c31",
+       "#e8c547"
+      ],
+      "accessories": "badminton racket",
+      "manner": "competitive, confident",
+      "ghost_form": null
+     },
+     {
+      "role": "papai",
+      "gender": "male",
+      "age": 13,
+      "build": "tall",
+      "height": "tall",
+      "skin": "wheatish",
+      "hair": "short black",
+      "face": "thin face",
+      "clothes": "striped blue sweater",
+      "colours": [
+       "#3a6b88",
+       "#ffffff"
+      ],
+      "accessories": "badminton racket",
+      "manner": "brave, cautious",
+      "ghost_form": null
+     }
+    ],
+    "places": [
+     {
+      "name": "badminton court",
+      "look": "dirt ground with chalk lines, bamboo poles for net, old mosquito net as badminton net, overhead electric bulb hanging from wire"
+     },
+     {
+      "name": "village house",
+      "look": "single-storey mud house with tiled roof, wooden windows, glowing yellow light inside, palm trees in background"
+     }
+    ],
+    "vehicles": [],
+    "props": [
+     {
+      "name": "hurricane lantern",
+      "look": "metal body with glass chimney, red base, glowing yellow flame inside"
+     },
+     {
+      "name": "badminton racket",
+      "look": "wooden frame with tight gut stringing, classic vintage shape"
+     },
+     {
+      "name": "shuttlecock",
+      "look": "white feather skirt with cork base"
+     },
+     {
+      "name": "slate board",
+      "look": "small black chalkboard with wooden frame and white chalk writing"
+     }
+    ],
+    "look": "2D vector animation style with bold dark outlines, soft gradient shading, atmospheric night lighting with warm pools of light against dark blue background",
+    "backgrounds": [
+     {
+      "place": "badminton court at night",
+      "layers": "dark blue starry sky / distant palm tree silhouettes / village mud huts / dirt court with chalk lines",
+      "colours": [
+       "#0b1026",
+       "#1a2342",
+       "#d4a373"
+      ],
+      "light": "warm overhead bulb casting circular glow on court",
+      "moving": "subtle floating dust particles in light beam"
+     }
+    ],
+    "board": [
+     {
+      "t": "0:00",
+      "shot": "wide",
+      "place": "badminton court",
+      "who": "four children and two onlookers",
+      "action": "children playing badminton under a single bulb at night",
+      "camera": "still"
+     },
+     {
+      "t": "0:09",
+      "shot": "wide",
+      "place": "badminton court",
+      "who": "narrator",
+      "action": "narrator standing alone on court serving the shuttle",
+      "camera": "still"
+     },
+     {
+      "t": "0:18",
+      "shot": "medium close-up",
+      "place": "court edge",
+      "who": "narrator",
+      "action": "narrator looking surprised with breath visible in cold air",
+      "camera": "push-in"
+     },
+     {
+      "t": "0:24",
+      "shot": "wide",
+      "place": "village",
+      "who": "none",
+      "action": "title card 1996 winter vacation appearing over silhouettes of houses",
+      "camera": "still"
+     },
+     {
+      "t": "0:27",
+      "shot": "medium",
+      "place": "village yard",
+      "who": "all five children",
+      "action": "children standing in a row introducing themselves with props",
+      "camera": "pan"
+     },
+     {
+      "t": "0:31",
+      "shot": "wide",
+      "place": "badminton court",
+      "who": "children",
+      "action": "setting up the court with chalk lines, bamboo, and net",
+      "camera": "still"
+     },
+     {
+      "t": "0:44",
+      "shot": "medium",
+      "place": "court edge",
+      "who": "misti and friends",
+      "action": "misti holding chalk collection box and talking about rules",
+      "camera": "still"
+     },
+     {
+      "t": "0:50",
+      "shot": "wide",
+      "place": "badminton court",
+      "who": "narrator and opponent",
+      "action": "playing a match under the light, shuttle falls outside",
+      "camera": "still"
+     },
+     {
+      "t": "1:00",
+      "shot": "medium",
+      "place": "court",
+      "who": "tubu and narrator",
+      "action": "tubu celebrating victory, narrator looking disappointed",
+      "camera": "still"
+     },
+     {
+      "t": "1:04",
+      "shot": "medium",
+      "place": "court",
+      "who": "grandmother",
+      "action": "grandmother holding lantern warning children about power cuts",
+      "camera": "push-in"
+     },
+     {
+      "t": "1:15",
+      "shot": "medium",
+      "place": "court",
+      "who": "tubu and narrator",
+      "action": "asking grandmother why they shouldn't fetch shuttle in dark",
+      "camera": "still"
+     },
+     {
+      "t": "1:19",
+      "shot": "wide",
+      "place": "court",
+      "who": "none",
+      "action": "empty court bathed in dim overhead light at night",
+      "camera": "still"
+     },
+     {
+      "t": "1:24",
+      "shot": "wide",
+      "place": "badminton court",
+      "who": "narrator",
+      "action": "narrator playing during power cut, shuttle flies into darkness",
+      "camera": "still"
+     },
+     {
+      "t": "1:32",
+      "shot": "medium",
+      "place": "court boundary",
+      "who": "narrator",
+      "action": "narrator hesitant to fetch shuttle outside light circle",
+      "camera": "still"
+     },
+     {
+      "t": "1:38",
+      "shot": "wide",
+      "place": "court edge",
+      "who": "other children",
+      "action": "children leaving for dinner, narrator left alone",
+      "camera": "still"
+     },
+     {
+      "t": "1:46",
+      "shot": "wide",
+      "place": "court",
+      "who": "narrator",
+      "action": "narrator going to fetch shuttle, finds it moving on its own",
+      "camera": "still"
+     },
+     {
+      "t": "1:57",
+      "shot": "close-up",
+      "place": "court",
+      "who": "narrator",
+      "action": "narrator looking terrified into the darkness",
+      "camera": "still"
+     },
+     {
+      "t": "2:03",
+      "shot": "wide",
+      "place": "dark court",
+      "who": "ghost shadow",
+      "action": "shadow figure holding racket on chalk line with no person attached",
+      "camera": "still"
+     },
+     {
+      "t": "2:14",
+      "shot": "wide",
+      "place": "court",
+      "who": "ghost shadow",
+      "action": "title card 'opare keu nei' appearing over shadow",
+      "camera": "still"
+     },
+     {
+      "t": "2:21",
+      "shot": "wide",
+      "place": "court",
+      "who": "narrator",
+      "action": "narrator waking up early morning, checking the shuttle left outside",
+      "camera": "still"
+     },
+     {
+      "t": "2:36",
+      "shot": "medium",
+      "place": "court",
+      "who": "misti",
+      "action": "misti checking slate board with player rotation list and mysterious addition",
+      "camera": "still"
+     },
+     {
+      "t": "2:50",
+      "shot": "medium",
+      "place": "court",
+      "who": "misti and tubu",
+      "action": "discussing ghost stories and who wrote on the slate",
+      "camera": "still"
+     },
+     {
+      "t": "3:06",
+      "shot": "wide",
+      "place": "court",
+      "who": "narrator",
+      "action": "second night of playing, narrator waiting for turn",
+      "camera": "still"
+     },
+     {
+      "t": "3:13",
+      "shot": "medium",
+      "place": "court edge",
+      "who": "narrator",
+      "action": "narrator seeing second shadow standing beside his shadow",
+      "camera": "push-in"
+     },
+     {
+      "t": "3:26",
+      "shot": "medium",
+      "place": "court",
+      "who": "narrator and misti",
+      "action": "narrator pointing out the second shadow, misti tells him to be quiet",
+      "camera": "still"
+     }
+    ],
+    "why_watched": "relatable childhood nostalgia blended with spooky atmospheric folklore and mysterious suspense",
+    "plot_two_lines": "children playing badminton during village power cuts discover a lonely ghost child's shadow playing matches with them every night.",
+    "not_our_kind": false
+   }
+  },
+  "2026-12-22@20": {
+   "id": "US2aIRqPC9M",
+   "title": "গেঁওখালির মাঠ || Geonkhalir Math || Bangla Horror Story || Thriller Suspence Golpo",
+   "views": 237084,
+   "day": "2026-12-22",
+   "blueprint": {
+    "premise_kind": "a labourer walks alone through a haunted field at night and encounters a vengeful spirit",
+    "structure": [
+     "introduction of the hardworking labourer and his ailing father",
+     "father warns the son about the haunted field at night",
+     "son finishes work late and starts his journey home through the field",
+     "son meets villagers along the way who caution him about ghost stories",
+     "night deepens and the field becomes eerily dark and desolate",
+     "son hears footsteps behind him and feels a chilling presence",
+     "son ignores the fear and keeps walking, thinking of his sick father",
+     "a woman in white appears from the fog ahead",
+     "the woman turns around revealing her terrifying ghostly form",
+     "son faints in terror upon seeing the spirit",
+     "father wakes up worried and villagers find the son unconscious in the morning"
+    ],
+    "hook": "startling visual and audio warning followed by a chilling introductory narration about a haunted field",
+    "setting": "rural village with paddy fields, narrow mud paths, and a thatched-roof house, set during dusk and deep night",
+    "era": "traditional rural Bengal",
+    "mood": "creepy, suspenseful, and eerie",
+    "pacing": "slow-paced buildup transitioning into sudden suspense and fast horror reveals",
+    "characters": [
+     {
+      "role": "Bhubon",
+      "gender": "male",
+      "age": 24,
+      "build": "average",
+      "height": "average",
+      "skin": "wheatish",
+      "hair": "curly black",
+      "face": "round clean-shaven face",
+      "clothes": "green striped kurta, grey dhoti",
+      "colours": [
+       "#2E8B57",
+       "#D3D3D3"
+      ],
+      "accessories": "wooden carrying pole across shoulders",
+      "manner": "determined, hardworking, dismissive of superstitions",
+      "ghost_form": null
+     },
+     {
+      "role": "Bhubon's father",
+      "gender": "male",
+      "age": 68,
+      "build": "thin",
+      "height": "short",
+      "skin": "dark",
+      "hair": "white curly hair",
+      "face": "white moustache, wrinkled face",
+      "clothes": "grey vest, white dhoti, orange gamchha on shoulder",
+      "colours": [
+       "#808080",
+       "#FF8C00"
+      ],
+      "accessories": "wooden carrying pole",
+      "manner": "frail, weary, cautious",
+      "ghost_form": null
+     },
+     {
+      "role": "female ghost",
+      "gender": "female",
+      "age": 30,
+      "build": "average",
+      "height": "average",
+      "skin": "jet black",
+      "hair": "long messy black hair blowing in the wind",
+      "face": "pitch black skin, glowing red eyes, sharp vampire-like fangs, scary blood-red mouth",
+      "clothes": "white saree with a red border",
+      "colours": [
+       "#000000",
+       "#FF0000"
+      ],
+      "accessories": "black umbrella",
+      "manner": "creepy floating walk, sudden terrifying turns",
+      "ghost_form": "pitch black skin, glowing red eyes, sharp fangs, glowing white teeth, long wild flying hair"
+     }
+    ],
+    "places": [
+     {
+      "name": "Bhubon's house",
+      "look": "mud walls, thatched straw roof, wooden door, earthen floor, wooden cot with a brown cover"
+     },
+     {
+      "name": "Geokhalir math (paddy field)",
+      "look": "vast open green paddy fields, narrow mud pathways dividing the plots, occasional palm trees and banyan trees"
+     },
+     {
+      "name": "wedding tent pandal",
+      "look": "red and yellow fabric awnings, bamboo pillars, cooking cauldrons over clay ovens, crowds of guests"
+     }
+    ],
+    "vehicles": [],
+    "props": [
+     {
+      "name": "wooden carrying pole",
+      "look": "curved wooden pole with ropes hanging pots on both ends"
+     },
+     {
+      "name": "black umbrella",
+      "look": "traditional black cloth umbrella"
+     }
+    ],
+    "look": "2D digital animation with thick black outlines, flat cartoon shading, and detailed painted backgrounds",
+    "backgrounds": [
+     {
+      "place": "paddy field at night",
+      "layers": "dark blue night sky with clouds / distant hazy hills / middle ground green paddy fields and mud path / foreground tall grass and palm tree silhouettes",
+      "colours": [
+       "#191970",
+       "#2F4F4F",
+       "#006400"
+      ],
+      "light": "dim moonlight through clouds",
+      "moving": "drifting fog and wind blowing through grass"
+     }
+    ],
+    "board": [
+     {
+      "t": "0:00",
+      "shot": "static",
+      "place": "warning screen",
+      "who": "none",
+      "action": "warning text displayed in Bengali and English",
+      "camera": "still"
+     },
+     {
+      "t": "0:04",
+      "shot": "animation",
+      "place": "intro logo",
+      "who": "none",
+      "action": "channel logo glowing and glitching",
+      "camera": "zoom-in"
+     },
+     {
+      "t": "0:13",
+      "shot": "medium",
+      "place": "comment showcase",
+      "who": "none",
+      "action": "viewer comments displayed on screen",
+      "camera": "still"
+     },
+     {
+      "t": "0:30",
+      "shot": "wide",
+      "place": "village house",
+      "who": "Harihar Babu",
+      "action": "Harihar Babu stands at the doorway looking worried about his daughter's wedding",
+      "camera": "still"
+     },
+     {
+      "t": "0:59",
+      "shot": "medium",
+      "place": "village house courtyard",
+      "who": "Harihar Babu and old labourer",
+      "action": "old labourer carrying water pots talks to Harihar Babu",
+      "camera": "pan"
+     },
+     {
+      "t": "1:26",
+      "shot": "wide",
+      "place": "river bank",
+      "who": "old labourer",
+      "action": "labourer brings water pots to the river to fill them",
+      "camera": "pan"
+     },
+     {
+      "t": "1:55",
+      "shot": "medium",
+      "place": "Bhubon's house interior",
+      "who": "Bhubon",
+      "action": "Bhubon prepares for household chores while his father is away",
+      "camera": "still"
+     },
+     {
+      "t": "2:31",
+      "shot": "medium",
+      "place": "Bhubon's house",
+      "who": "Bhubon",
+      "action": "Bhubon rests on his bed waiting for his father to return",
+      "camera": "still"
+     },
+     {
+      "t": "2:56",
+      "shot": "medium",
+      "place": "Bhubon's house doorway",
+      "who": "Bhubon and his father",
+      "action": "father returns home late at night, tired and coughing",
+      "camera": "still"
+     },
+     {
+      "t": "4:21",
+      "shot": "medium",
+      "place": "Bhubon's house",
+      "who": "Bhubon and father",
+      "action": "Bhubon wakes up early in the morning and prepares tea for his sick father",
+      "camera": "still"
+     },
+     {
+      "t": "7:34",
+      "shot": "wide",
+      "place": "village path",
+      "who": "Bhubon",
+      "action": "Bhubon sets off walking with his carrying pole towards Geokhalir math",
+      "camera": "pan"
+     },
+     {
+      "t": "8:40",
+      "shot": "medium",
+      "place": "village path",
+      "who": "Bhubon and villagers",
+      "action": "Bhubon asks villagers for directions and they warn him about the haunted field",
+      "camera": "still"
+     },
+     {
+      "t": "9:32",
+      "shot": "wide",
+      "place": "paddy field path",
+      "who": "Bhubon",
+      "action": "Bhubon walks alone through the vast open paddy fields",
+      "camera": "pan"
+     },
+     {
+      "t": "11:04",
+      "shot": "medium",
+      "place": "wedding pandal",
+      "who": "Bhubon and Panchanan Babu",
+      "action": "Bhubon arrives at the wedding house and meets Panchanan Babu for work",
+      "camera": "pan"
+     },
+     {
+      "t": "12:18",
+      "shot": "medium",
+      "place": "wedding kitchen",
+      "who": "Bhubon",
+      "action": "Bhubon helps pour water and does chores at the wedding feast",
+      "camera": "still"
+     },
+     {
+      "t": "12:53",
+      "shot": "medium",
+      "place": "wedding pandal at night",
+      "who": "Bhubon and Panchanan Babu",
+      "action": "Bhubon collects his payment at night and prepares to return home",
+      "camera": "still"
+     },
+     {
+      "t": "14:34",
+      "shot": "wide",
+      "place": "field path at night",
+      "who": "Bhubon and villager",
+      "action": "Bhubon walks back through the dark fields accompanied briefly by another villager",
+      "camera": "pan"
+     },
+     {
+      "t": "16:07",
+      "shot": "wide",
+      "place": "field path",
+      "who": "flashback narration visual",
+      "action": "story told of past dacoit attacks and murders on the field path",
+      "camera": "pan"
+     },
+     {
+      "t": "18:17",
+      "shot": "wide",
+      "place": "field path at night",
+      "who": "Bhubon and female ghost",
+      "action": "Bhubon walks alone in the dark and spots a woman in white walking ahead",
+      "camera": "pan"
+     },
+     {
+      "t": "19:50",
+      "shot": "wide",
+      "place": "paddy field at night",
+      "who": "Bhubon",
+      "action": "Bhubon feels footsteps behind him and senses a chilling presence",
+      "camera": "push-in"
+     },
+     {
+      "t": "22:38",
+      "shot": "over-the-shoulder",
+      "place": "field path",
+      "who": "Bhubon and female ghost",
+      "action": "Bhubon approaches the woman from behind as she walks away",
+      "camera": "tracking"
+     },
+     {
+      "t": "23:51",
+      "shot": "close-up",
+      "place": "field path",
+      "who": "female ghost",
+      "action": "the woman suddenly turns around revealing her terrifying ghostly face with glowing red eyes and fangs",
+      "camera": "zoom-in"
+     },
+     {
+      "t": "24:23",
+      "shot": "wide",
+      "place": "field path",
+      "who": "Bhubon",
+      "action": "Bhubon faints in terror and falls unconscious on the ground",
+      "camera": "still"
+     },
+     {
+      "t": "24:53",
+      "shot": "close-up",
+      "place": "Bhubon's house",
+      "who": "Bhubon's father",
+      "action": "father wakes up anxiously worrying about Bhubon not returning home",
+      "camera": "still"
+     }
+    ],
+    "why_watched": "engaging rural atmosphere, relatable father-son emotional bond, and a genuinely spooky ghostly encounter in an open field",
+    "plot_two_lines": "A hardworking young man named Bhubon walks through a notoriously haunted field late at night after work, ignoring village warnings. He encounters a terrifying female spirit on his way back and faints in fright.",
+    "not_our_kind": false
+   }
+  },
+  "2026-12-23@14": {
+   "id": "ZUT8411hekg",
+   "title": "বাইরে আমারই গলা মাকে ডাকছে… আমি তো ঘরে! | নিশির ডাক | Bengali Horror Story",
+   "views": 292796,
+   "day": "2026-12-23",
+   "blueprint": {
+    "premise_kind": "a supernatural entity mimics the voice of a loved one to lure a victim into danger",
+    "structure": [
+     "Protagonist is confined at home due to illness",
+     "Protagonist hears a familiar voice calling from outside",
+     "Protagonist realizes the voice is their own",
+     "The entity attempts to trick the family members",
+     "Family members discover the entity is mimicking their son",
+     "The entity is revealed to be using a recording device",
+     "The entity continues to haunt the family",
+     "Protagonist confronts the entity",
+     "The entity is defeated by the protagonist's cleverness",
+     "The entity is finally silenced"
+    ],
+    "hook": "A mysterious voice calls out in the dead of night, creating immediate tension and curiosity.",
+    "setting": "A rural village house at night.",
+    "era": "1990s rural Bengal.",
+    "mood": "Eerie, suspenseful, and claustrophobic.",
+    "pacing": "Slow-burn, building tension through silence and subtle sounds.",
+    "characters": [
+     {
+      "role": "Montu (Protagonist)",
+      "gender": "male",
+      "age": 10,
+      "build": "thin",
+      "height": "short",
+      "skin": "wheatish",
+      "hair": "short black",
+      "face": "round face, expressive eyes",
+      "clothes": "striped sweater, woolen cap, scarf",
+      "colours": [
+       "#0000FF",
+       "#FFFFFF"
+      ],
+      "accessories": "none",
+      "manner": "timid, observant",
+      "ghost_form": null
+     },
+     {
+      "role": "Mother",
+      "gender": "female",
+      "age": 35,
+      "build": "average",
+      "height": "average",
+      "skin": "wheatish",
+      "hair": "black bun",
+      "face": "round face, bindi",
+      "clothes": "saree, shawl",
+      "colours": [
+       "#008080",
+       "#FF4500"
+      ],
+      "accessories": "bindi",
+      "manner": "caring, anxious",
+      "ghost_form": null
+     },
+     {
+      "role": "Grandmother",
+      "gender": "female",
+      "age": 65,
+      "build": "thin",
+      "height": "short",
+      "skin": "wheatish",
+      "hair": "white hair",
+      "face": "wrinkled, glasses",
+      "clothes": "white saree",
+      "colours": [
+       "#FFFFFF",
+       "#D3D3D3"
+      ],
+      "accessories": "glasses",
+      "manner": "wise, calm",
+      "ghost_form": null
+     },
+     {
+      "role": "Nishi (Ghost)",
+      "gender": "unknown",
+      "age": 10,
+      "build": "thin",
+      "height": "short",
+      "skin": "dark",
+      "hair": "short black",
+      "face": "glowing white eyes",
+      "clothes": "dark silhouette",
+      "colours": [
+       "#000000",
+       "#FFFFFF"
+      ],
+      "accessories": "none",
+      "manner": "mimicking, persistent",
+      "ghost_form": "a dark, featureless silhouette with glowing white eyes"
+     }
+    ],
+    "places": [
+     {
+      "name": "Bedroom",
+      "look": "wooden bed, mosquito net, wall clock, lantern, window with wooden shutters"
+     },
+     {
+      "name": "House Exterior",
+      "look": "thatched roof, mud walls, wooden door, surrounding trees, dark atmosphere"
+     }
+    ],
+    "vehicles": [],
+    "props": [
+     {
+      "name": "Hurricane lantern",
+      "look": "classic metal frame with a glass chimney"
+     },
+     {
+      "name": "Slate",
+      "look": "rectangular with a wooden frame"
+     },
+     {
+      "name": "Cassette player",
+      "look": "portable, rectangular, grey plastic"
+     }
+    ],
+    "look": "2D animation, clean lines, flat colors with minimal shading, simple background designs",
+    "backgrounds": [
+     {
+      "place": "House interior at night",
+      "layers": "walls, bed, window, clock",
+      "colours": [
+       "#1A1A2E",
+       "#16213E"
+      ],
+      "light": "faint glow from a lantern",
+      "moving": "pendulum of the clock"
+     }
+    ],
+    "board": [
+     {
+      "t": "0:00",
+      "shot": "wide",
+      "place": "house exterior",
+      "who": "none",
+      "action": "night scene, fog",
+      "camera": "still"
+     },
+     {
+      "t": "0:05",
+      "shot": "close",
+      "place": "bedroom",
+      "who": "clock",
+      "action": "time passing",
+      "camera": "still"
+     },
+     {
+      "t": "0:09",
+      "shot": "medium",
+      "place": "bedroom",
+      "who": "Montu",
+      "action": "Montu in bed",
+      "camera": "still"
+     },
+     {
+      "t": "0:16",
+      "shot": "medium",
+      "place": "bedroom",
+      "who": "door",
+      "action": "door shaking",
+      "camera": "still"
+     },
+     {
+      "t": "0:22",
+      "shot": "close",
+      "place": "bedroom",
+      "who": "Montu",
+      "action": "Montu reacting",
+      "camera": "still"
+     },
+     {
+      "t": "0:29",
+      "shot": "medium",
+      "place": "bedroom",
+      "who": "Montu, Mother",
+      "action": "Mother enters",
+      "camera": "still"
+     },
+     {
+      "t": "0:34",
+      "shot": "wide",
+      "place": "bedroom",
+      "who": "Montu, Mother",
+      "action": "Mother looking around",
+      "camera": "still"
+     },
+     {
+      "t": "0:37",
+      "shot": "close",
+      "place": "bedroom",
+      "who": "Montu",
+      "action": "Montu trying to speak",
+      "camera": "still"
+     },
+     {
+      "t": "0:44",
+      "shot": "medium",
+      "place": "bedroom",
+      "who": "Montu, Mother",
+      "action": "Mother comforting Montu",
+      "camera": "still"
+     },
+     {
+      "t": "0:51",
+      "shot": "wide",
+      "place": "house exterior",
+      "who": "Nishi",
+      "action": "Nishi standing outside",
+      "camera": "still"
+     },
+     {
+      "t": "0:58",
+      "shot": "medium",
+      "place": "bedroom",
+      "who": "Montu, Mother, Grandmother",
+      "action": "Grandmother enters",
+      "camera": "still"
+     },
+     {
+      "t": "1:05",
+      "shot": "close",
+      "place": "bedroom",
+      "who": "Montu",
+      "action": "Montu crying",
+      "camera": "still"
+     },
+     {
+      "t": "1:08",
+      "shot": "medium",
+      "place": "bedroom",
+      "who": "Mother",
+      "action": "Mother listening",
+      "camera": "still"
+     },
+     {
+      "t": "1:14",
+      "shot": "wide",
+      "place": "bedroom",
+      "who": "Montu, Mother, Grandmother",
+      "action": "Grandmother advising",
+      "camera": "still"
+     },
+     {
+      "t": "1:19",
+      "shot": "medium",
+      "place": "bedroom",
+      "who": "Montu, Mother, Grandmother",
+      "action": "Grandmother observing",
+      "camera": "still"
+     },
+     {
+      "t": "1:24",
+      "shot": "close",
+      "place": "bedroom",
+      "who": "Grandmother",
+      "action": "Grandmother speaking",
+      "camera": "still"
+     },
+     {
+      "t": "1:32",
+      "shot": "medium",
+      "place": "bedroom",
+      "who": "window",
+      "action": "eye at window",
+      "camera": "still"
+     },
+     {
+      "t": "1:39",
+      "shot": "close",
+      "place": "bedroom",
+      "who": "Montu",
+      "action": "Montu realizing",
+      "camera": "still"
+     },
+     {
+      "t": "1:43",
+      "shot": "wide",
+      "place": "house exterior",
+      "who": "Nishi",
+      "action": "Nishi outside",
+      "camera": "still"
+     },
+     {
+      "t": "1:53",
+      "shot": "wide",
+      "place": "house exterior",
+      "who": "Nishi",
+      "action": "Nishi eyes glowing",
+      "camera": "still"
+     },
+     {
+      "t": "1:55",
+      "shot": "wide",
+      "place": "house exterior",
+      "who": "Montu, Mother, Grandmother",
+      "action": "morning scene",
+      "camera": "still"
+     },
+     {
+      "t": "2:02",
+      "shot": "medium",
+      "place": "house exterior",
+      "who": "Grandmother, Montu",
+      "action": "Grandmother treating Montu",
+      "camera": "still"
+     },
+     {
+      "t": "2:07",
+      "shot": "close",
+      "place": "house exterior",
+      "who": "Grandmother",
+      "action": "Grandmother warning",
+      "camera": "still"
+     },
+     {
+      "t": "2:14",
+      "shot": "medium",
+      "place": "house exterior",
+      "who": "Montu, Grandmother",
+      "action": "Montu listening",
+      "camera": "still"
+     },
+     {
+      "t": "2:21",
+      "shot": "close",
+      "place": "house exterior",
+      "who": "Montu",
+      "action": "Montu thinking",
+      "camera": "still"
+     }
+    ],
+    "why_watched": "The story uses a relatable, chilling concept of a supernatural entity mimicking a child's voice, which creates high suspense.",
+    "plot_two_lines": "A young boy, ill and unable to speak, is haunted by a supernatural entity that mimics his voice to trick his family. The family must figure out how to distinguish the real boy from the entity to survive.",
+    "not_our_kind": false
+   }
+  },
+  "2026-12-23@20": {
+   "id": "dW8VH-tB8iQ",
+   "title": "তিনবার ডাকল… তবু মা নয়! 😨 | নিশির ডাক | ভূতের গল্প",
+   "views": 371762,
+   "day": "2026-12-23",
+   "blueprint": {
+    "premise_kind": "a supernatural entity mimics a family member's voice at night to lure people out of the house",
+    "structure": [
+     "Late night eerie atmosphere established with specific time and village setting",
+     "A young boy hears a familiar voice calling him from outside the front door",
+     "Rule of the supernatural encounter is explained through elder's warning",
+     "The voice calls again violating the known pattern",
+     "The boy opens the door or almost does, revealing the trick",
+     "Family members gather to analyze the mysterious occurrences",
+     "An alternative method is tested using a recorded sound device",
+     "The entity adapts and mimics the new recorded sound perfectly",
+     "A realization dawns that human voices change with emotion but the entity just echoes",
+     "Final warning given to viewers about trusting voices at night"
+    ],
+    "hook": "The tension of a cold winter midnight in a rural house combined with an unnatural voice calling from the dark doorway at 2:17 AM.",
+    "setting": "rural Bengali village house, late night and evening",
+    "era": "1990s winter",
+    "mood": "creepy, suspenseful, atmospheric horror",
+    "pacing": "slow burn building to tense dialogue beats",
+    "characters": [
+     {
+      "role": "boy",
+      "gender": "male",
+      "age": 10,
+      "build": "thin",
+      "height": "short",
+      "skin": "wheatish",
+      "hair": "short black under red woolen cap",
+      "face": "round face with wide fearful eyes",
+      "clothes": "brown woolen sweater over striped shirt, woolen cap",
+      "colours": [
+       "#a0522d",
+       "#b22222"
+      ],
+      "accessories": "striped muffler",
+      "manner": "curious, easily startled, huddles under blanket",
+      "ghost_form": ""
+     },
+     {
+      "role": "mother",
+      "gender": "female",
+      "age": 35,
+      "build": "average",
+      "height": "average",
+      "skin": "wheatish",
+      "hair": "black hair tied in a neat bun",
+      "face": "oval face with traditional red bindi",
+      "clothes": "green blouse and orange sari",
+      "colours": [
+       "#006400",
+       "#ff4500"
+      ],
+      "accessories": "gold earrings, glass bangles",
+      "manner": "protective, authoritative, cautious",
+      "ghost_form": ""
+     },
+     {
+      "role": "grandmother",
+      "gender": "female",
+      "age": 70,
+      "build": "thin",
+      "height": "short",
+      "skin": "dark",
+      "hair": "grey bun",
+      "face": "wrinkled face with round wire-rimmed glasses",
+      "clothes": "brown shawl over white sari",
+      "colours": [
+       "#8b4513",
+       "#f5f5f5"
+      ],
+      "accessories": "spectacles, walking stick",
+      "manner": "wise, storytelling, speaks in hushed tones",
+      "ghost_form": ""
+     },
+     {
+      "role": "father",
+      "gender": "male",
+      "age": 40,
+      "build": "average",
+      "height": "tall",
+      "skin": "wheatish",
+      "hair": "short black hair with thin moustache",
+      "face": "calm, mature face",
+      "clothes": "brown woolen vest over white kurta, grey muffler",
+      "colours": [
+       "#d2691e",
+       "#708090"
+      ],
+      "accessories": "hurricane lantern",
+      "manner": "traveler returning late at night",
+      "ghost_form": ""
+     },
+     {
+      "role": "nishi entity",
+      "gender": "female",
+      "age": 30,
+      "build": "slim",
+      "height": "tall",
+      "skin": "dark silhouette",
+      "hair": "long flowing dark hair obscuring face",
+      "face": "shadowy blank face with glowing white eyes",
+      "clothes": "dark flowing robe",
+      "colours": [
+       "#000000",
+       "#ffffff"
+      ],
+      "accessories": "",
+      "manner": "stands motionless in fog, mimics voices",
+      "ghost_form": "shadowy humanoid figure with glowing hollow white eyes standing in mist"
+     }
+    ],
+    "places": [
+     {
+      "name": "rural village house exterior",
+      "look": "single-story mud house with thatched tin roof, wooden double doors, two shuttered windows, straw stack on the left, tree on the right, misty foggy ground with scattered dry leaves"
+     },
+     {
+      "name": "bedroom interior",
+      "look": "mud-plastered blue walls, wooden four-poster bed with polka-dot blanket, hanging wall clock with pendulum, cassette player on shelf, hurricane lantern on bedside table, barred wooden window"
+     },
+     {
+      "name": "verandah",
+      "look": "mud floor, polished mud walls, hanging kerosene lamp, wooden pillars, bamboo grove visible in the background darkness"
+     }
+    ],
+    "vehicles": [
+     {
+      "name": "rural passenger bus",
+      "look": "old red-painted boxy bus with luggage carriers on roof, open front door, glowing headlights in thick fog"
+     }
+    ],
+    "props": [
+     {
+      "name": "hurricane lantern",
+      "look": "red metallic base with clear glass chimney enclosing a warm yellow flame"
+     },
+     {
+      "name": "cassette player",
+      "look": "grey portable radio cassette recorder with twin speakers and 'Sherer Dak' cassette tape inserted"
+     },
+     {
+      "name": "pendulum clock",
+      "look": "dark brown wooden rectangular wall clock with white clock face and swinging brass pendulum"
+     }
+    ],
+    "look": "2D vector animation style with clean dark outlines, flat and gradient shading, atmospheric mist overlays, rich dark night color palette dominated by deep blues and warm lantern glows",
+    "backgrounds": [
+     {
+      "place": "night village exterior with fog",
+      "layers": "dark blue night sky with crescent moon / distant tree silhouettes / single-story mud house / thick ground mist with fallen leaves",
+      "colours": [
+       "#0b1d3a",
+       "#1b365d",
+       "#4a5568",
+       "#1a202c"
+      ],
+      "light": "faint moonlight and warm orange glow from indoor lantern",
+      "moving": "swirling fog mist and falling leaves"
+     },
+     {
+      "place": "dark bedroom at night",
+      "layers": "dark blue wall / wall clock and hanging towel / wooden bed with blanket / foreground shadow overlay",
+      "colours": [
+       "#1a233a",
+       "#283559",
+       "#3f4c6b"
+      ],
+      "light": "dim blue ambient night light with yellow flicker from bedside lantern",
+      "moving": "pendulum swinging back and forth"
+     }
+    ],
+    "board": [
+     {
+      "t": "0:00",
+      "shot": "wide",
+      "place": "rural village house exterior",
+      "who": "none",
+      "action": "Establishing shot of a mud house at night covered in thick fog under a crescent moon",
+      "camera": "still"
+     },
+     {
+      "t": "0:05",
+      "shot": "close",
+      "place": "bedroom interior",
+      "who": "none",
+      "action": "Wall clock shows 2:17 AM with pendulum swinging",
+      "camera": "still"
+     },
+     {
+      "t": "0:09",
+      "shot": "medium",
+      "place": "bedroom interior",
+      "who": "boy (Montu)",
+      "action": "Boy peeks out from under polka-dot blanket with fearful expression, listening",
+      "camera": "push-in"
+     },
+     {
+      "t": "0:20",
+      "shot": "close",
+      "place": "bedroom interior",
+      "who": "none",
+      "action": "Wooden front door with bolt locked tight, faint light glowing through the crack",
+      "camera": "still"
+     },
+     {
+      "t": "0:26",
+      "shot": "medium",
+      "place": "bedroom interior",
+      "who": "boy (Montu)",
+      "action": "Boy hiding under blanket recalling the rules about supernatural calls",
+      "camera": "still"
+     },
+     {
+      "t": "0:40",
+      "shot": "medium",
+      "place": "bedroom interior",
+      "who": "boy (Montu)",
+      "action": "Boy sits up in bed as the voice calls three times, realizing it sounds like his mother",
+      "camera": "still"
+     },
+     {
+      "t": "0:43",
+      "shot": "over-the-shoulder",
+      "place": "bedroom interior",
+      "who": "boy (Montu)",
+      "action": "Boy walks up to the heavy wooden door and reaches for the wooden bolt",
+      "camera": "pan"
+     },
+     {
+      "t": "0:47",
+      "shot": "wide",
+      "place": "bedroom interior",
+      "who": "mother, boy",
+      "action": "Mother wakes up startled with a lantern, scolding the boy for being at the door at night",
+      "camera": "still"
+     },
+     {
+      "t": "1:01",
+      "shot": "wide",
+      "place": "house exterior",
+      "who": "nishi entity",
+      "action": "Title card appears over exterior shot: 'Nishir Dak' with shadowy figure at door",
+      "camera": "still"
+     },
+     {
+      "t": "1:06",
+      "shot": "medium",
+      "place": "bedroom",
+      "who": "grandmother, boy",
+      "action": "Grandmother warns the boy not to open the door, discussing the three-call vs two-call rule",
+      "camera": "still"
+     },
+     {
+      "t": "1:38",
+      "shot": "close",
+      "place": "window",
+      "who": "none",
+      "action": "A single eyeball peers through the wooden window crack from outside in the blue fog",
+      "camera": "push-in"
+     },
+     {
+      "t": "1:44",
+      "shot": "wide",
+      "place": "bedroom interior",
+      "who": "grandmother, mother, boy",
+      "action": "Family sits together realizing the entity doesn't just call, it mimics whatever it hears",
+      "camera": "still"
+     },
+     {
+      "t": "2:04",
+      "shot": "wide",
+      "place": "house exterior",
+      "who": "grandmother, boy",
+      "action": "Next evening sunset scene, grandmother and boy sitting outside discussing a new plan",
+      "camera": "still"
+     },
+     {
+      "t": "2:25",
+      "shot": "close",
+      "place": "verandah",
+      "who": "boy",
+      "action": "Boy presses record on cassette player to record a jackal's call as a test",
+      "camera": "still"
+     },
+     {
+      "t": "2:31",
+      "shot": "medium",
+      "place": "house exterior",
+      "who": "mother",
+      "action": "Mother calls out from the doorway for Montu to come inside as evening falls",
+      "camera": "still"
+     },
+     {
+      "t": "2:58",
+      "shot": "wide",
+      "place": "verandah",
+      "who": "grandmother, mother, boy",
+      "action": "Family sitting together at night discussing father's impending late return and the rules of the door",
+      "camera": "still"
+     },
+     {
+      "t": "3:24",
+      "shot": "close",
+      "place": "bedroom",
+      "who": "none",
+      "action": "Clock strikes 2:17 AM again",
+      "camera": "still"
+     },
+     {
+      "t": "3:34",
+      "shot": "medium",
+      "place": "bedroom",
+      "who": "grandmother, mother, boy",
+      "action": "The voice outside calls again, mimicking the father's exact words",
+      "camera": "still"
+     },
+     {
+      "t": "3:51",
+      "shot": "medium",
+      "place": "bedroom",
+      "who": "mother, boy",
+      "action": "Mother tries to get up to open the door, but the boy stops her, recognizing the trap",
+      "camera": "still"
+     },
+     {
+      "t": "4:32",
+      "shot": "close",
+      "place": "bedroom",
+      "who": "grandmother",
+      "action": "Grandmother explains that human voices change with emotion, but the entity only echoes blindly",
+      "camera": "still"
+     },
+     {
+      "t": "4:50",
+      "shot": "wide",
+      "place": "house exterior",
+      "who": "none",
+      "action": "Morning dawns as the call stops with the sunrise",
+      "camera": "still"
+     },
+     {
+      "t": "4:57",
+      "shot": "medium",
+      "place": "verandah",
+      "who": "grandmother, boy",
+      "action": "Grandmother narrates a childhood memory of a neighbor who opened the door to a mimic",
+      "camera": "still"
+     },
+     {
+      "t": "5:18",
+      "shot": "medium",
+      "place": "road",
+      "who": "father",
+      "action": "Flashback shows father stranded on a foggy road with his bus breakdown at night",
+      "camera": "still"
+     },
+     {
+      "t": "5:26",
+      "shot": "medium",
+      "place": "road",
+      "who": "father",
+      "action": "Father walking through the foggy station road at night with a lantern",
+      "camera": "still"
+     },
+     {
+      "fn": true
+     }
+    ],
+    "why_watched": "Engaging folklore-based horror narrative with suspenseful sound design and relatable family dynamics.",
+    "plot_two_lines": "A rural family discovers a malevolent entity called Nishi that mimics voices at night to lure people out. Using a cassette recorder and ancestral wisdom, they learn to test every voice before opening doors.",
+    "not_our_kind": false
+   }
+  },
+  "2026-12-24@14": {
+   "id": "ALJL9PiyJQU",
+   "title": "মুরগি চোর দুই পেয়ে শিয়াল! আসল চোর কে? | Murgi Chor Bangla Cartoon Golpo | Bengali Ghost Story",
+   "views": 596290,
+   "day": "2026-12-24",
+   "blueprint": {
+    "premise_kind": "an old woman discovers her chickens are being stolen and suspects a fox, but it turns out to be a clever thief",
+    "structure": [
+     "old woman counts chickens at night and notices a few missing",
+     "she talks to villagers who warn her about a fox ghost",
+     "she stays up at night with a drum to guard",
+     "a clever thief steals more chickens disguised as a fox",
+     "she traps the thief in a bamboo cage",
+     "she confronts him and realizes the truth",
+     "the thief begs for forgiveness",
+     "she punishes him with hard labor and makes him guard her farm"
+    ],
+    "hook": "an old woman frantic in the dead of night, swinging a broom at a mysterious fox",
+    "setting": "rural village farm, night and morning",
+    "era": "traditional rural Bengal",
+    "mood": "suspenseful and humorous",
+    "pacing": "medium",
+    "characters": [
+     {
+      "role": "old woman (Jamila)",
+      "gender": "female",
+      "age": 65,
+      "build": "thin",
+      "height": "short",
+      "skin": "wheatish",
+      "hair": "white bun",
+      "face": "wrinkled, sharp eyes",
+      "clothes": "white saree with red border, green shawl",
+      "colours": [
+       "#ffffff",
+       "#cc3333",
+       "#556622"
+      ],
+      "accessories": "broom, hurricane lantern",
+      "manner": "talkative, suspicious, energetic"
+     },
+     {
+      "role": "thief (Sekander)",
+      "gender": "male",
+      "age": 40,
+      "build": "average",
+      "height": "average",
+      "skin": "brown",
+      "hair": "short grey",
+      "face": "grey beard",
+      "clothes": "grey kurta, lungi",
+      "colours": [
+       "#888888",
+       "#555555"
+      ],
+      "accessories": "wooden stick with paw print",
+      "manner": "sneaky, clever"
+     },
+     {
+      "role": "villager 1 (Chakku)",
+      "gender": "male",
+      "age": 30,
+      "build": "thin",
+      "height": "average",
+      "skin": "brown",
+      "hair": "short black",
+      "face": "mole on cheek, moustache",
+      "clothes": "yellow sleeveless vest, blue lungi",
+      "colours": [
+       "#ffff00",
+       "#0088cc"
+      ],
+      "accessories": "checked gamchha",
+      "manner": "gossipy, fearful"
+     },
+     {
+      "role": "villager 2 (Motaleb)",
+      "gender": "male",
+      "age": 45,
+      "build": "stout",
+      "height": "tall",
+      "skin": "brown",
+      "hair": "black with grey",
+      "face": "thick moustache",
+      "clothes": "red kurta, blue lungi",
+      "colours": [
+       "#aa2222",
+       "#3366cc"
+      ],
+      "accessories": "wooden umbrella",
+      "manner": "authoritative, skeptical"
+     },
+     {
+      "role": "villager woman (Khala)",
+      "gender": "female",
+      "age": 35,
+      "build": "average",
+      "height": "average",
+      "skin": "wheatish",
+      "hair": "long black",
+      "face": "round face, large eyes",
+      "clothes": "orange and teal saree",
+      "colours": [
+       "#ff6600",
+       "#008888"
+      ],
+      "accessories": "gold earrings",
+      "manner": "helpful, talkative"
+     }
+    ],
+    "places": [
+     {
+      "name": "chicken coop",
+      "look": "thatched roof, bamboo wall, wire mesh, wooden door with lock, dirt floor, chicken roosts inside"
+     },
+     {
+      "name": "old woman's courtyard",
+      "look": "mud floor, large banyan tree, hay stack, clay house with tiled roof"
+     }
+    ],
+    "vehicles": [],
+    "props": [
+     {
+      "name": "hurricane lantern",
+      "look": "glass chimney, metal handle, yellow glow"
+     },
+     {
+      "name": "bamboo cage",
+      "look": "woven bamboo strips, rope ties, trapdoor"
+     },
+     {
+      "name": "walking stick",
+      "look": "wooden shaft, carved paw print on top, rope wrap"
+     }
+    ],
+    "look": "vibrant 2D cartoon animation, clean black outlines, soft shading, detailed background vegetation",
+    "backgrounds": [
+     {
+      "place": "village at night",
+      "layers": "dark blue sky with moon / distant dark hills / village huts / large banyan tree and bushes",
+      "colours": [
+       "#112244",
+       "#334466",
+       "#556644",
+       "#223322"
+      ],
+      "light": "bright full moon, warm lantern glow",
+      "moving": "fireflies, mist"
+     }
+    ],
+    "board": [
+     {
+      "t": "0:04",
+      "shot": "wide",
+      "place": "village at night",
+      "who": "none",
+      "action": "moon shining over thatched roofs and trees",
+      "camera": "still"
+     },
+     {
+      "t": "0:10",
+      "shot": "close",
+      "place": "courtyard",
+      "who": "Jamila",
+      "action": "Jamila sweeping the ground with a broom at night",
+      "camera": "still"
+     },
+     {
+      "t": "0:13",
+      "shot": "wide",
+      "place": "village path",
+      "who": "Jamila and fox",
+      "action": "Jamila chases a fox with a broom, shouting",
+      "camera": "pan left"
+     },
+     {
+      "t": "0:16",
+      "shot": "close",
+      "place": "chicken coop",
+      "who": "Jamila",
+      "action": "Jamila threatens the chickens about the fox",
+      "camera": "still"
+     },
+     {
+      "t": "0:23",
+      "shot": "wide",
+      "place": "forest path",
+      "who": "fox",
+      "action": "fox runs away into the dark forest",
+      "camera": "pan right"
+     },
+     {
+      "t": "0:25",
+      "shot": "medium",
+      "place": "forest path",
+      "who": "Jamila",
+      "action": "Jamila runs after the fox holding a lantern and broom",
+      "camera": "tracking"
+     },
+     {
+      "t": "0:30",
+      "shot": "close",
+      "place": "forest",
+      "who": "fox",
+      "action": "fox holding a stolen chicken in its mouth",
+      "camera": "still"
+     },
+     {
+      "t": "0:34",
+      "shot": "close",
+      "place": "courtyard",
+      "who": "Jamila",
+      "action": "Jamila talks to herself, suspicious about the fox's eyes",
+      "camera": "still"
+     },
+     {
+      "t": "0:38",
+      "shot": "wide",
+      "place": "courtyard",
+      "who": "Jamila",
+      "action": "Jamila walks around holding her lantern",
+      "camera": "pan right"
+     },
+     {
+      "t": "0:47",
+      "shot": "close",
+      "place": "courtyard",
+      "who": "Jamila",
+      "action": "Jamila ponders the age and her missing chickens",
+      "camera": "still"
+     },
+     {
+      "t": "0:55",
+      "shot": "wide",
+      "place": "chicken coop",
+      "who": "Jamila",
+      "action": "Jamila enters the coop to count chickens",
+      "camera": "still"
+     },
+     {
+      "t": "0:58",
+      "shot": "close",
+      "place": "chicken coop",
+      "who": "Jamila",
+      "action": "Jamila counts chickens one by one",
+      "camera": "still"
+     },
+     {
+      "t": "1:03",
+      "shot": "medium",
+      "place": "chicken coop",
+      "who": "Jamila and chickens",
+      "action": "Jamila realizes numbers don't match last evening",
+      "camera": "still"
+     },
+     {
+      "t": "1:14",
+      "shot": "wide",
+      "place": "village at dawn",
+      "who": "rooster",
+      "action": "rooster crows on a wooden fence as sunrise begins",
+      "camera": "still"
+     },
+     {
+      "t": "1:18",
+      "shot": "wide",
+      "place": "courtyard",
+      "who": "Jamila",
+      "action": "Jamila stands outside her house in the morning",
+      "camera": "still"
+     },
+     {
+      "t": "1:23",
+      "shot": "medium",
+      "place": "village path",
+      "who": "Khala",
+      "action": "Khala walks towards Jamila",
+      "camera": "still"
+     },
+     {
+      "t": "1:26",
+      "shot": "two-shot",
+      "place": "courtyard",
+      "who": "Jamila and Khala",
+      "action": "Jamila and Khala converse about the morning and the fox",
+      "camera": "still"
+     },
+     {
+      "t": "1:33",
+      "shot": "close",
+      "place": "courtyard",
+      "who": "Jamila",
+      "action": "Jamila describes how the fox looked at her like a human",
+      "camera": "still"
+     },
+     {
+      "t": "1:45",
+      "shot": "two-shot",
+      "place": "courtyard",
+      "who": "Jamila and Khala",
+      "action": "Khala laughs it off, saying it must be a ghost",
+      "camera": "still"
+     },
+     {
+      "t": "2:01",
+      "shot": "close",
+      "place": "courtyard",
+      "who": "Jamila",
+      "action": "Jamila talks about her named chickens with red dots on feet",
+      "camera": "still"
+     },
+     {
+      "t": "2:16",
+      "shot": "wide",
+      "place": "village path",
+      "who": "Motaleb and Chakku",
+      "action": "Motaleb and Chakku walk by carrying an umbrella",
+      "camera": "pan right"
+     },
+     {
+      "t": "2:19",
+      "shot": "close",
+      "place": "village path",
+      "who": "Motaleb",
+      "action": "Motaleb greets Jamila and asks for eggs",
+      "camera": "still"
+     },
+     {
+      "t": "2:28",
+      "shot": "two-shot",
+      "place": "courtyard",
+      "who": "Jamila and Motaleb",
+      "action": "Jamila complains that chickens are disappearing",
+      "camera": "still"
+     },
+     {
+      "t": "2:36",
+      "shot": "close",
+      "place": "ground",
+      "who": "none",
+      "action": "close up of fox paw prints on the ground",
+      "camera": "still"
+     },
+     {
+      "t": "2:37",
+      "shot": "medium",
+      "place": "courtyard",
+      "who": "Motaleb",
+      "action": "Motaleb points out the fox footprints and offers to buy the farm",
+      "camera": "still"
+     }
+    ],
+    "why_watched": "engaging village mystery with a humorous twist blending superstition and clever trickery",
+    "plot_two_lines": "An old woman thinks a ghost fox is stealing her chickens, but discovers it's a cunning neighbor.\nShe traps him and turns the tables by making him work off his debt as a farm guard.",
+    "not_our_kind": false
+   }
+  },
+  "2026-12-24@20": {
+   "id": "GVR8LQXY5Tc",
+   "title": "জ্বলন | Grambanglar vuther golpo | Bangla Voutik Animation | Bhoot Ghar",
+   "views": 238343,
+   "day": "2026-12-24",
+   "blueprint": {
+    "premise_kind": "an orphan adopted by a wealthy man struggles through failure and jealousy until supernatural intervention changes his fortune",
+    "structure": [
+     "haradhan adopts the orphan sujon and treats him like his own son alongside gautam",
+     "years pass and both grow up under haradhan's care with sujon treated as an equal",
+     "sujon and gautam await exam results by the river, both anxious about their future",
+     "results arrive: gautam passes and gets a job while sujon fails",
+     "haradhan consoles sujon and reassures him he is still part of the family",
+     "years go by; sujon works hard in the city while gautam struggles at home",
+     "haradhan feels the strain of gautam's failures and the village gossip",
+     "haradhan and sujon visit a tantric woman in the forest cave for help",
+     "the tantric woman reveals gautam's bad fortune cannot be reversed",
+     "gautam gets married and settled, increasing the tension in the household",
+     "haradhan, burdened by grief and age, falls ill on the path and passes away",
+     "haradhan returns as a ghost to comfort sujon before departing"
+    ],
+    "hook": "a ghostly apparition rises over a forest clearing where an old man sits by a corpse at night",
+    "setting": "rural village and forest cave, set at dawn, dusk, and night",
+    "era": "1970s rural India",
+    "mood": "melancholic, tense, and eerie",
+    "pacing": "slow and emotional, building up dramatic tension",
+    "characters": [
+     {
+      "role": "haradhan (guardian/father)",
+      "gender": "male",
+      "age": 60,
+      "build": "average",
+      "height": "average",
+      "skin": "brown",
+      "hair": "short grey hair",
+      "face": "grey moustache, wrinkles",
+      "clothes": "red kurta, white dhoti, orange gamchha on shoulder",
+      "colours": [
+       "#b83232",
+       "#ffffff",
+       "#f39c12"
+      ],
+      "accessories": "none",
+      "manner": "stoic, caring, firm voice",
+      "ghost_form": "grey ash skin, white glowing eyes, floating slightly above ground"
+     },
+     {
+      "role": "sujon (adopted son)",
+      "gender": "male",
+      "age": 22,
+      "build": "average",
+      "height": "average",
+      "skin": "wheatish",
+      "hair": "short black wavy hair",
+      "face": "thin moustache, expressive sad eyes",
+      "clothes": "green kurta, white dhoti, red waistband",
+      "colours": [
+       "#27ae60",
+       "#ffffff",
+       "#e74c3c"
+      ],
+      "accessories": "none",
+      "manner": "anxious, hardworking, emotional",
+      "ghost_form": ""
+     },
+     {
+      "role": "gautam (biological son)",
+      "gender": "male",
+      "age": 23,
+      "build": "average",
+      "height": "average",
+      "skin": "wheatish",
+      "hair": "short black hair",
+      "face": "thin moustache",
+      "clothes": "light blue kurta, white dhoti",
+      "colours": [
+       "#5dade2",
+       "#ffffff"
+      ],
+      "accessories": "none",
+      "manner": "calm, supportive",
+      "ghost_form": ""
+     },
+     {
+      "role": "tantric mother",
+      "gender": "female",
+      "age": 50,
+      "build": "stout",
+      "height": "average",
+      "skin": "dark",
+      "hair": "long black messy hair",
+      "face": "red bindi, stern fierce expression",
+      "clothes": "orange saree, rudraksha necklace",
+      "colours": [
+       "#d35400",
+       "#7f8c8d"
+      ],
+      "accessories": "rudraksha beads, gold earrings",
+      "manner": "authoritative, cryptic, intense voice",
+      "ghost_form": ""
+     }
+    ],
+    "places": [
+     {
+      "name": "village house courtyard",
+      "look": "mud house with thatched roof, wooden doors, clay pots, earthen floor, wooden fence"
+     },
+     {
+      "name": "forest cave",
+      "look": "dark rocky cave interior, stone altar, tiger skin rug, burning torches, red pentagram symbol on wall with skull"
+     },
+     {
+      "name": "riverbank",
+      "look": "sandy river shore, palm trees, stone steps into water, clear blue river"
+     }
+    ],
+    "vehicles": [],
+    "props": [
+     {
+      "name": "official envelope",
+      "look": "brown paper envelope with government stamps and red wax seal"
+     },
+     {
+      "name": "hurricane lantern",
+      "look": "metal body with glass chimney, burning orange flame"
+     }
+    ],
+    "look": "vibrant 2D digital animation with bold black outlines, cel shading, and detailed painted backgrounds",
+    "backgrounds": [
+     {
+      "place": "forest at night",
+      "layers": "dark blue sky with moon / silhouetted palm trees and dense jungle / misty ground",
+      "colours": [
+       "#1a252f",
+       "#2c3e50",
+       "#34495e"
+      ],
+      "light": "moonlight and mist glow",
+      "moving": "drifting mist and glowing ghostly wisps"
+     },
+     {
+      "place": "village at sunset",
+      "layers": "orange red sky with sun / distant hills / mud huts with thatched roofs / muddy pathway",
+      "colours": [
+       "#d35400",
+       "#e67e22",
+       "#27ae60"
+      ],
+      "light": "setting sun orange glow",
+      "moving": "birds flying across sky"
+     }
+    ],
+    "board": [
+     {
+      "t": "0:12",
+      "shot": "drone",
+      "place": "dense forest at night",
+      "who": "haradhan",
+      "action": "haradhan lies motionless on the ground in the forest",
+      "camera": "slow push-in"
+     },
+     {
+      "t": "0:18",
+      "shot": "medium",
+      "place": "forest at night",
+      "who": "haradhan's ghost",
+      "action": "haradhan's ghostly form rises from his body, glowing white",
+      "camera": "still"
+     },
+     {
+      "t": "0:21",
+      "shot": "medium",
+      "place": "forest at night",
+      "who": "haradhan and his ghost",
+      "action": "haradhan's living self looks in shock at his spirit form",
+      "camera": "pan"
+     },
+     {
+      "t": "0:32",
+      "shot": "drone",
+      "place": "forest clearing",
+      "who": "villagers",
+      "action": "villagers gather around a funeral pyre in the woods at dusk",
+      "camera": "slow zoom out"
+     },
+     {
+      "t": "0:41",
+      "shot": "medium",
+      "place": "forest clearing",
+      "who": "sujon",
+      "action": "sujon stands by the fire, weeping and lamenting his loss",
+      "camera": "still"
+     },
+     {
+      "t": "0:45",
+      "shot": "wide",
+      "place": "forest clearing",
+      "who": "sujon, haradhan, gautam",
+      "action": "haradhan stands by the fire comforting grieving family members",
+      "camera": "pan"
+     },
+     {
+      "t": "1:03",
+      "shot": "close",
+      "place": "funeral pyre",
+      "who": "none",
+      "action": "flames engulf the funeral pyre as the sun sets",
+      "camera": "still"
+     },
+     {
+      "t": "1:13",
+      "shot": "over-the-shoulder",
+      "place": "forest clearing",
+      "who": "haradhan and sujon",
+      "action": "haradhan puts a reassuring hand on sujon's shoulder",
+      "camera": "push-in"
+     },
+     {
+      "t": "1:58",
+      "shot": "wide",
+      "place": "village aerial view",
+      "who": "none",
+      "action": "scenic view of the village showing passage of time",
+      "camera": "pan"
+     },
+     {
+      "t": "2:00",
+      "shot": "medium",
+      "place": "village house bedroom",
+      "who": "haradhan, sujon, gautam",
+      "action": "haradhan sits on a bed talking with sujon and gautam",
+      "camera": "still"
+     },
+     {
+      "t": "2:06",
+      "shot": "medium",
+      "place": "village house dining",
+      "who": "haradhan, sujon, gautam",
+      "action": "the three sit on the floor eating a meal together",
+      "camera": "pan"
+     },
+     {
+      "t": "2:18",
+      "shot": "wide",
+      "place": "college building",
+      "who": "sujon and gautam",
+      "action": "sujon and gautam walk together outside the college building",
+      "camera": "tracking"
+     },
+     {
+      "t": "2:30",
+      "shot": "medium",
+      "place": "river beach",
+      "who": "sujon and gautam",
+      "action": "storks fly overhead as sujon sits gloomily on a rock by the river",
+      "camera": "still"
+     },
+     {
+      "t": "2:40",
+      "shot": "over-the-shoulder",
+      "place": "river beach",
+      "who": "gautam and sujon",
+      "action": "gautam talks to sujon, trying to cheer him up about exam results",
+      "camera": "shot-reverse-shot"
+     },
+     {
+      "t": "3:19",
+      "shot": "wide",
+      "place": "village house exterior",
+      "who": "haradhan, sujon, gautam",
+      "action": "gautam and sujon return home and talk to haradhan",
+      "camera": "pan"
+     },
+     {
+      "t": "3:56",
+      "shot": "close",
+      "place": "house doorstep",
+      "who": "postman and sujon",
+      "action": "the postman hands official result envelopes to sujon",
+      "camera": "push-in"
+     },
+     {
+      "t": "4:03",
+      "shot": "close",
+      "place": "house courtyard",
+      "who": "sujon",
+      "action": "sujon opens the envelope and reads the PASS stamp on his result sheet",
+      "camera": "still"
+     },
+     {
+      "t": "4:33",
+      "shot": "medium",
+      "place": "house courtyard",
+      "who": "haradhan and sujon",
+      "action": "haradhan happily holds up his envelope while sujon looks devastated",
+      "camera": "pan"
+     },
+     {
+      "t": "6:12",
+      "shot": "medium",
+      "place": "city office",
+      "who": "sujon",
+      "action": "sujon works diligently at a desk in a city office",
+      "camera": "still"
+     },
+     {
+      "t": "6:14",
+      "shot": "medium",
+      "place": "city balcony",
+      "who": "sujon",
+      "action": "sujon relaxes in a chair on a balcony overlooking Calcutta",
+      "camera": "pan"
+     },
+     {
+      "t": "6:25",
+      "shot": "wide",
+      "place": "village road",
+      "who": "haradhan",
+      "action": "haradhan walks along the village path at sunset",
+      "camera": "tracking"
+     },
+     {
+      "t": "6:38",
+      "shot": "medium",
+      "place": "village path",
+      "who": "haradhan and sujon",
+      "action": "haradhan runs into sujon returning to the village",
+      "camera": "shot-reverse-shot"
+     },
+     {
+      "t": "7:11",
+      "shot": "wide",
+      "place": "village house night",
+      "who": "haradhan and sujon",
+      "action": "haradhan and sujon arrive home together under moonlight",
+      "camera": "pan"
+     },
+     {
+      "t": "7:18",
+      "shot": "medium",
+      "place": "house doorway",
+      "who": "gautam, haradhan, sujon",
+      "action": "gautam greets them at the doorway with a smile",
+      "camera": "still"
+     },
+     {
+      "t": "9:08",
+      "shot": "medium",
+      "place": "riverbank / temple",
+      "who": "sujon",
+      "action": "sujon sits alone by the riverbank looking depressed, then visits a temple",
+      "camera": "pan"
+     }
+    ],
+    "why_watched": "engaging emotional drama about family sacrifice and supernatural twists",
+    "plot_two_lines": "an adopted son struggles with failure while his brother succeeds, leading their guardian to seek mystical help. however, fate cannot be forced, resulting in tragic consequences for the family.",
+    "not_our_kind": false
+   }
+  },
+  "2026-12-25@14": {
+   "id": "tDhvMCforX4",
+   "title": "সেই বিড়ালটা | হাড় কাঁপানো ভয়ের গল্প | Bengali Horror Stories | Vuther Golpo | Bhoot Ghar",
+   "views": 389590,
+   "day": "2026-12-25",
+   "blueprint": {
+    "premise_kind": "a newly-wed bride arrives at her husband's house and her mother-in-law suddenly dies when she unveils her face, revealing a dark secret from the past",
+    "structure": [
+     "Opening wedding celebration in a village home",
+     "Bride arrives under a red veil; neighbors watch",
+     "Mother-in-law uncovers the bride's face and instantly collapses dead",
+     "Family attributes the sudden death to illness or shock",
+     "At night, ghostly eerie encounters and whispers begin in the house",
+     "The mother-in-law's spirit reappears demanding revenge and accusing the family",
+     "A dark secret about a past murder/tragedy is unveiled",
+     "The curse of the haunting continues as the truth unfolds"
+    ],
+    "hook": "A sudden wedding tragedy where lifting the bride's veil causes an instant, shocking death",
+    "setting": "rural village ancestral house, night time",
+    "era": "modern rural Bengal",
+    "mood": "suspenseful, eerie, tragic",
+    "pacing": "slow build with sudden shock beats and tense dialogue exchanges",
+    "characters": [
+     {
+      "role": "Hero (Son)",
+      "gender": "male",
+      "age": 28,
+      "build": "average",
+      "height": "average",
+      "skin": "wheatish",
+      "hair": "short black, side parted",
+      "face": "thin moustache, expressive eyes",
+      "clothes": "wedding sherwani and garland",
+      "colours": [
+       "#f5f5dc",
+       "#800000"
+      ],
+      "accessories": "wedding garland",
+      "manner": "nervous, concerned, questioning",
+      "ghost_form": null
+     },
+     {
+      "role": "Heroine (New Bride)",
+      "gender": "female",
+      "age": 24,
+      "build": "slender",
+      "height": "average",
+      "skin": "wheatish",
+      "hair": "long black tied in bun",
+      "face": "large expressive eyes, sharp features",
+      "clothes": "red bridal saree with gold jewelry",
+      "colours": [
+       "#8b0000",
+       "#ffd700"
+      ],
+      "accessories": "heavy gold necklace, bangles, veil",
+      "manner": "silent, mysterious, fearful",
+      "ghost_form": null
+     },
+     {
+      "role": "Mother-in-law (Lata)",
+      "gender": "female",
+      "age": 55,
+      "build": "average",
+      "height": "average",
+      "skin": "wheatish",
+      "hair": "grey bun",
+      "face": "aged face with bindi and nose ring",
+      "clothes": "white and pink saree",
+      "colours": [
+       "#ffffff",
+       "#ffc0cb"
+      ],
+      "accessories": "gold earrings, bangles, bindi",
+      "manner": "dominant, inquisitive, later terrified",
+      "ghost_form": {
+       "eyes": "glowing red or hollow dark sockets",
+       "teeth": "normal",
+       "skin": "pale ghostly grey",
+       "clothes": "aged white/cream saree"
+      }
+     },
+     {
+      "role": "Father-in-law (Dinonath)",
+      "gender": "male",
+      "age": 60,
+      "build": "stout",
+      "height": "average",
+      "skin": "wheatish",
+      "hair": "grey short hair",
+      "face": "grey moustache, aged lines",
+      "clothes": "red kurta with orange angocha",
+      "colours": [
+       "#8b0000",
+       "#ffa500"
+      ],
+      "accessories": "none",
+      "manner": "authoritative, bewildered, defensive",
+      "ghost_form": null
+     }
+    ],
+    "places": [
+     {
+      "name": "Ancestral House Courtyard",
+      "look": "brick boundary wall, marigold flower decorations, string lights, earthen lamps, bamboo pillars"
+     },
+     {
+      "name": "Bed Chamber",
+      "look": "dark blue walls, wooden double bed with white sheets, bedside table, framed picture on wall, small window"
+     },
+     {
+      "name": "Village Pathway",
+      "look": "dirt road flanked by mud huts, palm trees, lush green foliage under moonlight"
+     }
+    ],
+    "vehicles": [],
+    "props": [
+     {
+      "name": "Puja Thali",
+      "look": "brass plate with swastika symbol, earthen lamp, flowers, kumkum, rice, and water pot"
+     },
+     {
+      "name": "Hurricane Lantern",
+      "look": "metal body with glass chimney, warm yellow glow"
+     }
+    ],
+    "look": "2D digital animation, clean black outlines, soft gradient shading, rich atmospheric lighting",
+    "backgrounds": [
+     {
+      "place": "Village at night",
+      "layers": [
+       "deep blue starry sky with large full moon",
+       "silhouetted distant palm trees and trees",
+       "thatched roof mud huts with warm window lights",
+       "dirt pathway with bushes"
+      ],
+      "colours": [
+       "#0b1d3a",
+       "#1a365d",
+       "#2d3748"
+      ],
+      "light": "moonlight and lantern glow",
+      "moving": "gentle wind blowing leaves and clouds"
+     }
+    ],
+    "board": [
+     {
+      "t": "0:13",
+      "shot": "wide",
+      "place": "Ancestral House Courtyard",
+      "who": "family members and couple",
+      "action": "house decorated with lights and marigold flowers for wedding reception",
+      "camera": "still"
+     },
+     {
+      "t": "0:17",
+      "shot": "medium",
+      "place": "Courtyard",
+      "who": "hero and bride",
+      "action": "couple standing together under wedding canopy covered in red veil",
+      "camera": "push-in"
+     },
+     {
+      "t": "0:22",
+      "shot": "medium",
+      "place": "Inside hall",
+      "who": "mother-in-law",
+      "action": "mother-in-law smiling while holding puja thali welcoming them",
+      "camera": "still"
+     },
+     {
+      "t": "0:26",
+      "shot": "wide",
+      "place": "Courtyard entrance",
+      "who": "couple, mother-in-law, relatives",
+      "action": "mother-in-law approaches the couple with welcoming items",
+      "camera": "pan"
+     },
+     {
+      "t": "0:31",
+      "shot": "medium",
+      "place": "Courtyard",
+      "who": "neighbors and relatives",
+      "action": "neighbors watching eagerly from behind pillars",
+      "camera": "still"
+     },
+     {
+      "t": "0:37",
+      "shot": "close-up",
+      "place": "Courtyard",
+      "who": "bride",
+      "action": "bride standing silently under heavy red veil",
+      "camera": "still"
+     },
+     {
+      "t": "0:40",
+      "shot": "medium",
+      "place": "Inside hall",
+      "who": "father-in-law",
+      "action": "father-in-law talking cheerfully about welcoming the new bride",
+      "camera": "still"
+     },
+     {
+      "t": "0:50",
+      "shot": "two-shot",
+      "place": "Inside hall",
+      "who": "mother-in-law and father-in-law",
+      "action": "couple conversing smilingly about the bride",
+      "camera": "still"
+     },
+     {
+      "t": "1:01",
+      "shot": "medium",
+      "place": "Inside hall",
+      "who": "mother-in-law",
+      "action": "mother-in-law questioning playfully",
+      "camera": "still"
+     },
+     {
+      "t": "1:08",
+      "shot": "medium",
+      "place": "Courtyard",
+      "who": "relatives",
+      "action": "relatives laughing and whispering excitedly",
+      "camera": "still"
+     },
+     {
+      "t": "1:15",
+      "shot": "close-up",
+      "place": "Inside hall",
+      "who": "mother-in-law and bride",
+      "action": "mother-in-law lifts the bride's veil with proud smile",
+      "camera": "push-in"
+     },
+     {
+      "t": "1:18",
+      "shot": "close-up",
+      "place": "Inside hall",
+      "who": "mother-in-law",
+      "action": "mother-in-law's facial expression turns pale and terrified",
+      "camera": "still"
+     },
+     {
+      "t": "1:22",
+      "shot": "close-up",
+      "place": "Floor",
+      "who": "puja thali",
+      "action": "puja thali drops crashing to the floor",
+      "camera": "still"
+     },
+     {
+      "t": "1:25",
+      "shot": "medium",
+      "place": "Inside hall",
+      "who": "mother-in-law",
+      "action": "mother-in-law clutches her head in absolute shock",
+      "camera": "still"
+     },
+     {
+      "t": "1:31",
+      "shot": "close-up",
+      "place": "Inside hall",
+      "who": "hero",
+      "action": "hero looks shocked and stunned",
+      "camera": "still"
+     },
+     {
+      "t": "1:33",
+      "shot": "wide",
+      "place": "Inside hall",
+      "who": "mother-in-law, hero, bride",
+      "action": "mother-in-law collapses unconscious onto the floor",
+      "camera": "still"
+     },
+     {
+      "t": "1:45",
+      "shot": "wide",
+      "place": "Bed room",
+      "who": "father-in-law, hero, bride, resting mother-in-law",
+      "action": "family gathered around resting mother-in-law trying to calm down",
+      "camera": "still"
+     },
+     {
+      "t": "1:56",
+      "shot": "medium",
+      "place": "Bed room",
+      "who": "bride",
+      "action": "bride expresses confusion and concern",
+      "camera": "still"
+     },
+     {
+      "t": "2:05",
+      "shot": "medium",
+      "place": "Bed room",
+      "who": "father-in-law",
+      "action": "father-in-law reassures everyone it's just sudden fatigue",
+      "camera": "still"
+     },
+     {
+      "t": "2:12",
+      "shot": "medium",
+      "place": "Bed room",
+      "who": "mother-in-law",
+      "action": "mother-in-law mutters in semi-consciousness about impossibility",
+      "camera": "still"
+     },
+     {
+      "t": "2:19",
+      "shot": "medium",
+      "place": "Bed room",
+      "who": "hero",
+      "action": "hero expresses worry over mother's strange behavior",
+      "camera": "still"
+     },
+     {
+      "t": "2:35",
+      "shot": "close-up",
+      "place": "Bed room",
+      "who": "mother-in-law",
+      "action": "mother-in-law wakes up startled and sweating in fear",
+      "camera": "still"
+     },
+     {
+      "t": "2:53",
+      "shot": "medium",
+      "place": "Bed room",
+      "who": "bride and mother-in-law",
+      "action": "bride offers warm milk; mother-in-law rejects in terror",
+      "camera": "still"
+     },
+     {
+      "t": "3:14",
+      "shot": "close-up",
+      "place": "Bed room",
+      "who": "mother-in-law",
+      "action": "mother-in-law insists she won't drink or sleep near them",
+      "camera": "still"
+     }
+    ],
+    "why_watched": "Compelling mystery surrounding a bride's identity and a mother-in-law's sudden fatal terror upon seeing her face.",
+    "plot_two_lines": "A mother-in-law collapses and later dies in terror upon uncovering her new daughter-in-law's face during a wedding ritual. It is later revealed that the bride closely resembles a woman from a dark past secret the mother-in-law tried to bury decades ago.",
+    "not_our_kind": false
+   }
+  },
+  "2026-12-25@20": {
+   "id": "gKu8B4sop3M",
+   "title": "😱 রাত ১২টার ভূতুড়ে ট্রেনে পাঁচ বোন! ভূতের দেশে কী ঘটল? 👻🚂 | Bengali AI Story",
+   "views": 395538,
+   "day": "2026-12-25",
+   "blueprint": {
+    "premise_kind": "five friends boarding the wrong train at midnight and finding themselves trapped in a ghost world",
+    "structure": [
+     "five girls board a midnight train from a deserted railway station",
+     "they discover the train is full of ghosts and trying to escape is futile",
+     "a mysterious ghostly woman in a red sari warns them they must escape before sunrise",
+     "they navigate bizarre landscapes where nature defies physics",
+     "they must pass five difficult challenges in five mystical zones",
+     "each girl retrieves a magical colored crystal representing her aura",
+     "they reach the final sealed door of the ghost world",
+     "the red-sari ghost helps them unlock the door using a golden bell",
+     "they board the return train just before sunrise and escape back to their world"
+    ],
+    "hook": "five girls holding glowing tickets standing on a misty railway platform at midnight as a vintage black train arrives",
+    "setting": "deserted railway station, ghost world, mystical forests, temples, and magical realms at midnight",
+    "era": "modern fantasy setting",
+    "mood": "creepy, suspenseful, magical, and adventurous",
+    "pacing": "fast-paced with escalating tension across mystical challenges",
+    "characters": [
+     {
+      "role": "lead protagonist",
+      "gender": "female",
+      "age": 18,
+      "build": "average",
+      "height": "average",
+      "skin": "wheatish",
+      "hair": "long black braid",
+      "face": "expressive round face with bindi",
+      "clothes": "blue salwar kameez with dupatta",
+      "colours": [
+       "#1e3d59",
+       "#f5f0e1"
+      ],
+      "accessories": "silver jhumka earrings",
+      "manner": "brave, expressive, leads the group",
+      "ghost_form": null
+     },
+     {
+      "role": "second friend",
+      "gender": "female",
+      "age": 18,
+      "build": "average",
+      "height": "average",
+      "skin": "fair",
+      "hair": "long black hair",
+      "face": "round face",
+      "clothes": "pink salwar kameez",
+      "colours": [
+       "#ffb6c1",
+       "#fff0f5"
+      ],
+      "accessories": "silver earrings",
+      "manner": "anxious, easily scared",
+      "ghost_form": null
+     },
+     {
+      "role": "third friend",
+      "gender": "female",
+      "age": 18,
+      "build": "average",
+      "height": "average",
+      "skin": "wheatish",
+      "hair": "long black hair",
+      "face": "round face",
+      "clothes": "yellow salwar kameez",
+      "colours": [
+       "#ffd700",
+       "#ffffe0"
+      ],
+      "accessories": "bangles",
+      "manner": "curious and observant",
+      "ghost_form": null
+     },
+     {
+      "role": "fourth friend",
+      "gender": "female",
+      "age": 18,
+      "build": "average",
+      "height": "average",
+      "skin": "wheatish",
+      "hair": "long black hair",
+      "face": "round face",
+      "clothes": "green salwar kameez",
+      "colours": [
+       "#2e8b57",
+       "#f0fff0"
+      ],
+      "accessories": "earrings",
+      "manner": "cautious and practical",
+      "ghost_form": null
+     },
+     {
+      "role": "fifth friend",
+      "gender": "female",
+      "age": 18,
+      "build": "average",
+      "height": "average",
+      "skin": "wheatish",
+      "hair": "long black hair",
+      "face": "round face",
+      "clothes": "red salwar kameez",
+      "colours": [
+       "#dc143c",
+       "#fff0f5"
+      ],
+      "accessories": "bangles and earrings",
+      "manner": "determined and action-oriented",
+      "ghost_form": null
+     },
+     {
+      "role": "ticket counter clerk",
+      "gender": "male",
+      "age": 70,
+      "build": "thin",
+      "height": "short",
+      "skin": "dark",
+      "hair": "white messy hair",
+      "face": "wrinkled face with round glasses",
+      "clothes": "black shawl over dark kurta",
+      "colours": [
+       "#2c2c2c",
+       "#1a1a1a"
+      ],
+      "accessories": "round spectacles",
+      "manner": "eerie and cryptic",
+      "ghost_form": null
+     },
+     {
+      "role": "red sari ghost helper",
+      "gender": "female",
+      "age": 30,
+      "build": "average",
+      "height": "average",
+      "skin": "pale grey-white",
+      "hair": "long messy black hair",
+      "face": "ghostly white face with red sindoor and glowing red/yellow eyes",
+      "clothes": "traditional red and gold banarasi sari",
+      "colours": [
+       "#b22222",
+       "#ffd700",
+       "#ffffff"
+      ],
+      "accessories": "traditional red and white shakha pola bangles",
+      "manner": "mysterious, floating, ultimately helpful",
+      "ghost_form": "pale grey skin, glowing eyes, floating ability, blood-red sari with gold zari"
+     }
+    ],
+    "places": [
+     {
+      "name": "deserted railway station",
+      "look": "concrete platform, vintage hanging lamps, large station clock showing 12, dense blue smoke, dark iron tracks"
+     },
+     {
+      "name": "ticket counter",
+      "look": "wooden window with iron bars, old clocks on the back wall, piles of dusty ledgers and papers, single hanging bulb"
+     },
+     {
+      "name": "ghost train interior",
+      "look": "wooden benches, glowing red carriage lights, iron-barred windows, dusty floor, red-sari ghosts sitting rigidly"
+     },
+     {
+      "name": "ghost world portal area",
+      "look": "stone archway with glowing blue rune symbols, dark misty forest, dead twisted trees with floating blue spirits"
+     },
+     {
+      "name": "temple trial chamber",
+      "look": "ancient stone walls, carved statues, hanging brass bells, glowing pedestals holding magical crystals"
+     }
+    ],
+    "vehicles": [
+     {
+      "name": "midnight ghost train",
+      "look": "vintage black steam locomotive with glowing red headlights, red-illuminated passenger windows, billowing thick black smoke"
+     }
+    ],
+    "props": [
+     {
+      "name": "mystical ticket",
+      "look": "paper ticket with glowing blue magical rune symbols"
+     },
+     {
+      "name": "magical crystal",
+      "look": "glowing gemstone corresponding to each girl's aura color (blue, pink, yellow, green, red)"
+     },
+     {
+      "name": "golden temple bell",
+      "look": "polished brass bell engraved with ancient mystical symbols"
+     }
+    ],
+    "look": "high-contrast cinematic 3D animation, dramatic lighting, rich dark tones with vibrant magical glows",
+    "backgrounds": [
+     {
+      "place": "railway station at midnight",
+      "layers": "dark sky / station roof and clock / platform and tracks / rolling mist",
+      "colours": [
+       "#0b0f19",
+       "#1f2833",
+       "#455a64"
+      ],
+      "light": "warm vintage hanging lamp and station clock light",
+      "moving": "thick swirling white smoke and fog"
+     },
+     {
+      "place": "ghost world forest",
+      "layers": "dark purple sky / twisted dead trees / foggy forest floor / floating blue light wisps",
+      "colours": [
+       "#1a0033",
+       "#2c1654",
+       "#4a287a"
+      ],
+      "light": "mystical blue floating orbs and pale moonlight",
+      "moving": "drifting blue wisps and swirling fog"
+     }
+    ],
+    "board": [
+     {
+      "t": "0:00",
+      "shot": "wide shot",
+      "place": "railway station",
+      "who": "five young girls",
+      "action": "five girls stand on a misty platform holding tickets as the station clock strikes 12",
+      "camera": "still"
+     },
+     {
+      "t": "0:01",
+      "shot": "medium shot",
+      "place": "railway station",
+      "who": "five girls and black train",
+      "action": "a vintage black steam train puffs smoke and pulls into the station",
+      "camera": "push-in"
+     },
+     {
+      "t": "0:03",
+      "shot": "medium shot",
+      "place": "train door",
+      "who": "five girls",
+      "action": "the girls step inside the red-lit train carriage",
+      "camera": "pan"
+     },
+     {
+      "t": "0:04",
+      "shot": "interior wide shot",
+      "place": "train carriage",
+      "who": "five girls and seated ghosts",
+      "action": "girls enter a carriage filled with women in red saris with covered faces",
+      "camera": "still"
+     },
+     {
+      "t": "0:06",
+      "shot": "wide shot",
+      "place": "station exterior",
+      "who": "red-sari ghosts",
+      "action": "hordes of red-sari ghosts board the train",
+      "camera": "track"
+     },
+     {
+      "t": "0:07",
+      "shot": "medium shot",
+      "place": "train corridor",
+      "who": "five girls",
+      "action": "girls walk down the corridor past rows of ghostly passengers",
+      "camera": "tracking shot"
+     },
+     {
+      "t": "0:08",
+      "shot": "interior medium shot",
+      "place": "train carriage",
+      "who": "five girls and ghosts",
+      "action": "ghosts turn around revealing terrifying glowing red eyes and snarls",
+      "camera": "push-in"
+     },
+     {
+      "t": "0:11",
+      "shot": "close-up",
+      "place": "train carriage",
+      "who": "lead ghost",
+      "action": "ghost screeches directly at the camera with glowing red eyes and sharp teeth",
+      "camera": "zoom-in"
+     },
+     {
+      "t": "0:13",
+      "shot": "wide shot",
+      "place": "station platform",
+      "who": "five girls",
+      "action": "girls exit the train onto a desolate platform",
+      "camera": "still"
+     },
+     {
+      "t": "0:15",
+      "shot": "wide shot",
+      "place": "ghost world exterior",
+      "who": "five girls and ghost figures",
+      "action": "girls stand before a dark castle as ghost figures walk on tracks under a sunset sky",
+      "camera": "pan"
+     },
+     {
+      "t": "0:19",
+      "shot": "wide shot",
+      "place": "railway station",
+      "who": "five girls with luggage",
+      "action": "girls stand on platform with travel bags at night",
+      "camera": "still"
+     },
+     {
+      "t": "0:22",
+      "shot": "medium shot",
+      "place": "railway station",
+      "who": "lead girl and friends",
+      "action": "lead girl expresses confusion about the empty station",
+      "camera": "pan"
+     },
+     {
+      "t": "0:29",
+      "shot": "medium shot",
+      "place": "ticket counter",
+      "who": "five girls and old clerk",
+      "action": "girls approach the ticket counter to ask for five tickets",
+      "camera": "over-the-shoulder"
+     },
+     {
+      "t": "0:36",
+      "shot": "close-up",
+      "place": "ticket counter window",
+      "who": "old clerk",
+      "action": "clerk warns them the train goes where normal people never go",
+      "camera": "push-in"
+     },
+     {
+      "t": "0:40",
+      "shot": "close-up",
+      "place": "platform",
+      "who": "girls' hands",
+      "action": "tickets glow with magical blue rune symbols",
+      "camera": "macro shot"
+     },
+     {
+      "t": "0:47",
+      "shot": "medium shot",
+      "place": "ticket counter",
+      "who": "three girls",
+      "action": "clerk suddenly vanishes from the ticket window",
+      "camera": "still"
+     },
+     {
+      "t": "0:50",
+      "shot": "medium shot",
+      "place": "platform",
+      "who": "five girls",
+      "action": "girls hear eerie strange sounds coming from the rail tunnel",
+      "camera": "pan"
+     },
+     {
+      "t": "0:58",
+      "shot": "wide shot",
+      "place": "rail tunnel",
+      "who": "five girls",
+      "action": "smoke billows from the tunnel as two red lights appear",
+      "camera": "still"
+     },
+     {
+      "t": "1:03",
+      "shot": "medium shot",
+      "place": "platform",
+      "who": "five girls",
+      "action": "girls point out the approaching supernatural train",
+      "camera": "pan"
+     },
+     {
+      "t": "1:10",
+      "shot": "wide shot",
+      "place": "platform",
+      "who": "train and five girls",
+      "action": "massive black steam train pulls up with glowing red windows",
+      "camera": "track"
+     },
+     {
+      "t": "1:21",
+      "shot": "medium shot",
+      "place": "train door",
+      "who": "five girls",
+      "action": "train door opens automatically with red smoke billowing out",
+      "camera": "push-in"
+     },
+     {
+      "t": "1:31",
+      "shot": "interior medium shot",
+      "place": "train carriage",
+      "who": "five girls",
+      "action": "girls step inside the carriage and agree to stay together",
+      "camera": "still"
+     },
+     {
+      "t": "1:41",
+      "shot": "interior medium shot",
+      "place": "train carriage",
+      "who": "ghost passengers",
+      "action": "ghost women in red saris sit rigidly facing forward",
+      "camera": "pan"
+     },
+     {
+      "t": "1:46",
+      "shot": "medium shot",
+      "place": "train carriage",
+      "who": "five girls",
+      "action": "girls look in shock at the silent ghostly passengers",
+      "camera": "over-the-shoulder"
+     },
+     {
+      "t": "1:52",
+      "shot": "close-up",
+      "place": "train carriage",
+      "who": "ghost woman",
+      "action": "ghost head twists backwards to stare directly at the girls",
+      "camera": "zoom-in"
+     }
+    ],
+    "why_watched": "high-stakes supernatural adventure blending mystery, spooky train atmosphere, and puzzle-solving camaraderie",
+    "plot_two_lines": "Five girls board a midnight ghost train and enter a mystical realm where they must overcome supernatural challenges and solve tests to find their way back home.",
+    "not_our_kind": false
+   }
+  },
+  "2026-12-26@14": {
+   "id": "NvG-lReibC4",
+   "title": "ডাইনির আনারস চুরি🍍| Dainir Cartoon | Bhuter Cartoon | Notun Bangla Golpo | Horror Stories",
+   "views": 290290,
+   "day": "2026-12-26",
+   "blueprint": {
+    "premise_kind": "a pineapple field owner hires a guard for night patrols because someone keeps stealing fruit and damaging the crops, but it turns out to be a wild animal",
+    "structure": [
+     "owner sits on watchtower at night",
+     "strange sounds and movement in the field",
+     "owner discovers damaged plants and giant footprints in the morning",
+     "owner puts up a recruitment sign outside her pineapple house",
+     "a local man looking for work sees the sign and applies",
+     "owner hires him for day and night watch",
+     "he begins work, rests under a tree, and eats a pineapple",
+     "at night the wild animal strikes again, causing chaos",
+     "owner and guard investigate together and track the footprints",
+     "they track to a hidden mound and encounter a sleeping wild boar",
+     "guard uses a cage trap to finally capture the wild boar",
+     "owner rewards the guard and they resume normal patrol"
+    ],
+    "hook": "a watchman sitting alert on a bamboo platform under a full moon at night, followed by sudden rustling in the pineapple crop",
+    "setting": "rural village pineapple farm at night and day",
+    "era": "modern village setting",
+    "mood": "mysterious and slightly suspenseful rural comedy-horror",
+    "pacing": "steady conversational pacing with comedic ghost-human misunderstandings",
+    "characters": [
+     {
+      "role": "pineapple field owner (zombie-witch)",
+      "gender": "female",
+      "age": 55,
+      "build": "thin skeleton",
+      "height": "tall",
+      "skin": "green",
+      "hair": "covered in a white veil",
+      "face": "large round white eyes with blue pupils, small red bindi, green bony face",
+      "clothes": "purple blouse with white-bordered saree",
+      "colours": [
+       "#32CD32",
+       "#800080",
+       "#FFFFFF"
+      ],
+      "accessories": "glass bangles, red bindi",
+      "manner": "dramatic, nervous, and quick-tempered",
+      "ghost_form": "green skeletal face with huge white eyes and purple-white saree"
+     },
+     {
+      "role": "night guard (Ruhim)",
+      "gender": "male",
+      "age": 40,
+      "build": "average",
+      "height": "average",
+      "skin": "wheatish",
+      "hair": "short black with a thin mustache and goatee",
+      "face": "expressive eyes, sharp mustache",
+      "clothes": "black half-sleeve t-shirt and white lungi",
+      "colours": [
+       "#000000",
+       "#FFFFFF",
+       "#FF0000"
+      ],
+      "accessories": "red and white checked gamchha tied around head",
+      "manner": "confident, talkative, and slightly lazy during work"
+     }
+    ],
+    "places": [
+     {
+      "name": "pineapple house",
+      "look": "shaped like a giant pineapple with yellow-orange patterned walls, a green leafy crown on top, round wooden door, circular glass window, and a hanging bell on a wooden post outside"
+     },
+     {
+      "name": "pineapple field",
+      "look": "vast rows of ripe yellow pineapples with long serrated green leaves under moonlight and daylight"
+     },
+     {
+      "name": "watchtower",
+      "look": "elevated bamboo platform with a thatched roof, woven mat floor, and a blue checked pillow"
+     }
+    ],
+    "vehicles": [],
+    "props": [
+     {
+      "name": "wooden stick",
+      "look": "simple brown wooden baton carried by the guard"
+     },
+     {
+      "name": "recruitment sign board",
+      "look": "wooden hanging sign with Bengali text in red and yellow"
+     },
+     {
+      "name": "iron cage",
+      "look": "sturdy grey metal wire cage used for trapping animals"
+     }
+    ],
+    "look": "2D digital animation with bright saturated colors, thick black outlines, soft gradient shading, and detailed lush backgrounds",
+    "backgrounds": [
+     {
+      "place": "pineapple farm at night",
+      "layers": "dark night sky with big white moon / distant dark green tree silhouettes / rows of ripe pineapples / grassy mud path",
+      "colours": [
+       "#191970",
+       "#006400",
+       "#FFA500",
+       "#228B22"
+      ],
+      "light": "soft moonlight",
+      "moving": "rustling pineapple leaves and fireflies"
+     },
+     {
+      "place": "pineapple farm in daytime",
+      "layers": "bright blue sky with fluffy white clouds / lush green trees / rows of yellow pineapples",
+      "colours": [
+       "#87CEEB",
+       "#228B22",
+       "#FFA500",
+       "#8B4513"
+      ],
+      "light": "bright daylight",
+      "moving": "none"
+     }
+    ],
+    "board": [
+     {
+      "t": "0:00",
+      "shot": "medium shot",
+      "place": "watchtower",
+      "who": "Ruhim",
+      "action": "Ruhim sits on a bamboo watchtower holding a wooden stick, keeping watch over the field at night",
+      "camera": "still"
+     },
+     {
+      "t": "0:04",
+      "shot": "wide shot",
+      "place": "pineapple field",
+      "who": "none",
+      "action": "Full view of the pineapple field under a bright full moon with silent dark surroundings",
+      "camera": "pan left"
+     },
+     {
+      "t": "0:06",
+      "shot": "close-up",
+      "place": "watchtower",
+      "who": "Ruhim",
+      "action": "Ruhim looks around alertly with a serious expression",
+      "camera": "still"
+     },
+     {
+      "t": "0:07",
+      "shot": "medium shot",
+      "place": "pineapple field",
+      "who": "none",
+      "action": "Distant pineapple leaves suddenly start shaking violently in the dark",
+      "camera": "push-in"
+     },
+     {
+      "t": "0:11",
+      "shot": "wide shot",
+      "place": "pineapple field",
+      "who": "none",
+      "action": "Wide view of dense dark trees behind the vast pineapple plantation under moonlight",
+      "camera": "still"
+     },
+     {
+      "t": "0:13",
+      "shot": "wide shot",
+      "place": "pineapple house",
+      "who": "none",
+      "action": "The unique pineapple-shaped house standing in the middle of the glowing crop field at night",
+      "camera": "still"
+     },
+     {
+      "t": "0:17",
+      "shot": "medium shot",
+      "place": "pineapple field",
+      "who": "none",
+      "action": "Close-up of ripe pineapples swaying gently in the night breeze",
+      "camera": "pan"
+     },
+     {
+      "t": "0:21",
+      "shot": "medium shot",
+      "place": "pineapple house exterior",
+      "who": "none",
+      "action": "Exterior of the pineapple house with a hanging bell and circular window under moonlight",
+      "camera": "still"
+     },
+     {
+      "t": "0:30",
+      "shot": "medium shot",
+      "place": "pineapple field",
+      "who": "none",
+      "action": "A rustling sound is heard as leaves shake on one side of the field",
+      "camera": "still"
+     },
+     {
+      "t": "0:37",
+      "shot": "medium shot",
+      "place": "pineapple field",
+      "who": "none",
+      "action": "Several ripe pineapples vanish from their stalks while leaves move",
+      "camera": "pan"
+     },
+     {
+      "t": "0:42",
+      "shot": "medium shot",
+      "place": "pineapple house interior",
+      "who": "zombie-witch owner",
+      "action": "The zombie-witch owner wakes up inside, opens her eyes wide, and looks toward the window in alarm",
+      "camera": "push-in"
+     },
+     {
+      "t": "0:52",
+      "shot": "medium shot",
+      "place": "pineapple house exterior",
+      "who": "zombie-witch owner",
+      "action": "The owner steps out of her house, looking around frantically at her missing pineapples",
+      "camera": "pan"
+     },
+     {
+      "t": "1:01",
+      "shot": "close-up",
+      "place": "pineapple field ground",
+      "who": "none",
+      "action": "Giant footprint impressions left in the muddy soil between the pineapple plants",
+      "camera": "still"
+     },
+     {
+      "t": "1:05",
+      "shot": "medium shot",
+      "place": "pineapple house exterior",
+      "who": "zombie-witch owner",
+      "action": "The owner examines the giant footprints in shock and disbelief",
+      "camera": "still"
+     },
+     {
+      "t": "1:24",
+      "shot": "medium shot",
+      "place": "pineapple field",
+      "who": "zombie-witch owner",
+      "action": "The owner walks through the rows shouting into the dark to catch the intruder",
+      "camera": "pan"
+     },
+     {
+      "t": "1:39",
+      "shot": "wide shot",
+      "place": "village",
+      "who": "none",
+      "action": "Morning light breaks over the rural village with huts and a large banyan tree",
+      "camera": "still"
+     },
+     {
+      "t": "1:41",
+      "shot": "wide shot",
+      "place": "pineapple house",
+      "who": "zombie-witch owner",
+      "action": "Daytime view of the pineapple farm as the owner walks around inspecting the damage",
+      "camera": "pan"
+     },
+     {
+      "t": "1:48",
+      "shot": "medium shot",
+      "place": "pineapple field",
+      "who": "zombie-witch owner",
+      "action": "Owner checks broken plants and missing fruit on the ground in daylight",
+      "camera": "still"
+     },
+     {
+      "t": "2:19",
+      "shot": "close-up",
+      "place": "pineapple house door",
+      "who": "zombie-witch owner",
+      "action": "The owner hangs a wooden recruitment sign board outside her front door",
+      "camera": "push-in"
+     },
+     {
+      "t": "2:42",
+      "shot": "medium shot",
+      "place": "pineapple field",
+      "who": "Ruhim",
+      "action": "Ruhim walks through the village farm looking for employment",
+      "camera": "pan"
+     },
+     {
+      "t": "2:52",
+      "shot": "medium shot",
+      "place": "pineapple house exterior",
+      "who": "Ruhim, zombie-witch owner",
+      "action": "Ruhim notices the recruitment sign and knocks on the door; the owner comes out to talk",
+      "camera": "still"
+     },
+     {
+      "t": "3:03",
+      "shot": "two-shot",
+      "place": "pineapple house door",
+      "who": "Ruhim, zombie-witch owner",
+      "action": "They negotiate the job terms where Ruhim agrees to guard both day and night",
+      "camera": "still"
+     },
+     {
+      "t": "4:00",
+      "shot": "medium shot",
+      "place": "pineapple field",
+      "who": "Ruhim",
+      "action": "Ruhim starts clearing weeds and tending to the pineapple plants with his sickle",
+      "camera": "still"
+     },
+     {
+      "t": "4:09",
+      "shot": "medium shot",
+      "place": "under banyan tree",
+      "who": "Ruhim",
+      "action": "Ruhim sits under a tree taking a break, slicing and eating a ripe pineapple",
+      "camera": "still"
+     },
+     {
+      "t": "4:32",
+      "shot": "two-shot",
+      "place": "pineapple field",
+      "who": "Ruhim, zombie-witch owner",
+      "action": "The owner rushes over upon hearing noise, discovering some plants cut down by mistake",
+      "camera": "still"
+     }
+    ],
+    "why_watched": "engaging rural mystery featuring a spooky green-skinned witch owner and a quirky human guard dealing with nighttime crop raids",
+    "plot_two_lines": "A ghostly green-faced witch who owns a pineapple farm hires a village guard to catch whoever is stealing her fruit at night. After investigating mysterious footprints and damage, they discover a giant wild boar is the culprit and trap it.",
+    "not_our_kind": false
+   }
+  },
+  "2026-12-26@20": {
+   "id": "FrPK2igQO04",
+   "title": "দাদু নেই এক বছর… সেই গলায় ডাকল, ‘দোর খোলো’ 😨 | নিশির ডাক | ৯০-এর দশকের ভূতের গল্প | Bhuter Cartoon",
+   "views": 253516,
+   "day": "2026-12-26",
+   "blueprint": {
+    "premise_kind": "a supernatural entity mimics the voice of a deceased family member at night to lure someone out of the house",
+    "structure": [
+     "establish a gloomy winter night at 2:17 AM in an old village home where the grandfather passed away a year ago",
+     "a mysterious voice calls out the grandmother's name (\"Sorola\") from outside the locked front door",
+     "the grandson wakes up, recognizing the voice as his late grandfather, while the faithful dog growls and refuses to wag its tail",
+     "the grandmother wakes up calmly, unbothered by the voice, and heads towards the door because she always answers calls",
+     "the family stops her, reminding her of her own rule: never answer someone calling at night",
+     "next morning, grandmother reflects on fifty years of marriage, taking out her late husband's shawl and cane",
+     "grandson tests the dog in the afternoon by mimicking the grandfather's voice, but the dog just yawns and ignores it",
+     "at night, grandmother prepares a lantern and leaves the grandfather's folded shawl near the pillow, anticipating the cold",
+     "at 2:17 AM, the voice returns, calling Sorola again, but the grandmother's bed is empty",
+     "grandson finds grandmother standing right by the locked door with the shawl, about to answer",
+     "dog refuses to move, staring at the door; they realize the voice is not human because the grandfather never called her by name",
+     "morning breaks, the bird stops singing, and grandmother folds the shawl away forever with the realization that voices can be mimicked, but not souls"
+    ],
+    "hook": "a ticking clock at 2:17 AM, a portrait of a deceased grandfather with a garland, and a sudden chilling whisper calling a woman's name from outside a locked door",
+    "setting": "a rural village home with an open courtyard, surrounded by trees and a bamboo fence, set during a foggy winter night",
+    "era": "1990s rural village in Bengal",
+    "mood": "eerie, suspenseful, melancholy, and chilling",
+    "pacing": "slow and atmospheric, building tension through silence, heavy breathing, and sudden vocal cues",
+    "characters": [
+     {
+      "role": "grandson (Montu)",
+      "gender": "male",
+      "age": 10,
+      "build": "thin",
+      "height": "short",
+      "skin": "wheatish",
+      "hair": "short black under a red woolen winter cap",
+      "face": "round face with wide, fearful eyes",
+      "clothes": "checked woolen sweater over a striped winter vest",
+      "colours": [
+       "#a52a2a",
+       "#d2b48c",
+       "#4169e1"
+      ],
+      "accessories": "winter beanie cap",
+      "manner": "curious, easily startled, observant",
+      "ghost_form": null
+     },
+     {
+      "role": "grandmother (Sorola)",
+      "gender": "female",
+      "age": 65,
+      "build": "average",
+      "height": "average",
+      "skin": "brown",
+      "hair": "white hair tied in a neat bun",
+      "face": "wrinkled round face, calm expression behind spectacles",
+      "clothes": "white saree with a brown woolen shawl wrapped around her shoulders",
+      "colours": [
+       "#ffffff",
+       "#8b4513",
+       "#dcdcdc"
+      ],
+      "accessories": "round spectacles, red bindi",
+      "manner": "stoic, nostalgic, calm even in terror",
+      "ghost_form": null
+     },
+     {
+      "role": "mother",
+      "gender": "female",
+      "age": 35,
+      "build": "average",
+      "height": "average",
+      "skin": "wheatish",
+      "hair": "black hair tied in a bun",
+      "face": "expressive round face",
+      "clothes": "green blouse with a dark teal shawl",
+      "colours": [
+       "#008080",
+       "#2f4f4f"
+      ],
+      "accessories": "red bindi, gold earrings",
+      "manner": "cautious, protective, watchful",
+      "ghost_form": null
+     },
+     {
+      "role": "grandfather (ghost)",
+      "gender": "male",
+      "age": 70,
+      "build": "thin",
+      "height": "tall",
+      "skin": "dark silhouette with glowing white eyes in ghost form",
+      "hair": "short white hair",
+      "face": "round face with a thick white moustache",
+      "clothes": "white panjabi and lungi with a brown shawl",
+      "colours": [
+       "#ffffff",
+       "#d3d3d3",
+       "#2f4f4f"
+      ],
+      "accessories": "round glasses, walking cane",
+      "manner": "slow, deliberate movements, standing motionless in the dark doorway",
+      "ghost_form": "a dark silhouette with glowing white eyes and a wooden cane standing outside the front door"
+     },
+     {
+      "role": "dog (Bhulu)",
+      "gender": "male",
+      "age": 5,
+      "build": "lean",
+      "height": "short",
+      "skin": "light brown fur",
+      "hair": "short brown coat",
+      "face": "sharp canine snout with expressive ears",
+      "clothes": "none",
+      "colours": [
+       "#cd853f",
+       "#8b4513"
+      ],
+      "accessories": "none",
+      "manner": "sleepy during the day, growls and bares teeth at the sound of the fake grandfather at night",
+      "ghost_form": null
+     }
+    ],
+    "places": [
+     {
+      "name": "bedroom",
+      "look": "mud walls painted dark blue at night, wooden four-poster bed with brown polka-dot blanket, pendulum clock on the wall, framed portrait of grandfather with marigold garland, portable radio, tin trunk, window with vertical bars, and a red hurricane lantern."
+     },
+     {
+      "name": "front porch and courtyard",
+      "look": "mud-plastered veranda, double wooden front doors with heavy iron bolts and a wooden latch (khil), scattered dry autumn leaves on the ground, bamboo fence gate, hay bale stack on the left, and a large dark tree on the right."
+     }
+    ],
+    "vehicles": [],
+    "props": [
+     {
+      "name": "hurricane lantern",
+      "look": "red metal base and top with a clear glass chimney enclosing a warm yellow flickering flame"
+     },
+     {
+      "name": "grandfather's walking cane",
+      "look": "dark polished curved wooden stick"
+     },
+     {
+      "name": "grandfather's woolen shawl",
+      "look": "coarse brown-and-grey checkered winter shawl"
+     },
+     {
+      "name": "tin trunk",
+      "look": "teal blue rectangular metal box with floral painted circles on the front"
+     },
+     {
+      "name": "pendulum wall clock",
+      "look": "brown wooden rectangular clock face with Roman numerals and a swinging circular bronze pendulum"
+     }
+    ],
+    "look": "2D digital vector animation with clean dark outlines, flat shading, moody night palettes dominated by deep blues and warm lantern glows, and atmospheric fog effects",
+    "backgrounds": [
+     {
+      "place": "village house exterior at night",
+      "layers": "sky with crescent moon / distant dark trees / mud house with thatched roof and two lit windows / foggy ground with scattered autumn leaves",
+      "colours": [
+       "#0b132b",
+       "#1c2541",
+       "#3a506b",
+       "#4a4e69"
+      ],
+      "light": "crescent moonlight and faint yellow glow from windows",
+      "moving": "slow-moving ground fog and falling autumn leaves"
+     },
+     {
+      "place": "indoor bedroom at night",
+      "layers": "dark blue background wall / hanging clock and portrait / wooden bed with blanket / floor mat with sleeping dog",
+      "colours": [
+       "#1d2d44",
+       "#3e5c76",
+       "#748cab"
+      ],
+      "light": "dim blue ambient night light with occasional warm glow from an oil lamp",
+      "moving": "swinging clock pendulum"
+     }
+    ],
+    "board": [
+     {
+      "t": "0:00",
+      "shot": "wide",
+      "place": "house exterior",
+      "who": "none",
+      "action": "foggy night scene of the mud house under a crescent moon with the title card 'মাঘ মাস - কুয়াশার রাত'",
+      "camera": "still"
+     },
+     {
+      "t": "0:04",
+      "shot": "medium",
+      "place": "bedroom",
+      "who": "none",
+      "action": "pendulum clock ticking on the wall showing 2:17 AM",
+      "camera": "still"
+     },
+     {
+      "t": "0:08",
+      "shot": "medium",
+      "place": "bedroom",
+      "who": "none",
+      "action": "framed portrait of the grandfather hanging above the wooden wardrobe with a marigold garland",
+      "camera": "still"
+     },
+     {
+      "t": "0:14",
+      "shot": "wide",
+      "place": "bedroom floor",
+      "who": "dog Bhulu",
+      "action": "dog sleeping peacefully on a small mat near the front wooden door and walking cane",
+      "camera": "still"
+     },
+     {
+      "t": "0:18",
+      "shot": "medium",
+      "place": "front door",
+      "who": "none",
+      "action": "heavy wooden door bolted shut while a ghostly voice whispers 'Sorola... o Sorola... open the door...'",
+      "camera": "still"
+     },
+     {
+      "t": "0:25",
+      "shot": "close-up",
+      "place": "bedroom bed",
+      "who": "Montu",
+      "action": "Montu pops his head over the blanket with wide, startled eyes, recognizing the voice",
+      "camera": "still"
+     },
+     {
+      "t": "0:31",
+      "shot": "medium",
+      "place": "bedroom floor",
+      "who": "Bhulu",
+      "action": "dog Bhulu lifts its head, ears perked up, refusing to wag its tail, and starts growling 'grrrrr...'",
+      "camera": "still"
+     },
+     {
+      "t": "0:48",
+      "shot": "medium",
+      "place": "bedroom bed",
+      "who": "grandmother and Montu",
+      "action": "grandmother sits straight up in bed with a calm expression, unafraid, saying it's time to open the door",
+      "camera": "still"
+     },
+     {
+      "t": "0:56",
+      "shot": "medium",
+      "place": "bedroom",
+      "who": "grandmother",
+      "action": "grandmother gets out of bed and walks straight toward the front door",
+      "camera": "pan left"
+     },
+     {
+      "t": "1:14",
+      "shot": "wide",
+      "place": "house exterior",
+      "who": "grandfather (ghost)",
+      "action": "dark silhouette of a man with glowing white eyes and a walking cane standing in the open doorway amid fog",
+      "camera": "still"
+     },
+     {
+      "t": "1:20",
+      "shot": "medium",
+      "place": "bedroom bed",
+      "who": "Montu and mother",
+      "action": "Montu and mother look on in shock, asking grandmother what she is doing since nighttime callers shouldn't be answered",
+      "camera": "still"
+     },
+     {
+      "t": "1:26",
+      "shot": "medium",
+      "place": "front door",
+      "who": "grandmother",
+      "action": "grandmother stands by the door, gently touching the latch, answering softly 'I know, bouma, I know...'",
+      "camera": "still"
+     },
+     {
+      "t": "1:45",
+      "shot": "wide",
+      "place": "house exterior",
+      "who": "grandfather (ghost)",
+      "action": "dark silhouette with glowing white eyes standing in the doorway as the voice calls out again",
+      "camera": "still"
+     },
+     {
+      "t": "2:08",
+      "shot": "wide",
+      "place": "house exterior (morning)",
+      "who": "grandmother and Montu",
+      "action": "next morning sunlight hits the porch; grandmother and Montu sit outside while Bhulu sunbathes",
+      "camera": "still"
+     },
+     {
+      "t": "2:26",
+      "shot": "medium",
+      "place": "porch",
+      "who": "grandmother",
+      "action": "grandmother opens the teal tin trunk in daylight, pulling out grandfather's shawl, glasses, and cane",
+      "camera": "still"
+     },
+     {
+      "t": "2:44",
+      "shot": "wide",
+      "place": "yard (flashback/illustration)",
+      "who": "grandfather",
+      "action": "grandfather standing by the bamboo gate with a jilapi cone, calling out to everyone",
+      "camera": "still"
+     },
+     {
+      "t": "3:34",
+      "shot": "medium",
+      "place": "porch (afternoon)",
+      "who": "Montu and Bhulu",
+      "action": "Montu tests Bhulu in the afternoon by mimicking the grandfather's voice, but Bhulu just yawns and lies back down",
+      "camera": "still"
+     },
+     {
+      "t": "4:10",
+      "shot": "close-up",
+      "place": "bedroom window",
+      "who": "none",
+      "action": "night falls; grandmother lights a small clay oil lamp on the window sill and folds the grandfather's shawl by the pillow",
+      "camera": "still"
+     },
+     {
+      "t": "4:33",
+      "shot": "medium",
+      "place": "bedroom",
+      "who": "none",
+      "action": "clock strikes 2:17 AM again with the pendulum swinging",
+      "camera": "still"
+     },
+     {
+      "t": "4:48",
+      "shot": "medium",
+      "place": "bedroom",
+      "who": "Montu",
+      "action": "Montu wakes up, opens his eyes, and notices grandmother's bed is empty",
+      "camera": "still"
+     },
+     {
+      "t": "4:57",
+      "shot": "medium",
+      "place": "front door",
+      "who": "Montu and grandmother",
+      "action": "Montu rushes to the door and catches grandmother by her shawl right before she unlatches it",
+      "camera": "still"
+     },
+     {
+      "t": "5:14",
+      "shot": "medium",
+      "place": "front door",
+      "who": "Bhulu, grandmother, Montu",
+      "action": "Bhulu wakes up, trots to the door, stares silently with bared teeth, refusing to wag its tail",
+      "camera": "still"
+     },
+     {
+      "t": "5:56",
+      "shot": "medium",
+      "place": "front door",
+      "who": "grandmother",
+      "action": "grandmother stops, her hand trembling on the iron latch, realizing the truth: the real grandfather never called her by name",
+      "camera": "still"
+     },
+     {
+      "t": "6:49",
+      "shot": "wide",
+      "place": "house exterior (dawn)",
+      "who": "black bird",
+      "action": "dawn breaks, a black bird sings on the thatched roof, and the window lamp extinguishes",
+      "camera": "still"
+     },
+     {
+      "t": "7:30",
+      "shot": "medium",
+      "place": "bedroom",
+      "who": "Montu",
+      "action": "another night passes; Montu sleeps securely under the blanket as the clock ticks past 2:17 AM",
+      "camera": "still"
+     }
+    ],
+    "why_watched": "expert blend of rural nostalgia, emotional depth, and chilling psychological horror rooted in folklore about voice mimicry",
+    "plot_two_lines": "A supernatural entity mimics a deceased grandfather's voice at night to lure an elderly woman to open her door. Through her faithful dog's reaction and a wise realization, the family learns that a voice can be copied, but the soul cannot.",
+    "not_our_kind": false
+   }
   }
  },
  "used": [
+  "-_NU-W_CdKY",
+  "ALJL9PiyJQU",
+  "FrPK2igQO04",
+  "GVR8LQXY5Tc",
+  "NvG-lReibC4",
+  "RYQRi7577fg",
+  "US2aIRqPC9M",
+  "ZUT8411hekg",
+  "b7i6RMiP6Qc",
+  "dW8VH-tB8iQ",
   "dYBqWWdG4Mg",
+  "gKu8B4sop3M",
+  "oA4BHO2tF68",
+  "oaAgoq9xpAg",
+  "tDhvMCforX4",
+  "vkVeAtZUwoI",
+  "vsofS9t2SbI",
   "yBaI2LezLiI"
  ]
 }

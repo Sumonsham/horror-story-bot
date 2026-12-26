@@ -43,7 +43,18 @@ def plan(story):
         # (the characters made at night come from the library; a horror story's scenes are night unless they say
         # otherwise - owner, 15 Dec 2026: a scene of the 2 PM horror video was drawn on a sunny afternoon)
         _STATE["ep"] = STY.episode_from_story(dict(story, _horror=True))
+        _objects_into(story, _STATE["ep"])
     return _STATE["ep"]
+
+
+def _objects_into(story, ep):
+    """(owner, 20 Dec 2026) every thing the story names gets drawn (tvtoon/objectart.py) - the episode keeps the list"""
+    try:
+        from tvtoon import objectart as OA
+        if OA.on():
+            ep["objects"] = OA.prepare(story)
+    except Exception as e:
+        print("  prop master skipped:", str(e)[:100])
 
 
 def _names(ep):
@@ -128,6 +139,23 @@ def part_spec(ep, si, lines, subs, line_wavs, dur, W, H, fps):
     anchors = _transform_anchor(base)
     texts = [str(ln.get("text", "")).strip() for ln in lines]
     spec["part_text"] = " ".join(str(ln.get(x_, "")) for ln in lines for x_ in ("text", "en", "action"))[:6000]
+    try:                                                   # (20 Dec 2026) the things this part's words name
+        from tvtoon import objectart as OA
+        spec["objects"] = [o for o in (ep.get("objects") or [])
+                           if o.get("png") and any(w in spec["part_text"] for w in o.get("words") or [])][:6]
+        OA.CURRENT = spec["objects"]
+    except Exception:
+        pass
+    try:                                                   # (owner, 20 Dec 2026, a reference clip) a new outdoor village
+        # place opens on the WHOLE village seen from above (tvtoon/overview.py): houses, pond, paths, mist, stars - and
+        # blinking fairy lights on the roofs when the story is festive
+        if spec.get("new_place") and not spec.get("establish_ext") and os.environ.get("TVTOON_OVERVIEW", "1") != "0" \
+                and base.get("location") in ("village_courtyard", "village_road", "pukur_ghat") and spec.get("duration", 99) > 7:
+            spec["establish_ext"] = "village_overview"
+            w_ = spec.setdefault("world", {})
+            w_["festive_text"] = (str(ep.get("title", "")) + " " + spec["part_text"])[:3000]
+    except Exception:
+        pass
     for actor, (mode, txt) in list(anchors.items()):          # a hook taken from after the change: already a ghost
         if txt in texts:
             continue
@@ -184,7 +212,7 @@ def part_spec(ep, si, lines, subs, line_wavs, dur, W, H, fps):
                      sky=sky, ai=ai)
     try:                                                   # (15 Dec 2026) outdoors people can arrive from far
         from tvtoon import paintbg as _PBo
-        _ind = base.get("location") in ("ghar", "zamindar_bari", "train_inside", "bus_inside", "tram_inside", "boat") or \
+        _ind = base.get("location") in ("ghar", "zamindar_bari", "train_inside", "bus_inside", "tram_inside", "boat", "car_inside") or \
             any(k_ in str((base.get("world") or {}).get("kind", "")).lower() for k_ in ("room", "hall", "inside"))
         dr.outdoor = not _ind and not sky
         dr.roadside = dr.outdoor and bool(_PBo.road_clause(json.dumps(base.get("world") or {}, ensure_ascii=False) + " " +
@@ -282,6 +310,15 @@ def part_spec(ep, si, lines, subs, line_wavs, dur, W, H, fps):
         from tvtoon import setpieces as TST                # goods and seller, a well, a shrine ... (setpieces.py)
         roles_ = {v.get("actor"): f"{v.get('shown', '')} {k} {v.get('behaviour', '')}" for k, v in (ep.get("cast") or {}).items()}
         TST.plan(spec, base.get("story_place", ""), spec.get("part_text", ""), roles_)
+    except Exception:
+        pass
+    try:                                                   # (19 Dec 2026) people in a car beside a tea stall: the
+        if spec.get("location") == "car_inside" and not spec.get("establish_ext"):   # stall is seen first, outside
+            from tvtoon import setpieces as TST2
+            f_ = TST2.find(str(base.get("story_place", "")) + " " + str(spec.get("part_text", ""))[:400])
+            if f_:
+                spec["establish_ext"] = "village_road"
+                spec["establish_setpiece"] = f_[1]
     except Exception:
         pass
     try:                                                   # (14 Dec 2026) a bird flies up onto a branch (perch.py)

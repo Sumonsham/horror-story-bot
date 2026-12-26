@@ -414,7 +414,9 @@ def load_history():
 # cron-job.org starts each video about 1 hour before it should be online (India time):
 # (start hour, start minute, the hour the video should be out)
 MORNING, NOON, EVENING = 10, 14, 20     # 2 PM and 8 PM ~22-minute stories; the morning run makes their teasers
-TRIGGERS = [(6, 0, MORNING), (10, 0, NOON), (15, 30, EVENING)]   # earliest start for each (cron-job.org: 3-4 h before)
+# (owner, 19 Dec 2026: "je time er jonno 6 ghonta agey theke action run hoi") the video runs start 6 hours before their
+# video goes online: cron-job.org 08:00 (the 2 PM video) and 14:00 (the 8 PM video), the write run 02:00 India time
+TRIGGERS = [(4, 0, MORNING), (8, 0, NOON), (14, 0, EVENING)]
 SLOTS = (MORNING, NOON, EVENING)
 
 # ---- the weekly programme: every day and time has its own kind of story (like a TV channel)
@@ -2350,15 +2352,19 @@ LONG_MIN = float(os.environ.get("HORROR_MINUTES") or 60)
 def story_floor_min():
     """the shortest a story may be (minutes): 20 by default (owner, 30 Nov 2026)"""
     try:
-        return max(5.0, min(LONG_MIN, float(os.environ.get("MIN_STORY_MINUTES") or 20)))
+        # (19 Dec 2026, from our own numbers: 17-42-minute videos were watched 0-3 minutes on average (0-14 %),
+        # YouTube showed them to almost nobody; the most watched videos of our kind run ~15.7 min) -> 12 minutes is
+        # the floor now (mid-roll ads need 8+). Repo variable MIN_STORY_MINUTES=20 = the old rule back.
+        return max(5.0, min(LONG_MIN, float(os.environ.get("MIN_STORY_MINUTES") or 12)))
     except ValueError:
-        return min(LONG_MIN, 20.0)
+        return min(LONG_MIN, 12.0)
 
 
 def story_aim_min():
     """a guide for planning only (about 26 minutes): the story itself decides how long it is beyond 20 minutes"""
-    return max(story_floor_min(), min(LONG_MIN, float(os.environ.get("HORROR_AIM_MINUTES") or 26)))
-SLOT_MINUTES = {10: 60.0, 14: 60.0, 20: 60.0}       # owner 30 Nov: at least 20 minutes, no fixed maximum      # every character in the Gemini voice fits the free limit
+    return max(story_floor_min(), min(LONG_MIN, float(os.environ.get("HORROR_AIM_MINUTES") or 15)))
+os.environ.setdefault("TITLE_SEARCH_SUFFIX", "Bhuter Golpo | Bengali Horror Story")   # (19 Dec 2026) searched words at the end of the YouTube title
+SLOT_MINUTES = {10: 20.0, 14: 20.0, 20: 20.0}   # (19 Dec 2026: a 20-minute ceiling - see story_floor_min)       # owner 30 Nov: at least 20 minutes, no fixed maximum      # every character in the Gemini voice fits the free limit
 os.environ.setdefault("VOICE_MAX", "240")        # Gemini may take its time for a long story (it is the best voice)
 os.environ.setdefault("VOICE_RESERVE", "60")     # ... but leaves an hour for making and posting the video
 JOB_START = time.time()                          # GitHub stops a job after 6 hours - we must finish well before
@@ -4766,6 +4772,13 @@ def _prod_report(title, video, gate, failed="", results=None):
                                "posted": {k: bool(v) for k, v in res.items() if k in ("youtube", "facebook")}},
                         video=video)
         log("  production report + contact sheet written")
+        try:                                          # (19 Dec 2026) kept in the repo: every video is checked after
+            cs_ = os.path.join(WORK, "contact_sheet.jpg")  # it is made, and compared with the one before
+            if os.path.exists(cs_) and SLOT:
+                os.makedirs(os.path.join(ASSETS, "qa"), exist_ok=True)
+                shutil.copy(cs_, os.path.join(ASSETS, "qa", f"horror_{str(SLOT).split('@')[-1]}.jpg"))
+        except Exception:
+            pass
     except Exception as e:
         log("  production report skipped:", str(e)[:120])
 
@@ -10584,7 +10597,7 @@ def choose_and_write(slot_hour, history):
     if not os.environ.get("HORROR_MINUTES"):
         LONG_MIN = SLOT_MINUTES.get(slot_hour, LONG_MIN)
         if env("MODE") == "amavasya":                 # the monthly midnight special: a little shorter, so the
-            LONG_MIN = max(LONG_MIN, 60.0)            # (owner 30 Nov: at least 20 minutes, no fixed maximum)
+            LONG_MIN = max(LONG_MIN, float(env("HORROR_MAX_MINUTES") or 20))   # (19 Dec 2026: ~15 min, max 20)
     cat = category_of(slot_hour)
     festival, special, extra_rules, viewer = None, "", "", None
     if not MOCK:
@@ -15779,9 +15792,10 @@ def promo_list(lang):
     if env("AMBIENCE") != "0":
         out["ambience"] = {"icon": "moon", "head": "প্রতি বুধবার: ২ ঘণ্টার রাতের আওয়াজ",
                            "sub": "বৃষ্টি, হাওয়া, দূরের ঝিঁঝিঁ - ঘুম বা পড়ার জন্য", "sub2": "আমাদের YouTube চ্যানেলে"}
-    out["series"] = {"icon": "star", "head": "বৃহস্পতি আর শনিবার রাত ৮টা: নতুন সিরিজ",
-                     "sub": "নিশি-রেডিও, মর্গের খাতা, শেষ লোকাল, রাত-তদন্ত, ডাকবাংলোর খাতা",
-                     "sub2": "প্রতি সপ্তাহে নতুন পর্ব"}
+    if env("YT_MODEL") == "0":                       # (19 Dec 2026: the old series are gone - never promise them)
+      out["series"] = {"icon": "star", "head": "বৃহস্পতি আর শনিবার রাত ৮টা: নতুন সিরিজ",
+                       "sub": "নিশি-রেডিও, মর্গের খাতা, শেষ লোকাল, রাত-তদন্ত, ডাকবাংলোর খাতা",
+                       "sub2": "প্রতি সপ্তাহে নতুন পর্ব"}
     if env("TEXT_SHORT") != "0":
         out["text_short"] = {"icon": "clock", "head": "রোজ সকাল ১০টা: এক মিনিটের ভূতের গল্প",
                              "sub": "ছোট্ট, কিন্তু রাতে মনে পড়বেই", "sub2": "YouTube Shorts আর Facebook Reels-এ"}
@@ -16845,7 +16859,7 @@ def main():
     if not os.environ.get("HORROR_MINUTES"):
         LONG_MIN = SLOT_MINUTES.get(slot_hour, LONG_MIN)
         if env("MODE") == "amavasya":                 # the monthly midnight special: a little shorter, so the
-            LONG_MIN = max(LONG_MIN, 60.0)            # (owner 30 Nov: at least 20 minutes, no fixed maximum)
+            LONG_MIN = max(LONG_MIN, float(env("HORROR_MAX_MINUTES") or 20))   # (19 Dec 2026: ~15 min, max 20)
     log(f"Story length for this time: about {LONG_MIN:.0f} minutes")
     plan = load_plan(SLOT)
     if plan:                                         # written this morning (its teaser is already out)
@@ -16981,6 +16995,12 @@ def main():
     for c in cast.chars.values():
         log(f"  {c['name']} ({c['gender']}, {c['age']}, {c['kind']}) -> voice {voices.map[c['name'].lower()][:3]}")
     seed = random.randint(1, 1_000_000)
+    try:                                    # (owner, 20 Dec 2026) the picture goes where the narration goes: a scene
+        if env("STORY_SPLIT") != "0":       # is cut where its narration moves the people to another place
+            from tvtoon import story as _TSPL
+            story = _TSPL.split_story(story, log=log)
+    except Exception as e:
+        log("  place split skipped:", str(e)[:100])
     scenes = story["scenes"][:120]         # never cut the story short
 
     char_mode = None
@@ -17656,7 +17676,8 @@ def main():
     if lang == "bn" and env("LISTEN_BADGE") != "0" and (env("SPOTIFY_URL") or env("APPLE_PODCAST") != "0"):
         try:                                         # v101: 'also on Spotify / Apple Podcasts' at the start
             cards_.append((extras.listen_badge_png((W, H), os.path.join(WORK, "listen_badge.png"), FONT,
-                                                   os.path.join(ASSETS, "badges"), lang), 6.0, 6.0))
+                                                   os.path.join(ASSETS, "badges"), lang),
+                           float(env("LISTEN_BADGE_AT") or 95), 6.0))   # (19 Dec 2026: never in the first minute)
         except Exception as e:
             log("  listen badge skipped:", str(e)[:100])
     try:                                             # v84: a small card for one of our features (every 2nd video)
@@ -17812,7 +17833,8 @@ def main():
             vrep_ = _VR.review(video, story, _moment, WORK, "horror", log=log)
             if vrep_:
                 STATE["video_review"] = {k_: vrep_[k_] for k_ in ("score", "severe_share", "pass", "summary_bn")}
-                (extras.telegram if hasattr(extras, "telegram") else extras.note)(f"🎬 পোস্টের আগে পুরো ভিডিও দেখা হলো: {vrep_['score']:.0f}/10 - {vrep_['summary_bn']}")
+                (extras.telegram if hasattr(extras, "telegram") else extras.note)(f"🎬 পোস্টের আগে পুরো ভিডিও দেখা হলো: {vrep_['score']:.0f}/10 - {vrep_['summary_bn']}"
+                    + (f"\n{vrep_['ratchet_bn']}" if vrep_.get("ratchet_bn") else ""))
                 if not vrep_["pass"]:
                     msg_ = (f"ভিডিও গল্পের সঙ্গে মিলছে না ({vrep_['score']:.0f}/10, "
                             f"{vrep_['severe_share']:.0%} ছবিতে বড় ভুল) - পোস্ট করা হলো না")

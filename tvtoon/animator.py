@@ -46,15 +46,47 @@ GESTURES = {
     "chop": {"a": (30, 96, 96, "flat"), "osc": ("a", "farm", 14, 2.1)},     # the hand chops the air on the words
     "count": {"a": (34, 128, 140, "count2")},                               # counting on the fingers
     "beckon": {"a": (40, 98, 122, "open"), "osc": ("a", "hand", 28, 1.7)},  # come here
-    "head_scratch": {"a": ("ik", 0.62, -0.80, -160, "claw"), "over": True},  # puzzled: scratching the head (not the face)
+    "head_scratch": {"a": ("ik", 0.78, -0.86, -150, "claw"), "over": True},  # puzzled: scratching the head (not the face)
     "thumbs_up": {"a": (40, 118, 128, "thumbs_up")},
     "pinch_explain": {"a": (26, 86, 104, "pinch")},
-    "spread_arms": {"a": (52, 86, 96, "spread"), "b": (52, 86, 96, "spread")},
+    # (19 Dec 2026, the 1 PM cartoon: 52/86 held both arms straight out like a T in the chest-up shot) "so big":
+    # upper arms low and out, the elbows clearly bent, the forearms opening outward
+    "spread_arms": {"a": (30, 100, 118, "spread"), "b": (30, 100, 118, "spread")},
 }
 TALK_CYCLE = ["explain", "pinch_explain", "rest", "explain_both", "chop", "offer", "rest", "explain"]
 # (owner, 15 Dec 2026: "stage e perform korche") people in a film talk with quiet hands: mostly at rest, now and then
 # a small open hand in front of the body - not the arms swung out to the side at an audience
 GESTURES["small_explain"] = {"a": (12, 46, 56, "open")}
+# (owner, 20 Dec 2026: "lattu ghorano, nouka thela ... sob thik kore din") new motions the stories ask for. Extra keys:
+# lean = the body leans (deg, + forward), ik_osc = (dx, dy, hz) the hands' targets circle / swing, osc2 = a second
+# oscillation; the objects the motion works on move with it (objectart.OBJ_MOTION)
+MOTIONS = {
+    "spin_top": {"a": ("ik", 0.55, 0.62, -120, "fist"), "lean": 12, "ik_osc": (0.10, 0.18, 0.9)},       # wind the string, throw down
+    "push": {"a": ("ik", 0.95, 0.34, -95, "flat"), "b": ("ik", 0.95, 0.34, -95, "flat"), "lean": 14},
+    "pull": {"a": ("ik", 0.85, 0.45, -100, "fist"), "b": ("ik", 0.85, 0.45, -100, "fist"), "lean": -12,
+             "ik_osc": (-0.08, 0.0, 0.7)},
+    "row": {"a": ("ik", 0.70, 0.50, -110, "fist"), "b": ("ik", 0.55, 0.30, -110, "fist"), "lean": 6,
+            "ik_osc": (0.28, 0.12, 0.55)},
+    "dig": {"a": ("ik", 0.60, 0.95, -100, "fist"), "b": ("ik", 0.45, 0.70, -100, "fist"), "lean": 22,
+            "ik_osc": (0.05, 0.20, 0.8)},
+    "stir": {"a": ("ik", 0.55, 0.62, -110, "fist"), "lean": 8, "ik_osc": (0.12, 0.06, 1.1)},
+    "throw": {"a": (150, 170, 175, "fist"), "osc": ("a", "uarm", 55, 0.7), "lean": 6},
+    "hammer": {"a": (60, 120, 120, "fist"), "osc": ("a", "farm", 40, 1.8), "lean": 10},
+    "climb": {"a": ("ik", 0.25, -1.05, -170, "fist"), "b": ("ik", 0.25, -0.75, -170, "fist"), "ik_osc": (0.0, 0.22, 0.6)},
+    "carry_head": {"a": ("ik", 0.15, -1.10, -170, "open"), "b": ("ik", 0.15, -1.10, -170, "open"), "over": True},
+    "lift": {"a": ("ik", 0.35, 0.40, -150, "fist"), "b": ("ik", 0.35, 0.40, -150, "fist"), "lean": -6},
+    "wipe": {"a": ("ik", 0.65, 0.45, -100, "flat"), "ik_osc": (0.18, 0.0, 1.2), "lean": 8},
+    "wash": {"a": ("ik", 0.35, 0.62, -150, "flat"), "b": ("ik", 0.35, 0.62, -150, "flat"), "ik_osc": (0.08, 0.03, 2.0), "lean": 10},
+    "tie": {"a": ("ik", 0.30, 0.50, -160, "pinch"), "b": ("ik", 0.30, 0.50, -160, "pinch"), "ik_osc": (0.05, 0.04, 1.6)},
+    "pour": {"a": ("ik", 0.55, 0.30, -60, "fist"), "lean": 6},
+    "fan": {"a": (40, 110, 120, "open"), "osc": ("a", "hand", 30, 2.4)},
+    "comb": {"a": ("ik", 0.55, -0.95, -150, "claw"), "ik_osc": (0.0, 0.15, 1.2), "over": True},
+    "search": {"a": ("ik", 0.55, 0.80, -110, "open"), "b": ("ik", 0.40, 0.75, -110, "open"), "lean": 20,
+               "ik_osc": (0.12, 0.05, 1.0)},
+    "blow_conch": {"a": ("ik", 0.18, -0.20, -170, "fist"), "b": ("ik", 0.30, -0.18, -170, "fist"), "over": True},
+    "shade_eyes": {"a": ("ik", 0.20, -0.62, -175, "flat"), "over": True},
+}
+GESTURES.update(MOTIONS)
 TALK_CYCLE_CINE = ["rest", "small_explain", "rest", "rest", "pinch_explain", "rest", "small_explain", "rest"]
 # (owner, 15 Dec 2026 20:00, the Hindi-kahani reference: the speaker holds one open palm out toward the listener, the
 # body otherwise quiet) TVTOON_REF_TALK=0 = the quiet hands above
@@ -98,6 +130,25 @@ def arm_angles(g):
         out[side] = ({"uarm_" + side: s * D(ua - rest_u), "farm_" + side: s * D((fa - ua) - rest_f),
                       "hand_" + side: s * D(ha - fa)}, shape)
     return out
+
+
+def _trapezoid(u, dur, gait="walk"):
+    """(owner, 19 Dec 2026: "movement gulo robotic") a person speeds up over the first steps and slows down into the
+    stop - a trapezoid speed profile (constant in the middle) instead of a constant speed from the first frame to
+    the last. u 0..1 of the move; ramps ~0.45 s (walk) / 0.3 s (run), never more than a quarter of the move each."""
+    if os.environ.get("TVTOON_EASE_WALK", "1") == "0":
+        return u
+    u = max(0.0, min(1.0, u))
+    r = min(0.25, (0.30 if gait == "run" else 0.45) / max(0.05, dur))
+    if r <= 1e-3:
+        return u
+    vmax = 1.0 / (1.0 - r)                                   # the area under the speed curve = 1
+    if u < r:
+        return 0.5 * vmax * u * u / r
+    if u > 1 - r:
+        v = 1 - u
+        return 1.0 - 0.5 * vmax * v * v / r
+    return 0.5 * vmax * r + vmax * (u - r)
 
 
 class Perf:
@@ -160,7 +211,7 @@ class Perf:
             if t >= t1:
                 x = xb
             elif t >= t0:
-                return xa + (xb - xa) * (t - t0) / max(1e-6, t1 - t0)
+                return xa + (xb - xa) * _trapezoid((t - t0) / max(1e-6, t1 - t0), t1 - t0, gait)
         return x
 
     def moving(self, t):
@@ -380,9 +431,21 @@ class Perf:
         br = math.sin(2 * math.pi * t / 3.6 + self.rng.random() * 0.0)
         rot["spine"] = D(1.5 * ck) * br + D(P.get("stoop", 0) * 40)
         sway = math.sin(2 * math.pi * t / (7.3 if not CALM else 9.5) + len(self.cid))
-        root_dx = sway * P["H"] * 0.009 * ck
+        if os.environ.get("TVTOON_REAL_WEIGHT", "1") != "0":
+            # (owner, 19 Dec 2026: "nora chora jontrer moto") a real person stands on ONE leg for a while and then moves
+            # the weight over - not an even pendulum: the sway dwells at each side (tanh shaping), each person keeps
+            # his own period, the shoulders tilt against the hip and the head leans a little back toward the middle
+            per = (9.5 if CALM else 7.3) * (0.82 + 0.36 * ((sum(map(ord, self.cid)) % 17) / 16.0))
+            raw = math.sin(2 * math.pi * t / per + len(self.cid)) + 0.25 * math.sin(2 * math.pi * t / (per * 0.43) + 2.1)
+            sway = math.tanh(2.6 * raw) / math.tanh(2.6 * 1.25)
+            rot["spine"] += -D(1.6) * sway * ck
+            ck_w = ck * 1.5
+        else:
+            ck_w = ck
+        root_dx = sway * P["H"] * 0.009 * ck_w
         root_dy = -abs(br) * P["H"] * 0.0025 * ck
-        rot["head"] = D(3.0 * (0.4 if CALM else 1.0)) * math.sin(2 * math.pi * t / 4.1 + 1.3) + D(-P.get("stoop", 0) * 30)
+        rot["head"] = D(3.0 * (0.4 if CALM else 1.0)) * math.sin(2 * math.pi * t / 4.1 + 1.3) + D(-P.get("stoop", 0) * 30) \
+            + (D(1.2) * sway * ck if os.environ.get("TVTOON_REAL_WEIGHT", "1") != "0" else 0.0)
         rot["neck"] = D(1.4 * ck) * math.sin(2 * math.pi * t / 5.7)
         for s in ("a", "b"):
             sgn = 1 if s == "a" else -1
@@ -462,7 +525,10 @@ class Perf:
             if gname == "offer" and any(a_ <= t <= b_ for a_, b_ in getattr(self, "near_talk", [])):
                 gname = "small_explain"                    # the listener stands too close for a palm held out
             if sp[5] in ("surprised", "scared"):
-                gname = "scared" if sp[5] == "scared" else "raise_hand"
+                # (21 Dec 2026, QA: a surprised speaker held one arm straight up for the whole line - stiff) a
+                # surprised speaker's hand goes to the chest
+                gname = "scared" if sp[5] == "scared" else (
+                    "raise_hand" if os.environ.get("TVTOON_SURPRISE_UP") == "1" else "hand_chest")
             if sp[5] == "laughing":
                 gname = "belly_laugh"
             if sp[5] == "angry":
@@ -549,6 +615,16 @@ class Perf:
         if tf and tf[0] + 0.2 <= t < tf[0] + 2.5:              # a cold wind of the change throws the hair about
             st["hair"] = (st["hair"][0] + 0.9 * math.sin(t * 13.0), st["hair"][1] - 0.4)
         st["cloth"] = max(-1.0, min(1.0, self.cloth[0] * 5))
+        st["t"], st["wind"] = t, float(getattr(scene, "hair_wind", 0.0) or 0.0)   # (19 Dec 2026) hair lifts in REAL wind only
+        _gm = st.get("_g")
+        if _gm and _gm[0] in MOTIONS and getattr(scene, "objects", None) and not mv:
+            # (20 Dec 2026) a person working on a thing turns to it (pushes the boat, not the man beside him)
+            try:
+                ob_ = min(scene.objects, key=lambda o: abs(o["x"] - x))
+                if abs(ob_["x"] - x) < 1100:
+                    side_d = 1.0 if ob_["x"] >= x else -1.0
+            except Exception:
+                pass
         if side_d is not None:
             self._side(st, t, scene, x, side_d, mv, ride, emo, P)
         elif any(b0 <= t < b1 for b0, b1 in self.backs):
@@ -779,6 +855,8 @@ class Perf:
             side, part, amp, hz = gd["osc"]
             s = 1 if side == "a" else -1
             rot[part + "_" + side] = rot.get(part + "_" + side, 0) + s * D(amp) * math.sin(2 * math.pi * hz * t) * w
+        if gd.get("lean"):                                   # (20 Dec 2026) the body leans into the work
+            rot["spine"] = rot.get("spine", 0.0) + D(gd["lean"]) * max(0.0, min(1.0, w))
         iks = {s: v for s, v in gd.items() if s in ("a", "b") and v[0] == "ik"}
         if iks:
             st.setdefault("ik_arms", {})
@@ -786,6 +864,11 @@ class Perf:
                 if "clap" in gd:
                     ph = abs(math.sin(math.pi * gd["clap"] * t))
                     tx = tx + 0.25 * ph
+                if gd.get("ik_osc"):                           # the hands circle / swing (rowing, stirring, digging)
+                    ax_, ay_, hz_ = gd["ik_osc"]
+                    ph_ = 2 * math.pi * hz_ * t + (math.pi if side == "b" and len(iks) == 2 and ax_ < 0.2 else 0.0)
+                    tx = tx + ax_ * math.cos(ph_)
+                    ty = ty + ay_ * math.sin(ph_)
                 st["ik_arms"][side] = (tx, ty, ha, shape, max(0.0, min(1.0, w)))
                 if w > 0.5:
                     st["hands"][side] = shape
@@ -805,12 +888,20 @@ class Perf:
         bob = (math.cos(4 * math.pi * phase) * 0.012 if not run else -abs(math.sin(2 * math.pi * phase)) * 0.03) * P["H"]
         st["root"] = (0.0, bob)
         rot = st["rot"]
-        rot["spine"] = rot.get("spine", 0) + d * D(10 if run else 3)
-        sw = D(32 if run else 20) * math.sin(2 * math.pi * phase)
+        # (19 Dec 2026, "robotic") the body follows the speed: a smaller swing and lean while setting off / stopping,
+        # the head steadied against the lean, the elbow bending more as the arm swings back
+        u_ = (t - t0) / max(1e-6, t1 - t0)
+        spd = max(0.25, min(1.0, (_trapezoid(min(1.0, u_ + 0.02), t1 - t0, gait) - _trapezoid(max(0.0, u_ - 0.02), t1 - t0, gait))
+                            / 0.04)) if os.environ.get("TVTOON_EASE_WALK", "1") != "0" else 1.0
+        rot["spine"] = rot.get("spine", 0) + d * D(10 if run else 3) * spd
+        rot["head"] = rot.get("head", 0) - d * D(6 if run else 2) * spd
+        sw = D(32 if run else 20) * spd * math.sin(2 * math.pi * phase)
         for s, k in (("a", 1), ("b", -1)):
             sg = 1 if s == "a" else -1
             rot["uarm_" + s] = sg * (k * sw * d * sg) + rot.get("uarm_" + s, 0) * 0.3
-            rot["farm_" + s] = sg * D(-60 if run else -12) - (D(10) * max(0, k * math.sin(2 * math.pi * phase)) * sg)
+            back_ = max(0.0, -k * d * math.sin(2 * math.pi * phase))
+            rot["farm_" + s] = sg * D(-60 if run else -14) - (D(10) * max(0, k * math.sin(2 * math.pi * phase)) * sg) \
+                - sg * D(12) * back_ * spd
             st["hands"][s] = "fist" if run else "relax"
 
     def _sit(self, st, a, seat, P):
@@ -921,7 +1012,10 @@ def solve_legs(pp, st, W, x, ground_y, scale, t_world=None):
             sgn = -1 if side == "a" else 1
             sh = W["uarm_" + side].transform_point(0, 0)
             tgt = W["spine"].transform_point(sgn * tx * P["shoulder"], -T + ty * T)
-            up, low = R.two_bone_ik(sh, tgt, P["uarm"] * scale, P["farm"] * scale, knee_x=sgn)
+            # (owner, 19 Dec 2026, a reel frame: the arm crossed the face to scratch the head) a hand that goes up to
+            # the head keeps its elbow OUT to its own side - the forearm never lies across the face
+            up, low = R.two_bone_ik(sh, tgt, P["uarm"] * scale, P["farm"] * scale,
+                                    knee_x=(-sgn if ty < -0.3 else sgn))
             cur_u = rot.get("uarm_" + side, 0.0)
             cur_f = rot.get("farm_" + side, 0.0)
             rest_u = sk.bones["uarm_" + side][3]

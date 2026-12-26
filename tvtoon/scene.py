@@ -15,6 +15,7 @@ Scene (JSON / dict):
 import hashlib
 import json
 import math
+import re
 import os
 import subprocess
 
@@ -206,7 +207,7 @@ class Scene:
             self._bg_image_path
             and os.path.exists(str(self._bg_image_path))
             and not any(getattr(v_, "lane", None) == "tracks" for v_ in self.vehicles.values())
-            and loc not in ("boat", "train_inside", "bus_inside", "tram_inside")
+            and loc not in ("boat", "train_inside", "bus_inside", "tram_inside", "car_inside")
         ):
             try:
                 from PIL import Image as _PILImage
@@ -260,7 +261,15 @@ class Scene:
                 try:                                   # (5 Dec 2026) the painting's leaves sway, its water ripples
                     from tvtoon import livebg as _LB
                     if _LB.on():
-                        self._live = _LB.build(_arr[:, :, :3], (float(BG.GROUND) - self._bg_y0) / float(_bh))
+                        _sway = None
+                        _swp = str(self._bg_image_path) + ".sway.png"
+                        if _wdict.get("_story_set") and os.path.exists(_swp):    # (19 Dec 2026) each element its own sway
+                            try:
+                                _swi = _PILImage.open(_swp).convert("RGB")
+                                _sway = np.array(_PB.strip_nearest(_swi, _bw, _bh, getattr(self, "_bg_shift", 0.0)))[:, :, ::-1]
+                            except Exception:
+                                _sway = None
+                        self._live = _LB.build(_arr[:, :, :3], (float(BG.GROUND) - self._bg_y0) / float(_bh), sway=_sway)
                         if self._live is not None and os.environ.get("TVTOON_MIST", "1") != "0":
                             # (owner's reference, 14 Dec 2026: the background moves too) a horror night or a
                             # misty / foggy place gets drifting ground mist
@@ -311,10 +320,18 @@ class Scene:
                     w_ = dict(self.spec.get("world") or {})
                     w_.pop("kind", None)
                     w_.pop("throne", None)
-                    self._est = Scene({"location": ext_, "world": w_, "fps": self.spec.get("fps", 24),
-                                       "size": [self.W, self.H], "aspect": self.spec.get("aspect", "16:9"),
-                                       "cast": [], "beats": [{"pause": 6.0, "at": 0}], "look": self.spec.get("look"),
-                                       "part_text": "", "subtitles": False})
+                    est_ = {"location": ext_, "world": w_, "fps": self.spec.get("fps", 24),
+                            "size": [self.W, self.H], "aspect": self.spec.get("aspect", "16:9"),
+                            "cast": [], "beats": [{"pause": 6.0, "at": 0}], "look": self.spec.get("look"),
+                            "part_text": "", "subtitles": False}
+                    if self.spec.get("establish_setpiece"):        # (19 Dec 2026) the tea stall outside, its seller,
+                        from tvtoon import setpieces as _SPe       # and the people's car parked beside it
+                        est_["setpiece_kind"] = self.spec["establish_setpiece"]
+                        _SPe.plan(est_, "", "")
+                        if self.spec.get("location") == "car_inside":
+                            est_["vehicles"] = [{"id": "parked_car", "kind": "car", "x": 900, "z": 0.1,
+                                                 "colour": (self.spec.get("world") or {}).get("colour")}]
+                    self._est = Scene(est_)
                     self._est._cam_override = self._est_cam
                     self._est_dur = 4.0
         except Exception:
@@ -339,6 +356,12 @@ class Scene:
             _SP.setup(self)
         except Exception:
             self.stall = self.thing = None
+        try:                                                # (20 Dec 2026) the things the story names (objectart.py)
+            from tvtoon import objectart as _OAs
+            if not getattr(self, "objects", None):
+                _OAs.place(self)
+        except Exception:
+            self.objects = []
         try:                                                # (15 Dec 2026) hands touch things and people (interact.py)
             from tvtoon import interact as _IX
             _IX.setup(self)
@@ -439,6 +462,137 @@ class Scene:
             out.append((t0, t1, sh))
         return out
 
+    def _vary_shots(self, auto):
+        """(owner, 19 Dec 2026: "ekই chheler ekই rokom close-up barbar") a camera that never repeats itself: no shot
+        is held longer than ~6 s (a long one is cut into a sequence), the narration's cut-aways ROTATE through the
+        whole cast and the place - wide, a slow pan over the place itself (`scenery`: the room's things, the
+        building, the trees), full figure, medium, close, the others in the scene - and no two following shots have
+        the same framing of the same person. A shot of someone SPEAKING keeps him in it (only its size changes).
+        TVTOON_SHOT_VARIETY=0 = before."""
+        if self.spec.get("objects") and not getattr(self, "objects", None):
+            try:                                            # the named things stand in the place before the camera plans
+                from tvtoon import objectart as _OAp
+                _OAp.place(self)
+            except Exception:
+                self.objects = []
+        if os.getenv("TVTOON_SHOT_VARIETY", "1") == "0" or not auto:
+            return auto
+        cast = [c for c in self.order if c in self.perf and not getattr(self.perf[c], "extra", False)]
+        spoken = [(l["t0"], l["t1"], l["who"]) for l in self.lines if not l.get("narrator")]
+
+        def speaker(t0, t1):
+            best, ov = None, 0.0
+            for a_, b_, w_ in spoken:
+                o_ = min(t1, b_) - max(t0, a_)
+                if o_ > ov:
+                    best, ov = w_, o_
+            return best if ov > 0.4 * (t1 - t0) else None
+        keep = ("establish", "track", "reaction")
+        MAXLEN = float(os.getenv("TVTOON_SHOT_MAX", "6.0"))
+        pieces = []
+        for t0, t1, sh in auto:
+            if sh.get("type") in keep or sh.get("drone") or t1 - t0 <= MAXLEN:
+                pieces.append((t0, t1, dict(sh), False))
+                continue
+            n = max(2, int(math.ceil((t1 - t0) / 4.6)))
+            step = (t1 - t0) / n
+            for k in range(n):
+                pieces.append((t0 + k * step, t0 + (k + 1) * step, dict(sh) if k == 0 else {}, k > 0))
+        rot = ["wide", "scenery", "medium", "full", "close", "two", "medium", "scenery", "full"]
+        # (owner, 20 Dec 2026: "story teller ebong kono conversation e jeta bolbe scene e setai ghotbe") what the
+        # narration NAMES is what the camera shows at that moment: a person of the scene -> that person; a thing of the
+        # room (the fireplace, the table, the curtains, the clock ...) -> the camera on that thing
+        narr = [(l["t0"], l["t1"], str(l.get("text", ""))) for l in self.lines if l.get("narrator")]
+        names = {}
+        for c_ in self.spec.get("cast", []):
+            if c_.get("id") in cast:
+                nm_ = [str(c_.get("name_bn") or ""), str(c_.get("name") or "")] + list(c_.get("names") or [])
+                nm_ += [str(c_["id"]).split("_")[0]]
+                names[c_["id"]] = [n_.lower() for n_ in nm_ if len(n_) >= 2]
+        things = []
+        try:
+            if self.world is not None and hasattr(self.world, "prop_plan") and os.getenv("TVTOON_SHOW_NAMED", "1") != "0":
+                from tvtoon import roomprops as _RPv
+                plan_ = self.world.prop_plan()
+                if plan_:
+                    rx_ = dict(_RPv.WORDS)
+                    things = [(th_, x_, rx_[th_]) for th_, x_ in plan_[0] if th_ in rx_]
+        except Exception:
+            things = []
+        for ob_ in getattr(self, "objects", None) or []:        # the story's own named things (objectart.py)
+            if ob_.get("rx"):
+                things.insert(0, (ob_["id"], ob_["x"] - 150, ob_["rx"]))
+        obj_by = {ob_["id"]: ob_ for ob_ in getattr(self, "objects", None) or []}
+
+        def named(t0, t1):
+            for a_, b_, txt in narr:
+                if min(t1, b_) - max(t0, a_) > 0.5 * (t1 - t0) or (a_ <= (t0 + t1) / 2 <= b_):
+                    low = txt.lower()
+                    for th_, x_, rx_ in things:
+                        if re.search(rx_, txt, re.I):
+                            return ("thing", x_, th_)
+                    for cid_, nms in names.items():
+                        if any(n_ in low for n_ in nms):
+                            return ("who", cid_, None)
+            return None
+        if not cast:
+            return [(a_, b_, sh or {"type": "wide"}) for a_, b_, sh, _f in pieces]
+        out, prev, r_i, w_i = [], None, 0, 0
+        hits_ = {}
+        moves = ["push", None, "pull", None]
+        for k, (t0, t1, sh, free) in enumerate(pieces):
+            sp_ = speaker(t0, t1)
+            free = free or bool(sh.get("_narr"))         # the narration's own cut-aways rotate too
+            nm_hit = named(t0, t1) if (free or not sh.get("type") or (not sp_ and sh.get("type") not in keep)) \
+                and os.getenv("TVTOON_SHOW_NAMED", "1") != "0" else None
+            if nm_hit and nm_hit[0] == "thing":
+                sh = {"type": "scenery", "who": cast[0], "at_x": float(nm_hit[1]), "thing": nm_hit[2]}
+                if nm_hit[2] in obj_by:                     # framed to its own size (a coin close, a boat wide)
+                    ob_ = obj_by[nm_hit[2]]
+                    sh["at_h"], sh["at_y"] = ob_["h"], ob_["y"]
+                prev = ("scenery", None)
+                out.append((t0, t1, sh))
+                continue
+            if nm_hit and nm_hit[0] == "who" and not sp_:
+                hits_[nm_hit[1]] = hits_.get(nm_hit[1], -1) + 1
+                typ_ = ("medium", "full", "close")[hits_[nm_hit[1]] % 3]
+                sh = {"type": typ_, "who": nm_hit[1]}
+                prev = (typ_, nm_hit[1])
+                out.append((t0, t1, sh))
+                continue
+            if free or not sh.get("type"):
+                typ = rot[r_i % len(rot)]
+                r_i += 1
+                if prev and typ == prev[0] and typ in ("wide", "scenery", "two"):
+                    typ = rot[r_i % len(rot)]                # never two wide views one after the other
+                    r_i += 1
+                if typ == "two" and len(cast) < 2:
+                    typ = "full"
+                who = sp_ or cast[w_i % len(cast)]
+                if typ in ("medium", "close", "full"):
+                    w_i += 1
+                sh = {"type": typ, "who": who}
+                if typ == "two":
+                    sh["to"] = next((c for c in cast if c != who), None)
+                if typ == "scenery":
+                    sh["side"] = 1 if (k // 2) % 2 == 0 else -1
+                if typ in ("medium", "close") and moves[k % 4]:
+                    sh["move"] = moves[k % 4]
+            sig = (sh.get("type"), sh.get("who") if sh.get("type") not in ("wide", "scenery", "establish") else None)
+            if prev and sig == prev and sh.get("type") not in keep:     # the same framing again: another one
+                if sp_ or len(cast) < 2:
+                    sh = dict(sh, type={"medium": "close", "close": "full", "full": "medium", "ots": "medium",
+                                         "two": "ots" if sh.get("to") else "full", "wide": "full",
+                                         "scenery": "wide"}.get(sh.get("type"), "full"))
+                    if sh["type"] == "ots" and not sh.get("to"):
+                        sh["type"] = "full"
+                else:
+                    sh = dict(sh, who=next((c for c in cast if c != sh.get("who")), sh.get("who")))
+                sig = (sh.get("type"), sh.get("who") if sh.get("type") not in ("wide", "scenery", "establish") else None)
+            prev = sig
+            out.append((t0, t1, sh))
+        return out
+
     def _drone_ok(self):
         """a drone opening only over a painted OUTDOOR place (never in a room, the sky or a vehicle)"""
         if os.getenv("TVTOON_DRONE", "1") == "0":
@@ -447,7 +601,7 @@ class Scene:
             # (16 Dec 2026) our own drawn outdoor worlds get the drone opening too (the painted sets are off)
             if self.world is None or os.getenv("TVTOON_DRONE_DRAWN", "1") == "0":
                 return False
-        if getattr(self, "sky", False) or self.spec.get("location") in ("boat", "train_inside", "bus_inside", "tram_inside"):
+        if getattr(self, "sky", False) or self.spec.get("location") in ("boat", "train_inside", "bus_inside", "tram_inside", "car_inside"):
             return False
         try:
             return not self._indoor()
@@ -462,11 +616,24 @@ class Scene:
         sets them (from the distance up the road, along the path, from the side the path leads). LOGIC_ENTRY=0 off."""
         if os.environ.get("LOGIC_ENTRY", "1") == "0" or self.world is None:
             return
+        if self.spec.get("location") == "car_inside":         # (19 Dec 2026) in a car everyone stays in his seat
+            for pf in self.perf.values():
+                pf.moves = []
+            return
+        def _entry(cid, pf):                                   # a walk IN: it ends nearer the others than it began
+            if not pf.moves:
+                return False
+            t0, t1, xa, xb, gait = pf.moves[0]
+            if abs(xa - xb) < 1500 or abs(xa - pf.x0) > 1:
+                return False
+            oth = [p.x0 for c, p in self.perf.items() if c != cid and not getattr(p, "extra", False)]
+            mid = sum(oth) / len(oth) if oth else 1600.0
+            return abs(xb - mid) < abs(xa - mid)
         for cid, pf in self.perf.items():                      # nobody waits visibly at the edge of the place before
             if getattr(pf, "extra", False) or not pf.moves:    # his entry: he is simply not there until he comes
                 continue
             t0, t1, xa, xb, gait = pf.moves[0]
-            if abs(xa - xb) >= 1500 and abs(xa - pf.x0) <= 1 and t0 > 0.05:
+            if _entry(cid, pf) and t0 > 0.05:
                 pf.hidden.append([0.0, t0])
         if not self._indoor():
             return
@@ -479,7 +646,7 @@ class Scene:
             if getattr(pf, "extra", False) or not pf.moves:
                 continue
             t0, t1, xa, xb, gait = pf.moves[0]
-            if abs(xa - xb) < 1500 or abs(xa - pf.x0) > 1:     # not a walk in from outside the picture
+            if not _entry(cid, pf):                            # not a walk in from outside the picture
                 continue
             ghost = "__ghost" in str(cid) or bool((CH.get(cid) or {}).get("ghost") is not None and (CH.get(cid) or {}).get("float"))
             if ghost:
@@ -489,6 +656,20 @@ class Scene:
             pf.moves[0] = (t0, t0 + 0.02, xa, dcx, gait)      # in the doorway as the door opens ...
             pf.moves.insert(1, (t0 + 0.02, t0 + 0.02 + dur, dcx, xb, gait))   # ... then to his place
             first_open = t0 - 1.0 if first_open is None else min(first_open, t0 - 1.0)
+        # (19 Dec 2026) and nobody leaves a room through the wall: a walk out of the picture goes to the door,
+        # and he is gone in the doorway
+        for cid, pf in self.perf.items():
+            if getattr(pf, "extra", False) or not pf.moves:
+                continue
+            for k_, (t0, t1, xa, xb, gait) in enumerate(list(pf.moves)):
+                if k_ == 0 and _entry(cid, pf):
+                    continue                                   # (an entry - done above)
+                if abs(xb - xa) < 1500 or abs(xb - dcx) < 200:
+                    continue
+                dur = max(0.8, abs(dcx - xa) / max(1.0, abs(xb - xa)) * (t1 - t0) * 1.6)
+                pf.moves[k_] = (t0, t0 + dur, xa, dcx, gait)
+                pf.hidden.append([t0 + dur, 1e9])
+                first_open = (t0 + dur - 1.0) if first_open is None else min(first_open, t0 + dur - 1.0)
         if first_open is not None and float(getattr(self.world, "door_t", 1e9)) > first_open:
             self.world.door_t = max(0.0, first_open)
 
@@ -505,7 +686,7 @@ class Scene:
                 outdoor = any(o in txt for o in ("courtyard", "উঠোন", "আঙিনা", "veranda", "বারান্দা", "garden", "field",
                                                   "মাঠ", "road", "রাস্তা", "street", "ghat", "ঘাট", "river", "নদী",
                                                   "forest", "জঙ্গল", "বন", "village path", "mela", "মেলা", "fair"))
-                v = (loc in ("ghar", "zamindar_bari", "train_inside", "bus_inside", "tram_inside") or
+                v = (loc in ("ghar", "zamindar_bari", "train_inside", "bus_inside", "tram_inside", "car_inside") or
                      kind in _AM.INDOOR_KINDS or any(k_ in kind for k_ in ("room", "hall", "inside")) or
                      (any(wd in txt for wd in _AM.INDOOR_WORDS + ("ঘরে", "ঘরের", "দালান", "বাড়ির ভেতর", "corridor",
                                                                   "বারান্দার ভেতর", "attic", "চিলেকোঠা", "সিঁড়ি",
@@ -663,8 +844,8 @@ class Scene:
                     main = who if who in sub else (sub[0] if sub else None)
                     if main:
                         k_ = t0 + 4.0
-                        seq = [{"type": "medium", "who": main}, {"type": "two", "who": main,
-                                                                 "to": next((c for c in sub if c != main), None)}]
+                        seq = [{"type": "medium", "who": main, "_narr": True},
+                               {"type": "two", "who": main, "to": next((c for c in sub if c != main), None), "_narr": True}]
                         j = 0
                         while k_ < t1 - 1.5:
                             auto.append((k_, min(t1, k_ + 5.0), dict(seq[j % 2])))
@@ -812,6 +993,7 @@ class Scene:
             v.moves[-1] = (t0_, max(t, t0_ + 2.0) + 1.0, xa, xb)
         auto.sort(key=lambda r: r[0])
         auto = self._shot_style(auto)
+        auto = self._vary_shots(auto)
         if self.spec.get("new_place") and auto and not any(sh.get("type") == "establish" for _a, _b, sh in auto[:1]) \
                 and self._drone_ok() and self.W >= self.H and t > 9.0:
             # (owner, 15 Dec 2026 10:10) a new outdoor place opens with the drone shot (the first 4 s); the story's
@@ -1034,10 +1216,33 @@ class Scene:
                 up += float(g_["float"]) * 1.4 * self.puppets[cid].P["H"] * self.cscale(cid)
         except Exception:
             pass
+        if t is not None and os.getenv("TVTOON_WINDOW_FRAME", "1") != "0":
+            wl = self._window_lift(cid, t)             # (20 Dec 2026) a passenger seen in a bus / tram / car window:
+            if wl is not None:                         # framed where he is drawn (the camera showed the bus's side)
+                return self.gy(cid) - wl - up
         hh = getattr(self.perf[cid], "hip_h", None)
         if hh is None:
             return self.gy(cid) - getattr(self.perf[cid], "air_base", 0.0) - up   # (hovering in the sky: frame him there)
         return self.gy(cid) - (hh - self.puppets[cid].P["leg"] * self.cscale(cid)) - up
+
+    def _window_lift(self, cid, t):
+        """how far up a passenger in a closed vehicle's window is drawn (the same lift as the window drawing)"""
+        try:
+            rd = self.riding(cid, t)
+            if not rd or rd[2] not in self.vehicles or cid in getattr(self, "lean_out", ()):
+                return None
+            v = self.vehicles[rd[2]]
+            if v.kind not in ("bus", "tram", "car"):
+                return None
+            rects = v.window_rects(v.x_at(t), self.vgy(rd[2]), self.vscale(rd[2]), t)
+            wy, wh = min(r_[1] for r_ in rects), rects[0][3]
+            P_ = self.puppets[cid].P
+            sit_h = (P_["foot_h"] + P_["shin"] + P_["thigh"] * 0.34 + P_["pelvis_up"] + P_["torso"] + P_["neck"]
+                     + P_["head_h"] * 1.05) * self.cscale(cid)
+            lift = self.gy(cid) - (wy + 0.12 * wh) - sit_h
+            return lift + (sit_h - P_["H"] * self.cscale(cid))   # the 'ground' that puts his head where it is drawn
+        except Exception:
+            return None
 
     def perch_lift(self, cid, t):
         if t is None or not getattr(self.perf[cid], "perch_ev", None):
@@ -1123,6 +1328,27 @@ class Scene:
                 cy = cy0 + (cy - cy0) * dk
                 cx = cx - 380 * (1 - dk)
             return cx, cy, z
+        if typ == "scenery" and self.order:
+            # (19 Dec 2026) the place itself: a wide view beside the people, gliding slowly across the room's things /
+            # the building / the trees (the narration describes the place - show it)
+            xs = [self.perf[c].x_at(t) for c in self.order]
+            tall = max(self.reach(c, t) for c in self.order)
+            z = max(0.55 * self.H / 1080.0, min(self.H * 0.66 / tall, self.W / 1500.0)) * 1.3
+            side = float(shot.get("side", 1))
+            cx = (min(xs) + max(xs)) / 2 + side * (0.62 * self.W / z) - side * 220 * G.ease(u)
+            if shot.get("at_x") is not None:               # a thing the narration names: the camera on it, whole
+                if shot.get("at_h"):
+                    h_ = float(shot["at_h"])
+                    z = self.H / max(260.0, h_ * 2.6) * (1.0 + 0.06 * G.ease(u))
+                    cx = float(shot["at_x"]) + 150 + 30 * (G.ease(u) - 0.5)
+                    return cx, float(shot["at_y"]) - h_ * 0.55, z
+                z = self.H / 1050.0 * (1.0 + 0.06 * G.ease(u))
+                cx = float(shot["at_x"]) + 150 + 60 * (G.ease(u) - 0.5)
+                return cx, 520.0, z
+            if self.world is not None:
+                cx = max(-700 + 0.5 * self.W / z, min(4100 - 0.5 * self.W / z, cx))
+            cy = BG.GROUND - (0.30 if portrait else 0.42) * self.H / z
+            return cx, cy, z
         if typ == "track":
             cx = self._smooth_x(who, t)
             # room to walk into, from the walker's recent speed (continuous: no jump when he stops)
@@ -1179,7 +1405,7 @@ class Scene:
                     span = max(xs_) - min(xs_) + 520
                     tall = max([tall] + [self.reach(c, t) for c in self.order if c in talk_])
                 z = min(self.W / span, self.H / (tall * 1.55)) if not portrait else self.W / (span * 0.75)
-                return cx, min(self.gy_eff(who), self.gy_eff(to)) - (0.30 if portrait else 0.40) * self.H / z, z
+                return cx, min(self.gy_eff(who, t), self.gy_eff(to, t)) - (0.30 if portrait else 0.40) * self.H / z, z
             # over the shoulder: the listener's shoulder fills one edge (foreground), the speaker sits on the
             # opposite third, framed from the waist up
             z = self.H / (tall * 0.95) if not portrait else self.W / 650.0
@@ -1194,7 +1420,7 @@ class Scene:
                 cx = ox - sgn * vw * 0.27
                 if abs(sx - cx) > vw * 0.42:
                     return self.framing(dict(shot, type="medium"), t)
-                cy = min(gy, self.gy_eff(to)) - tall * 0.60
+                cy = min(gy, self.gy_eff(to, t)) - tall * 0.60
             return cx, cy, z
         if typ == "full" and not self.puppets[who].spec.get("animal"):
             z = self.H * 0.66 / h if not portrait else self.W / 760.0
@@ -1292,6 +1518,13 @@ class Scene:
                     continue
                 ox = self.perf[c].x_at(t)
                 half = 0.30 * self.height(c)                   # (half a person's width, arms and turban included)
+                if os.getenv("TVTOON_EDGE_ARMS", "1") != "0" and any(
+                        g_[0] <= t < g_[1] and g_[2] not in ("rest", "hand_chest", "namaste", "clap", "think",
+                                                              "cover_mouth", "arms_crossed", "scared")
+                        for g_ in getattr(self.perf[c], "gestures", [])):
+                    # (19 Dec 2026, the 1 PM cartoon: a hand held out reached into the shot from a person just
+                    # outside the right edge - an arm with no body) an arm out to the side reaches ~0.5 of the height
+                    half = 0.52 * self.height(c)
                 up_ = self.perch_lift(c, t)
                 if up_ > 0:
                     ox = getattr(self.perf[c], "perch_x", ox)
@@ -1423,6 +1656,17 @@ class Scene:
         active_ride = any(self.riding(c, t) is not None for c in self.order)
         breeze = 0.25 * math.sin(t * 1.7) + 0.15 * math.cos(t * 2.9)
         self.wind = (1.65 if (active_ride or self.lean_out) else max(0.75, self._base_wind)) + breeze
+        # (owner, 19 Dec 2026: "chul keno all time urbe? jokhon haoa debe tokhon urbe") the hair's single locks lift
+        # ONLY in real wind: a ride / leaning out, or an outdoor scene whose story / weather names a breeze or more
+        # (wind >= 0.55); a calm place or any room = hair at rest (it still follows the head's own swing)
+        if os.environ.get("TVTOON_HAIR_WIND_ALWAYS") == "1":
+            self.hair_wind = self.wind
+        elif active_ride or self.lean_out:
+            self.hair_wind = 1.4 + breeze
+        elif self._base_wind >= 0.55 and not self._indoor():
+            self.hair_wind = self._base_wind + breeze * min(1.0, self._base_wind)
+        else:
+            self.hair_wind = 0.0
         surf = cairo.ImageSurface(cairo.FORMAT_RGB24, self.W, self.H)
         ctx = cairo.Context(surf)
         try:                                                # the characters take the light of the scene's hour
@@ -1528,7 +1772,7 @@ class Scene:
                 surf.mark_dirty()
             ctx.set_matrix(m)
             _hr = self.world.hour(t) if self.world is not None else 12.0
-            _gcol = "#121218" if (_hr >= 19.0 or _hr < 5.5 or self.look() == "horror" or self.spec.get("location") in ("ghar", "boat", "train_inside", "bus_inside", "tram_inside")) else "#c9a172"
+            _gcol = "#121218" if (_hr >= 19.0 or _hr < 5.5 or self.look() == "horror" or self.spec.get("location") in ("ghar", "boat", "train_inside", "bus_inside", "tram_inside", "car_inside")) else "#c9a172"
             ctx.set_source_rgb(*G.rgb(_gcol))               # ground below the world picture (portrait)
             ctx.rectangle(-5000, BG.WORLD_H + 190, 15000, 5000)
             ctx.fill()
@@ -1552,6 +1796,12 @@ class Scene:
             try:
                 from tvtoon import perch as _PC
                 _PC.draw_tree(ctx, tr_, self.gy(tr_["who"]), t, self.wind, self.look() == "horror")
+            except Exception:
+                pass
+        if getattr(self, "objects", None):                     # (20 Dec 2026) the things the story names
+            try:
+                from tvtoon import objectart as _OAd
+                _OAd.draw(ctx, self, t)
             except Exception:
                 pass
         if getattr(self, "ix_owner", None):                    # (15 Dec 2026) things lying on the ground
@@ -2021,6 +2271,8 @@ class Scene:
                 pass
             if cid in props and props[cid]["type"] == "side_seat" and st.get("side", {}).get("mode") == "sit":
                 self._side_seat(ctx, cid, x, gy, sc_, st["side"]["d"])
+            if self.spec.get("location") == "car_inside" and self.depth.get(cid, 0.0) < 0.5 and pf.sits:
+                self._car_seat(ctx, cid, x, gy, sc_)            # (19 Dec 2026) the front seat's back behind him
             fy_ = st.get("float_y", 0.0)
             h_full = pf.pp.P["H"] * sc_
             in_sky = getattr(self, "sky", False)
@@ -2129,6 +2381,43 @@ class Scene:
                     ctx.restore()
                 ctx.restore()
 
+    def _car_seat(self, ctx, cid, x, gy, sc_):
+        """a car's front seat seen from the front: the backrest and its headrest behind the sitter (the back-row
+        passengers sit behind it)"""
+        P = self.puppets[cid].P
+        seat_y = gy - (P["foot_h"] + P["shin"] + P["thigh"] * 0.34) * sc_
+        top = seat_y - (P["pelvis_up"] + P["torso"] * 1.0) * sc_
+        w = P["hip"] * 2.9 * sc_
+        col = (0.16, 0.16, 0.19)
+        ctx.save()
+        ctx.new_path()
+        r_ = w * 0.18
+        ctx.move_to(x - w / 2, seat_y)
+        ctx.line_to(x - w / 2, top + r_)
+        ctx.arc(x - w / 2 + r_, top + r_, r_, math.pi, 1.5 * math.pi)
+        ctx.line_to(x + w / 2 - r_, top)
+        ctx.arc(x + w / 2 - r_, top + r_, r_, 1.5 * math.pi, 2 * math.pi)
+        ctx.line_to(x + w / 2, seat_y)
+        ctx.close_path()
+        ctx.set_source_rgb(*col)
+        ctx.fill_preserve()
+        ctx.set_source_rgb(*LINE_)
+        ctx.set_line_width(3)
+        ctx.stroke()
+        hw, hh = w * 0.42, P["torso"] * 0.32 * sc_               # the headrest on its two posts
+        for px in (x - hw * 0.3, x + hw * 0.3):
+            ctx.new_path()
+            ctx.rectangle(px - 3, top - hh * 0.5, 6, hh * 0.5)
+            ctx.set_source_rgb(0.5, 0.5, 0.52)
+            ctx.fill()
+        ctx.new_path()
+        ctx.rectangle(x - hw / 2, top - hh * 1.3, hw, hh * 0.85)
+        ctx.set_source_rgb(*col)
+        ctx.fill_preserve()
+        ctx.set_source_rgb(*LINE_)
+        ctx.stroke()
+        ctx.restore()
+
     def _side_seat(self, ctx, cid, x, gy, sc_, d):
         """a seat seen from the side under a passenger: cushion and seat box to the floor, the backrest behind the
         back (the passenger really sits on something)"""
@@ -2197,7 +2486,7 @@ class Scene:
         """[(time, kind, gain)] - every footstep of every walk / run (the step rhythm of the walk cycle: about 0.52 s
         a step walking, 0.31 s running), the door that opens, a jump's landing, a fall, a sit-down"""
         ev = []
-        indoor = self.spec.get("location") in ("ghar", "train_inside", "bus_inside", "tram_inside", "zamindar_bari")
+        indoor = self.spec.get("location") in ("ghar", "train_inside", "bus_inside", "tram_inside", "car_inside", "zamindar_bari")
         for cid, pf in self.perf.items():
             far = self.depth.get(cid, 0.0)
             g = (0.3 if cid in self.life else 1.0) * (1.0 - 0.6 * far)

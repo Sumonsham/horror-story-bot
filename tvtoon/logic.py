@@ -35,7 +35,7 @@ import json
 import os
 import re
 
-INDOOR = ("ghar", "sky", "boat", "train_inside", "bus_inside", "tram_inside")
+INDOOR = ("ghar", "sky", "boat", "train_inside", "bus_inside", "tram_inside", "car_inside")
 OPEN_LAND = re.compile(r"field|paddy|forest|jungle|cremation|shmashan|river|bank|hill|grove|bamboo|maidan|tea_garden|"
                        r"pukur|pond|ghat|graveyard|kabar|bansh|mountain|seaside|beach", re.I)
 HOMEY = re.compile(r"courtyard|uthon|uthan|yard|veranda|verandah|porch|dalan|home|bari|ashram|temple", re.I)

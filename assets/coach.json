@@ -1,5 +1,5 @@
 {
- "day": "2026-12-19",
+ "day": "2026-12-26",
  "counts": {
   "2026-11-13": {
    "yt": 4,
@@ -148,6 +148,34 @@
   "2026-12-19": {
    "yt": 16,
    "fb": 13656
+  },
+  "2026-12-20": {
+   "yt": 17,
+   "fb": 13651
+  },
+  "2026-12-21": {
+   "yt": 18,
+   "fb": 13652
+  },
+  "2026-12-22": {
+   "yt": 18,
+   "fb": 13649
+  },
+  "2026-12-23": {
+   "yt": 18,
+   "fb": 13649
+  },
+  "2026-12-24": {
+   "yt": 20,
+   "fb": 13648
+  },
+  "2026-12-25": {
+   "yt": 22,
+   "fb": 13647
+  },
+  "2026-12-26": {
+   "yt": 25,
+   "fb": 13645
   }
  },
  "openings": {
@@ -160,17 +188,30 @@
    70.0,
    44.0,
    80.0,
-   52.9
+   52.9,
+   100.0,
+   44.4,
+   29.4
   ],
   "question": [
    50.0,
    69.0,
-   60.0
+   60.0,
+   61.1,
+   50.0,
+   58.3
   ],
   "place": [
    57.1,
    25.0,
-   51.4
+   51.4,
+   100.0,
+   43.8,
+   106.2,
+   52.0,
+   52.6,
+   47.8,
+   36.4
   ]
  },
  "rules": {
@@ -178,12 +219,12 @@
  },
  "last_report": {
   "lines": [
-   "▶️ YouTube: 16 subscriber (+0 আজ, +2 এই সপ্তাহে)",
-   "📘 Facebook: 13656 follower (-1 আজ, -10 এই সপ্তাহে)",
-   "⏱️ ৩০ সেকেন্ড পরেও দেখছেন: প্রশ্ন 60% | ভয়ের ঝলক 55% | জায়গা-সময় 44%",
-   "📺 গড়ে ভিডিওর 3% দেখা হচ্ছে",
+   "▶️ YouTube: 25 subscriber (+3 আজ, +9 এই সপ্তাহে)",
+   "📘 Facebook: 13645 follower (-2 আজ, -11 এই সপ্তাহে)",
+   "⏱️ ৩০ সেকেন্ড পরেও দেখছেন: প্রশ্ন 58% | জায়গা-সময় 57% | ভয়ের ঝলক 56%",
+   "📺 গড়ে ভিডিওর 7% দেখা হচ্ছে",
    "📉 বেশিরভাগ লোক চলে যান ভিডিওর ~3%-এ",
-   "🏆 সেরা: ভৈরব ঠাকুরের কেস #4: কালনার দেবোত্তর এস্টেট ও সেই (👁 48)"
+   "🏆 সেরা: নোনা বিয়ের লগ্ন 😱 (👁 263)"
   ],
   "did": [
    "গল্পের শুরু বেশিরভাগ সময় 'প্রশ্ন' ধাঁচে হবে - এতে সবচেয়ে বেশি লোক থেকে যাচ্ছেন",
@@ -192,35 +233,33 @@
   "todo": []
  },
  "doctor": {
-  "day": "2026-12-19",
+  "day": "2026-12-26",
   "rows": 20,
   "rules": [
-   "Cut story length strictly down to 12-15 minutes instead of 25-40 minutes until average retention crosses 30%.",
-   "Re-hook the listener in the first 15 seconds by starting directly with the core horror incident, dropping slow introductory atmospheric narration.",
-   "Stop using complex multi-part series labels like '#6', 'পর্ব ১', or '#4' in the title; make every title standalone and intrigue-driven.",
-   "Use familiar cultural tropes, classic adaptations, or specific recognisable places instead of generic imaginary village names like 'কুয়াশাপুর'."
+   "Hook the listener within the first 15 seconds by starting directly with the horror incident, eliminating long musical intros or greetings.",
+   "Reduce story length to 10-15 minutes until yt_avg_pct reaches at least 25%.",
+   "Ban repeated buzzwords ('পৌষের', 'অভিশপ্ত', 'নিশি-ডাক') and limit emoji usage to zero or one per title.",
+   "Fix category mismatch before publishing: ensure story theme matches the kind tag (e.g., do not tag train stories as 'hospital')."
   ],
   "more": [
-   "classic",
-   "shohor",
-   "tantrik",
-   "sotti"
+   "sotti",
+   "rail",
+   "classic"
   ],
   "fewer": [
-   "karna",
-   "rohoshyo",
-   "manosik",
-   "pahar"
+   "gram",
+   "hostel",
+   "hospital"
   ],
   "diagnosis_bn": [
-   "ইউটিউবে রিটেনশন ভয়াবহ কম; অধিকাংশ ভিডিওতে গড় ওয়াচ-টাইম ০% থেকে ৪.৫%, এমনকি 'বাঁদরের থাবা'-তে মাত্র ৩% সময়েই দর্শকরা ভিডিও ছেড়ে চলে যাচ্ছে।",
-   "চ্যানেলের সব ভিউ মূলত ফেসবুকে (মোট ভিউ ৩৯ ও ২৮), কিন্তু ইউটিউবে প্রায় সব লং ভিডিওতে ভিউ ০ থেকে ৪-এর মধ্যে আটকে আছে।",
-   "অপরিচিত কাল্পনিক নামের চেয়ে পরিচিত বিষয় বা সাহিত্য বেশি চলেছে; 'বাঁদরের থাবা' (৩৯ ভিউ) এবং 'হরনাথের কঙ্কাল' (২৮ ভিউ) সবচেয়ে বেশি ভিউ পেয়েছে, অথচ জটিল কাল্পনিক সিরিজের পর্বগুলোতে ভিউ মাত্র ১-২।",
-   "ভিডিওর দৈর্ঘ্য ২৫ থেকে ৪০ মিনিট রাখা হচ্ছে, অথচ গড় দেখার সময় মাত্র ১৬ থেকে ৮২ সেকেন্ড; দর্শক শুরুতে ধরে রাখার আগেই ভিডিও বন্ধ করে দিচ্ছে।"
+   "গল্পগুলো ২০ থেকে ৪০ মিনিটের হলেও দর্শকরা গড়ে মাত্র ১ থেকে ২ মিনিট (yt_avg_pct ১.৪% - ৭.৮%) দেখেই বের হয়ে যাচ্ছেন।",
+   "ভিডিওর মাত্র ৩% থেকে ৪% চলার মধ্যেই (yt_drop_at_pct ৩-৪%) সিংহভাগ দর্শক ড্রপ করছেন, অর্থাৎ শুরুর হুক পুরোপুরি ব্যর্থ হচ্ছে।",
+   "'sotti' (৩১৯ ভিউ) ও 'rail' (২০৯ ভিউ) কিছুটা দর্শক পেলেও 'gram' (৪ ভিউ) এবং 'hostel' (৬ ভিউ) চরমভাবে ব্যর্থ হয়েছে।",
+   "টাইটেলে বারবার 'পৌষ', 'অভিশপ্ত', 'নিশি-ডাক' এবং ইমোজি ব্যবহারে সব ভিডিও একই রকম মনে হচ্ছে, ফলে ক্লিকে অনীহা তৈরি হচ্ছে।"
   ],
   "policy_bn": [
-   "একই ফরম্যাট ও বারবার ব্যবহৃত সিরিজের কারণে ইউটিউবের 'Repetitive / Mass-produced content' পলিসিতে মনিটাইজেশন আটকে যাওয়ার ঝুঁকি রয়েছে।",
-   "কমেন্ট সংখ্যা প্রায় প্রতি ভিডিওতে কৃত্রিমভাবে ঠিক '২' হয়ে থাকা স্প্যাম বা অটোমেশন ফ্ল্যাগ তৈরি করতে পারে।"
+   "একাধিক ভিডিওতে একই ধরণের টেমপ্লেট ও টাইটেল পুনরাবৃত্তি করায় ইউটিউবে 'Repetitive Content' পলিসি ঝুঁকির মুখে পড়তে পারে।",
+   "ট্যাগ বা বিষয়ের সাথে কন্টেন্টের অসামঞ্জস্যতা (যেমন 'hospital' ক্যাটাগরিতে ট্রেনের গল্প) মেটাডেটা ভায়োলেশনের আওতায় পড়তে পারে।"
   ],
   "data_enough": true
  }

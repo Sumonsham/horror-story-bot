@@ -35,7 +35,7 @@ BOARD = re.compile(r"((গাড়ি|গাড়ী|গাড়ি|ট্য
                    r"(गाड़ी|कार|टैक्सी) में (बैठ|चढ़))", re.I)
 DRIVE_OFF = re.compile(r"((গাড়ি|গাড়ী|গাড়ি|ট্যাক্সি|ট্যাক্সি|জিপ|কার)[^।.!?]{0,25}(চলে গেল|চলতে শুরু|ছেড়ে দিল|ছুটে চলল|ছুটল|"
                        r"স্টার্ট|মিলিয়ে গেল)|drove (off|away)|car (left|pulled away|sped off)|(गाड़ी|कार) (चल पड़ी|चली गई))", re.I)
-INDOOR = ("ghar", "zamindar_bari", "train_inside", "bus_inside", "tram_inside", "boat", "sky")
+INDOOR = ("ghar", "zamindar_bari", "train_inside", "bus_inside", "tram_inside", "boat", "sky", "car_inside")
 SCALE = 0.62          # scene.SCALE (world px per character unit)
 
 

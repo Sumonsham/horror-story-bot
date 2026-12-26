@@ -1,0 +1,652 @@
+{
+ "era": "1990s",
+ "modern": false,
+ "scenes": [
+  {
+   "i": 0,
+   "world": "village_courtyard",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 21.5,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "Wide panning shot from the foggy mustard field towards the dark canal edge.",
+   "staging": {
+    "people": {
+     "सुরাইয়া": {
+      "where": "veranda",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "সেলিম": {
+      "where": "open_ground",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "moon",
+    "shelter": false
+   },
+   "show": [
+    "dense yellow mustard field in fog",
+    "dark stagnant canal edge",
+    "heavy jute sack dragging on mud"
+   ],
+   "variant": 65,
+   "angle": 0
+  },
+  {
+   "i": 1,
+   "world": "village_courtyard",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 22.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "calm",
+   "camera": "Medium shot of Salim and Bhavesh near the warm charcoal embers in the courtyard.",
+   "staging": {
+    "people": {
+     "সেলিম": {
+      "where": "on_floor",
+      "posture": "squat",
+      "holds": "none"
+     },
+     "ভাবেশবাবু": {
+      "where": "veranda",
+      "posture": "sit",
+      "holds": "book"
+     }
+    },
+    "light": "fire",
+    "shelter": false
+   },
+   "show": [
+    "red glowing earthen charcoal malsha",
+    "clay tea cups",
+    "tax ledger book"
+   ],
+   "variant": 89,
+   "angle": 1
+  },
+  {
+   "i": 2,
+   "world": "village_courtyard",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 22.2,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "Close-up of the brass key bunch jingling on Bhavesh's waist as he shivers.",
+   "staging": {
+    "people": {
+     "ভাবেশবাবু": {
+      "where": "veranda",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "সেলিম": {
+      "where": "open_ground",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "moon",
+    "shelter": false
+   },
+   "show": [
+    "heavy brass key bunch on waist",
+    "mustard flowers in fog",
+    "old banyan tree branch shadow"
+   ],
+   "variant": 35,
+   "angle": 2
+  },
+  {
+   "i": 3,
+   "world": "ghar",
+   "room": "kitchen",
+   "exterior": "village_courtyard",
+   "establish": false,
+   "throne": false,
+   "hour": 22.5,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "Medium shot inside the kitchen doorway focusing on Suraiya sniffing the foul smell.",
+   "staging": {
+    "people": {
+     "सुরাইয়া": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "lamp_post",
+    "shelter": true
+   },
+   "show": [
+    "iron chimney tongs",
+    "earthen stove ashes",
+    "dense fog curling at the door"
+   ],
+   "variant": 22,
+   "angle": 0
+  },
+  {
+   "i": 4,
+   "world": "village_courtyard",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 22.7,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "Low angle shot looking up at the hurricane lantern flickering violently in the freezing mist.",
+   "staging": {
+    "people": {
+     "সেলিম": {
+      "where": "open_ground",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "सुরাইয়া": {
+      "where": "veranda",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": false
+   },
+   "show": [
+    "hanging hurricane lantern",
+    "flickering blue-tinged flame",
+    "bamboo fence poles"
+   ],
+   "variant": 65,
+   "angle": 0
+  },
+  {
+   "i": 5,
+   "world": "village_courtyard",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 23.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "Medium shot of Bhavesh clutching the red ledger book with trembling hands.",
+   "staging": {
+    "people": {
+     "ভাবেশবাবু": {
+      "where": "veranda",
+      "posture": "sit",
+      "holds": "book"
+     },
+     "সেলিম": {
+      "where": "open_ground",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": false
+   },
+   "show": [
+    "red cloth tied ledger book",
+    "trembling hands",
+    "thick swirling white fog"
+   ],
+   "variant": 89,
+   "angle": 1
+  },
+  {
+   "i": 6,
+   "world": "village_road",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 23.2,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "Over-the-shoulder shot of Salim shouting towards the dark mustard field.",
+   "staging": {
+    "people": {
+     "সেলিম": {
+      "where": "open_ground",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "moon",
+    "shelter": false
+   },
+   "show": [
+    "red gamcha wrapped around neck",
+    "bamboo fence perimeter",
+    "dark mustard crop boundary"
+   ],
+   "variant": 1,
+   "angle": 0
+  },
+  {
+   "i": 7,
+   "world": "village_courtyard",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 23.4,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "Zoom in on Salim's terrified face as the mimicry echoes from the field.",
+   "staging": {
+    "people": {
+     "সেলিম": {
+      "where": "open_ground",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "none",
+    "shelter": false
+   },
+   "show": [
+    "extinguished charcoal embers",
+    "frozen mist particles",
+    "rippling sound waves in fog"
+   ],
+   "variant": 65,
+   "angle": 0
+  },
+  {
+   "i": 8,
+   "world": "village_courtyard",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 23.5,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "Dynamic tracking shot of Salim rushing past the wicker gate with a stick and lantern.",
+   "staging": {
+    "people": {
+     "সেলিম": {
+      "where": "open_ground",
+      "posture": "walk",
+      "holds": "stick"
+     }
+    },
+    "light": "lantern",
+    "shelter": false
+   },
+   "show": [
+    "wicker gate latch",
+    "half-dead hurricane lantern",
+    "bamboo stick weapon"
+   ],
+   "variant": 89,
+   "angle": 1
+  },
+  {
+   "i": 9,
+   "world": "village_road",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 23.6,
+   "weather": "fog",
+   "setpiece": "haystack",
+   "shot_style": "tense",
+   "camera": "Low angle tracking shot through the mustard field showing the deep dragged trench in the mud.",
+   "staging": {
+    "people": {
+     "সেলিম": {
+      "where": "roadside",
+      "posture": "walk",
+      "holds": "lantern"
+     }
+    },
+    "light": "lantern",
+    "shelter": false
+   },
+   "show": [
+    "chest-high dew-soaked mustard plants",
+    "muddy footprint trench",
+    "heavy jute sack trail"
+   ],
+   "variant": 1,
+   "angle": 0
+  },
+  {
+   "i": 10,
+   "world": "ghar",
+   "room": "hall",
+   "exterior": "village_courtyard",
+   "establish": false,
+   "throne": false,
+   "hour": 23.7,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "Medium close-up on the relief register paper showing the mysterious thumbprint.",
+   "staging": {
+    "people": {
+     "সেলিম": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "book"
+     },
+     "ভাবেশবাবু": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "wooden courtyard door bolted shut",
+    "drought relief register paper",
+    "thumbprint in red ink"
+   ],
+   "variant": 45,
+   "angle": 0
+  },
+  {
+   "i": 11,
+   "world": "ghar",
+   "room": "hall",
+   "exterior": "village_courtyard",
+   "establish": false,
+   "throne": false,
+   "hour": 23.8,
+   "weather": "storm",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "Flash of blue electric spark cutting through the dark hall before total blackout.",
+   "staging": {
+    "people": {
+     "ভাবেশবাবু": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "সুরাইয়া": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "none",
+    "shelter": true
+   },
+   "show": [
+    "brass key bunch rattling",
+    "sparking overhead electric wire",
+    "blackout darkness"
+   ],
+   "variant": 12,
+   "angle": 1
+  },
+  {
+   "i": 12,
+   "world": "village_courtyard",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 23.85,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "Close-up of the matchstick flame illuminating the breathing jute sack in the courtyard.",
+   "staging": {
+    "people": {
+     "সেলিম": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "diya"
+     },
+     "सुরাইয়া": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "fire",
+    "shelter": false
+   },
+   "show": [
+    "wooden kitchen door latch jammed",
+    "matchstick flame",
+    "swelling jute sack body"
+   ],
+   "variant": 65,
+   "angle": 0
+  },
+  {
+   "i": 13,
+   "world": "village_courtyard",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 23.9,
+   "weather": "rain",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "Tilt-up shot from the charcoal embers to the tin roof where black sludge drips down.",
+   "staging": {
+    "people": {
+     "সেলিম": {
+      "where": "veranda",
+      "posture": "stand",
+      "holds": "lantern"
+     }
+    },
+    "light": "none",
+    "shelter": false
+   },
+   "show": [
+    "rotten canal sludge dripping from tin roof",
+    "hissing charcoal embers",
+    "foul smelling black water droplets"
+   ],
+   "variant": 89,
+   "angle": 1
+  },
+  {
+   "i": 14,
+   "world": "village_courtyard",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 23.95,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "Quick pan as the lantern glass shatters and absolute darkness envelops the yard.",
+   "staging": {
+    "people": {
+     "সেলিম": {
+      "where": "open_ground",
+      "posture": "run",
+      "holds": "none"
+     },
+     "ভাবেশবাবু": {
+      "where": "open_ground",
+      "posture": "run",
+      "holds": "none"
+     }
+    },
+    "light": "none",
+    "shelter": false
+   },
+   "show": [
+    "shattered hurricane lantern chimney glass",
+    "pitch black darkness",
+    "thick toxic jute vapor"
+   ],
+   "variant": 35,
+   "angle": 2
+  },
+  {
+   "i": 15,
+   "world": "village_courtyard",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 24.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "Medium shot of the towering wet figure blocking the wicker gate in the fog.",
+   "staging": {
+    "people": {
+     "ভাবেশবাবু": {
+      "where": "roadside",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "moon",
+    "shelter": false
+   },
+   "show": [
+    "tall wet figure wrapped in old jute bag",
+    "triple-tied rope knot at waist",
+    "dripping black canal water"
+   ],
+   "variant": 85,
+   "angle": 3
+  },
+  {
+   "i": 16,
+   "world": "village_courtyard",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": null,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "Extreme close-up of Moyna's decomposed face revealed under the bluish moonlight.",
+   "staging": {
+    "people": {
+     "सुরাইয়া": {
+      "where": "veranda",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "ভাবেশবাবু": {
+      "where": "open_ground",
+      "posture": "squat",
+      "holds": "none"
+     }
+    },
+    "light": "moon",
+    "shelter": false
+   },
+   "show": [
+    "unwrapped rotten swollen face of Moyna",
+    "mud and algae choked throat",
+    "bleached fish-bitten skin"
+   ],
+   "variant": 88,
+   "angle": 4
+  },
+  {
+   "i": 17,
+   "world": "village_courtyard",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 5.0,
+   "weather": "clear",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "Wide shot of the courtyard as dawn breaks and the ghostly entity vanishes into the fog.",
+   "staging": {
+    "people": {
+     "ভাবেশবাবু": {
+      "where": "open_ground",
+      "posture": "lie",
+      "holds": "none"
+     },
+     "সেলিম": {
+      "where": "veranda",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "daylight",
+    "shelter": false
+   },
+   "show": [
+    "ice-cold skeletal hands choking Bhavesh",
+    "bloody red horizon dawn",
+    "dissolving mist apparition"
+   ],
+   "variant": 66,
+   "angle": 5
+  },
+  {
+   "i": 18,
+   "world": "pukur_ghat",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 6.0,
+   "weather": "clear",
+   "setpiece": "",
+   "shot_style": "calm",
+   "camera": "Wide establishing shot of the police investigation at the canal bank transitioning to the dark jail cell.",
+   "staging": {
+    "people": {
+     "ভাবেশবাবু": {
+      "where": "in_water_edge",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "daylight",
+    "shelter": false
+   },
+   "show": [
+    "police crowd gathered at canal bank",
+    "damp dark sub-jail lockup cell bars",
+    "morning sunlight on muddy water"
+   ],
+   "variant": 22,
+   "angle": 0
+  }
+ ],
+ "by": "gemini",
+ "key": "481012dfa9872777"
+}

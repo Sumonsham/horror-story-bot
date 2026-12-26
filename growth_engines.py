@@ -93,6 +93,39 @@ def _words(text):
     return [w for w in re.findall(r"[\wঀ-৿ऀ-ॿ]+", str(text).lower()) if w not in STOP and len(w) > 1]
 
 
+# (owner, 19 Dec 2026: the 7 PM cartoon about Sadhak Bamakhepa was BLOCKED for tags 'bhuter cartoon' / 'horror
+# cartoon bangla' that the channel's general search words had added) a search phrase or tag that CLAIMS a genre, a
+# series, a song / film or a language is kept only when the story itself shows it
+CLAIMS = {
+    "bhut": ("ভূত", "ভুত", "ghost", "bhut", "bhoot", "প্রেত", "পেত্নী", "আত্মা", "horror", "হরর", "भूत"),
+    "bhoot": ("ভূত", "ভুত", "ghost", "bhut", "bhoot", "প্রেত", "পেত্নী", "আত্মা", "horror", "হরর", "भूत"),
+    "ghost": ("ভূত", "ভুত", "ghost", "bhut", "bhoot", "প্রেত", "পেত্নী", "আত্মা", "horror", "हॉरर", "भूत"),
+    "horror": ("ভূত", "ভুত", "ghost", "horror", "হরর", "ভয়", "প্রেত", "भूत", "डरावनी"),
+    "ভূত": ("ভূত", "ভুত", "প্রেত", "পেত্নী"), "হরর": ("ভূত", "হরর", "প্রেত"),
+    "gopal": ("গোপাল", "gopal"), "গোপাল": ("গোপাল", "gopal"),
+    "thakurmar": ("ঠাকুরমার ঝুলি", "thakurmar"), "ঠাকুরমার": ("ঠাকুরমার ঝুলি", "thakurmar"),
+    "movie": ("movie", "সিনেমা", "ছবি", "film"), "song": ("song", "গান", "গীত"), "gaan": ("গান", "gaan"),
+    "hindi": ("hindi", "हिंदी", "हिन्दी"), "comedy": ("মজা", "হাসি", "comedy", "funny"),
+    "funny": ("মজা", "হাসি", "comedy", "funny"), "rupkothar": ("রাজকন্যা", "রাজপুত্র", "রূপকথা", "পরী", "রাক্ষস"),
+    "episode": ("পর্ব", "episode", "part"),
+}
+
+
+def relevant(phrases, *texts):
+    """the phrases whose genre / series / film / language claims the story shows; -> (kept, dropped)"""
+    hay = " ".join(str(t or "") for t in texts).lower()
+    kept, dropped = [], []
+    for ph in phrases or []:
+        low = str(ph).lower().strip("# ")
+        bad = False
+        for w in re.findall(r"[\wঀ-৿ऀ-ॿ]+", low):
+            for claim, ev in CLAIMS.items():
+                if w.startswith(claim) and not any(e.lower() in hay for e in ev):
+                    bad = True
+        (dropped if bad else kept).append(ph)
+    return kept, dropped
+
+
 # ------------------------------------------------------------------------------------------ 1. keyword generator
 def _suggest(q, client="youtube", hl="bn"):
     import requests
@@ -195,8 +228,8 @@ def seo_youtube(title, description, tags, kw):
     if not hs:
         add = [h for h in (_hashtag(k) for k in [main] + list(kw or [])[1:6] if k) if h][:3]
         score -= 5
-    if len(hs) > 15:                                          # YouTube ignores ALL hashtags then
-        keep = set(hs[:12])
+    if len(hs) > 10:                                          # (19 Dec 2026, the owner's YouSEO checklist: 1-10
+        keep = set(hs[:10])                                   # hashtags; above 15 YouTube ignores all of them)
         seen = set()
 
         def _cut(m):
@@ -206,7 +239,7 @@ def seo_youtube(title, description, tags, kw):
                 return h
             return ""
         d = re.sub(r"#[\wঀ-৿ऀ-ॿ]+", _cut, d)
-        notes.append("more than 15 hashtags - cut to 12 (YouTube ignores all of them above 15)")
+        notes.append("more than 10 hashtags - cut to 10")
     extra = ""
     if kw and "🔎" not in d:
         extra = "\n\n🔎 " + " • ".join(kw[:5])
@@ -246,6 +279,109 @@ def seo_facebook(title, description, kw):
     return d, {"platform": "facebook", "score": max(0, score), "notes": notes}
 
 
+# ------------------------------------------------------------------- 3b. the YouSEO-style checklist (owner, 19 Dec 2026)
+# The owner showed YouSEO's 'SEO Analysis' (score %, an optimisation checklist HIGH / MED / LOW, fixes). Every upload
+# to YouTube and Facebook gets the same checklist; what can be mended is mended BEFORE the upload, the rest is reported.
+def _probe_height(video):
+    try:
+        import subprocess
+        r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=height,width",
+                            "-of", "csv=p=0", str(video)], capture_output=True, text=True, timeout=30)
+        w, h = [int(x) for x in r.stdout.strip().split(",")[:2]]
+        return w, h
+    except Exception:
+        return None
+
+
+def fix_thumb(thumb, tall=False):
+    """a thumbnail YouTube / Facebook take in HD: >= 1280x720 (720x1280 tall), JPEG under 2 MB. Returns (path, note)"""
+    try:
+        from PIL import Image
+        if not thumb or not os.path.exists(str(thumb)):
+            return thumb, "no thumbnail"
+        im = Image.open(thumb)
+        w, h = im.size
+        tw, th = (720, 1280) if (tall or h > w) else (1280, 720)
+        note = ""
+        if w < tw or h < th:
+            im = im.convert("RGB").resize((tw, th), Image.LANCZOS)
+            note = f"thumbnail {w}x{h} -> {tw}x{th}"
+        if note or os.path.getsize(thumb) > 2_000_000:
+            out = os.path.splitext(str(thumb))[0] + "_hd.jpg"
+            q = 92
+            im.convert("RGB").save(out, "JPEG", quality=q)
+            while os.path.getsize(out) > 1_950_000 and q > 60:
+                q -= 8
+                im.convert("RGB").save(out, "JPEG", quality=q)
+            return out, (note or "thumbnail made smaller than 2 MB")
+        return thumb, ""
+    except Exception as e:
+        return thumb, f"thumbnail not checked ({str(e)[:40]})"
+
+
+def checklist(platform, video, thumb, title, description, tags, kw=None):
+    """[(item, level, ok, how_to_fix)] + score % - YouSEO's checklist for one upload"""
+    t, d = str(title or ""), str(description or "")
+    hs = re.findall(r"#[\wঀ-৿ऀ-ॿ]+", d)
+    main = (kw or [None])[0]
+    rows = []
+    if platform == "youtube":
+        rows.append(("Description optimized", "HIGH", 1 <= len(hs) <= 10 and len(d) >= 200 and
+                     (not main or any(w in _words(d[:150]) for w in _words(main))),
+                     "1-10 hashtags (the first 3 show above the title), the searched words in the first 150 letters"))
+        chap = re.findall(r"(?m)^\s*(\d{1,2}:\d{2}(?::\d{2})?)\s+\S", d)
+        rows.append(("Timestamp chapters", "MED", bool(chap) and chap[0] in ("0:00", "00:00") and len(chap) >= 3,
+                     "chapters from 0:00 (at least 3, 10 s each) - Key Moments on Google"))
+    else:
+        rows.append(("Description optimized", "HIGH", 1 <= len(hs) <= 5 and
+                     bool(set(_words(t)[:3]) & set(_words(d[:125]))),
+                     "the first 125 letters carry the title's words, 1-5 hashtags"))
+    ok_thumb = False
+    try:
+        from PIL import Image
+        if thumb and os.path.exists(str(thumb)):
+            w_, h_ = Image.open(thumb).size
+            ok_thumb = min(w_, h_) >= 720 and os.path.getsize(thumb) <= 2_000_000
+    except Exception:
+        pass
+    rows.append(("Custom HD thumbnail", "HIGH", ok_thumb, "our own thumbnail, >= 1280x720, under 2 MB"))
+    rows.append(("Title optimized", "HIGH", 20 <= len(t) <= 100 and
+                 (not main or any(w in _words(t)[:6] for w in _words(main))),
+                 "20-100 letters, what people search near the start"))
+    wh = _probe_height(video)
+    rows.append(("HD video quality", "MED", bool(wh) and min(wh) >= 720, "at least 720p"))
+    if platform == "youtube":
+        rows.append(("Tags added", "LOW", len(tags or []) >= 5 and len(",".join(tags or [])) <= 500,
+                     "5+ tags, all together under 500 letters"))
+    wt = {"HIGH": 3, "MED": 2, "LOW": 1}
+    tot = sum(wt[r[1]] for r in rows)
+    got = sum(wt[r[1]] for r in rows if r[2])
+    return rows, round(100 * got / max(1, tot))
+
+
+def audit_line(platform, rows, score):
+    bad = [f"{r[0]} ({r[1]})" for r in rows if not r[2]]
+    return (f"SEO checklist ({platform}): {score}% - {sum(1 for r in rows if r[2])}/{len(rows)} passed"
+            + (" - to fix: " + "; ".join(bad) if bad else ""))
+
+
+def search_title(title):
+    """(19 Dec 2026, from our numbers: our long videos got 0-40 YouTube views; the most watched ones of our kind
+    end their titles with the words people search, e.g. '... | Bengali Horror Story') - the bot's search words
+    (TITLE_SEARCH_SUFFIX, set by each bot) are added at the end when the title has none of them and it stays <= 100"""
+    suf = os.environ.get("TITLE_SEARCH_SUFFIX", "").strip()
+    t = str(title or "").strip()
+    if not suf or os.environ.get("TITLE_SEARCH") == "0":
+        return title
+    parts = [w.strip() for w in suf.split("|") if w.strip()]
+    if any(w.lower() in t.lower() for w in parts):
+        return title
+    for k in range(len(parts), 0, -1):
+        cand = t + " | " + " | ".join(parts[:k])
+        if len(cand) <= 100:
+            return cand
+    return title
+
 def _log_seo(here, rep):
     try:
         p = os.path.join(here, "assets", "seo_log.json")
@@ -265,13 +401,24 @@ def wrap_youtube(fn, here, log=print):
                 tags = a[0] if a else k.get("tags") or []
                 lang = (a[1] if len(a) > 1 else k.get("lang")) or "bn"
                 kw = keywords(" ".join(_words(title)[:4]), os.path.join(here, "assets"), lang=lang, log=log)
+                kw, d1 = relevant(kw, title, description)
+                tags, d2 = relevant(tags, title, description)
+                if d1 or d2:
+                    log("  SEO: words this story does not show left out: " + ", ".join(map(str, d1 + d2))[:200])
+                title = search_title(title)
                 description, tags_n, rep = seo_youtube(title, description, tags, kw)
                 rep["title"] = str(title)[:80]
+                thumb, tn_ = fix_thumb(thumb)
                 rep["thumb_click"] = thumb_click_score(thumb)
                 if a:
                     a[0] = tags_n
                 else:
                     k["tags"] = tags_n
+                rows_, rep["checklist_score"] = checklist("youtube", video, thumb, title, description, tags_n, kw)
+                rep["checklist"] = [[r[0], r[1], r[2]] for r in rows_]
+                if tn_:
+                    rep.setdefault("notes", []).append(tn_)
+                log("  " + audit_line("YouTube", rows_, rep["checklist_score"]))
                 _log_seo(here, rep)
                 log(f"  SEO (YouTube): {rep['score']}/100, {rep['tags']} tags, thumbnail click score "
                     f"{rep['thumb_click']}" + (" - " + "; ".join(rep["notes"][:3]) if rep["notes"] else ""))
@@ -287,8 +434,15 @@ def wrap_facebook(fn, here, log=print):
         if on("SEO_ENGINE"):
             try:
                 kw = keywords(" ".join(_words(title)[:4]), os.path.join(here, "assets"), log=log)
+                kw, _d = relevant(kw, title, description)
                 description, rep = seo_facebook(title, description, kw)
                 rep["title"] = str(title)[:80]
+                thumb, tn_ = fix_thumb(thumb)
+                rows_, rep["checklist_score"] = checklist("facebook", video, thumb, title, description, [], kw)
+                rep["checklist"] = [[r[0], r[1], r[2]] for r in rows_]
+                if tn_:
+                    rep.setdefault("notes", []).append(tn_)
+                log("  " + audit_line("Facebook", rows_, rep["checklist_score"]))
                 _log_seo(here, rep)
                 log(f"  SEO (Facebook): {rep['score']}/100" + (" - " + "; ".join(rep["notes"][:2]) if rep["notes"] else ""))
             except Exception as e:
@@ -515,7 +669,11 @@ def daily(bot, history, assets_dir, yt_header=None, fb_token=None, log=print):
         recent = [r for r in seo if r.get("at", "") >= (dt.date.today() - dt.timedelta(days=1)).isoformat()]
         for r in recent[-2:]:
             out.append(f"🔍 SEO ({r['platform']}): '{r.get('title', '')[:32]}' {r['score']}/100"
-                       + (f", থাম্বনেইল ক্লিক স্কোর {r['thumb_click']}/10" if r.get("thumb_click") is not None else ""))
+                       + (f", থাম্বনেইল ক্লিক স্কোর {r['thumb_click']}/10" if r.get("thumb_click") is not None else "")
+                       + (f", চেকলিস্ট {r['checklist_score']}% ({sum(1 for c in r.get('checklist') or [] if c[2])}/"
+                          f"{len(r.get('checklist') or [])} পাস"
+                          + ("; বাকি: " + ", ".join(c[0] for c in r['checklist'] if not c[2]) if any(not c[2] for c in r.get('checklist') or []) else "")
+                          + ")" if r.get("checklist_score") is not None else ""))
     except Exception:
         pass
     try:

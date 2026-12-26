@@ -1,24 +1,24 @@
 {
  "horror_bn": {
-  "made": "2026-12-19T01:00+00:00",
+  "made": "2026-12-25T01:00+00:00",
   "lessons": [
-   "Openings need to start directly with the supernatural hook within the first 30 seconds, as data shows viewers dropping off early in the intro chapter.",
-   "Shorter runtime and punchy formats like shorts consistently achieve higher retention rates (around 50% watched pct) compared to longer audio-dramas.",
-   "Classic and folklore-based horror stories (like Rabindranath Tagore's Manihaara) retain audience attention much better than generic urban legends.",
-   "First-person narratives delivered by elder relatives or eyewitnesses create a stronger sense of realism and engagement than third-person narration.",
-   "Endings should provide a chilling psychological or supernatural resolution rather than abrupt cut-offs to improve overall completion rates."
+   "Openings need to be immediate: chapters labeled as 'শুরু' (start) or early markers around 0:38 to 0:56 show notable drop-offs, meaning the hook must land faster before viewers leave.",
+   "First-person narratives and localized rural mysteries like 'নোনা বিয়ের লগ্ন' (263 views) and 'পৌষের তেরো ডাক' (319 views) dramatically outperform abstract or third-person radio dramas.",
+   "Shorter, intense storytelling formats work best; overly long setup chapters cause viewers to abandon the video by chapter 3.",
+   "Characters facing immediate, relatable dilemmas (like missing the last bus, night travel, or eerie home intrusions) retain attention longer than complex corporate or auditing investigations.",
+   "Endings should tie up atmospheric tension cleanly rather than trailing off into ambiguous notes, preventing mid-to-late drop-offs."
   ],
   "titles": [
-   "Titles featuring specific locations paired with unsettling questions or high-stakes words generate better click-through interest.",
-   "Swapping underperforming titles with shorter, high-mystery alternatives successfully re-hooks potential viewers.",
-   "Using clear visual emojis (💀, 🩸, 🚂) alongside concise, suspenseful Bengali phrasing improves emotional resonance and immediate curiosity."
+   "Titles featuring direct questions about survival or immediate danger (e.g., about opening doors at night or missing buses) drive higher engagement and clicks.",
+   "Using specific local landmarks, dates, or vivid objects (like a cursed train, a notebook, or a specific village name) outperforms generic horror titles.",
+   "Shorter, punchier B-titles created through title testing often capture immediate curiosity better than long descriptive phrases."
   ],
   "requests": [
-   "Stories involving old tape recorders and mysterious audio recordings",
-   "Haunted sea or coastal locations tied to unresolved debts",
-   "Creepy metal or insect-like nighttime sounds (like tin crickets)",
-   "Tales featuring betrayal by close family members or loved ones",
-   "Haunted metal boxes, copper, or cursed objects"
+   "Stories involving deserted railway stations and night trains",
+   "Incidents happening inside isolated night buses or during late-night commutes",
+   "Creepy encounters involving familiar voices calling from outside closed doors at night",
+   "Local village mysteries tied to specific rural districts and water bodies like canals or rivers",
+   "Consequences faced by characters who ignore supernatural warnings or make fatal mistakes"
   ]
  }
 }

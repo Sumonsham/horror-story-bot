@@ -20,8 +20,11 @@ from tvtoon import characters as CH
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 PLACE_WORDS = [  # first match wins (inside a vehicle before the station / street words)
+    ("car_inside", ["inside the car", "in the car", "car interior", "inside car", "inside moving", "inside parked",
+                    "inside red car", "hatchback", "sedan", "car cabin", "back seat", "driver's seat", "front seat",
+                    "গাড়ির ভেতর", "গাড়ির ভিতর", "গাড়িতে বসে", "গাড়ির সিটে", "স্টিয়ারিং"]),
     ("train_inside", ["compartment", "inside the train", "inside train", "in the train", "on the train", "train journey",
-                      "coach of", "ট্রেনের কামরা", "কামরা", "ট্রেনে"]),
+                      "coach of", "railway carriage", "train carriage", "passenger carriage", "ট্রেনের কামরা", "কামরা", "ট্রেনে"]),
     ("bus_inside", ["inside the bus", "in the bus", "on the bus", "bus journey", "night bus", "বাসে", "বাসের ভেতর"]),
     ("tram_inside", ["inside the tram", "in the tram", "on the tram", "tram ride", "ট্রামে"]),
     ("ride", ["auto", "toto", "rickshaw", "e-rickshaw", "টোটো", "অটো", "রিকশা"]),
@@ -34,9 +37,13 @@ PLACE_WORDS = [  # first match wins (inside a vehicle before the station / stree
                       "mountain", "hill", "রাস্তা", "মাঠ"]),
     ("ghar", ["room", "bedroom", "chamber", "office", "studio", "flat", "apartment", "kitchen", "hall", "interior", "inside", "veranda",
               "doorway", "hearth", "corridor", "attic", "ঘর", "বারান্দা"]),
-    ("zamindar_bari", ["palace", "mansion", "zamindar", "haveli", "bungalow", "rajbari", "fort", "ruin", "house",
-                       "জমিদার", "রাজবাড়ি", "বাড়ি"]),
-    ("village_courtyard", ["courtyard", "village", "উঠোন", "গ্রাম"]),
+    # (owner, 20 Dec 2026: "bama ra doridro chilo, raja noi") an ordinary house / home / বাড়ি is NOT a zamindar's
+    # mansion - only the words of a rich house are; a plain home is the village courtyard (inside: a room)
+    ("zamindar_bari", ["palace", "mansion", "zamindar", "haveli", "bungalow", "rajbari", "fort", "ruin",
+                       "জমিদার", "রাজবাড়ি", "প্রাসাদ", "অট্টালিকা", "haunted house", "abandoned house", "old house",
+                       "পুরনো বাড়ি", "পুরোনো বাড়ি", "পরিত্যক্ত বাড়ি", "ভুতুড়ে বাড়ি", "পোড়ো বাড়ি"]),
+    ("village_courtyard", ["courtyard", "village", "house", "home", "hut", "cottage", "উঠোন", "গ্রাম", "বাড়ি", "কুঁড়েঘর",
+                           "মাটির ঘর"]),
 ]
 NIGHT = ["night", "midnight", "dark", "moon", "lantern", "bedtime", "bed time", "রাত", "অন্ধকার", "ঘুমের সময়"]
 DUSK = ["evening", "dusk", "sunset", "twilight", "সন্ধ্যা"]
@@ -241,7 +248,7 @@ def _place_of(text, outdoor_guess=True):
     if "radio station" in t or "police station" in t:
         return "ghar"
     for loc, words in PLACE_WORDS[:4]:                      # inside a train / bus / tram, or riding
-        if loc == "ride":
+        if loc in ("ride", "car_inside"):                   # (22 Dec 2026) whole words: 'inside the carriage' is no car
             if any(re.search(r"(?<![a-z])" + re.escape(w) + r"(?![a-z])", t) for w in words):
                 return loc
         elif any(w in t for w in words):
@@ -255,7 +262,7 @@ def _place_of(text, outdoor_guess=True):
         if any(re.search(r"(?<![a-z])" + re.escape(w) + r"(?![a-z])", t) for w in words):
             return loc
     for loc, words in PLACE_WORDS:
-        if loc == "ride":                                   # whole words only ('auto' is not 'autumn')
+        if loc in ("ride", "car_inside"):                   # whole words only ('auto' is not 'autumn', 'car' not 'carriage')
             if any(re.search(r"(?<![a-z])" + re.escape(w) + r"(?![a-z])", t) for w in words):
                 return loc
         elif any(w in t for w in words):
@@ -311,6 +318,100 @@ def hours_of(text, mood="", inherit=None):
     return 21.0 if str(mood).lower() in ("scare", "eerie", "creepy") else 15.5
 
 
+MOVE_RX = re.compile(r"গেল|গেলেন|গিয়ে|গিয়ে|পৌঁছ|এসে দাঁড়া|এসে পড়|ঢুকল|ঢুকলেন|ঢুকে|বেরিয়ে|বেরোল|ফিরে এল|ফিরে গেল|"
+                     r"হাজির|নামল|উঠল|\bwent\b|\breached\b|\barrived\b|\bentered\b|walked (?:in)?to|came to|"
+                     r"returned to|stepped (?:in)?to|made (?:his|her|their) way|गया|गई|पहुँच|पहुंच|घुस", re.I)
+
+
+def named_place(text):
+    """the drawn world a line NAMES (only when one of the place words really occurs - not the 'ghar' default)"""
+    t = (text or "").lower()
+    for loc_, words in PLACE_WORDS:
+        if any(w in t for w in words):
+            return place_of(text)
+    return None
+
+
+def split_by_place(story):
+    """(owner, 20 Dec 2026: "jokhoni golpe kono scene bola hochhe songe songe sei scene dekhate hobe") a scene whose
+    narration MOVES the people to another place ("they reached the ghat", "she went into the kitchen") is cut there:
+    from that line on the picture is the new place. -> a list of (original scene index, scene). STORY_SPLIT=0 = off."""
+    out = []
+    for si, sc in enumerate(story.get("scenes") or []):
+        lines = list(sc.get("lines") or [])
+        if os.environ.get("STORY_SPLIT", "1") == "0" or len(lines) < 4:
+            out.append((si, sc))
+            continue
+        cur = place_of(str(sc.get("place", "")))
+        start, pieces = 0, []
+        for k, ln in enumerate(lines):
+            if k < 1 or k - start < 2 or len(pieces) >= 3:
+                continue
+            txt = str(ln.get("text", "")) + " " + str(ln.get("en", ""))
+            if str(ln.get("speaker") or "").lower() not in ("", "narrator", "কথক", "storyteller", "none") and \
+                    not ln.get("narrator"):
+                continue
+            if not MOVE_RX.search(txt):
+                continue
+            new = named_place(txt)
+            if not new or new == cur or new in ("ride", "sky"):
+                continue
+            if len(lines) - k < 2:
+                break
+            pieces.append((start, k, cur))
+            start, cur = k, new
+        if not pieces:
+            out.append((si, story["scenes"][si]))
+            continue
+        pieces.append((start, len(lines), cur))
+        orig = story["scenes"][si]
+        for j, (a_, b_, loc_) in enumerate(pieces):
+            piece = dict(orig)
+            piece["lines"] = lines[a_:b_]
+            if j > 0:
+                piece["place"] = str(lines[a_].get("en") or lines[a_].get("text") or "")[:200]
+                piece["_split_from"] = si
+                piece["sounds"] = []                        # the scene's sounds stay with its first piece (line sfx travel)
+            out.append((si, piece))
+    return out
+
+
+def split_story(story, log=print):
+    """the story with its scenes cut where the narration moves the people to another place (split_by_place); the
+    production bible, the ghost reveals and the scene numbers follow. Called by both bots BEFORE the video parts are
+    made, so the sound, the pictures and the drawn places stay together, scene by scene."""
+    pairs = split_by_place(story)
+    if len(pairs) <= len(story.get("scenes") or []):
+        return story
+    new = dict(story)
+    new["scenes"] = [dict(sc, _pp_i=osi) for osi, sc in pairs]
+    first = {}
+    for ni, (osi, sc) in enumerate(pairs):
+        first.setdefault(osi, ni)
+    bib = story.get("_preprod") if isinstance(story.get("_preprod"), dict) else None
+    if bib and bib.get("scenes"):
+        nb = dict(bib)
+        nb["scenes"] = []
+        for ni, (osi, sc) in enumerate(pairs):
+            src = dict(bib["scenes"][osi]) if osi < len(bib["scenes"]) else {}
+            if "_split_from" in sc:                       # the new place the narration went to
+                w_ = place_of(str(sc.get("place", "")))
+                src.update({"world": w_, "room": room_kind(str(sc.get("place", ""))) if w_ == "ghar" else "",
+                            "exterior": "", "establish": False, "setpiece": "", "throne": False})
+            src["i"] = ni
+            nb["scenes"].append(src)
+        new["_preprod"] = nb
+    if isinstance(story.get("ghost_reveal"), dict):
+        new["ghost_reveal"] = {k: first.get(int(v) - 1, int(v) - 1) + 1 for k, v in story["ghost_reveal"].items()
+                               if str(v).lstrip("-").isdigit()}
+    try:
+        log(f"  the story's places: {len(story.get('scenes') or [])} scenes -> {len(new['scenes'])} "
+            f"(cut where the narration goes to another place)")
+    except Exception:
+        pass
+    return new
+
+
 def episode_from_story(story, max_scenes=None, max_lines=None, aspect="16:9", cast=None):
     ghosts_seen = set()
     # the bot's story says in which scene the LISTENERS first learn that a character is a ghost ("ghost_reveal":
@@ -334,7 +435,8 @@ def episode_from_story(story, max_scenes=None, max_lines=None, aspect="16:9", ca
         place = sc.get("place", "")
         loc = place_of(place)
         pp_ = (bib.get("scenes") or [])[si] if bib and si < len(bib.get("scenes") or []) else None
-        if pp_ and pp_.get("world") and loc != "ride":     # the production bible's world for this scene wins
+        if pp_ and pp_.get("world") and loc not in ("ride", "car_inside"):   # the production bible's world wins
+            # (a place that says 'inside the car' stays in the car - a bible made before car_inside existed said 'ghar')
             loc = pp_["world"]
         rk_ = (pp_.get("room") if pp_ and pp_.get("room") else None) or room_kind(place)
         ride_kind = None
@@ -366,6 +468,16 @@ def episode_from_story(story, max_scenes=None, max_lines=None, aspect="16:9", ca
                     if sp_ and sp_ not in speakers and len(n_) >= 2 and re.search(AC.B + re.escape(n_.lower()), low) \
                             and AC.cues(low) and len(speakers) < (3 if ride_kind else 4):
                         speakers.append(sp_)
+        if loc == "car_inside" and speakers:              # (19 Dec 2026) the one the story says drives sits at the wheel
+            _drv_txt = (str(sc.get("action", "")) + " " + str(story.get("plot_outline", "")) + " " +
+                        " ".join(str(l_.get("text", "")) + " " + str(l_.get("en", "")) for l_ in (sc.get("lines") or [])))
+            _drv = next((sp_ for sp_ in speakers if re.search(
+                re.escape(str(sp_)) + r"\W{0,3}(?:\w+\W+){0,3}(?:drives|driving|drove|at the wheel|steers)", _drv_txt, re.I)
+                or re.search(re.escape(str(cast[sp_][1])) + r"\S*\s+(?:\S+\s+){0,3}(?:গাড়ি\s+)?(?:চালা|স্টিয়ারিং)", _drv_txt)),
+                None)
+            if _drv and speakers[0] != _drv:
+                speakers.remove(_drv)
+                speakers.insert(0, _drv)
         inside = loc.endswith("_inside") or (loc == "ghar" and rk_ in ("palki", "hold"))   # people sit
         offs = [-280, 280, -760, 760]
         cast_spec, ids = [], {}
@@ -374,7 +486,10 @@ def episode_from_story(story, max_scenes=None, max_lines=None, aspect="16:9", ca
         for k, sp in enumerate(speakers):
             actor, shown = cast[sp]
             ghost = CH.get(actor).get("ghost") is not None and sp not in disguised
-            if inside:                                      # benches facing each other across the carriage
+            if inside and loc == "car_inside":              # (19 Dec 2026) front row facing us, the back row behind
+                cast_spec.append({"id": actor, "x": [1300, 1900, 1420, 1790][k], "z": [0.0, 0.0, 1.0, 1.0][k],
+                                  "name_bn": shown})
+            elif inside:                                    # benches facing each other across the carriage
                 cast_spec.append({"id": actor, "x": [1250, 1950, 700, 2500][k], "z": 0.0, "name_bn": shown})
             elif ride_kind:
                 cast_spec.append({"id": actor, "x": 600, "z": 0.0, "name_bn": shown})
@@ -414,6 +529,9 @@ def episode_from_story(story, max_scenes=None, max_lines=None, aspect="16:9", ca
         if loc == "ghar":                                   # which room (rooms.py), its look chosen by the place text
             world["kind"] = rk_
             world["text"] = f"{story.get('title', '')}|{world['kind']}"   # the same room looks the same all story
+            # (19 Dec 2026) the scene's own words furnish the room (tvtoon/roomprops.py: fireplace, table, curtains ...)
+            world["things_text"] = (place + " " + " ".join(str(l_.get("text", "")) + " " + str(l_.get("en", ""))
+                                                          for l_ in (sc.get("lines") or [])[:30]))[:4000]
         if loc == "boat":
             world["storm"] = 1.0 if any(w in pl for w in ("storm", "roaring", "torrential", "tidal", "waves", "ঝড়")) else 0.0
             world["palki"] = any(w in pl for w in PALKI)
@@ -428,7 +546,21 @@ def episode_from_story(story, max_scenes=None, max_lines=None, aspect="16:9", ca
         vehicles = []
         if inside:
             for k, sp in enumerate(speakers):
-                beats.append({"who": ids[sp], "sit": True, "prop": False, "already": True, "side": True, "with_prev": True})
+                if loc == "car_inside":                     # seated, facing the windshield (us)
+                    beats.append({"who": ids[sp], "sit": True, "prop": False, "already": True, "with_prev": True})
+                else:
+                    beats.append({"who": ids[sp], "sit": True, "prop": False, "already": True, "side": True,
+                                  "with_prev": True})
+            if loc == "car_inside":
+                _ct = (place + " " + _first).lower()
+                world["moving"] = not any(w in _ct for w in ("parked", "stopped", "stalled", "দাঁড়িয়ে", "থেমে", "পার্ক"))
+                world["colour"] = next((c for w, c in (("red", "#b3262a"), ("লাল", "#b3262a"), ("white", "#d8d8d8"),
+                                                       ("সাদা", "#d8d8d8"), ("black", "#1c1c1c"), ("কালো", "#1c1c1c"),
+                                                       ("blue", "#2a4f9a"), ("নীল", "#2a4f9a"),
+                                                       ("yellow", "#d9a81e"), ("হলুদ", "#d9a81e"))
+                                        if w in (str(story.get("title", "")) + " " + _ct + " " +
+                                                 str(story.get("setting", ""))).lower()), "#3a4a6a")
+                world["driver_x"] = 1300
             if any(CH.get(ids[sp]).get("ghost") is not None and sp not in disguised for sp in speakers):
                 world["flicker"] = [[1.6, 2.8]]             # the lamps fail when the ghost is in the carriage
         elif ride_kind:

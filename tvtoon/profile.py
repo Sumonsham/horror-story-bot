@@ -23,6 +23,7 @@ import cairo
 
 from tvtoon import geom as G
 from tvtoon.puppet import BROWS, HEAD_SHAPES, LINE, VISEMES
+from tvtoon import puppet as _PP
 
 D = math.radians
 
@@ -100,6 +101,31 @@ GESTURE_SIDE = {   # name -> near arm (upper, forearm) angles, far arm or None, 
     "shrug": ((D(8), D(75)), (D(8), D(75)), "open"),
     "belly_laugh": ((D(10), D(70)), (D(10), D(70)), "open"),
 }
+# (owner, 20 Dec 2026) the new motions seen from the side: near arm, far arm, hand, body lean, (arm swing deg, hz)
+SIDE_MOTION = {
+    "spin_top": ((D(40), D(70)), None, "fist", 16, (40, 0.9)),
+    "push": ((D(80), D(88)), (D(76), D(84)), "flat", 18, (0, 0)),
+    "pull": ((D(70), D(70)), (D(66), D(66)), "fist", -12, (12, 0.7)),
+    "row": ((D(55), D(80)), (D(50), D(75)), "fist", 8, (35, 0.55)),
+    "dig": ((D(30), D(40)), (D(20), D(35)), "fist", 24, (25, 0.8)),
+    "stir": ((D(35), D(80)), None, "fist", 10, (20, 1.1)),
+    "throw": ((D(150), D(170)), None, "fist", 6, (60, 0.7)),
+    "hammer": ((D(60), D(110)), None, "fist", 12, (40, 1.8)),
+    "climb": ((D(160), D(170)), (D(140), D(160)), "fist", 6, (25, 0.6)),
+    "carry_head": ((D(165), D(250)), (D(160), D(245)), "open", 0, (0, 0)),
+    "lift": ((D(45), D(100)), (D(40), D(95)), "fist", -6, (0, 0)),
+    "wipe": ((D(70), D(90)), None, "flat", 10, (25, 1.2)),
+    "wash": ((D(40), D(95)), (D(36), D(92)), "flat", 14, (10, 2.0)),
+    "tie": ((D(30), D(120)), (D(26), D(118)), "fist", 4, (8, 1.6)),
+    "pour": ((D(70), D(80)), None, "fist", 8, (0, 0)),
+    "fan": ((D(40), D(120)), None, "open", 0, (25, 2.4)),
+    "comb": ((D(150), D(230)), None, "fist", 0, (15, 1.2)),
+    "search": ((D(40), D(50)), (D(30), D(45)), "open", 24, (15, 1.0)),
+    "blow_conch": ((D(30), D(160)), (D(40), D(150)), "fist", -4, (0, 0)),
+    "shade_eyes": ((D(30), D(165)), None, "flat", 0, (0, 0)),
+}
+for _k, _v in SIDE_MOTION.items():
+    GESTURE_SIDE[_k] = (_v[0], _v[1], _v[2])
 
 
 def solve(pp, st):
@@ -187,6 +213,9 @@ def solve(pp, st):
         br = math.sin(2 * math.pi * t / 3.6)
         hip = (0.0, -leg * 0.985 + 0.002 * H * br)
     lean += sd.get("lean_add", 0.0)
+    _gm = sd.get("gesture")
+    if _gm and _gm[0] in SIDE_MOTION and mode in ("stand", "sit"):   # (20 Dec 2026) the body leans into the work
+        lean += D(SIDE_MOTION[_gm[0]][3]) * max(0.0, min(1.0, _gm[1]))
     # ---- emotion body (side): fear leans back, anger leans in, sadness drops
     emo = sd.get("emotion", "neutral")
     lean += {"scared": -D(7), "angry": D(6), "sad": D(5), "crying": D(6), "laughing": D(3) * abs(math.sin(t * 22))}.get(emo, 0.0)
@@ -227,6 +256,12 @@ def solve(pp, st):
             nr = (nr[0] + D(6) * math.sin(t * 5.0), nr[1] + D(10) * math.sin(t * 3.1))
         if g[0] == "wave":
             nr = (nr[0], nr[1] + D(18) * math.sin(t * 9.0))
+        if g[0] in SIDE_MOTION and SIDE_MOTION[g[0]][4][0]:     # the work's own rhythm (rowing, digging, hammering)
+            amp_, hz_ = SIDE_MOTION[g[0]][4]
+            nr = (nr[0] + D(amp_) * math.sin(2 * math.pi * hz_ * t), nr[1] + D(amp_ * 0.5) * math.sin(2 * math.pi * hz_ * t + 1.0))
+            if fr:
+                fr = (fr[0] + D(amp_) * math.sin(2 * math.pi * hz_ * t + (0.0 if g[0] in ("row", "push", "pull", "dig", "wash") else math.pi)),
+                      fr[1])
         arm["near"] = (arm["near"][0] * (1 - w) + nr[0] * w, arm["near"][1] * (1 - w) + nr[1] * w)
         if fr:
             arm["far"] = (arm["far"][0] * (1 - w) + fr[0] * w, arm["far"][1] * (1 - w) + fr[1] * w)
@@ -1054,8 +1089,32 @@ def _hair_cap(ctx, pp, st, col, lw, Dp, hh, ox):
             else:
                 G.line(ctx, [(ox + 0.3 * Dp, -0.9 * hh), (ox - 0.05 * Dp, -0.96 * hh), (ox - 0.4 * Dp, -0.8 * hh)], lw * 0.7,
                        G.shade(hc, 0.65) if sum(hc) < 2.4 else G.shade(hc, 0.8))
+        if _PP.HAIR_V7 and _PP.FACE_V5:
+            # (owner, 19 Dec 2026: the side view's hair was still a flat outlined helmet) the same designed locks as
+            # the front view, growing from the crown at the back of the head, forward over the brow and down the nape
+            pts0 = [(x - ox, y) for x, y in pts]
+
+            def sil(c2, C):
+                c2.new_path()
+                G.smooth(c2, pts0, tension=0.45)
+            ctx.save()
+            ctx.translate(ox, 0)
+            sil(ctx, None)
+            ctx.set_source_rgb(*hc)
+            ctx.fill()
+            tex = _PP._hair_tex(sil, hc, {"head_w": Dp * 1.1, "head_h": hh, "lw": lw},
+                                long_=style in ("open_long", "jata"), style=None, crown_x=-0.14 * Dp)
+            tex(ctx, _SideC(st))
+            ctx.restore()
+            return
         parts.append((lambda: G.smooth(ctx, pts, tension=0.45), hc, det))
     _group(ctx, parts, lw)
+
+
+class _SideC:
+    """the little drawing context the hair locks need (no turn in the side view; time + wind from the state)"""
+    def __init__(self, st):
+        self.st, self.turn = st, 0.0
 
 
 def _hair_hanging(ctx, pp, J, st, col, lw):

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Bengali 2D TV Cartoon Background Element: Gravel Road Transition Edge (Night) -->
+  
+  <g id="road-transition-edge">
+    
+    <!-- Background / Base Earth (Muddy track side, left-center) -->
+    <path d="M 0 320 Q 80 300 160 330 T 400 310 L 400 400 L 0 400 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <path d="M 0 350 Q 90 335 180 365 T 400 345 L 400 400 L 0 400 Z" fill="#3d2b1f" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+    <!-- Asphalt Highway (Paved right side) -->
+    <path d="M 230 350 Q 310 330 400 340 L 400 400 L 230 400 Z" fill="#05170d" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <path d="M 260 365 Q 330 350 400 355 L 400 400 L 260 400 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+    <!-- Road Edge Curvature / Shoulder (Mid tone soil) -->
+    <path d="M 180 335 Q 220 325 260 340 T 300 355 T 200 380 Z" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+    <!-- Loose Grey Stones (Scattered across the transition zone) -->
+    <!-- Stone 1 -->
+    <path d="M 190 350 C 190 345, 205 345, 208 352 C 210 360, 195 362, 188 358 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <path d="M 194 352 C 194 350, 200 350, 202 354 Z" fill="#a3907a" stroke="#1b1410" stroke-width="3" stroke-linejoin="round" />
+
+    <!-- Stone 2 -->
+    <path d="M 220 340 C 225 338, 235 342, 232 348 C 228 354, 218 352, 216 346 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <path d="M 220 344 C 222 342, 228 344, 226 348 Z" fill="#5a4232" stroke="#1b1410" stroke-width="3" stroke-linejoin="round" />
+
+    <!-- Stone 3 -->
+    <path d="M 245 355 C 248 350, 260 352, 258 358 C 255 364, 242 364, 242 358 Z" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Stone 4 -->
+    <path d="M 170 365 C 172 360, 182 362, 180 368 C 178 374, 168 372, 166 368 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Stone 5 -->
+    <path d="M 205 370 C 210 365, 222 368, 218 375 C 215 380, 202 380, 202 374 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <path d="M 208 372 C 210 370, 215 372, 214 376 Z" fill="#5a4232" stroke="#1b1410" stroke-width="3" stroke-linejoin="round" />
+
+    <!-- Stone 6 -->
+    <path d="M 270 345 C 275 342, 282 346, 280 352 C 278 356, 268 356, 266 350 Z" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Stone 7 -->
+    <path d="M 150 345 C 152 340, 162 342, 160 348 C 158 354, 148 354, 146 348 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Stone 8 -->
+    <path d="M 290 360 C 295 358, 302 362, 300 368 C 298 372, 288 372, 286 366 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Stone 9 -->
+    <path d="M 230 380 C 235 376, 245 380, 242 386 C 240 392, 228 392, 226 386 Z" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Stone 10 -->
+    <path d="M 120 370 C 124 366, 134 370, 132 376 C 130 382, 118 382, 116 376 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Small pebble cluster elements -->
+    <circle cx="185" cy="340" r="4" fill="#7a6650" stroke="#1b1410" stroke-width="3" />
+    <circle cx="210" cy="358" r="5" fill="#64483a" stroke="#1b1410" stroke-width="3" />
+    <circle cx="238" cy="348" r="4" fill="#7a6650" stroke="#1b1410" stroke-width="3" />
+    <circle cx="255" cy="368" r="6" fill="#7a6650" stroke="#1b1410" stroke-width="3" />
+    <circle cx="280" cy="380" r="5" fill="#64483a" stroke="#1b1410" stroke-width="3" />
+    <circle cx="160" cy="375" r="4" fill="#64483a" stroke="#1b1410" stroke-width="3" />
+
+    <!-- Tufts of grass / weeds sprouting between stones (Night colored greens) -->
+    <!-- Weed Group Left -->
+    <path d="M 135 375 Q 130 355 125 340 Q 138 358 145 373 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <path d="M 130 373 Q 120 360 115 348 Q 128 362 138 372 Z" fill="#05170d" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Weed Group Center Edge -->
+    <path d="M 215 365 Q 210 345 205 330 Q 218 348 225 363 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <path d="M 210 363 Q 200 350 195 338 Q 208 352 218 362 Z" fill="#05170d" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <path d="M 220 366 Q 230 350 240 338 Q 225 352 215 364 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Weed Group Right -->
+    <path d="M 295 370 Q 290 350 285 335 Q 298 353 305 368 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <path d="M 290 368 Q 280 355 275 342 Q 288 357 298 367 Z" fill="#05170d" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Moonlight Glint on wet stones / asphalt edges -->
+    <path d="M 222 342 Q 225 345 228 343" fill="none" stroke="#ffffaa" stroke-width="3" stroke-linecap="round" />
+    <path d="M 192 352 Q 195 354 198 352" fill="none" stroke="#ffffaa" stroke-width="3" stroke-linecap="round" />
+    <path d="M 272 346 Q 275 348 278 346" fill="none" stroke="#ffffaa" stroke-width="3" stroke-linecap="round" />
+    <path d="M 245 356 Q 248 358 251 356" fill="none" stroke="#ffffaa" stroke-width="3" stroke-linecap="round" />
+
+  </g>
+</svg>

@@ -75,7 +75,7 @@ _WEATHER = [(("rain", "বৃষ্টি", "বর্ষা", "बारिश"
             (("fog", "mist", "কুয়াশা", "धुंध"), "light morning mist"),
             (("winter", "শীত", "सर्दी"), "winter, soft haze"),
             (("festival", "puja", "পুজো", "মেলা", "उत्सव", "मेला"), "festival decorations, paper lanterns, flags")]
-INDOOR = ("ghar", "train_inside", "bus_inside", "tram_inside")
+INDOOR = ("ghar", "train_inside", "bus_inside", "tram_inside", "car_inside")
 
 
 def time_words(hour):
@@ -360,6 +360,35 @@ def set_cinema(note):
 
 NO_PEOPLE = ("ABSOLUTELY EMPTY PLACE: there is NOBODY in this picture - no person, no figure, no silhouette, no "
              "face, no statue of a person, no shadow of a person, no animal. ")
+
+
+def strip_nearest(img, out_w, out_h, shift=0):
+    """strip() for a data map (the sway map): the same placement, nearest-neighbour, no softening"""
+    from PIL import Image
+    img = img.convert("RGB")
+    w, h = img.size
+    sc = out_h / float(h)
+    nw = max(1, int(round(w * sc)))
+    base = img.resize((nw, out_h), Image.NEAREST)
+    shift = int(round(shift))
+    if nw >= out_w and 0 <= (nw - out_w) // 2 - shift <= nw - out_w:
+        x0 = (nw - out_w) // 2 - shift
+        return base.crop((x0, 0, x0 + out_w, out_h))
+    canvas = Image.new("RGB", (out_w, out_h))
+    x0 = (out_w - nw) // 2 + shift
+    canvas.paste(base, (x0, 0))
+    mir = base.transpose(Image.FLIP_LEFT_RIGHT)
+    x = x0
+    while x > 0:
+        x -= nw
+        canvas.paste(mir if ((x0 - x) // nw) % 2 else base, (x, 0))
+    x = x0 + nw
+    k = 1
+    while x < out_w:
+        canvas.paste(mir if k % 2 else base, (x, 0))
+        x += nw
+        k += 1
+    return canvas
 
 
 def strip(img, out_w, out_h, shift=0):

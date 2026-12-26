@@ -20,7 +20,7 @@ def test_keywords_tags_seo(tmp_path, monkeypatch):
     assert rep["added_hashtags"] and "#" in d and "🔎" in d and rep["score"] <= 100
     many = " ".join(f"#h{i}" for i in range(20))
     d, _, rep = GE.seo_youtube("x", many, [], [])
-    assert d.count("#") == 12
+    assert d.count("#") == 10           # (19 Dec 2026: 1-10 hashtags)
     fb, rep = GE.seo_facebook("ভূতের গল্প", "ভূতের গল্প আজ " + " ".join(f"#h{i}" for i in range(9)), kw)
     assert fb.count("#") == 5
 
@@ -60,3 +60,18 @@ def test_length_ideas_daily(tmp_path, monkeypatch):
     out = GE.daily("horror", [], str(tmp_path), None, None, log=lambda *a: None)
     assert out and json.load(open(tmp_path / "brain.json"))["engine_notes"]
     assert len(GE.ENGINES) == 22
+
+
+def test_youseo_checklist():
+    import numpy as np, cv2, subprocess, tempfile, os
+    td = tempfile.mkdtemp()
+    cv2.imwrite(os.path.join(td, "t.png"), np.full((360, 640, 3), 90, np.uint8))
+    th, note = GE.fix_thumb(os.path.join(td, "t.png"))
+    assert th.endswith("_hd.jpg") and "1280x720" in note
+    v = os.path.join(td, "v.mp4")
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "lavfi", "-i", "color=c=red:s=1280x720:d=1", v])
+    d = "ভূতের গল্প শুরু...\n" * 20 + "\n0:00 শুরু\n0:40 ঘাট\n2:10 শেষ\n#ভূতেরগল্প"
+    rows, sc = GE.checklist("youtube", v, th, "শ্মশান ঘাটের রাত | ভূতের গল্প", d, list("abcde"), ["ভূতের গল্প"])
+    assert sc == 100 and len(rows) == 6
+    rows, sc = GE.checklist("youtube", v, th, "x", "no chapters", [], ["ভূতের গল্প"])
+    assert sc < 50

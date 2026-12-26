@@ -1,0 +1,656 @@
+{
+ "era": "rural Bengal, 1990s",
+ "modern": false,
+ "scenes": [
+  {
+   "i": 0,
+   "world": "village_road",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 23.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "tracking shot moving slowly along the foggy path",
+   "staging": {
+    "people": {
+     "হরন": {
+      "where": "roadside",
+      "posture": "walk",
+      "holds": "torch"
+     },
+     "ভুবন": {
+      "where": "roadside",
+      "posture": "walk",
+      "holds": "lantern"
+     }
+    },
+    "light": "moon",
+    "shelter": false
+   },
+   "show": [
+    "dense white fog over paddy fields",
+    "bamboo grove silhouettes",
+    "muddy embankment path"
+   ],
+   "variant": 69,
+   "angle": 0
+  },
+  {
+   "i": 1,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "village_courtyard",
+   "establish": true,
+   "throne": false,
+   "hour": 21.0,
+   "weather": "wind",
+   "setpiece": "",
+   "shot_style": "calm",
+   "camera": "medium shot inside the dim hut",
+   "staging": {
+    "people": {
+     "ভুবন": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "bag"
+     },
+     "হরন": {
+      "where": "on_cot",
+      "posture": "lie",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "bamboo door shaking in the wind",
+    "dim kerosene lamp on the mud floor",
+    "brass cooking pots"
+   ],
+   "variant": 83,
+   "angle": 0
+  },
+  {
+   "i": 2,
+   "world": "village_road",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 21.5,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "wide angle panning across the dark fields",
+   "staging": {
+    "people": {
+     "হরন": {
+      "where": "roadside",
+      "posture": "walk",
+      "holds": "stick"
+     },
+     "ভুবন": {
+      "where": "roadside",
+      "posture": "walk",
+      "holds": "none"
+     }
+    },
+    "light": "",
+    "shelter": false
+   },
+   "show": [
+    "muddy embankment of Geokhali math",
+    "carrying pole with brass pots",
+    "thick drifting fog"
+   ],
+   "variant": 69,
+   "angle": 0
+  },
+  {
+   "i": 3,
+   "world": "village_road",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 22.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "low angle shot focusing on the strange umbrella",
+   "staging": {
+    "people": {
+     "ভুবন": {
+      "where": "roadside",
+      "posture": "stand",
+      "holds": "torch"
+     },
+     "হরন": {
+      "where": "roadside",
+      "posture": "squat",
+      "holds": "stick"
+     }
+    },
+    "light": "",
+    "shelter": false
+   },
+   "show": [
+    "open paddy field in fog",
+    "opened black umbrella on dry ground",
+    "mud-splattered legs"
+   ],
+   "variant": 6,
+   "angle": 1
+  },
+  {
+   "i": 4,
+   "world": "village_road",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 22.1,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "close up on hands grabbing the umbrella handle",
+   "staging": {
+    "people": {
+     "ভুবন": {
+      "where": "roadside",
+      "posture": "",
+      "holds": "umbrella"
+     },
+     "হরন": {
+      "where": "roadside",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "",
+    "shelter": false
+   },
+   "show": [
+    "black umbrella with curved bamboo handle",
+    "slimy black mud on umbrella fabric",
+    "orange scarf around neck"
+   ],
+   "variant": 64,
+   "angle": 2
+  },
+  {
+   "i": 5,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "village_courtyard",
+   "establish": false,
+   "throne": false,
+   "hour": 21.75,
+   "weather": "clear",
+   "setpiece": "",
+   "shot_style": "calm",
+   "camera": "medium establishing shot of the temporary store-room",
+   "staging": {
+    "people": {
+     "ভুবন": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "নিতাই কাকা": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "হরন": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "canvas walls of store-room",
+    "rows of brass cooking pots",
+    "hanging hurricane lantern"
+   ],
+   "variant": 83,
+   "angle": 0
+  },
+  {
+   "i": 6,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "village_courtyard",
+   "establish": false,
+   "throne": false,
+   "hour": 22.2,
+   "weather": "wind",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium shot showing shadow moving across canvas wall",
+   "staging": {
+    "people": {
+     "ভুবন": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "হরন": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "canvas walls with shadows outside",
+    "hurricane lantern on bamboo pole",
+    "brass pots on the floor"
+   ],
+   "variant": 55,
+   "angle": 1
+  },
+  {
+   "i": 7,
+   "world": "village_road",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 22.3,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "low angle close up on muddy footprints filling with water",
+   "staging": {
+    "people": {
+     "ভুবন": {
+      "where": "open_ground",
+      "posture": "stand",
+      "holds": "stick"
+     }
+    },
+    "light": "none",
+    "shelter": false
+   },
+   "show": [
+    "bare footprints filled with black swamp water",
+    "wet mud outside store-room",
+    "faint fog"
+   ],
+   "variant": 69,
+   "angle": 0
+  },
+  {
+   "i": 8,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "village_courtyard",
+   "establish": false,
+   "throne": false,
+   "hour": 22.4,
+   "weather": "wind",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium close up on the changing lantern flame",
+   "staging": {
+    "people": {
+     "ভুবন": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "নিতাই কাকা": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "হরন": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lamp_post",
+    "shelter": true
+   },
+   "show": [
+    "green flame inside hurricane lantern",
+    "visible white breath in cold air",
+    "pale faces"
+   ],
+   "variant": 83,
+   "angle": 0
+  },
+  {
+   "i": 9,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "village_courtyard",
+   "establish": false,
+   "throne": false,
+   "hour": 22.5,
+   "weather": "storm",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "close up on Harihar trembling on the floor",
+   "staging": {
+    "people": {
+     "হরন": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "ভুবন": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "lamp_post",
+    "shelter": true
+   },
+   "show": [
+    "shaking canvas walls",
+    "sweat on Harihar's face",
+    "dim green lantern light"
+   ],
+   "variant": 55,
+   "angle": 1
+  },
+  {
+   "i": 10,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "village_courtyard",
+   "establish": false,
+   "throne": false,
+   "hour": 22.6,
+   "weather": "storm",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "sudden push-in on the fallen black umbrella",
+   "staging": {
+    "people": {
+     "ভুবন": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "হরন": {
+      "where": "on_floor",
+      "posture": "lie",
+      "holds": "none"
+     }
+    },
+    "light": "lamp_post",
+    "shelter": true
+   },
+   "show": [
+    "black umbrella dropped beside brass pots",
+    "wooden door jammed shut",
+    "green lit canvas walls"
+   ],
+   "variant": 13,
+   "angle": 2
+  },
+  {
+   "i": 11,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "village_courtyard",
+   "establish": false,
+   "throne": false,
+   "hour": 22.7,
+   "weather": "storm",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "shaking handheld camera tracking the struggle",
+   "staging": {
+    "people": {
+     "হরন": {
+      "where": "on_floor",
+      "posture": "lie",
+      "holds": "none"
+     },
+     "ভুবন": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "stick"
+     }
+    },
+    "light": "lamp_post",
+    "shelter": true
+   },
+   "show": [
+    "unseen ghostly hands grabbing Harihar",
+    "hanging bamboo pole",
+    "shaking canvas"
+   ],
+   "variant": 59,
+   "angle": 3
+  },
+  {
+   "i": 12,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "village_courtyard",
+   "establish": false,
+   "throne": false,
+   "hour": 22.8,
+   "weather": "storm",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "darkness with only audio cues and faint breathing",
+   "staging": {
+    "people": {
+     "ভুবন": {
+      "where": "on_floor",
+      "posture": "squat",
+      "holds": "none"
+     },
+     "হরন": {
+      "where": "on_floor",
+      "posture": "lie",
+      "holds": "none"
+     }
+    },
+    "light": "none",
+    "shelter": true
+   },
+   "show": [
+    "shattered hurricane lantern pieces on floor",
+    "pitch black darkness",
+    "matchbox in shaking hand"
+   ],
+   "variant": 26,
+   "angle": 4
+  },
+  {
+   "i": 13,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "village_courtyard",
+   "establish": false,
+   "throne": false,
+   "hour": 22.85,
+   "weather": "storm",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "extreme close-up lit by red match flame revealing the ghost's face",
+   "staging": {
+    "people": {
+     "ভুবন": {
+      "where": "on_floor",
+      "posture": "squat",
+      "holds": "none"
+     },
+     "হরন": {
+      "where": "on_floor",
+      "posture": "lie",
+      "holds": "none"
+     }
+    },
+    "light": "fire",
+    "shelter": true
+   },
+   "show": [
+    "flickering red matchlight",
+    "mud-black skin and glowing red eyes",
+    "matted wet hair under umbrella"
+   ],
+   "variant": 48,
+   "angle": 5
+  },
+  {
+   "i": 14,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "village_courtyard",
+   "establish": false,
+   "throne": false,
+   "hour": 22.9,
+   "weather": "storm",
+   "setpiece": "",
+   "shot_style": "intimate",
+   "camera": "medium shot focusing on the silver bangles coming out of the cloth",
+   "staging": {
+    "people": {
+     "হরন": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "ভুবন": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "fire",
+    "shelter": true
+   },
+   "show": [
+    "orange scarf unwrapping",
+    "black mud-covered silver bangles",
+    "tears on Harihar's face"
+   ],
+   "variant": 22,
+   "angle": 0
+  },
+  {
+   "i": 15,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "village_courtyard",
+   "establish": false,
+   "throne": false,
+   "hour": 22.95,
+   "weather": "storm",
+   "setpiece": "",
+   "shot_style": "intimate",
+   "camera": "wide shot showing supernatural dissipation and tragedy",
+   "staging": {
+    "people": {
+     "ভুবন": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "হরন": {
+      "where": "on_floor",
+      "posture": "lie",
+      "holds": "none"
+     }
+    },
+    "light": "fire",
+    "shelter": true
+   },
+   "show": [
+    "ghost hand snatching silver bangles",
+    "black smoke dissolving umbrella",
+    "lifeless body on mud floor"
+   ],
+   "variant": 36,
+   "angle": 1
+  },
+  {
+   "i": 16,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "village_courtyard",
+   "establish": false,
+   "throne": false,
+   "hour": 6.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "calm",
+   "camera": "wide morning light establishing shot inside the ruined tent",
+   "staging": {
+    "people": {
+     "ভুবন": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "নিতাই কাকা": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "daylight",
+    "shelter": true
+   },
+   "show": [
+    "morning light filtering through canvas",
+    "burnt matchstick on floor",
+    "villagers gathered at doorway"
+   ],
+   "variant": 51,
+   "angle": 2
+  },
+  {
+   "i": 17,
+   "world": "village_road",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 6.5,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "epic",
+   "camera": "slow zoom out into the dense winter morning fog",
+   "staging": {
+    "people": {
+     "ভুবন": {
+      "where": "roadside",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "daylight",
+    "shelter": false
+   },
+   "show": [
+    "foggy dawn over paddy fields",
+    "opened black umbrella floating in air",
+    "empty muddy path"
+   ],
+   "variant": 69,
+   "angle": 0
+  }
+ ],
+ "by": "gemini",
+ "key": "e2e40aca596d79c5"
+}

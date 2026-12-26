@@ -1,76 +1,119 @@
 [
  {
-  "at": "2026-12-15T07:07",
+  "at": "2026-12-19T12:45",
   "kind": "horror",
   "score": 8.0,
   "faults": {},
   "notes": []
  },
  {
-  "at": "2026-12-15T14:22",
+  "at": "2026-12-20T05:20",
   "kind": "horror",
   "score": 8.0,
-  "faults": {
-   "weather": 1
-  },
+  "faults": {},
   "notes": []
  },
  {
-  "at": "2026-12-16T06:42",
+  "at": "2026-12-20T11:28",
   "kind": "horror",
-  "score": 4.0,
+  "score": 2.0,
   "faults": {
-   "cast": 2
+   "scale": 1,
+   "story": 9,
+   "frame": 3,
+   "broken": 2,
+   "mood": 2
   },
   "notes": [
-   "unexpected character appearing in frame",
-   "extra characters showing up incorrectly"
+   "Character stands awkwardly intersected with stool",
+   "Shows exterior bus stop instead of moving bus interior",
+   "Awkward extreme close-up showing only disembodied cartoon legs",
+   "Severely cropped frame showing random exterior panel and dangling limb",
+   "Shows flat side exterior of bus instead of tense interior scene",
+   "Completely misplaced abstract zoom of yellow bus stripe",
+   "Exterior shot of a completely different blue bus instead of dark cabin interior",
+   "Cheerfully bright daytime colors for a terrifying midnight horror scene"
   ]
  },
  {
-  "at": "2026-12-17T08:10",
+  "at": "2026-12-21T05:32",
   "kind": "horror",
   "score": 8.0,
   "faults": {},
   "notes": []
  },
  {
-  "at": "2026-12-18T07:13",
+  "at": "2026-12-21T11:11",
   "kind": "horror",
-  "score": 4.0,
+  "score": 8.0,
+  "faults": {},
+  "notes": []
+ },
+ {
+  "at": "2026-12-22T10:47",
+  "kind": "horror",
+  "score": 8.0,
+  "faults": {},
+  "notes": []
+ },
+ {
+  "at": "2026-12-23T05:23",
+  "kind": "horror",
+  "score": 8.0,
   "faults": {
-   "story": 7,
-   "scale": 8,
+   "frame": 1,
    "broken": 1
   },
   "notes": [
-   "Static character walking instead of developing photographic plates in red light.",
-   "Same repeating character loop instead of showing chemical shadow reaction.",
-   "Character is awkwardly floating or cut off above the floor base.",
-   "Character standing on small stool while pointing upward.",
-   "Lower half of character is clipped or hidden behind furniture.",
-   "Two characters standing outdoors instead of opening cellar vent with handkerchief.",
-   "Character pointing inside empty room instead of talking about hammer sounds.",
-   "Outdoor palm tree scene instead of outbuilding interior pocket sounds."
+   "Only bottom half of character visible due to cropping",
+   "Screen is completely blank grey static"
   ]
  },
  {
-  "at": "2026-12-18T14:12",
+  "at": "2026-12-23T10:58",
+  "kind": "horror",
+  "score": 8.0,
+  "faults": {},
+  "notes": []
+ },
+ {
+  "at": "2026-12-24T04:36",
+  "kind": "horror",
+  "score": 8.0,
+  "faults": {},
+  "notes": []
+ },
+ {
+  "at": "2026-12-25T05:33",
+  "kind": "horror",
+  "score": 8.0,
+  "faults": {},
+  "notes": []
+ },
+ {
+  "at": "2026-12-25T13:43",
   "kind": "horror",
   "score": 4.0,
   "faults": {
-   "background": 3,
-   "scale": 1,
-   "mood": 5,
-   "story": 2
+   "story": 8,
+   "weather": 7
   },
   "notes": [
-   "character is sitting in mid-air with no chair or stool beneath him",
-   "corpse description does not match normal clean character",
-   "no foul black mud or inverted feet visible as described in dialogue",
-   "gruesome body horror dialogue portrayed as completely calm conversation",
-   "evil spirit looks like an ordinary calm woman",
-   "spirit screaming in agony is shown standing placidly"
+   "Shows only a red soccer ball on the ground instead of the station platform walk.",
+   "Stray floating circles near the ground.",
+   "Characters standing outside in an open field instead of the vintage train ticket window.",
+   "Stray red ball object floating near characters.",
+   "Shows a white dome structure in the rain instead of the train carriage and frost.",
+   "Rain visible indoors or inside structural components.",
+   "Shows tea stall or outdoor structure instead of the subterranean temple altar.",
+   "Unnatural rain particles floating randomly."
   ]
+ },
+ {
+  "at": "2026-12-26T04:44",
+  "kind": "horror",
+  "score": 8.0,
+  "faults": {},
+  "notes": []
  }
 ]

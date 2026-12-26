@@ -11,7 +11,7 @@
    "url": "https://en.wikipedia.org/wiki/Bhoota_(supernatural)",
    "day": "2026-12-08",
    "used": 5,
-   "score": -0.4,
+   "score": 0.6,
    "last_used": "2026-12-19@20"
   },
   {
@@ -123,7 +123,7 @@
    "url": "https://en.wikipedia.org/wiki/Kishōtenketsu",
    "day": "2026-12-12",
    "used": 13,
-   "score": 4.2,
+   "score": 4.8,
    "last_used": "2026-12-19@20"
   },
   {
@@ -151,7 +151,7 @@
    "url": "https://en.wikipedia.org/wiki/Cliffhanger",
    "day": "2026-12-14",
    "used": 3,
-   "score": -0.4,
+   "score": 0.6,
    "last_used": "2026-12-19@20"
   },
   {
@@ -165,7 +165,7 @@
    "url": "https://en.wikipedia.org/wiki/Cliffhanger",
    "day": "2026-12-14",
    "used": 9,
-   "score": 3.6,
+   "score": 4.2,
    "last_used": "2026-12-19@20"
   },
   {
@@ -179,7 +179,7 @@
    "url": "https://en.wikipedia.org/wiki/MacGuffin",
    "day": "2026-12-18",
    "used": 2,
-   "score": 0.0,
+   "score": -0.4,
    "last_used": "2026-12-19@14"
   },
   {
@@ -207,8 +207,177 @@
    "url": "https://en.wikipedia.org/wiki/MacGuffin",
    "day": "2026-12-18",
    "used": 1,
-   "score": 0.0,
+   "score": -0.4,
    "last_used": "2026-12-19@14"
+  },
+  {
+   "id": "9a0d89a053",
+   "kind": "structure",
+   "name": "Terminal Impasse Escalation",
+   "how": "Construct the late-narrative crisis by systematically exhausting every logical human defense, route of escape, and mundane explanation until an unsolvable trap is formed. Force the protagonist to actively attempt and fail multiple reasonable survival strategies so that human agency collapses under relentless dread. This pushes tension to maximum acoustic intensity because the listening audience realizes ordinary logic cannot save the character.",
+   "check": "An editor can verify that the protagonist actively attempts and exhausts at least three distinct, practical survival measures before the climax, leaving no mundane solution viable.",
+   "source": "wikipedia",
+   "source_title": "Deus ex machina",
+   "url": "https://en.wikipedia.org/wiki/Deus_ex_machina",
+   "day": "2026-12-20",
+   "used": 0,
+   "score": 0.0
+  },
+  {
+   "id": "b89ea9e79f",
+   "kind": "ending",
+   "name": "Indifferent Reprieve Dread Imprint",
+   "how": "Conclude an overwhelming supernatural confrontation not through the monster's defeat, but through a sudden, arbitrary cessation where the entity abruptly withdraws due to external, unknowable factors. Have the narrator use hushed, unsettled vocal delivery in the aftermath to emphasize that survival was merely an accident of cosmic indifference. This transforms what should feel like salvation into lingering, hollow paranoia.",
+   "check": "The climax contains no heroic counter-attack or destroyed entity, ending instead with an abrupt withdrawal of the threat accompanied by narration that stresses the victim's unresolved fear.",
+   "source": "wikipedia",
+   "source_title": "Deus ex machina",
+   "url": "https://en.wikipedia.org/wiki/Deus_ex_machina",
+   "day": "2026-12-20",
+   "used": 0,
+   "score": 0.0
+  },
+  {
+   "id": "d0966b2822",
+   "kind": "plot",
+   "name": "Causally Bound Retribution Arc",
+   "how": "Engineer the horrific climax so that the supernatural doom unfolds strictly as an organic, inevitable consequence of the protagonist's own initial breach of taboo or hidden misdeed. Prohibit any arbitrary coincidences or sudden external saves, ensuring every manifestation of the haunting mirrors and answers an earlier deliberate human action. This produces an unshakable feeling of tragic inevitability that deepens the moral horror for the listener.",
+   "check": "An editor can trace the final lethal manifestation directly back to a specific rule broken or choice made by the protagonist in the opening half of the script without any intermediary coincidence.",
+   "source": "wikipedia",
+   "source_title": "Deus ex machina",
+   "url": "https://en.wikipedia.org/wiki/Deus_ex_machina",
+   "day": "2026-12-20",
+   "used": 0,
+   "score": 0.0
+  },
+  {
+   "id": "d436762c38",
+   "kind": "plot",
+   "name": "Plausible Decoy Threat Framing",
+   "how": "Introduce an overtly hostile human or suspicious supernatural omen early in the narrative, directing all acoustic menace and paranoid scrutiny onto them. Guide the protagonist to invest their protective wards and mental energy entirely against this visible target, blinding them to the genuine, quietly seeded entity that strikes from an unguarded quarter.",
+   "check": "An editor can verify that the narrative directs the protagonist's active precautions toward a specific false menace while the true threat operates without resistance in the background.",
+   "source": "wikipedia",
+   "source_title": "Red herring",
+   "url": "https://en.wikipedia.org/wiki/Red_herring",
+   "day": "2026-12-22",
+   "used": 0,
+   "score": 0.0
+  },
+  {
+   "id": "3753614911",
+   "kind": "suspense",
+   "name": "Sensory Decoy Attention Divergence",
+   "how": "Saturate the audio environment with an intense, localized sensory anomaly—such as violent thumping in an attic or a pungent stench outside a window—that forces the protagonist to fixate on investigating it. Use this overwhelming sensory distraction to mask faint, subtle audio cues that indicate the actual danger is infiltrating the space right behind them.",
+   "check": "An editor can see that a loud or pungent focal disturbance pulls the character's physical orientation away from the subtle approach of the true peril.",
+   "source": "wikipedia",
+   "source_title": "Red herring",
+   "url": "https://en.wikipedia.org/wiki/Red_herring",
+   "day": "2026-12-22",
+   "used": 0,
+   "score": 0.0
+  },
+  {
+   "id": "39b5b5ad8a",
+   "kind": "dialogue",
+   "name": "Erroneous Consensus Deduction Staging",
+   "how": "Have the characters vocally analyze an ambiguous paranormal clue and agree on a coherent, logical theory that misinterprets the entity's motives or rules. Convey this exchange with confident pacing and audible relief so the listener shares their false sense of safety until the horror breaks the supposed rule.",
+   "check": "An editor can confirm that the characters verbally formulate a believable but false deduction that directly leads to their fatal lapse in caution.",
+   "source": "wikipedia",
+   "source_title": "Red herring",
+   "url": "https://en.wikipedia.org/wiki/Red_herring",
+   "day": "2026-12-22",
+   "used": 0,
+   "score": 0.0
+  },
+  {
+   "id": "c83d1bc5f7",
+   "kind": "atmosphere",
+   "name": "Thought Verb Elimination Grounding",
+   "how": "Purge all internal cognitive state verbs such as 'realized', 'felt', or 'feared' from both character internal monologues and narrator exposition. Express the terror of the characters exclusively through involuntary physical reflexes, stark light shifts, and sharp tactile micro-details. This forces the audio listener to synthesize the dread organically rather than being informed of it.",
+   "check": "An editor can verify that the script contains zero explicit emotional state verbs, replacing them entirely with concrete physical actions and sensory cues.",
+   "source": "wikipedia",
+   "source_title": "Show, don't tell",
+   "url": "https://en.wikipedia.org/wiki/Show,_don't_tell",
+   "day": "2026-12-24",
+   "used": 0,
+   "score": 0.0
+  },
+  {
+   "id": "a823fde544",
+   "kind": "dialogue",
+   "name": "Conflict Embedded Lore Conveyance",
+   "how": "Deliver essential backstory or supernatural rules through an intensely emotional, high-stakes confrontation between characters rather than a static explanation. Force the characters to reveal critical background facts while actively arguing under immediate physical pressure or performing an urgent task. The audience absorbs necessary world-building facts while remaining engrossed in active dramatic friction.",
+   "check": "An editor can confirm that expositional lore is spoken exclusively during a scene of intense interpersonal conflict rather than passive monologue.",
+   "source": "wikipedia",
+   "source_title": "Show, don't tell",
+   "url": "https://en.wikipedia.org/wiki/Show,_don't_tell",
+   "day": "2026-12-24",
+   "used": 0,
+   "score": 0.0
+  },
+  {
+   "id": "0c9ee627b1",
+   "kind": "suspense",
+   "name": "Subtextual Dread Omission Framing",
+   "how": "Intentionally leave the central supernatural entity's full manifestation and origins unsaid, keeping the vast majority of the true threat beneath the surface. Construct the surrounding environmental shifts, peripheral panic, and altered physical rules so that the audience's mind fills in the catastrophic scale. By refusing to explicitly describe or explain the horror, the unstated threat gains far greater weight in the listener's imagination.",
+   "check": "An editor can check that the primary horror entity is never explicitly explained or described outright, relying entirely on surrounding subtext and environmental effects.",
+   "source": "wikipedia",
+   "source_title": "Show, don't tell",
+   "url": "https://en.wikipedia.org/wiki/Show,_don't_tell",
+   "day": "2026-12-24",
+   "used": 0,
+   "score": 0.0
+  },
+  {
+   "id": "8b58388451",
+   "kind": "structure",
+   "name": "Selective Granular Peril Pacing",
+   "how": "Utilize concise narrative summarization to swiftly bridge low-stakes travel or time jumps between major events to conserve narrative momentum. When a critical supernatural encounter begins, instantly expand into second-by-second real-time sensory dramatization where every sound, breath, and motion is rendered in full detail. This deliberate structural contrast prevents audio fatigue while maximizing the impact of peak dread scenes.",
+   "check": "An editor can observe rapid narrative summary during transitional moments alongside expanded real-time dramatization during high-peril encounters.",
+   "source": "wikipedia",
+   "source_title": "Show, don't tell",
+   "url": "https://en.wikipedia.org/wiki/Show,_don't_tell",
+   "day": "2026-12-24",
+   "used": 0,
+   "score": 0.0
+  },
+  {
+   "id": "bbbdb016fc",
+   "kind": "delivery",
+   "name": "Procatalectic Skepticism Disarmament",
+   "how": "Have the audio narrator open the broadcast by explicitly articulating the listener's probable disbelief, openly mocking how ludicrous and impossible the upcoming supernatural event sounds to an educated, rational mind. By validating and voicing the audience's natural cynicism before detailing the horror, the speaker disarms skepticism and creates a reluctant, sober persona that makes uncanny claims feel terrifyingly authentic.",
+   "check": "The narrator directly confronts and validates rational counterarguments or audience disbelief in the opening lines before recounting the supernatural event.",
+   "source": "wikipedia",
+   "source_title": "Narrative hook",
+   "url": "https://en.wikipedia.org/wiki/Narrative_hook",
+   "day": "2026-12-26",
+   "used": 0,
+   "score": 0.0
+  },
+  {
+   "id": "0a7da41f17",
+   "kind": "opening",
+   "name": "Axiomatic Premise Terror Inversion",
+   "how": "Begin the audio tale with a calm, authoritative philosophical generalization or universal societal truth delivered without any immediate character or plot context. Immediately follow this civilized declaration with an unsettling implication that demonstrates how that very rule breaks down or breeds horror under supernatural conditions, forcing the listener to perceive mundane everyday logic as inherently dangerous.",
+   "check": "The script opens with a broad, declarative thematic rule or societal generalization before any character, setting, or plot action is introduced.",
+   "source": "wikipedia",
+   "source_title": "Narrative hook",
+   "url": "https://en.wikipedia.org/wiki/Narrative_hook",
+   "day": "2026-12-26",
+   "used": 0,
+   "score": 0.0
+  },
+  {
+   "id": "7c76785081",
+   "kind": "suspense",
+   "name": "Binary Jeopardy Stake Framing",
+   "how": "Articulate the central supernatural conflict early in the story as an explicit, high-stakes binary dilemma where the protagonist's survival demands an impossible choice between two devastating outcomes. Reintroduce this explicit either-or condition through narration during transitional silences and investigative moments to maintain dread even when active peril is off-screen.",
+   "check": "The narrative explicitly articulates a two-pronged, mutually perilous dilemma early on and reiterates this exact binary stake across scene transitions.",
+   "source": "wikipedia",
+   "source_title": "Narrative hook",
+   "url": "https://en.wikipedia.org/wiki/Narrative_hook",
+   "day": "2026-12-26",
+   "used": 0,
+   "score": 0.0
   }
  ],
  "days": {
@@ -275,6 +444,42 @@
   "2026-12-19": {
    "sources": [],
    "new": 0
+  },
+  "2026-12-20": {
+   "sources": [
+    "wikipedia"
+   ],
+   "new": 3
+  },
+  "2026-12-21": {
+   "sources": [],
+   "new": 0
+  },
+  "2026-12-22": {
+   "sources": [
+    "wikipedia"
+   ],
+   "new": 3
+  },
+  "2026-12-23": {
+   "sources": [],
+   "new": 0
+  },
+  "2026-12-24": {
+   "sources": [
+    "wikipedia"
+   ],
+   "new": 4
+  },
+  "2026-12-25": {
+   "sources": [],
+   "new": 0
+  },
+  "2026-12-26": {
+   "sources": [
+    "wikipedia"
+   ],
+   "new": 3
   }
  },
  "uses": {
@@ -411,7 +616,10 @@
   "2026-12-16@14",
   "2026-12-16@20",
   "2026-12-17@14",
-  "2026-12-17@20"
+  "2026-12-17@20",
+  "2026-12-18@14",
+  "2026-12-19@14",
+  "2026-12-19@20"
  ],
  "studied": [
   "wiki:Bhoot (ghost)",
@@ -425,6 +633,14 @@
   "wiki:Foreshadowing",
   "writer:Algernon Blackwood",
   "writer:Sharatchandra (Srikanta's cremation-ground night)",
-  "wiki:MacGuffin"
+  "wiki:MacGuffin",
+  "wiki:Deus ex machina",
+  "writer:Lafcadio Hearn (Kwaidan)",
+  "writer:Trailokyanath Mukhopadhyay",
+  "wiki:Red herring",
+  "wiki:Show, don't tell",
+  "writer:Oliver Onions (The Beckoning Fair One)",
+  "writer:Henry James (The Turn of the Screw)",
+  "wiki:Narrative hook"
  ]
 }

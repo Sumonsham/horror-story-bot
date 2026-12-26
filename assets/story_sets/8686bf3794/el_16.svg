@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <g id="steaming-mud-slush">
+    <!-- Base mud mound background layer -->
+    <path d="M 0 320 Q 100 300 200 330 Q 300 300 400 320 L 400 400 L 0 400 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="5" />
+    
+    <!-- Main thick wet clay ground filling the bottom -->
+    <path d="M 0 350 Q 80 330 180 350 Q 280 330 400 345 L 400 400 L 0 400 Z" fill="#5e4636" stroke="#1b1410" stroke-width="5" />
+    
+    <!-- Cel-shade shadow on mud base -->
+    <path d="M 0 370 Q 120 355 240 375 Q 330 360 400 370 L 400 400 L 0 400 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Wet slush texture patches and pools -->
+    <path d="M 40 370 Q 70 360 110 375 Q 80 395 35 385 Z" fill="#7c5640" stroke="#1b1410" stroke-width="4" />
+    <path d="M 260 360 Q 320 350 360 370 Q 340 390 270 380 Z" fill="#b0906c" stroke="#1b1410" stroke-width="4" />
+    <path d="M 140 380 Q 190 370 230 385 Q 200 400 145 395 Z" fill="#7c5640" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Footstep impression 1 (Left) -->
+    <ellipse cx="90" cy="365" rx="22" ry="12" fill="#3e5a42" stroke="#1b1410" stroke-width="4" transform="rotate(-15 90 365)" />
+    <ellipse cx="85" cy="364" rx="14" ry="7" fill="#0f2e1e" stroke="#1b1410" stroke-width="4" transform="rotate(-15 85 364)" />
+    <!-- Mud squish rim for impression 1 -->
+    <path d="M 65 375 Q 80 382 110 370 Q 115 360 100 358 Q 75 355 65 375 Z" fill="#b0906c" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Footstep impression 2 (Right) -->
+    <ellipse cx="280" cy="355" rx="25" ry="14" fill="#3e5a42" stroke="#1b1410" stroke-width="4" transform="rotate(10 280 355)" />
+    <ellipse cx="282" cy="354" rx="16" ry="8" fill="#5e4636" stroke="#1b1410" stroke-width="4" transform="rotate(10 282 354)" />
+    <!-- Mud squish rim for impression 2 -->
+    <path d="M 255 350 Q 275 342 305 355 Q 310 365 290 370 Q 260 368 255 350 Z" fill="#7c5640" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Additional small hoof/toe prints in slush -->
+    <ellipse cx="180" cy="370" rx="10" ry="6" fill="#3e5a42" stroke="#1b1410" stroke-width="4" />
+    <ellipse cx="195" cy="378" rx="8" ry="5" fill="#3e5a42" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Tiny rising vapor wisps (Stylized cartoon steam) -->
+    <path d="M 75 350 Q 65 330 80 315 Q 95 300 85 285" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round" />
+    <path d="M 75 350 Q 65 330 80 315 Q 95 300 85 285" fill="none" stroke="#ffaa33" stroke-width="2" stroke-linecap="round" />
+
+    <path d="M 265 340 Q 255 320 270 305 Q 285 290 275 275" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round" />
+    <path d="M 265 340 Q 255 320 270 305 Q 285 290 275 275" fill="none" stroke="#ffaa33" stroke-width="2" stroke-linecap="round" />
+
+    <path d="M 185 355 Q 195 335 180 320 Q 165 305 175 290" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round" />
+    <path d="M 185 355 Q 195 335 180 320 Q 165 305 175 290" fill="none" stroke="#ffaa33" stroke-width="2" stroke-linecap="round" />
+
+    <!-- Tiny floating steam curls/dots -->
+    <circle cx="88" cy="275" r="4" fill="#ffaa33" stroke="#1b1410" stroke-width="4" />
+    <circle cx="270" cy="265" r="3" fill="#ffaa33" stroke="#1b1410" stroke-width="4" />
+    <circle cx="170" cy="280" r="4" fill="#ffaa33" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Extra clumps of rich wet mud/clay scattered -->
+    <path d="M 15 385 Q 25 375 40 380 Q 45 395 20 395 Z" fill="#b0906c" stroke="#1b1410" stroke-width="4" />
+    <path d="M 350 375 Q 365 365 385 380 Q 375 395 345 390 Z" fill="#5e4636" stroke="#1b1410" stroke-width="4" />
+    <path d="M 210 385 Q 230 375 245 385 Q 235 398 215 395 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="4" />
+  </g>
+</svg>

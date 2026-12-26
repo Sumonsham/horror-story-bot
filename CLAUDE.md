@@ -918,3 +918,14 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   TVTOON_THRONE_SIT=0 off). A room (GharRoom) gets two of six things (tin trunk, clay kalshi, god's picture, calendar,
   stool, hanging cloth) chosen by the story's variant + the scene's angle (`_room_things`, TVTOON_ROOM_THINGS=0 off).
 - YouTube refusal + spoken-sounds bug (owner, 26 Dec 2026, the 2 PM report: 'invalid video keywords', "'dict' object has no attribute 'lower'"): `main.yt_safe_tags` keeps YouTube's keyword rules (no < > , quotes, tag <= 30 letters, total <= 380 counted with the +2 quotes / +1 comma, YT_TAGS=0 = none); `post_to_youtube` answers a 400 'keyword' refusal by sending half the tags, then none; the posting step tries a refused START up to 3 times (2nd / 3rd without tags and translated titles; never after an upload began, never for login / quota). `spoken_sounds._add_sfx` takes Gemini's {sound, when} items as well as plain names. tests/test_yt_tags_sounds.py.
+- Story fidelity (owner, 19 Dec 2026: "golpo onujayi prottek ta jinis detail e dekhate hobe ... choto choto jinis gulo"):
+  a story told inside a car is drawn in the car (`tvtoon/carinside.py`, world `car_inside`: through the windshield,
+  driver at the wheel, seated, tea in the hand, a tea stall in the words = an establishing shot of the stall);
+  indoors nobody leaves through the wall (walks out through the room's door). The production bible lists per scene
+  what must be SEEN (`show`); every thing / action none of our drawings covers is counted in
+  `assets/missing_assets.json` - the daily quality check builds the most frequent missing assets first.
+- Run times (owner, 19 Dec 2026: "6 ghonta agey theke action run"): every video run starts 6 h before its video goes
+  online. cron-job.org (India time): horror 02:00 write, 08:00 (2 PM video), 14:00 (8 PM video); cartoon 21:00 write,
+  01:00 (7 AM), 07:00 (1 PM), 13:00 (7 PM). main.TRIGGERS follow these times; videos are still published at the slot
+  hour (extras.plan_publish). The monetisation gate repairs words itself (7 rounds, growth_engines.relevant drops tags
+  the story does not show) - words alone never stop a video.

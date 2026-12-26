@@ -37,11 +37,11 @@
  },
  "subho": {
   "motif": "soft eerie music box melody",
-  "stories": 2
+  "stories": 3
  },
  "animesh": {
   "motif": "soft eerie music box melody",
-  "stories": 1
+  "stories": 2
  },
  "kishori": {
   "motif": "soft ghostly choir",
@@ -85,7 +85,7 @@
  },
  "subhankar": {
   "motif": "low tanpura drone",
-  "stories": 2
+  "stories": 3
  },
  "caller": {
   "motif": "soft ghostly choir",
@@ -97,7 +97,7 @@
  },
  "anirban": {
   "motif": "dark sitar drone",
-  "stories": 2
+  "stories": 3
  },
  "rini": {
   "motif": "soft eerie music box melody",
@@ -129,7 +129,7 @@
  },
  "haradhan": {
   "motif": "soft ghostly choir",
-  "stories": 1
+  "stories": 2
  },
  "ritam": {
   "motif": "bansuri flute soft",
@@ -213,7 +213,7 @@
  },
  "sourav": {
   "motif": "eerie flute melody",
-  "stories": 1
+  "stories": 2
  },
  "tarun": {
   "motif": "glass wind chimes",
@@ -265,7 +265,7 @@
  },
  "haripada": {
   "motif": "soft ghostly choir",
-  "stories": 3
+  "stories": 4
  },
  "mandira": {
   "motif": "soft eerie music box melody",
@@ -301,7 +301,7 @@
  },
  "subrata": {
   "motif": "soft eerie music box melody",
-  "stories": 1
+  "stories": 2
  },
  "paresh": {
   "motif": "single piano note reverb",
@@ -309,7 +309,7 @@
  },
  "bhabesh": {
   "motif": "dark sitar drone",
-  "stories": 1
+  "stories": 2
  },
  "constable paresh ghorai": {
   "motif": "glass wind chimes",
@@ -361,7 +361,7 @@
  },
  "haran": {
   "motif": "slow harmonium chord",
-  "stories": 1
+  "stories": 3
  },
  "arka roy": {
   "motif": "low tanpura drone",
@@ -485,7 +485,7 @@
  },
  "debu": {
   "motif": "distant temple bell",
-  "stories": 1
+  "stories": 2
  },
  "rimi": {
   "motif": "low cello drone",
@@ -529,7 +529,7 @@
  },
  "subhash": {
   "motif": "bansuri flute soft",
-  "stories": 1
+  "stories": 2
  },
  "kalipada": {
   "motif": "low tanpura drone",
@@ -573,6 +573,206 @@
  },
  "police officer": {
   "motif": "dark sitar drone",
+  "stories": 1
+ },
+ "khokon": {
+  "motif": "low tanpura drone",
+  "stories": 1
+ },
+ "minati": {
+  "motif": "distant temple bell",
+  "stories": 1
+ },
+ "dadi": {
+  "motif": "low tanpura drone",
+  "stories": 1
+ },
+ "subhashish": {
+  "motif": "single piano note reverb",
+  "stories": 1
+ },
+ "bhanu": {
+  "motif": "distant temple bell",
+  "stories": 1
+ },
+ "dibyendu": {
+  "motif": "dark sitar drone",
+  "stories": 1
+ },
+ "tarak": {
+  "motif": "low tanpura drone",
+  "stories": 1
+ },
+ "yakshi": {
+  "motif": "distant temple bell",
+  "stories": 1
+ },
+ "farmer": {
+  "motif": "low cello drone",
+  "stories": 1
+ },
+ "salim": {
+  "motif": "eerie flute melody",
+  "stories": 1
+ },
+ "suraiya": {
+  "motif": "dark sitar drone",
+  "stories": 1
+ },
+ "moyna": {
+  "motif": "glass wind chimes",
+  "stories": 1
+ },
+ "subhadra": {
+  "motif": "low tanpura drone",
+  "stories": 1
+ },
+ "roni": {
+  "motif": "eerie flute melody",
+  "stories": 1
+ },
+ "dina": {
+  "motif": "soft eerie music box melody",
+  "stories": 1
+ },
+ "papai": {
+  "motif": "gentle santoor melody",
+  "stories": 1
+ },
+ "montu": {
+  "motif": "low cello drone",
+  "stories": 1
+ },
+ "misti": {
+  "motif": "dark sitar drone",
+  "stories": 1
+ },
+ "gangman": {
+  "motif": "glass wind chimes",
+  "stories": 1
+ },
+ "chhayapurush": {
+  "motif": "eerie flute melody",
+  "stories": 1
+ },
+ "damini": {
+  "motif": "slow harmonium chord",
+  "stories": 1
+ },
+ "bhubon": {
+  "motif": "low cello drone",
+  "stories": 1
+ },
+ "nitai": {
+  "motif": "soft eerie music box melody",
+  "stories": 1
+ },
+ "nishi": {
+  "motif": "low cello drone",
+  "stories": 1
+ },
+ "savitri": {
+  "motif": "glass wind chimes",
+  "stories": 1
+ },
+ "bimala": {
+  "motif": "eerie flute melody",
+  "stories": 1
+ },
+ "nishi entity": {
+  "motif": "distant temple bell",
+  "stories": 1
+ },
+ "subhashish chattopadhyay": {
+  "motif": "soft eerie music box melody",
+  "stories": 1
+ },
+ "saradamoni chattopadhyay": {
+  "motif": "gentle santoor melody",
+  "stories": 1
+ },
+ "minati chattopadhyay": {
+  "motif": "soft eerie music box melody",
+  "stories": 1
+ },
+ "subir das": {
+  "motif": "soft ghostly choir",
+  "stories": 1
+ },
+ "motaleb": {
+  "motif": "soft eerie music box melody",
+  "stories": 1
+ },
+ "chakku": {
+  "motif": "low cello drone",
+  "stories": 1
+ },
+ "khala": {
+  "motif": "soft eerie music box melody",
+  "stories": 1
+ },
+ "the paw-marked figure": {
+  "motif": "single piano note reverb",
+  "stories": 1
+ },
+ "sujon": {
+  "motif": "slow harmonium chord",
+  "stories": 1
+ },
+ "gautam": {
+  "motif": "glass wind chimes",
+  "stories": 1
+ },
+ "tantric mother": {
+  "motif": "soft ghostly choir",
+  "stories": 1
+ },
+ "somnath": {
+  "motif": "low tanpura drone",
+  "stories": 1
+ },
+ "lata": {
+  "motif": "soft eerie music box melody",
+  "stories": 1
+ },
+ "dinonath": {
+  "motif": "low tanpura drone",
+  "stories": 1
+ },
+ "ghost": {
+  "motif": "slow harmonium chord",
+  "stories": 1
+ },
+ "arpan": {
+  "motif": "low tanpura drone",
+  "stories": 1
+ },
+ "riya": {
+  "motif": "eerie flute melody",
+  "stories": 1
+ },
+ "sampa": {
+  "motif": "slow harmonium chord",
+  "stories": 1
+ },
+ "pooja": {
+  "motif": "soft ghostly choir",
+  "stories": 1
+ },
+ "clerk": {
+  "motif": "eerie flute melody",
+  "stories": 1
+ },
+ "ruhim": {
+  "motif": "dark sitar drone",
+  "stories": 1
+ },
+ "manada debi": {
+  "motif": "slow harmonium chord",
+  "stories": 1
+ },
+ "bipadraksha": {
+  "motif": "bansuri flute soft",
   "stories": 1
  }
 }

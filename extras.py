@@ -558,7 +558,8 @@ def refresh_stats(history, max_items=25):
         if age < 20 or age > 24 * 30:
             continue
         st = h.get("stats") or {}
-        if st.get("checked") and (now - dt.datetime.fromisoformat(st["checked"])).total_seconds() < 3 * 86400:
+        if st.get("checked") and (now - dt.datetime.fromisoformat(st["checked"])).total_seconds() < \
+                (1 if st.get("yt_analytics_wait") else 3) * 86400:
             continue
         todo.append(h)
     todo = todo[-max_items:]
@@ -590,7 +591,13 @@ def refresh_stats(history, max_items=25):
             st[k] += ys.get(k, 0)
         if h.get("youtube") and env("YT_REFRESH_TOKEN") and env("YT_ANALYTICS") != "0":
             try:
-                st.update(yt_retention(h["youtube"]))
+                rt_ = yt_retention(h["youtube"])
+                # (19 Dec 2026) YouTube Analytics is 2-3 days behind: a fresh video read '0 views, 0 %' there while
+                # the live counter had hundreds - those zeros made every lesson think nobody watched. Keep the live
+                # count and wait for the analytics.
+                if not rt_.get("yt_views") and ys.get("views"):
+                    rt_ = {"yt_views": ys.get("views"), "yt_analytics_wait": True}
+                st.update(rt_)
             except Exception:
                 pass
         st["checked"] = now.isoformat(timespec="minutes")

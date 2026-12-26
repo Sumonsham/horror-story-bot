@@ -152,6 +152,30 @@ def role_missing(look, spec):
     return None
 
 
+FEMALE_CUES = r"(?<![a-z])(mother|mom|mum|wife|woman|women|girl|lady|daughter|sister|aunt|grandmother|granny|widow|bride|queen|" \
+    r"princess|goddess|she|her|saree|sari|sindoor|devi|didi|maa)(?![a-z])|মা(?![ঀ-৿])|মায়ের|স্ত্রী|বউ|বৌ|মেয়ে|নারী|মহিলা|দিদি|বোন|মাসি|" \
+    r"পিসি|কাকিমা|জেঠিমা|ঠাকুমা|দিদিমা|বিধবা|রানি|রাণী|শাড়ি|সিঁদুর|দেবী|মাতা|माँ|माता|पत्नी|औरत|लड़की|बहन|साड़ी|सिंदूर"
+MALE_CUES = r"(?<![a-z])(father|dad|husband|man|men|boy|gentleman|son|brother|uncle|grandfather|king|prince|he|his|dhoti|" \
+    r"beard|moustache|mustache|babu|dada)(?![a-z])|বাবা|স্বামী|ছেলে|পুরুষ|ভাই|কাকা|জেঠু|মামা|দাদু|ঠাকুরদা|রাজা|ধুতি|দাড়ি|গোঁফ|" \
+    r"पिता|पति|लड़का|भाई|धोती|दाढ़ी"
+
+
+def gender_of(given, name="", look=""):
+    """(owner, 20 Dec 2026: Bama's mother was drawn as a man - the story's cast gave no gender and 'male' was the
+    default) the gender the words show: 'mother, saree, sindoor' is a woman whatever a missing / wrong field says"""
+    g = str(given or "").lower()
+    t = f" {name} {look} ".lower()
+    f_ = len(re.findall(FEMALE_CUES, t))
+    m_ = len(re.findall(MALE_CUES, t))
+    if g.startswith("f"):
+        return "male" if m_ >= 2 and f_ == 0 else "female"
+    if g.startswith("m") and not (f_ >= 2 and m_ == 0):
+        return "male"
+    if f_ > m_:
+        return "female"
+    return "male"
+
+
 class StoryScout:
     """reads the story; finds every character and element the asset library does not have; writes the briefs"""
     name = "Story Scout"
@@ -211,7 +235,9 @@ class StoryScout:
             if kind in ("animal", "bird") and not species:
                 species = "parrot" if kind == "bird" else "dog"
             brief = {"name": name, "name_local": ch.get("name_local") or name,
-                     "gender": "female" if str(ch.get("gender", "male")).lower().startswith("f") else "male",
+                     "gender": gender_of(ch.get("gender"), f"{name} {ch.get('name_local') or ''}",
+                                         " ".join(str(ch.get(k_) or "") for k_ in ("look", "clothes", "costume", "dress",
+                                                                                  "appearance", "description", "role"))),
                      "age": ch.get("age"), "kind": "animal" if species else (
                 "human" if _solid_demon(kind, str(ch.get("look", "") or "")) else "ghost" if any(w in kind for w in GHOST_KINDS)
                 else "human"),
@@ -282,6 +308,8 @@ KURTA_WORDS = ("dhoti", "kurta", "panjabi", "punjabi", "fatua", "lungi", "robe",
 
 UNMISTAKABLE_GODS = ("hanuman", "shiva", "ganesha", "durga", "kali", "vishnu", "narada", "ravana", "balarama", "indra",
                      "kailashpati", "tara")
+BAMA_FAMILY = ("bama_ma", "bama_baba", "ramcharan", "bama_didi")
+BAMA_CTX = r"tarapith|তারাপীঠ|atla|আটলা|sadhak|সাধক|ma tara|মা তারা|kailash|কৈলাস|bama|বামা|বামাক্ষ্যাপা|dwarka|দ্বারকা"
 
 
 def deity_of(b):
@@ -300,6 +328,9 @@ def deity_of(b):
         if cid == "bamakhepa":                              # (16 Dec 2026) 'বামা' alone only in his own story
             if not (re.search(r"khepa|khyapa|ক্ষ্যাপা|খ্যাপা|বামদেব|বামাচরণ|bamdev|bamacharan", name) or
                     re.search(r"tarapith|তারাপীঠ|atla|আটলা|sadhak|সাধক|ma tara|মা তারা|kailash|কৈলাস", ctx_ + name)):
+                continue
+        elif cid in BAMA_FAMILY:                            # (20 Dec 2026) Bama's family only in his own story
+            if not re.search(BAMA_CTX, ctx_ + name):
                 continue
         elif cid not in UNMISTAKABLE_GODS and not divine:   # Ram / Lakshmi / Sita ... are everyday names too
             continue
@@ -427,6 +458,23 @@ class AssetBuilder:
                     break
         acc = s.setdefault("accessories", [])
         has = lambda *ws: any(w in look for w in ws)
+        # (owner, 20 Dec 2026: Bama's mother 'Rajkumari Devi' got a king's crown - 'rajkumari' is her NAME, and
+        # 'rajkumar' was found inside it) royal things: whole words only, never the person's own name, never when the
+        # look says poor / plain / village
+        _nm = {w for w in re.findall(r"[\w\u0980-\u09ff\u0900-\u097f]+", f"{b.get('name', '')} {b.get('name_local', '')}".lower())}
+        _look_nn = " ".join(w for w in re.findall(r"[\w\u0980-\u09ff\u0900-\u097f]+", look.lower()) if w not in _nm)
+        _poor = bool(re.search(r"poor|plain|simple|humble|village|peasant|farmer|beggar|widow|দরিদ্র|গরিব|গরীব|সাধারণ|"
+                               r"গ্রাম্য|গ্রামের|দীন|গরিব|ভিখারি|विधवा|गरीब|ग़रीब|ग्रामीण", look.lower()))
+
+        def has_royal(*ws):
+            if _poor and os.environ.get("ROYAL_WORDS_STRICT", "1") != "0":
+                return False
+            for w in ws:
+                w = w.lower()
+                rx = (r"(?<![a-z])" + re.escape(w) + r"s?(?![a-z])") if w.isascii() else (r"(?<![ঀ-৿ऀ-ॿ])" + re.escape(w))
+                if re.search(rx, _look_nn):
+                    return True
+            return False
 
         def add(*names):
             for a in names:
@@ -497,7 +545,7 @@ class AssetBuilder:
         if has("sahib", "british", "englishman", "memsahib", "সাহেব", "अंग्रेज"):
             cols["skin"] = "#f2d2b0"
             cols["hair"] = "#8a5a32" if self._age(b) != "old" else "#d8d8d0"
-        if has("king", "raja", "maharaja", "emperor", "zamindar", "রাজা", "জমিদার", "राजा", "ज़मींदार", "जमींदार") and b["gender"] == "male":
+        if has_royal("king", "raja", "maharaja", "emperor", "zamindar", "রাজা", "জমিদার", "राजा", "ज़मींदार", "जमींदार") and b["gender"] == "male":
             add("shawl", "jewel")
             if "crown" not in acc:
                 add("turban")
@@ -505,14 +553,14 @@ class AssetBuilder:
             cols.setdefault("shawl", COLOURS["maroon"])
             if s.get("costume"):
                 s["costume"]["sleeve"] = "full"
-        if has("queen", "rani", "princess", "rajkumari", "রানি", "রাণী", "রাজকন্যা", "রাজকুমারী", "रानी", "राजकुमारी") \
+        if has_royal("queen", "rani", "princess", "rajkumari", "রানি", "রাণী", "রাজকন্যা", "রাজকুমারী", "रानी", "राजकुमारी") \
                 and b["gender"] == "female":
             add("crown", "earrings", "bangles", "bindi")
             if "border" in cols and not has("border"):
                 cols["border"] = COLOURS["golden"]
             if "blouse" in cols and len(firsts) >= 2:
                 cols["blouse"] = firsts[1]
-        if has("prince", "rajkumar", "রাজকুমার", "राजकुमार") and b["gender"] == "male":
+        if has_royal("prince", "rajkumar", "রাজকুমার", "राजकुमार") and b["gender"] == "male":
             add("crown", "jewel")
         if has(*DEMON):                                   # a demon / sorcerer / witch: dark, glowing eyes, floats
             cols["skin"] = "#5a4a6a" if not has("green") else "#4a6a4a"
@@ -813,7 +861,7 @@ def brief_of(ch, bot, species=None, story_title=""):
         if ch.get(k):
             look += " " + str(ch[k])
     return {"name": ch["name"], "name_local": ch.get("name_local") or ch["name"],
-            "gender": "female" if str(ch.get("gender", "male")).lower().startswith("f") else "male",
+            "gender": gender_of(ch.get("gender"), f"{ch['name']} {ch.get('name_local') or ''}", look + " " + str(ch.get("role") or "")),
             "age": ch.get("age"), "kind": "animal" if species else (
                 "human" if _solid_demon(kind, look) else "ghost" if any(w in kind for w in GHOST_KINDS) else "human"),
             "species": species, "look": look, "doing": [], "story": story_title}

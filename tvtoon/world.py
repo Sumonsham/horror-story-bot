@@ -51,6 +51,10 @@ TOD = [  # hour, sky top, sky bottom, light tint (r,g,b,alpha), sun height 0..1
 
 
 def tod_palette(hour):
+    # (22 Dec 2026) the small hours after midnight (0:00-5:30) are night: before, every hour below 12 was drawn as
+    # noon, so a horror scene at '3:10 AM' showed a sunny green field through the train windows
+    if 0.0 <= hour < 5.5:
+        hour = 24.0 - hour
     if hour <= TOD[0][0]:
         k = TOD[0]
         return G.rgb(k[1]), G.rgb(k[2]), k[3], k[4]
