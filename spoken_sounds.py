@@ -92,8 +92,13 @@ def _add_sfx(ln, sounds, when="during"):
     sfx = [x for x in (ln.get("sfx") or []) if isinstance(x, dict) and x.get("sound")]
     have = {str(x["sound"]).lower() for x in sfx}
     for s in sounds:
-        if s.lower() not in have and len(sfx) < 3:
-            sfx.append({"sound": s, "when": when})
+        w = when
+        if isinstance(s, dict):                    # Gemini's own {"sound", "when"} items (was: 'dict' has no .lower)
+            w = str(s.get("when") or when)
+            s = s.get("sound", "")
+        s = str(s).strip()
+        if s and s.lower() not in have and len(sfx) < 3:
+            sfx.append({"sound": s, "when": w})
             have.add(s.lower())
     ln["sfx"] = sfx
 

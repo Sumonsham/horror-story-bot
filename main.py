@@ -9314,6 +9314,29 @@ def youtube_ready():
     return all(env(k) for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN")) and dest_on("youtube")
 
 
+def yt_safe_tags(tags, budget=380, per_tag=30, max_n=15):
+    """YouTube's keyword rules, kept strictly (a 400 'invalid video keywords' stopped a video on 25 Dec 2026): no
+    < > , quotes or line breaks, each tag short, and the total counted the way YouTube counts it (a tag with a space
+    costs 2 more letters for its quotes, every tag 1 for its comma). YT_TAGS=0 = no tags at all."""
+    if os.environ.get("YT_TAGS") == "0":
+        return []
+    out, seen, used = [], set(), 0
+    for t in tags or []:
+        t = re.sub(r"[<>,\"'\u2018\u2019\u201c\u201d\r\n\t]+", " ", str(t).lstrip("#"))
+        t = re.sub(r"\s{2,}", " ", t).strip()[:per_tag].strip()
+        if len(t) < 2 or t.lower() in seen:
+            continue
+        cost = len(t) + 1 + (2 if " " in t else 0)
+        if used + cost > budget:
+            continue
+        seen.add(t.lower())
+        out.append(t)
+        used += cost
+        if len(out) >= max_n:
+            break
+    return out
+
+
 def post_to_youtube(video, thumb, title, description, tags, lang, localizations=None):
     r = requests.post("https://oauth2.googleapis.com/token", data={
         "client_id": env("YT_CLIENT_ID"), "client_secret": env("YT_CLIENT_SECRET"),
@@ -9323,7 +9346,7 @@ def post_to_youtube(video, thumb, title, description, tags, lang, localizations=
     hdr = {"Authorization": f"Bearer {r.json()['access_token']}"}
     meta = {
         "snippet": {"title": title[:100], "description": description[:4900],
-                    "tags": [t.lstrip("#") for t in tags][:15], "categoryId": "24",
+                    "tags": yt_safe_tags(tags), "categoryId": "24",
                     "defaultLanguage": lang, "defaultAudioLanguage": lang},
         "status": {"privacyStatus": env("YT_PRIVACY") or "public", "selfDeclaredMadeForKids": False,
                    # v112: honest 'altered or synthetic content' label (AI voices and pictures) - YouTube asks for it
@@ -9337,16 +9360,25 @@ def post_to_youtube(video, thumb, title, description, tags, lang, localizations=
     size = os.path.getsize(video)
     if localizations:                                 # the title and summary in English / Hindi too (search reach)
         meta["localizations"] = localizations
-    for attempt in range(2):
+    for attempt in range(5):
         parts = "snippet,status" + (",localizations" if meta.get("localizations") else "")
         r = requests.post("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=" + parts,
                           headers={**hdr, "Content-Type": "application/json; charset=UTF-8",
                                    "X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(size)},
                           data=json.dumps(meta), timeout=60)
-        if r.ok or not meta.get("localizations"):
+        if r.ok:
             break
-        log("  YouTube did not take the translated titles - uploading without them:", r.text[:150])
-        meta.pop("localizations", None)
+        # self-repair: a refused keyword list is made smaller (half, then none) - the video must go out
+        if r.status_code == 400 and "keyword" in r.text.lower() and meta["snippet"].get("tags"):
+            tg = meta["snippet"]["tags"]
+            meta["snippet"]["tags"] = tg[:len(tg) // 2] if len(tg) > 3 else []
+            log(f"  YouTube refused the keywords - trying again with {len(meta['snippet']['tags'])} tag(s)")
+            continue
+        if meta.get("localizations"):
+            log("  YouTube did not take the translated titles - uploading without them:", r.text[:150])
+            meta.pop("localizations", None)
+            continue
+        break
     if not r.ok:
         raise RuntimeError("YouTube start failed: " + r.text[:400])
     with open(video, "rb") as f:
@@ -17873,7 +17905,20 @@ def main():
         if youtube_ready():
             try:
                 loc = extras.yt_localizations(yt_title, yt_description, lang, env("GEMINI_API_KEY"))
-                results["youtube"] = post_to_youtube(video, thumb, yt_title, yt_description, yt_tags, lang, loc)
+                # self-repair (26 Dec 2026): a refusal at the START (nothing uploaded yet) is tried again up to 3 times -
+                # the 2nd and 3rd without the extras that can be refused (tags, translated titles). Never after an upload
+                # began (no double video), never for a login / quota refusal.
+                for _try in range(3):
+                    try:
+                        results["youtube"] = post_to_youtube(video, thumb, yt_title, yt_description,
+                                                             yt_tags if _try == 0 else [], lang, loc if _try == 0 else None)
+                        break
+                    except Exception as e_:
+                        msg_ = str(e_)
+                        if _try == 2 or "start failed" not in msg_ or re.search(r"quota|forbidden|uploadLimit|login failed", msg_, re.I):
+                            raise
+                        log(f"  YouTube start refused (try {_try + 1}/3) - again, without tags / translations:", msg_[:160])
+                        time.sleep(20)
                 log("Posted to YouTube:", results["youtube"])
             except Exception as e:
                 log("YOUTUBE FAILED:", e)
