@@ -931,3 +931,12 @@ acting, body movement, faces, Bengali lip-sync, camera, living backgrounds, rigg
   the story does not show) - words alone never stop a video.
 - Target video comparison (owner, 26 Dec 2026: "prottek golpe nijeke unnoto ... trending youtube video ... sei target video ta dekhe sob change"): `target_gap.py` (same file in both repos). Each film, before the director's last look: Gemini WATCHES the target (cartoon = the trend studio's video, horror = the week's most watched Bengali horror cartoon; `assets/target_video.json`) and 12 frames of OUR film, scores both 0-10 on characters / movement / background / story logic and answers with (a) switches from a FIXED list (`SWITCHES`; never QC / policy / monetisation gates), set for the next video run when no repo variable is set (`apply_next`), (b) notes: movement -> the AI scene director's prompt (TARGET_MOVE_NOTE), background -> SET_PROMPT_NOTE, story craft -> brain.json `target_notes` -> every story brief (brain.rule), character note kept in `assets/target_lessons.json` (the puppets are drawn by code - no prompt takes it yet), plus a Bengali line on Telegram. Craft only, never the target's plot / names / lines. Nothing here blocks or posts a video. TARGET_GAP=0 off, TARGET_GAP_APPLY=0 = compare only. tests/test_target_gap.py. Pilot of the owner's own illustrated poses: `posetoon/` (cartoon repo, not wired to production).
 
+- Pose-show lip-sync (owner, 26 Dec 2026: "All complete korun"; cartoon repo `posetoon/`, pilot, NOT wired to production):
+  `posetoon/mouths.py` cuts the owner's 12-mouth grid into sprites and paints one onto a pose (the painted mouth is hidden with
+  the skin colour round it); `lipsync.py` = voice wav -> mouth shape per frame, language independent (loudness = how far it
+  opens, spectral centroid = round oo/o or wide ee/e, silence = closed, a shape stays >= 2 frames; an approximation, not a
+  phoneme aligner); `story.py` `dialogue(show, lines)` lays talk / listen cues, camera, captions, voices and `mix()` makes the
+  sound track (lines = {who, text, wav} - the bots' own recorded line voices go here); mouth boxes measured by hand for Lumi
+  poses 2/5/7 and Gopal 4/9/11/12 (other poses keep their painted mouth). `standin.py` is a TEST tone only (no TTS in the
+  sandbox). Next: more poses' boxes (Gemini mouth finder), auto-build from a bot story. Horror trend-based story structure
+  already exists (`yt_model.py`, 18 Dec) - nothing new needed.
