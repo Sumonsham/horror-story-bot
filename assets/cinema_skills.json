@@ -66,9 +66,9 @@
    "source_title": "Rule of thirds",
    "url": "https://en.wikipedia.org/wiki/Rule_of_thirds",
    "day": "2026-12-10",
-   "used": 8,
+   "used": 9,
    "score": 0.0,
-   "last_used": "2026-12-23@14"
+   "last_used": "2026-12-27@20"
   },
   {
    "id": "3990e88fef",
@@ -80,9 +80,9 @@
    "source_title": "Rule of thirds",
    "url": "https://en.wikipedia.org/wiki/Rule_of_thirds",
    "day": "2026-12-10",
-   "used": 7,
+   "used": 8,
    "score": 0.0,
-   "last_used": "2026-12-24@14"
+   "last_used": "2026-12-27@20"
   },
   {
    "id": "f006fc1b24",
@@ -262,9 +262,9 @@
    "source_title": "Point-of-view shot",
    "url": "https://en.wikipedia.org/wiki/Point-of-view_shot",
    "day": "2026-12-20",
-   "used": 5,
+   "used": 6,
    "score": 0.0,
-   "last_used": "2026-12-25@14"
+   "last_used": "2026-12-27@20"
   },
   {
    "id": "b667e2c5e1",
@@ -276,9 +276,9 @@
    "source_title": "Point-of-view shot",
    "url": "https://en.wikipedia.org/wiki/Point-of-view_shot",
    "day": "2026-12-20",
-   "used": 4,
+   "used": 5,
    "score": 0.0,
-   "last_used": "2026-12-25@14"
+   "last_used": "2026-12-27@20"
   },
   {
    "id": "305ebc4dee",
@@ -689,6 +689,12 @@
    "305ebc4dee",
    "f006fc1b24",
    "9fa2d1d312"
+  ],
+  "2026-12-27@20": [
+   "f051184fab",
+   "a2824ba43c",
+   "3990e88fef",
+   "b667e2c5e1"
   ]
  },
  "studied": [
