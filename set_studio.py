@@ -610,6 +610,8 @@ def _pal(sp):
 
 SWAY = None          # (19 Dec 2026) the set's sway map while a set is composed: R weight, G phase, B kind
 HAZE = None          # the air's colour (aerial perspective)
+DEPTH = None         # (27 Dec 2026) the set's TRUE depth map (near = 255): every element one flat depth, so nothing bends
+DEPTH_HZ = [0]
 SWAY_AMP = {"tree": 1.0, "palm": 1.0, "banana": 0.8, "bamboo": 1.0, "bush": 0.45, "grass": 0.7, "cloud": 0.0}
 
 
@@ -633,6 +635,17 @@ def _paste(canvas, rgba, cx, base_y, height, flip=False, dark=1.0, kind=None, ha
     if haze > 0 and HAZE is not None:                 # far things take the air's colour - lighter, never darker
         rgb = rgb * (1 - haze) + np.array(HAZE, np.float32) * haze
     canvas[ya:yb, xa:xb] = (canvas[ya:yb, xa:xb] * (1 - a) + rgb * a).astype(np.uint8)
+    if DEPTH is not None and kind not in (None, "cloud"):          # one flat depth per element, from where it stands
+        try:
+            hz_, H_ = DEPTH_HZ[0], canvas.shape[0]
+            dv = 0.12 + 0.80 * max(0.0, min(1.0, (base_y - hz_) / max(1.0, H_ - hz_)))
+            if kind in ("house", "hut", "temple", "gate", "shop", "wall"):
+                dv = min(dv, 0.34)                                   # a building is a flat wall at its own distance
+            reg_ = DEPTH[ya:yb, xa:xb]
+            mm_ = a[..., 0] > 0.35
+            reg_[mm_] = np.maximum(reg_[mm_], int(dv * 255)) if kind in ("bush", "grass") else int(dv * 255)
+        except Exception:
+            pass
     if SWAY is not None and kind is not None:
         amp = SWAY_AMP.get(kind, 0.0) if kind != "pond" else 0.0
         rows = (1.0 - (np.arange(ya - y0, yb - y0, dtype=np.float32) / max(1, h))) ** 1.5    # 0 at the root
@@ -706,16 +719,108 @@ def _pond(img, sp, pal, rng, hz, W, H, open_l, open_r, night):
         SWAY[..., 2][mask > 128] = 160
 
 
+JUNGLE_RX = re.compile(r"jungle|forest|woods|woodland|জঙ্গল|জংগল|অরণ্য|বনের|বনে\b|বনভূমি|সুন্দরবন|sundarban|bamboo grove|বাঁশবন", re.I)
+
+
+def is_jungle(sp):
+    if sp.get("indoor") or os.environ.get("SET_JUNGLE", "1") == "0":
+        return False
+    txt = " ".join(str(sp.get(k) or "") for k in ("place", "desc", "name")) + " " + \
+        " ".join(str(e.get("name", "")) for L_ in ("far", "mid", "near", "ground") for e in (sp.get(L_) or []) if isinstance(e, dict))
+    return bool(JUNGLE_RX.search(txt))
+
+
+def _jungle(img, sp, pal, rng, hz, W, H, night):
+    """(27 Dec 2026, owner: "jongol jemon hoi, jongol er modhye diye rasta jemon hoi") a real forest: rows of trunks
+    and bushes in perspective on BOTH sides of a winding path that runs through them into the distance, a canopy
+    hanging from the top, undergrowth along the path edge, fallen leaves, light shafts / mist. Returns (centre(t), half(t))."""
+    import cv2
+    ph = rng.uniform(0, 6.28)
+    amp = rng.uniform(0.10, 0.17)
+
+    def cx(t):                                   # t: 0 at the horizon, 1 at the bottom of the picture
+        return W * (0.5 + amp * math.sin(3.0 * t + ph) * (0.25 + t))
+
+    def half(t):
+        return 26 + t * W * 0.20
+    pc = np.array(_rgb(pal["path"] if "path" in pal else pal["ground"])) * 255
+    pc = tuple(int(v) for v in pc * (0.9 if night else 1.0))
+    ys = list(range(hz + 2, H + 1, 6))
+    left = [(cx((y - hz) / (H - hz)) - half((y - hz) / (H - hz)), y) for y in ys]
+    right = [(cx((y - hz) / (H - hz)) + half((y - hz) / (H - hz)), y) for y in ys]
+    cv2.fillPoly(img, [np.array(left + right[::-1], np.int32)], pc, cv2.LINE_AA)
+    for side in (left, right):                                    # the soft dark edge of the path
+        cv2.polylines(img, [np.array(side, np.int32)], False, tuple(int(v * 0.6) for v in pc), 4, cv2.LINE_AA)
+    for k in range(60):                                           # stones, roots, fallen leaves on the path
+        y = rng.uniform(hz + 12, H - 6)
+        t = (y - hz) / (H - hz)
+        x = cx(t) + rng.uniform(-0.8, 0.8) * half(t)
+        col = tuple(int(v * rng.uniform(0.6, 0.85)) for v in pc) if k % 3 else tuple(int(v) for v in np.array(_rgb(pal["leaf2"])) * 150)
+        cv2.ellipse(img, (int(x), int(y)), (int(3 + 12 * t), int(1 + 4 * t)), rng.uniform(-20, 20), 0, 360, col, -1, cv2.LINE_AA)
+    kinds = ["tree", "bamboo", "tree", "palm", "tree", "banana"]
+    cache = {k: [draw_kind(k, pal, random.Random(rng.randrange(10 ** 6))) for _ in range(2)] for k in set(kinds + ["bush", "grass"])}
+    rows = [(hz + H * 0.012 + (H - hz) * (i / 9.0) ** 1.7 * 0.92) for i in range(10)]
+    for ri, by in enumerate(rows):                                # far -> near, so near trunks cover far ones
+        t = (by - hz) / (H - hz)
+        haze_ = max(0.0, 0.5 - t * 0.7)
+        for side in (-1, 1):
+            n = 3 if ri < 5 else 2
+            xe = cx(t) + side * (half(t) + 40 + 90 * t)           # the path's edge on this row
+            for j in range(n):
+                k = rng.choice(kinds if t < 0.62 else ["banana", "bamboo", "banana", "tree", "palm"])
+                x = xe + side * (j * W * (0.07 + 0.12 * t) + rng.uniform(0, W * 0.05 * (0.4 + t)))
+                sz = real_size(k, by, hz, H, H * 0.3) * rng.uniform(0.8, 1.1) * (0.8 if k in ("tree", "palm") else 1.0)
+                sz = min(sz, H * (0.34 + 0.5 * t))
+                _paste(img, rng.choice(cache[k]), x, by + rng.uniform(-6, 6), sz, rng.random() < 0.5,
+                       (0.92 if night else 1.0) * (0.78 + 0.22 * t), k, haze_, rng)
+            for j in range(2):                                    # undergrowth hugging the path edge
+                x = xe + side * rng.uniform(-10, 70) * (0.3 + t)
+                _paste(img, rng.choice(cache["bush"]), x, by + 8, real_size("bush", by, hz, H, H * 0.07) * rng.uniform(1.0, 1.7),
+                       rng.random() < 0.5, 1.0 if not night else 0.9, "bush", haze_ * 0.6, rng)
+            if ri > 3:
+                for j in range(3):
+                    x = xe + side * rng.uniform(0, 150) * (0.3 + t)
+                    _paste(img, rng.choice(cache["grass"]), x, by + 14, real_size("grass", by, hz, H, H * 0.05) * rng.uniform(1.0, 1.6),
+                           rng.random() < 0.5, 1.0, "grass", 0.0, rng)
+    can = np.array(_rgb(pal["leaf2"])) * 255 * (0.35 if night else 0.55)    # the canopy: dark leaf masses hanging from the top
+    lay = np.zeros_like(img)
+    msk = np.zeros(img.shape[:2], np.uint8)
+    x = -40
+    while x < W + 60:
+        r_ = rng.uniform(50, 110)
+        cv2.ellipse(msk, (int(x), int(rng.uniform(-10, H * 0.10))), (int(r_), int(r_ * rng.uniform(0.55, 0.9))), 0, 0, 360, 255, -1, cv2.LINE_AA)
+        x += r_ * 0.8
+    for _ in range(14):                                           # hanging creepers
+        vx = rng.uniform(0, W)
+        vy = rng.uniform(H * 0.10, H * 0.30)
+        cv2.line(msk, (int(vx), 0), (int(vx + rng.uniform(-14, 14)), int(vy)), 255, 3, cv2.LINE_AA)
+    msk = cv2.GaussianBlur(msk, (0, 0), 1.2).astype(np.float32)[..., None] / 255.0
+    img[:] = (img * (1 - msk * 0.92) + can * msk * 0.92).astype(np.uint8)
+    # light shafts through the leaves by day, a cold mist near the ground at night
+    sh = np.zeros_like(img, np.float32)
+    for _ in range(5 if not night else 3):
+        x0 = rng.uniform(0, W)
+        pts = np.array([(x0, 0), (x0 + 60, 0), (x0 + 60 + rng.uniform(150, 320), H * 0.85), (x0 + rng.uniform(100, 260), H * 0.85)], np.int32)
+        cv2.fillPoly(sh, [pts], (255, 240, 190) if not night else (150, 170, 230))
+    sh = cv2.GaussianBlur(sh, (0, 0), 28)
+    img[:] = np.clip(img.astype(np.float32) + sh * (0.10 if not night else 0.06), 0, 255).astype(np.uint8)
+    return cx, half
+
+
 def compose(sp, arts, out_path, seed=0, W=W0, H=H0):
     """one set picture from the plan + its element drawings {layer: [(rgba, count), ...]}"""
     import cv2
-    global SWAY, HAZE
+    global SWAY, HAZE, DEPTH
     rng = random.Random(seed)
     pal = _pal(sp)
     night = float(sp.get("hour") or 21.5) >= 19 or float(sp.get("hour") or 21.5) < 5
     SWAY = np.zeros((H, W, 3), np.uint8)
     HAZE = tuple(float(v) * 255 for v in _rgb(pal["sky_bot"]))
     hz = int(H * rng.uniform(0.62, 0.67))      # the horizon (19 Dec 2026: lower - houses / trees behind the heads in close shots)
+    DEPTH_HZ[0] = hz
+    DEPTH = np.zeros((H, W), np.uint8)                              # sky = far; the ground gets nearer toward the bottom
+    _yy = np.arange(H, dtype=np.float32)
+    DEPTH[:] = (np.where(_yy > hz, 0.12 + 0.80 * np.clip((_yy - hz) / max(1.0, H - hz), 0, 1), 0.04)[:, None] * 255).astype(np.uint8)
     img = np.zeros((H, W, 3), np.uint8)
     top, bot = np.array(_rgb(pal["sky_top"])) * 255, np.array(_rgb(pal["sky_bot"])) * 255
     for y in range(hz + 40):
@@ -747,6 +852,10 @@ def compose(sp, arts, out_path, seed=0, W=W0, H=H0):
     cv2.polylines(img, [np.array(pts[:-3], np.int32)], False, (20, 16, 27), 3, cv2.LINE_AA)
     # the path / road into the distance
     path = str(sp.get("path") or "none").lower()
+    jungle_ = None
+    if is_jungle(sp):
+        jungle_ = _jungle(img, sp, pal, rng, hz, W, H, night)
+        path = "none"
     _ptxt = (str(sp.get("place") or "") + " " + path).lower()
     city = bool(re.search(r"city|town|kolkata|street|market|bazar|highway|শহর|কলকাতা|রাস্তা পাকা|বাজার|মহানগর|tarmac|asphalt", _ptxt))
     if path not in ("none", "", "no") and not sp.get("indoor") and city and os.environ.get("SET_ROADS", "1") != "0":
@@ -809,7 +918,7 @@ def compose(sp, arts, out_path, seed=0, W=W0, H=H0):
            "near": (H + H * 0.04, H * 0.58, True, 1.0), "ground": (H * 0.93, H * 0.08, True, 1.0)}
     # DENSITY like the reference (its backgrounds are full): a far row of small trees / palms all along the horizon
     # and a continuous hedge of bushes on the horizon, before the story's own elements
-    if not sp.get("indoor") and os.environ.get("SET_DENSE", "1") != "0":
+    if not sp.get("indoor") and os.environ.get("SET_DENSE", "1") != "0" and not jungle_:
         fr = random.Random(seed + 1)
         kinds_ = ("palm", "tree", "palm", "banana")
         fill = [draw_kind(k, pal, random.Random(seed + 10 + j)) for j, k in enumerate(kinds_)]
@@ -834,8 +943,12 @@ def compose(sp, arts, out_path, seed=0, W=W0, H=H0):
         try:
             import set_art as SA
             art_ = SA.landmark(lm["kind"], night=night, old=bool(lm.get("old")), gate=bool(lm.get("gate")), seed=seed)
-            _paste(img, art_, W * 0.5 + rng.uniform(-W * 0.06, W * 0.06), hz + H * 0.07, H * 0.52, rng.random() < 0.5,
-                   1.0, "house", 0.12, rng)
+            _lx = W * 0.5 + rng.uniform(-W * 0.06, W * 0.06)
+            _paste(img, art_, _lx, hz + H * 0.07, H * 0.52, rng.random() < 0.5, 1.0, "house", 0.12, rng)
+            _cols = np.where(art_[..., 3].max(axis=0) > 40)[0]          # (27 Dec 2026) the building's real width on the set
+            if len(_cols):
+                _sc = H * 0.52 / art_.shape[0]
+                lm["_x0"], lm["_x1"] = _lx + (_cols[0] - art_.shape[1] / 2) * _sc, _lx + (_cols[-1] - art_.shape[1] / 2) * _sc
             arts = {k_: [it for it in (v_ or []) if not (len(it) > 2 and it[2] in ("house", "hut", "temple", "gate"))]
                     for k_, v_ in arts.items()}
         except Exception:
@@ -845,6 +958,10 @@ def compose(sp, arts, out_path, seed=0, W=W0, H=H0):
         bool(re.search(r"pond|পুকুর|dighi|দিঘি|lake|ghat|ঘাট", _ptxt))
     for name in ("far", "mid", "ground", "near"):
         base_y, size, sides, dark = lay[name]
+        if jungle_ and name in ("far", "mid", "near"):
+            arts_keep = [it for it in (arts.get(name) or []) if len(it) > 2 and it[2] not in
+                         ("tree", "palm", "banana", "bamboo", "bush", "grass")]
+            arts = dict(arts, **{name: arts_keep})
         if name == "ground" and want_pond and os.environ.get("SET_POND2", "1") != "0":
             _pond(img, sp, pal, rng, hz, W, H, open_l, open_r, night)
         for item in arts.get(name) or []:
@@ -856,6 +973,8 @@ def compose(sp, arts, out_path, seed=0, W=W0, H=H0):
             for x in xs(n, sides, name == "near"):                  # never in front of the people
                 if lm and name == "mid" and abs(x - W * 0.5) < W * 0.27:
                     continue                                        # nor through the building the place is
+                if lm and name in ("mid", "ground") and lm.get("_x0") is not None and lm["_x0"] - H * 0.12 < x < lm["_x1"] + H * 0.12:
+                    continue                                        # (27 Dec 2026) no tree / bush stands on the building's veranda
                 k = rng.uniform(0.85, 1.15)
                 by_ = base_y + rng.uniform(-H * 0.02, H * 0.02)
                 _paste(img, rgba, x, by_, real_size(kind_, by_, hz, H, size) * k, rng.random() < 0.5,
@@ -875,13 +994,19 @@ def compose(sp, arts, out_path, seed=0, W=W0, H=H0):
         pass
     os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
     cv2.imwrite(out_path, img[..., ::-1], [cv2.IMWRITE_JPEG_QUALITY, 93])
+    if DEPTH is not None:
+        try:
+            cv2.imwrite(out_path + ".depth.png", cv2.GaussianBlur(DEPTH, (0, 0), 2.0))
+        except Exception:
+            pass
+    DEPTH = None
     if SWAY is not None and SWAY.any():                             # every element sways on its own (tvtoon/livebg)
         cv2.imwrite(out_path + ".sway.png", SWAY)
     SWAY = None
     try:                                    # (19 Dec 2026) the engine is TOLD where the ground is (paintbg.floor_line
         with open(out_path + ".floor.json", "w") as f:   # reads this) - a guess had people floating
             json.dump({"feet": 0.86, "measured": 0.86, "floor_top": round(hz / H, 3),
-                       "stand": [[round(open_l / W, 3), round(open_r / W, 3)]], "by": "set_studio"}, f)
+                       "stand": ([[round(max(0.0, jungle_[0](0.86) - jungle_[1](0.86)) / W, 3), round(min(W, jungle_[0](0.86) + jungle_[1](0.86)) / W, 3)]] if jungle_ else [[round(open_l / W, 3), round(open_r / W, 3)]]), "by": "set_studio"}, f)
     except Exception:
         pass
     return out_path

@@ -525,14 +525,38 @@ def landmark(kind, night=False, old=True, gate=False, seed=0):
             c.set_source_rgba(*_sh(wall, 0.35), 0.9)
             c.set_line_width(2)
             c.stroke()
-        leaf = (0.18, 0.32, 0.16) if not night else (0.08, 0.14, 0.1)
-        for side in (0.22, 0.78):
-            for k in range(40):
-                x = W * side + rng.gauss(0, 50)
-                y = H * 0.25 + rng.uniform(0, H * 0.6)
-                c.arc(x, y, rng.uniform(7, 15), 0, 2 * math.pi)
-                c.set_source_rgba(*leaf, 0.9)
-                c.fill()
+        leaf = (0.20, 0.36, 0.17) if not night else (0.09, 0.16, 0.11)
+        # (27 Dec 2026) creepers that CLIMB the wall: a wavy stem up from the plinth with small leaves along it,
+        # only on the wall (the old floating dark dots hung over windows and the sky)
+        wx0, wx1 = (W - 1400) / 2, (W + 1400) / 2
+        for side in (0.20, 0.80):
+            for v in range(2):
+                x = wx0 + (wx1 - wx0) * side + rng.uniform(-60, 60)
+                y = base - 60
+                top_y = base - 60 - rng.uniform(220, 520)
+                pts = []
+                while y > top_y:
+                    pts.append((x, y))
+                    x += rng.uniform(-14, 14)
+                    y -= rng.uniform(16, 26)
+                if len(pts) > 3:
+                    c.move_to(*pts[0])
+                    for p in pts[1:]:
+                        c.line_to(*p)
+                    c.set_source_rgba(*_sh(leaf, 0.7), 1.0)
+                    c.set_line_width(4)
+                    c.stroke()
+                    for (px, py) in pts[::2]:
+                        for sd in (-1, 1):
+                            c.save()
+                            c.translate(px + sd * 6, py)
+                            c.rotate(sd * rng.uniform(0.5, 1.1))
+                            c.move_to(0, 0)
+                            c.curve_to(8, -8, 18, -8, 24, 0)
+                            c.curve_to(18, 8, 8, 8, 0, 0)
+                            c.set_source_rgba(*leaf, 1.0)
+                            c.fill()
+                            c.restore()
     if gate:                                                                   # an old iron gate in front
         gw = 700
         gx = (W - gw) / 2
