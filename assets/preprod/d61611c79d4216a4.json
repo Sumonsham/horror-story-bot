@@ -1,0 +1,611 @@
+{
+ "era": "1980s",
+ "modern": true,
+ "scenes": [
+  {
+   "i": 0,
+   "world": "ghar",
+   "room": "studio",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 24.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "close-up on the spinning tape spool and glowing iron korai",
+   "staging": {
+    "people": {
+     "सুব্রত": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "মউতুসী": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "lamp_post",
+    "shelter": true
+   },
+   "show": [
+    "magnetic tape spool spinning",
+    "iron empty korai on fire",
+    "smoke curling up",
+    "red sound-bar exceeding decibel"
+   ],
+   "variant": 22,
+   "angle": 0
+  },
+  {
+   "i": 1,
+   "world": "ghar",
+   "room": "studio",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 24.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "calm",
+   "camera": "medium shot of the studio desk and microphone",
+   "staging": {
+    "people": {
+     "সুব্রত": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lamp_post",
+    "shelter": true
+   },
+   "show": [
+    "radio studio microphone",
+    "audio cassette tape",
+    "warm desk lamp light"
+   ],
+   "variant": 69,
+   "angle": 1
+  },
+  {
+   "i": 2,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "village_road",
+   "establish": true,
+   "throne": false,
+   "hour": 18.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "wide establishing shot of the desolate pump-shed in paddy fields",
+   "staging": {
+    "people": {
+     "সুব্রত": {
+      "where": "roadside",
+      "posture": "stand",
+      "holds": "bag"
+     },
+     "মউতুসী": {
+      "where": "roadside",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "none",
+    "shelter": false
+   },
+   "show": [
+    "muddy footprints",
+    "old pump-shed bricks",
+    "heavy winter fog",
+    "blue and red saree"
+   ],
+   "variant": 58,
+   "angle": 0
+  },
+  {
+   "i": 3,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 19.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium shot inside the dim pump room looking at the earthen stove",
+   "staging": {
+    "people": {
+     "সুব্রত": {
+      "where": "on_floor",
+      "posture": "squat",
+      "holds": "bag"
+     },
+     "মউতুসী": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "fire",
+    "shelter": true
+   },
+   "show": [
+    "damp bare concrete walls",
+    "rusty cast-iron korai",
+    "clay burner",
+    "backpack"
+   ],
+   "variant": 47,
+   "angle": 1
+  },
+  {
+   "i": 4,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 20.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "over-the-shoulder shot looking towards the battered wooden door",
+   "staging": {
+    "people": {
+     "হরিপদ নস্কর": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "lantern"
+     },
+     "সুব্রত": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "bamboo stick hitting wooden door",
+    "kerosene lantern",
+    "heavy mist outside"
+   ],
+   "variant": 53,
+   "angle": 2
+  },
+  {
+   "i": 5,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "village_courtyard",
+   "establish": true,
+   "throne": false,
+   "hour": 20.5,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "close-up of the burning pot and smoke",
+   "staging": {
+    "people": {
+     "মউতুসী": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "সুব্রত": {
+      "where": "on_floor",
+      "posture": "squat",
+      "holds": "none"
+     }
+    },
+    "light": "fire",
+    "shelter": true
+   },
+   "show": [
+    "blue fire on clay burner",
+    "rusty iron korai",
+    "burnt potatoes turning to black ash"
+   ],
+   "variant": 67,
+   "angle": 3,
+   "_again": true
+  },
+  {
+   "i": 6,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 21.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "low angle shot looking up at the unnatural feet",
+   "staging": {
+    "people": {
+     "সুব্রত": {
+      "where": "on_floor",
+      "posture": "lie",
+      "holds": "none"
+     },
+     "মউতুসী": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "fire",
+    "shelter": true
+   },
+   "show": [
+    "inverted feet with white ash heels",
+    "blue-red striped saree hem",
+    "muddy floor"
+   ],
+   "variant": 66,
+   "angle": 4
+  },
+  {
+   "i": 7,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 21.5,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "POV shot from under the quilt looking at the glowing camera monitor",
+   "staging": {
+    "people": {
+     "সুব্রত": {
+      "where": "on_cot",
+      "posture": "lie",
+      "holds": "phone"
+     }
+    },
+    "light": "fire",
+    "shelter": true
+   },
+   "show": [
+    "heavy cotton quilt",
+    "small camera monitor screen",
+    "blinking red light"
+   ],
+   "variant": 24,
+   "angle": 5
+  },
+  {
+   "i": 8,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "village_courtyard",
+   "establish": true,
+   "throne": false,
+   "hour": 22.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium shot focusing on the vibrating wooden door",
+   "staging": {
+    "people": {
+     "সুব্রত": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "হরিপদ নস্কর": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "lantern"
+     }
+    },
+    "light": "none",
+    "shelter": true
+   },
+   "show": [
+    "wooden door panels",
+    "rusty latch",
+    "frosted glass window"
+   ],
+   "variant": 14,
+   "angle": 0,
+   "_again": true
+  },
+  {
+   "i": 9,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 22.5,
+   "weather": "fog",
+   "setpiece": "bench",
+   "shot_style": "tense",
+   "camera": "close-up of the icy window pane showing claw marks",
+   "staging": {
+    "people": {
+     "সুব্রত": {
+      "where": "on_floor",
+      "posture": "squat",
+      "holds": "none"
+     }
+    },
+    "light": "none",
+    "shelter": true
+   },
+   "show": [
+    "heavy wooden bench blocking door",
+    "moisture on window glass",
+    "five long skeletal finger marks"
+   ],
+   "variant": 92,
+   "angle": 1
+  },
+  {
+   "i": 10,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 23.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "high angle tilt-up shot towards the ceiling rafters",
+   "staging": {
+    "people": {
+     "সুব্রত": {
+      "where": "on_floor",
+      "posture": "",
+      "holds": "phone"
+     },
+     "মউতুসী": {
+      "where": "on_cot",
+      "posture": "",
+      "holds": "none"
+     }
+    },
+    "light": "none",
+    "shelter": true
+   },
+   "show": [
+    "bursting light bulb",
+    "bamboo rafters",
+    "thick dripping viscous fluid"
+   ],
+   "variant": 43,
+   "angle": 2
+  },
+  {
+   "i": 11,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "village_courtyard",
+   "establish": true,
+   "throne": false,
+   "hour": 23.3,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "dynamic action shot throwing the korai at the camera",
+   "staging": {
+    "people": {
+     "সুব্রত": {
+      "where": "on_floor",
+      "posture": "squat",
+      "holds": "none"
+     },
+     "মউতুসী": {
+      "where": "on_cot",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "fire",
+    "shelter": true
+   },
+   "show": [
+    "dead smartphone screen",
+    "glowing blue earthen stove",
+    "flying hot cast-iron korai"
+   ],
+   "variant": 29,
+   "angle": 3,
+   "_again": true
+  },
+  {
+   "i": 12,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 23.5,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium tracking shot bursting through the broken wall",
+   "staging": {
+    "people": {
+     "সুব্রত": {
+      "where": "roadside",
+      "posture": "run",
+      "holds": "stick"
+     },
+     "মউতুসী": {
+      "where": "doorway",
+      "posture": "run",
+      "holds": "none"
+     }
+    },
+    "light": "none",
+    "shelter": false
+   },
+   "show": [
+    "broken bamboo wall",
+    "burnt iron crowbar",
+    "drifting night fog"
+   ],
+   "variant": 7,
+   "angle": 4
+  },
+  {
+   "i": 13,
+   "world": "pukur_ghat",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 23.7,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "low tracking shot splashing through muddy water",
+   "staging": {
+    "people": {
+     "সুব্রত": {
+      "where": "in_water_edge",
+      "posture": "run",
+      "holds": "stick"
+     },
+     "মউতুসী": {
+      "where": "in_water_edge",
+      "posture": "run",
+      "holds": "none"
+     }
+    },
+    "light": "none",
+    "shelter": false
+   },
+   "show": [
+    "knee-deep icy mud",
+    "dense winter night fog",
+    "water ripples"
+   ],
+   "variant": 44,
+   "angle": 0
+  },
+  {
+   "i": 14,
+   "world": "pukur_ghat",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 23.9,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "close-up shot pressing the iron crowbar into the water spirit",
+   "staging": {
+    "people": {
+     "সুব্রত": {
+      "where": "in_water_edge",
+      "posture": "lie",
+      "holds": "stick"
+     },
+     "মউতুসী": {
+      "where": "in_water_edge",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "none",
+    "shelter": false
+   },
+   "show": [
+    "freezing irrigation canal water",
+    "glowing shadow body",
+    "rusty iron crowbar"
+   ],
+   "variant": 48,
+   "angle": 1
+  },
+  {
+   "i": 15,
+   "world": "city_street",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 5.5,
+   "weather": "fog",
+   "setpiece": "shop",
+   "shot_style": "calm",
+   "camera": "medium shot of holding a ringing mobile phone at dawn",
+   "staging": {
+    "people": {
+     "সুব্রত": {
+      "where": "roadside",
+      "posture": "stand",
+      "holds": "phone"
+     },
+     "মউতুসী": {
+      "where": "at_counter",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "daylight",
+    "shelter": false
+   },
+   "show": [
+    "dawn sunlight breaking through fog",
+    "wet smartphone screen",
+    "saree shop storefront"
+   ],
+   "variant": 79,
+   "angle": 0
+  },
+  {
+   "i": 16,
+   "world": "ghar",
+   "room": "hospital",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 6.0,
+   "weather": "clear",
+   "setpiece": "",
+   "shot_style": "calm",
+   "camera": "final wide shot transitioning back to the radio studio desk",
+   "staging": {
+    "people": {
+     "সুব্রত": {
+      "where": "on_cot",
+      "posture": "lie",
+      "holds": "none"
+     },
+     "হরিপদ নস্কর": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "stick"
+     }
+    },
+    "light": "daylight",
+    "shelter": true
+   },
+   "show": [
+    "rural hospital bed",
+    "bandaged right hand palm",
+    "torn 1983 striped saree piece"
+   ],
+   "variant": 87,
+   "angle": 0
+  }
+ ],
+ "by": "gemini",
+ "key": "d61611c79d4216a4"
+}

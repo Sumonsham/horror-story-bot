@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Base Ground Mound & Night Earth -->
+  <g id="ground">
+    <path d="M 10 400 Q 80 365 200 365 Q 320 365 390 400 Z" fill="#14220c" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <path d="M 45 400 Q 120 375 200 375 Q 280 375 355 400 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+  </g>
+
+  <!-- Central Bamboo Support Pole -->
+  <g id="central-pole">
+    <polygon points="194,30 206,30 209,105 191,105" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+    <!-- Bamboo segments -->
+    <line x1="193" y1="52" x2="207" y2="52" stroke="#1b1410" stroke-width="4" stroke-linecap="round" />
+    <line x1="192" y1="75" x2="208" y2="75" stroke="#1b1410" stroke-width="4" stroke-linecap="round" />
+  </g>
+
+  <!-- Night Mist - Back Streamer -->
+  <g id="mist-back">
+    <path d="M -10 240 Q 60 215 130 235 Q 175 250 220 235 Q 260 220 280 230 Q 240 250 180 250 Q 100 250 -10 270 Z" fill="#335577" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+  </g>
+
+  <!-- Haystack Tier 4 (Bottom Base Layer) -->
+  <g id="haystack-tier-4">
+    <!-- Shadow side (Right) -->
+    <path d="M 200 275 L 290 295 L 340 370 L 320 385 L 290 380 L 265 390 L 235 380 L 200 385 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <!-- Light side (Left) -->
+    <path d="M 200 275 L 110 295 L 60 370 L 85 385 L 115 378 L 140 388 L 170 380 L 200 385 Z" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <!-- Straw Thatch Tufts Edge -->
+    <path d="M 55 365 L 75 390 L 90 375 L 115 392 L 135 376 L 160 392 L 185 378 L 210 392 L 235 378 L 260 392 L 285 376 L 310 390 L 325 375 L 345 372" fill="none" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+    <!-- Cel-highlight overlay patches -->
+    <polygon points="100,320 145,305 135,345 85,355" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <polygon points="150,315 195,300 185,350 140,355" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+  </g>
+
+  <!-- Haystack Tier 3 (Lower-Middle Layer) -->
+  <g id="haystack-tier-3">
+    <!-- Shadow side (Right) -->
+    <path d="M 200 205 L 275 225 L 315 300 L 285 310 L 260 300 L 230 312 L 200 302 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <!-- Light side (Left) -->
+    <path d="M 200 205 L 125 225 L 85 300 L 115 312 L 145 300 L 175 312 L 200 302 Z" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <!-- Thatched Lower Skirt Tines -->
+    <polygon points="95,300 115,320 125,303" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <polygon points="140,302 155,322 170,303" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <polygon points="185,304 205,324 220,303" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <polygon points="235,302 255,322 270,301" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <polygon points="280,300 300,318 310,298" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <!-- Surface Thatch Layers -->
+    <polygon points="120,240 165,230 150,275 105,280" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <polygon points="175,235 220,225 210,275 165,280" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+  </g>
+
+  <!-- Night Mist - Mid Floating Wisp -->
+  <g id="mist-mid">
+    <path d="M 220 285 Q 280 270 345 285 Q 405 300 415 320 Q 360 310 305 315 Q 250 320 220 285 Z" fill="#335577" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+  </g>
+
+  <!-- Haystack Tier 2 (Upper-Middle Layer) -->
+  <g id="haystack-tier-2">
+    <!-- Shadow side (Right) -->
+    <path d="M 200 135 L 260 155 L 285 225 L 255 235 L 230 225 L 200 235 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <!-- Light side (Left) -->
+    <path d="M 200 135 L 140 155 L 115 225 L 145 235 L 170 225 L 200 235 Z" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <!-- Hanging Spikes -->
+    <polygon points="125,225 140,246 153,227" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <polygon points="170,226 185,248 198,228" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <polygon points="215,227 230,247 245,226" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <polygon points="255,224 272,242 282,221" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <!-- Front Details -->
+    <polygon points="145,165 185,155 175,200 135,205" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+  </g>
+
+  <!-- Binding Ropes (Bengali 'Khorer Daori') -->
+  <g id="ropes">
+    <path d="M 125 210 Q 200 235 275 210" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round" />
+    <path d="M 98 285 Q 200 320 302 285" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round" />
+  </g>
+
+  <!-- Haystack Tier 1 (Conical Top Cap) -->
+  <g id="haystack-top-cone">
+    <!-- Shadow side (Right) -->
+    <path d="M 200 70 L 204 80 L 245 155 L 225 165 L 200 160 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <!-- Light side (Left) -->
+    <path d="M 200 70 L 196 80 L 155 155 L 180 165 L 200 160 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <!-- Thatch Crown Tufts -->
+    <polygon points="160,154 172,174 185,158" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <polygon points="190,159 202,176 215,159" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <polygon points="220,156 235,173 243,153" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <!-- Cap Tie Ring -->
+    <ellipse cx="200" cy="85" rx="14" ry="7" fill="#5a4232" stroke="#1b1410" stroke-width="5" />
+    <polygon points="196,72 188,58 198,68" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <polygon points="202,72 210,56 204,68" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+  </g>
+
+  <!-- Weathered Loose Thatch Spikes sticking out randomly -->
+  <g id="loose-straws">
+    <path d="M 120 180 L 95 190 L 118 198 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <path d="M 270 175 L 300 182 L 273 193 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <path d="M 90 260 L 65 272 L 88 278 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <path d="M 305 250 L 335 245 L 310 265 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <path d="M 68 335 L 40 350 L 68 355 Z" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <path d="M 330 340 L 360 352 L 332 360 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+  </g>
+
+  <!-- Night Mist - Foreground Swirls -->
+  <g id="mist-foreground">
+    <!-- Lower thick low-lying Bengali winter mist wisp -->
+    <path d="M 15 375 Q 80 345 160 360 Q 220 372 280 350 Q 340 330 385 352 Q 330 375 260 372 Q 180 370 110 395 Q 60 410 15 375 Z" fill="#335577" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+    <!-- Floating detached wisp -->
+    <path d="M 95 230 Q 150 205 210 225 Q 160 238 95 230 Z" fill="#335577" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+  </g>
+
+  <!-- Foreground Grass Clumps & Dropped Straw at Bottom Edge -->
+  <g id="foreground-debris">
+    <!-- Fallen straw scattered -->
+    <polygon points="120,388 175,394 170,398 115,392" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <polygon points="230,388 285,382 288,387 232,393" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <polygon points="180,392 225,393 220,397 178,396" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <!-- Sharp nocturnal cartoon grass tufts -->
+    <polygon points="35,400 45,372 58,400" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <polygon points="50,400 65,365 78,400" fill="#14220c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <polygon points="72,400 82,378 92,400" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <polygon points="310,400 322,370 335,400" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <polygon points="328,400 345,362 358,400" fill="#14220c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <polygon points="350,400 368,375 378,400" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+  </g>
+</svg>

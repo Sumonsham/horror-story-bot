@@ -1,0 +1,628 @@
+{
+ "era": "19th century rural Bengal",
+ "modern": false,
+ "scenes": [
+  {
+   "i": 0,
+   "world": "ghar",
+   "room": "bedroom",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 23.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "calm",
+   "camera": "medium shot of the storyteller sitting by the window in a quiet room",
+   "staging": {
+    "people": {
+     "Storyteller": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "window",
+    "shelter": true
+   },
+   "show": [
+    "oil lamp on wooden table",
+    "warm woolen shawl over shoulders"
+   ],
+   "variant": 1,
+   "angle": 0
+  },
+  {
+   "i": 1,
+   "world": "pukur_ghat",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 24.0,
+   "weather": "fog",
+   "setpiece": "shrine",
+   "shot_style": "tense",
+   "camera": "wide shot of the gloomy river ghat wrapped in thick midnight fog",
+   "staging": {
+    "people": {
+     "Sottobrato": {
+      "where": "in_water_edge",
+      "posture": "stand",
+      "holds": "bag"
+     },
+     "Ginni": {
+      "where": "in_water_edge",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "Haradhan": {
+      "where": "in_water_edge",
+      "posture": "stand",
+      "holds": "lantern"
+     }
+    },
+    "light": "lantern",
+    "shelter": false
+   },
+   "show": [
+    "thick white winter fog",
+    "wooden boat moored at the muddy bank",
+    "gold necklace on Ginni's neck",
+    "money pouch in Sottobrato's hand",
+    "kerosene lantern held by Haradhan"
+   ],
+   "variant": 61,
+   "angle": 0
+  },
+  {
+   "i": 2,
+   "world": "boat",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": null,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "close up inside the moving wooden boat showing terrified faces",
+   "staging": {
+    "people": {
+     "Sottobrato": {
+      "where": "on_vehicle",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "Ginni": {
+      "where": "on_vehicle",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "Haradhan": {
+      "where": "on_vehicle",
+      "posture": "stand",
+      "holds": "stick"
+     }
+    },
+    "light": "lantern",
+    "shelter": false
+   },
+   "show": [
+    "flickering yellow hurricane lamp",
+    "dark black river water",
+    "wooden oar",
+    "saree achol caught underwater"
+   ],
+   "variant": 94,
+   "angle": 0
+  },
+  {
+   "i": 3,
+   "world": "boat",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 1.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium shot focusing over the boat's edge into the misty river water",
+   "staging": {
+    "people": {
+     "Sottobrato": {
+      "where": "on_vehicle",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "Ginni": {
+      "where": "on_vehicle",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "Haradhan": {
+      "where": "on_vehicle",
+      "posture": "stand",
+      "holds": "stick"
+     }
+    },
+    "light": "lantern",
+    "shelter": false
+   },
+   "show": [
+    "reddish-green glowing lantern light",
+    "shadowy female figure swimming",
+    "ice-cold hand grabbing ankle"
+   ],
+   "variant": 65,
+   "angle": 1
+  },
+  {
+   "i": 4,
+   "world": "temple",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 1.5,
+   "weather": "fog",
+   "setpiece": "shrine",
+   "shot_style": "reverent",
+   "camera": "wide shot of the ascetic's riverside ashram entrance in the dark night",
+   "staging": {
+    "people": {
+     "Sottobrato": {
+      "where": "doorway",
+      "posture": "lie",
+      "holds": "none"
+     },
+     "Mahadev Baba": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "Ginni": {
+      "where": "doorway",
+      "posture": "squat",
+      "holds": "none"
+     }
+    },
+    "light": "fire",
+    "shelter": true
+   },
+   "show": [
+    "muddy footprints on wet sand",
+    "sacred water pot and sandalwood water",
+    "Mahadev Baba with closed eyes"
+   ],
+   "variant": 34,
+   "angle": 0
+  },
+  {
+   "i": 5,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "village_courtyard",
+   "establish": true,
+   "throne": false,
+   "hour": 2.0,
+   "weather": "clear",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium shot inside the dim straw hut focusing on the mud-stained dhoti",
+   "staging": {
+    "people": {
+     "Mahadev Baba": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "Sottobrato": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "Ginni": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "fire",
+    "shelter": true
+   },
+   "show": [
+    "mud floor inside hut",
+    "dhoni fire glowing",
+    "rudraksha beads on ascetic's neck",
+    "fresh salty mud stain on dhoti"
+   ],
+   "variant": 95,
+   "angle": 0
+  },
+  {
+   "i": 6,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 2.2,
+   "weather": "clear",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "close up on the large brass bowl of water reflecting the hearth fire",
+   "staging": {
+    "people": {
+     "Mahadev Baba": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "Sottobrato": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "Ginni": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "fire",
+    "shelter": true
+   },
+   "show": [
+    "large brass bowl filled with pure water",
+    "reddening fire reflection on water surface"
+   ],
+   "variant": 90,
+   "angle": 1
+  },
+  {
+   "i": 7,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 2.4,
+   "weather": "clear",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "two shot of Sottobrato and Ginni arguing inside the smoky hut",
+   "staging": {
+    "people": {
+     "Mahadev Baba": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "Ginni": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "Sottobrato": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "fire",
+    "shelter": true
+   },
+   "show": [
+    "terrified expression on Ginni's face",
+    "clutching gold ornaments tightly"
+   ],
+   "variant": 4,
+   "angle": 2
+  },
+  {
+   "i": 8,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 2.6,
+   "weather": "storm",
+   "setpiece": "",
+   "shot_style": "epic",
+   "camera": "close up of the oil lamp exploding into shards as darkness engulfs the room",
+   "staging": {
+    "people": {
+     "Mahadev Baba": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "Sottobrato": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "Ginni": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "none",
+    "shelter": true
+   },
+   "show": [
+    "shattered hurricane glass shards on floor",
+    "completely dark room",
+    "bamboo mat door scratching"
+   ],
+   "variant": 54,
+   "angle": 3
+  },
+  {
+   "i": 9,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 2.8,
+   "weather": "storm",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "close up shot of the glowing water inside the brass vessel",
+   "staging": {
+    "people": {
+     "Mahadev Baba": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "Sottobrato": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "Ginni": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "fire",
+    "shelter": true
+   },
+   "show": [
+    "eerie dim glow emitting from the brass bowl water",
+    "ripples forming without wind"
+   ],
+   "variant": 55,
+   "angle": 4
+  },
+  {
+   "i": 10,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 3.0,
+   "weather": "storm",
+   "setpiece": "",
+   "shot_style": "epic",
+   "camera": "wide shot of the hut interior as black muddy water bubbles up from the earthen floor",
+   "staging": {
+    "people": {
+     "Mahadev Baba": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "Sottobrato": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "Ginni": {
+      "where": "on_floor",
+      "posture": "squat",
+      "holds": "none"
+     }
+    },
+    "light": "none",
+    "shelter": true
+   },
+   "show": [
+    "wooden door slamming shut",
+    "bubbles rising through muddy floor water"
+   ],
+   "variant": 33,
+   "angle": 5
+  },
+  {
+   "i": 11,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 3.2,
+   "weather": "storm",
+   "setpiece": "",
+   "shot_style": "epic",
+   "camera": "medium shot of Mahadev Baba failing to ward off the spirit as dark water rises",
+   "staging": {
+    "people": {
+     "Mahadev Baba": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": ""
+     },
+     "Sottobrato": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "Ginni": {
+      "where": "on_floor",
+      "posture": "squat",
+      "holds": "none"
+     }
+    },
+    "light": "none",
+    "shelter": true
+   },
+   "show": [
+    "rudraksha prayer beads slipping from trembling hand",
+    "black skeleton hand grasping throat"
+   ],
+   "variant": 91,
+   "angle": 0
+  },
+  {
+   "i": 12,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 3.4,
+   "weather": "storm",
+   "setpiece": "",
+   "shot_style": "epic",
+   "camera": "wide shot showing the hut's roof ripped open by howling winds under a dark sky",
+   "staging": {
+    "people": {
+     "Sottobrato": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "Ginni": {
+      "where": "on_floor",
+      "posture": "squat",
+      "holds": "none"
+     },
+     "Mahadev Baba": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "none",
+    "shelter": false
+   },
+   "show": [
+    "thatched roof blowing off into stormy night sky",
+    "glowing red eyes in the dark water"
+   ],
+   "variant": 45,
+   "angle": 1
+  },
+  {
+   "i": 13,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 3.6,
+   "weather": "storm",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium shot of Sottobrato kneeling in knee-deep dark water begging for his life",
+   "staging": {
+    "people": {
+     "Sottobrato": {
+      "where": "on_floor",
+      "posture": "squat",
+      "holds": "none"
+     },
+     "Ginni": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "none",
+    "shelter": false
+   },
+   "show": [
+    "knee-deep black muddy water filling the roofless room",
+    "folded hands begging for mercy"
+   ],
+   "variant": 62,
+   "angle": 2
+  },
+  {
+   "i": 14,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 3.8,
+   "weather": "storm",
+   "setpiece": "",
+   "shot_style": "epic",
+   "camera": "close up on Sottobrato being violently dragged down into the muddy water by an unseen force",
+   "staging": {
+    "people": {
+     "Sottobrato": {
+      "where": "on_floor",
+      "posture": "lie",
+      "holds": "none"
+     },
+     "Ginni": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "none",
+    "shelter": false
+   },
+   "show": [
+    "invisible wet hand grabbing hair",
+    "Sottobrato's face forced into shallow water bowl"
+   ],
+   "variant": 12,
+   "angle": 3
+  },
+  {
+   "i": 15,
+   "world": "pukur_ghat",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 7.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "calm",
+   "camera": "wide shot of the Ichamati river ghat under a quiet foggy morning light",
+   "staging": {
+    "people": {
+     "Ginni": {
+      "where": "roadside",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "daylight",
+    "shelter": false
+   },
+   "show": [
+    "lifeless body recovered by village police",
+    "bright winter morning sunlight on misty water"
+   ],
+   "variant": 61,
+   "angle": 0
+  }
+ ],
+ "by": "gemini",
+ "key": "e11619dc73f74729"
+}

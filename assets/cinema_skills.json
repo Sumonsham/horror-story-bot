@@ -94,9 +94,9 @@
    "source_title": "Silhouette",
    "url": "https://en.wikipedia.org/wiki/Silhouette",
    "day": "2026-12-12",
-   "used": 6,
+   "used": 7,
    "score": 0.0,
-   "last_used": "2026-12-22@20"
+   "last_used": "2026-12-27@14"
   },
   {
    "id": "71c63768cd",
@@ -178,9 +178,9 @@
    "source_title": "Dutch angle",
    "url": "https://en.wikipedia.org/wiki/Dutch_angle",
    "day": "2026-12-16",
-   "used": 4,
+   "used": 5,
    "score": 0.0,
-   "last_used": "2026-12-24@14"
+   "last_used": "2026-12-27@14"
   },
   {
    "id": "59c4a1505b",
@@ -248,9 +248,9 @@
    "source_title": "Point-of-view shot",
    "url": "https://en.wikipedia.org/wiki/Point-of-view_shot",
    "day": "2026-12-20",
-   "used": 5,
+   "used": 6,
    "score": 0.0,
-   "last_used": "2026-12-25@20"
+   "last_used": "2026-12-27@14"
   },
   {
    "id": "f051184fab",
@@ -290,9 +290,9 @@
    "source_title": "Chiaroscuro",
    "url": "https://en.wikipedia.org/wiki/Chiaroscuro",
    "day": "2026-12-22",
-   "used": 2,
+   "used": 3,
    "score": 0.0,
-   "last_used": "2026-12-23@20"
+   "last_used": "2026-12-27@14"
   },
   {
    "id": "bee840124d",
@@ -465,6 +465,10 @@
     "wikipedia"
    ],
    "new": 3
+  },
+  "2026-12-27": {
+   "sources": [],
+   "new": 0
   }
  },
  "uses": {
@@ -679,6 +683,12 @@
    "07d36eeb7e",
    "20e52cfd28",
    "546f72ed38"
+  ],
+  "2026-12-27@14": [
+   "9533f89229",
+   "305ebc4dee",
+   "f006fc1b24",
+   "9fa2d1d312"
   ]
  },
  "studied": [

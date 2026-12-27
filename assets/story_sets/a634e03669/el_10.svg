@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Background Mud Embankment Structure -->
+  <g id="canal-bank-back">
+    <path d="M 10,400 L 10,210 Q 100,150 200,150 Q 300,150 390,210 L 390,400 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <path d="M 25,400 L 25,225 Q 110,168 200,168 Q 290,168 375,225 L 375,400 Z" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <!-- Upper Clay Bank Layer -->
+    <path d="M 35,220 Q 110,175 200,175 Q 290,175 365,220 Q 280,195 200,195 Q 120,195 35,220 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+  </g>
+
+  <!-- Deep Murky Water Body -->
+  <g id="deep-water-base">
+    <path d="M 30,400 L 30,230 Q 110,185 200,185 Q 290,185 370,230 L 370,400 Z" fill="#101b0a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <path d="M 40,400 L 40,242 Q 120,198 200,198 Q 280,198 360,242 L 360,400 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  </g>
+
+  <!-- Submerged Bamboo Posts / Stakes (Rural Bengali Canal Feature) -->
+  <g id="bamboo-stakes">
+    <!-- Left Bamboo Pole -->
+    <rect x="75" y="70" width="22" height="260" rx="3" fill="#5a4232" stroke="#1b1410" stroke-width="5" />
+    <rect x="73" y="110" width="26" height="10" rx="3" fill="#7a6650" stroke="#1b1410" stroke-width="4" />
+    <rect x="73" y="170" width="26" height="10" rx="3" fill="#7a6650" stroke="#1b1410" stroke-width="4" />
+    <rect x="73" y="230" width="26" height="10" rx="3" fill="#64483a" stroke="#1b1410" stroke-width="4" />
+    <!-- Slanted Support Stake -->
+    <path d="M 45,280 L 115,180 L 130,190 L 60,290 Z" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+    <!-- Right Bamboo Pole -->
+    <rect x="305" y="95" width="20" height="240" rx="3" fill="#64483a" stroke="#1b1410" stroke-width="5" />
+    <rect x="303" y="140" width="24" height="9" rx="3" fill="#7a6650" stroke="#1b1410" stroke-width="4" />
+    <rect x="303" y="200" width="24" height="9" rx="3" fill="#7a6650" stroke="#1b1410" stroke-width="4" />
+    <rect x="303" y="260" width="24" height="9" rx="3" fill="#5a4232" stroke="#1b1410" stroke-width="4" />
+  </g>
+
+  <!-- Freezing Water Layer & Ice Sheets (Night Fog Reflection) -->
+  <g id="ice-patches">
+    <!-- Ice Slab 1 - Top Left -->
+    <path d="M 95,230 Q 130,220 165,232 L 150,248 Q 115,245 95,230 Z" fill="#336699" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <!-- Ice Slab 2 - Top Right -->
+    <path d="M 235,220 Q 285,212 315,225 L 295,242 Q 255,238 235,220 Z" fill="#336699" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <!-- Ice Slab 3 - Mid Center Large Sheet -->
+    <path d="M 130,280 Q 200,265 270,285 Q 240,310 170,305 Z" fill="#336699" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <!-- Ice Inner Highlight Tone -->
+    <path d="M 145,285 Q 200,273 255,290 Q 235,302 175,298 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <!-- Ice Slab 4 - Foreground Left -->
+    <path d="M 55,340 Q 115,328 150,345 L 125,365 Q 80,360 55,340 Z" fill="#336699" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <!-- Ice Slab 5 - Foreground Right -->
+    <path d="M 260,335 Q 320,325 355,342 L 335,362 Q 280,355 260,335 Z" fill="#336699" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  </g>
+
+  <!-- Water Ripples and Cold Fog Light Reflections -->
+  <g id="water-ripples">
+    <!-- Blue-Grey Fog Light Reflection Strips -->
+    <path d="M 110,210 Q 150,202 190,212 Q 150,218 110,210 Z" fill="#336699" stroke="#1b1410" stroke-width="4" />
+    <path d="M 215,205 Q 255,198 295,208 Q 255,214 215,205 Z" fill="#336699" stroke="#1b1410" stroke-width="4" />
+    
+    <!-- Dark Night Shadow Ripples -->
+    <path d="M 60,260 Q 110,250 160,262 Q 110,270 60,260 Z" fill="#101b0a" stroke="#1b1410" stroke-width="4" />
+    <path d="M 240,255 Q 290,248 340,258 Q 290,266 240,255 Z" fill="#101b0a" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Cold Water Waves (Midground) -->
+    <path d="M 175,245 Q 215,238 255,248 Q 215,254 175,245 Z" fill="#336699" stroke="#1b1410" stroke-width="4" />
+    <path d="M 90,305 Q 140,295 190,308 Q 140,315 90,305 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" />
+    <path d="M 220,310 Q 270,300 320,312 Q 270,320 220,310 Z" fill="#336699" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Foreground Wide Waves -->
+    <path d="M 130,370 Q 200,358 270,372 Q 200,382 130,370 Z" fill="#336699" stroke="#1b1410" stroke-width="5" />
+    <path d="M 75,380 Q 125,372 175,382 Q 125,390 75,380 Z" fill="#101b0a" stroke="#1b1410" stroke-width="4" />
+    <path d="M 235,378 Q 285,370 335,382 Q 285,390 235,378 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" />
+  </g>
+
+  <!-- Ripples Encircling Bamboo Stakes -->
+  <g id="stake-water-rings">
+    <ellipse cx="86" cy="295" rx="22" ry="7" fill="#336699" stroke="#1b1410" stroke-width="4" />
+    <ellipse cx="86" cy="295" rx="14" ry="4" fill="#101b0a" stroke="#1b1410" stroke-width="4" />
+    <ellipse cx="315" cy="300" rx="20" ry="6" fill="#336699" stroke="#1b1410" stroke-width="4" />
+    <ellipse cx="315" cy="300" rx="12" ry="3" fill="#101b0a" stroke="#1b1410" stroke-width="4" />
+  </g>
+
+  <!-- Foreground Canal Bank Framing (Touches y=400 Base) -->
+  <g id="foreground-mud-banks">
+    <!-- Left Bank Clumps -->
+    <path d="M 0,400 L 0,270 Q 45,255 75,295 Q 95,350 55,400 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <path d="M 0,400 L 0,310 Q 30,295 50,335 Q 65,375 35,400 Z" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <path d="M 10,275 Q 40,265 60,290 Q 35,292 10,275 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <!-- Cold Frost / Mud Patches Left -->
+    <path d="M 20,330 Q 45,320 55,340 Q 35,350 20,330 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Right Bank Clumps -->
+    <path d="M 400,400 L 400,280 Q 355,265 325,305 Q 305,360 345,400 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <path d="M 400,400 L 400,320 Q 370,305 350,345 Q 335,380 365,400 Z" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <path d="M 390,285 Q 360,275 340,300 Q 365,302 390,285 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <!-- Cold Frost / Mud Patches Right -->
+    <path d="M 345,340 Q 370,330 380,350 Q 360,360 345,340 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Bottom Canal Edge Threshold -->
+    <path d="M 40,400 Q 120,382 200,386 Q 280,382 360,400 Z" fill="#101b0a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <path d="M 70,400 Q 135,390 200,393 Q 265,390 330,400 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+  </g>
+</svg>

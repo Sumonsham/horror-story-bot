@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Bengali Earthen Ail (Mud Footpath Boundary) -->
+  <g stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    
+    <!-- BACKGROUND TALL GRASS & REEDS (DEEP GREEN & SHADOWS) -->
+    <!-- Far Left Grass Cluster -->
+    <path d="M 15 260 Q 5 180 0 130 Q 20 170 28 250 Z" fill="#28441c" />
+    <path d="M 30 250 Q 25 150 40 90 Q 48 150 42 245 Z" fill="#3e5a42" />
+    <path d="M 45 240 Q 60 160 85 110 Q 70 170 55 240 Z" fill="#28441c" />
+    <path d="M 25 255 Q 40 180 65 140 Q 50 190 38 255 Z" fill="#ffbb66" />
+
+    <!-- Center-Left Background Grass -->
+    <path d="M 105 210 Q 100 130 90 70 Q 115 120 118 205 Z" fill="#28441c" />
+    <path d="M 120 200 Q 135 120 155 80 Q 140 135 130 200 Z" fill="#3e5a42" />
+    <path d="M 132 200 Q 160 130 185 95 Q 155 150 142 205 Z" fill="#ffbb66" />
+
+    <!-- Far Right Background Grass -->
+    <path d="M 320 230 Q 330 150 360 90 Q 345 160 332 235 Z" fill="#28441c" />
+    <path d="M 335 240 Q 360 170 395 120 Q 370 180 350 245 Z" fill="#3e5a42" />
+    <path d="M 355 250 Q 380 190 400 160 Q 385 210 370 260 Z" fill="#28441c" />
+
+    <!-- BASE MUD EMBANKMENT (DARK UNDER-LAYER / CANAL SHADOW SIDE) -->
+    <path d="M 0 350 Q 90 260 210 240 Q 310 220 400 270 L 400 400 L 0 400 Z" fill="#5e4636" />
+
+    <!-- MAIN AIL TOP PATH (WALKING SURFACE - BEATEN DRY EARTH) -->
+    <path d="M 0 320 Q 85 220 195 200 Q 300 180 400 230 L 400 270 Q 310 220 210 240 Q 90 260 0 350 Z" fill="#b0906c" />
+
+    <!-- SUNLIT HIGHLIGHTS ON TOP PATH -->
+    <path d="M 25 300 Q 80 230 150 212 L 170 218 Q 95 238 35 308 Z" fill="#ffbb66" />
+    <path d="M 210 207 Q 290 192 370 232 L 355 242 Q 285 202 200 215 Z" fill="#ffbb66" />
+
+    <!-- EROSION CRACKS & TRACT TEXTURE ON PATH -->
+    <path d="M 70 275 Q 90 265 110 260" fill="none" stroke="#5e4636" stroke-width="4" />
+    <path d="M 230 215 Q 260 212 280 218" fill="none" stroke="#5e4636" stroke-width="4" />
+    <path d="M 140 230 Q 155 240 165 235" fill="none" stroke="#7c5640" stroke-width="4" />
+
+    <!-- FRONT SLOPING MUD FACE (SLOPE FACING PADDY FIELD) -->
+    <path d="M 0 350 Q 90 260 210 240 Q 310 220 400 270 L 400 400 L 0 400 Z" fill="#7c5640" />
+
+    <!-- CUT MUD BLOCKS / TIERED MUD CLODS (BENGALI "MAATIR CHAACK") -->
+    <!-- Mud Block 1 (Left Base) -->
+    <path d="M 10 380 Q 40 340 80 345 Q 70 385 20 400 Z" fill="#5e4636" />
+    <path d="M 20 355 Q 50 345 75 350 L 65 365 Q 35 360 15 375 Z" fill="#b0906c" />
+
+    <!-- Mud Block 2 (Center Left Slope) -->
+    <path d="M 110 320 L 160 295 L 180 330 L 125 350 Z" fill="#5e4636" />
+    <path d="M 115 320 L 160 295 L 168 308 L 125 330 Z" fill="#7c5640" />
+    <path d="M 130 300 L 155 297 L 145 305 Z" fill="#b0906c" />
+
+    <!-- Mud Block 3 (Center Right Slope) -->
+    <path d="M 220 280 L 270 270 L 290 310 L 235 320 Z" fill="#5e4636" />
+    <path d="M 225 280 L 270 270 L 280 282 L 232 292 Z" fill="#b0906c" />
+
+    <!-- Mud Block 4 (Right Lower Base) -->
+    <path d="M 310 330 L 370 310 L 390 360 L 330 375 Z" fill="#5e4636" />
+    <path d="M 315 330 L 370 310 L 378 325 L 325 345 Z" fill="#7c5640" />
+
+    <!-- WET MUD / WATER EDGE AT BASE (BOTTOM RIGHT & BOTTOM LEFT) -->
+    <path d="M 0 385 Q 50 375 90 400 Z" fill="#3e5a42" />
+    <path d="M 150 400 Q 220 370 290 400 Z" fill="#5e4636" />
+    <path d="M 280 390 Q 340 365 400 385 L 400 400 L 280 400 Z" fill="#3e5a42" />
+    <!-- Water puddle highlight -->
+    <path d="M 310 385 Q 350 375 385 390 Q 345 382 310 385 Z" fill="#b0906c" />
+
+    <!-- MIDGROUND & FOREGROUND GRASS CLUMPS (OVERLAPPING THE MUD) -->
+
+    <!-- Left Edge Grass Tuft -->
+    <g>
+      <path d="M -5 340 Q 20 310 35 270 Q 25 320 5 355 Z" fill="#3e5a42" />
+      <path d="M 10 350 Q 40 310 65 280 Q 45 325 22 360 Z" fill="#28441c" />
+      <path d="M 20 360 Q 55 330 85 310 Q 55 345 30 370 Z" fill="#ffbb66" />
+    </g>
+
+    <!-- Ridge Grass Cluster 1 (X: 80-120) -->
+    <g>
+      <path d="M 75 255 Q 65 200 50 160 Q 75 195 85 250 Z" fill="#28441c" />
+      <path d="M 85 250 Q 90 180 100 130 Q 102 185 92 248 Z" fill="#3e5a42" />
+      <path d="M 92 248 Q 110 190 130 150 Q 115 200 98 248 Z" fill="#ffbb66" />
+      <path d="M 95 250 Q 125 210 150 180 Q 125 220 105 252 Z" fill="#28441c" />
+    </g>
+
+    <!-- Ridge Grass Cluster 2 (Center Crest X: 170-220) -->
+    <g>
+      <path d="M 175 225 Q 160 160 140 110 Q 170 155 182 220 Z" fill="#3e5a42" />
+      <path d="M 185 220 Q 195 150 205 90 Q 207 155 192 220 Z" fill="#ffbb66" />
+      <path d="M 192 220 Q 215 160 235 115 Q 218 170 198 222 Z" fill="#28441c" />
+      <path d="M 198 222 Q 230 180 260 150 Q 232 192 205 225 Z" fill="#3e5a42" />
+    </g>
+
+    <!-- Ridge Grass Cluster 3 (Right Crest X: 280-340) -->
+    <g>
+      <path d="M 275 235 Q 270 170 255 120 Q 280 165 285 230 Z" fill="#28441c" />
+      <path d="M 285 230 Q 300 160 315 105 Q 312 170 295 232 Z" fill="#ffbb66" />
+      <path d="M 295 232 Q 320 175 345 130 Q 325 185 305 235 Z" fill="#3e5a42" />
+      <path d="M 305 235 Q 335 190 365 155 Q 335 205 312 240 Z" fill="#28441c" />
+    </g>
+
+    <!-- Slope Foreground Grass Sprouting from Mud (X: 140-180, Y: 330) -->
+    <g>
+      <path d="M 140 340 Q 120 300 95 270 Q 125 305 148 335 Z" fill="#28441c" />
+      <path d="M 150 338 Q 155 290 160 250 Q 165 295 156 338 Z" fill="#3e5a42" />
+      <path d="M 158 338 Q 175 295 195 260 Q 178 305 164 340 Z" fill="#ffbb66" />
+    </g>
+
+    <!-- Slope Foreground Grass Sprouting (X: 250-300, Y: 320) -->
+    <g>
+      <path d="M 250 325 Q 235 280 215 250 Q 240 285 258 322 Z" fill="#3e5a42" />
+      <path d="M 260 322 Q 270 270 280 230 Q 280 275 268 322 Z" fill="#28441c" />
+      <path d="M 268 322 Q 290 280 315 245 Q 292 288 274 324 Z" fill="#ffbb66" />
+    </g>
+
+    <!-- Bottom Foreground Small Sprouts / Paddy Shoots at Base -->
+    <path d="M 60 385 Q 50 360 40 340 Q 58 362 65 385 Z" fill="#3e5a42" />
+    <path d="M 66 385 Q 75 355 85 330 Q 80 360 72 385 Z" fill="#ffbb66" />
+
+    <path d="M 200 375 Q 190 345 175 325 Q 198 348 205 375 Z" fill="#28441c" />
+    <path d="M 206 375 Q 215 340 225 315 Q 218 345 212 375 Z" fill="#3e5a42" />
+
+    <path d="M 340 370 Q 330 340 315 315 Q 335 340 344 370 Z" fill="#3e5a42" />
+    <path d="M 345 370 Q 355 335 370 305 Q 360 338 352 370 Z" fill="#ffbb66" />
+
+    <!-- SMALL MUD PEBBLES / CLOD DETAILS NEAR BASE -->
+    <circle cx="95" cy="375" r="6" fill="#5e4636" />
+    <circle cx="180" cy="360" r="5" fill="#7c5640" />
+    <circle cx="215" cy="350" r="7" fill="#5e4636" />
+    <circle cx="300" cy="355" r="5" fill="#b0906c" />
+    <circle cx="340" cy="345" r="8" fill="#5e4636" />
+  </g>
+</svg>

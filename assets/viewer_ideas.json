@@ -54,13 +54,15 @@
    "idea": "A spooky train station encounter where someone looks out from a stopped train",
    "count": 1,
    "day": "2026-12-26",
-   "used": false
+   "used": true,
+   "used_day": "2026-12-27"
   },
   {
    "idea": "A chilling night incident involving a voice mimicking a mother calling from behind a closed door on a dark moonless night",
    "count": 1,
    "day": "2026-12-26",
-   "used": false
+   "used": true,
+   "used_day": "2026-12-27"
   },
   {
    "idea": "A suspenseful story about finding a mysterious ticket on a desolate railway platform",

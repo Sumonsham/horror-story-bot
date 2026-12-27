@@ -5440,15 +5440,488 @@
     "plot_two_lines": "A supernatural entity mimics a deceased grandfather's voice at night to lure an elderly woman to open her door. Through her faithful dog's reaction and a wise realization, the family learns that a voice can be copied, but the soul cannot.",
     "not_our_kind": false
    }
+  },
+  "2026-12-27@14": {
+   "id": "DQZTIhg7vR8",
+   "title": "The Ghost Trouble 👻 | ভূতের অত্যাচার 😂 | New Funny Video",
+   "views": 1199254,
+   "day": "2026-12-27",
+   "blueprint": {
+    "premise_kind": "a lazy husband gets haunted by village ghosts for not bringing food home on time",
+    "structure": [
+     "a man fails to bring food home",
+     "his ghosts/family spirits haunt him",
+     "humorous ghostly encounters",
+     "final confrontation in the fields"
+    ],
+    "hook": "a cooking scene interrupted by a scary ghost jumping into frame",
+    "setting": "rural village, outdoor kitchen, fields",
+    "era": "modern village",
+    "mood": "comedic horror",
+    "pacing": "fast-paced slapstick",
+    "characters": [
+     {
+      "role": "husband",
+      "gender": "male",
+      "age": 28,
+      "build": "average",
+      "height": "average",
+      "skin": "wheatish",
+      "hair": "black",
+      "face": "clean shaven",
+      "clothes": "red sweater, jeans",
+      "colours": [
+       "#cc2222",
+       "#334455"
+      ],
+      "accessories": "white hood",
+      "manner": "panicked and loud",
+      "ghost_form": "white sheet, black face paint"
+     },
+     {
+      "role": "wife/ghost",
+      "gender": "male",
+      "age": 25,
+      "build": "thin",
+      "height": "average",
+      "skin": "brown",
+      "hair": "long black messy",
+      "face": "expressive",
+      "clothes": "blue and red saree",
+      "colours": [
+       "#2244aa",
+       "#cc2222"
+      ],
+      "accessories": "fake hair",
+      "manner": "demanding and scary",
+      "ghost_form": "white robe, black eyes, red bindi"
+     }
+    ],
+    "places": [
+     {
+      "name": "kitchen",
+      "look": "tin shed, clay oven, black pan, clay pots, blue sack, hanging items"
+     },
+     {
+      "name": "fields",
+      "look": "harvested paddy fields, dirt paths, scattered trees"
+     }
+    ],
+    "vehicles": [],
+    "props": [
+     {
+      "name": "cooking pan",
+      "look": "small iron pan with handle"
+     },
+     {
+      "name": "blanket",
+      "look": "bright orange winter blanket"
+     }
+    ],
+    "look": "bright lighting, bold colours, natural outdoor lighting",
+    "backgrounds": [
+     {
+      "place": "rural kitchen",
+      "layers": "tin wall / clay oven / cooking pots",
+      "colours": [
+       "#885533",
+       "#444444"
+      ],
+      "light": "daylight and fire",
+      "moving": "smoke"
+     }
+    ],
+    "board": [
+     {
+      "t": "0:00",
+      "shot": "close-up",
+      "place": "kitchen",
+      "who": "wife",
+      "action": "pouring batter into an oily pan",
+      "camera": "still"
+     },
+     {
+      "t": "0:02",
+      "shot": "wide",
+      "place": "kitchen",
+      "who": "husband and wife",
+      "action": "husband jumps in and yells at wife",
+      "camera": "push-in"
+     }
+    ],
+    "why_watched": "humorous mix of domestic quarrels and ghost tropes",
+    "plot_two_lines": "a husband fails to bring food for his ghost family, leading to comedic hauntings and chases in the village fields.",
+    "not_our_kind": false
+   }
+  },
+  "2026-12-27@20": {
+   "id": "TGqd6Gu87gQ",
+   "title": "জ্বলন্ত পাহাড় || Jwalanta Pahar || Horror Suspence Story || Bhoirab Trantik",
+   "views": 242558,
+   "day": "2026-12-27",
+   "blueprint": {
+    "premise_kind": "a man troubled by a ghost seeks help from an ascetic, only to find the ascetic is also haunted",
+    "structure": [
+     "warning and creator shoutouts",
+     "village at sunrise, ascetic feeding birds outside his hut",
+     "a distressed villager arrives seeking help about ghosts at his newly bought house",
+     "ascetic agrees to help and visits the village at night with the villager",
+     "ghosts appear, throwing utensils and terrifying the family; ascetic uses mantras and buries a betel nut to calm them",
+     "days pass, ascetic sleeps and hears a mysterious voice calling his name",
+     "ascetic investigates at night, finds no one, and realizes he is the only one hearing the voice",
+     "ascetic and villager travel to a river ghat where a boatman denies them a late-night ride",
+     "ascetic recalls his past when he sought initiation at Kamakhya and traveled as a novice",
+     "they reach a mountain where another ascetic meditates; our ascetic discovers he lacks true spiritual power",
+     "ascetic realizes he was following an illusion and decides to move on with the villager"
+    ],
+    "hook": "dramatic animated warning screen followed by channel logo and a quick display of top fan comments before diving straight into a spooky narrative",
+    "setting": "rural Bengal village, river ghat, and a mystical mountain; predominantly set at dusk and night",
+    "era": "traditional rural Bengal (timeless rural setting)",
+    "mood": "eerie, suspenseful, and supernatural",
+    "pacing": "steady and narrative-driven with dialogue exchanges and slow camera pans",
+    "characters": [
+     {
+      "role": "ascetic (Bhairab Baba)",
+      "gender": "male",
+      "age": 45,
+      "build": "average",
+      "height": "average",
+      "skin": "dark",
+      "hair": "long black messy hair",
+      "face": "full black beard, red mark on forehead, intense red-tinted eyes",
+      "clothes": "red dhoti, bare chest with rudraksha beads and sacred arm bands",
+      "colours": [
+       "#8B0000",
+       "#333333"
+      ],
+      "accessories": "rudraksha mala, sacred threads",
+      "manner": "authoritative, calm, yet increasingly unsettled",
+      "ghost_form": null
+     },
+     {
+      "role": "distressed villager (Sotto)",
+      "gender": "male",
+      "age": 38,
+      "build": "average",
+      "height": "average",
+      "skin": "wheatish",
+      "hair": "short curly black hair",
+      "face": "thin moustache, round worried face",
+      "clothes": "red kurta and dhoti",
+      "colours": [
+       "#A52A2A",
+       "#F5F5DC"
+      ],
+      "accessories": "rudraksha necklace",
+      "manner": "anxious, pleading, constantly looking around in fear"
+     },
+     {
+      "role": "villager's wife (Ginni)",
+      "gender": "female",
+      "age": 32,
+      "build": "average",
+      "height": "average",
+      "skin": "fair",
+      "hair": "black hair tied in a bun",
+      "face": "red bindi on forehead, worried expression",
+      "clothes": "purple saree with a golden border",
+      "colours": [
+       "#800080",
+       "#FFD700"
+      ],
+      "accessories": "gold necklace, glass bangles",
+      "manner": "terrified, crying, seeking protection"
+     },
+     {
+      "role": "boatman (Haradhan)",
+      "gender": "male",
+      "age": 40,
+      "build": "stout",
+      "height": "average",
+      "skin": "wheatish",
+      "hair": "short messy black hair",
+      "face": "thin moustache, rugged look",
+      "clothes": "white vest (sada genji)",
+      "colours": [
+       "#FFFFFF",
+       "#D2B48C"
+      ],
+      "accessories": "hurricane lantern",
+      "manner": "practical, cautious, reluctant to travel at night"
+     }
+    ],
+    "places": [
+     {
+      "name": "ascetic's hut",
+      "look": "mud walls, thatched straw roof, small wooden door, open courtyard with drying clothes on a bamboo pole, clay pots, and a tulsi plant"
+     },
+     {
+      "name": "villager's haunted house",
+      "look": "brick and mud structure with red tiled roof, wooden doors, a courtyard surrounded by a wooden fence, and nearby grain storage huts (gola)"
+     },
+     {
+      "name": "river ghat",
+      "look": "muddy riverbank under a large banyan tree with hanging aerial roots, blue water, and a wooden sign reading 'Feri Ghat'"
+     }
+    ],
+    "vehicles": [
+     {
+      "name": "wooden river boat",
+      "look": "traditional wooden hull with a curved bamboo canopy (chhai), oars, and a lantern hanging inside"
+     }
+    ],
+    "props": [
+     {
+      "name": "hurricane lantern",
+      "look": "green metal body with a glass chimney protecting the flame"
+     },
+     {
+      "name": "brass bowl",
+      "look": "small polished brass bowl used for feeding birds or holding offerings"
+     }
+    ],
+    "look": "2D digital animation with clean black outlines, flat and gradient shading, and detailed painted backgrounds depicting rural Bengal landscapes",
+    "backgrounds": [
+     {
+      "place": "village at sunrise",
+      "layers": "blue sky with soft clouds / distant green trees / lush green ground / foreground grass and palm trees",
+      "colours": [
+       "#87CEEB",
+       "#228B22",
+       "#006400"
+      ],
+      "light": "bright morning sunlight",
+      "moving": "birds flying across the sky"
+     },
+     {
+      "place": "village at night",
+      "layers": "dark blue night sky with stars and full moon / dark tree silhouettes / thatched huts / fenced courtyards",
+      "colours": [
+       "#191970",
+       "#000080",
+       "#2F4F4F"
+      ],
+      "light": "moonlight and lantern glow",
+      "moving": "blowing wind with scattered leaves"
+     }
+    ],
+    "board": [
+     {
+      "t": "0:00",
+      "shot": "static text overlay",
+      "place": "warning screen",
+      "who": "none",
+      "action": "bilingual warning text displayed against a spooky forest background with sound effects",
+      "camera": "still"
+     },
+     {
+      "t": "0:04",
+      "shot": "motion graphics",
+      "place": "logo screen",
+      "who": "none",
+      "action": "channel logo 'Bangla Cartoon Hub' animates with glowing neon colours",
+      "camera": "zoom-in"
+     },
+     {
+      "t": "0:10",
+      "shot": "text on black",
+      "place": "title card",
+      "who": "none",
+      "action": "title 'Jolonto Pahar' (Burning Mountain) appears in red Bengali font",
+      "camera": "still"
+     },
+     {
+      "t": "0:13",
+      "shot": "scroll",
+      "place": "comment showcase",
+      "who": "none",
+      "action": "fan comments displayed against a dark background with heart emojis",
+      "camera": "scroll up"
+     },
+     {
+      "t": "0:41",
+      "shot": "wide shot",
+      "place": "rural sky at sunset",
+      "who": "birds",
+      "action": "flock of birds flying across an orange sunset sky above tree silhouettes",
+      "camera": "pan right"
+     },
+     {
+      "t": "0:51",
+      "shot": "wide shot",
+      "place": "village morning landscape",
+      "who": "birds",
+      "action": "birds flying over open green fields under a bright blue sky",
+      "camera": "still"
+     },
+     {
+      "t": "1:01",
+      "shot": "medium shot",
+      "place": "ascetic's hut courtyard",
+      "who": "Bhairab Baba (ascetic), cows, birds",
+      "action": "ascetic sits cross-legged on the porch, feeding grain to birds while cows stand nearby",
+      "camera": "still"
+     },
+     {
+      "t": "1:09",
+      "shot": "close-up",
+      "place": "ascetic's porch",
+      "who": "Bhairab Baba",
+      "action": "ascetic chants softly while holding a bowl of grain",
+      "camera": "push-in"
+     },
+     {
+      "t": "1:24",
+      "shot": "medium shot",
+      "place": "ascetic's porch",
+      "who": "Bhairab Baba, Sotto",
+      "action": "ascetic tells Sotto to take the food home; Sotto enters the frame",
+      "camera": "still"
+     },
+     {
+      "t": "1:43",
+      "shot": "wide shot",
+      "place": "village path",
+      "who": "Sotto",
+      "action": "Sotto walks anxiously along the green path toward the ascetic's hut",
+      "camera": "pan right"
+     },
+     {
+      "t": "1:51",
+      "shot": "medium shot",
+      "place": "hut courtyard",
+      "who": "Sotto, Bhairab Baba",
+      "action": "Sotto joins his hands in reverence and begs the ascetic to save him",
+      "camera": "still"
+     },
+     {
+      "t": "2:04",
+      "shot": "two shot",
+      "place": "inside ascetic's hut",
+      "who": "Bhairab Baba, Sotto",
+      "action": "Sotto sits down and narrates his terrifying ordeal about his newly purchased haunted house",
+      "camera": "still"
+     },
+     {
+      "t": "2:42",
+      "shot": "wide shot",
+      "place": "haunted house courtyard",
+      "who": "Sotto",
+      "action": "Sotto inspects damaged brick walls and scattered construction materials",
+      "camera": "pan left"
+     },
+     {
+      "t": "3:05",
+      "shot": "medium shot",
+      "place": "house veranda",
+      "who": "Sotto, Ginni, family members",
+      "action": "Ginni runs out crying in terror as invisible forces snatch utensils from her hands",
+      "camera": "still"
+     },
+     {
+      "t": "3:48",
+      "shot": "wide shot",
+      "place": "haunted courtyard at night",
+      "who": "ghost silhouettes, Sotto",
+      "action": "transparent shadow figures and skeletons dance around carrying floating bowls and plates",
+      "camera": "still"
+     },
+     {
+      "t": "4:06",
+      "shot": "two shot",
+      "place": "veranda at night",
+      "who": "Sotto, Ginni",
+      "action": "Ginni tells Sotto they cannot stay here anymore and suggests visiting Bhairab Baba",
+      "camera": "still"
+     },
+     {
+      "t": "4:35",
+      "shot": "medium shot",
+      "place": "ascetic's hut",
+      "who": "Bhairab Baba",
+      "action": "Bhairab Baba agrees to visit Sotto's house that very night",
+      "camera": "still"
+     },
+     {
+      "t": "4:46",
+      "shot": "wide shot",
+      "place": "night sky and village",
+      "who": "none",
+      "action": "night sky transitions from dusk to a starry purple night with a glowing star",
+      "camera": "pan up"
+     },
+     {
+      "t": "4:53",
+      "shot": "medium shot",
+      "place": "village road at night",
+      "who": "Bhairab Baba, Sotto",
+      "action": "Bhairab Baba and Sotto walk together toward the haunted house under the moonlight",
+      "camera": "pan right"
+     },
+     {
+      "t": "5:04",
+      "shot": "medium shot",
+      "place": "haunted house veranda",
+      "who": "Bhairab Baba, family",
+      "action": "Bhairab Baba arrives, stands stiffly, closes his eyes, and senses the ghostly presence",
+      "camera": "still"
+     },
+     {
+      "t": "5:45",
+      "shot": "medium shot",
+      "place": "haunted house yard",
+      "who": "Bhairab Baba, Charun",
+      "action": "Charun brings a whole betel nut as requested by Bhairab Baba for a ritual",
+      "camera": "still"
+     },
+     {
+      "t": "6:03",
+      "shot": "close-up",
+      "place": "haunted house yard",
+      "who": "Bhairab Baba",
+      "action": "Bhairab Baba chants mantras over the betel nut and buries it into the earth to subdue the spirits",
+      "camera": "push-in"
+     },
+     {
+      "t": "7:27",
+      "shot": "wide shot",
+      "place": "mountain landscape at night",
+      "who": "none",
+      "action": "full moon shines over a dark rocky hill with bare trees",
+      "camera": "still"
+     },
+     {
+      "t": "7:35",
+      "shot": "medium shot",
+      "place": "indoor bedroom at night",
+      "who": "Bhairab Baba, Sotto",
+      "action": "Bhairab Baba is sleeping when he suddenly hears a mysterious voice calling his name",
+      "camera": "still"
+     },
+     {
+      "t": "8:14",
+      "shot": "wide shot",
+      "place": "house exterior at night",
+      "who": "Bhairab Baba, fox",
+      "action": "Bhairab Baba walks outside into the courtyard; a fox scurries past as he searches for the source of the voice",
+      "camera": "pan right"
+     }
+    ],
+    "why_watched": "engages viewers with a classic supernatural mystery featuring atmospheric rural settings, eerie spirit manifestations, and an ongoing quest for spiritual truth",
+    "plot_two_lines": "An ascetic helps a villager cleanse a haunted house but soon starts hearing a mysterious voice calling him at night. Determined to find the source, he and the villager embark on a journey that reveals deeper spiritual illusions.",
+    "not_our_kind": false
+   }
   }
  },
  "used": [
   "-_NU-W_CdKY",
   "ALJL9PiyJQU",
+  "DQZTIhg7vR8",
   "FrPK2igQO04",
   "GVR8LQXY5Tc",
   "NvG-lReibC4",
   "RYQRi7577fg",
+  "TGqd6Gu87gQ",
   "US2aIRqPC9M",
   "ZUT8411hekg",
   "b7i6RMiP6Qc",
