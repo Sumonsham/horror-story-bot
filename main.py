@@ -19372,6 +19372,11 @@ def _GR_daily(history, yh_):
         out_ += GE.daily("horror", history, ASSETS, yh_, env("FB_PAGE_TOKEN") or None, log=log) or []
     except Exception as e:
         log("  growth engines skipped:", str(e)[:100])
+    try:                                             # (27 Dec 2026) our own numbers -> title words + length rules
+        import own_data
+        own_data.update(ASSETS, "history.json")
+    except Exception as e:
+        log("  own data skipped:", str(e)[:100])
     return out_ or None
 
 

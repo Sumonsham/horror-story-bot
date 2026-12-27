@@ -403,6 +403,8 @@ def rule(assets_dir, today_topics=()):
     if mem.get("target_notes"):                   # (26 Dec 2026, target_gap: what the trending target video does better)
         out.append("What the TARGET (trending) video of our kind does better - take the CRAFT, never its plot / names / lines: "
                    + " ".join(f"- {r}" for r in mem["target_notes"]))
+    if mem.get("own_patterns"):                   # (27 Dec 2026, own_data: what OUR numbers reward)
+        out.append("What OUR channel's numbers reward (title words + length): " + " ".join(f"- {r}" for r in mem["own_patterns"]))
     gaps = [g for g in mem.get("gaps") or [] if g.get("offered", 0) < 2]
     if gaps:
         g = gaps[0]
