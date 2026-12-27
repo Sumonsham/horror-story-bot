@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Bengali Cartoon Style Boat Gunwale at Night -->
+  
+  <!-- Back/Interior Gunwale Shadow Wall -->
+  <path d="M -10,115 Q 160,185 410,85 L 410,140 Q 160,225 -10,165 Z" 
+        fill="#091B11" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+  <!-- Inner Rib Frame 1 (Left Knee Timber) -->
+  <path d="M 60,145 L 88,152 L 82,310 L 52,305 Z" 
+        fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  <path d="M 76,149 L 88,152 L 82,310 L 73,308 Z" 
+        fill="#3b281c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+  <!-- Inner Rib Frame 2 (Center Knee Timber) -->
+  <path d="M 185,178 L 215,181 L 210,340 L 178,335 Z" 
+        fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  <path d="M 203,180 L 215,181 L 210,340 L 198,338 Z" 
+        fill="#3b281c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+  <!-- Inner Rib Frame 3 (Right Knee Timber) -->
+  <path d="M 315,125 L 345,118 L 348,275 L 318,280 Z" 
+        fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  <path d="M 333,121 L 345,118 L 348,275 L 336,277 Z" 
+        fill="#3b281c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+  <!-- Mooring Peg / Wooden Cleat (Khunti) -->
+  <path d="M 125,95 L 148,90 L 144,180 L 121,175 Z" 
+        fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  <polygon points="123,95 135,70 155,75 148,90" 
+           fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+  <!-- Coiled Jute Rope around Cleat -->
+  <ellipse cx="135" cy="155" rx="16" ry="7" fill="#7a6650" stroke="#1b1410" stroke-width="4" />
+  <ellipse cx="134" cy="163" rx="17" ry="8" fill="#5a4232" stroke="#1b1410" stroke-width="4" />
+  <path d="M 142,168 Q 165,210 150,260" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round" />
+  <path d="M 142,168 Q 165,210 150,260" fill="none" stroke="#7a6650" stroke-width="2" />
+
+  <!-- Outer Hull Plank 3 (Lower Plank) -->
+  <path d="M -10,300 Q 170,355 410,250 L 410,375 Q 180,410 -10,375 Z" 
+        fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  <!-- Lower Plank Shadow -->
+  <path d="M -10,355 Q 180,395 410,340 L 410,375 Q 180,410 -10,375 Z" 
+        fill="#091B11" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+  <!-- Outer Hull Plank 2 (Middle Broad Plank) -->
+  <path d="M -10,215 Q 170,285 410,175 L 410,265 Q 170,365 -10,315 Z" 
+        fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  <!-- Lap-strake Overlap Shade -->
+  <path d="M -10,295 Q 170,350 410,250 L 410,265 Q 170,365 -10,315 Z" 
+        fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+  <!-- Traditional Painted Red Folk Band (Auspicious Boat Marking) -->
+  <path d="M -10,230 Q 170,298 410,190 L 410,215 Q 170,320 -10,255 Z" 
+        fill="#C0392B" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  <!-- Folk Triangle Motifs on Red Band -->
+  <polygon points="25,245 40,259 10,254" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+  <polygon points="95,258 110,274 80,268" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+  <polygon points="175,271 190,286 160,282" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+  <polygon points="260,248 275,260 245,258" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+  <polygon points="340,218 355,227 325,228" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+  <!-- Heavy Curved Gunwale Beam (Top Rail Cap) -->
+  <path d="M -10,140 Q 160,215 410,115 L 410,185 Q 165,275 -10,225 Z" 
+        fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  <!-- Gunwale Underside Shade -->
+  <path d="M -10,205 Q 165,260 410,165 L 410,185 Q 165,275 -10,225 Z" 
+        fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+  <!-- Hand-forged Iron Clamps & Rivets (Boat Spikes) -->
+  <rect x="52" y="160" width="12" height="52" rx="4" fill="#091B11" stroke="#1b1410" stroke-width="4" />
+  <circle cx="58" cy="172" r="2.5" fill="#284c3a" />
+  <circle cx="58" cy="198" r="2.5" fill="#284c3a" />
+
+  <rect x="195" y="195" width="12" height="58" rx="4" fill="#091B11" stroke="#1b1410" stroke-width="4" />
+  <circle cx="201" cy="208" r="2.5" fill="#284c3a" />
+  <circle cx="201" cy="238" r="2.5" fill="#284c3a" />
+
+  <rect x="330" y="138" width="12" height="52" rx="4" fill="#091B11" stroke="#1b1410" stroke-width="4" />
+  <circle cx="336" cy="150" r="2.5" fill="#284c3a" />
+  <circle cx="336" cy="176" r="2.5" fill="#284c3a" />
+
+  <!-- Big Iron Studs along Hull Planking -->
+  <circle cx="20" cy="272" r="5" fill="#091B11" stroke="#1b1410" stroke-width="4" />
+  <circle cx="140" cy="298" r="5" fill="#091B11" stroke="#1b1410" stroke-width="4" />
+  <circle cx="225" cy="292" r="5" fill="#091B11" stroke="#1b1410" stroke-width="4" />
+  <circle cx="295" cy="265" r="5" fill="#091B11" stroke="#1b1410" stroke-width="4" />
+  <circle cx="380" cy="225" r="5" fill="#091B11" stroke="#1b1410" stroke-width="4" />
+
+  <!-- Cold Mist Moisture Glistens & Wet Sheen (Night Condensation) -->
+  <!-- Top edge wet sheen patches -->
+  <path d="M 15,148 Q 45,160 85,172 L 75,176 Q 40,165 10,154 Z" 
+        fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+  <path d="M 150,187 Q 210,198 255,193 L 248,198 Q 205,203 145,192 Z" 
+        fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+  <path d="M 320,138 Q 360,123 395,114 L 390,119 Q 355,128 315,143 Z" 
+        fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+  <!-- Dew / Mist Drops Glistening on Dark Oak -->
+  <ellipse cx="40" cy="180" rx="5" ry="7" fill="#284c3a" stroke="#1b1410" stroke-width="4" />
+  <ellipse cx="110" cy="200" rx="4" ry="6" fill="#284c3a" stroke="#1b1410" stroke-width="4" />
+  <ellipse cx="170" cy="225" rx="5" ry="8" fill="#284c3a" stroke="#1b1410" stroke-width="4" />
+  <ellipse cx="280" cy="185" rx="4" ry="6" fill="#284c3a" stroke="#1b1410" stroke-width="4" />
+  <ellipse cx="365" cy="155" rx="5" ry="7" fill="#284c3a" stroke="#1b1410" stroke-width="4" />
+
+  <!-- Water Drops Trickling Down Timber Frame -->
+  <path d="M 110,206 Q 112,220 109,230" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round" />
+  <path d="M 170,233 Q 173,248 168,260" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round" />
+  <path d="M 280,191 Q 282,205 279,218" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round" />
+
+  <!-- Dark River Water Lapping at Base of Boat (Touching y=400) -->
+  <path d="M -10,380 Q 40,365 95,382 Q 165,398 230,372 Q 295,355 350,378 Q 385,390 410,380 L 410,400 L -10,400 Z" 
+        fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  <path d="M -10,392 Q 60,382 135,395 Q 220,405 290,388 Q 360,375 410,395 L 410,400 L -10,400 Z" 
+        fill="#091B11" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+</svg>

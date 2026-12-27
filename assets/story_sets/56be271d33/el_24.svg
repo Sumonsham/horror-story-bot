@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Bengali Cartoon Style: Bubbling Mud Water Wall Seam (Night) -->
+
+  <!-- UPPER WALL BRICKS (Warm Mud / Weathered Clay) -->
+  <g id="wall-bricks">
+    <!-- Top Row Bricks -->
+    <rect x="25" y="45" width="85" height="55" rx="6" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 25 80 L 110 80 L 110 100 L 25 100 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="120" y="45" width="100" height="55" rx="6" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 120 80 L 220 80 L 220 100 L 120 100 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="230" y="45" width="90" height="55" rx="6" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 230 80 L 320 80 L 320 100 L 230 100 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="330" y="45" width="55" height="55" rx="6" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Row 2 Bricks -->
+    <rect x="15" y="110" width="60" height="55" rx="6" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="85" y="110" width="105" height="55" rx="6" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 85 148 L 190 148 L 190 165 L 85 165 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="200" y="110" width="110" height="55" rx="6" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 200 148 L 310 148 L 310 165 L 200 165 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="320" y="110" width="65" height="55" rx="6" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Row 3 Bricks (Right Above Ruptured Seam) -->
+    <rect x="25" y="175" width="95" height="55" rx="6" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 25 212 L 120 212 L 120 230 L 25 230 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="130" y="175" width="90" height="55" rx="6" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="230" y="175" width="85" height="55" rx="6" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 230 212 L 315 212 L 315 230 L 230 230 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="325" y="175" width="60" height="55" rx="6" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Brick Damage Cracks -->
+    <path d="M 175 175 L 165 200 L 178 215 L 170 230" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 75 110 L 65 130 L 70 145" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 270 175 L 260 195 L 272 210" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- NIGHT DAMPNESS & MOSSY PATCHES (Damp Lower Wall) -->
+  <g id="moss-patches">
+    <path d="M 15 220 Q 30 200 45 220 Q 60 210 75 235 L 15 235 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 115 225 Q 130 210 145 225 Q 160 215 170 235 L 115 235 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 305 215 Q 320 195 335 220 Q 355 205 375 235 L 305 235 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <circle cx="95" cy="195" r="9" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="215" cy="185" r="8" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+  </g>
+
+  <!-- LOWER FOUNDATION WALL & SEAM CRACK -->
+  <g id="lower-wall-seam">
+    <!-- Lower Masonry Blocks -->
+    <rect x="20" y="270" width="105" height="65" rx="6" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="135" y="270" width="130" height="65" rx="6" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="275" y="270" width="110" height="65" rx="6" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Burst Seam Void (Pitch Black Joint Gap) -->
+    <path d="M 20 235 L 380 235 L 375 268 L 300 260 L 260 275 L 195 258 L 145 272 L 75 258 L 20 268 Z" fill="#000000" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    
+    <!-- Jagged Fissure Depths -->
+    <polygon points="120,240 160,265 140,285 110,255" fill="#000000" stroke="#1b1410" stroke-width="4"/>
+    <polygon points="240,242 270,270 255,290 230,260" fill="#000000" stroke="#1b1410" stroke-width="4"/>
+  </g>
+
+  <!-- GUSHING & SEEPING MURKY WATER (Night Murk) -->
+  <g id="water-streams">
+    <!-- Deep Water Wall Stains Behind Streams -->
+    <path d="M 50 250 L 80 250 L 90 340 L 40 340 Z" fill="#1A5276" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 285 245 L 335 245 L 345 345 L 275 345 Z" fill="#1A5276" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Central Heavy Flow / Seepage Cascades -->
+    <path d="M 95 245 Q 120 280 105 320 Q 95 350 115 375 L 85 375 Q 70 340 80 300 Q 85 270 75 245 Z" fill="#1A5276" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 100 265 Q 115 295 105 325 L 90 325 Q 95 295 85 265 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Main Central Torrents (Murky Blue with Mud Blend) -->
+    <path d="M 140 250 Q 165 290 150 330 Q 135 365 160 385 L 125 385 Q 110 345 125 305 Q 135 275 120 250 Z" fill="#1A5276" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Cel Shade on Torrent -->
+    <path d="M 145 285 Q 155 315 145 350 L 135 350 Q 140 320 132 290 Z" fill="#000000" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Thick Gushing Right Jet -->
+    <path d="M 215 248 Q 195 285 220 330 Q 240 365 225 388 L 195 388 Q 175 350 195 310 Q 205 275 190 248 Z" fill="#1A5276" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 205 290 Q 215 320 210 355 L 200 355 Q 190 330 195 295 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <path d="M 255 252 Q 280 290 265 335 L 245 335 Q 255 295 240 252 Z" fill="#1A5276" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Mud Chunks / Slime Ejecting from Seam -->
+    <path d="M 160 255 Q 175 265 170 280 Q 155 285 150 270 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+    <path d="M 240 260 Q 255 270 245 285 Q 230 285 235 268 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+  </g>
+
+  <!-- FOAMING, RISING BUBBLES -->
+  <g id="seeping-bubbles">
+    <!-- Large Bubbles -->
+    <circle cx="110" cy="335" r="12" fill="#1A5276" stroke="#1b1410" stroke-width="4"/>
+    <path d="M 105 328 A 6 6 0 0 1 114 328" fill="none" stroke="#284c3a" stroke-width="3" stroke-linecap="round"/>
+    
+    <circle cx="175" cy="320" r="15" fill="#1A5276" stroke="#1b1410" stroke-width="5"/>
+    <circle cx="171" cy="315" r="4" fill="#284c3a" stroke="#1b1410" stroke-width="3"/>
+
+    <circle cx="210" cy="345" r="14" fill="#1A5276" stroke="#1b1410" stroke-width="5"/>
+    <circle cx="206" cy="340" r="3.5" fill="#284c3a" stroke="#1b1410" stroke-width="2.5"/>
+
+    <circle cx="245" cy="315" r="11" fill="#1A5276" stroke="#1b1410" stroke-width="4"/>
+    
+    <!-- Medium & Small Spurt Bubbles -->
+    <circle cx="145" cy="275" r="7" fill="#1A5276" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="135" cy="295" r="5" fill="#284c3a" stroke="#1b1410" stroke-width="3"/>
+    <circle cx="225" cy="285" r="8" fill="#1A5276" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="270" cy="345" r="9" fill="#1A5276" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="85" cy="355" r="7" fill="#1A5276" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="190" cy="270" r="6" fill="#1A5276" stroke="#1b1410" stroke-width="3"/>
+  </g>
+
+  <!-- GROUND SURGE POOL & RIPPLES (Touches y=400 Bottom Edge) -->
+  <g id="ground-water-puddle">
+    <!-- Murky Mud Base Puddle Sheet -->
+    <path d="M 5 375 Q 40 345 105 355 Q 165 340 235 350 Q 310 340 395 365 L 395 400 L 5 400 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    
+    <!-- Deep Water Body Flooding Forefront -->
+    <path d="M 5 385 Q 55 360 135 368 Q 215 352 295 365 Q 360 355 395 378 L 395 400 L 5 400 Z" fill="#1A5276" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    
+    <!-- Shadow Cel Tone in Murky Depths -->
+    <path d="M 5 394 L 395 394 L 395 400 L 5 400 Z" fill="#000000" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Cartoon Ripple Bands -->
+    <ellipse cx="145" cy="380" rx="35" ry="7" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+    <ellipse cx="230" cy="382" rx="40" ry="8" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+    <ellipse cx="325" cy="385" rx="25" ry="5" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Splash Rings & Erupting Water Lobes at Base -->
+    <path d="M 120 375 Q 130 360 140 375" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 150 372 Q 160 358 170 374" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 210 372 Q 220 358 230 372" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Floating Cluster Bubbles on Ground Water -->
+    <circle cx="65" cy="388" r="9" fill="#1A5276" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="80" cy="390" r="6" fill="#284c3a" stroke="#1b1410" stroke-width="3"/>
+    <circle cx="165" cy="390" r="8" fill="#1A5276" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="275" cy="390" r="10" fill="#1A5276" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="292" cy="391" r="5" fill="#284c3a" stroke="#1b1410" stroke-width="3"/>
+    <circle cx="355" cy="388" r="7" fill="#1A5276" stroke="#1b1410" stroke-width="4"/>
+  </g>
+</svg>

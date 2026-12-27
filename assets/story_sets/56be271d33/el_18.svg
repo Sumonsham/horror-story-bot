@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Gourd Vine Shadow Behind Roof -->
+  <path d="M 12,85 C 0,68 25,52 40,65 C 55,52 72,72 58,88 C 68,104 48,116 36,104 C 22,115 10,102 12,85 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Wall Body (Base Mud Layer) -->
+  <path d="M 40,118 Q 200,98 360,118 L 382,400 L 22,400 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Main Wall Plaster (Warm Ochre-Brown) -->
+  <path d="M 40,118 Q 200,98 348,118 L 366,400 L 30,400 Z" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Mud Plaster Curved Layer Patches (Cel Highlight Tones) -->
+  <path d="M 42,130 Q 130,118 175,140 Q 148,205 68,212 Q 38,172 42,130 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 270,140 Q 345,138 340,215 Q 312,250 255,232 Q 248,172 270,140 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 155,275 Q 215,260 252,285 Q 235,320 170,318 Q 145,302 155,275 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Terracotta Wall Niche (Khop) -->
+  <path d="M 64,215 Q 98,188 132,215 L 132,298 L 64,298 Z" fill="#FF7700" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M 72,224 Q 98,202 124,224 L 124,294 L 72,294 Z" fill="#000000" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Niche Inner Warm Glow & Ledge -->
+  <path d="M 86,294 Q 98,245 110,294 Z" fill="#FF7700" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 56,295 Q 98,290 140,295 L 136,310 Q 98,305 60,310 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Central Bengali Alpana Medallion -->
+  <!-- Outer Alpana Kalka (Paisley/Mango) Petals -->
+  <path d="M 245,152 C 268,152 276,172 264,184 C 255,192 245,182 245,172 Z" fill="#ffffff" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 245,288 C 222,288 214,268 226,256 C 235,248 245,258 245,268 Z" fill="#ffffff" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 313,220 C 313,243 293,251 281,239 C 273,230 283,220 293,220 Z" fill="#ffffff" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 177,220 C 177,197 197,189 209,201 C 217,210 207,220 197,220 Z" fill="#ffffff" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Diagonal Alpana Droplets -->
+  <path d="M 285,180 Q 295,170 300,180 Q 290,190 285,180 Z" fill="#ffffff" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 205,180 Q 195,170 190,180 Q 200,190 205,180 Z" fill="#ffffff" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 285,260 Q 295,270 300,260 Q 290,250 285,260 Z" fill="#ffffff" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 205,260 Q 195,270 190,260 Q 200,250 205,260 Z" fill="#ffffff" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Alpana Accent Beads -->
+  <circle cx="245" cy="140" r="6" fill="#ffffff" stroke="#1b1410" stroke-width="4"/>
+  <circle cx="245" cy="300" r="6" fill="#ffffff" stroke="#1b1410" stroke-width="4"/>
+  <circle cx="325" cy="220" r="6" fill="#ffffff" stroke="#1b1410" stroke-width="4"/>
+  <circle cx="165" cy="220" r="6" fill="#ffffff" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Alpana Inner Ring & Lotus Petals -->
+  <circle cx="245" cy="220" r="32" fill="#FF7700" stroke="#1b1410" stroke-width="4"/>
+  <path d="M 245,190 Q 254,204 245,212 Q 236,204 245,190 Z" fill="#ffffff" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 245,250 Q 254,236 245,228 Q 236,236 245,250 Z" fill="#ffffff" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 215,220 Q 229,211 237,220 Q 229,229 215,220 Z" fill="#ffffff" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 275,220 Q 261,211 253,220 Q 261,229 275,220 Z" fill="#ffffff" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="245" cy="220" r="10" fill="#ffffff" stroke="#1b1410" stroke-width="4"/>
+  <circle cx="245" cy="220" r="4" fill="#64483a" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Lower Border Alpana (Lata / Creeping Vine Motif) -->
+  <path d="M 38,328 Q 62,312 86,328 Q 62,320 38,328 Z" fill="#ffffff" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="62" cy="314" r="5" fill="#ffffff" stroke="#1b1410" stroke-width="4"/>
+
+  <path d="M 94,328 Q 118,312 142,328 Q 118,320 94,328 Z" fill="#ffffff" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="118" cy="314" r="5" fill="#ffffff" stroke="#1b1410" stroke-width="4"/>
+
+  <path d="M 150,328 Q 174,312 198,328 Q 174,320 150,328 Z" fill="#ffffff" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="174" cy="314" r="5" fill="#ffffff" stroke="#1b1410" stroke-width="4"/>
+
+  <path d="M 206,328 Q 230,312 254,328 Q 230,320 206,328 Z" fill="#ffffff" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="230" cy="314" r="5" fill="#ffffff" stroke="#1b1410" stroke-width="4"/>
+
+  <path d="M 262,328 Q 286,312 310,328 Q 286,320 262,328 Z" fill="#ffffff" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="286" cy="314" r="5" fill="#ffffff" stroke="#1b1410" stroke-width="4"/>
+
+  <path d="M 318,328 Q 342,312 366,328 Q 342,320 318,328 Z" fill="#ffffff" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="342" cy="314" r="5" fill="#ffffff" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Plinth (Daoa Base Foundation) -->
+  <path d="M 25,348 Q 200,336 375,348 L 378,368 Q 200,356 22,368 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M 18,366 Q 200,354 382,366 L 388,400 L 12,400 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Thatched Overhang / Straw Coping (Kharer Chaal) -->
+  <path d="M 30,105 C 95,75 305,75 370,105 C 362,118 350,122 342,115 C 295,95 105,95 58,115 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  
+  <!-- Individual Thatch Bundles -->
+  <path d="M 25,108 Q 44,142 58,144 Q 68,118 60,102 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M 52,104 Q 74,148 94,146 Q 104,118 94,98 Z" fill="#FF7700" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M 88,100 Q 118,148 138,145 Q 146,116 132,94 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M 128,95 Q 162,150 182,148 Q 190,116 174,90 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M 172,90 Q 206,150 228,146 Q 235,116 220,90 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M 216,90 Q 252,148 272,146 Q 278,116 264,92 Z" fill="#FF7700" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M 260,92 Q 296,146 316,142 Q 324,116 308,94 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M 306,94 Q 340,142 360,136 Q 374,112 352,98 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Climbing Foliage (Lau Shak / Night Leaves on Left) -->
+  <path d="M 26,145 C 14,130 36,118 50,128 C 65,120 76,138 66,152 C 74,165 56,175 46,165 C 34,175 18,160 26,145 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M 16,215 C 6,200 26,188 40,198 C 52,190 62,206 52,220 C 60,232 44,240 36,232 C 26,240 12,228 16,215 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Leaf Tendril Curve -->
+  <path d="M 46,165 Q 28,188 38,202" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Base Grass Tufts (Touches y=400) -->
+  <polygon points="18,400 24,374 34,394 44,368 54,400" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="328,400 338,372 348,392 360,366 372,400" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Earthen Ground Clods at Base -->
+  <path d="M 82,400 Q 96,386 112,392 Q 116,400 82,400 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 270,400 Q 284,388 298,392 Q 302,400 270,400 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+</svg>

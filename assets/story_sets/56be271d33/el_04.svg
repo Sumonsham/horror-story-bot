@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Bengali Cartoon Style: Wet Muddy Riverbank with Slick Footprints (Night) -->
+  <g id="river-mud-element">
+    <!-- Reeds / Water Grass at Upper Edge of the Mud Bank -->
+    <path d="M 52,190 Q 40,140 28,125 Q 38,145 46,188 Z" fill="#0F2618" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 60,185 Q 58,130 52,112 Q 63,136 67,185 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 72,192 Q 80,142 92,128 Q 84,150 78,195 Z" fill="#0F2618" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 322,175 Q 312,125 300,110 Q 314,130 320,172 Z" fill="#0F2618" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 334,170 Q 338,120 348,102 Q 344,128 340,172 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 348,180 Q 360,135 372,122 Q 362,145 354,182 Z" fill="#0F2618" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Main Upper Mud Mound -->
+    <path d="M 22,230 Q 80,165 195,160 Q 310,155 382,210 Q 395,280 388,400 L 12,400 Q 8,300 22,230 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Mud Shading / Secondary Soil Tone -->
+    <path d="M 20,250 Q 110,190 225,185 Q 330,180 385,245 L 388,400 L 12,400 Z" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Wet Slick Mud Zone (Darker Cel-Shade) -->
+    <path d="M 35,270 Q 120,225 240,220 Q 335,215 375,275 Q 360,370 340,400 L 45,400 Q 25,340 35,270 Z" fill="#3a2f2b" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- River Water Edge (Bottom Left Corner) -->
+    <path d="M 12,350 Q 70,335 110,360 Q 140,380 155,400 L 12,400 Z" fill="#0F2618" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 12,370 Q 55,355 90,380 L 105,400 L 12,400 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    
+    <!-- Water Night Glow / Reflection on River Edge -->
+    <path d="M 28,362 Q 55,350 82,366" fill="none" stroke="#D4AC0D" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 18,382 Q 45,372 70,388" fill="none" stroke="#D4AC0D" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Wet Mud Surface Patches (Slick Sheen) -->
+    <ellipse cx="270" cy="205" rx="42" ry="14" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+    <ellipse cx="120" cy="215" rx="35" ry="10" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+    <ellipse cx="320" cy="300" rx="48" ry="15" fill="#473a35" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Wet Slick Mud Footprint 1 (Top / Farther - Right Foot) -->
+    <g id="footprint-far">
+      <!-- Heel Impression -->
+      <ellipse cx="230" cy="265" rx="9" ry="8" fill="#221b18" stroke="#1b1410" stroke-width="4"/>
+      <!-- Sole Impression -->
+      <path d="M 224,257 C 220,248 222,238 230,233 C 238,228 245,234 243,246 C 241,254 233,259 224,257 Z" fill="#221b18" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+      <!-- Wet Rim Highlight -->
+      <path d="M 226,233 Q 235,230 240,238" fill="none" stroke="#D4AC0D" stroke-width="4" stroke-linecap="round"/>
+      <!-- Toes -->
+      <circle cx="232" cy="225" r="3.5" fill="#221b18" stroke="#1b1410" stroke-width="4"/>
+      <circle cx="239" cy="226" r="3" fill="#221b18" stroke="#1b1410" stroke-width="4"/>
+      <circle cx="245" cy="229" r="2.5" fill="#221b18" stroke="#1b1410" stroke-width="4"/>
+      <circle cx="250" cy="233" r="2.5" fill="#221b18" stroke="#1b1410" stroke-width="4"/>
+      <circle cx="254" cy="238" r="2" fill="#221b18" stroke="#1b1410" stroke-width="4"/>
+    </g>
+
+    <!-- Wet Slick Mud Footprint 2 (Mid - Left Foot) -->
+    <g id="footprint-mid">
+      <!-- Water puddle inside depression -->
+      <ellipse cx="172" cy="305" rx="18" ry="8" fill="#1b2e24" stroke="#1b1410" stroke-width="4"/>
+      <!-- Heel Impression -->
+      <ellipse cx="182" cy="325" rx="12" ry="10" fill="#1d1614" stroke="#1b1410" stroke-width="5"/>
+      <!-- Sole Impression -->
+      <path d="M 178,317 C 185,304 184,288 174,280 C 163,272 153,282 156,298 C 158,310 168,318 178,317 Z" fill="#1d1614" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+      <!-- Wet Mud Moonlit Sheen Rim -->
+      <path d="M 160,281 Q 172,277 178,288" fill="none" stroke="#D4AC0D" stroke-width="4" stroke-linecap="round"/>
+      <path d="M 172,328 Q 183,334 191,326" fill="none" stroke="#7a6650" stroke-width="4" stroke-linecap="round"/>
+      <!-- Toes -->
+      <circle cx="170" cy="270" r="4.5" fill="#1d1614" stroke="#1b1410" stroke-width="4"/>
+      <circle cx="161" cy="272" r="4" fill="#1d1614" stroke="#1b1410" stroke-width="4"/>
+      <circle cx="153" cy="276" r="3.5" fill="#1d1614" stroke="#1b1410" stroke-width="4"/>
+      <circle cx="147" cy="282" r="3" fill="#1d1614" stroke="#1b1410" stroke-width="4"/>
+      <circle cx="143" cy="289" r="2.5" fill="#1d1614" stroke="#1b1410" stroke-width="4"/>
+    </g>
+
+    <!-- Wet Slick Mud Footprint 3 (Foreground / Deepest - Right Foot) -->
+    <g id="footprint-near">
+      <!-- Squelched Mud Ridge around footprint -->
+      <path d="M 215,350 Q 255,325 285,355 Q 275,395 235,398 Z" fill="#2a201c" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+      <!-- Puddle seepage inside track -->
+      <ellipse cx="250" cy="365" rx="16" ry="9" fill="#0F2618" stroke="#1b1410" stroke-width="4"/>
+      <!-- Heel Impression -->
+      <ellipse cx="242" cy="385" rx="13" ry="11" fill="#140f0d" stroke="#1b1410" stroke-width="5"/>
+      <!-- Sole Impression -->
+      <path d="M 238,375 C 230,360 234,342 247,335 C 260,328 268,340 266,358 C 263,372 250,380 238,375 Z" fill="#140f0d" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+      <!-- Moon Glint on Slick Wet Mud Ridge -->
+      <path d="M 245,335 Q 258,333 266,346" fill="none" stroke="#D4AC0D" stroke-width="5" stroke-linecap="round"/>
+      <path d="M 232,388 Q 242,395 252,387" fill="none" stroke="#D4AC0D" stroke-width="4" stroke-linecap="round"/>
+      <!-- Toes pressed deep into silt -->
+      <circle cx="252" cy="324" r="5" fill="#140f0d" stroke="#1b1410" stroke-width="4"/>
+      <circle cx="262" cy="326" r="4.5" fill="#140f0d" stroke="#1b1410" stroke-width="4"/>
+      <circle cx="270" cy="331" r="4" fill="#140f0d" stroke="#1b1410" stroke-width="4"/>
+      <circle cx="277" cy="337" r="3.5" fill="#140f0d" stroke="#1b1410" stroke-width="4"/>
+      <circle cx="282" cy="344" r="3" fill="#140f0d" stroke="#1b1410" stroke-width="4"/>
+    </g>
+
+    <!-- Clumps of Wet Mud & Smooth River Stones along bank -->
+    <path d="M 95,275 Q 115,260 130,278 Q 110,290 95,275 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <ellipse cx="112" cy="273" rx="8" ry="4" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+    
+    <path d="M 295,245 Q 312,235 325,250 Q 310,260 295,245 Z" fill="#3a2f2b" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    
+    <!-- Slick Mud Trickles / Water Runnels into River -->
+    <path d="M 145,360 Q 125,368 115,385" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 146,360 Q 128,367 118,383" fill="none" stroke="#284c3a" stroke-width="3" stroke-linecap="round"/>
+    
+    <path d="M 205,365 Q 170,380 152,400" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 203,366 Q 172,380 155,400" fill="none" stroke="#284c3a" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Small Mud Sedge near Water Margin -->
+    <path d="M 125,350 Q 132,320 138,312 Q 136,332 135,352 Z" fill="#0F2618" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 134,352 Q 146,325 158,318 Q 148,338 142,355 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+</svg>

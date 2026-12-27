@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Background Storm Water Crest (Back) -->
+  <path d="M-10,270 Q40,240 100,260 T220,250 T330,230 T410,260 L410,360 L-10,360 Z" fill="#05120B" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M-10,285 Q50,260 120,280 T250,265 T410,280 L410,380 L-10,380 Z" fill="#13271d" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Tilted Floating Brass Vessel (Half-sunk, tilted left-to-right) -->
+  <g transform="rotate(-14 200 210)">
+    <!-- Vessel Outer Shadow/Back Rim -->
+    <ellipse cx="205" cy="140" rx="120" ry="42" fill="#5a3d0f" stroke="#1b1410" stroke-width="5"/>
+    <!-- Vessel Inner Dark Cavity -->
+    <ellipse cx="205" cy="144" rx="110" ry="34" fill="#382405" stroke="#1b1410" stroke-width="5"/>
+    
+    <!-- Water / Mud collected inside vessel -->
+    <path d="M102,148 Q150,175 210,172 Q270,169 308,142 Q300,165 250,176 Q190,178 102,148 Z" fill="#1b2e23" stroke="#1b1410" stroke-width="4"/>
+    
+    <!-- Floating Ritual Hibiscus Petals inside water of vessel -->
+    <path d="M150,158 C145,150 160,146 168,154 C175,148 185,156 179,164 C185,172 174,178 167,171 C160,177 150,170 153,163 Z" fill="#E74C3C" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="166" cy="161" r="3" fill="#f4d03f" stroke="#1b1410" stroke-width="2"/>
+    
+    <!-- Vessel Main Body Shadow (Cel shade) -->
+    <path d="M85,140 C80,210 110,270 205,275 C300,270 330,210 325,140 C300,170 250,185 205,185 C160,185 110,170 85,140 Z" fill="#a06b13" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    
+    <!-- Vessel Main Body (Base Brass Yellow) -->
+    <path d="M85,140 C80,200 115,255 195,260 C175,225 155,180 160,140 Z" fill="#de9b26" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M160,140 C155,185 175,230 195,260 C275,255 325,200 325,140 C290,175 245,185 205,185 C170,185 130,170 85,140 Z" fill="#eab33a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    
+    <!-- Front Rim of Vessel -->
+    <path d="M85,140 C110,168 155,182 205,182 C255,182 300,168 325,140 C305,158 260,172 205,172 C150,172 105,158 85,140 Z" fill="#f7cf68" stroke="#1b1410" stroke-width="5"/>
+    
+    <!-- Embossed Ritual Metal Rib / Band -->
+    <path d="M96,170 C125,205 165,220 205,220 C245,220 285,205 314,170" fill="none" stroke="#1b1410" stroke-width="5"/>
+    <path d="M106,183 C135,215 168,230 205,230 C242,230 275,215 304,183" fill="none" stroke="#7a4a08" stroke-width="4"/>
+
+    <!-- Sacred Red Vermilion / Sindoor Stain on Brass -->
+    <path d="M210,182 Q215,215 225,225 Q235,220 230,195 Q238,208 245,212 Q240,182 210,182 Z" fill="#E74C3C" stroke="#1b1410" stroke-width="4"/>
+    
+    <!-- Vessel Side Ring / Handle (Right) -->
+    <path d="M322,155 C345,155 352,180 332,192 C324,185 324,168 322,155 Z" fill="#a06b13" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M332,165 C340,165 342,176 333,180 Z" fill="#1b1410"/>
+  </g>
+
+  <!-- Dirty Storm Water Middle Wave (Lapping onto the tilted bowl) -->
+  <path d="M-10,295 Q60,285 110,310 Q160,330 220,300 Q280,270 340,305 Q380,320 410,295 L410,370 L-10,370 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  
+  <!-- Wave Murk Cel-Shade Layer -->
+  <path d="M45,315 Q100,295 150,322 T270,305 T375,310 L395,335 Q320,345 250,320 T110,345 Q60,340 45,315 Z" fill="#1c372a" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Submerged Driftwood / Broken Bamboo Stick -->
+  <polygon points="50,290 140,325 135,335 45,300" fill="#5a4232" stroke="#1b1410" stroke-width="5"/>
+  <polygon points="50,290 95,308 92,315 45,300" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+  <line x1="70" y1="298" x2="125" y2="320" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Floating Torn Sacred Banana Leaf Piece -->
+  <path d="M260,315 C290,300 330,305 350,325 C330,328 315,322 305,330 C295,322 280,332 260,315 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M265,317 C285,310 310,313 335,324" fill="none" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Floating Storm Debris: Coconut Husk Fragment -->
+  <path d="M25,330 Q40,315 60,325 Q65,345 40,350 Q20,345 25,330 Z" fill="#64483a" stroke="#1b1410" stroke-width="5"/>
+  <path d="M30,332 Q45,325 55,332" fill="none" stroke="#7a6650" stroke-width="4"/>
+
+  <!-- Storm Water Spume / Dirty Foam Shapes Around Vessel -->
+  <path d="M120,295 Q135,280 155,295 Q175,282 190,300 Q170,308 145,302 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+  <path d="M225,285 Q245,270 265,288 Q280,278 295,290 Q275,300 245,295 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Floating Sacred Red Hibiscus (Jaba Phool) Half-Submerged -->
+  <g transform="translate(195, 320) rotate(15)">
+    <!-- Hibiscus Petals -->
+    <path d="M0,0 C-15,-15 -25,-5 -15,10 C-30,15 -25,30 -10,25 C-5,40 15,35 15,20 C30,22 30,5 15,0 C20,-15 5,-20 0,0 Z" fill="#E74C3C" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Petal Inner Shadow -->
+    <path d="M-5,3 C-10,-5 -3,-10 0,0 C5,-8 10,-3 8,3 C15,5 12,12 5,10 C3,16 -5,15 -3,8 C-10,10 -12,5 -5,3 Z" fill="#9c1c1c" stroke="#1b1410" stroke-width="4"/>
+    <!-- Stamen -->
+    <path d="M2,2 Q12,-8 22,-12" fill="none" stroke="#f4d03f" stroke-width="4"/>
+    <circle cx="23" cy="-13" r="3" fill="#E74C3C" stroke="#1b1410" stroke-width="3"/>
+  </g>
+
+  <!-- Foreground Major Storm Water Wave (Base Touching y=400) -->
+  <path d="M-10,345 Q40,320 100,340 T220,335 T320,325 Q370,335 410,320 L410,400 L-10,400 Z" fill="#05120B" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  
+  <!-- Foreground Deep Water Surge Swell -->
+  <path d="M-10,365 Q70,345 150,370 T310,355 Q370,360 410,345 L410,400 L-10,400 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  
+  <!-- Front Foam Crests / Churn Lines -->
+  <path d="M30,375 Q70,355 120,370" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+  <path d="M35,372 Q70,357 115,368" fill="none" stroke="#7a6650" stroke-width="4" stroke-linecap="round"/>
+
+  <path d="M180,380 Q240,360 290,380" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+  <path d="M185,377 Q240,363 285,378" fill="none" stroke="#7a6650" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Floating Sacred Thread / Red Roli Twine in Foreground -->
+  <path d="M130,388 Q150,375 170,390 T210,385" fill="none" stroke="#E74C3C" stroke-width="5" stroke-linecap="round"/>
+  <path d="M132,388 Q150,377 170,390 T208,385" fill="none" stroke="#1b1410" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Murky Water Surface Ripple Lines -->
+  <ellipse cx="70" cy="396" rx="35" ry="4" fill="#05120B" stroke="#1b1410" stroke-width="4"/>
+  <ellipse cx="340" cy="392" rx="45" ry="5" fill="#05120B" stroke="#1b1410" stroke-width="4"/>
+</svg>

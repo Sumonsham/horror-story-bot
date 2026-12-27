@@ -1,27 +1,5 @@
 [
  {
-  "at": "2026-12-20T11:28",
-  "kind": "horror",
-  "score": 2.0,
-  "faults": {
-   "scale": 1,
-   "story": 9,
-   "frame": 3,
-   "broken": 2,
-   "mood": 2
-  },
-  "notes": [
-   "Character stands awkwardly intersected with stool",
-   "Shows exterior bus stop instead of moving bus interior",
-   "Awkward extreme close-up showing only disembodied cartoon legs",
-   "Severely cropped frame showing random exterior panel and dangling limb",
-   "Shows flat side exterior of bus instead of tense interior scene",
-   "Completely misplaced abstract zoom of yellow bus stripe",
-   "Exterior shot of a completely different blue bus instead of dark cabin interior",
-   "Cheerfully bright daytime colors for a terrifying midnight horror scene"
-  ]
- },
- {
   "at": "2026-12-21T05:32",
   "kind": "horror",
   "score": 8.0,
@@ -143,5 +121,12 @@
    "Rain effect shown indoors or incorrectly for the scene.",
    "Background doesn't match the narration of the canal scene."
   ]
+ },
+ {
+  "at": "2026-12-27T12:18",
+  "kind": "horror",
+  "score": 8.0,
+  "faults": {},
+  "notes": []
  }
 ]

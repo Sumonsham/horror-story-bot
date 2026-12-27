@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Bengali Cartoon Style: Flying Thatch Roof in Storm at Night -->
+
+  <!-- BASE: Damaged Thatched Roof Eaves & Bamboo Framework (Touching y=400) -->
+  <g id="roof-base">
+    <!-- Deep night interior roof shadow -->
+    <path d="M 40,400 L 40,375 Q 120,380 200,370 Q 290,385 365,372 L 365,400 Z" fill="#05120B" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Bamboo structural poles -->
+    <path d="M 70,400 L 95,350 L 115,355 L 90,400 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 85,368 L 105,373" stroke="#1b1410" stroke-width="4"/>
+    <path d="M 310,400 L 285,345 L 265,352 L 290,400 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 295,365 L 275,372" stroke="#1b1410" stroke-width="4"/>
+    <path d="M 45,385 L 355,360 L 350,345 L 40,370 Z" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Lower Thatch Layer (Dark under-straw) -->
+    <path d="M 30,382 Q 70,360 110,365 Q 130,340 160,365 Q 210,345 250,362 Q 290,340 330,360 Q 360,345 375,375 L 360,385 Q 320,370 280,380 Q 230,368 180,382 Q 130,370 80,388 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Torn Red Fastening Rope / Gamchha Ties -->
+    <path d="M 90,365 C 95,350 110,345 115,360 C 118,370 100,380 90,365 Z" fill="#E74C3C" stroke="#1b1410" stroke-width="4"/>
+    <path d="M 115,355 Q 130,340 145,352 Q 135,365 118,362 Z" fill="#E74C3C" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 280,358 Q 295,340 310,355 Q 295,370 280,358 Z" fill="#E74C3C" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Snapped flapping red rope end -->
+    <path d="M 305,348 Q 330,335 340,310 Q 330,318 322,330 Q 310,335 298,350 Z" fill="#E74C3C" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Main Roof Thatch Edge (Violently fraying upwards) -->
+    <path d="M 25,375 Q 50,335 75,350 Q 95,320 120,345 Q 145,310 175,340 Q 215,315 245,340 Q 285,305 315,335 Q 350,320 375,355 L 360,370 Q 330,345 300,358 Q 260,335 220,355 Q 180,335 140,360 Q 100,340 60,368 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    
+    <!-- Yellow straw fringe jagged details at the ripping base -->
+    <path d="M 50,360 L 60,335 L 72,352 L 85,325 L 98,348 L 115,320 L 128,345 L 140,330 L 150,350 Z" fill="#d49b28" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 230,345 L 245,315 L 258,338 L 275,310 L 290,335 L 310,312 L 325,340 Z" fill="#d49b28" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+
+  <!-- WIND GUSTS & SWIRLING NIGHT AIR (Cel-shaded teal/night-green curves) -->
+  <g id="wind-gusts">
+    <path d="M 330,310 Q 270,270 200,285 Q 130,300 95,260 Q 75,230 90,195 Q 100,225 130,235 Q 185,250 245,230 Q 305,210 330,260 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 90,185 Q 110,130 180,115 Q 260,100 290,50 Q 270,80 220,95 Q 150,110 115,145 Q 95,170 90,185 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+
+  <!-- FLYING STRAW CLUSTERS (SWIRLING UPWARDS IN VIOLENT GUST) -->
+
+  <!-- Low Swirl: Large ripping clump lifting off roof (Right to Center) -->
+  <g id="thatch-clump-low">
+    <!-- Under shade -->
+    <path d="M 240,305 C 220,290 190,280 160,265 C 190,260 220,265 245,280 C 265,265 285,270 300,250 C 295,275 275,290 270,305 Z" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Straw Body -->
+    <path d="M 235,300 Q 185,275 145,265 Q 170,250 215,260 Q 240,240 275,245 Q 260,265 285,270 Q 260,285 235,300 Z" fill="#d49b28" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Yellow highlights/straw teeth -->
+    <path d="M 145,265 Q 185,258 220,268 L 195,255 Z" fill="#f1c40f" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 215,260 Q 250,245 280,248 L 255,245 Z" fill="#f1c40f" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Frayed straw ends sticking out -->
+    <path d="M 160,263 L 130,255 L 150,268 L 120,265 L 145,273 Z" fill="#e5aa32" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 270,245 L 305,230 L 285,250 L 315,245 L 280,260 Z" fill="#e5aa32" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Mid-Left Swirl: Twisted Flying Sheaf ripping upward -->
+  <g id="thatch-clump-mid-left">
+    <!-- Snapped red tying strand fluttering with clump -->
+    <path d="M 130,225 Q 110,230 85,245 Q 90,230 115,215 Q 125,210 135,218 Z" fill="#E74C3C" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Dark shade core -->
+    <path d="M 95,230 C 70,210 65,170 80,140 C 95,160 110,175 130,185 C 120,205 110,220 95,230 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Main Straw Body -->
+    <path d="M 105,220 C 80,195 78,160 90,135 Q 105,155 125,168 C 140,150 160,145 175,130 C 160,160 145,185 135,210 Q 120,215 105,220 Z" fill="#d49b28" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Cel Shade Overlay -->
+    <path d="M 105,220 C 95,200 90,175 98,150 C 108,165 125,175 135,210 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Sharp spikes (Thatch tips) -->
+    <path d="M 90,135 L 85,110 L 102,132 L 105,105 L 118,135 Z" fill="#f1c40f" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 175,130 L 195,110 L 175,138 L 205,125 L 168,148 Z" fill="#f1c40f" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Center Cyclone: Violent arching clump whipped across center -->
+  <g id="thatch-clump-center">
+    <path d="M 170,190 Q 230,170 275,185 Q 230,195 190,215 Z" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 180,180 Q 235,155 295,165 Q 260,185 210,200 Q 185,205 160,210 Q 165,190 180,180 Z" fill="#e5aa32" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 295,165 L 330,155 L 305,173 L 335,175 L 290,182 Z" fill="#f1c40f" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 180,180 L 155,175 L 170,188 L 140,190 L 165,198 Z" fill="#d49b28" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Whipping red string -->
+    <path d="M 220,185 Q 245,175 255,155 Q 260,170 240,185 Z" fill="#E74C3C" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Upper Vortex: Huge exploding straw burst (Top-Center & Right) -->
+  <g id="thatch-clump-high">
+    <!-- Dark cel-shade layer behind -->
+    <path d="M 170,110 Q 210,80 270,75 Q 240,95 215,115 Q 260,105 290,115 C 265,130 230,135 195,135 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Yellow main burst -->
+    <path d="M 160,100 Q 220,65 285,60 Q 255,85 230,105 Q 275,90 310,100 C 275,120 235,125 185,120 Q 165,110 160,100 Z" fill="#f1c40f" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Top cel-shade accent -->
+    <path d="M 185,120 Q 235,125 275,120 C 260,110 240,105 215,110 Q 185,115 185,120 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Jagged wind torn ends pointing top right -->
+    <path d="M 285,60 L 320,35 L 300,62 L 335,50 L 305,72 Z" fill="#f1c40f" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 310,100 L 345,95 L 320,110 L 348,118 L 310,120 Z" fill="#e5aa32" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 160,100 L 130,85 L 152,102 L 135,112 L 160,115 Z" fill="#e5aa32" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Highest Gust: Small clump tearing into the dark night sky -->
+  <g id="thatch-clump-top">
+    <path d="M 240,45 Q 270,20 305,15 Q 285,32 270,42 Q 295,38 315,45 Q 285,55 255,55 Z" fill="#d49b28" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 305,15 L 330,5 L 315,22 L 340,18 L 315,32 Z" fill="#f1c40f" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+
+  <!-- LOOSE FLYING STRAWS & DEBRIS (Scattered dynamic motion) -->
+  <!-- Low level flying straws -->
+  <path d="M 80,310 L 115,295 L 105,305 L 125,300 L 85,320 Z" fill="#f1c40f" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 150,330 Q 170,305 200,315 L 180,325 Z" fill="#d49b28" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 330,285 L 365,270 L 345,285 L 370,290 L 335,298 Z" fill="#f1c40f" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Mid level flying straws -->
+  <path d="M 55,205 Q 75,175 60,150 Q 70,175 80,195 Z" fill="#e5aa32" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 140,155 L 175,140 L 155,152 L 180,150 L 145,165 Z" fill="#f1c40f" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 210,230 L 245,215 L 225,230 L 250,232 L 215,242 Z" fill="#f1c40f" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 310,210 Q 345,195 360,170 Q 345,195 320,215 Z" fill="#d49b28" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- High level flying straws -->
+  <path d="M 110,95 Q 140,75 135,50 Q 140,75 125,95 Z" fill="#f1c40f" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 180,60 L 210,40 L 195,55 L 220,50 L 185,68 Z" fill="#f1c40f" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 320,75 L 355,60 L 335,75 L 360,78 L 325,85 Z" fill="#e5aa32" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 215,25 L 245,15 L 230,28 L 250,26 L 220,38 Z" fill="#f1c40f" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Snapped Red Binding Strips fluttering in high winds -->
+  <path d="M 175,85 Q 160,65 145,70 Q 155,80 168,92 Z" fill="#E74C3C" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 270,140 Q 295,130 305,145 Q 290,145 275,150 Z" fill="#E74C3C" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+</svg>

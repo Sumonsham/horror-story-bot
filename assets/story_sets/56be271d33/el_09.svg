@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Deep Night River Base Shadows -->
+  <g id="river-shadows">
+    <path d="M -10,340 C 60,330 110,355 180,345 C 260,335 320,350 410,335 L 410,400 L -10,400 Z"
+          fill="#091B11" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <path d="M 20,365 C 90,355 170,375 250,362 C 320,350 370,368 410,360 L 410,400 L 20,400 Z"
+          fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <!-- Stylized Bengali TV Muddy River Shelf -->
+    <path d="M -10,378 Q 45,365 110,374 Q 185,385 270,370 Q 345,360 410,376 L 410,400 L -10,400 Z"
+          fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <path d="M 60,388 Q 140,376 220,388 Q 310,378 410,388 L 410,400 L 60,400 Z"
+          fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+  </g>
+
+  <!-- Deep Background Fog Wall (Shadow Tone) -->
+  <g id="fog-wall-backdrop">
+    <path d="M 20,330 C 10,280 25,230 65,210 C 100,190 120,205 140,180 C 170,140 230,145 260,185 C 290,165 340,180 350,225 C 375,235 395,275 385,325 Z"
+          fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <!-- Fog billow cut-shades -->
+    <path d="M 70,220 C 110,210 145,235 175,215 C 210,195 245,220 280,205 C 315,225 345,220 365,255 C 350,285 310,295 265,280 C 210,265 160,285 110,270 C 80,260 70,235 70,220 Z"
+          fill="#091B11" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+  </g>
+
+  <!-- Dense Misty Fog Bank - Main Massive Layer (Pale Blue-Grey Cartoon Puffs) -->
+  <g id="dense-mist-layer-back">
+    <!-- Huge Billow Left -->
+    <path d="M -10,310 C -15,240 25,180 75,170 C 120,160 145,190 170,165 C 210,125 280,135 305,185 C 345,175 390,205 405,260 C 415,300 395,335 380,350 C 330,320 270,335 220,310 C 160,325 100,310 40,335 Z"
+          fill="#859994" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+    <!-- Massive Central Pale Misty Wall -->
+    <path d="M 15,290 C 20,210 65,150 125,145 C 155,142 175,160 205,135 C 245,100 305,115 325,165 C 360,160 395,190 405,235 C 415,280 390,320 365,330 C 320,300 255,310 210,290 C 150,305 95,290 45,315 Z"
+          fill="#a4b8b3" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+    <!-- Foreground Dense Pale Fog Roll -->
+    <path d="M -10,270 C -5,195 45,145 105,140 C 145,135 165,155 195,130 C 235,95 295,110 315,155 C 350,150 380,180 385,220 C 390,260 360,290 330,300 C 275,275 220,285 175,270 C 120,285 65,270 20,295 Z"
+          fill="#c2d4cf" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  </g>
+
+  <!-- Bamboo River Marker Stakes & Warning Post (Piercing the Mist) -->
+  <g id="river-posts">
+    <!-- Slanted Bamboo Stake Rear -->
+    <path d="M 115,360 L 100,230 L 112,228 L 127,360 Z"
+          fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <line x1="104" y1="265" x2="116" y2="263" stroke="#1b1410" stroke-width="4" />
+    <line x1="108" y1="305" x2="120" y2="303" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Main Warning Post with Crimson Bengali Cloth Marker -->
+    <path d="M 80,390 L 68,175 L 82,173 L 95,390 Z"
+          fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <!-- Post Cel Shade -->
+    <path d="M 68,175 L 75,174 L 88,390 L 80,390 Z"
+          fill="#5a4232" stroke="#1b1410" stroke-width="4" />
+    <!-- Bamboo Nodes -->
+    <line x1="71" y1="220" x2="84" y2="218" stroke="#1b1410" stroke-width="4" />
+    <line x1="74" y1="270" x2="87" y2="268" stroke="#1b1410" stroke-width="4" />
+    <line x1="78" y1="325" x2="91" y2="323" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Red Marker Cloth (#C0392B) Piercing Fog Wall -->
+    <path d="M 72,190 Q 50,195 38,180 Q 25,200 45,215 Q 60,225 74,208 Z"
+          fill="#C0392B" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <path d="M 72,190 C 60,195 50,205 45,215 C 55,210 65,205 74,208 Z"
+          fill="#962d22" stroke="#1b1410" stroke-width="4" />
+    <!-- Tied Binding Rope -->
+    <rect x="69" y="196" width="15" height="7" rx="3"
+          fill="#7a6650" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Right Clustered Mooring Poles -->
+    <path d="M 305,375 L 320,240 L 332,242 L 318,375 Z"
+          fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <path d="M 326,380 L 340,265 L 350,267 L 338,380 Z"
+          fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <line x1="312" y1="285" x2="324" y2="287" stroke="#1b1410" stroke-width="4" />
+    <line x1="316" y1="325" x2="328" y2="327" stroke="#1b1410" stroke-width="4" />
+  </g>
+
+  <!-- Middle Thick Fog Cloud Scrolls (Rolling Frontward) -->
+  <g id="dense-mist-scrolls">
+    <!-- Left Mid Swirl -->
+    <path d="M -15,260 C 25,245 45,215 80,220 C 115,225 130,255 165,250 C 200,245 220,220 250,230 C 285,240 305,275 340,270 C 375,265 400,240 415,255 L 415,310 C 365,305 320,330 265,315 C 205,300 155,325 95,310 C 45,325 15,300 -15,310 Z"
+          fill="#d5e5e0" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+    <!-- Inner Volumetric Shadow on Mist -->
+    <path d="M 35,270 C 70,260 100,275 135,265 C 180,250 215,275 255,265 C 295,255 330,285 375,275 C 345,305 295,300 255,310 C 205,320 165,295 115,305 C 75,315 50,295 35,270 Z"
+          fill="#a4b8b3" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Highlight Crests of Fog -->
+    <path d="M 160,250 C 180,230 210,230 230,245 C 215,255 185,260 160,250 Z"
+          fill="#eaf3f0" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <path d="M 60,230 C 75,215 105,220 115,235 C 95,245 75,245 60,230 Z"
+          fill="#eaf3f0" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+  </g>
+
+  <!-- Foreground Low Crawling River Mist Tendrils -->
+  <g id="crawling-ground-mist">
+    <!-- Low Floating Fog Billow 1 -->
+    <path d="M 120,335 C 150,315 190,315 215,330 C 240,315 285,315 310,335 C 335,320 375,325 395,345 C 360,360 320,350 280,362 C 235,350 190,365 145,350 C 125,358 110,345 120,335 Z"
+          fill="#c2d4cf" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+    <!-- Cel Shade inside Low Fog -->
+    <path d="M 165,342 C 190,330 220,332 245,342 C 275,332 315,338 340,350 C 305,358 265,354 235,360 C 195,354 175,358 165,342 Z"
+          fill="#859994" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Low Floating Fog Puff Left -->
+    <path d="M -10,350 C 15,330 50,330 75,345 C 100,335 130,340 145,360 C 115,372 75,368 45,375 C 15,370 -5,375 -10,350 Z"
+          fill="#d5e5e0" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  </g>
+
+  <!-- Night River Details: Reeds & Water Cutouts Touching y=400 -->
+  <g id="riverbank-plants-and-water">
+    <!-- Dark Mud Clump / River Spits -->
+    <path d="M 0,385 Q 40,372 85,385 Q 120,395 150,388 L 150,400 L 0,400 Z"
+          fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <path d="M 230,390 Q 280,378 340,385 Q 380,380 405,392 L 405,400 L 230,400 Z"
+          fill="#091B11" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+    <!-- Cartoon River Wetland Reeds / Hogla Grass Spikes in #284c3a & #091B11 -->
+    <!-- Left Reed Cluster -->
+    <path d="M 18,390 L 12,325 L 24,390 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" />
+    <path d="M 26,395 L 30,310 L 38,395 Z" fill="#091B11" stroke="#1b1410" stroke-width="4" />
+    <path d="M 37,398 L 48,330 L 52,398 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Center-Right Reed Cluster -->
+    <path d="M 265,395 L 258,340 L 273,395 Z" fill="#091B11" stroke="#1b1410" stroke-width="4" />
+    <path d="M 276,400 L 282,320 L 292,400 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" />
+    <path d="M 293,400 L 305,335 L 309,400 Z" fill="#091B11" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Stylized Flat River Ripple Bars Touching Bottom Base -->
+    <path d="M 110,394 L 175,394" stroke="#1b1410" stroke-width="5" stroke-linecap="round" />
+    <path d="M 125,394 L 160,394" stroke="#a4b8b3" stroke-width="3" stroke-linecap="round" />
+    <path d="M 330,395 L 375,395" stroke="#1b1410" stroke-width="5" stroke-linecap="round" />
+    <path d="M 340,395 L 365,395" stroke="#859994" stroke-width="3" stroke-linecap="round" />
+  </g>
+</svg>

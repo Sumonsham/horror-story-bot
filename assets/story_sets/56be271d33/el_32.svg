@@ -1,0 +1,206 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Far Riverbank & Silhouette Trees -->
+  <g id="distant-bank">
+    <!-- Far Trees Left -->
+    <path d="M -10,195 C 10,175 25,170 45,180 C 60,160 85,160 100,175 C 115,165 135,170 145,185 C 155,195 150,210 140,215 L -10,215 Z" 
+          fill="#1E3B29" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 15,182 C 30,172 45,175 55,188" 
+          fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 75,168 C 88,166 98,175 102,185" 
+          fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Far Trees Right -->
+    <path d="M 260,205 C 275,175 300,170 320,185 C 335,165 365,168 380,182 C 395,175 410,180 415,200 L 415,220 L 255,220 C 255,212 257,208 260,205 Z" 
+          fill="#1E3B29" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 285,185 C 300,178 312,185 318,195" 
+          fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 340,174 C 355,172 368,180 372,192" 
+          fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Far Low Muddy Shoreline -->
+    <path d="M -10,210 Q 90,205 200,212 Q 310,206 415,214 L 415,228 Q 280,222 200,225 Q 80,220 -10,226 Z" 
+          fill="#5e4636" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Quiet Morning River Water Surface -->
+  <g id="river-water">
+    <!-- Deep Water Base -->
+    <path d="M -10,224 Q 120,218 200,223 Q 320,218 415,223 L 415,355 Q 260,370 200,358 Q 110,368 -10,355 Z" 
+          fill="#3B6978" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Water Tone / Current Waves (Cel Shading) -->
+    <path d="M -10,250 Q 80,242 160,252 Q 260,242 415,250 L 415,268 Q 280,258 180,268 Q 90,258 -10,266 Z" 
+          fill="#2E525E" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <path d="M -10,290 Q 90,278 220,290 Q 330,280 415,292 L 415,310 Q 300,300 190,310 Q 70,300 -10,312 Z" 
+          fill="#2E525E" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Morning Sun Water Reflection Strips -->
+    <ellipse cx="210" cy="236" rx="45" ry="5" fill="#F5CBA7" stroke="#1b1410" stroke-width="4"/>
+    <ellipse cx="180" cy="248" rx="65" ry="6" fill="#F5CBA7" stroke="#1b1410" stroke-width="4"/>
+    <ellipse cx="225" cy="262" rx="80" ry="7" fill="#F5CBA7" stroke="#1b1410" stroke-width="4"/>
+    <ellipse cx="170" cy="278" rx="95" ry="7" fill="#F5CBA7" stroke="#1b1410" stroke-width="4"/>
+    <ellipse cx="230" cy="298" rx="75" ry="7" fill="#F5CBA7" stroke="#1b1410" stroke-width="4"/>
+    <ellipse cx="160" cy="318" rx="50" ry="6" fill="#F5CBA7" stroke="#1b1410" stroke-width="4"/>
+    <ellipse cx="240" cy="334" rx="35" ry="5" fill="#F5CBA7" stroke="#1b1410" stroke-width="4"/>
+  </g>
+
+  <!-- Background Soft Orange Morning Fog Layer -->
+  <g id="distant-mist">
+    <!-- Back Low Mist Bank (Darker cel shade tone) -->
+    <path d="M 20,205 C 30,190 55,188 70,198 C 85,185 115,185 130,198 C 150,188 180,192 190,206 C 210,192 245,194 260,208 C 280,195 315,196 330,210 C 350,198 380,205 395,218 L 395,232 L 20,232 Z" 
+          fill="#b0906c" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Back Low Mist Bank (Soft Orange Tint) -->
+    <path d="M -10,210 C 10,194 35,192 50,204 C 70,190 100,190 118,202 C 140,192 170,194 185,208 C 205,194 235,196 250,210 C 270,198 305,200 320,214 C 340,202 370,208 385,224 L 415,224 L 415,238 L -10,238 Z" 
+          fill="#F5CBA7" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Main Rising Morning Mist / Fog Billows -->
+  <g id="mid-rising-mist">
+    <!-- Left Rising Mist Tendril & Cloud -->
+    <path d="M -10,285 C 10,285 25,272 40,272 C 60,272 70,250 92,250 C 115,250 128,262 145,262 C 162,262 175,250 195,258 C 210,265 210,280 195,290 C 175,302 140,295 115,305 C 90,315 50,305 -10,315 Z" 
+          fill="#F5CBA7" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Cel Shade inside Left Mist -->
+    <path d="M 15,286 C 30,278 50,280 65,288 C 85,270 120,275 135,288 C 150,282 170,285 180,294 C 160,300 135,296 115,305 C 80,312 40,302 15,286 Z" 
+          fill="#b0906c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 50,265 C 65,256 82,258 92,268" 
+          fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Large Center-Right Rising Mist Form -->
+    <!-- Base Shadow of Mid Mist -->
+    <path d="M 160,265 C 175,235 210,230 230,248 C 250,225 290,225 310,245 C 330,232 365,238 375,260 C 395,258 415,270 415,290 L 415,315 C 385,315 365,300 340,305 C 315,310 295,295 270,300 C 240,305 210,290 185,302 C 165,310 145,295 145,280 C 145,270 152,266 160,265 Z" 
+          fill="#b0906c" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Main Pale Morning Cloud Body -->
+    <path d="M 150,258 C 168,225 205,220 226,238 C 246,215 288,214 308,235 C 328,220 365,226 376,248 C 396,246 415,258 415,280 L 415,305 C 385,302 365,288 338,294 C 312,300 292,284 266,290 C 238,296 208,280 182,292 C 158,300 138,282 140,268 C 140,262 145,259 150,258 Z" 
+          fill="#F5CBA7" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    
+    <!-- Swirl details on center mist -->
+    <path d="M 185,246 C 200,236 218,242 225,252" 
+          fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 262,234 C 280,225 300,232 305,245" 
+          fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 335,242 C 350,236 365,242 372,254" 
+          fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Low Floating Mist Ribbon Spanning Foreground -->
+    <path d="M 45,335 C 70,320 105,322 125,332 C 150,318 190,320 215,334 C 245,320 285,322 310,336 C 335,325 365,330 385,342 C 360,352 330,345 305,354 C 275,344 235,348 205,355 C 175,344 140,348 115,356 C 90,346 65,350 45,335 Z" 
+          fill="#F5CBA7" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 135,335 C 155,326 180,328 198,338" 
+          fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 235,334 C 255,326 275,328 290,338" 
+          fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Foreground Riverbank Touching Bottom Edge (y=400) -->
+  <g id="foreground-bank">
+    <!-- Lower Mud Bank Layer (Cel shadow) -->
+    <path d="M -10,358 Q 70,348 150,358 Q 230,346 310,356 Q 370,348 415,355 L 415,400 L -10,400 Z" 
+          fill="#5e4636" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Upper Mud Shelf Flat Tone -->
+    <path d="M -10,372 Q 60,362 140,370 Q 240,358 320,368 Q 380,360 415,366 L 415,400 L -10,400 Z" 
+          fill="#7c5640" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Mud Patches & Ground Details -->
+    <path d="M 40,388 Q 75,380 110,388 Q 75,394 40,388 Z" 
+          fill="#b0906c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 260,384 Q 295,376 330,384 Q 295,390 260,384 Z" 
+          fill="#b0906c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Riverbank Stones -->
+    <!-- Stone 1 -->
+    <path d="M 65,395 C 65,385 85,380 100,382 C 115,384 120,394 115,400 L 68,400 C 65,398 65,396 65,395 Z" 
+          fill="#b0906c" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 70,396 C 78,388 95,385 105,388" 
+          fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Stone 2 -->
+    <path d="M 195,396 C 195,388 210,384 225,385 C 238,386 245,393 242,400 L 196,400 C 195,398 195,397 195,396 Z" 
+          fill="#5e4636" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Stone 3 -->
+    <path d="M 335,392 C 335,384 350,378 368,380 C 382,382 390,392 388,400 L 338,400 C 335,397 335,394 335,392 Z" 
+          fill="#b0906c" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 342,392 C 352,385 365,384 375,387" 
+          fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Foreground Reeds, Cattails & Water Plants -->
+  <g id="foreground-plants">
+    <!-- Left Plant Cluster (Dark green shadow leaves behind) -->
+    <path d="M 5,385 C -5,340 0,290 15,260 C 20,290 22,340 25,385 Z" 
+          fill="#1E3B29" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 28,385 C 32,330 45,285 70,250 C 65,290 55,340 45,385 Z" 
+          fill="#1E3B29" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Left Plant Cluster (Vivid green main leaves in front) -->
+    <path d="M -8,390 C -12,350 -2,310 8,275 C 15,310 15,355 12,395 Z" 
+          fill="#3e5a42" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 16,395 C 18,340 28,300 48,270 C 45,310 38,355 30,398 Z" 
+          fill="#3e5a42" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 32,398 C 42,355 65,320 90,295 C 80,335 60,370 45,400 Z" 
+          fill="#3e5a42" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Left Cattail Stems & Heads -->
+    <path d="M 22,375 L 25,230" 
+          stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+    <!-- Cattail Head 1 -->
+    <rect x="20" y="240" width="10" height="38" rx="5" 
+          fill="#5e4636" stroke="#1b1410" stroke-width="4"/>
+    <path d="M 25,230 L 25,220" 
+          stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+
+    <path d="M 40,380 L 48,250" 
+          stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+    <!-- Cattail Head 2 -->
+    <rect x="43" y="260" width="10" height="35" rx="5" 
+          fill="#7c5640" stroke="#1b1410" stroke-width="4"/>
+    <path d="M 48,250 L 48,242" 
+          stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Right Plant Cluster (Dark green shadow leaves) -->
+    <path d="M 380,385 C 375,335 360,295 330,265 C 348,295 362,340 370,388 Z" 
+          fill="#1E3B29" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 400,385 C 405,335 400,285 382,255 C 395,290 405,335 410,388 Z" 
+          fill="#1E3B29" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Right Plant Cluster (Vivid green leaves in front) -->
+    <path d="M 365,395 C 355,350 338,315 315,285 C 335,320 350,360 358,400 Z" 
+          fill="#3e5a42" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 382,398 C 380,345 372,305 352,272 C 370,308 382,352 388,400 Z" 
+          fill="#3e5a42" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 402,400 C 405,355 412,320 422,290 C 418,330 412,370 410,400 Z" 
+          fill="#3e5a42" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Right Cattail Stem & Head -->
+    <path d="M 368,380 L 358,245" 
+          stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+    <rect x="353" y="255" width="10" height="38" rx="5" 
+          fill="#5e4636" stroke="#1b1410" stroke-width="4"/>
+    <path d="M 358,245 L 358,235" 
+          stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Center Low Grass Sprouts -->
+    <path d="M 145,375 C 140,360 132,350 125,345 C 135,355 142,368 146,378 Z" 
+          fill="#3e5a42" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 152,376 C 154,358 158,348 165,342 C 164,355 160,368 155,378 Z" 
+          fill="#3e5a42" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <path d="M 270,372 C 265,358 258,348 250,344 C 260,352 268,364 272,374 Z" 
+          fill="#3e5a42" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 278,373 C 282,356 288,346 295,340 C 293,354 288,365 282,375 Z" 
+          fill="#3e5a42" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Wisps of Mist Drifting Over Foreground Reeds -->
+  <g id="front-wisps">
+    <!-- Small Wisp Over Left Reeds -->
+    <path d="M 25,325 C 40,315 65,315 78,326 C 90,318 108,320 115,330 C 100,336 82,332 70,338 C 55,332 38,336 25,325 Z" 
+          fill="#F5CBA7" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    
+    <!-- Small Wisp Over Right Reeds -->
+    <path d="M 305,318 C 320,308 340,308 352,318 C 365,312 382,315 390,324 C 375,328 360,325 348,332 C 335,325 320,328 305,318 Z" 
+          fill="#F5CBA7" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+</svg>

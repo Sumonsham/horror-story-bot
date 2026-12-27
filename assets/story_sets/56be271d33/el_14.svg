@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Bengali Cartoon Ashram Hut (Night) -->
+
+  <!-- Ground Mound / Base -->
+  <path d="M 10 400 Q 120 365 200 365 Q 280 365 390 400 Z" fill="#0E2918" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  <path d="M 30 400 Q 130 373 200 373 Q 270 373 370 400 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+  <!-- Raised Mud Plinth -->
+  <path d="M 45 385 C 45 365 80 358 200 358 C 320 358 355 365 355 385 C 310 393 250 395 200 395 C 150 395 90 393 45 385 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  <path d="M 55 381 C 95 368 150 364 200 364 C 250 364 305 368 345 381 C 305 387 250 390 200 390 C 150 390 95 387 55 381 Z" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+  <!-- Main Mud Walls (Rounded Bengali Kutir shape) -->
+  <!-- Shadow/Darker Mud Wall Base -->
+  <path d="M 76 220 C 65 270 66 330 80 372 C 140 377 260 377 320 372 C 334 330 335 270 324 220 Z" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  <!-- Mud Wall Lit Area (Flat Cel Tone) -->
+  <path d="M 125 220 C 120 270 120 330 135 374 C 185 376 270 376 320 372 C 334 330 335 270 324 220 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+  <!-- Under-Eaves Cast Shadow on Mud Wall -->
+  <path d="M 73 222 C 130 236 270 236 327 222 C 320 248 80 248 73 222 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+  <!-- Bamboo Support Posts -->
+  <!-- Left Post -->
+  <rect x="85" y="224" width="10" height="146" rx="4" fill="#5a4232" stroke="#1b1410" stroke-width="4" />
+  <line x1="85" y1="265" x2="95" y2="265" stroke="#1b1410" stroke-width="4" />
+  <line x1="85" y1="315" x2="95" y2="315" stroke="#1b1410" stroke-width="4" />
+
+  <!-- Right Post -->
+  <rect x="305" y="224" width="10" height="146" rx="4" fill="#64483a" stroke="#1b1410" stroke-width="4" />
+  <line x1="305" y1="265" x2="315" y2="265" stroke="#1b1410" stroke-width="4" />
+  <line x1="305" y1="315" x2="315" y2="315" stroke="#1b1410" stroke-width="4" />
+
+  <!-- Left Window (Night Interior Glow) -->
+  <rect x="108" y="262" width="38" height="46" rx="5" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  <rect x="114" y="268" width="26" height="34" rx="3" fill="#F39C12" stroke="#1b1410" stroke-width="4" />
+  <!-- Window Bamboo Grids -->
+  <line x1="127" y1="268" x2="127" y2="302" stroke="#1b1410" stroke-width="4" />
+  <line x1="114" y1="285" x2="140" y2="285" stroke="#1b1410" stroke-width="4" />
+
+  <!-- Ashram Wall Niche (Khop) with Small Earthen Diya -->
+  <path d="M 268 284 C 268 266 294 266 294 284 L 294 306 L 268 306 Z" fill="#1b1410" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+  <!-- Clay Diya Lamp Base -->
+  <path d="M 273 304 Q 281 309 289 304 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+  <!-- Warm Diya Flame -->
+  <path d="M 281 294 Q 285 299 281 304 Q 277 299 281 294 Z" fill="#F39C12" stroke="#1b1410" stroke-width="3" />
+
+  <!-- Arched Ashram Hut Doorway -->
+  <!-- Outer Wooden Frame -->
+  <path d="M 166 373 L 166 270 C 166 240 234 240 234 270 L 234 373 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  <!-- Door Opening (Deep Night Interior) -->
+  <path d="M 174 373 L 174 274 C 174 249 226 249 226 274 L 226 373 Z" fill="#1b1410" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+  <!-- Warm Glow from Ashram Lantern on Floor -->
+  <polygon points="178,373 222,373 216,355 184,355" fill="#F39C12" stroke="#1b1410" stroke-width="3" />
+  <!-- Rolled Bamboo Door-Mat (Chik) at Top of Door -->
+  <rect x="168" y="258" width="64" height="16" rx="5" fill="#7a6650" stroke="#1b1410" stroke-width="4" />
+  <line x1="184" y1="258" x2="184" y2="274" stroke="#1b1410" stroke-width="3" />
+  <line x1="200" y1="258" x2="200" y2="274" stroke="#1b1410" stroke-width="3" />
+  <line x1="216" y1="258" x2="216" y2="274" stroke="#1b1410" stroke-width="3" />
+
+  <!-- Traditional Doorstep / Stone Slab -->
+  <path d="M 160 373 L 240 373 L 246 384 L 154 384 Z" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+  <!-- THATCHED ROOF (Bengali Drooping Curved Chala) -->
+
+  <!-- Roof Layer 1: Under-Thatch Solid Body -->
+  <path d="M 28 226 C 30 190 90 110 200 95 C 310 110 370 190 372 226 C 300 216 230 214 200 215 C 170 214 100 216 28 226 Z" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+  <!-- Roof Layer 2: Main Yellow Straw Mid-Section -->
+  <path d="M 40 210 C 55 155 110 100 200 90 C 290 100 345 155 360 210 C 295 198 235 198 200 200 C 165 198 105 198 40 210 Z" fill="#F39C12" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+  <!-- Roof Lower Tier Eaves / Overhanging Straw Tufts -->
+  <!-- Left Eaves Tufts (Shadowed side) -->
+  <path d="M 25 226 L 40 238 L 52 228 L 68 240 L 80 228 L 98 241 L 112 228 L 130 241 L 145 228 L 165 241 L 180 228 L 202 241" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  <!-- Right Eaves Tufts (Lit side) -->
+  <path d="M 198 241 L 220 228 L 235 241 L 252 228 L 270 241 L 285 228 L 305 241 L 320 228 L 336 240 L 348 228 L 362 238 L 375 226 L 360 212 L 200 214 L 40 212 Z" fill="#F39C12" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+  <!-- Roof Mid Tier Scalloped Straw Overhang -->
+  <path d="M 58 170 C 95 160 145 152 200 152 C 255 152 305 160 342 170" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round" />
+  <!-- Mid Tier Straw Fringe Tufts -->
+  <path d="M 52 168 L 68 180 L 80 168 L 100 180 L 115 168 L 138 180 L 155 168 L 178 180 L 200 168 L 222 180 L 245 168 L 265 180 L 285 168 L 302 180 L 320 168 L 334 180 L 348 168" fill="#F39C12" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+  <!-- Mid Tier Shadow Tone on Left -->
+  <path d="M 52 168 L 68 180 L 80 168 L 100 180 L 115 168 L 138 180 L 155 168 L 178 180 L 200 168 L 195 154 C 145 154 95 160 52 168 Z" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+  <!-- Upper Roof Cap / Top Tier Straw Layer -->
+  <path d="M 75 125 C 115 102 160 88 200 88 C 240 88 285 102 325 125 L 310 138 L 290 128 L 270 138 L 250 128 L 230 138 L 200 128 L 170 138 L 150 128 L 130 138 L 110 128 L 90 138 Z" fill="#F39C12" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  <!-- Top Tier Cel Shadow on Left -->
+  <path d="M 75 125 C 115 102 160 88 200 88 L 200 128 L 170 138 L 150 128 L 130 138 L 110 128 L 90 138 Z" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+  <!-- Roof Ridge / Bent Bamboo & Straw Ridgepole (Moth/Chura) -->
+  <!-- Arched Ridge Cap -->
+  <path d="M 95 95 C 130 76 170 70 200 70 C 230 70 270 76 305 95 C 270 85 230 80 200 80 C 170 80 130 85 95 95 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+  <!-- Center Top Straw Finial (Bengali Kalash/Straw Knot Top) -->
+  <path d="M 190 74 C 185 55 190 42 200 38 C 210 42 215 55 210 74 Z" fill="#F39C12" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  <ellipse cx="200" cy="62" rx="12" ry="5" fill="#7a6650" stroke="#1b1410" stroke-width="4" />
+  <path d="M 188 44 Q 200 34 212 44" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round" />
+
+  <!-- Decorative Thatch Ridge Ties (Tied Bamboo Splints) -->
+  <line x1="125" y1="84" x2="135" y2="100" stroke="#1b1410" stroke-width="4" stroke-linecap="round" />
+  <line x1="160" y1="75" x2="168" y2="92" stroke="#1b1410" stroke-width="4" stroke-linecap="round" />
+  <line x1="240" y1="75" x2="232" y2="92" stroke="#1b1410" stroke-width="4" stroke-linecap="round" />
+  <line x1="275" y1="84" x2="265" y2="100" stroke="#1b1410" stroke-width="4" stroke-linecap="round" />
+
+  <!-- Straw Texture Accent Blades on Roof -->
+  <path d="M 140 115 L 148 135 M 255 112 L 248 132" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round" />
+  <path d="M 105 180 L 112 198 M 295 180 L 288 198" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round" />
+
+  <!-- Foreground Night Foliage Grounding the Ashram Hut -->
+  <!-- Left Night Plants (Kochu Pata / Taro Leaves) -->
+  <path d="M 8 400 C 5 350 30 335 55 345 C 75 355 60 385 45 400 Z" fill="#0E2918" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  <path d="M 28 350 Q 42 368 45 400" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round" />
+
+  <path d="M 38 400 C 40 365 65 352 86 362 C 100 372 90 390 82 400 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  <path d="M 60 364 Q 72 380 75 400" fill="none" stroke="#1b1410" stroke-width="3" stroke-linecap="round" />
+
+  <!-- Right Night Plants (Tropical Leaf Clump) -->
+  <path d="M 392 400 C 395 355 365 340 342 350 C 322 360 335 385 348 400 Z" fill="#0E2918" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  <path d="M 368 352 Q 355 372 352 400" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round" />
+
+  <path d="M 358 400 C 355 370 332 360 315 370 C 302 380 312 392 318 400 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  <path d="M 334 370 Q 328 385 324 400" fill="none" stroke="#1b1410" stroke-width="3" stroke-linecap="round" />
+
+</svg>

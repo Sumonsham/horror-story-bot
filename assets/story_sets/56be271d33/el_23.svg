@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Bengali Cartoon Style: Mud Wall Surrounds with Night Tones -->
+  <g id="wall-surround">
+    <!-- Outer Hut Wall Shading -->
+    <path d="M 25 400 L 25 45 C 100 35 300 35 375 45 L 375 400 Z" fill="#1e382b" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 40 400 L 40 55 C 110 48 290 48 360 55 L 360 400 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    
+    <!-- Exposed Bengali Terracotta / Mud Bricks in Wall -->
+    <rect x="35" y="110" width="22" height="14" rx="2" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+    <rect x="35" y="132" width="26" height="15" rx="2" fill="#64483a" stroke="#1b1410" stroke-width="4"/>
+    <rect x="340" y="100" width="25" height="14" rx="2" fill="#64483a" stroke="#1b1410" stroke-width="4"/>
+    <rect x="344" y="122" width="22" height="15" rx="2" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+    <rect x="338" y="290" width="28" height="16" rx="2" fill="#64483a" stroke="#1b1410" stroke-width="4"/>
+    <rect x="34" y="280" width="26" height="15" rx="2" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+  </g>
+
+  <!-- Eaves / Top Overhang Straw Thatch Layer -->
+  <g id="thatch-roof-fringe">
+    <path d="M 15 45 L 45 75 L 75 45 L 105 78 L 140 45 L 175 75 L 210 45 L 245 76 L 280 45 L 315 75 L 350 45 L 385 75 L 385 30 L 15 30 Z" fill="#3b2d23" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 20 40 L 50 68 L 78 40 L 110 70 L 142 40 L 178 68 L 212 40 L 248 68 L 282 40 L 318 68 L 352 40 L 380 65 L 380 30 L 20 30 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Heavy Timber Frame (Jambs and Lintel) -->
+  <g id="timber-door-frame">
+    <!-- Frame Shadow -->
+    <path d="M 58 75 L 342 75 L 342 385 L 58 385 Z" fill="#1b1410" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    
+    <!-- Outer Heavy Lintel Beam -->
+    <rect x="52" y="68" width="296" height="42" rx="3" fill="#5a4232" stroke="#1b1410" stroke-width="5"/>
+    <rect x="56" y="73" width="288" height="14" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Left Jamb Post -->
+    <rect x="62" y="105" width="38" height="280" fill="#5a4232" stroke="#1b1410" stroke-width="5"/>
+    <rect x="66" y="107" width="14" height="274" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Right Jamb Post -->
+    <rect x="300" y="105" width="38" height="280" fill="#5a4232" stroke="#1b1410" stroke-width="5"/>
+    <rect x="304" y="107" width="14" height="274" fill="#64483a" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Frame Corner Carvings / Joinery Blocks -->
+    <rect x="58" y="70" width="36" height="36" fill="#64483a" stroke="#1b1410" stroke-width="5"/>
+    <circle cx="76" cy="88" r="6" fill="#1b1410" stroke="#1b1410" stroke-width="2"/>
+    <rect x="306" y="70" width="36" height="36" fill="#64483a" stroke="#1b1410" stroke-width="5"/>
+    <circle cx="324" cy="88" r="6" fill="#1b1410" stroke="#1b1410" stroke-width="2"/>
+  </g>
+
+  <!-- Firmly Shut Timber Door Planks -->
+  <g id="door-planks">
+    <!-- Door Recess Shadow -->
+    <rect x="98" y="108" width="204" height="274" fill="#1b1410" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Plank 1 -->
+    <rect x="100" y="110" width="48" height="272" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+    <path d="M 103 112 L 115 112 L 115 380 L 103 380 Z" fill="#64483a" stroke="none"/>
+    <path d="M 124 140 L 124 190 M 118 260 L 118 320" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Plank 2 -->
+    <rect x="150" y="110" width="50" height="272" fill="#64483a" stroke="#1b1410" stroke-width="4"/>
+    <path d="M 153 112 L 166 112 L 166 380 L 153 380 Z" fill="#7a6650" stroke="none"/>
+    <path d="M 175 160 L 175 220 M 182 290 L 182 340" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Plank 3 -->
+    <rect x="202" y="110" width="48" height="272" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+    <path d="M 205 112 L 217 112 L 217 380 L 205 380 Z" fill="#64483a" stroke="none"/>
+    <path d="M 226 130 L 226 185 M 232 245 L 232 315" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Plank 4 -->
+    <rect x="252" y="110" width="50" height="272" fill="#4d3729" stroke="#1b1410" stroke-width="4"/>
+    <path d="M 255 112 L 267 112 L 267 380 L 255 380 Z" fill="#5a4232" stroke="none"/>
+    <path d="M 276 170 L 276 230 M 280 275 L 280 335" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Center Door Seam (firmly shut meeting style) -->
+    <line x1="201" y1="110" x2="201" y2="382" stroke="#000000" stroke-width="5"/>
+  </g>
+
+  <!-- Grey Ash Stains (Ritual / Folk Tale Night Markings on Door) -->
+  <g id="ash-stains">
+    <!-- Ash smudge lower left -->
+    <path d="M 104 365 C 115 340 135 345 142 360 C 148 370 138 380 120 382 C 108 382 102 375 104 365 Z" fill="#707b82" stroke="#1b1410" stroke-width="4"/>
+    <path d="M 112 366 C 118 350 130 352 134 364 C 138 372 130 378 120 379 C 114 379 110 374 112 366 Z" fill="#95a5a6" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Ash finger/hand smudges across center seam (warding against spirits) -->
+    <path d="M 188 285 C 185 270 215 270 215 285 C 215 292 205 296 198 296 C 190 296 188 292 188 285 Z" fill="#707b82" stroke="#1b1410" stroke-width="4"/>
+    <path d="M 194 283 C 192 274 208 274 208 283 C 208 288 202 291 198 291 C 194 291 193 288 194 283 Z" fill="#95a5a6" stroke="#1b1410" stroke-width="4"/>
+
+    <ellipse cx="178" cy="274" rx="5" ry="9" fill="#707b82" stroke="#1b1410" stroke-width="4"/>
+    <ellipse cx="193" cy="265" rx="5" ry="11" fill="#707b82" stroke="#1b1410" stroke-width="4"/>
+    <ellipse cx="208" cy="264" rx="5" ry="11" fill="#707b82" stroke="#1b1410" stroke-width="4"/>
+    <ellipse cx="223" cy="272" rx="5" ry="9" fill="#707b82" stroke="#707b82" stroke-width="1"/>
+    <ellipse cx="223" cy="272" rx="5" ry="9" fill="none" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Dripping ash mark right side -->
+    <path d="M 265 330 C 272 315 288 318 288 332 C 288 348 280 370 274 382 L 262 382 C 265 370 260 340 265 330 Z" fill="#555b61" stroke="#1b1410" stroke-width="4"/>
+    <path d="M 268 335 C 273 324 283 325 283 336 C 283 348 277 365 272 376 L 266 376 C 268 366 265 344 268 335 Z" fill="#707b82" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Ash streak on lintel beam -->
+    <path d="M 160 84 C 180 80 220 80 240 84 C 230 92 170 92 160 84 Z" fill="#707b82" stroke="#1b1410" stroke-width="4"/>
+  </g>
+
+  <!-- Heavy Horizontal Iron Cross-Bars & Locking Mechanism -->
+  <g id="bars-and-ironwork">
+    <!-- Top Iron Band Brace -->
+    <rect x="92" y="145" width="218" height="22" rx="2" fill="#1A5276" stroke="#1b1410" stroke-width="5"/>
+    <rect x="96" y="148" width="210" height="6" fill="#2980b9" stroke="none"/>
+
+    <!-- Bottom Iron Band Brace -->
+    <rect x="92" y="325" width="218" height="22" rx="2" fill="#1A5276" stroke="#1b1410" stroke-width="5"/>
+    <rect x="96" y="328" width="210" height="6" fill="#2980b9" stroke="none"/>
+
+    <!-- Iron Band Bolts -->
+    <circle cx="112" cy="156" r="5" fill="#000000" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="155" cy="156" r="5" fill="#000000" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="245" cy="156" r="5" fill="#000000" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="288" cy="156" r="5" fill="#000000" stroke="#1b1410" stroke-width="4"/>
+
+    <circle cx="112" cy="336" r="5" fill="#000000" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="155" cy="336" r="5" fill="#000000" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="245" cy="336" r="5" fill="#000000" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="288" cy="336" r="5" fill="#000000" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Massive Central Horizontal Barred Timber Beam (Khol / Dhal) -->
+    <!-- Iron Retaining Brackets anchored to Jambs -->
+    <rect x="70" y="212" width="30" height="46" rx="3" fill="#1A5276" stroke="#1b1410" stroke-width="5"/>
+    <circle cx="85" cy="223" r="4" fill="#000000" stroke="#1b1410" stroke-width="3"/>
+    <circle cx="85" cy="245" r="4" fill="#000000" stroke="#1b1410" stroke-width="3"/>
+
+    <rect x="300" y="212" width="30" height="46" rx="3" fill="#1A5276" stroke="#1b1410" stroke-width="5"/>
+    <circle cx="315" cy="223" r="4" fill="#000000" stroke="#1b1410" stroke-width="3"/>
+    <circle cx="315" cy="245" r="4" fill="#000000" stroke="#1b1410" stroke-width="3"/>
+
+    <!-- The Bar itself (firmly bolted across) -->
+    <rect x="76" y="220" width="248" height="30" rx="3" fill="#5a4232" stroke="#1b1410" stroke-width="5"/>
+    <rect x="80" y="223" width="240" height="10" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Central Heavy Iron Locking Hasp and Padlock/Bolt -->
+    <rect x="175" y="210" width="52" height="50" rx="4" fill="#1A5276" stroke="#1b1410" stroke-width="5"/>
+    <rect x="180" y="214" width="42" height="12" fill="#2980b9" stroke="none"/>
+    <rect x="184" y="235" width="34" height="16" rx="2" fill="#000000" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Heavy Iron Shackle / Loop -->
+    <path d="M 193 236 L 193 225 C 193 218 209 218 209 225 L 209 236" fill="none" stroke="#1b1410" stroke-width="5"/>
+    
+    <!-- Big Bengali Village Iron Clasp / Studs -->
+    <circle cx="120" cy="235" r="7" fill="#000000" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="120" cy="233" r="2" fill="#2980b9" stroke="none"/>
+    
+    <circle cx="282" cy="235" r="7" fill="#000000" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="282" cy="233" r="2" fill="#2980b9" stroke="none"/>
+
+    <!-- Additional Heavy Iron Studs Grid on Door (Village Fortress Style) -->
+    <circle cx="126" cy="188" r="6" fill="#1A5276" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="175" cy="188" r="6" fill="#1A5276" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="227" cy="188" r="6" fill="#1A5276" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="276" cy="188" r="6" fill="#1A5276" stroke="#1b1410" stroke-width="4"/>
+
+    <circle cx="126" cy="282" r="6" fill="#1A5276" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="175" cy="282" r="6" fill="#1A5276" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="227" cy="282" r="6" fill="#1A5276" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="276" cy="282" r="6" fill="#1A5276" stroke="#1b1410" stroke-width="4"/>
+  </g>
+
+  <!-- Solid Stone / Mud Threshold Plinth at base (Touches y=400) -->
+  <g id="door-threshold">
+    <!-- Base step shadow -->
+    <polygon points="35,400 45,378 355,378 365,400" fill="#1b1410" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    
+    <!-- Step top surface -->
+    <polygon points="48,382 60,372 340,372 352,382" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    
+    <!-- Step front face reaching y=400 -->
+    <rect x="42" y="382" width="316" height="18" fill="#5a4232" stroke="#1b1410" stroke-width="5"/>
+    <rect x="46" y="384" width="308" height="6" fill="#64483a" stroke="none"/>
+    
+    <!-- Ash fallen on threshold step -->
+    <ellipse cx="124" cy="386" rx="20" ry="4" fill="#707b82" stroke="#1b1410" stroke-width="4"/>
+    <ellipse cx="272" cy="387" rx="16" ry="4" fill="#555b61" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="198" cy="386" r="3" fill="#95a5a6" stroke="#1b1410" stroke-width="2"/>
+  </g>
+
+  <!-- Night Vines / Creepers Over Frame -->
+  <g id="creeper-leaves">
+    <path d="M 45 65 Q 35 120 48 160" fill="none" stroke="#1b1410" stroke-width="4"/>
+    <!-- Leaf 1 -->
+    <path d="M 45 80 C 30 75 30 95 44 95 C 48 95 48 85 45 80 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+    <!-- Leaf 2 -->
+    <path d="M 47 115 C 32 110 32 130 46 130 C 50 130 50 120 47 115 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+    <!-- Leaf 3 -->
+    <path d="M 48 145 C 36 140 36 158 48 158 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+    
+    <!-- Top Right Creeper -->
+    <path d="M 335 55 Q 360 80 350 130" fill="none" stroke="#1b1410" stroke-width="4"/>
+    <!-- Leaf 4 -->
+    <path d="M 345 72 C 360 68 362 88 348 88 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+    <!-- Leaf 5 -->
+    <path d="M 352 102 C 368 98 368 118 354 118 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+  </g>
+</svg>

@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Bengali Cartoon Style Night River Sand Shoreline -->
+
+  <!-- Upper Shoreline Mud Bank -->
+  <path d="M-10,210 Q45,185 110,195 T240,165 Q310,140 410,150 L410,410 L-10,410 Z"
+        fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+  <!-- Upper Mud Shading Layer -->
+  <path d="M-5,215 Q60,205 130,225 Q210,210 275,185 Q350,165 410,180 L410,215 Q340,195 260,225 Q180,250 110,235 Q50,225 -5,245 Z"
+        fill="#0E2918" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+  <!-- Riverbank Silt Shelf / Wet Ridge -->
+  <path d="M-10,250 Q70,230 160,255 T330,220 Q375,210 410,218 L410,410 L-10,410 Z"
+        fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+  <!-- Cel-Shade Under Silt Shelf -->
+  <path d="M-5,268 Q65,250 145,270 Q225,280 295,250 Q360,235 410,248 L410,270 Q350,255 285,275 Q215,300 135,285 Q65,275 -5,295 Z"
+        fill="#0E2918" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+  <!-- Dark Saturated Wet Sand Flat (Foreground Beach) -->
+  <path d="M-10,295 Q55,275 140,295 Q235,315 310,280 Q370,265 410,275 L410,410 L-10,410 Z"
+        fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+  <!-- Wet Sand Cel-Shade Drop Contour -->
+  <path d="M-10,325 Q80,310 175,340 Q260,345 340,315 Q380,305 410,312 L410,340 Q370,330 330,342 Q240,370 150,355 Q60,340 -10,360 Z"
+        fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+  <!-- Deep Wet Mud Footing -->
+  <path d="M-10,365 Q70,350 160,375 Q270,385 410,350 L410,410 L-10,410 Z"
+        fill="#0E2918" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+  <!-- Night River Water Inflow Lap (Left Corner Lap) -->
+  <path d="M-10,335 Q40,330 75,355 Q105,380 140,390 Q170,398 210,405 L-10,410 Z"
+        fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+  <!-- Water Edge Foam / Wet Glisten Rim -->
+  <path d="M-5,332 Q35,330 70,350 Q98,370 135,382 Q168,390 205,396"
+        fill="none" stroke="#F39C12" stroke-width="4" stroke-linecap="round" />
+
+  <!-- Secondary Ripple / Moisture Crest -->
+  <path d="M-5,360 Q30,358 60,375 Q85,392 120,398"
+        fill="none" stroke="#F39C12" stroke-width="4" stroke-linecap="round" />
+
+  <!-- Wet Sand Sheen Pools (Flat Night Highlights) -->
+  <ellipse cx="230" cy="315" rx="32" ry="7" fill="#7a6650" stroke="#1b1410" stroke-width="4" />
+  <ellipse cx="105" cy="270" rx="25" ry="6" fill="#7a6650" stroke="#1b1410" stroke-width="4" />
+  <ellipse cx="325" cy="245" rx="28" ry="6" fill="#7a6650" stroke="#1b1410" stroke-width="4" />
+  <ellipse cx="310" cy="355" rx="42" ry="8" fill="#64483a" stroke="#1b1410" stroke-width="4" />
+  
+  <!-- Shimmering Wet Glints on Mud -->
+  <path d="M90,268 Q115,265 125,270" fill="none" stroke="#F39C12" stroke-width="4" stroke-linecap="round" />
+  <path d="M215,313 Q235,310 248,314" fill="none" stroke="#F39C12" stroke-width="4" stroke-linecap="round" />
+  <path d="M295,353 Q320,350 338,354" fill="none" stroke="#F39C12" stroke-width="4" stroke-linecap="round" />
+
+  <!-- Smooth River Pebbles - Back Tier (Smaller) -->
+  <!-- Pebble 1 -->
+  <ellipse cx="45" cy="210" rx="10" ry="7" fill="#7a6650" stroke="#1b1410" stroke-width="4" />
+  <!-- Pebble 2 -->
+  <ellipse cx="80" cy="195" rx="8" ry="5" fill="#284c3a" stroke="#1b1410" stroke-width="4" />
+  <!-- Pebble 3 -->
+  <path d="M175,185 Q188,178 195,186 Q200,195 188,198 Q174,198 175,185 Z"
+        fill="#7a6650" stroke="#1b1410" stroke-width="4" />
+  <!-- Pebble 4 -->
+  <ellipse cx="270" cy="165" rx="9" ry="6" fill="#5a4232" stroke="#1b1410" stroke-width="4" />
+  <!-- Pebble 5 -->
+  <ellipse cx="355" cy="155" rx="11" ry="7" fill="#284c3a" stroke="#1b1410" stroke-width="4" />
+  <!-- Pebble 6 -->
+  <ellipse cx="385" cy="170" rx="7" ry="5" fill="#7a6650" stroke="#1b1410" stroke-width="4" />
+
+  <!-- Smooth River Pebbles - Mid Tier (Varied Shapes & Shading) -->
+  <!-- Pebble Group Left -->
+  <path d="M25,245 Q42,235 52,248 Q55,262 38,265 Q20,265 25,245 Z"
+        fill="#7a6650" stroke="#1b1410" stroke-width="5" />
+  <path d="M28,247 Q40,240 48,250" fill="none" stroke="#F39C12" stroke-width="4" stroke-linecap="round" />
+
+  <ellipse cx="68" cy="255" rx="11" ry="8" fill="#0E2918" stroke="#1b1410" stroke-width="4" />
+
+  <!-- Pebble Cluster Center-Mid -->
+  <path d="M145,235 Q165,225 178,238 Q182,252 162,256 Q140,254 145,235 Z"
+        fill="#5a4232" stroke="#1b1410" stroke-width="5" />
+  <path d="M152,244 Q168,246 172,253 Q160,256 150,253 Z" fill="#0E2918" stroke="#1b1410" stroke-width="4" />
+
+  <ellipse cx="190" cy="245" rx="9" ry="6" fill="#7a6650" stroke="#1b1410" stroke-width="4" />
+  <ellipse cx="132" cy="248" rx="6" ry="4" fill="#F39C12" stroke="#1b1410" stroke-width="4" />
+
+  <!-- Flat River Slate Pebble Right-Center -->
+  <path d="M225,210 Q252,198 275,212 Q285,228 260,232 Q230,234 225,210 Z"
+        fill="#284c3a" stroke="#1b1410" stroke-width="5" />
+  <path d="M236,212 Q256,206 268,216" fill="none" stroke="#F39C12" stroke-width="4" stroke-linecap="round" />
+  <ellipse cx="290" cy="225" rx="12" ry="7" fill="#7a6650" stroke="#1b1410" stroke-width="4" />
+
+  <!-- Pebble Group Far Right -->
+  <path d="M345,198 Q368,188 382,202 Q388,218 368,222 Q342,220 345,198 Z"
+        fill="#64483a" stroke="#1b1410" stroke-width="5" />
+  <ellipse cx="378" cy="224" rx="8" ry="6" fill="#0E2918" stroke="#1b1410" stroke-width="4" />
+
+  <!-- Foreground Large Smooth River Stones -->
+  <!-- Large Stone Left -->
+  <g>
+    <path d="M60,305 Q88,285 118,300 Q130,320 110,335 Q75,342 58,328 Q50,318 60,305 Z"
+          fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <!-- Cel Shade Lower Half -->
+    <path d="M63,325 Q82,318 108,322 Q108,333 98,336 Q75,340 63,325 Z"
+          fill="#5a4232" stroke="#1b1410" stroke-width="4" />
+    <!-- Moonlight Highlight -->
+    <path d="M75,297 Q98,292 110,304" fill="none" stroke="#F39C12" stroke-width="4" stroke-linecap="round" />
+  </g>
+
+  <!-- Wet Black River Stone Resting Against Water -->
+  <g>
+    <path d="M125,345 Q152,330 178,348 Q188,370 162,382 Q130,385 120,368 Q115,355 125,345 Z"
+          fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <path d="M130,370 Q150,362 172,370 Q162,380 145,382 Q130,380 130,370 Z"
+          fill="#0E2918" stroke="#1b1410" stroke-width="4" />
+    <!-- Wet Glint -->
+    <path d="M138,343 Q158,338 168,350" fill="none" stroke="#F39C12" stroke-width="4" stroke-linecap="round" />
+  </g>
+
+  <!-- Tiny Pebble Scatter Near Waterline -->
+  <ellipse cx="48" cy="355" rx="7" ry="5" fill="#7a6650" stroke="#1b1410" stroke-width="4" />
+  <ellipse cx="98" cy="365" rx="9" ry="6" fill="#5a4232" stroke="#1b1410" stroke-width="4" />
+  <ellipse cx="185" cy="380" rx="8" ry="5" fill="#7a6650" stroke="#1b1410" stroke-width="4" />
+  <ellipse cx="215" cy="390" rx="10" ry="6" fill="#284c3a" stroke="#1b1410" stroke-width="4" />
+
+  <!-- Prominent Center-Right Stone -->
+  <g>
+    <path d="M245,270 Q278,252 308,268 Q322,290 298,308 Q262,315 242,298 Q235,285 245,270 Z"
+          fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <!-- Shading -->
+    <path d="M250,295 Q275,285 305,295 Q295,307 275,310 Q252,308 250,295 Z"
+          fill="#0E2918" stroke="#1b1410" stroke-width="4" />
+    <!-- Wet Gloss Arc -->
+    <path d="M260,265 Q285,258 300,272" fill="none" stroke="#F39C12" stroke-width="4" stroke-linecap="round" />
+  </g>
+
+  <!-- Small Smooth Stones Round Large Center Stone -->
+  <ellipse cx="225" cy="290" rx="8" ry="6" fill="#F39C12" stroke="#1b1410" stroke-width="4" />
+  <ellipse cx="320" cy="285" rx="9" ry="6" fill="#7a6650" stroke="#1b1410" stroke-width="4" />
+  <ellipse cx="270" cy="328" rx="11" ry="7" fill="#284c3a" stroke="#1b1410" stroke-width="4" />
+
+  <!-- Foreground Right River Pebble Duo -->
+  <g>
+    <path d="M350,305 Q375,290 395,305 Q405,322 388,335 Q360,340 348,325 Q342,315 350,305 Z"
+          fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <path d="M356,322 Q375,315 392,324 Q385,334 372,336 Q358,334 356,322 Z"
+          fill="#5a4232" stroke="#1b1410" stroke-width="4" />
+    <path d="M362,300 Q380,296 390,308" fill="none" stroke="#F39C12" stroke-width="4" stroke-linecap="round" />
+  </g>
+
+  <!-- Bottom-Right Deep Bank Pebbles -->
+  <ellipse cx="365" cy="365" rx="13" ry="8" fill="#5a4232" stroke="#1b1410" stroke-width="5" />
+  <path d="M360,360 Q370,358 375,362" fill="none" stroke="#F39C12" stroke-width="4" stroke-linecap="round" />
+
+  <ellipse cx="330" cy="385" rx="11" ry="7" fill="#7a6650" stroke="#1b1410" stroke-width="4" />
+  <ellipse cx="395" cy="380" rx="9" ry="6" fill="#284c3a" stroke="#1b1410" stroke-width="4" />
+
+  <!-- Bengali Cartoon Shore Reeds / Mud Grass Tufts Sprouting from Sand -->
+  <!-- Left Mud Sprout -->
+  <path d="M12,210 Q5,175 -8,160 Q12,175 18,206 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+  <path d="M18,208 Q25,170 38,155 Q28,180 24,208 Z" fill="#0E2918" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+  <!-- Mid Mud Sprout -->
+  <path d="M205,170 Q208,135 200,120 Q214,140 212,168 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+  <path d="M212,168 Q222,130 236,118 Q225,145 218,168 Z" fill="#0E2918" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+  <path d="M218,168 Q232,145 248,138 Q235,158 222,170 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+  <!-- Right Mud Grass -->
+  <path d="M315,148 Q320,125 318,110 Q328,128 322,146 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+  <path d="M322,146 Q335,120 348,112 Q338,132 328,146 Z" fill="#0E2918" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+</svg>

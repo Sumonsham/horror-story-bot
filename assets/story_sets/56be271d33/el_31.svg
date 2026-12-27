@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Background Earth Bank / Muddy Rim -->
+  <g stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Back Rim Mud Slabs -->
+    <path d="M 30,220 C 40,170 80,140 140,135 C 190,130 250,140 310,150 C 350,158 375,185 385,225 C 360,210 320,205 280,205 C 200,205 120,200 30,220 Z" fill="#5a4232"/>
+    <path d="M 90,140 C 130,133 180,135 225,138 C 210,148 185,152 150,152 C 120,152 100,148 90,140 Z" fill="#7a6650"/>
+    <path d="M 270,145 C 300,150 330,160 355,178 C 340,185 315,185 290,180 C 275,175 270,160 270,145 Z" fill="#64483a"/>
+
+    <!-- Main Churning Deep Water Mass -->
+    <path d="M 25,230 C 15,280 30,340 70,375 C 120,400 280,405 340,375 C 385,340 395,280 380,230 C 330,265 270,275 200,275 C 120,275 70,260 25,230 Z" fill="#05120B"/>
+
+    <!-- Violent Swirling Waves - Layer 1 (Dark Muddy Teal) -->
+    <path d="M 35,245 C 65,215 130,205 195,210 C 275,215 345,240 365,270 C 335,285 285,265 235,255 C 175,245 105,250 55,275 C 42,265 38,255 35,245 Z" fill="#284c3a"/>
+
+    <!-- Swirling Surge Arm - Mud-brown churning current -->
+    <path d="M 60,300 C 50,260 85,230 145,225 C 220,220 295,240 330,285 C 305,310 255,290 205,280 C 155,270 100,285 60,300 Z" fill="#5a4232"/>
+
+    <!-- Sinister Red Current Flare (Night reflection/churn) -->
+    <path d="M 120,235 C 160,228 215,232 255,245 C 235,255 195,255 160,250 C 135,245 125,240 120,235 Z" fill="#E74C3C"/>
+    <path d="M 250,295 C 285,305 310,325 320,345 C 305,345 280,330 260,318 C 250,310 248,300 250,295 Z" fill="#E74C3C"/>
+
+    <!-- Mid Whirlpool Vortex Core -->
+    <path d="M 110,325 C 110,285 160,260 215,265 C 275,270 295,305 275,335 C 245,360 185,360 145,350 C 125,345 110,335 110,325 Z" fill="#05120B"/>
+    <path d="M 140,320 C 145,295 180,280 215,285 C 250,290 260,315 245,330 C 225,345 180,345 155,335 C 145,330 140,325 140,320 Z" fill="#284c3a"/>
+    <path d="M 175,315 C 180,300 205,295 220,302 C 230,310 225,325 210,328 C 195,330 180,325 175,315 Z" fill="#05120B"/>
+
+    <!-- Churning Mud & Green Slabs (Left & Right Midground) -->
+    <path d="M 45,320 C 70,305 105,305 130,320 C 105,335 75,345 45,340 C 40,330 42,325 45,320 Z" fill="#64483a"/>
+    <path d="M 285,320 C 315,300 345,305 365,325 C 345,340 315,345 285,335 C 280,330 282,325 285,320 Z" fill="#284c3a"/>
+
+    <!-- Violent Foam Crests & Ripples (White/Cream with thick dark outlines) -->
+    <!-- Outer Rim Froth -->
+    <path d="M 50,225 Q 75,210 105,220 Q 135,210 175,218 Q 225,215 265,225 Q 315,220 355,240 Q 330,230 295,230 Q 245,225 195,228 Q 135,230 90,238 Q 65,242 50,225 Z" fill="#FFFFFF"/>
+
+    <!-- Left Breaking Wave & Foam -->
+    <path d="M 25,260 Q 45,245 75,260 Q 60,270 35,280 Q 20,275 25,260 Z" fill="#FFFFFF"/>
+    <path d="M 70,250 C 95,240 130,242 155,255 C 135,260 105,258 80,265 C 72,260 70,255 70,250 Z" fill="#FFFFFF"/>
+
+    <!-- Central Vortex Foam Spirals -->
+    <path d="M 180,255 Q 220,250 250,268 Q 275,282 290,305 Q 275,300 260,285 Q 235,275 195,270 Q 175,265 180,255 Z" fill="#FFFFFF"/>
+    <path d="M 125,280 Q 155,265 190,275 Q 165,285 135,292 Q 125,290 125,280 Z" fill="#FFFFFF"/>
+    <path d="M 240,310 Q 265,320 270,338 Q 250,332 235,322 Q 230,315 240,310 Z" fill="#FFFFFF"/>
+    <path d="M 135,335 Q 150,315 180,320 Q 195,325 210,318 Q 195,335 165,342 Q 145,345 135,335 Z" fill="#FFFFFF"/>
+
+    <!-- Sharp Whipping Foam Crests (Violent Water Spikes) -->
+    <path d="M 310,255 Q 335,245 350,230 Q 348,255 330,270 Q 320,262 310,255 Z" fill="#FFFFFF"/>
+    <path d="M 85,285 Q 110,275 130,288 Q 105,295 85,305 Q 80,295 85,285 Z" fill="#FFFFFF"/>
+    <path d="M 295,275 Q 325,275 340,295 Q 315,295 295,288 Z" fill="#FFFFFF"/>
+
+    <!-- Flying Churn Droplets / Water Chunks -->
+    <circle cx="65" cy="215" r="7" fill="#FFFFFF"/>
+    <circle cx="145" cy="205" r="6" fill="#284c3a"/>
+    <circle cx="335" cy="220" r="8" fill="#FFFFFF"/>
+    <circle cx="365" cy="260" r="6" fill="#FFFFFF"/>
+    <circle cx="105" cy="270" r="5" fill="#E74C3C"/>
+    <circle cx="280" cy="255" r="6" fill="#FFFFFF"/>
+    <circle cx="190" cy="300" r="5" fill="#FFFFFF"/>
+
+    <!-- Foreground Rocky Mud Banks Framing the Pool Base (Touching y=400) -->
+    <!-- Left Bank Clod -->
+    <path d="M -10,350 Q 30,330 65,345 Q 95,360 115,385 L 125,400 L -10,400 Z" fill="#5a4232"/>
+    <!-- Left Bank Cel Shade -->
+    <path d="M -10,375 Q 40,365 75,380 L 90,400 L -10,400 Z" fill="#64483a"/>
+    <path d="M 20,340 Q 45,335 60,350 Q 40,360 15,355 Z" fill="#7a6650"/>
+
+    <!-- Right Bank Clod -->
+    <path d="M 285,380 Q 315,345 355,345 Q 385,345 410,360 L 410,400 L 265,400 Q 275,390 285,380 Z" fill="#5a4232"/>
+    <!-- Right Bank Cel Shade & Highlights -->
+    <path d="M 320,385 Q 350,365 390,370 L 410,375 L 410,400 L 300,400 Z" fill="#64483a"/>
+    <path d="M 335,350 Q 360,345 375,358 Q 355,368 330,360 Z" fill="#7a6650"/>
+
+    <!-- Center Front Overhanging Mud Lip -->
+    <path d="M 140,400 Q 160,375 200,375 Q 240,375 260,400 Z" fill="#5a4232"/>
+    <path d="M 170,400 Q 190,385 215,385 Q 235,390 245,400 Z" fill="#7a6650"/>
+
+    <!-- Splashing Foam Lapping at Foreground Mud -->
+    <path d="M 80,375 Q 110,365 135,380 Q 110,388 85,392 Z" fill="#FFFFFF"/>
+    <path d="M 255,375 Q 280,360 305,372 Q 285,382 260,385 Z" fill="#FFFFFF"/>
+    <circle cx="125" cy="365" r="5" fill="#FFFFFF"/>
+    <circle cx="270" cy="360" r="6" fill="#FFFFFF"/>
+  </g>
+</svg>

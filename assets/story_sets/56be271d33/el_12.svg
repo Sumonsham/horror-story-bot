@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- Boat Wooden Floor Planks -->
+  <g id="boat-floor">
+    <!-- Back Plank 1 -->
+    <polygon points="15,145 385,130 390,195 10,205" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Back Plank Cel Shade -->
+    <polygon points="15,145 385,130 387,150 14,165" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    
+    <!-- Plank 2 -->
+    <polygon points="10,200 390,190 392,260 8,270" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Plank 2 Highlight Strip -->
+    <polygon points="10,200 390,190 391,208 9,218" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Plank 3 -->
+    <polygon points="8,265 392,255 395,330 5,340" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Plank 3 Cel Shade -->
+    <polygon points="8,320 394,310 395,330 5,340" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Plank 4 (Foreground / Base) -->
+    <polygon points="5,335 395,325 400,400 0,400" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Plank 4 Highlight Edge -->
+    <polygon points="5,335 395,325 396,345 4,355" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Wood Seams and Nails -->
+    <line x1="12" y1="202" x2="388" y2="192" stroke="#1b1410" stroke-width="5"/>
+    <line x1="9" y1="267" x2="391" y2="257" stroke="#1b1410" stroke-width="5"/>
+    <line x1="6" y1="337" x2="394" y2="327" stroke="#1b1410" stroke-width="5"/>
+
+    <!-- Iron Nails / Studs in Boat Floor -->
+    <ellipse cx="45" cy="170" rx="5" ry="4" fill="#1b1410" stroke="#1b1410" stroke-width="2"/>
+    <ellipse cx="355" cy="160" rx="5" ry="4" fill="#1b1410" stroke="#1b1410" stroke-width="2"/>
+    <ellipse cx="40" cy="235" rx="6" ry="4" fill="#1b1410" stroke="#1b1410" stroke-width="2"/>
+    <ellipse cx="360" cy="225" rx="6" ry="4" fill="#1b1410" stroke="#1b1410" stroke-width="2"/>
+    <ellipse cx="42" cy="300" rx="6" ry="5" fill="#1b1410" stroke="#1b1410" stroke-width="2"/>
+    <ellipse cx="365" cy="290" rx="6" ry="5" fill="#1b1410" stroke="#1b1410" stroke-width="2"/>
+    <ellipse cx="38" cy="370" rx="7" ry="5" fill="#1b1410" stroke="#1b1410" stroke-width="2"/>
+    <ellipse cx="370" cy="360" rx="7" ry="5" fill="#1b1410" stroke="#1b1410" stroke-width="2"/>
+
+    <!-- Wood Grain Details -->
+    <path d="M70,165 C120,160 180,165 240,158" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+    <path d="M160,230 C220,225 280,228 320,220" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+    <path d="M50,375 C100,370 140,373 170,368" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+    <path d="M260,360 C300,355 330,358 350,352" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Distant Left Splash Pool -->
+  <g id="puddle-left">
+    <!-- Dark Water Body -->
+    <path d="M60,175 C85,170 120,172 135,182 C145,190 130,205 105,208 C80,210 50,205 45,195 C40,185 48,178 60,175 Z" fill="#091B11" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Cold Green Wet Reflection -->
+    <path d="M65,180 C85,176 110,178 120,185 C125,190 100,195 80,196 C65,196 55,190 65,180 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+    <!-- Red Light Glint -->
+    <ellipse cx="75" cy="188" rx="8" ry="4" fill="#C0392B" stroke="#1b1410" stroke-width="4"/>
+  </g>
+
+  <!-- Splattered Droplets (Upper Area) -->
+  <ellipse cx="150" cy="170" rx="6" ry="4" fill="#091B11" stroke="#1b1410" stroke-width="4"/>
+  <circle cx="168" cy="185" r="4" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+  <ellipse cx="40" cy="215" rx="5" ry="3" fill="#C0392B" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Mid-Right Splatter Puddle -->
+  <g id="puddle-right">
+    <!-- Cold Deep Base -->
+    <path d="M250,195 C280,188 320,192 340,205 C355,215 345,230 325,238 C305,245 270,242 250,235 C230,228 232,205 250,195 Z" fill="#091B11" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Cold Green Wet Patch -->
+    <path d="M260,202 C285,198 315,200 328,210 C332,218 310,225 290,227 C270,228 255,220 260,202 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+    <!-- Red Light Lantern Reflection -->
+    <path d="M280,212 C300,210 315,214 318,220 C310,224 290,225 280,222 C275,218 275,214 280,212 Z" fill="#C0392B" stroke="#1b1410" stroke-width="4"/>
+    <!-- Secondary Red Glint -->
+    <ellipse cx="252" cy="222" rx="7" ry="4" fill="#C0392B" stroke="#1b1410" stroke-width="4"/>
+  </g>
+
+  <!-- Droplets (Mid Area) -->
+  <ellipse cx="230" cy="188" rx="5" ry="3" fill="#091B11" stroke="#1b1410" stroke-width="4"/>
+  <circle cx="355" cy="245" r="5" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+  <ellipse cx="235" cy="248" rx="6" ry="4" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Main Giant Foreground Splattered Pool -->
+  <g id="main-puddle">
+    <!-- Cold Wet Dark Water Body -->
+    <path d="M90,265 C120,245 185,250 215,240 C250,230 285,245 310,265 C340,290 355,325 330,350 C305,375 270,360 240,375 C205,390 145,395 110,380 C75,365 60,335 70,305 C75,285 70,275 90,265 Z" fill="#091B11" stroke="#1b1410" stroke-width="6" stroke-linejoin="round"/>
+
+    <!-- Big Green Cel-Shade / Cold Ambient Tone -->
+    <path d="M105,275 C135,260 175,262 205,255 C240,248 268,260 290,278 C315,298 325,325 305,342 C285,358 255,348 230,360 C195,372 150,378 120,365 C95,352 82,330 90,308 C95,292 90,282 105,275 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Intense Red Light Reflections (Boat Lantern / Ritual Light) -->
+    <!-- Large Red Gloss Shape -->
+    <path d="M140,295 C170,285 210,288 235,280 C255,275 270,285 275,298 C280,312 265,320 245,325 C215,330 180,335 155,328 C135,320 130,305 140,295 Z" fill="#C0392B" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Secondary Red Droplet Reflection Shape -->
+    <path d="M180,345 C205,340 230,342 245,350 C240,358 220,365 200,366 C182,367 172,358 180,345 Z" fill="#C0392B" stroke="#1b1410" stroke-width="4"/>
+    
+    <!-- Deepest Night Cold Spot In Reflection -->
+    <ellipse cx="205" cy="305" rx="28" ry="10" fill="#091B11" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Sharp Green Light Highlights on Rim -->
+    <path d="M100,315 C95,335 110,355 130,360" fill="none" stroke="#284c3a" stroke-width="5" stroke-linecap="round"/>
+    <path d="M280,265 C305,280 320,305 320,325" fill="none" stroke="#284c3a" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Splattered Lobes, Spills and Outlying Droplets -->
+  <!-- Bottom Left Droplets -->
+  <ellipse cx="65" cy="365" rx="14" ry="8" fill="#091B11" stroke="#1b1410" stroke-width="5"/>
+  <ellipse cx="64" cy="364" rx="7" ry="4" fill="#C0392B" stroke="#1b1410" stroke-width="4"/>
+  <circle cx="48" cy="385" r="5" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Satellite Wet Lobes Touching Main Splatter -->
+  <ellipse cx="78" cy="255" rx="8" ry="5" fill="#091B11" stroke="#1b1410" stroke-width="4"/>
+  <ellipse cx="195" cy="235" rx="12" ry="6" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+  <ellipse cx="230" cy="232" rx="6" ry="4" fill="#C0392B" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Bottom Right Spills -->
+  <path d="M335,355 C350,350 368,360 365,372 C360,380 345,382 335,375 C328,368 328,358 335,355 Z" fill="#091B11" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <ellipse cx="350" cy="365" rx="8" ry="4" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+  <circle cx="378" cy="380" r="4" fill="#C0392B" stroke="#1b1410" stroke-width="4"/>
+  <ellipse cx="315" cy="385" rx="10" ry="5" fill="#091B11" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Ripple Waves Inside Pool -->
+  <path d="M125,290 C145,282 170,285 185,290" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+  <path d="M220,335 C240,330 265,335 280,342" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+</svg>

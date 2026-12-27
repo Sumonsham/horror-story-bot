@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Lightning Storm Sky Clouds (Bengali 2D Cartoon Style) -->
+  <g id="storm-element">
+    <!-- Back Low Storm Mass -->
+    <path d="M 20 400 L 20 320 Q 30 270 70 260 Q 90 200 150 190 Q 200 130 270 140 Q 330 150 360 210 Q 395 240 385 320 L 385 400 Z" 
+          fill="#05120B" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+    <!-- Jagged Purple-Night Thunderhead Rear Lobes -->
+    <path d="M 40 400 L 40 300 Q 25 240 60 200 Q 65 140 120 120 Q 145 60 210 65 Q 280 40 325 95 Q 375 120 365 200 Q 395 260 360 330 L 360 400 Z" 
+          fill="#3b203e" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+    <!-- Cel Shading on Rear Cloud -->
+    <path d="M 120 120 Q 145 60 210 65 Q 280 40 325 95 Q 340 100 350 115 C 310 110 270 115 235 135 C 190 160 165 210 160 250 Q 110 220 85 240 Q 60 200 120 120 Z" 
+          fill="#241328" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+    <!-- Left Mid-Level Cloud Mass -->
+    <path d="M 15 400 L 15 310 C 10 260 45 225 75 235 C 80 190 125 170 165 185 C 190 145 235 150 250 185 C 235 220 200 240 185 270 C 145 270 115 310 100 350 L 90 400 Z" 
+          fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+    <!-- Cel Shade Left Mid Cloud -->
+    <path d="M 15 360 C 35 340 65 345 80 320 C 100 280 135 265 165 265 C 175 265 180 270 185 270 C 145 270 115 310 100 350 L 90 400 L 15 400 Z" 
+          fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+    <!-- Jagged Upper Storm Cloud Crests -->
+    <path d="M 110 160 Q 140 90 200 100 Q 240 70 275 110 Q 320 100 335 145 Q 365 180 335 220 Q 355 270 325 300 L 300 400 L 210 400 C 230 350 210 320 180 300 C 140 300 110 260 125 210 Q 95 190 110 160 Z" 
+          fill="#4d2a4a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+    <!-- Bright Flash Illuminations on Cloud Edges (Lit by Red Lightning) -->
+    <path d="M 175 105 Q 200 100 215 115 L 205 130 Q 190 120 170 120 Z" 
+          fill="#E74C3C" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <path d="M 245 85 Q 275 110 275 135 Q 260 125 240 120 Q 235 95 245 85 Z" 
+          fill="#E74C3C" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <path d="M 320 105 Q 335 145 315 170 C 310 145 295 135 285 130 Q 305 110 320 105 Z" 
+          fill="#E74C3C" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Right Flank Jagged Clouds -->
+    <path d="M 230 400 L 250 340 Q 240 280 285 250 Q 280 200 330 190 Q 375 220 370 270 Q 395 320 365 370 L 355 400 Z" 
+          fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+    <!-- Right Flank Shadow Tone -->
+    <path d="M 285 250 Q 280 200 330 190 Q 350 200 355 215 C 330 220 310 245 305 275 C 300 310 325 330 330 360 L 315 400 L 230 400 L 250 340 Q 240 280 285 250 Z" 
+          fill="#05120B" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+    <!-- Giant Jagged Red Lightning Bolt Main Stem -->
+    <polygon points="195,30 215,30 185,110 225,105 160,210 195,200 130,310 165,300 110,400 135,400 185,325 150,330 210,230 175,235 240,135 200,140 235,55 205,60" 
+             fill="#E74C3C" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+
+    <!-- Lightning Bolt Fork 1 (Branching to Right) -->
+    <polyline points="185,110 240,145 230,170 275,195 260,210 295,245" 
+              fill="none" stroke="#E74C3C" stroke-width="6" stroke-linecap="round" stroke-linejoin="miter" />
+    <polyline points="185,110 240,145 230,170 275,195 260,210 295,245" 
+              fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round" stroke-linejoin="miter" />
+    <polygon points="230,150 250,145 240,165 275,190 255,198 290,240 275,240 245,205 260,190 225,170" 
+             fill="#E74C3C" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Lightning Bolt Fork 2 (Branching to Left) -->
+    <polygon points="165,205 130,225 145,235 100,280 115,285 85,335 70,330 95,280 80,275 125,230 110,220 150,195" 
+             fill="#E74C3C" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Small Subsidiary Sharp Sparks -->
+    <polygon points="275,195 315,190 295,210 335,215 290,230 300,215" 
+             fill="#E74C3C" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <polygon points="135,305 105,330 120,335 90,375 110,365 125,335" 
+             fill="#E74C3C" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Front Billowing Storm Cloud Puffs Touching y=400 -->
+    <path d="M -5 400 L -5 365 Q 25 330 65 350 Q 105 320 145 355 Q 185 340 215 375 Q 240 345 285 360 Q 320 330 365 355 Q 395 335 405 375 L 405 400 Z" 
+          fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+    <!-- Inner Shading Lobes for Front Cloud -->
+    <path d="M 65 350 Q 105 320 145 355 Q 165 345 185 355 C 160 375 120 370 95 390 L 80 400 L 25 400 Q 25 360 65 350 Z" 
+          fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+    <path d="M 215 375 Q 240 345 285 360 Q 320 330 365 355 C 375 362 385 365 390 370 L 380 400 L 270 400 Q 255 385 235 385 Q 225 385 215 375 Z" 
+          fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+    <!-- Sharp Lightning Tint Accents on Forefront Cloud Rims -->
+    <path d="M 125 345 Q 145 355 155 370 Q 140 365 130 360 Z" 
+          fill="#E74C3C" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <path d="M 195 360 Q 215 375 220 390 Q 210 380 200 375 Z" 
+          fill="#E74C3C" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <path d="M 265 355 Q 285 360 295 375 Q 280 370 270 365 Z" 
+          fill="#E74C3C" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+  </g>
+</svg>

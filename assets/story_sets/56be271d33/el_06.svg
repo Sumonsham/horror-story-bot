@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Outermost Broad Ripple Wave -->
+  <path d="M 25 365 C 60 330 130 315 200 315 C 270 315 340 330 375 365 C 330 395 270 400 200 400 C 130 400 70 395 25 365 Z" 
+        fill="#0A1C12" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <!-- Outer Ripple Accent Bands -->
+  <path d="M 60 375 C 100 355 150 345 200 345 C 250 345 300 355 340 375 C 295 395 250 400 200 400 C 150 400 105 395 60 375 Z" 
+        fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <!-- Night Water Lantern Light Reflections on Outer Edge -->
+  <path d="M 175 382 C 185 376 215 376 225 382 C 215 388 185 388 175 382 Z" 
+        fill="#E67E22" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 160 362 C 175 357 225 357 240 362 C 220 367 180 367 160 362 Z" 
+        fill="#E67E22" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Concentric Ring 3 (Wide Expanding Ring) -->
+  <path d="M 45 320 C 85 285 140 270 200 270 C 260 270 315 285 355 320 C 315 350 260 360 200 360 C 140 360 85 350 45 320 Z" 
+        fill="#0A1C12" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 75 325 C 115 300 155 290 200 290 C 245 290 285 300 325 325 C 285 345 245 350 200 350 C 155 350 115 345 75 325 Z" 
+        fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <!-- Mid-Water Ripple Spreads (Left & Right Flanks) -->
+  <path d="M 30 300 C 15 320 20 345 45 355 C 40 335 45 315 65 305 C 50 300 40 300 30 300 Z" 
+        fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M 370 300 C 385 320 380 345 355 355 C 360 335 355 315 335 305 C 350 300 360 300 370 300 Z" 
+        fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Mid Ripple Lantern Gleam -->
+  <path d="M 180 332 C 190 327 210 327 220 332 C 210 337 190 337 180 332 Z" 
+        fill="#E67E22" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 150 308 C 170 302 230 302 250 308 C 225 314 175 314 150 308 Z" 
+        fill="#E67E22" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Concentric Ring 2 (Closer Intermediate Ring) -->
+  <path d="M 70 270 C 110 240 150 230 200 230 C 250 230 290 240 330 270 C 290 298 250 310 200 310 C 150 310 110 298 70 270 Z" 
+        fill="#0A1C12" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 95 272 C 130 250 165 242 200 242 C 235 242 270 250 305 272 C 270 292 235 298 200 298 C 165 298 130 292 95 272 Z" 
+        fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <!-- Orange Glow Fragment on Mid Ring -->
+  <path d="M 165 280 C 180 274 220 274 235 280 C 215 286 185 286 165 280 Z" 
+        fill="#E67E22" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Concentric Ring 1 (Inner Wake Ring immediately clasping Hull) -->
+  <path d="M 105 235 C 135 210 165 200 200 200 C 235 200 265 210 295 235 C 265 258 235 268 200 268 C 165 268 135 258 105 235 Z" 
+        fill="#0A1C12" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 125 235 C 150 216 175 210 200 210 C 225 210 250 216 275 235 C 250 250 225 256 200 256 C 175 256 150 250 125 235 Z" 
+        fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 180 245 C 190 240 210 240 220 245 C 210 250 190 250 180 245 Z" 
+        fill="#E67E22" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Side Swell Loops of Disturbed Water -->
+  <path d="M 70 235 C 50 220 40 240 55 255 C 65 250 70 242 70 235 Z" 
+        fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 330 235 C 350 220 360 240 345 255 C 335 250 330 242 330 235 Z" 
+        fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Boat Hull Stern/Keel (Traditional Wooden Dingi cutting into water) -->
+  <!-- Upper Hull / Interior Shadow -->
+  <path d="M 130 90 C 145 155 170 205 200 225 C 230 205 255 155 270 90 C 245 105 220 112 200 112 C 180 112 155 105 130 90 Z" 
+        fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Outer Wood Hull Plank Left (Shaded) -->
+  <path d="M 130 90 C 145 155 170 205 200 225 L 200 112 C 175 112 150 102 130 90 Z" 
+        fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Outer Wood Hull Plank Right (Lit Face) -->
+  <path d="M 270 90 C 255 155 230 205 200 225 L 200 112 C 225 112 250 102 270 90 Z" 
+        fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Boat Stem / Keel Spine Ridge -->
+  <path d="M 200 112 L 200 226" 
+        stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Wooden Ribs / Structural Hull Planks Banding -->
+  <path d="M 148 135 C 165 148 185 153 200 153 C 215 153 235 148 252 135" 
+        fill="none" stroke="#1b1410" stroke-width="5"/>
+  <path d="M 162 175 C 175 185 188 190 200 190 C 212 190 225 185 238 175" 
+        fill="none" stroke="#1b1410" stroke-width="5"/>
+
+  <!-- Waterline Contact Shadow under Boat Point -->
+  <path d="M 175 220 C 185 228 200 232 200 232 C 200 232 215 228 225 220 C 215 224 200 226 185 224 Z" 
+        fill="#0A1C12" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Bow Wave Water Crest Collar -->
+  <path d="M 160 216 C 175 226 190 230 200 230 C 210 230 225 226 240 216 C 248 224 242 232 225 236 C 210 240 190 240 175 236 C 158 232 152 224 160 216 Z" 
+        fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Fine Ripple Reflection Splatters around Hull Base -->
+  <ellipse cx="200" cy="235" rx="14" ry="4" 
+           fill="#E67E22" stroke="#1b1410" stroke-width="4"/>
+  <path d="M 130 252 C 140 246 155 248 160 254 C 150 256 140 256 130 252 Z" 
+        fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 270 252 C 260 246 245 248 240 254 C 250 256 260 256 270 252 Z" 
+        fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+</svg>

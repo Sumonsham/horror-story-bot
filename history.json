@@ -9477,7 +9477,7 @@
    "yt_views": 3,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-24T08:35+00:00"
+   "checked": "2026-12-27T08:35+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -9501,7 +9501,7 @@
    "yt_views": 38,
    "yt_avg_s": 23,
    "yt_avg_pct": 50.7,
-   "checked": "2026-12-24T08:35+00:00"
+   "checked": "2026-12-27T08:35+00:00"
   }
  },
  {
@@ -9624,7 +9624,7 @@
    "yt_views": 1,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-24T08:35+00:00"
+   "checked": "2026-12-27T08:35+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -10558,10 +10558,10 @@
    "comments": 2,
    "views": 5,
    "length_s": 1886,
-   "yt_views": 3,
-   "yt_avg_s": 669,
-   "yt_avg_pct": 35.5,
-   "checked": "2026-12-24T08:35+00:00"
+   "yt_views": 5,
+   "yt_avg_s": 409,
+   "yt_avg_pct": 21.7,
+   "checked": "2026-12-27T08:35+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -10740,11 +10740,11 @@
    "comments": 2,
    "views": 63,
    "length_s": 1224,
-   "yt_views": 58,
-   "yt_avg_s": 201,
-   "yt_avg_pct": 16.5,
+   "yt_views": 63,
+   "yt_avg_s": 204,
+   "yt_avg_pct": 16.7,
    "yt_drop_at": 3,
-   "checked": "2026-12-24T08:35+00:00"
+   "checked": "2026-12-27T08:35+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -11402,10 +11402,10 @@
    "comments": 2,
    "views": 6,
    "length_s": 1480,
-   "yt_views": 4,
-   "yt_avg_s": 8,
-   "yt_avg_pct": 0.6,
-   "checked": "2026-12-24T08:35+00:00"
+   "yt_views": 6,
+   "yt_avg_s": 195,
+   "yt_avg_pct": 13.2,
+   "checked": "2026-12-27T08:35+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -11577,12 +11577,12 @@
   "stats": {
    "likes": 1,
    "comments": 2,
-   "views": 2,
+   "views": 3,
    "length_s": 1920,
    "yt_views": 2,
    "yt_avg_s": 1,
    "yt_avg_pct": 0.1,
-   "checked": "2026-12-24T08:35+00:00"
+   "checked": "2026-12-27T08:35+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -11746,7 +11746,7 @@
    "yt_views": 3,
    "yt_avg_s": 16,
    "yt_avg_pct": 0.9,
-   "checked": "2026-12-24T08:35+00:00"
+   "checked": "2026-12-27T08:35+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -11768,7 +11768,7 @@
    "yt_views": 1,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-24T08:35+00:00"
+   "checked": "2026-12-27T08:35+00:00"
   }
  },
  {
@@ -12592,12 +12592,12 @@
   "stats": {
    "likes": 0,
    "comments": 2,
-   "views": 3,
+   "views": 4,
    "length_s": 2508,
    "yt_views": 3,
    "yt_avg_s": 10,
    "yt_avg_pct": 0.4,
-   "checked": "2026-12-24T08:35+00:00"
+   "checked": "2026-12-27T08:35+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -12767,13 +12767,13 @@
   "stats": {
    "likes": 1,
    "comments": 2,
-   "views": 43,
+   "views": 44,
    "length_s": 1715,
-   "yt_views": 42,
-   "yt_avg_s": 93,
-   "yt_avg_pct": 5.4,
+   "yt_views": 43,
+   "yt_avg_s": 134,
+   "yt_avg_pct": 7.9,
    "yt_drop_at": 3,
-   "checked": "2026-12-24T08:35+00:00"
+   "checked": "2026-12-27T08:35+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -13755,11 +13755,11 @@
    "comments": 2,
    "views": 36,
    "length_s": 1344,
-   "yt_views": 35,
+   "yt_views": 36,
    "yt_avg_s": 42,
    "yt_avg_pct": 3.1,
    "yt_drop_at": 3,
-   "checked": "2026-12-24T08:35+00:00"
+   "checked": "2026-12-27T08:35+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -14428,13 +14428,13 @@
   "stats": {
    "likes": 1,
    "comments": 2,
-   "views": 115,
+   "views": 118,
    "length_s": 2410,
-   "yt_views": 107,
-   "yt_avg_s": 66,
-   "yt_avg_pct": 2.8,
+   "yt_views": 118,
+   "yt_avg_s": 84,
+   "yt_avg_pct": 3.5,
    "yt_drop_at": 3,
-   "checked": "2026-12-24T08:35+00:00"
+   "checked": "2026-12-27T08:35+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -15375,12 +15375,13 @@
   "stats": {
    "likes": 0,
    "comments": 1,
-   "views": 115,
+   "views": 256,
    "length_s": 1337,
-   "yt_views": 8,
-   "yt_avg_s": 64,
-   "yt_avg_pct": 4.8,
-   "checked": "2026-12-24T08:35+00:00"
+   "yt_views": 249,
+   "yt_avg_s": 101,
+   "yt_avg_pct": 7.6,
+   "yt_drop_at": 3,
+   "checked": "2026-12-27T08:35+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -16663,13 +16664,7 @@
   "date": "2026-12-26T04:46+00:00",
   "lang": "bn",
   "slot": "2026-12-26@14",
-  "pending_comments": [
-   {
-    "id": "2077207650349772",
-    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1538208708237134",
-    "after": 1798346100.0
-   }
-  ],
+  "pending_comments": [],
   "pub_off": 0,
   "source": null,
   "idea_used": null,
@@ -16811,6 +16806,12 @@
    "yt_views": 3,
    "yt_analytics_wait": true,
    "checked": "2026-12-27T02:34+00:00"
+  },
+  "title_test": {
+   "result": "swapped",
+   "views_before": 12,
+   "at": "2026-12-27T08:36+00:00",
+   "thumb": true
   }
  },
  {
@@ -16952,7 +16953,16 @@
   "hook_style": "voice",
   "diary": "বাংলার লোকবিশ্বাস অনুযায়ী, নদী তীরবর্তী প্রাচীন পরিত্যক্ত রাজবাড়ি বা জমিদার বাড়িতে সূর্যাস্তের পর অশরীরী আত্মা বা অতৃপ্ত প্রেতাত্মাদের আনাগোনা শুরু হয়। পুরনো ঘড়ির কাঁটা বা পরিত্যক্ত ধ্বংসাবশেষের মধ্যে অতীতের কোনো অভিশপ্ত ঘটনার স্মৃতি আটকে থাকে বলে মানুষ মনে করে।",
   "district": "hooghly",
-  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-26-20.mp4"
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-26-20.mp4",
+  "stats": {
+   "likes": 0,
+   "comments": 1,
+   "views": 4,
+   "length_s": 1047,
+   "yt_views": 4,
+   "yt_analytics_wait": true,
+   "checked": "2026-12-27T08:35+00:00"
+  }
  },
  {
   "date": "2026-12-27T05:32+00:00",
@@ -16968,10 +16978,6 @@
     "id": "1661142065315493",
     "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1229762456381978",
     "after": 1798432500.0
-   },
-   {
-    "id": "1229762456381978",
-    "text": "পৌষের রাতে নির্জন ঘরে খালি কড়াইয়ের আওয়াজ শুনলে আপনি কী করতেন? 💀\n\n📢 নতুন গল্পের খবর সবার আগে পেতে আমাদের Telegram চ্যানেলে যোগ দিন: https://t.me/dailyhorrorstory\n💬 গল্প নিয়ে রাতের আড্ডা: https://t.me/dailyhorroradda\n\n🗺️ বাংলার ভূতের মানচিত্র - আপনার জেলার গল্প খুঁজুন: https://sumonsham.github.io/horror-story-bot/map/"
    }
   ],
   "pub_off": 0,
@@ -17107,5 +17113,151 @@
   "diary": "লোকবিশ্বাস অনুযায়ী, পৌষ সংক্রান্তি বা শীতের রাতে ফাঁকা মাঠে বা রান্নাঘরে বিশেষ আচার না মেনে একা কিছু রান্না করলে অশরীরের আনাগোনা হতে পারে বলে অনেকে মনে করেন।",
   "district": "s24",
   "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-27-14.mp4"
+ },
+ {
+  "date": "2026-12-27T12:22+00:00",
+  "lang": "bn",
+  "slot": "2026-12-27@20",
+  "pending_comments": [
+   {
+    "id": "1210373338342666",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1132155873137251",
+    "after": 1798382700.0
+   },
+   {
+    "id": "1632497704982249",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1132155873137251",
+    "after": 1798454100.0
+   },
+   {
+    "id": "1132155873137251",
+    "text": "পাপের কি সত্যি কখনো কোনো ক্ষমা হয়? কমেন্টে জানান!\n\n📢 নতুন গল্পের খবর সবার আগে পেতে আমাদের Telegram চ্যানেলে যোগ দিন: https://t.me/dailyhorrorstory\n💬 গল্প নিয়ে রাতের আড্ডা: https://t.me/dailyhorroradda\n\n🗺️ বাংলার ভূতের মানচিত্র - আপনার জেলার গল্প খুঁজুন: https://sumonsham.github.io/horror-story-bot/map/"
+   }
+  ],
+  "pub_off": 0,
+  "source": null,
+  "idea_used": null,
+  "trend_used": null,
+  "len_arm": null,
+  "listener_score": 5.0,
+  "fresh": null,
+  "style_pick": {
+   "sample": "style_sample_2.mp3",
+   "why": "classic, ghost, story",
+   "also": null
+  },
+  "discovery_id": null,
+  "story_class": null,
+  "true_sources": null,
+  "crossover": null,
+  "opening": "flash",
+  "category": "classic",
+  "question_post": null,
+  "title_b": "ইছামতী নদীর ২ ইঞ্চি জলে খুনি কীভাবে ডুবে মরল? 💀",
+  "theme": "a NEW story modelled on TODAY'S MODEL (the trending video described below)",
+  "format": "a listener's letter read out by the narrator, then the events play out",
+  "part": 0,
+  "continues": false,
+  "series_id": null,
+  "title": "হাসনাবাদ ঘাটের শেষ নৌকা 💀 | Bengali Horror Story",
+  "festival": null,
+  "summary": "পৌষ রাতের কনকনে কুয়াশায় ইছামতী নদী পার হয়ে পালানোর চেষ্টা করছিল সত্যব্রত। কিন্তু নদী কি তার বুকে লুকিয়ে থাকা পৈশাচিক খুনের রহস্য চিরকাল চেপে রাখতে পারে? পিতলের ঘটি আর মেটে কাদার অলৌকিক অভিশাপ কীভাবে সত্যব্রতকে ২ ইঞ্চি জলে ডুবিয়ে মারল?",
+  "sequel_of": null,
+  "best_comment_id": null,
+  "special": "",
+  "viewer_story_id": null,
+  "classic_id": null,
+  "episode_summary": null,
+  "karna_origin": null,
+  "hidden": 1,
+  "mystery_answer": 0,
+  "facebook": "1132155873137251",
+  "youtube": "Pe6Tj3ZaWZo",
+  "fb_reel": "1210373338342666",
+  "fb_story": "1170810805830080",
+  "fb_reel2": "1632497704982249",
+  "yt_short": "deKj4rWRL-g",
+  "thumb_src": "bot_repaired",
+  "timeline": {
+   "len": 1067,
+   "parts": [
+    [
+     0,
+     "⚡ ঝলক"
+    ],
+    [
+     10,
+     "শুরু"
+    ],
+    [
+     38,
+     "হাসনাবাদ ঘাটের ঘটনা"
+    ],
+    [
+     63,
+     "কুয়াশাচ্ছন্ন নদীঘাট"
+    ],
+    [
+     149,
+     "মাঝনদীর অজানা আতংক"
+    ],
+    [
+     229,
+     "পানির তলার ছায়া"
+    ],
+    [
+     291,
+     "আশ্রমে প্রবেশ"
+    ],
+    [
+     374,
+     "নোনা মেটে কাদা"
+    ],
+    [
+     437,
+     "পিতলের পাত্রে শপৎ"
+    ],
+    [
+     483,
+     "অতীতের গোপন পাপাচার"
+    ],
+    [
+     543,
+     "মিথ্যা শপথ ও আঁধার"
+    ],
+    [
+     610,
+     "মিনতির আত্মপ্রকাশ"
+    ],
+    [
+     674,
+     "সুরক্ষারেখা ভাঙল"
+    ],
+    [
+     735,
+     "কালি-মন্ত্র খণ্ডন"
+    ],
+    [
+     797,
+     "প্রেতাত্মার চরম বিচার"
+    ],
+    [
+     848,
+     "পাপের স্বীকারোক্তি"
+    ],
+    [
+     901,
+     "পাত্রের জলে সলিলসমাধি"
+    ],
+    [
+     1008,
+     "ইছামতীর অভিশাপ"
+    ]
+   ]
+  },
+  "hook_style": "voice",
+  "diary": "লোকবিশ্বাস অনুযায়ী, ইছামতী নদীর মতো জোয়ার-ভাটার নদনদীতে গভীর রাতে অপঘাতে মৃত মানুষের অতৃপ্ত আত্মা বা জলপিশাচের প্রভাব থাকে বলে বিশ্বাস করা হয়। এছাড়া চুরি যাওয়া বা অপরাধের সাথে জড়িত পবিত্র পিতলের সামগ্রী বা ঘটি অনেক সময় অলৌকিক উপায়ে সত্য প্রকাশ করে দেয় বলে গ্রামীণ সমাজে প্রচলিত রয়েছে।",
+  "district": "n24",
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-27-20.mp4"
  }
 ]
