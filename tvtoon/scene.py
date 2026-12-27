@@ -253,7 +253,17 @@ class Scene:
                 try:                                   # (6 Dec 2026) the painting's own depth: real 2.5D parallax
                     from tvtoon import depthpar as _DP
                     if _DP.on():
-                        self._depth = _DP.surface(_DP.depth(_arr[:, :, :3]))
+                        _dd = None
+                        _dpath = str(self._bg_image_path) + ".depth.png"
+                        if _wdict.get("_story_set") and os.path.exists(_dpath) and os.environ.get("TVTOON_TRUE_DEPTH") != "0":
+                            try:       # (27 Dec 2026) set_studio's own depth map: every element one flat depth (no bent pillars)
+                                import cv2 as _cv
+                                _dm = _PILImage.open(_dpath).convert("RGB")
+                                _dm = np.array(_PB.strip(_dm, _bw, _bh, getattr(self, "_bg_shift", 0.0)))[:, :, 0]
+                                _dd = _cv.GaussianBlur(_dm.astype(np.float32) / 255.0, (0, 0), 3.0)
+                            except Exception:
+                                _dd = None
+                        self._depth = _DP.surface(_dd if _dd is not None else _DP.depth(_arr[:, :, :3]))
                 except Exception:
                     self._depth = None
                 self._open_sky = _open_sky(_arr[:, :, :3], loc, spec)   # (10 Dec 2026) birds only under a real sky
