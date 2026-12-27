@@ -1,0 +1,577 @@
+{
+ "era": "1950s rural Bengal",
+ "modern": false,
+ "scenes": [
+  {
+   "i": 0,
+   "world": "village_road",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 22.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "Wide tracking shot moving slowly over the misty river embankment.",
+   "staging": {
+    "people": {},
+    "light": "moon",
+    "shelter": false
+   },
+   "show": [
+    "thick white winter fog",
+    "muddy embankment road",
+    "barren winter trees",
+    "faint red glow in the sky"
+   ],
+   "variant": 72,
+   "angle": 0
+  },
+  {
+   "i": 1,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "market",
+   "establish": true,
+   "throne": false,
+   "hour": 20.5,
+   "weather": "fog",
+   "setpiece": "tea",
+   "shot_style": "tense",
+   "camera": "Medium shot inside the smoky tea stall focusing on Niren and Subir.",
+   "staging": {
+    "people": {
+     "Niren": {
+      "where": "at_counter",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "Subir": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "bag"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "clay tea stove burning",
+    "tin kerosene lamp hanging",
+    "bamboo walls",
+    "glass of hot tea"
+   ],
+   "variant": 60,
+   "angle": 0
+  },
+  {
+   "i": 2,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 20.7,
+   "weather": "fog",
+   "setpiece": "tea",
+   "shot_style": "tense",
+   "camera": "Close-up on Niren's sharp eyes glaring through the dim lantern light.",
+   "staging": {
+    "people": {
+     "Niren": {
+      "where": "at_counter",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "Subir": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "swaying kerosene lantern",
+    "glass cleaning rag",
+    "old silver pocket watch"
+   ],
+   "variant": 19,
+   "angle": 1
+  },
+  {
+   "i": 3,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 20.8,
+   "weather": "fog",
+   "setpiece": "tea",
+   "shot_style": "tense",
+   "camera": "Extreme close-up of the antique silver pocket watch held in Subir's hand.",
+   "staging": {
+    "people": {
+     "Subir": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "bag"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "intricate engraved silver pocket watch",
+    "heavy winter overcoat",
+    "faint steam from tea glasses"
+   ],
+   "variant": 73,
+   "angle": 2
+  },
+  {
+   "i": 4,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 20.9,
+   "weather": "fog",
+   "setpiece": "tea",
+   "shot_style": "tense",
+   "camera": "Low angle medium shot showing the lantern flame turning an eerie blue.",
+   "staging": {
+    "people": {
+     "Niren": {
+      "where": "at_counter",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "Subir": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "blue-tinted lamplight",
+    "thick fog creeping through bamboo gaps",
+    "swaying kerosene wick"
+   ],
+   "variant": 63,
+   "angle": 3
+  },
+  {
+   "i": 5,
+   "world": "village_road",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 21.2,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "Medium tracking shot of Subir riding his bicycle through the freezing fog.",
+   "staging": {
+    "people": {
+     "Subir": {
+      "where": "on_vehicle",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "moon",
+    "shelter": false
+   },
+   "show": [
+    "bicycle tires sinking in wet mud",
+    "thick rolling river fog",
+    "barren embankment edge"
+   ],
+   "variant": 72,
+   "angle": 0
+  },
+  {
+   "i": 6,
+   "world": "village_road",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 21.3,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "Over-the-shoulder shot looking into the impenetrable wall of darkness ahead.",
+   "staging": {
+    "people": {
+     "Subir": {
+      "where": "on_vehicle",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lamp_post",
+    "shelter": false
+   },
+   "show": [
+    "faint bicycle dynamo light beam",
+    "marshy river reeds",
+    "invisible splashing footsteps in mud"
+   ],
+   "variant": 53,
+   "angle": 1
+  },
+  {
+   "i": 7,
+   "world": "village_road",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 21.4,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "Wide angle shot of the ruined toll house beside the blocked embankment path.",
+   "staging": {
+    "people": {
+     "Subir": {
+      "where": "roadside",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "moon",
+    "shelter": false
+   },
+   "show": [
+    "crumbling colonial brick toll house",
+    "rotting wooden door frame",
+    "thick black fog wall"
+   ],
+   "variant": 79,
+   "angle": 2
+  },
+  {
+   "i": 8,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "zamindar_bari",
+   "establish": false,
+   "throne": false,
+   "hour": 21.5,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "POV shot from inside the ruined toll house looking out through the broken window.",
+   "staging": {
+    "people": {
+     "Subir": {
+      "where": "on_floor",
+      "posture": "squat",
+      "holds": "diya"
+     }
+    },
+    "light": "fire",
+    "shelter": true
+   },
+   "show": [
+    "flaring matchstick light",
+    "moldy brick walls",
+    "four shadowy skeletal figures approaching outside window"
+   ],
+   "variant": 60,
+   "angle": 0
+  },
+  {
+   "i": 9,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 21.55,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "Close-up on Subir cowering in terror against the damp brick wall.",
+   "staging": {
+    "people": {
+     "Subir": {
+      "where": "on_floor",
+      "posture": "squat",
+      "holds": "none"
+     }
+    },
+    "light": "moon",
+    "shelter": true
+   },
+   "show": [
+    "cracked brick floor",
+    "trembling hands covering face",
+    "faint red glow in the fog"
+   ],
+   "variant": 19,
+   "angle": 1
+  },
+  {
+   "i": 10,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 21.6,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "Close-up of the pocket watch vibrating intensely in the overcoat pocket.",
+   "staging": {
+    "people": {
+     "Subir": {
+      "where": "on_floor",
+      "posture": "squat",
+      "holds": "none"
+     }
+    },
+    "light": "moon",
+    "shelter": true
+   },
+   "show": [
+    "frost-covered silver pocket watch",
+    "ticking brass gears",
+    "red velvet palanquin stopped outside door"
+   ],
+   "variant": 73,
+   "angle": 2
+  },
+  {
+   "i": 11,
+   "world": "village_road",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 21.65,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "Medium shot framing the skeletal hand pointing directly through the doorway.",
+   "staging": {
+    "people": {
+     "Subir": {
+      "where": "on_floor",
+      "posture": "squat",
+      "holds": "none"
+     }
+    },
+    "light": "moon",
+    "shelter": false
+   },
+   "show": [
+    "soot-stained red silk palanquin curtain",
+    "skeletal hand with glowing red eyes in sockets",
+    "corpse bride skeleton"
+   ],
+   "variant": 72,
+   "angle": 0
+  },
+  {
+   "i": 12,
+   "world": "village_road",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 21.7,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "Wide panning shot as Subir runs desperately away from the hovering palanquin.",
+   "staging": {
+    "people": {
+     "Subir": {
+      "where": "roadside",
+      "posture": "run",
+      "holds": "none"
+     }
+    },
+    "light": "moon",
+    "shelter": false
+   },
+   "show": [
+    "abandoned bicycle in mud",
+    "floating empty fifth bamboo pole on palanquin",
+    "dense swirling fog"
+   ],
+   "variant": 53,
+   "angle": 1
+  },
+  {
+   "i": 13,
+   "world": "village_road",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 21.75,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "Close-up of the skeletal hand grabbing Subir's left shoulder from behind.",
+   "staging": {
+    "people": {
+     "Subir": {
+      "where": "roadside",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "moon",
+    "shelter": false
+   },
+   "show": [
+    "bony ice-cold ghostly fingers",
+    "heavy wooden palanquin pole descending on shoulder",
+    "muddy embankment ground"
+   ],
+   "variant": 79,
+   "angle": 2
+  },
+  {
+   "i": 14,
+   "world": "village_road",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 21.8,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "Extreme close-up of the skeletal bride's face inches away from Subir.",
+   "staging": {
+    "people": {
+     "Subir": {
+      "where": "roadside",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "moon",
+    "shelter": false
+   },
+   "show": [
+    "stitched red thread on skeleton lips",
+    "blood-stained silver pocket watch",
+    "toxic red silk curtain"
+   ],
+   "variant": 25,
+   "angle": 3
+  },
+  {
+   "i": 15,
+   "world": "village_road",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 21.85,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "Dynamic action shot of Subir smashing the pocket watch against the wooden pole.",
+   "staging": {
+    "people": {
+     "Subir": {
+      "where": "roadside",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "moon",
+    "shelter": false
+   },
+   "show": [
+    "shattered silver watch pieces on mud",
+    "flying metal gears and broken glass",
+    "exploding smoke cloud around palanquin"
+   ],
+   "variant": 60,
+   "angle": 4
+  },
+  {
+   "i": 16,
+   "world": "ghar",
+   "room": "hospital",
+   "exterior": "village_courtyard",
+   "establish": true,
+   "throne": false,
+   "hour": 6.0,
+   "weather": "fog",
+   "setpiece": "cot",
+   "shot_style": "calm",
+   "camera": "Medium shot in the dawn light as villagers examine the dark bruise on Subir's shoulder.",
+   "staging": {
+    "people": {
+     "Subir": {
+      "where": "on_cot",
+      "posture": "lie",
+      "holds": "none"
+     }
+    },
+    "light": "daylight",
+    "shelter": true
+   },
+   "show": [
+    "morning sunlight piercing through fog",
+    "deep bruised wooden pole mark on shoulder",
+    "rustic village medical room cots"
+   ],
+   "variant": 37,
+   "angle": 0
+  },
+  {
+   "i": 17,
+   "world": "ghar",
+   "room": "bedroom",
+   "exterior": "village_courtyard",
+   "establish": false,
+   "throne": false,
+   "hour": 22.0,
+   "weather": "fog",
+   "setpiece": "bench",
+   "shot_style": "tense",
+   "camera": "Medium profile shot of Subir sitting in his dim bedroom with a permanently bent shoulder.",
+   "staging": {
+    "people": {
+     "Subir": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lamp_post",
+    "shelter": true
+   },
+   "show": [
+    "frosty glass window pane",
+    "dim bedside oil lamp",
+    "bent posture under invisible weight"
+   ],
+   "variant": 51,
+   "angle": 0
+  }
+ ],
+ "by": "gemini",
+ "key": "8bed7b874e61e91b"
+}

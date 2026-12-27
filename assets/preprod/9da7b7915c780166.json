@@ -1,0 +1,612 @@
+{
+ "era": "1980s",
+ "modern": true,
+ "scenes": [
+  {
+   "i": 0,
+   "world": "boat",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 23.5,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "claustrophobic eye-level shot looking into the dark hold",
+   "staging": {
+    "people": {
+     "Subimal": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "none",
+    "shelter": true
+   },
+   "show": [
+    "pitch-black interior of arched bamboo boat canopy",
+    "thin slivers of icy river mist through bamboo slats",
+    "water trickling up between wet deck planks",
+    "submerged rusty anklet rattling under floorboards"
+   ],
+   "variant": 67,
+   "angle": 0
+  },
+  {
+   "i": 1,
+   "world": "ghar",
+   "room": "bedroom",
+   "exterior": "city_street",
+   "establish": true,
+   "throne": false,
+   "hour": 22.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "intimate",
+   "camera": "medium shot framed from behind the surveyor looking toward the foggy window",
+   "staging": {
+    "people": {
+     "Subimal": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "window",
+    "shelter": true
+   },
+   "show": [
+    "warm glowing brass table lamp",
+    "cold winter fog pressed against apartment window pane",
+    "surveyor files and leather satchel on wooden table",
+    "Subimal sitting motionless in shadowy Kolkata flat"
+   ],
+   "variant": 19,
+   "angle": 0
+  },
+  {
+   "i": 2,
+   "world": "pukur_ghat",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 23.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "low-angle wide shot capturing the eerie silhouette of boatman in mist",
+   "staging": {
+    "people": {
+     "Subimal": {
+      "where": "roadside",
+      "posture": "stand",
+      "holds": "bag"
+     },
+     "Dhiren": {
+      "where": "on_vehicle",
+      "posture": "squat",
+      "holds": "none"
+     }
+    },
+    "light": "fire",
+    "shelter": false
+   },
+   "show": [
+    "thick white river mist hanging over muddy canal bank",
+    "wooden dinghy with bamboo canopy moored to bamboo pole",
+    "earthen pot of glowing red coal embers on boat prow",
+    "Dhiren Majhi warming hands without visible breath vapor"
+   ],
+   "variant": 33,
+   "angle": 0
+  },
+  {
+   "i": 3,
+   "world": "boat",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 23.8,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "tight interior shot emphasizing enclosed bamboo canopy",
+   "staging": {
+    "people": {
+     "Subimal": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "bag"
+     },
+     "Dhiren": {
+      "where": "on_vehicle",
+      "posture": "sit",
+      "holds": "stick"
+     }
+    },
+    "light": "fire",
+    "shelter": true
+   },
+   "show": [
+    "dull red embers glowing in clay pot at canopy mouth",
+    "rhythmic silent splash of oar cutting dark water",
+    "Subimal peering anxiously through bamboo lattice",
+    "impenetrable grey fog outside boat walls"
+   ],
+   "variant": 67,
+   "angle": 0
+  },
+  {
+   "i": 4,
+   "world": "pukur_ghat",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 0.5,
+   "weather": "fog",
+   "setpiece": "shrine",
+   "shot_style": "tense",
+   "camera": "over-the-shoulder shot from boat looking at the ruined brick ghat",
+   "staging": {
+    "people": {
+     "Bhabani": {
+      "where": "in_water_edge",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "Dhiren": {
+      "where": "on_vehicle",
+      "posture": "stand",
+      "holds": "stick"
+     },
+     "Subimal": {
+      "where": "on_vehicle",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": false
+   },
+   "show": [
+    "moss-covered broken brick landing steps emerging from fog",
+    "flickering brass oil lamp sitting on ruined ghat stairs",
+    "pale ghostly woman draped in widow's white borderless sari",
+    "Dhiren shoving bamboo pole against stone step to push away"
+   ],
+   "variant": 33,
+   "angle": 0
+  },
+  {
+   "i": 5,
+   "world": "boat",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 1.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "close-up of the icy grasp on wrist with frosted air between them",
+   "staging": {
+    "people": {
+     "Subimal": {
+      "where": "on_vehicle",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "Dhiren": {
+      "where": "on_vehicle",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "moon",
+    "shelter": false
+   },
+   "show": [
+    "boat turning into a narrow pitch-black canal bend",
+    "sub-zero frost rapidly condensing on wet wooden gunwale",
+    "Dhiren's corpse-pale icy hand gripping Subimal's wrist",
+    "Subimal recoiling in panic against the bamboo wall"
+   ],
+   "variant": 67,
+   "angle": 0
+  },
+  {
+   "i": 6,
+   "world": "boat",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 1.3,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "high-angle torchlit focus on the loosened deck plank",
+   "staging": {
+    "people": {
+     "Subimal": {
+      "where": "on_floor",
+      "posture": "squat",
+      "holds": "torch"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "bright round beam of metal Eveready flashlight",
+    "heavy iron sacrificial khara cleaver hidden under planks",
+    "dried blood crusted on the curved blade",
+    "carved brass diya emblem engraved on steel weapon"
+   ],
+   "variant": 6,
+   "angle": 1
+  },
+  {
+   "i": 7,
+   "world": "boat",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 1.6,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "chilling medium shot focusing from chained foot up to sunken face",
+   "staging": {
+    "people": {
+     "Subimal": {
+      "where": "on_vehicle",
+      "posture": "squat",
+      "holds": "torch"
+     },
+     "Dhiren": {
+      "where": "on_vehicle",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": false
+   },
+   "show": [
+    "flashlight beam illuminating boatman's lifted dhoti hem",
+    "rusted iron chain bound tight around raw flesh of ankle",
+    "heavy iron ghungroo bells cutting into decayed ankle skin",
+    "Dhiren's hollow unblinking eyes staring down"
+   ],
+   "variant": 32,
+   "angle": 2
+  },
+  {
+   "i": 8,
+   "world": "boat",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 2.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "tracking shot along water line showing skeletal hands grasping the boat",
+   "staging": {
+    "people": {
+     "Subimal": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "torch"
+     }
+    },
+    "light": "none",
+    "shelter": true
+   },
+   "show": [
+    "ember coals snuffed out into cold grey ash",
+    "thick black tar-like water bubbling along boat hull",
+    "decayed skeletal arms clawing up the boat's exterior planking",
+    "black river fog creeping inside through bamboo slats"
+   ],
+   "variant": 74,
+   "angle": 3
+  },
+  {
+   "i": 9,
+   "world": "boat",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 2.3,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "close low angle on Subimal suffocating under spectral weight",
+   "staging": {
+    "people": {
+     "Subimal": {
+      "where": "on_floor",
+      "posture": "squat",
+      "holds": "none"
+     },
+     "Dhiren": {
+      "where": "on_floor",
+      "posture": "squat",
+      "holds": "none"
+     }
+    },
+    "light": "none",
+    "shelter": true
+   },
+   "show": [
+    "Dhiren bowing and striking his forehead on damp deck boards",
+    "tangled wet river-moss hair falling over Subimal's shoulders",
+    "crushing invisible supernatural weight pressing Subimal down",
+    "stifling vapor of rotting river mud filling the canopy"
+   ],
+   "variant": 43,
+   "angle": 4
+  },
+  {
+   "i": 10,
+   "world": "boat",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 2.7,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "epic",
+   "camera": "dramatic Dutch-angle two-shot illuminated by sinister crimson light",
+   "staging": {
+    "people": {
+     "Subimal": {
+      "where": "on_floor",
+      "posture": "lie",
+      "holds": "none"
+     },
+     "Bhabani": {
+      "where": "on_vehicle",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "moon",
+    "shelter": true
+   },
+   "show": [
+    "unearthly blood-red moonlight piercing through canopy gaps",
+    "tall spectral figure of goddess wraith in tattered cremation cloth",
+    "glowing burning-coal red eyes in sunken hollow sockets",
+    "needle-sharp curved talons hovering near Subimal's throat"
+   ],
+   "variant": 93,
+   "angle": 5
+  },
+  {
+   "i": 11,
+   "world": "temple",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 3.0,
+   "weather": "fog",
+   "setpiece": "shrine",
+   "shot_style": "epic",
+   "camera": "dynamic tracking shot as the wooden dinghy crashes into stone ghat",
+   "staging": {
+    "people": {
+     "Subimal": {
+      "where": "on_vehicle",
+      "posture": "run",
+      "holds": "none"
+     },
+     "Dhiren": {
+      "where": "on_vehicle",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "Bhabani": {
+      "where": "in_water_edge",
+      "posture": "stand",
+      "holds": "diya"
+     }
+    },
+    "light": "fire",
+    "shelter": false
+   },
+   "show": [
+    "submerged ancient stone temple steps looming ahead in fog",
+    "Subimal kicking the clay coal bowl across boat deck",
+    "boat prow smashing violently into mossy stone platform",
+    "heavy iron sacrificial khara grasped in Subimal's hands"
+   ],
+   "variant": 69,
+   "angle": 0
+  },
+  {
+   "i": 12,
+   "world": "pukur_ghat",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 3.3,
+   "weather": "storm",
+   "setpiece": "",
+   "shot_style": "epic",
+   "camera": "wide turbulent view of the black vortex swallowing the damned souls",
+   "staging": {
+    "people": {
+     "Dhiren": {
+      "where": "in_water_edge",
+      "posture": "lie",
+      "holds": "none"
+     },
+     "Bhabani": {
+      "where": "in_water_edge",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "Subimal": {
+      "where": "roadside",
+      "posture": "run",
+      "holds": "none"
+     }
+    },
+    "light": "moon",
+    "shelter": false
+   },
+   "show": [
+    "shattered brass oil lamp oil leaking into foaming dark water",
+    "glowing blue demonic hands dragging Dhiren by the throat",
+    "Bhabani's wraith shrieking as water vortex swallows her down",
+    "splintered boat wreckage sinking into black whirlpool"
+   ],
+   "variant": 33,
+   "angle": 0
+  },
+  {
+   "i": 13,
+   "world": "village_road",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 4.5,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "ground-level tracking shot moving with Subimal crawling through mud",
+   "staging": {
+    "people": {
+     "Subimal": {
+      "where": "open_ground",
+      "posture": "run",
+      "holds": "none"
+     }
+    },
+    "light": "moon",
+    "shelter": false
+   },
+   "show": [
+    "Subimal crawling desperately on muddy canal bank",
+    "knees and bare hands caked in thick black silt",
+    "foggy winter trail bordering vast misty paddy field",
+    "abandoned canal water turning completely silent behind him"
+   ],
+   "variant": 87,
+   "angle": 0
+  },
+  {
+   "i": 14,
+   "world": "ghar",
+   "room": "office",
+   "exterior": "village_road",
+   "establish": true,
+   "throne": false,
+   "hour": 8.0,
+   "weather": "clear",
+   "setpiece": "tea",
+   "shot_style": "calm",
+   "camera": "medium shot capturing dialogue across the sunlit desk",
+   "staging": {
+    "people": {
+     "Subimal": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "daylight",
+    "shelter": true
+   },
+   "show": [
+    "soft pale morning sun lighting wooden police station verandah",
+    "steaming clay cup of tea shaking in Subimal's trembling hands",
+    "stern elderly police inspector listening with furrowed brow",
+    "official police register open on wooden desk"
+   ],
+   "variant": 75,
+   "angle": 0
+  },
+  {
+   "i": 15,
+   "world": "pukur_ghat",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 12.0,
+   "weather": "clear",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "wide establishing shot of salvage operation under cold winter sunlight",
+   "staging": {
+    "people": {
+     "Subimal": {
+      "where": "roadside",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "daylight",
+    "shelter": false
+   },
+   "show": [
+    "police salvage boat hauling rotted wooden dinghy from canal",
+    "thick river silt and dark waterweed dripping from hull",
+    "crushed brass oil pot clutched in skeletal fingers",
+    "rusted iron chain anklet wrapped around unearthed human skeleton"
+   ],
+   "variant": 33,
+   "angle": 0
+  },
+  {
+   "i": 16,
+   "world": "ghar",
+   "room": "bedroom",
+   "exterior": "city_street",
+   "establish": false,
+   "throne": false,
+   "hour": 23.5,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "epic",
+   "camera": "slow downward tilt from terrified Subimal to cursed water welling beneath bed",
+   "staging": {
+    "people": {
+     "Subimal": {
+      "where": "on_cot",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "window",
+    "shelter": true
+   },
+   "show": [
+    "bolted wooden bedroom door and shuttered Kolkata window",
+    "black oil stain smudged across vintage leather survey bag",
+    "fetid black swamp water oozing up through bedroom floorboards",
+    "scorched iron ghungroo bells burning with spectral blue flame"
+   ],
+   "variant": 19,
+   "angle": 0
+  }
+ ],
+ "by": "gemini",
+ "key": "9da7b7915c780166"
+}

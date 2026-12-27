@@ -5911,6 +5911,616 @@
     "plot_two_lines": "An ascetic helps a villager cleanse a haunted house but soon starts hearing a mysterious voice calling him at night. Determined to find the source, he and the villager embark on a journey that reveals deeper spiritual illusions.",
     "not_our_kind": false
    }
+  },
+  "2026-12-28@14": {
+   "id": "LZDrU0bYXe0",
+   "title": "তার খিদে | হাড় কাঁপানো ভয়ের গল্প | Bengali Horror Stories | Vuther Golpo | Bhoot Ghar",
+   "views": 264545,
+   "day": "2026-12-28",
+   "blueprint": {
+    "premise_kind": "a stubborn bachelor refuses to marry, but each new-moon night he sleepwalks to a forest temple and makes a deal with a goddess ghost for wealth, slowly destroying his life",
+    "structure": [
+     "parents force reluctant bachelor son to marry; he refuses and stays locked in his room",
+     "parents threaten to leave the house if he doesn't agree; son gives in with a hidden condition",
+     "son puts a bizarre condition: on every new-moon night, he must go out alone with no questions asked",
+     "parents agree and arrange his grand wedding with a good girl",
+     "after marriage, the bride notices her husband sneaking out on new-moon nights and returning at dawn with scratch marks and a burnt smell",
+     "wife confronts him; he refuses to answer and says breaking this secret will ruin everything",
+     "wife demands the truth, so he confesses about his past visits to a forest temple",
+     "he visits a tantrik to break the curse, but the tantrik warns him that unfulfilling a goddess ghost's terms brings doom",
+     "wife demands he stop going; he tries to resist, but his body is pulled toward the temple every new-moon night",
+     "ultimately, the ghost claims him completely, leaving the family in eternal grief"
+    ],
+    "hook": "a young man hiding a dark, secret routine that puts his entire family in mortal danger",
+    "setting": "a grand old zamindari mansion in a rural village, with deep forests and a ruined stone temple, day and night",
+    "era": "old zamindari times",
+    "mood": "eerie, suspenseful, and tragic",
+    "pacing": "steady and narrative-driven, with slow emotional beats building up to horrific reveals",
+    "characters": [
+     {
+      "role": "Atul (son)",
+      "gender": "male",
+      "age": 30,
+      "build": "average",
+      "height": "average",
+      "skin": "wheatish",
+      "hair": "short black, combed back",
+      "face": "thin moustache, sad expression",
+      "clothes": "black kurta, white dhoti",
+      "colours": [
+       "#2b2b2b",
+       "#ffffff"
+      ],
+      "accessories": "none",
+      "manner": "withdrawn, anxious, hesitant",
+      "ghost_form": null
+     },
+     {
+      "role": "Haren (father)",
+      "gender": "male",
+      "age": 58,
+      "build": "average",
+      "height": "average",
+      "skin": "brown",
+      "hair": "short grey, receding",
+      "face": "thin moustache, worried look",
+      "clothes": "yellow short kurta, white lungi",
+      "colours": [
+       "#e6d054",
+       "#ffffff"
+      ],
+      "accessories": "none",
+      "manner": "frustrated, demanding, anxious",
+      "ghost_form": null
+     },
+     {
+      "role": "Champa (mother)",
+      "gender": "female",
+      "age": 52,
+      "build": "average",
+      "height": "short",
+      "skin": "brown",
+      "hair": "black tied in a bun",
+      "face": "round face, red bindi",
+      "clothes": "purple saree with yellow border",
+      "colours": [
+       "#503575",
+       "#e6d054"
+      ],
+      "accessories": "gold necklace, red bangles",
+      "manner": "emotional, pleading, persistent",
+      "ghost_form": null
+     },
+     {
+      "role": "Malini (wife)",
+      "gender": "female",
+      "age": 24,
+      "build": "average",
+      "height": "average",
+      "skin": "wheatish",
+      "hair": "black tied neatly",
+      "face": "expressive eyes, determined look",
+      "clothes": "blue saree with red border",
+      "colours": [
+       "#1c385c",
+       "#7b1e23"
+      ],
+      "accessories": "gold necklace, bangles",
+      "manner": "curious, loving, later heartbroken",
+      "ghost_form": null
+     },
+     {
+      "role": "Goddess Ghost",
+      "gender": "female",
+      "age": 28,
+      "build": "slender",
+      "height": "tall",
+      "skin": "bluish-grey",
+      "hair": "long flowing black hair",
+      "face": "glowing red eyes, sharp features",
+      "clothes": "black saree with red border",
+      "colours": [
+       "#2c3e50",
+       "#c0392b"
+      ],
+      "accessories": "heavy gold ornaments",
+      "manner": "mesmerizing, eerie, demanding",
+      "ghost_form": "bluish skin, red glowing eyes, haunting aura"
+     },
+     {
+      "role": "Tantrik",
+      "gender": "male",
+      "age": 60,
+      "build": "stout",
+      "height": "tall",
+      "skin": "dark",
+      "hair": "long matted hair",
+      "face": "white ash on forehead, long grey beard",
+      "clothes": "red dhoti, rudraksha mala",
+      "colours": [
+       "#8b0000",
+       "#d4ac0d"
+      ],
+      "accessories": "rudraksha beads, sacred ash",
+      "manner": "wise, stern, warning",
+      "ghost_form": null
+     }
+    ],
+    "places": [
+     {
+      "name": "Zamindari Mansion Interior",
+      "look": "large rooms, patterned wallpaper, wooden furniture, hanging wall clocks, oil lamps, dark blue and brown tones"
+     },
+     {
+      "name": "Forest Temple",
+      "look": "ancient stone structure, dark corridors, moss-grown staircases, stone idol of a goddess, eerie torchlight"
+     },
+     {
+      "name": "Village Pathway",
+      "look": "dirt path surrounded by dense trees, palm trees, under moonlight and heavy rain"
+     }
+    ],
+    "vehicles": [],
+    "props": [
+     {
+      "name": "brass oil lamp",
+      "look": "traditional Indian brass lamp with a burning yellow flame"
+     },
+     {
+      "name": "sack of gold coins",
+      "look": "brown burlap sack tied with rope, spilling golden coins"
+     },
+     {
+      "name": "iron axe",
+      "look": "wooden handle with a heavy iron blade"
+     }
+    ],
+    "look": "2D digital animation with bold black outlines, rich cell shading, and detailed atmospheric background art",
+    "backgrounds": [
+     {
+      "place": "night sky with full moon",
+      "layers": "dark blue sky / grey clouds / distant hills / silhouetted trees",
+      "colours": [
+       "#0b1d3a",
+       "#1b365d",
+       "#4a69bd"
+      ],
+      "light": "pale moonlight",
+      "moving": "drift of clouds and blowing wind"
+     },
+     {
+      "place": "forest at night",
+      "layers": "dark canopy / dense tree trunks / misty ground",
+      "colours": [
+       "#0a1128",
+       "#1c2833",
+       "#273746"
+      ],
+      "light": "faint moonlight filtering through leaves",
+      "moving": "falling rain and swaying branches"
+     }
+    ],
+    "board": [
+     {
+      "t": "0:12",
+      "shot": "drone",
+      "place": "Zamindari Mansion Exterior",
+      "who": "none",
+      "action": "establishing shot of the large two-story mansion at night under moonlight",
+      "camera": "still"
+     },
+     {
+      "t": "0:15",
+      "shot": "medium",
+      "place": "Mansion Hallway",
+      "who": "Haren and Champa",
+      "action": "parents standing outside a closed wooden door, arguing about Atul",
+      "camera": "still"
+     },
+     {
+      "t": "0:31",
+      "shot": "medium",
+      "place": "Atul's Bedroom",
+      "who": "Atul",
+      "action": "Atul sitting on the edge of the bed, looking troubled",
+      "camera": "still"
+     },
+     {
+      "t": "0:37",
+      "shot": "medium",
+      "place": "Mansion Hallway",
+      "who": "Haren and Champa",
+      "action": "parents talking anxiously about Atul's refusal to marry",
+      "camera": "still"
+     },
+     {
+      "t": "1:13",
+      "shot": "medium",
+      "place": "Mansion Hallway",
+      "who": "Haren and Champa",
+      "action": "parents discussing family property and future generations",
+      "camera": "still"
+     },
+     {
+      "t": "2:15",
+      "shot": "drone",
+      "place": "Village Riverbank",
+      "who": "none",
+      "action": "scenic view of the village by the river at dawn",
+      "camera": "pan"
+     },
+     {
+      "t": "2:25",
+      "shot": "medium",
+      "place": "Atul's Bedroom",
+      "who": "Champa and sleeping Atul",
+      "action": "mother brings sweets, finds Atul sleeping and refusing to eat",
+      "camera": "still"
+     },
+     {
+      "t": "2:41",
+      "shot": "medium",
+      "place": "Mansion Room",
+      "who": "Haren, Champa, Atul",
+      "action": "parents confront Atul with sweets, demanding he marry",
+      "camera": "still"
+     },
+     {
+      "t": "3:39",
+      "shot": "close-up",
+      "place": "Atul's Bedroom",
+      "who": "Atul",
+      "action": "Atul holding his head in distress, torn between secrets and family",
+      "camera": "still"
+     },
+     {
+      "t": "4:43",
+      "shot": "medium",
+      "place": "Mansion Balcony",
+      "who": "Haren and Champa",
+      "action": "parents discussing Atul's stubbornness at sunset",
+      "camera": "still"
+     },
+     {
+      "t": "5:09",
+      "shot": "wide",
+      "place": "Mansion Living Room",
+      "who": "Family and matchmaker",
+      "action": "matchmaker visits with proposals, but Atul stays away",
+      "camera": "still"
+     },
+     {
+      "t": "6:22",
+      "shot": "medium",
+      "place": "Mansion Room",
+      "who": "Matchmaker and parents",
+      "action": "matchmaker proposes Malini as a suitable bride",
+      "camera": "still"
+     },
+     {
+      "t": "7:10",
+      "shot": "medium",
+      "place": "Mansion Bedroom",
+      "who": "Atul and Malini",
+      "action": "Atul reluctantly agrees to marry under a specific condition",
+      "camera": "still"
+     },
+     {
+      "t": "8:35",
+      "shot": "close-up",
+      "place": "Mansion Bedroom",
+      "who": "Atul and Malini",
+      "action": "Atul explaining his new-moon absence rule to Malini",
+      "camera": "still"
+     },
+     {
+      "t": "10:43",
+      "shot": "medium",
+      "place": "Wedding Mandap",
+      "who": "Atul, Malini, priest",
+      "action": "wedding ritual taking place with holy fire",
+      "camera": "still"
+     },
+     {
+      "t": "11:27",
+      "shot": "medium",
+      "place": "Mansion Bedroom",
+      "who": "Malini and sleeping Atul",
+      "action": "Malini notices scratch marks on Atul's neck after a new-moon night",
+      "camera": "still"
+     },
+     {
+      "t": "11:58",
+      "shot": "medium",
+      "place": "Mansion Corridor",
+      "who": "Atul and Malini",
+      "action": "Malini questions Atul about his late-night disappearance",
+      "camera": "still"
+     },
+     {
+      "t": "13:51",
+      "shot": "close-up",
+      "place": "Mansion Bedroom",
+      "who": "Atul and Malini",
+      "action": "Atul snaps and throws away the plate of sweets in anger",
+      "camera": "still"
+     },
+     {
+      "t": "15:22",
+      "shot": "wide",
+      "place": "Dark Forest Path",
+      "who": "Atul",
+      "action": "Atul sleepwalking through the dark forest in heavy rain",
+      "camera": "pan"
+     },
+     {
+      "t": "16:01",
+      "shot": "wide",
+      "place": "Ruined Temple Staircase",
+      "who": "Atul",
+      "action": "Atul descends stone steps into the underground temple hall",
+      "camera": "push-in"
+     },
+     {
+      "t": "16:14",
+      "shot": "medium",
+      "place": "Temple Inner Sanctum",
+      "who": "Atul and Goddess Ghost",
+      "action": "Atul encounters the living black stone statue of the goddess",
+      "camera": "still"
+     },
+     {
+      "t": "17:21",
+      "shot": "medium",
+      "place": "Forest Path",
+      "who": "Atul and Goddess Ghost",
+      "action": "goddess ghost confronts Atul in human form, demanding his presence every new-moon",
+      "camera": "still"
+     },
+     {
+      "t": "20:04",
+      "shot": "medium",
+      "place": "Tantrik's Cave",
+      "who": "Atul and Tantrik",
+      "action": "Atul seeks help from a spiritual guide in a cave",
+      "camera": "still"
+     },
+     {
+      "t": "22:13",
+      "shot": "close-up",
+      "place": "Mansion Bedroom",
+      "who": "Atul in bed",
+      "action": "Atul wakes up terrified, seeing the ghost outside his window",
+      "camera": "still"
+     },
+     {
+      "t": "23:10",
+      "shot": "medium",
+      "place": "Mansion Courtyard",
+      "who": "Atul, Haren, Champa",
+      "action": "Atul searches frantically for his grandmother/mother figure who has vanished",
+      "camera": "still"
+     }
+    ],
+    "why_watched": "engaging slow-burn mystery blending family drama with supernatural bargain horror",
+    "plot_two_lines": "A man makes a secret pact with a forest goddess for wealth by visiting her on new-moon nights, but when he marries, his hidden curse begins to consume his life and family.",
+    "not_our_kind": false
+   }
+  },
+  "2026-12-28@20": {
+   "id": "OSzqtSiJYxU",
+   "title": "bhuter cartoon bangla ep 22 #bhutercartoon #horror #horrorstories",
+   "views": 474063,
+   "day": "2026-12-28",
+   "blueprint": {
+    "premise_kind": "a cyclist on a lonely night road encounters a ghost palanquin carried by dead people who demand he take a turn carrying it",
+    "structure": [
+     "a man rides his bicycle alone down a dark, foggy village road at night",
+     "he sees a red-cloth-covered palanquin approaching, borne by four black-skinned dead figures with glowing red eyes",
+     "the palanquin curtain opens to reveal a skeletal ghost woman in red bridal wear demanding he hold the palanquin",
+     "he flees in panic but a skeletal hand grabs him from behind",
+     "the next morning villagers find only his abandoned bicycle on the road",
+     "from that night on, the palanquin is seen borne by five figures instead of four—the fifth being the man"
+    ],
+    "hook": "a man riding a bicycle alone on a foggy night suddenly confronts a glowing palanquin carried by ghoulish figures with red eyes",
+    "setting": "lonely village road surrounded by barren trees and mist at night",
+    "era": "modern",
+    "mood": "terrifying and eerie",
+    "pacing": "fast-paced suspenseful progression",
+    "characters": [
+     {
+      "role": "cyclist",
+      "gender": "male",
+      "age": 28,
+      "build": "average",
+      "height": "average",
+      "skin": "wheatish",
+      "hair": "short black",
+      "face": "fearful expressive eyes",
+      "clothes": "white t-shirt, blue jeans",
+      "colours": [
+       "#ffffff",
+       "#2c5282"
+      ],
+      "accessories": "bicycle",
+      "manner": "rides calmly then panics and runs in terror",
+      "ghost_form": null
+     },
+     {
+      "role": "palanquin bearer ghost",
+      "gender": "male",
+      "age": 40,
+      "build": "stout",
+      "height": "average",
+      "skin": "dark",
+      "hair": "none",
+      "face": "featureless dark silhouette with glowing red eyes",
+      "clothes": "black shroud",
+      "colours": [
+       "#1a202c",
+       "#e53e3e"
+      ],
+      "accessories": "palanquin pole",
+      "manner": "steady ghostly march",
+      "ghost_form": "silhouette with glowing red eyes and deathly aura"
+     },
+     {
+      "role": "bridal skeleton ghost",
+      "gender": "female",
+      "age": 30,
+      "build": "thin",
+      "height": "average",
+      "skin": "white skull",
+      "hair": "long black hair",
+      "face": "skull face with red glowing eyes and stitched mouth",
+      "clothes": "red bridal veil and robe with gold ornaments",
+      "colours": [
+       "#e53e3e",
+       "#f6e05e"
+      ],
+      "accessories": "bridal headwear",
+      "manner": "sudden peek from palanquin curtain and speaking with eerie voice",
+      "ghost_form": "skull bride with red glowing eyes and stitched lips"
+     }
+    ],
+    "places": [
+     {
+      "name": "lonely night road",
+      "look": "dark dirt path flanked by bare gnarled trees, dense fog, and gloomy atmosphere"
+     },
+     {
+      "name": "red palanquin",
+      "look": "ornate red box with gold floral motifs, hanging tassels, and curtains hiding the ghostly bride"
+     }
+    ],
+    "vehicles": [
+     {
+      "name": "bicycle",
+      "look": "red frame, silver handlebars, and blue wheels"
+     }
+    ],
+    "props": [
+     {
+      "name": "palanquin poles",
+      "look": "long wooden poles with metallic gold grips"
+     }
+    ],
+    "look": "dark cinematic horror aesthetic with thick black outlines, red and black primary color palette, and heavy vignette shading",
+    "backgrounds": [
+     {
+      "place": "night road with barren trees",
+      "layers": "dark sky with huge red moon / silhouette trees with crows / misty ground",
+      "colours": [
+       "#741313",
+       "#0f0505",
+       "#000000"
+      ],
+      "light": "eerie red glow from moon and glowing red eyes",
+      "moving": "drifting fog and flickering red moonlight"
+     }
+    ],
+    "board": [
+     {
+      "t": "0:00",
+      "shot": "wide",
+      "place": "night sky",
+      "who": "none",
+      "action": "blood red moon against a dark sky with bare branches",
+      "camera": "still"
+     },
+     {
+      "t": "0:01",
+      "shot": "medium",
+      "place": "lonely road",
+      "who": "cyclist",
+      "action": "jahid rides his red bicycle through the fog",
+      "camera": "pan left"
+     },
+     {
+      "t": "0:05",
+      "shot": "close-up",
+      "place": "lonely road",
+      "who": "cyclist",
+      "action": "jahid looks around with sweat beads on his forehead in fear",
+      "camera": "push-in"
+     },
+     {
+      "t": "0:07",
+      "shot": "wide",
+      "place": "lonely road",
+      "who": "bearers and palanquin",
+      "action": "a red palanquin carried by four black figures emerges from the fog",
+      "camera": "still"
+     },
+     {
+      "t": "0:10",
+      "shot": "medium",
+      "place": "lonely road",
+      "who": "bearers",
+      "action": "close-up of the bearers with glowing red eyes holding the palanquin poles",
+      "camera": "push-in"
+     },
+     {
+      "t": "0:13",
+      "shot": "medium",
+      "place": "lonely road",
+      "who": "palanquin",
+      "action": "the red palanquin curtain parts open",
+      "camera": "still"
+     },
+     {
+      "t": "0:15",
+      "shot": "close-up",
+      "place": "inside palanquin",
+      "who": "bridal skeleton ghost",
+      "action": "skeleton bride reveals herself with glowing red eyes and speaks to jahid",
+      "camera": "push-in"
+     },
+     {
+      "t": "0:19",
+      "shot": "medium",
+      "place": "lonely road",
+      "who": "cyclist",
+      "action": "jahid drops his bicycle and runs away in terror",
+      "camera": "pan right"
+     },
+     {
+      "t": "0:21",
+      "shot": "close-up",
+      "place": "lonely road",
+      "who": "cyclist and ghostly hand",
+      "action": "a ghostly hand grabs jahid from behind as he screams",
+      "camera": "push-in"
+     },
+     {
+      "t": "0:24",
+      "shot": "wide",
+      "place": "lonely road in morning",
+      "who": "villagers and bicycle",
+      "action": "next morning villagers stand around the abandoned bicycle on the road",
+      "camera": "still"
+     },
+     {
+      "t": "0:27",
+      "shot": "wide",
+      "place": "lonely road at night",
+      "who": "bearers and new ghost",
+      "action": "the palanquin is now carried by five bearers instead of four, the fifth being jahid",
+      "camera": "pan left"
+     },
+     {
+      "t": "0:33",
+      "shot": "close-up",
+      "place": "lonely road at night",
+      "who": "jahid (ghost)",
+      "action": "jahid's eyes glow red as he walks as a bearer in the palanquin procession",
+      "camera": "push-in"
+     }
+    ],
+    "why_watched": "engaging horror narrative with a spooky supernatural encounter and a chilling twist ending",
+    "plot_two_lines": "a cyclist encounters a ghostly palanquin on a lonely night road and is forced to join its bearers forever after failing to escape",
+    "not_our_kind": false
+   }
   }
  },
  "used": [
@@ -5919,7 +6529,9 @@
   "DQZTIhg7vR8",
   "FrPK2igQO04",
   "GVR8LQXY5Tc",
+  "LZDrU0bYXe0",
   "NvG-lReibC4",
+  "OSzqtSiJYxU",
   "RYQRi7577fg",
   "TGqd6Gu87gQ",
   "US2aIRqPC9M",
