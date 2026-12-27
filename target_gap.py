@@ -46,10 +46,16 @@ Score BOTH 0-10 on: characters (drawing, faces, bodies, clothes, appeal), moveme
 camera), background (the places: beauty, detail, life), story_logic (hook, pacing, clarity, a clear payoff).
 Then say what OUR next film must change to reach the target - concrete drawing / acting / camera / place
 instructions (not a plot). Allowed switches (name: meaning): {switches}
+"character_style" = how much to CHANGE our drawn people to match the target's (multipliers of what our frames show,
+1.0 = leave as is; head_scale = head size, eye_size, nose_size, mouth_w = mouth width, line_scale = outline weight,
+shoulder = shoulder width, leg = leg length, saturation = colour richness); keep each within 0.85-1.3 and change only what
+you really SEE is different.
 Return ONLY JSON:
 {{"target": {{"characters": n, "movement": n, "background": n, "story_logic": n}},
   "ours": {{"characters": n, "movement": n, "background": n, "story_logic": n}},
   "switches": [{{"name": "...", "value": "0|1|number", "why": "..."}}],
+  "character_style": {{"head_scale": 1.0, "eye_size": 1.0, "nose_size": 1.0, "mouth_w": 1.0, "line_scale": 1.0,
+                      "shoulder": 1.0, "leg": 1.0, "saturation": 1.0}},
   "character_note": "how OUR characters' faces / bodies / clothes should look to match the target's appeal (max 300 letters, English)",
   "movement_note": "what the people should DO / how the camera should move (max 300 letters, English)",
   "background_note": "what our places should show (max 300 letters, English)",
@@ -165,6 +171,13 @@ def _store(j, kind, target, log):
            "target_scores": j.get("target") or {}, "our_scores": j.get("ours") or {}, "switches": sw[:8],
            "notes": {k: str(j.get(k + "_note", ""))[:320] for k in ("character", "movement", "background", "story")},
            "summary_bn": str(j.get("summary_bn", ""))[:500]}
+    try:                                             # the drawn people learn the target's look, step by step
+        from tvtoon import char_tune
+        cs = j.get("character_style")
+        if isinstance(cs, dict) and char_tune.on():
+            row["char_style"] = char_tune.update(cs, why=row["notes"]["character"], target=target.get("title", ""))
+    except Exception as e:
+        log("  character style update skipped:", str(e)[:100])
     db = _load(LESSONS, [])
     db.append(row)
     _save(LESSONS, db[-14:])

@@ -3401,6 +3401,11 @@ def leg_parts(spec, P, side):
 
 class Puppet:
     def __init__(self, spec):
+        try:                                        # the style the trending target videos taught us (char_tune.py)
+            from . import char_tune
+            spec = char_tune.tune(spec)
+        except Exception:
+            pass
         self.spec = spec
         self.P = proportions(spec)
         self.sk = R.Skeleton(self.P)
