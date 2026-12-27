@@ -378,6 +378,45 @@
    "day": "2026-12-26",
    "used": 0,
    "score": 0.0
+  },
+  {
+   "id": "4728ebd53e",
+   "kind": "atmosphere",
+   "name": "Contemporary Proximity Milieu Framing",
+   "how": "Ground the eerie occurrence entirely within the modern, ordinary everyday world shared by the audience rather than in distant historical eras or stylized gothic ruins. Introduce recognizable domestic routines, familiar modern conveniences, and local transit settings before any supernatural disturbance begins. This eliminates emotional detachment, compelling the listener to perceive the threat as something that could materialize in their own neighborhood tonight.",
+   "check": "The opening scenes establish a strictly contemporary, recognizable local environment and daily life without resorting to antique or fantastical backdrops.",
+   "source": "wikipedia",
+   "source_title": "Ghost story",
+   "url": "https://en.wikipedia.org/wiki/Ghost_story",
+   "day": "2026-12-28",
+   "used": 0,
+   "score": 0.0
+  },
+  {
+   "id": "b3ec0eb123",
+   "kind": "suspense",
+   "name": "Inexplicable Supernatural Machinery Restraint",
+   "how": "Deliberately omit tidy occult rulebooks, pseudoscientific rationalizations, or exhaustive origins for how the apparition functions. Present the entity's movements and powers through direct, inexplicable sensory encounters while keeping the underlying rules of its haunting fundamentally unresolved. Depriving the characters of a clean explanation keeps them powerless to formulate a safe countermeasure, sustaining dread throughout.",
+   "check": "No dialogue or narrative monologue delivers an encyclopedic breakdown of how the haunting works, leaving the phenomenon fundamentally uncanny.",
+   "source": "wikipedia",
+   "source_title": "Ghost story",
+   "url": "https://en.wikipedia.org/wiki/Ghost_story",
+   "day": "2026-12-28",
+   "used": 0,
+   "score": 0.0
+  },
+  {
+   "id": "48d270c227",
+   "kind": "delivery",
+   "name": "Conversational Testimonial Pretense",
+   "how": "Direct the voice actor to deliver the narrative as a sober, unembellished recounting of a genuine real-life encounter rather than a theatrical performance. Incorporate reflective hesitation, understated descriptions of bizarre phenomena, and modest self-corrections typical of someone recalling an actual unsettling event. This naturalistic oral storytelling approach bypasses dramatic disbelief and draws the listener into the intimate vulnerability of a campfire confession.",
+   "check": "The audio delivery features subdued, conversational cadences and natural pauses that mimic a witness recounting personal truth rather than dramatized fiction.",
+   "source": "wikipedia",
+   "source_title": "Ghost story",
+   "url": "https://en.wikipedia.org/wiki/Ghost_story",
+   "day": "2026-12-28",
+   "used": 0,
+   "score": 0.0
   }
  ],
  "days": {
@@ -484,6 +523,12 @@
   "2026-12-27": {
    "sources": [],
    "new": 0
+  },
+  "2026-12-28": {
+   "sources": [
+    "wikipedia"
+   ],
+   "new": 3
   }
  },
  "uses": {
@@ -645,6 +690,8 @@
   "wiki:Show, don't tell",
   "writer:Oliver Onions (The Beckoning Fair One)",
   "writer:Henry James (The Turn of the Screw)",
-  "wiki:Narrative hook"
+  "wiki:Narrative hook",
+  "wiki:Ghost story",
+  "writer:Arthur Machen"
  ]
 }
