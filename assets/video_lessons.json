@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-20T05:20",
-  "kind": "horror",
-  "score": 8.0,
-  "faults": {},
-  "notes": []
- },
- {
   "at": "2026-12-20T11:28",
   "kind": "horror",
   "score": 2.0,
@@ -127,6 +120,28 @@
    "tape recorder looks too large relative to the floor grid",
    "creepy antagonist design looks somewhat cartoonish rather than terrifying",
    "ghostly overlay figures look poorly blended"
+  ]
+ },
+ {
+  "at": "2026-12-27T05:29",
+  "kind": "horror",
+  "score": 4.0,
+  "faults": {
+   "background": 3,
+   "frame": 2,
+   "scale": 2,
+   "story": 1,
+   "weather": 1
+  },
+  "notes": [
+   "Objects floating with no proper background context for pump-shed.",
+   "Legs are awkwardly cut off at the top edge of the frame.",
+   "Missing the actual ghost figure described in the narration.",
+   "The backpack/stove object looks oddly sized on the floor.",
+   "Lower body shot without showing the hanging ghost described.",
+   "Plain background doesn't match the canal bank setting.",
+   "Rain effect shown indoors or incorrectly for the scene.",
+   "Background doesn't match the narration of the canal scene."
   ]
  }
 ]

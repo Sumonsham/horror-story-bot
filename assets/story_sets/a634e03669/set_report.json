@@ -1,0 +1,43 @@
+{
+ "ok": true,
+ "sets": [
+  {
+   "scene": 15,
+   "place": "vast harvested paddy field at night",
+   "hour": 20.8,
+   "weather": "clear",
+   "file": "set_15.jpg"
+  },
+  {
+   "scene": 16,
+   "place": "irrigation canal bank in winter fields",
+   "hour": 21.0,
+   "weather": "clear",
+   "file": "set_16.jpg"
+  },
+  {
+   "scene": 17,
+   "place": "irrigation canal bank at dawn",
+   "hour": 6.0,
+   "weather": "clear",
+   "file": "set_17.jpg"
+  }
+ ],
+ "elements": {
+  "gemini": 6,
+  "procedural": 12
+ },
+ "dir": "/home/runner/work/horror-story-bot/horror-story-bot/assets/story_sets/a634e03669",
+ "vehicles": [],
+ "props": [
+  "cast iron cooking pan",
+  "clay cooking stove chulha",
+  "hurricane kerosene lantern",
+  "thick orange winter quilt",
+  "heavy bamboo walking stick",
+  "charred iron wedding bangle noa",
+  "video camera on tripod",
+  "reel-to-reel magnetic tape recorder"
+ ],
+ "reference": true
+}
