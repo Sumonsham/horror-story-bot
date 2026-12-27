@@ -21,3 +21,17 @@ def test_tune_copies_and_scales():
     assert t["heads"] < spec["heads"] and t["face"]["eye_size"] > spec["face"]["eye_size"]
     assert abs(t["line_scale"] - 0.8) < 1e-9
     assert CT.tune({"animal": True, "heads": 3}, {"head_scale": 1.1})["heads"] == 3
+
+
+def test_design_needs_two_votes_and_skips_fixed():
+    p = os.path.join(tempfile.mkdtemp(), "cs.json")
+    assert CT.update_design({"nose": "pointed", "head_shape": "bogus"}, path=p) == {}      # one vote: nothing yet
+    assert CT.update_design({"nose": "broad"}, path=p) == {}                                # another option: restarts
+    assert CT.update_design({"nose": "broad"}, path=p) == {"nose": "broad"}                 # two in a row: it changes
+    spec = CH.SPECS["haripada"]
+    t = CT.tune(spec, {"_design": {"nose": "pointed", "hair_men": "curly", "sleeve_men": "full"}})
+    assert t["face"]["nose"] == "pointed" and spec["face"]["nose"] != "pointed"
+    god = dict(spec, deity=True)
+    assert CT.tune(god, {"_design": {"nose": "pointed"}}) is god
+    kid = dict(spec, cast="kids")
+    assert CT.tune(kid, {"_design": {"nose": "pointed"}})["face"]["nose"] == spec["face"]["nose"]

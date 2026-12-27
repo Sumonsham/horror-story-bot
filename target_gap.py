@@ -50,12 +50,18 @@ instructions (not a plot). Allowed switches (name: meaning): {switches}
 1.0 = leave as is; head_scale = head size, eye_size, nose_size, mouth_w = mouth width, line_scale = outline weight,
 shoulder = shoulder width, leg = leg length, saturation = colour richness); keep each within 0.85-1.3 and change only what
 you really SEE is different.
+"character_design" = the face / hair / clothes DESIGN the target's ordinary people mostly use (pick ONE option from each
+list, or leave a key out when you cannot see it or it already matches ours). "character_style" may also carry brow_thick
+(eyebrow thickness multiplier).
 Return ONLY JSON:
 {{"target": {{"characters": n, "movement": n, "background": n, "story_logic": n}},
   "ours": {{"characters": n, "movement": n, "background": n, "story_logic": n}},
   "switches": [{{"name": "...", "value": "0|1|number", "why": "..."}}],
   "character_style": {{"head_scale": 1.0, "eye_size": 1.0, "nose_size": 1.0, "mouth_w": 1.0, "line_scale": 1.0,
                       "shoulder": 1.0, "leg": 1.0, "saturation": 1.0}},
+  "character_design": {{"head_shape": "round|oval|egg|square|heart|long|pear", "eye_style": "almond|round|narrow",
+                       "nose": "button|round|long|pointed|broad", "hair_men": "crop|side_part|curly|spiky",
+                       "hair_women": "braid_long|bun_black|pigtails|open_long", "sleeve_men": "short|half|full"}},
   "character_note": "how OUR characters' faces / bodies / clothes should look to match the target's appeal (max 300 letters, English)",
   "movement_note": "what the people should DO / how the camera should move (max 300 letters, English)",
   "background_note": "what our places should show (max 300 letters, English)",
@@ -176,6 +182,9 @@ def _store(j, kind, target, log):
         cs = j.get("character_style")
         if isinstance(cs, dict) and char_tune.on():
             row["char_style"] = char_tune.update(cs, why=row["notes"]["character"], target=target.get("title", ""))
+        cd = j.get("character_design")
+        if isinstance(cd, dict) and char_tune.on():
+            row["char_design"] = char_tune.update_design(cd)
     except Exception as e:
         log("  character style update skipped:", str(e)[:100])
     db = _load(LESSONS, [])
