@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Base Ground Shadow/Dirt Mound -->
+  <path d="M10,400 L390,400 L380,380 L320,375 L250,382 L180,374 L110,382 L40,376 Z" fill="#09140b" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Main Wall Structure (Aged Salt-Eroded Plaster Core) -->
+  <path d="M45,400 L45,210 L70,225 L105,170 L140,185 L180,130 L220,135 L255,100 L295,120 L325,85 L355,130 L355,400 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Wall Cel-Shade (Right & Bottom Depth) -->
+  <path d="M295,120 L325,85 L355,130 L355,400 L320,400 L320,165 L290,140 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Top Broken Wall Edge Bricks (Jagged Ruins) -->
+  <polygon points="105,170 120,150 145,160 135,182" fill="#e63946" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="175,135 200,120 220,130 195,145" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="250,105 275,90 295,105 270,120" fill="#e63946" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="320,90 340,75 358,110 338,125" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Exposed Brick Area (Large Upper Middle Ruin) -->
+  <path d="M120,195 L285,150 L300,245 L135,280 Z" fill="#09140b" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  
+  <!-- Row 1 of Upper Exposed Bricks -->
+  <polygon points="135,200 170,190 170,208 135,218" fill="#e63946" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="178,188 218,178 218,196 178,206" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="226,176 266,166 266,184 226,194" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="274,164 292,160 292,176 274,182" fill="#e63946" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Row 2 of Upper Exposed Bricks -->
+  <polygon points="130,225 152,220 152,238 130,243" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="160,217 200,207 200,225 160,235" fill="#e63946" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="208,205 248,195 248,213 208,223" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="256,193 294,183 294,201 256,211" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Row 3 of Upper Exposed Bricks -->
+  <polygon points="142,248 182,238 182,256 142,266" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="190,236 230,226 230,244 190,254" fill="#e63946" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="238,224 278,214 278,232 238,242" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="284,212 298,208 298,224 284,228" fill="#e63946" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Lower Exposed Brick Cavity (Salt-Eroded Base Cavity) -->
+  <path d="M60,320 L190,305 L200,385 L55,385 Z" fill="#09140b" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Row 1 of Base Bricks -->
+  <polygon points="70,323 115,320 115,338 70,341" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="125,319 170,316 170,334 125,337" fill="#e63946" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="178,315 192,314 192,332 178,333" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Row 2 of Base Bricks -->
+  <polygon points="62,348 95,346 95,364 62,366" fill="#e63946" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="103,345 148,342 148,360 103,363" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="156,341 195,339 195,357 156,359" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Row 3 of Base Bricks -->
+  <polygon points="75,372 120,369 120,387 75,390" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="128,368 173,366 173,384 128,386" fill="#e63946" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="181,365 198,364 198,382 181,383" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Isolated Chipped Bricks Poking Out Elsewhere -->
+  <polygon points="310,270 340,265 340,285 310,290" fill="#e63946" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="310,296 335,292 335,310 310,314" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="65,250 95,245 95,265 65,270" fill="#e63946" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Peeled Yellow Whitewash Layer (Curling Outer Patches) -->
+  <!-- Upper Left Flaking Whitewash -->
+  <path d="M50,225 Q70,220 90,240 T75,285 Q55,270 50,225 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M55,220 Q75,215 95,235 T80,275 Q60,265 55,220 Z" fill="#b8a860" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Large Central Peeled Whitewash Crust Over Mortar -->
+  <path d="M100,185 L125,175 L155,190 L130,225 L105,245 L85,215 Z" fill="#b8a860" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="105,245 130,225 125,240" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Large Right-Hand Whitewash Slab with Peeling Flakes -->
+  <path d="M260,125 L320,110 L345,150 L315,220 L275,235 L285,195 L250,175 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M265,120 L325,105 L350,145 L320,215 L280,230 L290,190 L255,170 Z" fill="#c7b66a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="280,230 320,215 310,225" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Mid-Wall Large Yellow Whitewash Remnant -->
+  <path d="M205,260 L275,245 L335,270 L340,360 L245,370 L210,340 L230,295 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M210,255 L280,240 L340,265 L345,355 L250,365 L215,335 L235,290 Z" fill="#c7b66a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Peeling Flap on Whitewash -->
+  <polygon points="215,335 250,365 235,370 205,345" fill="#b8a860" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Deep Eroded Pits and Salt-Cavities (Dark Cartoon Spots) -->
+  <circle cx="230" cy="320" r="7" fill="#09140b" stroke="#1b1410" stroke-width="4"/>
+  <circle cx="250" cy="305" r="5" fill="#09140b" stroke="#1b1410" stroke-width="4"/>
+  <ellipse cx="280" cy="335" rx="10" ry="6" fill="#09140b" stroke="#1b1410" stroke-width="5"/>
+  <circle cx="95" cy="285" r="6" fill="#09140b" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Big Creeping Structural Crack Networks -->
+  <path d="M180,130 L165,160 L180,185 L160,215" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+  <path d="M165,160 L145,170" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+  <path d="M275,235 L260,265 L275,290 L245,315" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+  <path d="M260,265 L240,270" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+  <path d="M325,180 L300,195 L310,225" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Overgrown Night Moss Patches (Bengali Cartoon Foliage Style) -->
+  <!-- Top Ruin Moss Tufts -->
+  <path d="M95,175 Q110,155 125,170 Q135,150 145,170 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M210,135 Q225,115 240,130 Q250,115 265,130 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  
+  <!-- Creeping Crevice Moss Clumps -->
+  <path d="M125,275 Q140,260 150,275 Q165,265 170,285 Q145,295 125,275 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M135,275 Q145,268 152,278 Z" fill="#09140b" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <path d="M290,225 Q305,210 315,225 Q325,215 330,230 Q310,240 290,225 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Wall-Base Wild Overgrowth / Night Grass -->
+  <path d="M30,400 L40,360 L55,385 L70,350 L85,390 L100,365 L115,400 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M42,400 L50,375 L62,390 L72,368 L82,400 Z" fill="#09140b" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <path d="M170,400 L185,355 L200,380 L220,345 L235,385 L250,360 L265,400 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M185,400 L195,372 L208,390 L222,365 L235,400 Z" fill="#09140b" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <path d="M315,400 L330,350 L345,375 L360,340 L375,380 L385,355 L395,400 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M330,400 L340,368 L352,385 L362,360 L375,400 Z" fill="#09140b" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Small Fallen Bricks at Wall Base -->
+  <polygon points="125,395 150,388 158,398 133,400" fill="#e63946" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="270,396 295,390 300,400 275,400" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+</svg>

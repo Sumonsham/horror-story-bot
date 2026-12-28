@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Distant Shoreline Palms and Foliage -->
+  <g id="distant-shore">
+    <!-- Distant Tree Foliage Silhouettes -->
+    <path d="M 20 170 C 15 140 45 130 65 145 C 80 125 115 130 125 150 C 145 135 175 145 180 170 Z" fill="#19381f" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 160 170 C 170 135 210 130 225 150 C 240 130 280 135 290 160 C 310 145 340 150 355 170 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 330 170 C 345 135 375 135 390 155 C 400 145 410 150 415 170 Z" fill="#19381f" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Palm Fronds on Distant Shore -->
+    <!-- Left Palm -->
+    <path d="M 75 145 C 65 110 45 105 30 115 C 50 120 60 130 70 145" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 75 140 C 75 105 85 95 100 105 C 90 115 85 125 78 145" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 75 142 C 60 120 70 95 76 90 C 82 105 80 125 77 142" fill="#19381f" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Right Palm -->
+    <path d="M 300 150 C 290 120 270 115 260 125 C 275 130 285 138 295 150" fill="#19381f" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 302 148 C 305 115 320 110 330 120 C 320 130 312 138 305 150" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 300 146 C 295 120 302 100 308 95 C 312 110 308 130 302 146" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+
+  <!-- High Distant Fog Layer (Pale Misty Mint) -->
+  <g id="fog-distant">
+    <path d="M -10 180 C 30 165 70 165 110 178 C 150 162 210 162 250 175 C 290 160 350 165 410 180 L 410 195 L -10 195 Z" fill="#cbe3db" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Hooghly River Water - Far Plane -->
+  <g id="river-far">
+    <path d="M -10 190 L 410 190 L 410 230 C 350 225 310 235 260 226 C 190 235 120 224 60 232 L -10 225 Z" fill="#162c3d" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Water Cel Shadow -->
+    <path d="M 40 205 C 90 202 140 208 180 205 C 130 210 80 210 40 205 Z" fill="#0f1d28" stroke="#1b1410" stroke-width="4"/>
+    <path d="M 230 208 C 280 204 330 210 370 207 C 320 213 270 213 230 208 Z" fill="#0f1d28" stroke="#1b1410" stroke-width="4"/>
+  </g>
+
+  <!-- Mid-River Stylized Cartoon Fog Bands -->
+  <g id="fog-mid">
+    <path d="M 120 215 C 150 205 190 205 220 215 C 240 208 270 208 290 216 C 265 225 240 222 220 223 C 190 226 150 224 120 215 Z" fill="#d8ece7" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M -10 222 C 30 212 70 214 100 224 C 70 232 40 230 -10 235 Z" fill="#d8ece7" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 310 220 C 340 212 370 214 410 223 L 410 232 C 380 230 350 232 310 220 Z" fill="#b9dad3" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Hooghly River Water - Mid Plane -->
+  <g id="river-mid">
+    <path d="M -10 228 C 50 238 110 228 170 235 C 240 226 310 238 410 226 L 410 285 C 330 270 250 290 170 275 C 90 288 30 275 -10 282 Z" fill="#1c384e" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Water Highlight/Ripples -->
+    <path d="M 80 252 C 130 248 170 255 210 251 C 170 257 120 257 80 252 Z" fill="#294f6e" stroke="#1b1410" stroke-width="4"/>
+    <path d="M 260 258 C 300 253 340 260 375 256 C 340 262 295 263 260 258 Z" fill="#294f6e" stroke="#1b1410" stroke-width="4"/>
+  </g>
+
+  <!-- Low Floating Dense Fog Ribbon -->
+  <g id="fog-low">
+    <path d="M 50 265 C 90 250 140 250 175 264 C 210 252 270 252 300 265 C 340 253 380 258 415 268 L 415 282 C 375 272 340 275 305 275 C 265 267 215 274 175 274 C 135 265 95 276 50 265 Z" fill="#e5f4f1" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Cel Shade inside Fog Ribbon -->
+    <path d="M 95 269 C 125 262 155 263 175 274 C 135 268 110 273 95 269 Z" fill="#c3ded8" stroke="#1b1410" stroke-width="4"/>
+  </g>
+
+  <!-- Hooghly River Water - Fore Plane -->
+  <g id="river-fore">
+    <path d="M -10 280 C 60 288 130 275 210 286 C 290 274 350 288 410 278 L 410 400 L -10 400 Z" fill="#22445e" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Cel Shade for River Depth -->
+    <path d="M -10 330 Q 70 320 150 335 Q 260 315 410 330 L 410 400 L -10 400 Z" fill="#1a354b" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Wooden Mooring Post & Lantern (Glowing Night Element) -->
+  <g id="ghat-post-lantern">
+    <!-- Submerged Wood Reflection -->
+    <path d="M 305 315 L 315 315 L 312 360 L 302 360 Z" fill="#132534" stroke="#1b1410" stroke-width="4"/>
+    <!-- Bamboo / Wooden Mooring Post -->
+    <path d="M 300 190 L 316 187 L 322 320 L 302 320 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Wood Shading Tone -->
+    <path d="M 308 189 L 316 187 L 322 320 L 314 320 Z" fill="#64483a" stroke="#1b1410" stroke-width="4"/>
+    <!-- Post Nodes / Ties -->
+    <path d="M 299 230 C 310 228 318 228 323 231" fill="none" stroke="#1b1410" stroke-width="5"/>
+    <path d="M 301 275 C 312 273 318 273 323 276" fill="none" stroke="#1b1410" stroke-width="5"/>
+
+    <!-- Diagonal Strut -->
+    <path d="M 318 250 L 350 315 L 340 318 L 312 260 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Lantern Hanger Arm -->
+    <path d="M 304 200 L 270 205 L 270 215 L 304 208 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 275 210 L 275 220" fill="none" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Harikol / Traditional Lantern -->
+    <!-- Glow aura behind lantern -->
+    <ellipse cx="275" cy="235" rx="22" ry="22" fill="#ffb703" stroke="#1b1410" stroke-width="5"/>
+    <!-- Lantern Cap -->
+    <path d="M 266 222 L 284 222 L 280 227 L 270 227 Z" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Glass Chamber -->
+    <path d="M 268 227 C 265 235 266 242 269 245 L 281 245 C 284 242 285 235 282 227 Z" fill="#ffe680" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Lantern Base -->
+    <path d="M 266 245 L 284 245 L 286 252 L 264 252 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="275" cy="236" r="4" fill="#ffffff" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Light Reflection on Water -->
+    <ellipse cx="280" cy="295" rx="16" ry="5" fill="#ffb703" stroke="#1b1410" stroke-width="4"/>
+    <ellipse cx="282" cy="307" rx="10" ry="3" fill="#ffb703" stroke="#1b1410" stroke-width="4"/>
+  </g>
+
+  <!-- Foreground Riverbank Edge (Muddy Shore & Reeds touching y=400) -->
+  <g id="foreground-bank">
+    <!-- Mudbank Bottom Layer -->
+    <path d="M -10 330 C 40 325 80 340 120 335 C 160 330 180 355 230 350 C 270 345 300 370 350 365 C 380 360 395 375 415 370 L 415 400 L -10 400 Z" fill="#5a4232" stroke="#1b1410" stroke-width="6" stroke-linejoin="round"/>
+
+    <!-- Bank Cel Shade / Wet Mud Layer -->
+    <path d="M -10 355 C 50 350 90 365 140 360 C 190 355 240 380 300 375 C 350 370 380 390 415 385 L 415 400 L -10 400 Z" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Top Mud Crust Details / Ledges -->
+    <path d="M 20 345 C 45 340 65 348 85 344 C 65 352 40 350 20 345 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 140 350 C 165 345 185 352 205 348 C 185 356 160 355 140 350 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Smooth River Stones on Bank -->
+    <ellipse cx="70" cy="380" rx="18" ry="10" fill="#7a6650" stroke="#1b1410" stroke-width="5"/>
+    <path d="M 60 375 C 70 373 80 375 84 378 C 76 384 64 382 60 375 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+
+    <ellipse cx="110" cy="388" rx="12" ry="7" fill="#5a4232" stroke="#1b1410" stroke-width="5"/>
+
+    <ellipse cx="250" cy="385" rx="22" ry="11" fill="#7a6650" stroke="#1b1410" stroke-width="5"/>
+    <ellipse cx="280" cy="390" rx="14" ry="7" fill="#64483a" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Clump of Bengali River Reeds (Hogla/Kash grass) on Left -->
+    <!-- Back Reeds (Darker) -->
+    <path d="M 10 360 C 5 300 -5 260 -15 240 C 0 265 15 310 20 360 Z" fill="#19381f" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 25 365 C 30 290 25 245 15 225 C 32 250 40 300 35 365 Z" fill="#19381f" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 45 370 C 60 310 75 270 95 245 C 80 275 65 320 55 370 Z" fill="#19381f" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Front Reeds (Lighter Cel Tone) -->
+    <path d="M 15 375 C 10 320 18 275 30 250 C 22 280 20 330 22 375 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 35 380 C 45 325 50 285 45 260 C 52 285 52 335 42 380 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 0 385 C -10 340 5 295 10 280 C 5 305 -2 345 5 385 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Reeds Clump on Right Bank -->
+    <path d="M 365 385 C 360 330 350 295 340 275 C 355 295 368 335 372 385 Z" fill="#19381f" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 380 390 C 385 335 395 300 410 280 C 400 310 392 350 388 390 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 355 395 C 345 350 335 325 320 310 C 335 328 348 360 360 395 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Foreground Low Creeping Fog Tendril -->
+  <g id="fog-foreground">
+    <path d="M 140 345 C 170 335 210 338 235 348 C 215 354 190 353 170 353 C 155 353 145 350 140 345 Z" fill="#e5f4f1" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+</svg>

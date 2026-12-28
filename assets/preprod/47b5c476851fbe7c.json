@@ -1,0 +1,659 @@
+{
+ "era": "1948-2006",
+ "modern": true,
+ "scenes": [
+  {
+   "i": 0,
+   "world": "village_road",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 22.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "wide tracking shot moving slowly over muddy path",
+   "staging": {
+    "people": {},
+    "light": "moon",
+    "shelter": false
+   },
+   "show": [
+    "dense winter fog",
+    "dirt embankment road",
+    "red cloth tied in bundle",
+    "dark shadows of trees"
+   ],
+   "variant": 72,
+   "angle": 0
+  },
+  {
+   "i": 1,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "village_courtyard",
+   "establish": true,
+   "throne": false,
+   "hour": 20.5,
+   "weather": "fog",
+   "setpiece": "tea",
+   "shot_style": "tense",
+   "camera": "medium shot panning from boiling kettle to niren and subir talking",
+   "staging": {
+    "people": {
+     "सুবীর": {
+      "where": "at_counter",
+      "posture": "stand",
+      "holds": "bag"
+     },
+     "নীরেনকাকা": {
+      "where": "at_counter",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "lamp_post",
+    "shelter": true
+   },
+   "show": [
+    "boiling tea kettle",
+    "kerosene lantern hanging",
+    "bamboo walls",
+    "bicycle leaning against post"
+   ],
+   "variant": 60,
+   "angle": 0
+  },
+  {
+   "i": 2,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "village_courtyard",
+   "establish": false,
+   "throne": false,
+   "hour": 20.6,
+   "weather": "fog",
+   "setpiece": "tea",
+   "shot_style": "tense",
+   "camera": "close up on niren's stern eyes looking at subir",
+   "staging": {
+    "people": {
+     "নীরেনকাকা": {
+      "where": "at_counter",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "সুবীর": {
+      "where": "at_counter",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lamp_post",
+    "shelter": true
+   },
+   "show": [
+    "glass tea mug being wiped",
+    "swaying kerosene lamp",
+    "silver pocket watch on table"
+   ],
+   "variant": 19,
+   "angle": 1
+  },
+  {
+   "i": 3,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "village_courtyard",
+   "establish": false,
+   "throne": false,
+   "hour": 20.7,
+   "weather": "fog",
+   "setpiece": "tea",
+   "shot_style": "tense",
+   "camera": "macro close-up of the silver pocket watch in subir's hand",
+   "staging": {
+    "people": {
+     "সুবীর": {
+      "where": "at_counter",
+      "posture": "sit",
+      "holds": "bag"
+     }
+    },
+    "light": "lamp_post",
+    "shelter": true
+   },
+   "show": [
+    "silver pocket watch with engraved casing",
+    "overcoat pocket",
+    "old photographs on bamboo wall"
+   ],
+   "variant": 73,
+   "angle": 2
+  },
+  {
+   "i": 4,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "village_courtyard",
+   "establish": true,
+   "throne": false,
+   "hour": 20.8,
+   "weather": "fog",
+   "setpiece": "tea",
+   "shot_style": "tense",
+   "camera": "medium shot with mist creeping in through the doorway",
+   "staging": {
+    "people": {
+     "সুবীর": {
+      "where": "at_counter",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "নীরেনকাকা": {
+      "where": "at_counter",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "lamp_post",
+    "shelter": true
+   },
+   "show": [
+    "thick mist curling through bamboo door",
+    "bluish lantern flame",
+    "red silk cloth floating in memory visual"
+   ],
+   "variant": 63,
+   "angle": 3,
+   "_again": true
+  },
+  {
+   "i": 5,
+   "world": "village_road",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 21.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "calm",
+   "camera": "medium shot of subir riding his bicycle into the foggy night",
+   "staging": {
+    "people": {
+     "সুবীর": {
+      "where": "on_vehicle",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "moon",
+    "shelter": false
+   },
+   "show": [
+    "bicycle handle",
+    "dirty embankment path",
+    "faint coins falling on table"
+   ],
+   "variant": 72,
+   "angle": 0
+  },
+  {
+   "i": 6,
+   "world": "village_road",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 21.1,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "low angle tracking shot of bicycle wheels spinning on wet mud",
+   "staging": {
+    "people": {
+     "সুবীর": {
+      "where": "on_vehicle",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "moon",
+    "shelter": false
+   },
+   "show": [
+    "bicycle metal bell",
+    "wet muddy footprints on clay soil",
+    "heavy fog bubbles"
+   ],
+   "variant": 53,
+   "angle": 1
+  },
+  {
+   "i": 7,
+   "world": "village_road",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 21.2,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "close up of subir's anxious face with sweat drops",
+   "staging": {
+    "people": {
+     "সুবীর": {
+      "where": "on_vehicle",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "moon",
+    "shelter": false
+   },
+   "show": [
+    "faint dynamo headlight beam",
+    "rippling river marsh",
+    "thick fog walls"
+   ],
+   "variant": 79,
+   "angle": 2
+  },
+  {
+   "i": 8,
+   "world": "village_road",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 21.3,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "wide shot of the blocked path before the ruined toll house",
+   "staging": {
+    "people": {
+     "সুবীর": {
+      "where": "roadside",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "moon",
+    "shelter": false
+   },
+   "show": [
+    "ruined colonial brick wall",
+    "black smoke barrier",
+    "broken wooden door frame of toll house"
+   ],
+   "variant": 25,
+   "angle": 3
+  },
+  {
+   "i": 9,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "zamindar_bari",
+   "establish": true,
+   "throne": false,
+   "hour": 21.4,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium point-of-view shot looking through the broken window at the approaching figures",
+   "staging": {
+    "people": {
+     "সুবীর": {
+      "where": "roadside",
+      "posture": "squat",
+      "holds": "none"
+     }
+    },
+    "light": "moon",
+    "shelter": true
+   },
+   "show": [
+    "broken window pane",
+    "glowing red eyes in skeleton sockets",
+    "red silk palanquin carried by four skeletal bearers"
+   ],
+   "variant": 60,
+   "angle": 0
+  },
+  {
+   "i": 10,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "zamindar_bari",
+   "establish": false,
+   "throne": false,
+   "hour": 21.5,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "close up on subir hiding in terror",
+   "staging": {
+    "people": {
+     "সুবীর": {
+      "where": "roadside",
+      "posture": "squat",
+      "holds": "none"
+     }
+    },
+    "light": "moon",
+    "shelter": true
+   },
+   "show": [
+    "subir's hands covering his mouth",
+    "cracked earthen floor",
+    "shadows moving past the wall"
+   ],
+   "variant": 19,
+   "angle": 1
+  },
+  {
+   "i": 11,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "zamindar_bari",
+   "establish": false,
+   "throne": false,
+   "hour": 21.6,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "macro shot of the pocket watch glowing and ticking frantically",
+   "staging": {
+    "people": {
+     "সুবীর": {
+      "where": "roadside",
+      "posture": "squat",
+      "holds": "none"
+     }
+    },
+    "light": "moon",
+    "shelter": true
+   },
+   "show": [
+    "silver pocket watch vibrating intensely",
+    "brass gears spinning wildly",
+    "frost forming on overcoat pocket"
+   ],
+   "variant": 73,
+   "angle": 2
+  },
+  {
+   "i": 12,
+   "world": "village_road",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 21.7,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium close-up of the skeletal hand pointing directly at the toll house door",
+   "staging": {
+    "people": {},
+    "light": "moon",
+    "shelter": false
+   },
+   "show": [
+    "skeletal bony hand pulling black silk curtain",
+    "rotting bridal skeleton face",
+    "red stitched thread on lips"
+   ],
+   "variant": 72,
+   "angle": 0
+  },
+  {
+   "i": 13,
+   "world": "village_road",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 21.8,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "wide panning shot following subir running away from the ruined house",
+   "staging": {
+    "people": {
+     "সুবীর": {
+      "where": "open_ground",
+      "posture": "run",
+      "holds": "none"
+     }
+    },
+    "light": "moon",
+    "shelter": false
+   },
+   "show": [
+    "abandoned bicycle lying in mud",
+    "shattered broken bricks",
+    "subir running desperately"
+   ],
+   "variant": 53,
+   "angle": 1
+  },
+  {
+   "i": 14,
+   "world": "village_road",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 21.9,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "wide shot showing the red palanquin blocking the path ahead in mid-air",
+   "staging": {
+    "people": {},
+    "light": "moon",
+    "shelter": false
+   },
+   "show": [
+    "red palanquin floating in mid-air",
+    "five wooden bamboo poles",
+    "thick swirling fog underneath"
+   ],
+   "variant": 79,
+   "angle": 2
+  },
+  {
+   "i": 15,
+   "world": "village_road",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 22.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium shot of the tall skeletal bearer grabbing subir's shoulder",
+   "staging": {
+    "people": {
+     "সুবীর": {
+      "where": "roadside",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "moon",
+    "shelter": false
+   },
+   "show": [
+    "bearer horan's icy skeletal fingers",
+    "glowing red eyes of the bearer",
+    "torn fabric of subir's jacket"
+   ],
+   "variant": 25,
+   "angle": 3
+  },
+  {
+   "i": 16,
+   "world": "village_road",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 22.1,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "over-the-shoulder shot focusing on the heavy wooden pole crushing the shoulder",
+   "staging": {
+    "people": {
+     "সুবীর": {
+      "where": "roadside",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "moon",
+    "shelter": false
+   },
+   "show": [
+    "heavy damp wooden pole resting on collarbone",
+    "paralyzed limbs of subir",
+    "swirling fog around feet"
+   ],
+   "variant": 60,
+   "angle": 4
+  },
+  {
+   "i": 17,
+   "world": "village_road",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 22.2,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "extreme close-up of the bride's skeleton face inches away from subir",
+   "staging": {
+    "people": {
+     "সুবীর": {
+      "where": "roadside",
+      "posture": "stand",
+      "holds": "bag"
+     }
+    },
+    "light": "moon",
+    "shelter": false
+   },
+   "show": [
+    "skeleton bride's face emerging close",
+    "torn red veil",
+    "silver pocket watch held in subir's shaking hand"
+   ],
+   "variant": 14,
+   "angle": 5
+  },
+  {
+   "i": 18,
+   "world": "village_road",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 22.3,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "dynamic wide shot of the watch smashing against the pole and the ghosts dissolving",
+   "staging": {
+    "people": {
+     "সুবীর": {
+      "where": "roadside",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "moon",
+    "shelter": false
+   },
+   "show": [
+    "shattered silver pocket watch pieces",
+    "flying brass gears in mud",
+    "dissolving red palanquin in grey smoke"
+   ],
+   "variant": 88,
+   "angle": 0
+  },
+  {
+   "i": 19,
+   "world": "ghar",
+   "room": "hospital",
+   "exterior": "village_courtyard",
+   "establish": false,
+   "throne": false,
+   "hour": 6.0,
+   "weather": "clear",
+   "setpiece": "",
+   "shot_style": "calm",
+   "camera": "medium shot of the doctor examining subir's injured shoulder in a rustic clinic",
+   "staging": {
+    "people": {
+     "সুবীর": {
+      "where": "on_cot",
+      "posture": "lie",
+      "holds": "none"
+     }
+    },
+    "light": "window",
+    "shelter": true
+   },
+   "show": [
+    "morning sunlight filtering through window",
+    "wooden medical cot",
+    "dark bruise shaped like a pole on bare shoulder"
+   ],
+   "variant": 37,
+   "angle": 0
+  },
+  {
+   "i": 20,
+   "world": "ghar",
+   "room": "bedroom",
+   "exterior": "village_courtyard",
+   "establish": false,
+   "throne": false,
+   "hour": 23.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium shot of older subir sitting by a foggy window holding his aching shoulder",
+   "staging": {
+    "people": {
+     "সুবীর": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lamp_post",
+    "shelter": true
+   },
+   "show": [
+    "glass window pane with frost",
+    "dim bedside table lamp",
+    "subir holding his shoulder in pain"
+   ],
+   "variant": 51,
+   "angle": 0
+  }
+ ],
+ "by": "gemini",
+ "key": "47b5c476851fbe7c"
+}

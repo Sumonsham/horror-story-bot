@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Night Interior Void behind door -->
+  <polygon points="75,65 325,55 320,385 75,385" fill="#09140b" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Left Frame Post - Cel Shade -->
+  <polygon points="30,45 55,42 55,395 30,395" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Left Frame Post - Main Wood -->
+  <polygon points="55,42 85,38 82,395 55,395" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Right Frame Post - Main Wood -->
+  <polygon points="315,48 345,45 342,395 315,395" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Right Frame Post - Cel Shade -->
+  <polygon points="345,45 365,42 360,395 342,395" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Exposed Bengali Terracotta Bricks in Wall -->
+  <polygon points="345,115 368,112 366,132 344,136" fill="#e63946" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="344,140 365,136 364,156 343,158" fill="#e63946" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="25,120 48,117 46,137 24,140" fill="#e63946" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Top Heavy Lintel Timber -->
+  <polygon points="20,45 375,30 370,72 18,85" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="20,45 375,30 372,55 19,68" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Moss Clumps on Lintel -->
+  <path d="M 60,42 Q 75,30 90,40 Q 105,32 120,42 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+  <path d="M 280,35 Q 295,25 310,33 Q 325,24 340,32 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+  <path d="M 70,70 Q 80,82 95,73 Q 105,85 115,70 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Broken Lower Hinge on Frame (torn off) -->
+  <polygon points="70,270 88,272 86,290 70,288" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="78,274 86,275 84,286 77,285" fill="#e63946" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- SLANTED ROTTED DOOR SHUTTER -->
+  <!-- Plank 1 (Leftmost, hanging from hinge) -->
+  <polygon points="85,110 125,118 175,355 160,378 140,370 120,380 140,345" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="85,110 100,113 145,348 140,370 120,380 140,345" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Plank 2 -->
+  <polygon points="125,118 168,126 215,350 200,372 185,360 175,355" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="125,118 138,120 185,353 175,355" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Plank 3 -->
+  <polygon points="168,126 210,135 258,342 245,368 230,358 215,350" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="168,126 182,129 228,345 215,350" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Plank 4 (Rightmost, broken bottom) -->
+  <polygon points="210,135 255,145 305,320 290,345 272,335 258,342" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="210,135 224,138 270,328 258,342" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Rot Holes in Wood Planks -->
+  <polygon points="145,210 155,205 158,225 142,230" fill="#09140b" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="220,260 232,255 228,275 215,270" fill="#09140b" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="180,310 190,305 188,322 178,318" fill="#09140b" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Upper Cross Batten -->
+  <polygon points="95,155 245,188 240,218 90,185" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="95,155 245,188 243,198 93,165" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Lower Cross Batten -->
+  <polygon points="135,285 285,315 280,342 130,312" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="135,285 285,315 283,323 133,293" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Diagonal Bracing Timber -->
+  <polygon points="100,195 245,310 230,325 88,208" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Batten Iron Studs / Large Rusty Nails -->
+  <circle cx="108" cy="172" r="5" fill="#e63946" stroke="#1b1410" stroke-width="4"/>
+  <circle cx="155" cy="182" r="5" fill="#1b1410" stroke="#1b1410" stroke-width="4"/>
+  <circle cx="225" cy="198" r="5" fill="#e63946" stroke="#1b1410" stroke-width="4"/>
+  <circle cx="150" cy="300" r="5" fill="#1b1410" stroke="#1b1410" stroke-width="4"/>
+  <circle cx="265" cy="324" r="5" fill="#e63946" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Upper Rusted Hinge (Under Severe Strain) -->
+  <polygon points="60,105 85,108 85,124 60,120" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="85,108 150,125 145,142 85,125" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Hinge Rust Streaks -->
+  <polygon points="90,113 142,128 139,136 88,121" fill="#e63946" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="72" cy="113" r="4" fill="#e63946" stroke="#1b1410" stroke-width="4"/>
+  <circle cx="105" cy="122" r="4" fill="#1b1410" stroke="#1b1410" stroke-width="4"/>
+  <circle cx="132" cy="130" r="4" fill="#e63946" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Dangling Broken Lower Hinge Strap on the Door -->
+  <polygon points="135,290 105,310 98,335 110,332 118,315 140,298" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="106,312 101,330 108,328 114,316" fill="#e63946" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Rot & Damp Moss Patches on the Shutter Planks -->
+  <path d="M 125,355 Q 135,340 148,348 Q 160,342 165,358 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+  <path d="M 195,345 Q 208,335 220,342 Q 225,335 235,348 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+  <path d="M 270,315 Q 280,305 292,312 L 288,328 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+  <path d="M 110,135 Q 120,148 115,160 Q 105,152 110,135 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Ground Threshold & Dirt Foundation (Touching y=400) -->
+  <polygon points="15,380 385,372 388,400 12,400" fill="#09140b" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="15,380 385,372 380,390 12,394" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Rotted Wood Tip Dragging on the Ground Base -->
+  <polygon points="130,378 145,373 148,396 128,400" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Loose Bengali Clay Brick & Rubble at Base -->
+  <polygon points="65,385 92,382 88,398 62,398" fill="#e63946" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="280,382 310,378 306,396 276,398" fill="#e63946" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="315,386 332,384 330,398 313,398" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Sprouting Night Creepers / Weeds at Door Base -->
+  <path d="M 40,395 Q 45,375 58,378 Q 50,392 40,395 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+  <path d="M 52,392 Q 62,370 75,376 Q 64,390 52,392 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+  <path d="M 335,395 Q 345,372 358,375 Q 350,390 335,395 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+</svg>

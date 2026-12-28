@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Bengali Cartoon Style Foggy River Expanse -->
+
+  <!-- Far Distant Riverbank Shoal -->
+  <g stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M-10,135 Q70,115 170,130 T370,115 Q405,120 415,130 L415,160 L-10,160 Z" fill="#142817"/>
+    <path d="M20,130 Q90,118 160,126 Q250,112 340,122 L360,135 Q240,128 150,138 Q60,135 20,130 Z" fill="#284c3a"/>
+  </g>
+
+  <!-- Far Distant Bamboo Posts in Murky Water -->
+  <g stroke="#1b1410" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <polygon points="85,110 91,110 88,155 83,155" fill="#5a4232"/>
+    <polygon points="98,118 103,117 101,152 96,153" fill="#64483a"/>
+    <line x1="80" y1="125" x2="108" y2="128" stroke="#1b1410" stroke-width="4"/>
+
+    <polygon points="295,105 301,104 298,145 292,146" fill="#5a4232"/>
+    <polygon points="309,112 314,111 311,148 306,149" fill="#64483a"/>
+    <line x1="290" y1="120" x2="318" y2="122" stroke="#1b1410" stroke-width="4"/>
+  </g>
+
+  <!-- High Distant Fog Layer -->
+  <g stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="#fff3b0">
+    <path d="M-15,142 C25,128 65,132 95,140 C140,125 195,128 235,142 C275,130 330,132 370,145 C390,140 405,142 415,148 L415,165 C385,158 350,162 315,154 C265,166 215,160 170,152 C125,164 75,158 35,152 C10,160 -5,158 -15,152 Z"/>
+  </g>
+
+  <!-- Upper River Expanse (Deep Murky Water) -->
+  <g stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M-10,155 Q80,148 180,158 T380,150 L415,162 L415,225 L-10,225 Z" fill="#142817"/>
+    <!-- Murky Water Surface Bands -->
+    <path d="M-10,175 Q90,160 210,178 T415,170 L415,210 L-10,210 Z" fill="#284c3a"/>
+    <path d="M40,172 Q120,166 190,175 Q280,164 360,174" fill="none"/>
+    <path d="M10,195 Q110,188 230,196 Q320,186 400,194" fill="none"/>
+  </g>
+
+  <!-- Mid-River Exposed Silt Bank / Char -->
+  <g stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M120,198 C160,185 240,186 295,198 C270,208 240,212 210,213 C170,214 140,208 120,198 Z" fill="#5a4232"/>
+    <path d="M145,196 C180,188 235,188 270,196 C250,202 220,204 195,204 C170,204 155,200 145,196 Z" fill="#7a6650"/>
+  </g>
+
+  <!-- Mid-River Thick Rolling Fog Layer -->
+  <g stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="#fff3b0">
+    <path d="M-20,208 C20,192 70,194 110,206 C150,192 210,194 250,208 C300,192 360,195 420,212 L420,236 C380,224 340,232 290,220 C240,234 180,226 130,218 C90,230 40,226 -20,220 Z"/>
+    <ellipse cx="75" cy="214" rx="28" ry="7"/>
+    <ellipse cx="325" cy="218" rx="35" ry="8"/>
+  </g>
+
+  <!-- Middle River Water Mass -->
+  <g stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M-10,224 Q100,215 220,228 T415,222 L415,310 L-10,310 Z" fill="#142817"/>
+    <path d="M-10,248 C80,238 160,256 260,244 C340,238 385,252 415,248 L415,310 L-10,310 Z" fill="#284c3a"/>
+    <!-- Water Ripples -->
+    <path d="M30,265 C90,258 140,270 200,264" fill="none"/>
+    <path d="M230,262 C290,254 340,266 390,260" fill="none"/>
+    <path d="M-5,286 C70,276 150,292 230,284 C310,276 360,290 415,282" fill="none"/>
+  </g>
+
+  <!-- Submerged Mud Ridge & Fishing Bamboo Fence in Midground -->
+  <g stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Bamboo Traps / Stakes in Water -->
+    <polygon points="52,240 58,238 54,295 48,295" fill="#64483a"/>
+    <polygon points="68,245 74,244 71,298 65,298" fill="#5a4232"/>
+    <polygon points="85,236 91,235 87,294 81,295" fill="#7a6650"/>
+    <polygon points="102,244 107,243 105,296 99,297" fill="#64483a"/>
+    <line x1="45" y1="262" x2="112" y2="265"/>
+    <line x1="46" y1="280" x2="110" y2="282"/>
+
+    <!-- Emerging Reed Cluster on Left -->
+    <path d="M25,292 Q20,245 10,230 Q22,250 28,292 Z" fill="#142817"/>
+    <path d="M32,294 Q35,235 44,222 Q39,248 37,295 Z" fill="#284c3a"/>
+    <path d="M20,295 Q12,252 2,242 Q15,258 23,296 Z" fill="#284c3a"/>
+  </g>
+
+  <!-- Heavy Low Floating Fog Layer -->
+  <g stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="#fff3b0">
+    <path d="M-20,285 C30,265 90,268 150,284 C210,266 290,268 350,286 C380,275 405,278 425,288 L425,322 C395,308 360,318 310,302 C250,320 180,310 120,298 C70,314 20,306 -20,300 Z"/>
+    <ellipse cx="230" cy="292" rx="42" ry="9"/>
+    <ellipse cx="80" cy="290" rx="30" ry="7"/>
+    <ellipse cx="375" cy="298" rx="25" ry="6"/>
+  </g>
+
+  <!-- Foreground Murky River Bed & Muddy Shore (Grounded at y=400) -->
+  <g stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Base Lower Shore Platform touching y=400 -->
+    <path d="M-15,335 Q60,315 150,332 T340,320 Q385,328 415,322 L415,400 L-15,400 Z" fill="#5a4232"/>
+
+    <!-- Lower Mud Shelf Layer (Dark Wet Mud) -->
+    <path d="M-15,360 Q80,342 180,362 Q280,345 415,355 L415,400 L-15,400 Z" fill="#142817"/>
+
+    <!-- Mud Bank Crests & Highlights -->
+    <path d="M-10,338 Q50,322 130,336 Q220,320 310,328 Q365,322 415,332 L415,348 Q355,336 295,345 Q195,332 110,350 Q45,338 -10,352 Z" fill="#7a6650"/>
+    <path d="M30,368 Q120,350 220,366 Q320,352 415,362 L415,378 Q310,368 210,380 Q110,364 30,382 Z" fill="#64483a"/>
+
+    <!-- Wet Mud Slabs & Riverbed Clods -->
+    <polygon points="45,385 75,378 95,388 65,396" fill="#5a4232"/>
+    <polygon points="50,385 72,380 85,387 63,392" fill="#7a6650"/>
+
+    <polygon points="140,378 185,372 210,384 165,392" fill="#284c3a"/>
+    <polygon points="148,377 180,374 198,382 165,387" fill="#5a4232"/>
+
+    <polygon points="265,382 315,375 340,388 290,396" fill="#5a4232"/>
+    <polygon points="275,381 310,377 325,385 290,391" fill="#7a6650"/>
+
+    <!-- Water Puddle / Residual River Water in Muddy Bank -->
+    <path d="M100,350 C140,344 190,346 225,353 C185,359 135,358 100,350 Z" fill="#284c3a"/>
+    <path d="M260,340 C290,335 330,336 355,342 C330,347 290,347 260,340 Z" fill="#284c3a"/>
+  </g>
+
+  <!-- Foreground Old Wooden Mooring Posts & Bamboo Stakes -->
+  <g stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Large Tilted Mooring Stump -->
+    <polygon points="325,310 342,307 334,382 317,384" fill="#5a4232"/>
+    <!-- Post Cel-Shade -->
+    <polygon points="333,308 342,307 334,382 326,383" fill="#142817"/>
+    <!-- Post Top -->
+    <ellipse cx="333" cy="308" rx="8" ry="4" fill="#7a6650"/>
+
+    <!-- Slender Bamboo Post Beside It -->
+    <polygon points="350,295 358,294 353,375 345,376" fill="#64483a"/>
+    <polygon points="354,294 358,294 353,375 349,375" fill="#5a4232"/>
+    <line x1="322" y1="335" x2="355" y2="330"/>
+
+    <!-- Left Foreground Bamboo Stake Cluster -->
+    <polygon points="112,320 120,318 116,378 108,379" fill="#7a6650"/>
+    <polygon points="116,319 120,318 116,378 112,378" fill="#5a4232"/>
+    <polygon points="98,328 105,327 101,382 94,383" fill="#64483a"/>
+    <line x1="95" y1="345" x2="122" y2="340"/>
+  </g>
+
+  <!-- Foreground Bengali Marsh Grass / Hogla Reeds (Clusters Touching Ground) -->
+  <g stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Right Reed Cluster -->
+    <path d="M370,400 Q365,330 355,280 Q370,325 380,400 Z" fill="#142817"/>
+    <path d="M380,400 Q382,315 392,270 Q388,325 395,400 Z" fill="#284c3a"/>
+    <path d="M360,400 Q350,340 338,300 Q355,345 368,400 Z" fill="#284c3a"/>
+    <path d="M390,400 Q405,335 415,290 Q405,345 402,400 Z" fill="#142817"/>
+
+    <!-- Left Reed Cluster -->
+    <path d="M5,400 Q12,325 25,275 Q18,335 15,400 Z" fill="#284c3a"/>
+    <path d="M-5,400 Q-2,315 2,265 Q2,330 5,400 Z" fill="#142817"/>
+    <path d="M22,400 Q28,340 40,295 Q30,350 28,400 Z" fill="#142817"/>
+    <path d="M35,400 Q48,345 62,310 Q48,355 42,400 Z" fill="#284c3a"/>
+  </g>
+
+  <!-- Creeping Ground Mist Tendrils over Wet Mud Base -->
+  <g stroke="#1b1410" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="#fff3b0">
+    <path d="M40,365 C70,355 105,356 130,365 C115,372 85,373 55,371 Z"/>
+    <path d="M220,362 C250,352 285,354 310,363 C290,370 260,370 235,368 Z"/>
+    <path d="M140,392 C170,385 200,386 220,394 C195,399 165,399 145,396 Z"/>
+  </g>
+</svg>

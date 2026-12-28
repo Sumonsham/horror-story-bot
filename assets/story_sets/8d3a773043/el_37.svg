@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <g stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Ground Mound Base -->
+    <path d="M 10 400 Q 100 355 200 360 Q 300 365 390 400 Z" fill="#060e07"/>
+
+    <!-- Fog Wisp Layer 1 (Low background mist) -->
+    <path d="M 15 345 Q 45 332 75 348 Q 105 362 135 345 Q 105 358 75 342 Z" fill="#7a6650"/>
+    <path d="M 255 305 Q 285 290 325 305 Q 355 320 380 300 Q 350 316 315 300 Z" fill="#7a6650"/>
+
+    <!-- Right Wall Silhouette / Collapsed Interior Shadow -->
+    <path d="M 230 370 L 230 210 L 275 165 L 330 200 L 330 370 Z" fill="#060e07"/>
+
+    <!-- Main Toll House Wall Structure -->
+    <path d="M 60 370 L 60 175 L 95 135 L 125 155 L 170 105 L 215 130 L 255 170 L 255 370 Z" fill="#5a4232"/>
+
+    <!-- Main Front Plaster Face -->
+    <path d="M 75 370 L 75 185 L 105 150 L 165 125 L 240 180 L 240 370 Z" fill="#7a6650"/>
+
+    <!-- Cel Shade on Plaster Wall -->
+    <path d="M 165 125 L 240 180 L 240 370 L 195 370 L 160 240 Z" fill="#64483a"/>
+
+    <!-- Exposed Red Terracotta Bricks (Upper Patch) -->
+    <rect x="85" y="195" width="26" height="13" fill="#d62828"/>
+    <rect x="98" y="211" width="26" height="13" fill="#d62828"/>
+    <rect x="80" y="227" width="24" height="13" fill="#d62828"/>
+    <rect x="107" y="227" width="20" height="13" fill="#d62828"/>
+
+    <!-- Exposed Red Terracotta Bricks (Lower Patch) -->
+    <rect x="195" y="295" width="28" height="13" fill="#d62828"/>
+    <rect x="180" y="311" width="25" height="13" fill="#d62828"/>
+    <rect x="208" y="311" width="22" height="13" fill="#d62828"/>
+    <rect x="190" y="327" width="30" height="13" fill="#d62828"/>
+
+    <!-- Gaping Doorway Entrance -->
+    <path d="M 130 370 L 130 255 A 28 28 0 0 1 186 255 L 186 370 Z" fill="#060e07"/>
+    <path d="M 120 370 L 120 250 A 38 38 0 0 1 196 250 L 196 370 L 186 370 L 186 255 A 28 28 0 0 0 130 255 L 130 370 Z" fill="#5a4232"/>
+
+    <!-- Gaping Upper Window & Frame Beams -->
+    <path d="M 138 170 A 20 20 0 0 1 178 170 L 178 205 L 138 205 Z" fill="#060e07"/>
+    <polygon points="135,200 182,208 180,215 133,207" fill="#5a4232"/>
+    <polygon points="142,168 174,202 168,206 136,172" fill="#64483a"/>
+
+    <!-- Gaping Left Lower Window with Broken Bars -->
+    <rect x="88" y="260" width="24" height="42" rx="2" fill="#060e07"/>
+    <line x1="100" y1="260" x2="100" y2="288" fill="none"/>
+    <line x1="88" y1="280" x2="112" y2="280" fill="none"/>
+
+    <!-- Jagged Roofline: Broken Rafter Beams -->
+    <polygon points="68,175 48,115 57,112 76,168" fill="#5a4232"/>
+    <polygon points="102,152 88,82 97,79 110,146" fill="#5a4232"/>
+    <polygon points="163,126 150,45 160,42 171,120" fill="#5a4232"/>
+    <polygon points="210,132 228,70 237,73 218,137" fill="#5a4232"/>
+
+    <!-- Jagged Roofline: Broken Terracotta Tiles & Thatch Overhangs -->
+    <path d="M 45 178 L 72 160 L 82 176 L 55 188 Z" fill="#d62828"/>
+    <path d="M 95 146 L 125 125 L 136 140 L 108 156 Z" fill="#d62828"/>
+    <path d="M 150 115 L 182 98 L 192 114 L 162 130 Z" fill="#d62828"/>
+    <path d="M 160 50 L 175 42 L 180 52 L 165 58 Z" fill="#d62828"/>
+    <path d="M 210 138 L 248 165 L 236 182 L 200 152 Z" fill="#7a6650"/>
+
+    <!-- Wall Crack Details -->
+    <polyline points="135,165 143,185 139,200 149,215" fill="none"/>
+    <polyline points="198,255 212,265 207,280 222,290" fill="none"/>
+
+    <!-- Hanging Broken Toll Lamp Bracket -->
+    <path d="M 120 220 L 96 220 L 96 238" fill="none"/>
+    <polygon points="88,238 104,238 108,256 84,256" fill="#060e07"/>
+
+    <!-- Toll Barrier Gate Post & Striped Barrier Arm -->
+    <rect x="22" y="270" width="22" height="110" rx="2" fill="#5a4232"/>
+    <rect x="17" y="258" width="32" height="16" rx="2" fill="#7a6650"/>
+    <circle cx="33" cy="282" r="7" fill="#060e07"/>
+    <polygon points="33,276 125,335 120,344 28,285" fill="#d62828"/>
+    <polygon points="48,286 60,294 55,302 43,293" fill="#7a6650"/>
+    <polygon points="72,301 84,309 79,317 67,308" fill="#7a6650"/>
+    <polygon points="96,317 108,325 103,333 91,324" fill="#7a6650"/>
+
+    <!-- Overgrown Vines & Moss Clumps -->
+    <path d="M 15 320 C 5 300 30 290 35 310 C 45 295 55 315 40 330 C 30 340 15 335 15 320 Z" fill="#284c3a"/>
+    <path d="M 52 230 C 42 210 68 200 72 220 C 82 210 90 228 78 238 C 65 248 52 242 52 230 Z" fill="#284c3a"/>
+    <path d="M 105 158 C 95 142 120 135 125 150 C 135 145 142 160 132 166 C 118 172 105 168 105 158 Z" fill="#284c3a"/>
+    <path d="M 245 370 C 235 325 275 315 290 335 C 305 315 335 325 330 355 C 345 345 365 365 355 390 L 245 390 Z" fill="#284c3a"/>
+    <path d="M 265 355 C 280 340 300 348 295 370 Z" fill="#060e07"/>
+
+    <!-- Cartoon Grass Tufts at Base Edge -->
+    <path d="M 35 395 L 42 368 L 50 388 L 60 362 L 67 395 Z" fill="#284c3a"/>
+    <path d="M 145 395 L 153 365 L 162 388 L 172 358 L 180 395 Z" fill="#284c3a"/>
+    <path d="M 325 395 L 333 368 L 342 388 L 352 362 L 360 395 Z" fill="#284c3a"/>
+  </g>
+</svg>
