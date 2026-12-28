@@ -1,5 +1,5 @@
 {
- "day": "2026-12-28",
+ "day": "2026-12-29",
  "counts": {
   "2026-11-13": {
    "yt": 4,
@@ -184,11 +184,14 @@
   "2026-12-28": {
    "yt": 28,
    "fb": 13636
+  },
+  "2026-12-29": {
+   "yt": 29,
+   "fb": 13636
   }
  },
  "openings": {
   "flash": [
-   58.5,
    30.0,
    63.2,
    27.3,
@@ -199,7 +202,8 @@
    52.9,
    100.0,
    44.4,
-   29.4
+   29.4,
+   59.3
   ],
   "question": [
    50.0,
@@ -229,8 +233,8 @@
  },
  "last_report": {
   "lines": [
-   "▶️ YouTube: 28 subscriber (+1 আজ, +10 এই সপ্তাহে)",
-   "📘 Facebook: 13636 follower (-5 আজ, -16 এই সপ্তাহে)",
+   "▶️ YouTube: 29 subscriber (+1 আজ, +11 এই সপ্তাহে)",
+   "📘 Facebook: 13636 follower (+0 আজ, -13 এই সপ্তাহে)",
    "⏱️ ৩০ সেকেন্ড পরেও দেখছেন: প্রশ্ন 58% | ভয়ের ঝলক 56% | জায়গা-সময় 50%",
    "📺 গড়ে ভিডিওর 6% দেখা হচ্ছে",
    "📉 বেশিরভাগ লোক চলে যান ভিডিওর ~3%-এ",
@@ -243,34 +247,34 @@
   "todo": []
  },
  "doctor": {
-  "day": "2026-12-28",
+  "day": "2026-12-29",
   "rows": 20,
   "rules": [
-   "Hook the listener within the first 10 seconds using intense dialogue or action instead of slow atmospheric ambiance or long intro music.",
-   "Stop repeating worn-out words like 'পৌষের', 'অভিশপ্ত', and 'নিশি ডাক' in every title; focus on a concrete, curiosity-driven conflict.",
-   "Do not exceed 10 to 12 minutes in length until average view duration crosses at least 25%.",
-   "Reduce upload frequency from twice daily to 3-4 high-quality stories per week to avoid audience burnout."
+   "Hook the listener within the first 15 seconds by starting directly with intense conflict or dialogue, cutting out slow preamble and static soundscape openings.",
+   "Reduce story length from 20-28 minutes down to 8-12 minutes to improve audience retention percentage above 25%.",
+   "Publish strictly one high-quality video per day instead of two mass-produced uploads to rebuild platform distribution.",
+   "Eliminate repetitive title buzzwords like 'পৌষ' and 'অভিশপ্ত'; use specific mystery-driven narrative titles under 60 characters without emoji clutter."
   ],
   "more": [
-   "sotti",
    "classic",
-   "rohoshyo"
+   "rohoshyo",
+   "sotti"
   ],
   "fewer": [
    "notun",
-   "gram",
+   "manosik",
    "jongol",
-   "manosik"
+   "highway"
   ],
   "diagnosis_bn": [
-   "দর্শকরা ভিডিওর শুরুতেই ছেড়ে চলে যাচ্ছে; প্রায় সব ভিডিওতে yt_drop_at_pct মাত্র ৩% থেকে ৪%, আর গড় দেখার হার ১% থেকে ৭% (যেমন ২০ মিনিটের ভিডিওতে গড় ভিউ মাত্র ৩৮-৮৪ সেকেন্ড)।",
-   "শিরোনামগুলোতে অতিরিক্ত একই ধরনের শব্দ যেমন 'পৌষ', 'অভিশপ্ত', 'নিশি ডাক' বারবার ব্যবহার করায় ক্লিকের আকর্ষণ দ্রুত কমে ২৫-২৬ ডিসেম্বরে ভিউ ০-৪ এ নেমে এসেছে।",
-   "বাস্তব ভিউ খুব কম হলেও Facebook-এ ১৩,৬৩৬ ফলোয়ার এবং YouTube-এ মাত্র ২৮ সাবস্ক্রাইবার, অর্থাৎ দুই প্ল্যাটফর্মের দর্শকের মাঝে কোনো সংযোগ তৈরি হচ্ছে না।",
-   "দিনে দুটি করে ১৮-২৮ মিনিটের দীর্ঘ ভিডিও দেওয়া হচ্ছে, কিন্তু শুরুতেই ড্রপ হওয়ায় অ্যালগরিদম ভিডিওগুলোকে আর রেকমেন্ড করছে না।"
+   "অধিকাংশ ভিডিওর অডিয়েন্স রিটেনশন অত্যন্ত কম, গড় দেখার হার মাত্র ১% থেকে ৭% (যেমন 'পৌষের শেষ উইল' ভিডিওতে মাত্র ১.০%), যার ফলে অ্যালগরিদম ভিডিও পুশ করা বন্ধ করে দিয়েছে।",
+   "প্রায় প্রতিটি ভিডিওতেই প্রথম ৩ শতাংশ সময়েই (yt_drop_at_pct: 3) দর্শকরা ভিডিও ছেড়ে বেরিয়ে যাচ্ছেন, অর্থাৎ শুরুর হুক বা ওপেনিং একেবারেই আকর্ষণীয় হচ্ছে না।",
+   "২০ থেকে ২৭ ডিসেম্বরের মধ্যে মোট ভিউ দ্রুত ৩৬৭ থেকে নেমে ১-এ এসে ঠেকেছে, প্রতিদিন দুটো করে দীর্ঘ ভিডিও দেওয়ায় চ্যানেলের রিচ নষ্ট হয়েছে।",
+   "প্রতিটি টাইটেলে 'পৌষ', 'অভিশপ্ত', 'শেষ', 'নিশি ডাক' বারবার হুবহু এক ছাঁচে ব্যবহার করায় দর্শকরা নতুনত্ব পাচ্ছেন না।"
   ],
   "policy_bn": [
-   "প্রতিদিন একাধিক ভিডিওতে একই রকম টেমপ্লেট ও সাউন্ড ব্যবহার করায় YouTube-এর 'repetitive or mass-produced content' বিধিমালার ঝুঁকি তৈরি হতে পারে।",
-   "টাইটেলে অতিরিক্ত ক্লিকবেট ইমোজি ও পুনরাবৃত্তিমূলক কিওয়ার্ড থাকলে মেটাডেটা স্প্যাম হিসেবে চিহ্নিত হওয়ার আশঙ্কা থাকে।"
+   "প্রতিদিন হুবহু একই ফরম্যাটে যান্ত্রিক অডিও ড্রামা পোস্ট করায় ইউটিউব এটিকে 'repetitive/mass-produced content' হিসেবে ধরে মনিটাইজেশন বাতিল করতে পারে।",
+   "টাইটেল এবং ইমোজির অতিরিক্ত পুনরাবৃত্তি মেটাডাটা স্প্যাম ও ফেসবুকের 'low-effort unoriginal content' নীতি লঙ্ঘনের ঝুঁকিতে রয়েছে।"
   ],
   "data_enough": true
  }
