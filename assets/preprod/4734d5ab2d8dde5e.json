@@ -1,0 +1,637 @@
+{
+ "era": "1990s rural Bengal",
+ "modern": false,
+ "scenes": [
+  {
+   "i": 0,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "village_road",
+   "establish": true,
+   "throne": false,
+   "hour": 23.5,
+   "weather": "fog",
+   "setpiece": "cart",
+   "shot_style": "tense",
+   "camera": "Medium shot inside the cramped horse carriage looking at Subhashish and Dipankar in the flickering lamp light.",
+   "staging": {
+    "people": {
+     "Subhashish": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "phone"
+     },
+     "Dipankar": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "bag"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "creaking wooden carriage interior",
+    "swaying yellow oil lantern",
+    "crackling dead smartphone",
+    "heavy burlap sack on floor"
+   ],
+   "variant": 17,
+   "angle": 0
+  },
+  {
+   "i": 1,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "village_road",
+   "establish": false,
+   "throne": false,
+   "hour": 23.6,
+   "weather": "fog",
+   "setpiece": "cart",
+   "shot_style": "tense",
+   "camera": "Close-up of Subhashish losing his balance as the carriage wheel hits a pothole.",
+   "staging": {
+    "people": {
+     "Subhashish": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "Dipankar": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "bumpy carriage ride",
+    "thick fog outside window",
+    "heavy burlap sack"
+   ],
+   "variant": 21,
+   "angle": 1
+  },
+  {
+   "i": 2,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "zamindar_bari",
+   "establish": false,
+   "throne": false,
+   "hour": 23.7,
+   "weather": "fog",
+   "setpiece": "cart",
+   "shot_style": "tense",
+   "camera": "Medium shot framing the carriage window as eerie shadows sweep across Dipu's face.",
+   "staging": {
+    "people": {
+     "Subhashish": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "Dipankar": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "dark shadows of abandoned ruin passing",
+    "wooden mannequin frame in sack"
+   ],
+   "variant": 79,
+   "angle": 2
+  },
+  {
+   "i": 3,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "village_road",
+   "establish": false,
+   "throne": false,
+   "hour": 23.8,
+   "weather": "fog",
+   "setpiece": "cart",
+   "shot_style": "tense",
+   "camera": "Close-up on Subhashish touching Dipu's burning forehead in the dark.",
+   "staging": {
+    "people": {
+     "Subhashish": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "Dipankar": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "none",
+    "shelter": true
+   },
+   "show": [
+    "pitch black interior",
+    "visible cold breath vapor in warm feverish face"
+   ],
+   "variant": 57,
+   "angle": 3
+  },
+  {
+   "i": 4,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "village_road",
+   "establish": false,
+   "throne": false,
+   "hour": 23.9,
+   "weather": "fog",
+   "setpiece": "cart",
+   "shot_style": "tense",
+   "camera": "Medium shot through the carriage front opening showing the panicked horse rearing up.",
+   "staging": {
+    "people": {
+     "Subhashish": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "Dipankar": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "wooden bridge ahead",
+    "mustard seeds and vermilion on bridge floor"
+   ],
+   "variant": 28,
+   "angle": 4
+  },
+  {
+   "i": 5,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "pukur_ghat",
+   "establish": false,
+   "throne": false,
+   "hour": 24.0,
+   "weather": "fog",
+   "setpiece": "cart",
+   "shot_style": "tense",
+   "camera": "Close-up on the window hook as the yellow lamp light abruptly turns deep purple.",
+   "staging": {
+    "people": {
+     "Subhashish": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "Dipankar": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "window",
+    "shelter": true
+   },
+   "show": [
+    "violet colored lantern light outside window",
+    "jammed iron window hook"
+   ],
+   "variant": 46,
+   "angle": 5
+  },
+  {
+   "i": 6,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "village_road",
+   "establish": false,
+   "throne": false,
+   "hour": null,
+   "weather": "fog",
+   "setpiece": "cart",
+   "shot_style": "tense",
+   "camera": "Medium close-up of Subhashish shining his phone light into the open burlap sack.",
+   "staging": {
+    "people": {
+     "Subhashish": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "phone"
+     },
+     "Dipankar": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lamp_post",
+    "shelter": true
+   },
+   "show": [
+    "glowing phone torch beam",
+    "five dyed handloom scarves spilling from sack",
+    "glass eyes of wooden doll"
+   ],
+   "variant": 88,
+   "angle": 0
+  },
+  {
+   "i": 7,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "village_road",
+   "establish": false,
+   "throne": false,
+   "hour": null,
+   "weather": "fog",
+   "setpiece": "cart",
+   "shot_style": "tense",
+   "camera": "Medium shot of Subhashish and Dipu talking in dim violet light inside the cabin.",
+   "staging": {
+    "people": {
+     "Subhashish": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "Dipankar": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "window",
+    "shelter": true
+   },
+   "show": [
+    "purple lantern glow",
+    "loose loom threads sliding under seat"
+   ],
+   "variant": 2,
+   "angle": 1
+  },
+  {
+   "i": 8,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "village_road",
+   "establish": false,
+   "throne": false,
+   "hour": null,
+   "weather": "fog",
+   "setpiece": "cart",
+   "shot_style": "tense",
+   "camera": "Close-up on dry burnt hands creeping out of the burlap sack towards Dipu's legs.",
+   "staging": {
+    "people": {
+     "Subhashish": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "Dipankar": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "window",
+    "shelter": true
+   },
+   "show": [
+    "smoldering burnt silk odor filling air",
+    "dry skeletal hands emerging from sack"
+   ],
+   "variant": 81,
+   "angle": 2
+  },
+  {
+   "i": 9,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "village_road",
+   "establish": false,
+   "throne": false,
+   "hour": null,
+   "weather": "fog",
+   "setpiece": "cart",
+   "shot_style": "tense",
+   "camera": "Medium close-up of Subhashish trying to shake Dipu while skeletal hands grab him.",
+   "staging": {
+    "people": {
+     "Subhashish": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "Dipankar": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "window",
+    "shelter": true
+   },
+   "show": [
+    "bone-thin ice-cold fingers gripping collar",
+    "frozen door latch"
+   ],
+   "variant": 71,
+   "angle": 3
+  },
+  {
+   "i": 10,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "bansh_bon",
+   "establish": true,
+   "throne": false,
+   "hour": null,
+   "weather": "fog",
+   "setpiece": "cart",
+   "shot_style": "tense",
+   "camera": "Wide shot outside showing the coachman fleeing into the bamboo grove while Subhashish hits the door.",
+   "staging": {
+    "people": {
+     "Subhashish": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "Dipankar": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "window",
+    "shelter": true
+   },
+   "show": [
+    "coachman running away into fog",
+    "stuck wooden carriage door"
+   ],
+   "variant": 75,
+   "angle": 4
+  },
+  {
+   "i": 11,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "village_road",
+   "establish": false,
+   "throne": false,
+   "hour": null,
+   "weather": "fog",
+   "setpiece": "cart",
+   "shot_style": "tense",
+   "camera": "Close shot in total darkness as the lantern glass shatters and a hand grabs Dipu's wrist.",
+   "staging": {
+    "people": {
+     "Subhashish": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "Dipankar": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "none",
+    "shelter": true
+   },
+   "show": [
+    "shattered lantern glass",
+    "complete pitch blackness",
+    "folding knife dropping to floor"
+   ],
+   "variant": 29,
+   "angle": 5
+  },
+  {
+   "i": 12,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "village_road",
+   "establish": false,
+   "throne": false,
+   "hour": null,
+   "weather": "fog",
+   "setpiece": "cart",
+   "shot_style": "tense",
+   "camera": "Medium shot as Subhashish turns on his mobile screen, casting pale blue light on the bench.",
+   "staging": {
+    "people": {
+     "Subhashish": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "phone"
+     },
+     "Dipankar": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "",
+    "shelter": true
+   },
+   "show": [
+    "shaking carriage floor",
+    "wooden handloom shuttle clicking sound",
+    "intense blue mobile screen light"
+   ],
+   "variant": 71,
+   "angle": 0
+  },
+  {
+   "i": 13,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "village_road",
+   "establish": false,
+   "throne": false,
+   "hour": null,
+   "weather": "fog",
+   "setpiece": "cart",
+   "shot_style": "tense",
+   "camera": "Medium shot of the five spectral sisters sitting right beside Dipu under blue screen light.",
+   "staging": {
+    "people": {
+     "Subhashish": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "phone"
+     },
+     "Dipankar": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "",
+    "shelter": true
+   },
+   "show": [
+    "five young women in yellow silk sarees sitting on bench",
+    "hollow black eye sockets",
+    "mannequin head rotating 360 degrees"
+   ],
+   "variant": 49,
+   "angle": 1
+  },
+  {
+   "i": 14,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "village_road",
+   "establish": false,
+   "throne": false,
+   "hour": null,
+   "weather": "fog",
+   "setpiece": "cart",
+   "shot_style": "tense",
+   "camera": "Close-up on the bright glowing phone screen ringing loudly in the carriage.",
+   "staging": {
+    "people": {
+     "Subhashish": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "phone"
+     },
+     "Dipankar": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "",
+    "shelter": true
+   },
+   "show": [
+    "ringing phone with unknown caller screen",
+    "underground muffled voice from speaker"
+   ],
+   "variant": 20,
+   "angle": 2
+  },
+  {
+   "i": 15,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "village_road",
+   "establish": false,
+   "throne": false,
+   "hour": null,
+   "weather": "fog",
+   "setpiece": "cart",
+   "shot_style": "tense",
+   "camera": "Close shot of red silk threads shooting like snakes from spectral hands to choke Dipu.",
+   "staging": {
+    "people": {
+     "Subhashish": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "phone"
+     },
+     "Dipankar": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "",
+    "shelter": true
+   },
+   "show": [
+    "burnt silk smoke and ash from doll's chest",
+    "long brass sewing needle",
+    "red silk threads wrapping around Dipu's neck"
+   ],
+   "variant": 6,
+   "angle": 3
+  },
+  {
+   "i": 16,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "zamindar_bari",
+   "establish": false,
+   "throne": false,
+   "hour": 5.5,
+   "weather": "fog",
+   "setpiece": "cart",
+   "shot_style": "intimate",
+   "camera": "Wide exterior shot at dawn in front of the old ruin as police open the carriage door.",
+   "staging": {
+    "people": {
+     "Subhashish": {
+      "where": "doorway",
+      "posture": "lie",
+      "holds": "none"
+     },
+     "Dipankar": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "daylight",
+    "shelter": false
+   },
+   "show": [
+    "dawn light through fog",
+    "police officers opening carriage door",
+    "half-dead Subhashish pulled out",
+    "Dipu sitting dead with colourful silk scarves"
+   ],
+   "variant": 96,
+   "angle": 4
+  },
+  {
+   "i": 17,
+   "world": "village_road",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 6.0,
+   "weather": "fog",
+   "setpiece": "cart",
+   "shot_style": "tense",
+   "camera": "Wide static shot of the deserted canal road swallowed by thick morning mist.",
+   "staging": {
+    "people": {},
+    "light": "daylight",
+    "shelter": false
+   },
+   "show": [
+    "winter fog over canal road at dawn",
+    "fading grey morning light"
+   ],
+   "variant": 7,
+   "angle": 0
+  }
+ ],
+ "by": "gemini",
+ "key": "4734d5ab2d8dde5e"
+}

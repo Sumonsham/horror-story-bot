@@ -14782,5 +14782,341 @@
    "missing_fields": [],
    "complete": false
   }
+ },
+ "26f6dc4921f4": {
+  "name": "Subhashish 'Subhash' Sen",
+  "look": "28 years old, lean build, medium height, fair skin, neatly combed black hair, wearing a dark blue woolen jacket and spectacles, holding a small metallic flashlight with a watchful, weary face.",
+  "design": {
+   "skin": [
+    125,
+    165,
+    212
+   ],
+   "skin_dark": [
+    97,
+    128,
+    165
+   ],
+   "hair": [
+    22,
+    22,
+    26
+   ],
+   "hair_style": "side_part",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    150,
+    96,
+    52
+   ],
+   "shirt_dark": [
+    112,
+    70,
+    38
+   ],
+   "lower": [
+    60,
+    70,
+    82
+   ],
+   "shawl": null,
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 1.0,
+   "build": 0.86,
+   "glasses": [
+    30,
+    30,
+    34
+   ]
+  },
+  "evidence": [
+   "পুরুষ, প্রাপ্তবয়স্ক",
+   "skin: 'fair'",
+   "hair: neatly combed",
+   "hair colour: black",
+   "glasses",
+   "build: thin"
+  ],
+  "source": "offline-rules",
+  "audit": {
+   "drawn": [
+    "28 years old",
+    "lean build",
+    "fair skin",
+    "neatly combed black hair",
+    "wearing a dark blue woolen jacket",
+    "spectacles",
+    "holding a small metallic flashlight",
+    "weary face"
+   ],
+   "not_drawn": [
+    "medium height",
+    "a watchful"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "5dca1ffb3b43": {
+  "name": "Dipankar 'Dipu' Mondal",
+  "look": "30 years old, broad shoulders, brown skin, short rough black hair, wearing a faded cotton shirt, lungi, and a grey woolen shawl draped over his arms.",
+  "design": {
+   "skin": [
+    98,
+    136,
+    182
+   ],
+   "skin_dark": [
+    70,
+    100,
+    138
+   ],
+   "hair": [
+    22,
+    22,
+    26
+   ],
+   "hair_style": "short",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    150,
+    96,
+    52
+   ],
+   "shirt_dark": [
+    112,
+    70,
+    38
+   ],
+   "lower": [
+    228,
+    230,
+    232
+   ],
+   "shawl": [
+    130,
+    132,
+    136
+   ],
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 0.92,
+   "build": 1.0,
+   "hem": 22,
+   "sleeve": "elbow",
+   "dhoti": true
+  },
+  "evidence": [
+   "পুরুষ, প্রাপ্তবয়স্ক",
+   "hair colour: black",
+   "shirt",
+   "dhoti",
+   "shawl",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "30 years old",
+    "brown skin",
+    "short rough black hair",
+    "wearing a faded cotton shirt",
+    "lungi",
+    "a grey woolen shawl draped over his arms"
+   ],
+   "not_drawn": [
+    "broad shoulders"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "4795b76d50d1": {
+  "name": "Malati Basak (representing The Five Sisters)",
+  "look": "20 years old, pale skin, long dark hair wet with pond slime, wearing a bright purple dyed salwar kameez covered in ash stains, with hollow dark eyes.",
+  "design": {
+   "skin": [
+    196,
+    206,
+    214
+   ],
+   "skin_dark": [
+    156,
+    164,
+    171
+   ],
+   "hair": [
+    18,
+    18,
+    22
+   ],
+   "hair_style": "bun",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    120,
+    60,
+    120
+   ],
+   "shirt_dark": [
+    93,
+    46,
+    93
+   ],
+   "lower": [
+    120,
+    60,
+    120
+   ],
+   "shawl": [
+    70,
+    120,
+    190
+   ],
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 0.94,
+   "build": 0.9,
+   "sari": true,
+   "ghost": true,
+   "alpha": 0.78,
+   "float": 16.0,
+   "ink": [
+    60,
+    40,
+    50
+   ],
+   "glow_eyes": [
+    210,
+    240,
+    250
+   ],
+   "pale": true,
+   "mist": true
+  },
+  "evidence": [
+   "মহিলা, প্রাপ্তবয়স্ক",
+   "skin: 'pale'",
+   "ghost: see-through, floating, glowing eyes",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "20 years old",
+    "pale skin",
+    "long dark hair wet",
+    "pond slime",
+    "hollow dark eyes"
+   ],
+   "not_drawn": [
+    "wearing a bright purple dyed salwar kameez covered in ash stains"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "1eb5bb4e1231": {
+  "name": "Haran Malik (representing The Thieves)",
+  "look": "30 years old, dark rough skin, sunken cheeks, burnt grey lungi and torn shirt, soot-stained face with fixed wide yellow eyes.",
+  "design": {
+   "skin": [
+    98,
+    136,
+    182
+   ],
+   "skin_dark": [
+    70,
+    100,
+    138
+   ],
+   "hair": [
+    22,
+    22,
+    26
+   ],
+   "hair_style": "short",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    130,
+    132,
+    136
+   ],
+   "shirt_dark": [
+    101,
+    102,
+    106
+   ],
+   "lower": [
+    130,
+    132,
+    136
+   ],
+   "shawl": null,
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 1.0,
+   "build": 1.0,
+   "hem": 22,
+   "sleeve": "elbow",
+   "dhoti": true,
+   "ghost": true,
+   "alpha": 0.78,
+   "float": 16.0,
+   "ink": [
+    60,
+    40,
+    50
+   ],
+   "glow_eyes": [
+    80,
+    230,
+    250
+   ],
+   "mist": true
+  },
+  "evidence": [
+   "পুরুষ, প্রাপ্তবয়স্ক",
+   "shirt",
+   "dhoti",
+   "ghost: see-through, floating, glowing eyes",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "30 years old",
+    "dark rough skin",
+    "burnt grey lungi",
+    "torn shirt",
+    "soot-stained face",
+    "fixed wide yellow eyes"
+   ],
+   "not_drawn": [
+    "sunken cheeks"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
  }
 }

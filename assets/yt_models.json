@@ -6521,12 +6521,619 @@
     "plot_two_lines": "a cyclist encounters a ghostly palanquin on a lonely night road and is forced to join its bearers forever after failing to escape",
     "not_our_kind": false
    }
+  },
+  "2026-12-29@14": {
+   "id": "o0nppsmUJCs",
+   "title": "রাতের অন্ধকারে মাথাহীন কনে! 😱 আসল রহস্য জানলে অবাক হবেন | Bengali Horror Story",
+   "views": 447520,
+   "day": "2026-12-29",
+   "blueprint": {
+    "premise_kind": "a group of people investigate a local urban legend about a ghost, only to discover it is a staged hoax by criminals",
+    "structure": [
+     "The ghost is spotted in the village at night",
+     "Villagers are terrified and stay indoors",
+     "The protagonists (five sisters) decide to investigate",
+     "The sisters witness the ghost again",
+     "The ghost and its followers stop near the sisters' house",
+     "The sisters realize the ghost is a prop",
+     "The sisters track the ghost to an old, abandoned house",
+     "The sisters discover the ghost is a mannequin used by thieves",
+     "The sisters record the thieves on their phone",
+     "The thieves confront the sisters",
+     "The sisters escape and gather the villagers",
+     "The truth is revealed and the thieves are exposed"
+    ],
+    "hook": "A headless bride riding a white horse through a dark, foggy village at night",
+    "setting": "a rural village, night time",
+    "era": "modern",
+    "mood": "suspenseful, eerie, then investigative and triumphant",
+    "pacing": "slow, building tension, then fast-paced during the confrontation",
+    "characters": [
+     {
+      "role": "The five sisters",
+      "gender": "female",
+      "age": 20,
+      "build": "average",
+      "height": "average",
+      "skin": "wheatish",
+      "hair": "long black",
+      "face": "youthful",
+      "clothes": "traditional salwar kameez in bright colors (yellow, red, purple, pink, green)",
+      "colours": [
+       "#FFD700",
+       "#FF0000",
+       "#800080",
+       "#FFC0CB",
+       "#006400"
+      ],
+      "accessories": "dupattas",
+      "manner": "cautious, brave, observant"
+     },
+     {
+      "role": "The thieves",
+      "gender": "male",
+      "age": 30,
+      "build": "average",
+      "height": "average",
+      "skin": "brown",
+      "hair": "short black",
+      "face": "rough",
+      "clothes": "casual shirts and lungis",
+      "colours": [
+       "#A52A2A",
+       "#808080"
+      ],
+      "accessories": "none",
+      "manner": "sneaky, aggressive"
+     }
+    ],
+    "places": [
+     {
+      "name": "The five sisters' house",
+      "look": "simple, traditional rural house with wooden furniture, a bed with a mosquito net, and a window with iron bars"
+     },
+     {
+      "name": "Abandoned house",
+      "look": "dilapidated, brick walls, overgrown with tree roots, dark, dusty, used as a hideout"
+     }
+    ],
+    "vehicles": [
+     {
+      "name": "Horse",
+      "look": "white horse, used by the thieves to carry the mannequin"
+     }
+    ],
+    "props": [
+     {
+      "name": "Mannequin",
+      "look": "dressed in a red bridal saree and jewelry, headless"
+     },
+     {
+      "name": "Smartphone",
+      "look": "modern, used for recording"
+     }
+    ],
+    "look": "vibrant colors, clean outlines, soft shading, detailed backgrounds",
+    "backgrounds": [
+     {
+      "place": "village road at night",
+      "layers": "dark sky, palm trees, mud houses, dirt path",
+      "colours": [
+       "#00008B",
+       "#2F4F4F",
+       "#8B4513"
+      ],
+      "light": "dim, eerie moonlight",
+      "moving": "fog, shadows"
+     }
+    ],
+    "board": [
+     {
+      "t": "0:00",
+      "shot": "wide",
+      "place": "village road",
+      "who": "headless bride on horse",
+      "action": "moving slowly through the village",
+      "camera": "still"
+     },
+     {
+      "t": "0:06",
+      "shot": "medium",
+      "place": "outside house",
+      "who": "villagers",
+      "action": "arguing about the ghost",
+      "camera": "still"
+     },
+     {
+      "t": "0:12",
+      "shot": "medium",
+      "place": "inside house",
+      "who": "five sisters",
+      "action": "talking about the ghost",
+      "camera": "still"
+     },
+     {
+      "t": "0:21",
+      "shot": "medium",
+      "place": "inside house",
+      "who": "five sisters",
+      "action": "going to sleep",
+      "camera": "still"
+     },
+     {
+      "t": "0:31",
+      "shot": "wide",
+      "place": "village road",
+      "who": "headless bride on horse",
+      "action": "passing by the house",
+      "camera": "still"
+     },
+     {
+      "t": "0:41",
+      "shot": "medium",
+      "place": "inside house",
+      "who": "five sisters",
+      "action": "waking up hearing horse sounds",
+      "camera": "still"
+     },
+     {
+      "t": "0:51",
+      "shot": "medium",
+      "place": "inside house",
+      "who": "five sisters",
+      "action": "looking out the window",
+      "camera": "still"
+     },
+     {
+      "t": "1:01",
+      "shot": "wide",
+      "place": "village road",
+      "who": "headless bride on horse",
+      "action": "walking",
+      "camera": "still"
+     },
+     {
+      "t": "1:11",
+      "shot": "wide",
+      "place": "village road",
+      "who": "headless bride on horse and followers",
+      "action": "walking",
+      "camera": "still"
+     },
+     {
+      "t": "1:21",
+      "shot": "medium",
+      "place": "inside house",
+      "who": "five sisters",
+      "action": "observing",
+      "camera": "still"
+     },
+     {
+      "t": "1:29",
+      "shot": "wide",
+      "place": "village road",
+      "who": "headless bride on horse",
+      "action": "stopping in front of the house",
+      "camera": "still"
+     },
+     {
+      "t": "1:39",
+      "shot": "wide",
+      "place": "village road",
+      "who": "headless bride on horse",
+      "action": "leaving",
+      "camera": "still"
+     },
+     {
+      "t": "1:49",
+      "shot": "medium",
+      "place": "inside house",
+      "who": "mother",
+      "action": "discovering jewelry missing",
+      "camera": "still"
+     },
+     {
+      "t": "1:59",
+      "shot": "medium",
+      "place": "inside house",
+      "who": "father",
+      "action": "discovering money missing",
+      "camera": "still"
+     },
+     {
+      "t": "2:09",
+      "shot": "wide",
+      "place": "outside house",
+      "who": "villagers",
+      "action": "discussing thefts",
+      "camera": "still"
+     },
+     {
+      "t": "2:19",
+      "shot": "wide",
+      "place": "outside house",
+      "who": "villagers",
+      "action": "discussing the ghost",
+      "camera": "still"
+     },
+     {
+      "t": "2:29",
+      "shot": "medium",
+      "place": "outside house",
+      "who": "villagers and sisters",
+      "action": "confrontation",
+      "camera": "still"
+     },
+     {
+      "t": "2:49",
+      "shot": "medium",
+      "place": "outside house",
+      "who": "five sisters",
+      "action": "defending themselves",
+      "camera": "still"
+     },
+     {
+      "t": "3:09",
+      "shot": "medium",
+      "place": "outside house",
+      "who": "villagers and sisters",
+      "action": "arguing",
+      "camera": "still"
+     },
+     {
+      "t": "3:19",
+      "shot": "medium",
+      "place": "inside house",
+      "who": "five sisters",
+      "action": "waiting",
+      "camera": "still"
+     },
+     {
+      "t": "3:29",
+      "shot": "medium",
+      "place": "inside house",
+      "who": "five sisters",
+      "action": "hearing horse sounds",
+      "camera": "still"
+     },
+     {
+      "t": "3:39",
+      "shot": "medium",
+      "place": "inside house",
+      "who": "five sisters",
+      "action": "looking out the window",
+      "camera": "still"
+     },
+     {
+      "t": "3:49",
+      "shot": "wide",
+      "place": "village road",
+      "who": "headless bride on horse",
+      "action": "walking",
+      "camera": "still"
+     },
+     {
+      "t": "3:57",
+      "shot": "wide",
+      "place": "village road",
+      "who": "five sisters",
+      "action": "following the ghost",
+      "camera": "still"
+     },
+     {
+      "t": "4:05",
+      "shot": "wide",
+      "place": "abandoned house",
+      "who": "headless bride on horse",
+      "action": "entering",
+      "camera": "still"
+     }
+    ],
+    "why_watched": "The mystery of the headless bride creates high curiosity and suspense.",
+    "plot_two_lines": "Five sisters investigate a headless bride ghost terrorizing their village. They discover the ghost is a hoax staged by thieves to rob houses.",
+    "not_our_kind": false
+   }
+  },
+  "2026-12-29@20": {
+   "id": "FauA5PiRljM",
+   "title": "ভূতের রস চুরি🌴🤣|| Bhooter Rosh Churi || Bangla New Funny Video || Bhoot Comedy Video 2026 | Mojamel",
+   "views": 501668,
+   "day": "2026-12-29",
+   "blueprint": {
+    "premise_kind": "a group of mischievous village boys try to steal palm sap from a tree at night, only to be terrorized by a ghost who guards the tree.",
+    "structure": [
+     "boys discuss stealing palm sap",
+     "boys attempt to climb the tree",
+     "ghost appears and scares them",
+     "boys try to run away",
+     "ghost confronts them again",
+     "boys try to trick the ghost",
+     "ghost outsmarts the boys",
+     "boys are forced to serve the ghost",
+     "boys try to escape again",
+     "ghost catches them and punishes them"
+    ],
+    "hook": "The video starts with a chaotic, high-energy argument between boys about stealing palm sap, immediately establishing a funny and tense tone.",
+    "setting": "Rural village, paddy fields, and palm trees at night.",
+    "era": "Modern village life.",
+    "mood": "Humorous, suspenseful, and slightly spooky.",
+    "pacing": "Fast-paced with frequent cuts and high-energy dialogue.",
+    "characters": [
+     {
+      "role": "Mischievous boy",
+      "gender": "male",
+      "age": 15,
+      "build": "thin",
+      "height": "average",
+      "skin": "brown",
+      "hair": "short black",
+      "face": "clean-shaven",
+      "clothes": "hoodie and shorts",
+      "colours": [
+       "#808080",
+       "#0000FF"
+      ],
+      "accessories": "none",
+      "manner": "energetic and talkative",
+      "ghost_form": "white face paint with red markings, exaggerated red lips, and a white sheet-like garment"
+     },
+     {
+      "role": "Ghost",
+      "gender": "male",
+      "age": 30,
+      "build": "average",
+      "height": "tall",
+      "skin": "pale",
+      "hair": "messy",
+      "face": "scary makeup",
+      "clothes": "white sheet",
+      "colours": [
+       "#FFFFFF"
+      ],
+      "accessories": "none",
+      "manner": "menacing and playful",
+      "ghost_form": "white face paint with red markings, exaggerated red lips, and a white sheet-like garment"
+     }
+    ],
+    "places": [
+     {
+      "name": "Paddy field",
+      "look": "vast, dry, harvested field with a few palm trees, dirt path, and dense trees in the background."
+     }
+    ],
+    "vehicles": [],
+    "props": [
+     {
+      "name": "Clay pot",
+      "look": "traditional round clay pot used for collecting palm sap."
+     }
+    ],
+    "look": "Bright, high-contrast, digital video style with simple, flat lighting and basic, low-budget special effects.",
+    "backgrounds": [
+     {
+      "place": "Paddy field at night",
+      "layers": "dark sky, silhouettes of trees, and the field in the foreground.",
+      "colours": [
+       "#000000",
+       "#2F4F4F"
+      ],
+      "light": "dim, artificial lighting",
+      "moving": "swaying trees and moving characters"
+     }
+    ],
+    "board": [
+     {
+      "t": "0:00",
+      "shot": "medium",
+      "place": "field",
+      "who": "boys",
+      "action": "boys arguing",
+      "camera": "still"
+     },
+     {
+      "t": "0:05",
+      "shot": "low angle",
+      "place": "palm tree",
+      "who": "boy",
+      "action": "boy climbing tree",
+      "camera": "still"
+     },
+     {
+      "t": "0:09",
+      "shot": "medium",
+      "place": "palm tree",
+      "who": "boy",
+      "action": "boy attaching bottle",
+      "camera": "still"
+     },
+     {
+      "t": "0:12",
+      "shot": "medium",
+      "place": "palm tree",
+      "who": "ghost",
+      "action": "ghost appears",
+      "camera": "still"
+     },
+     {
+      "t": "0:14",
+      "shot": "medium",
+      "place": "palm tree",
+      "who": "boys",
+      "action": "boys reacting",
+      "camera": "still"
+     },
+     {
+      "t": "0:20",
+      "shot": "medium",
+      "place": "bushes",
+      "who": "boys",
+      "action": "boys talking",
+      "camera": "still"
+     },
+     {
+      "t": "0:26",
+      "shot": "medium",
+      "place": "bushes",
+      "who": "boys",
+      "action": "boys arguing",
+      "camera": "still"
+     },
+     {
+      "t": "0:30",
+      "shot": "wide",
+      "place": "palm tree",
+      "who": "ghost",
+      "action": "ghost on tree",
+      "camera": "still"
+     },
+     {
+      "t": "0:32",
+      "shot": "medium",
+      "place": "palm tree",
+      "who": "boys",
+      "action": "boys running",
+      "camera": "still"
+     },
+     {
+      "t": "0:35",
+      "shot": "medium",
+      "place": "palm tree",
+      "who": "ghost",
+      "action": "ghost drinking",
+      "camera": "still"
+     },
+     {
+      "t": "0:39",
+      "shot": "wide",
+      "place": "hut",
+      "who": "boys",
+      "action": "boys studying",
+      "camera": "still"
+     },
+     {
+      "t": "0:42",
+      "shot": "medium",
+      "place": "hut",
+      "who": "boys",
+      "action": "boys talking",
+      "camera": "still"
+     },
+     {
+      "t": "0:44",
+      "shot": "medium",
+      "place": "hut",
+      "who": "boys",
+      "action": "boy falling",
+      "camera": "still"
+     },
+     {
+      "t": "0:53",
+      "shot": "medium",
+      "place": "hut",
+      "who": "boys",
+      "action": "boy talking",
+      "camera": "still"
+     },
+     {
+      "t": "1:01",
+      "shot": "medium",
+      "place": "hut",
+      "who": "boys",
+      "action": "boy hitting",
+      "camera": "still"
+     },
+     {
+      "t": "1:08",
+      "shot": "wide",
+      "place": "hut",
+      "who": "boys",
+      "action": "boys writing",
+      "camera": "still"
+     },
+     {
+      "t": "1:16",
+      "shot": "wide",
+      "place": "hut",
+      "who": "boys",
+      "action": "boy entering",
+      "camera": "still"
+     },
+     {
+      "t": "1:20",
+      "shot": "medium",
+      "place": "hut",
+      "who": "boy",
+      "action": "boy talking",
+      "camera": "still"
+     },
+     {
+      "t": "1:25",
+      "shot": "medium",
+      "place": "hut",
+      "who": "boys",
+      "action": "boys dancing",
+      "camera": "still"
+     },
+     {
+      "t": "1:30",
+      "shot": "medium",
+      "place": "hut",
+      "who": "boy",
+      "action": "boy talking",
+      "camera": "still"
+     },
+     {
+      "t": "1:34",
+      "shot": "medium",
+      "place": "hut",
+      "who": "boys",
+      "action": "boys talking",
+      "camera": "still"
+     },
+     {
+      "t": "1:44",
+      "shot": "medium",
+      "place": "hut",
+      "who": "boy",
+      "action": "boy talking",
+      "camera": "still"
+     },
+     {
+      "t": "1:49",
+      "shot": "medium",
+      "place": "hut",
+      "who": "boys",
+      "action": "boys talking",
+      "camera": "still"
+     },
+     {
+      "t": "1:54",
+      "shot": "medium",
+      "place": "hut",
+      "who": "boys",
+      "action": "boy hitting",
+      "camera": "still"
+     },
+     {
+      "t": "1:57",
+      "shot": "medium",
+      "place": "hut",
+      "who": "boys",
+      "action": "boys talking",
+      "camera": "still"
+     }
+    ],
+    "why_watched": "The video is popular because of its humorous take on local ghost stories and the relatable, chaotic interactions between the characters.",
+    "plot_two_lines": "A group of boys attempts to steal palm sap from a tree, but they are repeatedly thwarted and terrorized by a ghost. The ghost eventually forces them to serve it, leading to a series of comedic and spooky encounters.",
+    "not_our_kind": false
+   }
   }
  },
  "used": [
   "-_NU-W_CdKY",
   "ALJL9PiyJQU",
   "DQZTIhg7vR8",
+  "FauA5PiRljM",
   "FrPK2igQO04",
   "GVR8LQXY5Tc",
   "LZDrU0bYXe0",
@@ -6540,6 +7147,7 @@
   "dW8VH-tB8iQ",
   "dYBqWWdG4Mg",
   "gKu8B4sop3M",
+  "o0nppsmUJCs",
   "oA4BHO2tF68",
   "oaAgoq9xpAg",
   "tDhvMCforX4",

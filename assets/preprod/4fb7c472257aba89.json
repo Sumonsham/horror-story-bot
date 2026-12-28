@@ -1,0 +1,346 @@
+{
+ "era": "1990s rural Bengal",
+ "modern": false,
+ "scenes": [
+  {
+   "i": 0,
+   "world": "ghar",
+   "room": "bedroom",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 23.5,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium shot: two boys arguing near a foggy window with a flashlight",
+   "staging": {
+    "people": {
+     "বাপ্পা": {
+      "where": "at_counter",
+      "posture": "stand",
+      "holds": "torch"
+     },
+     "টুবাই": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "window",
+    "shelter": true
+   },
+   "show": [
+    "foggy window panes with water droplets",
+    "dim flashlight beam in hand",
+    "old iron sickle with dried blood stains",
+    "small rustic mud-walled room"
+   ],
+   "variant": 73,
+   "angle": 0
+  },
+  {
+   "i": 1,
+   "world": "village_road",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 24.0,
+   "weather": "fog",
+   "setpiece": "haystack",
+   "shot_style": "tense",
+   "camera": "wide tracking shot: two boys walking through dense fog in a paddy field",
+   "staging": {
+    "people": {
+     "বাপ্পা": {
+      "where": "roadside",
+      "posture": "walk",
+      "holds": "torch"
+     },
+     "টুবাই": {
+      "where": "roadside",
+      "posture": "walk",
+      "holds": "none"
+     }
+    },
+    "light": "moon",
+    "shelter": false
+   },
+   "show": [
+    "thick white fog over paddy fields",
+    "dark silhouettes of palm trees",
+    "muddy tracks and dry straw",
+    "reddish dim flashlight beam"
+   ],
+   "variant": 45,
+   "angle": 0
+  },
+  {
+   "i": 2,
+   "world": "village_road",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": null,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium shot: elderly man with brass lantern blocking the path in fog",
+   "staging": {
+    "people": {
+     "সনাতন": {
+      "where": "roadside",
+      "posture": "stand",
+      "holds": "lantern"
+     },
+     "বাপ্পা": {
+      "where": "roadside",
+      "posture": "stand",
+      "holds": "torch"
+     },
+     "টুবাই": {
+      "where": "roadside",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": false
+   },
+   "show": [
+    "brass lantern casting eerie yellow glow",
+    "elderly man confronting the boys",
+    "old rusty iron sickle in hand",
+    "dense surrounding fog"
+   ],
+   "variant": 14,
+   "angle": 1
+  },
+  {
+   "i": 3,
+   "world": "village_road",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 1.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "low angle shot: flashlight illuminating the ancient palm tree trunk and hollow",
+   "staging": {
+    "people": {
+     "বাপ্পা": {
+      "where": "open_ground",
+      "posture": "stand",
+      "holds": "torch"
+     },
+     "টুবাই": {
+      "where": "open_ground",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "moon",
+    "shelter": false
+   },
+   "show": [
+    "tall ancient date palm tree base",
+    "hollow in the tree trunk",
+    "leather pouch and pocket diary",
+    "flashlight beam on bark"
+   ],
+   "variant": 56,
+   "angle": 2
+  },
+  {
+   "i": 4,
+   "world": "village_road",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 1.5,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium shot: ghost hanging upside down from palm tree above the boys",
+   "staging": {
+    "people": {
+     "বাপ্পা": {
+      "where": "open_ground",
+      "posture": "stand",
+      "holds": "torch"
+     },
+     "টুবাই": {
+      "where": "open_ground",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "moon",
+    "shelter": false
+   },
+   "show": [
+    "hanging clay pot dripping fresh red blood",
+    "grey upside-down hanging legs from tree canopy",
+    "distorted pale face peeking from the pot",
+    "terrified boys looking up"
+   ],
+   "variant": 2,
+   "angle": 3
+  },
+  {
+   "i": 5,
+   "world": "village_road",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 2.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium shot: shadowy spirit lifting a boy by the collar in mist",
+   "staging": {
+    "people": {
+     "বাপ্পা": {
+      "where": "open_ground",
+      "posture": "run",
+      "holds": "none"
+     },
+     "টুবাই": {
+      "where": "open_ground",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "moon",
+    "shelter": false
+   },
+   "show": [
+    "freezing ghostly mist swirling around tree base",
+    "shadowy spirit hand grabbing boy's neck",
+    "boy lifted into the air",
+    "panicking second boy"
+   ],
+   "variant": 67,
+   "angle": 4
+  },
+  {
+   "i": 6,
+   "world": "village_road",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 2.5,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "close up shot: iron sickle striking the tree trunk amidst black smoke",
+   "staging": {
+    "people": {
+     "বাপ্পা": {
+      "where": "open_ground",
+      "posture": "stand",
+      "holds": "torch"
+     },
+     "টুবাই": {
+      "where": "open_ground",
+      "posture": "run",
+      "holds": "none"
+     }
+    },
+    "light": "moon",
+    "shelter": false
+   },
+   "show": [
+    "heavy iron sickle striking the tree trunk",
+    "bursting black spirit smoke",
+    "shattering clay pot pieces falling",
+    "glowing red carved marks on bark"
+   ],
+   "variant": 53,
+   "angle": 5
+  },
+  {
+   "i": 7,
+   "world": "village_courtyard",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 5.5,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "wide shot: boys standing frozen before a thatched hut with a hanging body",
+   "staging": {
+    "people": {
+     "বাপ্পা": {
+      "where": "veranda",
+      "posture": "stand",
+      "holds": "torch"
+     },
+     "টুবাই": {
+      "where": "veranda",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "moon",
+    "shelter": true
+   },
+   "show": [
+    "open wooden door of thatched hut",
+    "hanging corpse of elderly man from thatch rafters",
+    "bloody face dripping red sap",
+    "reddish torch light on porch"
+   ],
+   "variant": 53,
+   "angle": 0
+  },
+  {
+   "i": 8,
+   "world": "village_road",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 6.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "wide static shot: pale blue dawn mist over the haunted paddy field",
+   "staging": {
+    "people": {
+     "বাপ্পা": {
+      "where": "roadside",
+      "posture": "walk",
+      "holds": "none"
+     },
+     "টুবাই": {
+      "where": "roadside",
+      "posture": "walk",
+      "holds": "none"
+     }
+    },
+    "light": "daylight",
+    "shelter": false
+   },
+   "show": [
+    "pale cold blue light of early dawn mist",
+    "empty paddy field and lonely palm tree",
+    "dropped rusty sickle on the mud",
+    "silent desolate horizon"
+   ],
+   "variant": 45,
+   "angle": 0
+  }
+ ],
+ "by": "gemini",
+ "key": "4fb7c472257aba89"
+}
