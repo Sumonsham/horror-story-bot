@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Water Background / Canal surface -->
+  <path d="M0 240 Q 100 230, 200 245 T 400 238 L 400 400 L 0 400 Z" fill="#36682b" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  
+  <!-- Water ripples/highlight lines -->
+  <path d="M 40 270 Q 70 265, 100 272" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 220 285 Q 260 278, 300 288" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 120 330 Q 170 322, 210 332" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 280 350 Q 320 345, 360 355" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 50 370 Q 90 365, 130 372" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Algae / Moss growing on submerged parts -->
+  <path d="M 60 250 Q 75 235, 90 255 Q 110 240, 125 260 L 60 260 Z" fill="#4f7a4a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M 290 260 Q 310 245, 325 265 Q 345 250, 360 270 L 285 270 Z" fill="#4f7a4a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Main Temple Arch Structure - Base Black/Brown Stone -->
+  <path d="M 80 400 L 80 200 C 80 120, 120 70, 200 70 C 280 70, 320 120, 320 200 L 320 400 Z" fill="#6e5440" stroke="#1b1410" stroke-width="6" stroke-linejoin="round"/>
+  
+  <!-- Inner Arch Opening (Dark Void) -->
+  <path d="M 130 400 L 130 210 C 130 150, 155 120, 200 120 C 245 120, 270 150, 270 210 L 270 400 Z" fill="#1b1410" stroke="#1b1410" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Stone Cel-Shading / Depth Planes -->
+  <!-- Left Pillar Shadow/Face -->
+  <path d="M 80 400 L 80 200 C 80 140, 100 100, 140 85 L 140 400 Z" fill="#8e5e44" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Right Pillar Highlight/Face -->
+  <path d="M 260 85 C 300 100, 320 140, 320 200 L 320 400 L 260 400 Z" fill="#cdb592" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Terracotta / Brick Detailing Blocks (Scattered) -->
+  <rect x="90" y="220" width="30" height="15" fill="#8e5e44" stroke="#1b1410" stroke-width="4"/>
+  <rect x="95" y="280" width="25" height="15" fill="#6e5440" stroke="#1b1410" stroke-width="4"/>
+  <rect x="85" y="340" width="35" height="15" fill="#8e5e44" stroke="#1b1410" stroke-width="4"/>
+  
+  <rect x="280" y="230" width="30" height="15" fill="#8e5e44" stroke="#1b1410" stroke-width="4"/>
+  <rect x="275" y="300" width="35" height="15" fill="#6e5440" stroke="#1b1410" stroke-width="4"/>
+  <rect x="285" y="360" width="25" height="15" fill="#8e5e44" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Major Cracks on Stone Structure -->
+  <!-- Crack 1 (Left top curve) -->
+  <path d="M 120 90 L 135 110 L 125 130 L 145 150" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Crack 2 (Right side jagged) -->
+  <path d="M 290 140 L 270 170 L 285 190 L 265 220" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Crack 3 (Left pillar break) -->
+  <path d="M 80 250 L 110 265 L 95 290" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Crack 4 (Center keystone fracture) -->
+  <path d="M 200 70 L 190 95 L 210 110 L 195 130" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Architectural Cornice / Molding Details -->
+  <path d="M 70 200 L 330 200 L 320 215 L 80 215 Z" fill="#cdb592" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M 75 195 L 325 195 L 320 200 L 80 200 Z" fill="#8e5e44" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Tropical Foliage / Vines climbing the arch (Drawn as separate distinct leaves) -->
+  <!-- Vine 1 Left -->
+  <path d="M 90 180 Q 70 220, 95 260 Q 80 300, 100 340" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+  <!-- Leaf shapes attached to Vine 1 -->
+  <path d="M 85 200 C 60 190, 60 210, 85 220 Z" fill="#4f7a4a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 90 240 C 65 240, 65 260, 90 265 Z" fill="#36682b" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 85 290 C 55 285, 60 310, 90 310 Z" fill="#4f7a4a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 95 330 C 70 340, 80 360, 105 350 Z" fill="#36682b" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Vine 2 Right -->
+  <path d="M 310 170 Q 335 210, 315 250 Q 330 290, 305 330" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+  <!-- Leaf shapes attached to Vine 2 -->
+  <path d="M 315 190 C 345 180, 345 205, 315 215 Z" fill="#36682b" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 315 235 C 340 235, 345 255, 315 260 Z" fill="#4f7a4a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 315 280 C 345 285, 340 310, 310 305 Z" fill="#36682b" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  
+  <!-- Top Bush / Peepal tree roots and leaves sprouting from top crack -->
+  <path d="M 180 75 C 160 50, 190 30, 210 50 C 230 30, 250 50, 230 75 Z" fill="#36682b" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M 170 60 C 150 40, 130 60, 150 80 Z" fill="#4f7a4a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 240 60 C 260 40, 275 60, 255 80 Z" fill="#4f7a4a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Waterline moss/gunk texture overlay on the stone base -->
+  <path d="M 75 230 C 90 220, 110 240, 130 230 L 130 245 L 75 245 Z" fill="#36682b" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 270 235 C 290 225, 310 245, 325 235 L 325 250 L 270 250 Z" fill="#36682b" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Sunlit Highlight patch on stone arch edge -->
+  <path d="M 260 85 C 290 105, 310 140, 315 190 L 320 190 C 315 135, 295 100, 260 85 Z" fill="#fff5ce" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+</svg>

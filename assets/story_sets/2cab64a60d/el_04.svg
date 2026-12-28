@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- GHOSTLY CANAL: BENGALI 2D CARTOON BACKGROUND ELEMENT -->
+
+  <!-- Top Dense Fog Curtain: Back Shaded Layer -->
+  <g id="fog-curtain-back">
+    <path d="M 60,190 C 40,160 50,110 95,95 C 120,65 170,55 205,75 C 240,55 290,65 315,95 C 360,110 370,160 345,190 C 315,215 270,195 240,205 C 200,215 160,200 130,210 C 95,200 75,210 60,190 Z"
+          fill="#c5d5c7" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  </g>
+
+  <!-- Canal Water: Deep Stagnant Sheet Disappearing into Distance -->
+  <g id="canal-water">
+    <path d="M 145,185 L 255,185 L 325,400 L 75,400 Z"
+          fill="#132115" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    
+    <!-- Cel-shade water depth / stagnant tone -->
+    <path d="M 130,230 L 270,230 L 325,400 L 260,400 L 205,250 L 140,400 L 75,400 Z"
+          fill="#101c12" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  </g>
+
+  <!-- Top Dense Fog Curtain: Main White Front Wall -->
+  <g id="fog-curtain-front">
+    <path d="M 75,175 C 65,135 100,105 135,115 C 160,85 200,85 220,110 C 245,90 285,100 295,130 C 335,130 345,170 325,195 C 295,200 280,180 250,190 C 220,175 185,185 160,175 C 130,190 95,195 75,175 Z"
+          fill="#edf3ec" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <!-- Fog billow inner detail arcs -->
+    <path d="M 115,145 C 130,130 155,135 165,150"
+          fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round" />
+    <path d="M 235,140 C 250,125 275,130 285,150"
+          fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round" />
+    <path d="M 180,130 C 195,115 215,120 225,135"
+          fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round" />
+  </g>
+
+  <!-- Ghostly Marsh Fire / "Aleya" hovering over vanishing point -->
+  <g id="spooky-flame-aleya">
+    <path d="M 200,165 C 180,185 185,210 200,225 C 215,210 220,185 200,165 Z"
+          fill="#df5d28" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <path d="M 200,185 C 190,198 193,212 200,220 C 207,212 210,198 200,185 Z"
+          fill="#f4a242" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <!-- Spooky Orange Reflections on flat water -->
+    <ellipse cx="200" cy="242" rx="14" ry="4" fill="#df5d28" stroke="#1b1410" stroke-width="4" />
+    <ellipse cx="198" cy="262" rx="22" ry="5" fill="#df5d28" stroke="#1b1410" stroke-width="4" />
+    <ellipse cx="202" cy="290" rx="30" ry="6" fill="#df5d28" stroke="#1b1410" stroke-width="4" />
+    <ellipse cx="197" cy="328" rx="18" ry="4" fill="#df5d28" stroke="#1b1410" stroke-width="4" />
+  </g>
+
+  <!-- Left Mud Riverbank -->
+  <g id="left-bank">
+    <!-- Base Mud Bank -->
+    <path d="M 0,210 Q 70,225 90,260 Q 120,310 80,360 Q 65,385 75,400 L 0,400 Z"
+          fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <!-- Cel-shade Layer: Wet Lower Earth -->
+    <path d="M 50,250 Q 80,270 85,310 Q 95,350 60,385 L 75,400 L 0,400 L 0,330 Q 30,320 40,280 Z"
+          fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <!-- Upper Dry Mud Ridge -->
+    <path d="M 0,225 Q 40,230 55,255 Q 70,290 45,320 L 0,335 Z"
+          fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <!-- Mud Bank Cut/Lump -->
+    <path d="M 15,350 Q 40,345 50,365 Q 45,390 20,395 Z"
+          fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  </g>
+
+  <!-- Right Mud Riverbank -->
+  <g id="right-bank">
+    <!-- Base Mud Bank -->
+    <path d="M 400,215 Q 330,235 315,270 Q 280,320 315,365 Q 330,385 325,400 L 400,400 Z"
+          fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <!-- Wet Lower Mud Shading -->
+    <path d="M 350,250 Q 320,280 310,320 Q 305,355 330,385 L 325,400 L 400,400 L 400,340 Q 365,330 360,290 Z"
+          fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <!-- Mud Ridge -->
+    <path d="M 400,230 Q 360,240 345,270 Q 335,300 370,330 L 400,335 Z"
+          fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <!-- Small Mud Sump -->
+    <path d="M 375,355 Q 355,365 365,385 Q 385,395 395,375 Z"
+          fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  </g>
+
+  <!-- Rotting Bamboo Stakes (Bash er Khuti) jutting from stagnant canal -->
+  <g id="bamboo-stakes">
+    <!-- Left crooked stake -->
+    <polygon points="120,270 128,268 138,335 130,337"
+             fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <line x1="123" y1="290" x2="131" y2="288" stroke="#1b1410" stroke-width="4" />
+    <line x1="126" y1="315" x2="134" y2="313" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Left twin thin stick -->
+    <polygon points="140,295 146,293 152,345 146,346"
+             fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Right broken angled stake -->
+    <polygon points="275,275 283,277 271,340 263,338"
+             fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <line x1="277" y1="295" x2="269" y2="293" stroke="#1b1410" stroke-width="4" />
+    <line x1="273" y1="318" x2="265" y2="316" stroke="#1b1410" stroke-width="4" />
+  </g>
+
+  <!-- Murky Stagnant Water Sheets & Moss Scum (Sheola) -->
+  <g id="water-scum-patches">
+    <!-- Distant flat scum strip -->
+    <path d="M 160,215 Q 185,210 210,213 Q 235,216 220,222 Q 185,224 160,215 Z"
+          fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Midwater weed mat -->
+    <path d="M 140,265 C 170,255 200,260 215,268 C 190,276 160,273 140,265 Z"
+          fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <path d="M 230,285 C 255,280 280,283 290,290 C 270,296 245,294 230,285 Z"
+          fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Large foreground floating stagnant sheet -->
+    <path d="M 125,350 C 165,340 220,342 255,352 C 275,357 260,368 230,370 C 180,373 140,368 110,362 C 100,355 110,352 125,350 Z"
+          fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+    <!-- Individual floating decayed swamp lily pads -->
+    <ellipse cx="145" cy="382" rx="18" ry="6" fill="#132115" stroke="#1b1410" stroke-width="4" />
+    <path d="M 145,382 L 155,380" stroke="#1b1410" stroke-width="4" />
+    
+    <ellipse cx="265" cy="375" rx="20" ry="7" fill="#284c3a" stroke="#1b1410" stroke-width="4" />
+    <path d="M 265,375 L 275,372" stroke="#1b1410" stroke-width="4" />
+
+    <ellipse cx="285" cy="345" rx="14" ry="5" fill="#132115" stroke="#1b1410" stroke-width="4" />
+  </g>
+
+  <!-- Swamp Grass / Wild Reeds on Shorelines -->
+  <g id="reeds">
+    <!-- Left bank spiky reed cluster -->
+    <path d="M 65,270 Q 75,230 95,215 Q 85,240 80,275 Z"
+          fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <path d="M 75,280 Q 95,240 120,235 Q 100,260 85,290 Z"
+          fill="#132115" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <path d="M 55,295 Q 70,260 90,250 Q 80,280 65,305 Z"
+          fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <path d="M 50,370 Q 70,320 100,310 Q 80,345 65,380 Z"
+          fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <path d="M 40,380 Q 75,335 110,340 Q 80,365 55,395 Z"
+          fill="#132115" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Right bank spiky reed cluster -->
+    <path d="M 335,275 Q 315,240 290,235 Q 310,255 325,285 Z"
+          fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <path d="M 345,285 Q 330,245 305,230 Q 325,260 335,295 Z"
+          fill="#132115" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <path d="M 330,360 Q 305,320 270,320 Q 295,345 315,375 Z"
+          fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <path d="M 340,375 Q 320,335 285,340 Q 310,365 325,390 Z"
+          fill="#132115" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+  </g>
+
+  <!-- Low Creeping Ghost Mist Wisps hovering over water sheet -->
+  <g id="creeping-fog-wisps">
+    <!-- Left wisp across water line -->
+    <path d="M 60,225 C 90,215 120,230 145,225 C 170,220 185,230 170,238 C 140,243 115,235 90,242 C 70,248 55,238 60,225 Z"
+          fill="#edf3ec" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Low midground mist puff cutting across canal -->
+    <path d="M 210,225 C 235,215 270,220 290,230 C 310,240 285,250 260,245 C 235,240 220,250 205,242 C 195,235 200,228 210,225 Z"
+          fill="#edf3ec" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Foreground ghostly mist tendril -->
+    <path d="M 85,315 C 115,305 145,315 170,310 C 190,305 185,320 165,325 C 135,330 110,323 90,330 C 80,330 75,322 85,315 Z"
+          fill="#edf3ec" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Right foreground wisp -->
+    <path d="M 235,325 C 260,315 295,315 315,325 C 330,332 310,342 285,338 C 265,335 250,342 235,336 C 225,330 228,327 235,325 Z"
+          fill="#edf3ec" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+  </g>
+</svg>

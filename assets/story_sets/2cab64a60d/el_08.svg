@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <g stroke="#1b1410" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    
+    <!-- Background Riverbank Mud Layer -->
+    <path d="M 10 400 C 60 345, 140 335, 200 335 C 270 335, 340 345, 390 400 Z" fill="#5a4232" />
+    
+    <!-- Night Grass Base -->
+    <path d="M 0 400 C 50 362, 130 358, 200 358 C 270 358, 350 362, 400 400 Z" fill="#132115" />
+
+    <!-- Riverbank Pebbles -->
+    <ellipse cx="85" cy="382" rx="16" ry="9" fill="#7a6650" />
+    <ellipse cx="315" cy="385" rx="18" ry="10" fill="#5a4232" />
+    <ellipse cx="140" cy="390" rx="11" ry="6" fill="#284c3a" />
+    <ellipse cx="270" cy="391" rx="9" ry="5" fill="#7a6650" />
+
+    <!-- Left Grass Blades Clump -->
+    <path d="M 0 385 Q 25 330 50 345 Q 30 380 15 400 Z" fill="#284c3a" />
+    <path d="M 20 400 L 35 340 L 52 370 L 70 330 L 85 375 L 105 350 L 120 400 Z" fill="#132115" />
+    <path d="M 45 400 L 60 355 L 75 380 L 90 345 L 100 400 Z" fill="#284c3a" />
+
+    <!-- Right Grass Blades Clump -->
+    <path d="M 280 400 L 295 350 L 310 375 L 330 330 L 345 375 L 365 340 L 380 400 Z" fill="#284c3a" />
+    <path d="M 350 400 Q 375 335 400 350 Q 380 380 370 400 Z" fill="#132115" />
+    <path d="M 305 400 L 320 360 L 335 380 L 350 345 L 365 400 Z" fill="#132115" />
+
+    <!-- Brazier Pedestal Foot Base -->
+    <path d="M 115 390 L 135 340 L 265 340 L 285 390 C 285 400, 115 400, 115 390 Z" fill="#5a4232" />
+    <!-- Pedestal Shadow -->
+    <path d="M 135 340 L 115 390 C 150 400, 250 400, 285 390 L 265 340 C 235 350, 165 350, 135 340 Z" fill="#422e24" />
+
+    <!-- Main Clay Bowl Body -->
+    <path d="M 55 190 C 45 270, 95 345, 135 345 L 265 345 C 305 345, 355 270, 345 190 Z" fill="#64483a" />
+
+    <!-- Bowl Shading (Right & Bottom Cel-shade) -->
+    <path d="M 135 345 L 265 345 C 305 345, 355 270, 345 190 C 315 265, 245 330, 135 345 Z" fill="#5a4232" />
+    <path d="M 195 345 L 265 345 C 305 345, 348 280, 342 210 C 305 275, 245 335, 195 345 Z" fill="#422e24" />
+
+    <!-- Bowl Left Highlight -->
+    <path d="M 70 200 C 62 250, 95 310, 130 330 C 110 300, 85 250, 90 200 Z" fill="#7a6650" />
+
+    <!-- Clay Surface Carved Grooves (Bengali Handicraft Details) -->
+    <path d="M 105 255 C 150 280, 240 280, 295 250" fill="none" />
+    <path d="M 85 220 C 140 242, 255 242, 315 215" fill="none" />
+
+    <!-- Inner Cavity Back Wall -->
+    <ellipse cx="200" cy="190" rx="140" ry="38" fill="#221815" />
+
+    <!-- Glowing Embers Back Heat Layer -->
+    <ellipse cx="200" cy="190" rx="125" ry="30" fill="#df5d28" />
+    <ellipse cx="200" cy="190" rx="95" ry="22" fill="#ff3300" />
+
+    <!-- Clay Prongs / Horns (Khuti - Traditional Bengali Pot Supports) -->
+    <!-- Back Center Prong -->
+    <path d="M 182 175 C 182 148, 195 132, 205 132 C 215 132, 228 148, 218 175 Z" fill="#5a4232" />
+    <!-- Left Prong -->
+    <path d="M 55 195 C 50 158, 72 142, 88 152 C 98 162, 98 185, 102 195 Z" fill="#64483a" />
+    <path d="M 58 190 C 55 168, 68 152, 78 152 C 70 168, 68 185, 58 190 Z" fill="#7a6650" />
+    <!-- Right Prong -->
+    <path d="M 298 195 C 302 185, 302 162, 312 152 C 328 142, 350 158, 345 195 Z" fill="#64483a" />
+    <path d="M 322 155 C 335 148, 347 168, 342 195 C 334 190, 328 172, 322 155 Z" fill="#422e24" />
+
+    <!-- Front Rim Glowing Reflection Strip -->
+    <path d="M 88 198 C 130 215, 270 215, 312 198 C 285 206, 115 206, 88 198 Z" fill="#df5d28" />
+
+    <!-- Stack of Charcoal Pieces (Angar) inside Bowl -->
+    <!-- Charcoal 1 (Left) -->
+    <path d="M 95 195 C 90 178, 120 168, 132 182 C 138 195, 110 210, 95 195 Z" fill="#1b1410" />
+    <path d="M 108 182 Q 118 188 126 180" fill="none" stroke="#df5d28" stroke-width="4" />
+
+    <!-- Charcoal 2 (Right Low) -->
+    <path d="M 265 192 C 260 178, 298 172, 308 188 C 312 202, 280 208, 265 192 Z" fill="#221815" />
+    <path d="M 275 186 C 282 180, 295 182, 298 189 Z" fill="#df5d28" />
+
+    <!-- Charcoal 3 (Center Deep Back) -->
+    <path d="M 135 190 C 130 172, 172 165, 182 182 C 188 198, 145 205, 135 190 Z" fill="#1b1410" />
+    <path d="M 148 182 C 155 178, 168 180, 172 186 Z" fill="#ff3300" />
+    <path d="M 154 183 C 160 180, 165 181, 168 185 Z" fill="#ffcc00" />
+
+    <!-- Charcoal 4 (Center High Stack) -->
+    <path d="M 172 175 C 168 152, 210 145, 228 162 C 238 178, 192 188, 172 175 Z" fill="#281612" />
+    <path d="M 182 164 C 192 155, 210 158, 218 168 C 205 174, 188 174, 182 164 Z" fill="#ff3300" />
+    <path d="M 190 161 C 198 156, 206 158, 210 165 Z" fill="#ffcc00" />
+
+    <!-- Charcoal 5 (Center Front Main Glowing Chunk) -->
+    <path d="M 180 198 C 172 184, 218 180, 230 196 C 235 210, 190 214, 180 198 Z" fill="#1b1410" />
+    <path d="M 190 192 C 196 186, 212 186, 218 194 C 208 199, 196 198, 190 192 Z" fill="#df5d28" />
+    <path d="M 198 190 C 202 187, 208 187, 212 192 Z" fill="#ffcc00" />
+
+    <!-- Charcoal 6 (Mid Right) -->
+    <path d="M 220 188 C 215 172, 258 168, 270 182 C 275 198, 232 206, 220 188 Z" fill="#221815" />
+    <path d="M 235 178 Q 248 184, 258 176" fill="none" stroke="#ff3300" stroke-width="4" />
+
+    <!-- Bright Scarlet & Yellow Flames -->
+    <!-- Left Small Flame -->
+    <path d="M 148 175 C 138 145, 158 130, 162 115 C 172 135, 182 145, 168 175 Z" fill="#df5d28" />
+    <path d="M 154 165 C 148 148, 160 138, 162 128 C 168 140, 174 148, 165 165 Z" fill="#ffcc00" />
+
+    <!-- Right Small Flame -->
+    <path d="M 225 170 C 220 145, 238 135, 240 120 C 248 138, 252 148, 238 172 Z" fill="#df5d28" />
+    <path d="M 230 163 C 226 148, 238 140, 240 130 C 245 142, 248 150, 236 165 Z" fill="#ffcc00" />
+
+    <!-- Center Main Big Flame -->
+    <path d="M 182 162 C 175 120, 198 90, 202 75 C 212 105, 230 120, 210 162 Z" fill="#ff3300" />
+    <!-- Inner Core Flame -->
+    <path d="M 188 155 C 184 125, 200 105, 202 92 C 210 115, 218 128, 204 155 Z" fill="#ffcc00" />
+
+    <!-- Floating Sparks & Ash Embers -->
+    <circle cx="140" cy="100" r="5" fill="#ffcc00" />
+    <circle cx="218" cy="52" r="6" fill="#ff9900" />
+    <circle cx="185" cy="38" r="5" fill="#ffcc00" />
+    <circle cx="255" cy="80" r="5" fill="#df5d28" />
+    <circle cx="275" cy="110" r="4" fill="#ffcc00" />
+    <circle cx="125" cy="130" r="4" fill="#df5d28" />
+    <polygon points="195,18 200,28 190,28" fill="#ffcc00" />
+    <polygon points="238,32 243,42 233,42" fill="#ff3300" />
+    <polygon points="160,65 165,73 156,73" fill="#ff9900" />
+
+  </g>
+</svg>

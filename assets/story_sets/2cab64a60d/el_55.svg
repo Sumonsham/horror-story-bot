@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <g id="shattered-brass-oil-vessel">
+    <!-- Ground / Base platform in dark night tone -->
+    <path d="M 0 350 Q 200 330 400 350 L 400 400 L 0 400 Z" fill="#121b14" stroke="#1b1410" stroke-width="6" stroke-linejoin="round" />
+    
+    <!-- Spilled Black Ritual Oil Pool -->
+    <path d="M 80 375 Q 150 350 250 370 Q 340 390 380 375 Q 360 400 200 400 Q 100 400 80 375 Z" fill="#121b14" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <path d="M 120 378 Q 180 365 240 378 Q 200 392 120 378 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Fragment 1: Vessel Base Rim (Left, lying on side) -->
+    <path d="M 40 340 L 90 320 L 110 370 L 50 380 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <path d="M 90 320 L 110 370 L 95 365 L 80 335 Z" fill="#f1a834" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Fragment 2: Large Body Shard (Center-Left) -->
+    <path d="M 100 300 L 170 270 L 190 340 L 120 370 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <path d="M 170 270 L 190 340 L 175 335 L 150 290 Z" fill="#f1a834" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <!-- Cel-shade tone on body shard -->
+    <path d="M 100 300 L 135 285 L 120 330 L 105 335 Z" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Fragment 3: Spout Shard (Pointing Upwards) -->
+    <path d="M 180 230 L 230 220 L 210 290 L 160 280 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <path d="M 230 220 L 210 290 L 200 280 L 215 235 Z" fill="#f1a834" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Fragment 4: Rim/Neck Shard (Flipped over) -->
+    <path d="M 220 310 L 270 290 L 290 340 L 240 350 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <path d="M 270 290 L 290 340 L 275 335 L 255 305 Z" fill="#f1a834" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Fragment 5: Small Shard 1 (Far Right) -->
+    <path d="M 310 330 L 350 310 L 360 350 L 320 360 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <path d="M 350 310 L 360 350 L 345 340 Z" fill="#f1a834" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Fragment 6: Tiny Metal Shards scattered around -->
+    <polygon points="140,380 155,370 160,385" fill="#f1a834" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <polygon points="200,345 215,335 220,355" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <polygon points="290,360 310,355 305,370" fill="#f1a834" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <polygon points="70,360 85,350 75,370" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Scattered Ritual Elements: Worn sacred cotton wick bits (White/Cream colored cloth shreds) -->
+    <path d="M 130 350 Q 140 340 150 355 Q 135 365 130 350 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <path d="M 240 330 Q 255 320 260 335 Q 245 345 240 330 Z" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Extra Bengali Night Atmosphere: Subtle leafy flora at the base edges -->
+    <path d="M 0 400 L 0 370 Q 25 360 50 400 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <path d="M 350 400 Q 375 365 400 375 L 400 400 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  </g>
+</svg>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- Sky background for the open center -->
+  <path d="M120,240 Q200,260 280,240 L340,360 L60,360 Z" fill="#425a72" stroke="#1b1410" stroke-width="5" />
+
+  <!-- Dripping black river water in the open center abyss -->
+  <path d="M140,290 Q170,285 200,290 Q230,285 260,290 L250,330 Q200,340 150,330 Z" fill="#0a130c" stroke="#1b1410" stroke-width="5" />
+  <path d="M165,305 Q200,300 235,305 L230,320 Q200,325 170,320 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" />
+  <!-- Water drips -->
+  <path d="M180,330 L180,345 Q177,355 180,358 Q183,355 180,345 Z" fill="#0a130c" stroke="#1b1410" stroke-width="4" />
+  <path d="M220,332 L220,350 Q217,358 220,362 Q223,358 220,350 Z" fill="#0a130c" stroke="#1b1410" stroke-width="4" />
+
+  <!-- Left Terrace Wing -->
+  <polygon points="0,380 0,220 50,210 130,240 140,290 60,320" fill="#7a6650" stroke="#1b1410" stroke-width="5" />
+  <!-- Left Terrace Cel-shade / Bricks -->
+  <polygon points="20,230 45,225 40,310 15,315" fill="#5a4232" stroke="#1b1410" stroke-width="4" />
+  <polygon points="50,240 115,255 125,285 60,270" fill="#5a4232" stroke="#1b1410" stroke-width="4" />
+  <!-- Shattered cracks left -->
+  <path d="M130,240 L105,270 L140,290" fill="none" stroke="#1b1410" stroke-width="5" />
+  <path d="M50,210 L70,270" fill="none" stroke="#1b1410" stroke-width="4" />
+  <polygon points="105,270 120,265 115,285" fill="#284c3a" stroke="#1b1410" stroke-width="4" />
+
+  <!-- Right Terrace Wing -->
+  <polygon points="400,380 400,220 350,210 270,240 260,290 340,320" fill="#7a6650" stroke="#1b1410" stroke-width="5" />
+  <!-- Right Terrace Cel-shade / Bricks -->
+  <polygon points="380,230 355,225 360,310 385,315" fill="#5a4232" stroke="#1b1410" stroke-width="4" />
+  <polygon points="350,240 285,255 275,285 340,270" fill="#5a4232" stroke="#1b1410" stroke-width="4" />
+  <!-- Shattered cracks right -->
+  <path d="M270,240 L295,270 L260,290" fill="none" stroke="#1b1410" stroke-width="5" />
+  <path d="M350,210 L330,270" fill="none" stroke="#1b1410" stroke-width="4" />
+  <polygon points="295,270 280,265 285,285" fill="#284c3a" stroke="#1b1410" stroke-width="4" />
+
+  <!-- Bottom Foreground Base (Stones & Wet Moss) -->
+  <!-- Left base rock -->
+  <polygon points="0,400 0,320 60,320 70,360 150,370 150,400" fill="#64483a" stroke="#1b1410" stroke-width="6" />
+  <polygon points="15,335 50,330 45,355 20,360" fill="#5a4232" stroke="#1b1410" stroke-width="4" />
+  <path d="M60,320 L70,360 L150,370" fill="#284c3a" stroke="#1b1410" stroke-width="5" /> <!-- Wet moss -->
+
+  <!-- Right base rock -->
+  <polygon points="400,400 400,320 340,320 330,360 250,370 250,400" fill="#64483a" stroke="#1b1410" stroke-width="6" />
+  <polygon points="385,335 350,330 355,355 380,360" fill="#5a4232" stroke="#1b1410" stroke-width="4" />
+  <path d="M340,320 L330,360 L250,370" fill="#284c3a" stroke="#1b1410" stroke-width="5" /> <!-- Wet moss -->
+
+  <!-- Center broken edge details / rubble -->
+  <polygon points="140,290 150,370 170,350 160,310" fill="#7a6650" stroke="#1b1410" stroke-width="4" />
+  <polygon points="260,290 250,370 230,350 240,310" fill="#7a6650" stroke="#1b1410" stroke-width="4" />
+
+  <!-- Dripping water from terrace edges -->
+  <path d="M130,240 L133,260 Q130,265 133,270 L130,280" fill="none" stroke="#0a130c" stroke-width="5" stroke-linecap="round" />
+  <path d="M270,240 L267,260 Q270,265 267,270 L270,280" fill="none" stroke="#0a130c" stroke-width="5" stroke-linecap="round" />
+  <path d="M70,320 L73,340 Q70,345 73,350" fill="none" stroke="#0a130c" stroke-width="5" stroke-linecap="round" />
+  <path d="M330,320 L327,340 Q330,345 327,350" fill="none" stroke="#0a130c" stroke-width="5" stroke-linecap="round" />
+
+  <!-- Separate moss/drip tufts on stone edges -->
+  <path d="M45,210 Q50,225 40,220 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" />
+  <path d="M355,210 Q350,225 360,220 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" />
+  <path d="M125,240 Q135,245 130,255 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" />
+  <path d="M275,240 Q265,245 270,255 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" />
+</svg>

@@ -13920,13 +13920,13 @@
   "stats": {
    "likes": 2,
    "comments": 2,
-   "views": 52,
+   "views": 62,
    "length_s": 2139,
-   "yt_views": 49,
-   "yt_avg_s": 50,
-   "yt_avg_pct": 2.4,
+   "yt_views": 57,
+   "yt_avg_s": 47,
+   "yt_avg_pct": 2.2,
    "yt_drop_at": 3,
-   "checked": "2026-12-25T02:33+00:00"
+   "checked": "2026-12-28T02:34+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -14575,12 +14575,12 @@
   "stats": {
    "likes": 1,
    "comments": 2,
-   "views": 4,
+   "views": 9,
    "length_s": 1732,
-   "yt_views": 2,
-   "yt_avg_s": 24,
-   "yt_avg_pct": 1.4,
-   "checked": "2026-12-25T02:33+00:00"
+   "yt_views": 9,
+   "yt_avg_s": 211,
+   "yt_avg_pct": 12.2,
+   "checked": "2026-12-28T02:34+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -16502,11 +16502,12 @@
   "stats": {
    "likes": 0,
    "comments": 1,
-   "views": 27,
+   "views": 62,
    "length_s": 1201,
-   "yt_views": 27,
-   "yt_analytics_wait": true,
-   "checked": "2026-12-27T02:34+00:00"
+   "yt_views": 9,
+   "yt_avg_s": 36,
+   "yt_avg_pct": 3.0,
+   "checked": "2026-12-28T02:34+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -16802,11 +16803,11 @@
   "stats": {
    "likes": 0,
    "comments": 1,
-   "views": 3,
+   "views": 38,
    "length_s": 1655,
-   "yt_views": 3,
+   "yt_views": 38,
    "yt_analytics_wait": true,
-   "checked": "2026-12-27T02:34+00:00"
+   "checked": "2026-12-28T02:34+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -16957,6 +16958,12 @@
    "yt_views": 4,
    "yt_analytics_wait": true,
    "checked": "2026-12-27T08:35+00:00"
+  },
+  "title_test": {
+   "result": "swapped",
+   "views_before": 9,
+   "at": "2026-12-28T02:34+00:00",
+   "thumb": true
   }
  },
  {
@@ -17102,7 +17109,16 @@
   "hook_style": "voice",
   "diary": "লোকবিশ্বাস অনুযায়ী, পৌষ সংক্রান্তি বা শীতের রাতে ফাঁকা মাঠে বা রান্নাঘরে বিশেষ আচার না মেনে একা কিছু রান্না করলে অশরীরের আনাগোনা হতে পারে বলে অনেকে মনে করেন।",
   "district": "s24",
-  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-27-14.mp4"
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-27-14.mp4",
+  "stats": {
+   "likes": 1,
+   "comments": 1,
+   "views": 1,
+   "length_s": 1669,
+   "yt_views": 1,
+   "yt_analytics_wait": true,
+   "checked": "2026-12-28T02:34+00:00"
+  }
  },
  {
   "date": "2026-12-27T12:22+00:00",
@@ -17240,5 +17256,167 @@
   "diary": "লোকবিশ্বাস অনুযায়ী, ইছামতী নদীর মতো জোয়ার-ভাটার নদনদীতে গভীর রাতে অপঘাতে মৃত মানুষের অতৃপ্ত আত্মা বা জলপিশাচের প্রভাব থাকে বলে বিশ্বাস করা হয়। এছাড়া চুরি যাওয়া বা অপরাধের সাথে জড়িত পবিত্র পিতলের সামগ্রী বা ঘটি অনেক সময় অলৌকিক উপায়ে সত্য প্রকাশ করে দেয় বলে গ্রামীণ সমাজে প্রচলিত রয়েছে।",
   "district": "n24",
   "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-27-20.mp4"
+ },
+ {
+  "date": "2026-12-28T06:15+00:00",
+  "lang": "bn",
+  "slot": "2026-12-28@14",
+  "pending_comments": [
+   {
+    "id": "2086346292043023",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1200806995933109",
+    "after": 1798447500.0
+   },
+   {
+    "id": "3634513440189737",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1200806995933109",
+    "after": 1798518900.0
+   },
+   {
+    "id": "1200806995933109",
+    "text": "নদীতে রাতের বেলা এমন কুয়াশায় আটকে পড়লে আপনি কী করতেন? 💀\n\n📢 নতুন গল্পের খবর সবার আগে পেতে আমাদের Telegram চ্যানেলে যোগ দিন: https://t.me/dailyhorrorstory\n💬 গল্প নিয়ে রাতের আড্ডা: https://t.me/dailyhorroradda\n\n🗺️ বাংলার ভূতের মানচিত্র - আপনার জেলার গল্প খুঁজুন: https://sumonsham.github.io/horror-story-bot/map/"
+   }
+  ],
+  "pub_off": 0,
+  "source": null,
+  "idea_used": null,
+  "trend_used": null,
+  "len_arm": null,
+  "listener_score": 5.0,
+  "fresh": null,
+  "style_pick": {
+   "sample": "style_sample_3.mp3",
+   "why": "horror, night, train",
+   "also": null
+  },
+  "discovery_id": null,
+  "story_class": null,
+  "true_sources": null,
+  "crossover": null,
+  "opening": "flash",
+  "category": "shohor",
+  "question_post": null,
+  "title_b": "ইছামতীর ভিজে নূপুর: ধীরেন মাঝির রক্তচুক্তি 💀",
+  "theme": "a NEW story modelled on TODAY'S MODEL (the trending video described below)",
+  "format": "told in first person by someone who lived through it ('that night I...'), as if sharing a true experience",
+  "part": 0,
+  "continues": false,
+  "series_id": null,
+  "title": "ইছামতীর শেষ খেয়া | Ichamati River Fog Horror Story 💀 🚂",
+  "festival": null,
+  "summary": "পৌষের রাতে ইছামতীর কুয়াশাচ্ছন্ন খালে এক নিঃসঙ্গ সার্ভেয়ার খেয়ায় চাপলেন। কিন্তু মাঝনদীতে কেন শোনা যেতে লাগল এক ধাতব নূপুরের কর্কশ ঝংকার? আশি বছরের অভিশপ্ত রক্তচুক্তি কি কেড়ে নেবে তাঁর প্রাণ?",
+  "sequel_of": null,
+  "best_comment_id": null,
+  "special": "",
+  "viewer_story_id": null,
+  "classic_id": null,
+  "episode_summary": null,
+  "karna_origin": null,
+  "hidden": 0,
+  "mystery_answer": 0,
+  "facebook": "1200806995933109",
+  "youtube": "BVCoTCL7ii0",
+  "fb_reel": "2086346292043023",
+  "fb_story": "1235767439120706",
+  "fb_reel2": "3634513440189737",
+  "yt_short": "3b0-LGzNZ4Y",
+  "thumb_src": "bot_repaired",
+  "timeline": {
+   "len": 1439,
+   "parts": [
+    [
+     0,
+     "⚡ ঝলক"
+    ],
+    [
+     10,
+     "শুরু"
+    ],
+    [
+     46,
+     "অন্ধকারের নূপুরধ্বনি"
+    ],
+    [
+     121,
+     "স্মৃতির ডায়েরি"
+    ],
+    [
+     174,
+     "ইছামতীর খেয়াঘাট"
+    ],
+    [
+     262,
+     "কুয়াশার খেয়ানৌকা"
+    ],
+    [
+     344,
+     "পোড়ো ঘাটের প্রেতিনী"
+    ],
+    [
+     450,
+     "বরফশীতল স্পর্শ"
+    ],
+    [
+     520,
+     "রক্তচণ্ডীর খাঁড়া"
+    ],
+    [
+     580,
+     "নরকের নূপুর"
+    ],
+    [
+     660,
+     "তারের মতো ঘন জল"
+    ],
+    [
+     728,
+     "দমবন্ধ ছায়ামূর্তি"
+    ],
+    [
+     787,
+     "রক্তচণ্ডীর আগমন"
+    ],
+    [
+     808,
+     "রক্তচণ্ডীর আগমন"
+    ],
+    [
+     849,
+     "প্রদীপ চূর্ণবিচূর্ণ"
+    ],
+    [
+     921,
+     "প্রদীপ চূর্ণবিচূর্ণ"
+    ],
+    [
+     1002,
+     "চুক্তিভঙ্গের প্রতিশোধ"
+    ],
+    [
+     1040,
+     "চুক্তিভঙ্গের প্রতিশোধ"
+    ],
+    [
+     1072,
+     "অন্ধকার থেকে পলায়ন"
+    ],
+    [
+     1119,
+     "বসিরহাট থানার জবানবন্দি"
+    ],
+    [
+     1177,
+     "নদীর তলার রহস্য"
+    ],
+    [
+     1248,
+     "অদৃশ্যের ডাক"
+    ]
+   ]
+  },
+  "hook_style": "sound",
+  "diary": "লোকবিশ্বাস অনুযায়ী, জলাশয়ের নির্জন ঘাটে বা গভীর কুয়াশায় অশরীরী আত্মার উপস্থিতি অনুভূত হয়, যা প্রায়শই কোনো পুরনো অভিশাপ বা অপূর্ণ আকাঙ্ক্ষার সাথে যুক্ত বলে মনে করা হয়। গ্রামীণ বাংলার লোককথায় এমন স্থানে ধাতব শব্দের ঝংকারকে অশুভ শক্তির সংকেত হিসেবে গণ্য করা হয়।",
+  "district": "kolkata",
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-28-14.mp4"
  }
 ]

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Cracked river silt / drying mud flat background element -->
+  <g id="cracked-mud-flat">
+    
+    <!-- Base Mud Mound (Main Shape) -->
+    <path d="M 0,400 L 0,220 Q 80,190 200,210 Q 320,195 400,225 L 400,400 Z" fill="#6e5440" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    
+    <!-- Cel-Shade Layer for Mud Mound -->
+    <path d="M 0,400 L 0,280 Q 110,260 210,275 Q 310,265 400,285 L 400,400 Z" fill="#4f7a4a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Drying Mud Plateaus (Light highlights) -->
+    <path d="M 30,360 Q 80,330 150,345 Q 220,335 280,365 Q 210,390 120,380 Z" fill="#cdb592" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 230,280 Q 290,260 360,285 Q 380,330 330,350 Q 260,330 230,280 Z" fill="#cdb592" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 40,240 Q 110,220 180,245 Q 160,300 90,290 Q 30,280 40,240 Z" fill="#cdb592" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Major Mud Cracks (Dark fissures) -->
+    <path d="M 120,285 L 90,320 L 40,345 M 90,320 L 140,360 M 180,245 L 210,300 L 170,340 M 210,300 L 260,320 M 290,285 L 250,330 L 270,370 M 250,330 L 320,350" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Secondary Fine Cracks -->
+    <path d="M 70,265 L 45,280 M 130,230 L 155,250 M 240,270 L 215,250 M 330,300 L 365,320 M 150,375 L 180,360 M 290,365 L 320,380" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- River Clams (Shucked / Scattered shells) -->
+    <!-- Clam 1 -->
+    <ellipse cx="80" cy="350" rx="18" ry="12" fill="#8e5e44" stroke="#1b1410" stroke-width="4"/>
+    <path d="M 65,350 Q 80,342 95,350" fill="none" stroke="#1b1410" stroke-width="3"/>
+    <path d="M 72,354 Q 80,348 88,354" fill="none" stroke="#1b1410" stroke-width="3"/>
+
+    <!-- Clam 2 -->
+    <ellipse cx="220" cy="335" rx="15" ry="10" fill="#fff5ce" stroke="#1b1410" stroke-width="4" transform="rotate(-15 220 335)"/>
+    <path d="M 207,338 Q 220,330 233,332" fill="none" stroke="#1b1410" stroke-width="3"/>
+
+    <!-- Clam 3 (Open shell pair) -->
+    <path d="M 310,290 Q 325,275 340,285 Q 325,300 310,290 Z" fill="#8e5e44" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 315,295 Q 330,290 345,305 Q 330,315 315,295 Z" fill="#cdb592" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Clam 4 -->
+    <ellipse cx="140" cy="270" rx="14" ry="9" fill="#8e5e44" stroke="#1b1410" stroke-width="4" transform="rotate(20 140 270)"/>
+    <path d="M 129,266 Q 140,273 151,268" fill="none" stroke="#1b1410" stroke-width="3"/>
+
+    <!-- Dried River Weeds / Grass Tufts (Drawn as distinct leaf blades) -->
+    <!-- Weed Cluster Left -->
+    <path d="M 50,250 Q 40,210 25,180 Q 45,215 55,250 Z" fill="#36682b" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 58,255 Q 55,200 50,165 Q 65,210 68,255 Z" fill="#4f7a4a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 65,260 Q 80,225 95,200 Q 75,235 62,260 Z" fill="#36682b" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Weed Cluster Center -->
+    <path d="M 185,250 Q 175,200 160,160 Q 185,205 190,250 Z" fill="#4f7a4a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 195,255 Q 200,205 210,170 Q 195,215 190,255 Z" fill="#36682b" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 205,260 Q 230,230 250,210 Q 220,240 200,260 Z" fill="#36682b" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Weed Cluster Right -->
+    <path d="M 330,285 Q 350,250 370,220 Q 340,255 325,280 Z" fill="#36682b" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 320,290 Q 315,240 305,200 Q 320,245 325,290 Z" fill="#4f7a4a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Scattered Dead Reed Bits / Thatch -->
+    <path d="M 100,320 L 115,310" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 105,325 L 125,322" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 260,340 L 280,335" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 270,348 L 290,340" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 160,370 L 175,362" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+    
+    <!-- Additional Clam Shells scattered small -->
+    <circle cx="280" cy="370" r="8" fill="#fff5ce" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="100" cy="385" r="9" fill="#8e5e44" stroke="#1b1410" stroke-width="4"/>
+    <path d="M 94,385 L 106,385" stroke="#1b1410" stroke-width="3"/>
+  </g>
+</svg>

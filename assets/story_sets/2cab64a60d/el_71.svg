@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <g id="bg-muddy-shore">
+    {/* Muddy shore background base */}
+    <path d="M0 320 Q120 300 250 330 T400 310 L400 400 L0 400 Z" fill="#6e5440" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M0 345 Q150 335 280 360 T400 340 L400 400 L0 400 Z" fill="#8e5e44" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    
+    {/* Mud texture patches */}
+    <path d="M40 370 Q70 355 100 375 T160 380 Z" fill="#6e5440" stroke="#1b1410" stroke-width="4"/>
+    <path d="M250 360 Q290 345 330 365 T390 375 Z" fill="#6e5440" stroke="#1b1410" stroke-width="4"/>
+    
+    {/* Reeds and grass along the shore */}
+    <path d="M20 340 Q15 300 10 270" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+    <path d="M20 340 Q15 300 10 270" fill="none" stroke="#36682b" stroke-width="4" stroke-linecap="round"/>
+    
+    <path d="M35 345 Q32 305 25 265" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+    <path d="M35 345 Q32 305 25 265" fill="none" stroke="#4f7a4a" stroke-width="4" stroke-linecap="round"/>
+
+    <path d="M370 350 Q375 310 385 275" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+    <path d="M370 350 Q375 310 385 275" fill="none" stroke="#36682b" stroke-width="4" stroke-linecap="round"/>
+
+    <path d="M350 355 Q350 315 355 285" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+    <path d="M350 355 Q350 315 355 285" fill="none" stroke="#4f7a4a" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <g id="mooring-rope">
+    {/* Rope tying boat to shore */}
+    <path d="M90 235 Q140 280 200 345" fill="none" stroke="#1b1410" stroke-width="6" stroke-linecap="round"/>
+    <path d="M90 235 Q140 280 200 345" fill="none" stroke="#cdb592" stroke-width="3" stroke-linecap="round"/>
+    {/* Wooden stake on shore */}
+    <polygon points="195,335 210,335 205,370 190,370" fill="#6e5440" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M195 335 L210 335" stroke="#1b1410" stroke-width="4"/>
+  </g>
+
+  <g id="shalti-boat">
+    {/* Long flat-bottomed wooden salvage boat (Shalti) */}
+    
+    {/* Boat interior / back rim */}
+    <path d="M60 210 Q200 230 350 210 L340 195 Q200 215 70 195 Z" fill="#6e5440" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    {/* Salvage cargo inside the boat (wooden crates, drums, ropes - using requested colours) */}
+    <rect x="120" y="185" width="40" height="30" fill="#6e5440" stroke="#1b1410" stroke-width="5" rx="3"/>
+    <line x1="120" y1="200" x2="160" y2="200" stroke="#1b1410" stroke-width="4"/>
+    
+    <rect x="170" y="180" width="50" height="35" fill="#8e5e44" stroke="#1b1410" stroke-width="5" rx="3"/>
+    <line x1="195" y1="180" x2="195" y2="215" stroke="#1b1410" stroke-width="4"/>
+
+    <rect x="230" y="185" width="45" height="30" fill="#36682b" stroke="#1b1410" stroke-width="5" rx="3"/>
+    <path d="M235 195 Q252 190 270 195" fill="none" stroke="#fff5ce" stroke-width="4"/>
+
+    {/* Main Hull Body (Flat-bottomed shalti structure) */}
+    <path d="M40 240 L370 240 L350 200 L60 200 Z" fill="#cdb592" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    
+    {/* Cel-shading / plank shadow on lower hull */}
+    <path d="M45 240 L365 240 L350 220 L60 220 Z" fill="#8e5e44" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    {/* Wooden Planks / Ribs lines */}
+    <line x1="100" y1="200" x2="95" y2="240" stroke="#1b1410" stroke-width="4"/>
+    <line x1="150" y1="200" x2="147" y2="240" stroke="#1b1410" stroke-width="4"/>
+    <line x1="200" y1="200" x2="200" y2="240" stroke="#1b1410" stroke-width="4"/>
+    <line x1="250" y1="200" x2="253" y2="240" stroke="#1b1410" stroke-width="4"/>
+    <line x1="300" y1="200" x2="305" y2="240" stroke="#1b1410" stroke-width="4"/>
+
+    {/* Bow (Front tip) metal/wood reinforcement plate */}
+    <path d="M40 240 L60 200 L55 195 L30 235 Z" fill="#4f7a4a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    
+    {/* Stern (Back tip) */}
+    <path d="M370 240 L350 200 L355 195 L380 235 Z" fill="#4f7a4a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    {/* Police/Salvage symbol or painted band on hull */}
+    <path d="M160 215 L240 215 L235 228 L165 228 Z" fill="#fff5ce" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="200" cy="221.5" r="5" fill="#36682b" stroke="#1b1410" stroke-width="3"/>
+  </g>
+
+  <g id="foreground-mud-details">
+    {/* Extra mud lumps and ripples touching bottom edge */}
+    <path d="M0 380 Q50 370 90 390 T180 385 L180 400 L0 400 Z" fill="#6e5440" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M270 385 Q320 375 360 395 T400 385 L400 400 L270 400 Z" fill="#8e5e44" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+</svg>

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Drowned Temple Ruins Background Element for Bengali 2D TV Cartoon -->
+  
+  <g id="temple-ruins">
+    <!-- Base water level and deep murky background layer -->
+    <path d="M 0 160 Q 100 150 200 165 T 400 155 L 400 400 L 0 400 Z" fill="#0a130c" stroke="#1b1410" stroke-width="5"/>
+
+    <!-- Distant submerged temple wall structures -->
+    <path d="M 40 220 L 120 200 L 120 400 L 40 400 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5"/>
+    <path d="M 120 210 L 120 400 L 90 400 L 90 217 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4"/> <!-- cel-shade -->
+
+    <path d="M 280 205 L 360 215 L 360 400 L 280 400 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5"/>
+    <path d="M 280 205 L 310 209 L 310 400 L 280 400 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4"/> <!-- cel-shade -->
+
+    <!-- Turbulent water fill upper section -->
+    <path d="M 0 160 Q 80 175 200 160 T 400 165 L 400 240 L 0 240 Z" fill="#425a72" stroke="#1b1410" stroke-width="5"/>
+    <path d="M 0 190 Q 150 210 250 185 T 400 195 L 400 240 L 0 240 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4"/> <!-- cel-shade water -->
+
+    <!-- Water ripples/waves near ruins -->
+    <path d="M 30 180 Q 50 170 70 180 T 110 180" fill="none" stroke="#1b1410" stroke-width="4"/>
+    <path d="M 290 190 Q 320 180 340 195 T 380 188" fill="none" stroke="#1b1410" stroke-width="4"/>
+    <path d="M 150 210 Q 180 200 210 212" fill="none" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Main Central Broken Temple Structure (Shikhara/Tower Ruin) -->
+    <!-- Main tower base submerged -->
+    <path d="M 130 140 L 270 140 L 290 400 L 110 400 Z" fill="#5a4232" stroke="#1b1410" stroke-width="6"/>
+    <!-- Tower cel-shade side -->
+    <path d="M 130 140 L 200 140 L 200 400 L 110 400 Z" fill="#64483a" stroke="#1b1410" stroke-width="5"/>
+
+    <!-- Brick/Stone texture details (drawn as separate shapes) -->
+    <path d="M 135 170 L 185 170 L 185 185 L 135 185 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+    <path d="M 215 165 L 265 165 L 265 180 L 215 180 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+    <path d="M 140 230 L 195 230 L 190 250 L 135 250 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+    <path d="M 210 220 L 260 220 L 255 240 L 205 240 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+    <path d="M 150 300 L 220 300 L 210 320 L 140 320 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Large broken arched niche / doorway in ruin -->
+    <path d="M 160 330 L 160 260 Q 200 240 240 260 L 240 330 Z" fill="#0a130c" stroke="#1b1410" stroke-width="5"/>
+    <path d="M 170 330 L 170 270 Q 200 255 230 270 L 230 330 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Shadowy Stone Cornices (overlapping horizontal projections) -->
+    <path d="M 115 140 L 285 140 L 295 120 L 105 120 Z" fill="#7a6650" stroke="#1b1410" stroke-width="6"/>
+    <path d="M 115 140 L 200 140 L 205 120 L 105 120 Z" fill="#64483a" stroke="#1b1410" stroke-width="4"/> <!-- cornice shadow -->
+
+    <path d="M 95 190 L 305 190 L 320 165 L 80 165 Z" fill="#7a6650" stroke="#1b1410" stroke-width="6"/>
+    <path d="M 95 190 L 200 190 L 210 165 L 80 165 Z" fill="#64483a" stroke="#1b1410" stroke-width="4"/> <!-- cornice shadow -->
+
+    <path d="M 85 255 L 315 255 L 335 230 L 65 230 Z" fill="#7a6650" stroke="#1b1410" stroke-width="6"/>
+    <path d="M 85 255 L 200 255 L 210 230 L 65 230 Z" fill="#64483a" stroke="#1b1410" stroke-width="4"/> <!-- cornice shadow -->
+
+    <!-- Broken jagged top of the ruin -->
+    <path d="M 130 140 L 150 100 L 175 125 L 200 90 L 235 115 L 255 95 L 270 140 Z" fill="#5a4232" stroke="#1b1410" stroke-width="6"/>
+    <path d="M 130 140 L 150 100 L 175 125 L 200 90 L 200 140 Z" fill="#64483a" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Waterline foam and splashes against the main ruin -->
+    <path d="M 100 168 Q 110 155 125 168 T 150 165" fill="none" stroke="#1b1410" stroke-width="4"/>
+    <path d="M 250 165 Q 265 152 280 165 T 300 162" fill="none" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Algae and moss patches (vivid saturated greens) -->
+    <path d="M 110 190 L 135 190 L 125 220 L 105 210 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+    <path d="M 275 190 L 295 195 L 290 225 L 265 215 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+    <path d="M 120 255 L 150 255 L 140 280 L 115 270 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+    <path d="M 260 255 L 285 260 L 275 290 L 250 280 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Rubble / fallen pillar drums in water -->
+    <ellipse cx="70" cy="360" rx="25" ry="12" fill="#5a4232" stroke="#1b1410" stroke-width="5"/>
+    <ellipse cx="70" cy="357" rx="25" ry="10" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+    <path d="M 45 360 L 45 375 Q 70 385 95 375 L 95 360 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5"/>
+
+    <ellipse cx="330" cy="340" rx="30" ry="14" fill="#5a4232" stroke="#1b1410" stroke-width="5"/>
+    <ellipse cx="330" cy="336" rx="30" ry="11" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+    <path d="M 300 340 L 300 360 Q 330 370 360 360 L 360 340 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5"/>
+
+    <!-- Turbulent water surface lines crossing foreground -->
+    <path d="M 0 230 Q 70 240 140 225 T 280 235 T 400 228" fill="none" stroke="#1b1410" stroke-width="5"/>
+    <path d="M 0 235 Q 70 245 140 230 T 280 240 T 400 233" fill="none" stroke="#5a4232" stroke-width="4"/>
+  </g>
+</svg>

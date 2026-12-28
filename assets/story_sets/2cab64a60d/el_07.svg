@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <g stroke="#1b1410" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    
+    <!-- Water Base at Bottom -->
+    <path d="M -10,355 Q 90,340 200,355 T 410,345 L 410,405 L -10,405 Z" fill="#132115" />
+    
+    <!-- Water Ripples (Flat shapes) -->
+    <path d="M 20,375 Q 60,365 100,375 Q 60,383 20,375 Z" fill="#284c3a" />
+    <path d="M 110,362 Q 150,355 190,362 Q 150,370 110,362 Z" fill="#284c3a" />
+    <path d="M 50,390 Q 90,383 130,390 Q 90,397 50,390 Z" fill="#284c3a" />
+
+    <!-- Riverbank (Right side mud bank) -->
+    <path d="M 170,405 C 220,370 280,340 410,330 L 410,405 Z" fill="#284c3a" />
+    <path d="M 220,405 C 260,380 310,355 410,348 L 410,405 Z" fill="#132115" />
+    <path d="M 270,405 C 310,390 350,372 410,368 L 410,405 Z" fill="#5a4232" />
+
+    <!-- Mooring Wooden Post -->
+    <path d="M 322,382 L 316,305 L 334,300 L 342,378 Z" fill="#5a4232" />
+    <polygon points="316,305 334,300 338,308 320,313" fill="#7a6650" />
+
+    <!-- Grass Tufts on Bank -->
+    <path d="M 255,375 Q 240,345 225,340 Q 242,360 258,375 Z" fill="#284c3a" />
+    <path d="M 265,373 Q 260,335 248,330 Q 260,352 270,373 Z" fill="#132115" />
+    <path d="M 345,345 Q 338,310 325,305 Q 338,325 348,345 Z" fill="#132115" />
+    <path d="M 355,342 Q 365,300 380,295 Q 370,320 365,342 Z" fill="#284c3a" />
+    <path d="M 365,340 Q 380,315 398,312 Q 385,330 375,340 Z" fill="#284c3a" />
+    <!-- Flower Accent -->
+    <path d="M 390,310 Q 397,302 400,310 Q 394,316 390,310 Z" fill="#df5d28" />
+
+    <!-- Boat Hull Shadow (Keel area) -->
+    <path d="M 15,225 C 70,325 180,365 270,355 C 330,345 385,245 385,245 C 330,330 240,348 160,340 C 75,325 15,225 15,225 Z" fill="#132115" />
+
+    <!-- Boat Hull Planks -->
+    <!-- Lower Plank -->
+    <path d="M 15,225 C 75,310 165,342 270,335 C 335,325 385,245 385,245 C 330,310 240,326 160,322 C 80,305 15,225 15,225 Z" fill="#5a4232" />
+    <!-- Middle Plank -->
+    <path d="M 15,225 C 80,295 165,315 270,310 C 335,302 385,245 385,245 C 330,290 240,302 160,298 C 80,285 15,225 15,225 Z" fill="#64483a" />
+    <!-- Upper Plank (Gunwale) -->
+    <path d="M 12,225 C 75,282 165,296 270,292 C 335,285 388,245 388,245 C 335,275 240,284 160,282 C 75,272 12,225 12,225 Z" fill="#7a6650" />
+
+    <!-- Decorative Brass/Pitched Stem Tips (Golui) -->
+    <path d="M 12,225 C 10,212 22,212 26,226 C 20,231 12,228 12,225 Z" fill="#df5d28" />
+    <path d="M 388,245 C 388,233 397,235 395,246 C 390,250 385,248 388,245 Z" fill="#df5d28" />
+
+    <!-- Canopy Interior (Dark void visible at front opening) -->
+    <path d="M 85,280 C 85,170 145,138 165,138 C 178,138 182,180 178,280 Z" fill="#132115" />
+
+    <!-- Woven Bamboo Canopy (Chhoi) - Arched Overlapping Sections -->
+    <!-- Section 1 (Front Arch) -->
+    <path d="M 80,282 C 75,145 150,125 180,130 C 195,190 190,250 185,282 C 135,284 95,284 80,282 Z" fill="#7a6650" />
+    <path d="M 110,282 C 105,168 160,142 180,146 L 185,282 Z" fill="#5a4232" />
+
+    <!-- Section 2 (Mid-Front Arch) -->
+    <path d="M 155,282 C 150,135 220,122 240,130 C 250,190 245,250 240,282 Z" fill="#7a6650" />
+    <path d="M 180,282 C 175,152 225,138 240,142 L 243,282 Z" fill="#5a4232" />
+
+    <!-- Section 3 (Mid-Back Arch) -->
+    <path d="M 220,282 C 215,135 280,130 300,140 C 310,190 305,248 295,278 Z" fill="#7a6650" />
+    <path d="M 240,282 C 235,152 285,142 300,148 L 297,278 Z" fill="#5a4232" />
+
+    <!-- Section 4 (Rear Arch) -->
+    <path d="M 280,278 C 278,145 325,145 340,158 C 348,200 342,245 330,270 Z" fill="#64483a" />
+    <path d="M 295,278 C 292,160 330,158 340,165 L 333,272 Z" fill="#5a4232" />
+
+    <!-- Bamboo Horizontal Binding Strips -->
+    <path d="M 77,235 C 135,220 220,220 335,232 C 334,242 220,230 78,245 Z" fill="#64483a" />
+    <path d="M 75,185 C 135,170 220,170 322,185 C 321,195 220,180 76,195 Z" fill="#64483a" />
+
+    <!-- Canopy Front Arch Frame Rim -->
+    <path d="M 80,282 C 75,145 150,125 180,130 C 174,138 90,155 88,282 Z" fill="#df5d28" />
+
+    <!-- Bengali Oar (Boitha) Resting on Bow -->
+    <!-- Paddle Blade -->
+    <path d="M 22,328 C 12,312 22,290 42,295 C 58,300 62,318 48,328 Z" fill="#df5d28" />
+    <path d="M 28,322 C 35,308 48,303 44,318 Z" fill="#64483a" />
+    <!-- Oar Shaft -->
+    <path d="M 38,308 L 145,242 L 150,250 L 43,315 Z" fill="#7a6650" />
+
+    <!-- Mooring Rope (Tied from stem to post) -->
+    <path d="M 24,228 C 60,300 150,380 326,325 L 332,333 C 150,390 55,310 18,234 Z" fill="#df5d28" />
+    <!-- Rope Coils around Post -->
+    <ellipse cx="328" cy="330" rx="14" ry="6" fill="#df5d28" />
+    <ellipse cx="330" cy="338" rx="15" ry="6" fill="#7a6650" />
+    <ellipse cx="331" cy="345" rx="15" ry="6" fill="#df5d28" />
+
+    <!-- Night Lantern Hanging at Canopy Entrance -->
+    <!-- Hanging String -->
+    <path d="M 112,185 L 112,205 L 116,205 L 116,185 Z" fill="#1b1410" />
+    <!-- Lantern Top Cap -->
+    <path d="M 104,205 L 124,205 L 119,200 L 109,200 Z" fill="#7a6650" />
+    <!-- Glass Body (Vivid Warm Orange Glow) -->
+    <path d="M 106,205 L 122,205 L 125,224 L 103,224 Z" fill="#df5d28" />
+    <!-- Inner Glow Cel Shade -->
+    <path d="M 110,208 L 118,208 L 120,220 L 108,220 Z" fill="#7a6650" />
+    <!-- Lantern Base -->
+    <path d="M 103,224 L 125,224 L 121,230 L 107,230 Z" fill="#5a4232" />
+
+  </g>
+</svg>

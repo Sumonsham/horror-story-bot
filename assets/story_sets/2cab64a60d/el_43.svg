@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <g id="boat-crimson-floor">
+    <!-- Dark Boat Hull Foundation / Sub-floor -->
+    <path d="M 5,75 L 395,75 L 400,400 L 0,400 Z" fill="#140a0c" stroke="#1b1410" stroke-width="6" stroke-linejoin="round"/>
+
+    <!-- Left Outer Boat Wall / Gunwale Rib -->
+    <polygon points="5,75 55,80 80,400 0,400" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="40,78 55,80 80,400 62,400" fill="#140a0c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Right Outer Boat Wall / Gunwale Rib -->
+    <polygon points="395,75 345,80 320,400 400,400" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="360,78 345,80 320,400 338,400" fill="#140a0c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Horizontal Deck Plank 1 (Top) -->
+    <path d="M 50,85 L 350,85 L 356,138 L 44,138 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 46,122 L 354,122 L 356,138 L 44,138 Z" fill="#140a0c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 60,92 L 125,90 L 118,114 L 56,115 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 150,92 L 245,90 L 260,118 L 165,120 Z" fill="#c9242b" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Horizontal Deck Plank 2 -->
+    <path d="M 42,146 L 358,146 L 366,202 L 34,202 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 38,185 L 362,185 L 366,202 L 34,202 Z" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 75,154 L 135,152 L 142,178 L 82,180 Z" fill="#c9242b" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 180,152 L 315,150 L 295,182 L 160,185 Z" fill="#c9242b" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Horizontal Deck Plank 3 (Middle) -->
+    <path d="M 32,210 L 368,210 L 376,268 L 24,268 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 28,248 L 372,248 L 376,268 L 24,268 Z" fill="#140a0c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 85,216 L 235,214 L 215,248 L 65,252 Z" fill="#c9242b" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 265,218 L 345,216 L 340,242 L 260,245 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Horizontal Deck Plank 4 -->
+    <path d="M 22,276 L 378,276 L 388,335 L 12,335 Z" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 18,282 L 165,280 L 155,310 L 14,312 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 15,315 L 385,315 L 388,335 L 12,335 Z" fill="#140a0c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 140,282 L 335,280 L 355,318 L 120,322 Z" fill="#c9242b" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Horizontal Deck Plank 5 (Bottom) -->
+    <path d="M 10,343 L 390,343 L 400,400 L 0,400 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 6,375 L 394,375 L 400,400 L 0,400 Z" fill="#140a0c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 50,348 L 220,346 L 250,384 L 30,388 Z" fill="#c9242b" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 260,350 L 360,348 L 350,380 L 250,382 Z" fill="#c9242b" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Vertical Wooden Floor Rib Cross-Beam (Left) -->
+    <polygon points="75,80 100,80 122,400 92,400" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="90,80 100,80 122,400 108,400" fill="#140a0c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Vertical Wooden Floor Rib Cross-Beam (Right) -->
+    <polygon points="300,80 325,80 308,400 278,400" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="300,80 310,80 292,400 278,400" fill="#140a0c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Center Keel Support Rib -->
+    <polygon points="192,80 208,80 208,400 192,400" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="194,145 206,145 206,285 194,285" fill="#c9242b" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Iron Rivets / Wooden Dowels on Left Rib -->
+    <circle cx="87" cy="110" r="5" fill="#140a0c" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="94" cy="174" r="5" fill="#140a0c" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="100" cy="238" r="5" fill="#140a0c" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="106" cy="305" r="5" fill="#140a0c" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="113" cy="370" r="5" fill="#140a0c" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Iron Rivets / Wooden Dowels on Right Rib -->
+    <circle cx="313" cy="110" r="5" fill="#140a0c" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="306" cy="174" r="5" fill="#140a0c" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="300" cy="238" r="5" fill="#140a0c" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="294" cy="305" r="5" fill="#140a0c" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="287" cy="370" r="5" fill="#140a0c" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Keel Pegs -->
+    <circle cx="200" cy="110" r="4" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="200" cy="174" r="4" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="200" cy="238" r="4" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="200" cy="305" r="4" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="200" cy="370" r="4" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Ominous Flat Wet Crimson Puddles & Reflections -->
+    <ellipse cx="145" cy="194" rx="14" ry="5" fill="#c9242b" stroke="#1b1410" stroke-width="4"/>
+    <ellipse cx="245" cy="328" rx="18" ry="6" fill="#c9242b" stroke="#1b1410" stroke-width="4"/>
+    <ellipse cx="65" cy="324" rx="12" ry="5" fill="#c9242b" stroke="#1b1410" stroke-width="4"/>
+    <polygon points="325,235 348,230 355,242 332,246" fill="#c9242b" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Top Rear Boat Cross-Beam (Framing the Deck Edge) -->
+    <path d="M 0,65 C 100,95 300,95 400,65 L 400,92 C 300,120 100,120 0,92 Z" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 0,82 C 100,110 300,110 400,82 L 400,92 C 300,120 100,120 0,92 Z" fill="#140a0c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 130,86 C 180,95 230,95 270,86 C 230,91 180,91 130,86 Z" fill="#c9242b" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+</svg>

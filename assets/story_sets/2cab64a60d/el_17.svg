@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <g stroke="#1b1410" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    
+    <!-- Left Broken Brick Wall Structure -->
+    <path d="M 15,400 L 20,210 L 12,180 L 40,150 L 80,165 L 75,230 L 85,260 L 70,400 Z" fill="#5a4232" />
+    <!-- Left Wall Top Highlight Face -->
+    <path d="M 12,180 L 40,150 L 80,165 L 72,180 L 35,170 Z" fill="#7a6650" />
+    <!-- Left Wall Shadow Face -->
+    <path d="M 35,170 L 72,180 L 75,230 L 38,210 Z" fill="#64483a" />
+
+    <!-- Right Pillar (Ghat Post) -->
+    <path d="M 315,400 L 320,180 L 305,165 L 310,130 L 355,120 L 375,140 L 365,180 L 375,400 Z" fill="#64483a" />
+    <!-- Right Pillar Decorative Top Head -->
+    <path d="M 310,130 C 310,85 355,85 355,120 C 335,125 320,125 310,130 Z" fill="#7a6650" />
+    <!-- Right Pillar Shadow Panel -->
+    <path d="M 320,180 L 305,165 L 310,130 L 328,132 L 325,185 L 315,400 L 330,400 L 340,185 Z" fill="#5a4232" />
+
+    <!-- Exposed Individual Bricks on Right Pillar -->
+    <rect x="340" y="195" width="22" height="11" rx="2" fill="#7a6650" />
+    <rect x="345" y="215" width="20" height="10" rx="2" fill="#5a4232" />
+    <rect x="338" y="235" width="25" height="12" rx="2" fill="#64483a" />
+    <rect x="342" y="270" width="22" height="11" rx="2" fill="#7a6650" />
+    <rect x="348" y="290" width="18" height="10" rx="2" fill="#5a4232" />
+
+    <!-- Exposed Individual Bricks on Left Wall -->
+    <rect x="30" y="225" width="20" height="10" rx="2" fill="#64483a" />
+    <rect x="45" y="245" width="22" height="11" rx="2" fill="#7a6650" />
+    <rect x="25" y="275" width="19" height="10" rx="2" fill="#5a4232" />
+    <rect x="35" y="310" width="24" height="12" rx="2" fill="#64483a" />
+
+    <!-- STAIRCASE STEPS (Top to Bottom) -->
+
+    <!-- Step 1 (Top Landing) -->
+    <!-- Tread -->
+    <path d="M 72,180 L 305,165 L 300,195 L 75,202 Z" fill="#7a6650" />
+    <!-- Riser -->
+    <path d="M 75,202 L 300,195 L 296,218 L 70,225 Z" fill="#5a4232" />
+
+    <!-- Step 2 -->
+    <!-- Tread -->
+    <path d="M 70,225 L 296,218 L 304,248 L 62,256 Z" fill="#64483a" />
+    <!-- Riser -->
+    <path d="M 62,256 L 304,248 L 310,272 L 54,281 Z" fill="#5a4232" />
+
+    <!-- Step 3 -->
+    <!-- Tread -->
+    <path d="M 54,281 L 310,272 L 318,308 L 45,317 Z" fill="#7a6650" />
+    <!-- Riser -->
+    <path d="M 45,317 L 318,308 L 325,335 L 35,345 Z" fill="#5a4232" />
+
+    <!-- Step 4 (Submerged Bottom Step) -->
+    <!-- Tread -->
+    <path d="M 35,345 L 325,335 L 335,375 L 25,385 Z" fill="#64483a" />
+    <!-- Riser -->
+    <path d="M 25,385 L 335,375 L 340,400 L 15,400 Z" fill="#5a4232" />
+
+    <!-- Moonlight / Lantern Yellow Highlights on Step Edges -->
+    <path d="M 130,221 L 240,214 L 238,218 L 132,224 Z" fill="#f1be3c" />
+    <path d="M 110,277 L 250,268 L 247,273 L 112,281 Z" fill="#f1be3c" />
+    <path d="M 90,341 L 260,330 L 257,336 L 92,346 Z" fill="#f1be3c" />
+
+    <!-- Cracks on Steps -->
+    <path d="M 140,182 L 155,198 L 150,202" fill="none" />
+    <path d="M 220,220 L 210,235 L 225,246" fill="none" />
+    <path d="M 100,283 L 115,295 L 108,306" fill="none" />
+
+    <!-- Broken Debris / Loose Bricks on Steps -->
+    <path d="M 250,238 L 270,235 L 274,244 L 252,246 Z" fill="#5a4232" />
+    <path d="M 80,300 L 98,296 L 102,307 L 82,310 Z" fill="#64483a" />
+
+    <!-- MOSS COVERAGE (Separate Organic Clumps) -->
+
+    <!-- Moss on Left Wall & Step 1 -->
+    <path d="M 18,200 Q 35,190 55,202 T 85,198 Q 70,215 50,210 T 20,218 Z" fill="#284c3a" />
+    
+    <!-- Moss Overhanging Step 2 Edge -->
+    <path d="M 62,240 Q 85,230 110,245 T 150,238 Q 135,260 100,258 T 58,255 Z" fill="#284c3a" />
+    <path d="M 75,248 Q 95,242 115,252 Q 95,262 75,258 Z" fill="#182b1d" />
+
+    <!-- Moss Patch Center Step 2 -->
+    <path d="M 180,216 Q 205,210 225,222 T 250,219 Q 240,232 210,230 T 175,225 Z" fill="#284c3a" />
+
+    <!-- Moss Draped Over Step 3 Edge -->
+    <path d="M 160,295 Q 190,285 225,300 T 275,290 Q 285,315 240,318 T 150,310 Z" fill="#284c3a" />
+    <path d="M 180,302 Q 210,295 240,308 Q 220,316 175,312 Z" fill="#182b1d" />
+
+    <!-- Moss on Right Pillar Base -->
+    <path d="M 295,260 Q 315,250 330,268 T 325,295 Q 305,290 298,275 Z" fill="#284c3a" />
+
+    <!-- Large Moss Bank at Step 4 / Water Edge -->
+    <path d="M 35,335 Q 70,325 105,340 T 160,332 Q 145,360 95,355 T 30,350 Z" fill="#284c3a" />
+
+    <!-- PITCH BLACK / DARK NIGHT WATER -->
+    <!-- Water body covering bottom of ghat (y=345 to 400) -->
+    <path d="M 0,352 C 60,342 120,360 180,348 C 240,336 310,358 400,344 L 400,400 L 0,400 Z" fill="#182b1d" />
+
+    <!-- Water Line Wave Trim -->
+    <path d="M 0,352 C 60,342 120,360 180,348 C 240,336 310,358 400,344" fill="none" stroke="#284c3a" stroke-width="6" />
+
+    <!-- Yellow Moonlight Reflections on Water Surface -->
+    <ellipse cx="190" cy="365" rx="35" ry="4" fill="#f1be3c" />
+    <ellipse cx="140" cy="377" rx="22" ry="3" fill="#f1be3c" />
+    <ellipse cx="230" cy="382" rx="45" ry="5" fill="#f1be3c" />
+    <ellipse cx="170" cy="391" rx="28" ry="3" fill="#f1be3c" />
+    <ellipse cx="280" cy="372" rx="18" ry="3" fill="#f1be3c" />
+
+    <!-- Dark Green Water Ripples -->
+    <path d="M 40,368 C 70,364 90,370 110,366" fill="none" stroke="#284c3a" stroke-width="4" />
+    <path d="M 270,360 C 300,355 330,362 360,358" fill="none" stroke="#284c3a" stroke-width="4" />
+    <path d="M 70,385 C 95,382 115,387 135,384" fill="none" stroke="#284c3a" stroke-width="4" />
+    <path d="M 230,394 C 270,390 300,396 340,391" fill="none" stroke="#284c3a" stroke-width="4" />
+
+  </g>
+</svg>

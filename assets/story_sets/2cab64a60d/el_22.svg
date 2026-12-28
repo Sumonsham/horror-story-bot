@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- Dead silent black water background slice -->
+  <path d="M 0 320 Q 200 310 400 320 L 400 400 L 0 400 Z" fill="#0a160d" stroke="#1b1410" stroke-width="5" />
+  
+  <!-- Water ripples / flat cel-shade lines -->
+  <path d="M 40 340 Q 150 335 260 345" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round" />
+  <path d="M 180 370 Q 280 365 380 375" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round" />
+  <path d="M 80 385 Q 160 380 240 388" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round" />
+
+  <!-- Main Wooden Boat Stern -->
+  <path d="M 60 400 
+           L 120 220 
+           Q 135 180 180 160 
+           L 320 160 
+           Q 370 170 380 200 
+           L 395 400 
+           Z" 
+        fill="#5a4232" stroke="#1b1410" stroke-width="6" />
+
+  <!-- Boat Stern Cel-Shade (Darker Wood Tone) -->
+  <path d="M 100 400 
+           L 135 240 
+           Q 145 200 180 185 
+           L 300 185 
+           Q 345 195 355 220 
+           L 375 400 
+           Z" 
+        fill="#284c3a" stroke="#1b1410" stroke-width="5" />
+
+  <!-- Curved Wooden Planks / Ribs (Horizontal Lines) -->
+  <path d="M 112 280 Q 200 270 362 285" fill="none" stroke="#1b1410" stroke-width="5" />
+  <path d="M 106 315 Q 200 305 367 320" fill="none" stroke="#1b1410" stroke-width="5" />
+  <path d="M 100 350 Q 200 340 372 355" fill="none" stroke="#1b1410" stroke-width="5" />
+
+  <!-- Vertical Stern Post / Timber Framing -->
+  <path d="M 330 180 L 335 400" fill="none" stroke="#1b1410" stroke-width="6" />
+  <path d="M 345 185 L 350 400" fill="none" stroke="#1b1410" stroke-width="5" />
+
+  <!-- Wooden Highlight / Edge Tone -->
+  <path d="M 125 210 Q 140 175 180 170 L 315 170 Q 355 178 368 200" fill="none" stroke="#7a6650" stroke-width="5" stroke-linecap="round" />
+
+  <!-- Interior Deck / Hull Shadow Area -->
+  <path d="M 140 215 
+           Q 160 190 200 185 
+           L 300 185 
+           Q 335 192 345 215 
+           L 320 220 
+           Q 280 200 200 205 
+           L 155 220 
+           Z" 
+        fill="#64483a" stroke="#1b1410" stroke-width="5" />
+
+  <!-- Metallic or Wooden Structural Bolt Details -->
+  <circle cx="150" cy="295" r="5" fill="#678299" stroke="#1b1410" stroke-width="4" />
+  <circle cx="230" cy="288" r="5" fill="#678299" stroke="#1b1410" stroke-width="4" />
+  <circle cx="310" cy="298" r="5" fill="#678299" stroke="#1b1410" stroke-width="4" />
+
+  <circle cx="130" cy="330" r="5" fill="#678299" stroke="#1b1410" stroke-width="4" />
+  <circle cx="220" cy="325" r="5" fill="#678299" stroke="#1b1410" stroke-width="4" />
+  <circle cx="325" cy="335" r="5" fill="#678299" stroke="#1b1410" stroke-width="4" />
+
+  <!-- Waterline Slaving / Foam Edge at Hull Base -->
+  <path d="M 55 395 Q 150 385 390 395" fill="none" stroke="#678299" stroke-width="4" stroke-linecap="round" />
+</svg>

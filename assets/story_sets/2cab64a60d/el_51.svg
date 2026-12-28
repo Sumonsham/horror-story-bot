@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Approaching boat bow crashing into a jagged stone pier in a Bengali cartoon night style -->
+  <g id="boat-and-pier">
+    
+    <!-- === BACKGROUND PIER & WATER EDGE (Dark Night Tones) === -->
+    
+    <!-- Distant water/bank base -->
+    <path d="M0,320 Q200,310 400,330 L400,400 L0,400 Z" fill="#141f18" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M0,340 Q150,325 400,350 L400,380 Q200,365 0,375 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- === JAGGED STONE PIER (Right Side, Crashing into) === -->
+    <g id="stone-pier">
+      <!-- Pier base shadow/dark layer -->
+      <path d="M220,400 L250,280 L320,260 L400,280 L400,400 Z" fill="#141f18" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+      
+      <!-- Main pier blocks -->
+      <path d="M240,400 L260,300 L330,280 L400,300 L400,400 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M260,300 L330,280 L310,340 L250,360 Z" fill="#141f18" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/> <!-- Cel shade -->
+
+      <!-- Jagged broken stone edges facing the impact -->
+      <polygon points="210,380 240,330 225,310 250,270 230,240 260,210 290,250 320,230 350,270 330,400" fill="#7a6650" stroke="#1b1410" stroke-width="6" stroke-linejoin="round"/>
+      
+      <!-- Stone facets and cracks -->
+      <polygon points="240,330 225,310 250,270 260,300" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+      <polygon points="250,270 230,240 260,210 290,250" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+      <polygon points="290,250 320,230 350,270 310,300" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+      
+      <!-- Stone cracks / detail lines -->
+      <path d="M260,210 L275,260 L250,310" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M320,230 L300,280 L330,330" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M230,240 L210,280" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+    </g>
+
+    <!-- === APPROACHING BOAT BOW (Left to Center, Bear Down) === -->
+    <g id="boat-bow">
+      <!-- Under hull shadow / depth -->
+      <path d="M-20,400 L60,370 L180,310 L260,280 L230,350 L100,400 Z" fill="#141f18" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+      <!-- Main wooden hull body (Warm Browns & Vibrant highlights) -->
+      <path d="M-10,360 Q80,330 180,270 L230,220 L240,245 L150,310 Q60,360 -10,380 Z" fill="#7a6650" stroke="#1b1410" stroke-width="6" stroke-linejoin="round"/>
+      
+      <!-- Hull side panel (Cel-shaded darker brown) -->
+      <path d="M0,380 Q80,350 160,300 L210,255 L230,220 L180,270 Q80,330 -10,360 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+      <!-- Wooden planks (Horizontal curved lines) -->
+      <path d="M10,370 Q90,340 170,290" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+      <path d="M-5,350 Q75,320 155,270" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+      <path d="M20,330 Q90,300 140,265" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+
+      <!-- Deck interior / gunwale -->
+      <path d="M180,270 L230,220 L215,205 L165,245 Z" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M165,245 L215,205 L195,195 L145,230 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+      <!-- Glowing warning accent / lantern reflection on hull (#e8992e) -->
+      <polygon points="120,315 150,300 135,285 110,300" fill="#e8992e" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    </g>
+
+    <!-- === SPLINTERED PROW & FLYING WOODEN SHARDS (Impact moment) === -->
+    <g id="splintered-prow">
+      <!-- Main broken prow tip crashing into the stone -->
+      <polygon points="230,220 270,190 245,235 255,250" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+      <polygon points="245,235 270,190 230,220" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+      <!-- Flying Splinters & Chunks (Separated sharp shapes) -->
+      <!-- Splinter 1 (Top right) -->
+      <polygon points="270,190 300,165 285,185" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+      
+      <!-- Splinter 2 (Mid air near impact) -->
+      <polygon points="260,210 295,225 275,235" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+      
+      <!-- Splinter 3 (Small sharp shard) -->
+      <polygon points="240,250 265,270 250,265" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+      <!-- Splinter 4 (Upper left flying) -->
+      <polygon points="220,200 245,170 235,205" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+      <!-- Splinter 5 (Tiny high fragment) -->
+      <polygon points="280,150 295,135 285,160" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+      <!-- Splinter 6 (Low impact debris) -->
+      <polygon points="225,275 255,290 240,285" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    </g>
+
+    <!-- === WATER SPLASH / FOAM AT IMPACT (Vivid touches) === -->
+    <g id="impact-foam">
+      <!-- Water splash bursts around the collision point -->
+      <path d="M210,260 Q230,240 250,270 Q270,250 280,280 Q250,300 220,280 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+      <circle cx="265" cy="235" r="8" fill="#e8992e" stroke="#1b1410" stroke-width="4"/>
+      <circle cx="235" cy="275" r="6" fill="#e8992e" stroke="#1b1410" stroke-width="4"/>
+      <circle cx="290" cy="210" r="5" fill="#e8992e" stroke="#1b1410" stroke-width="4"/>
+    </g>
+
+  </g>
+</svg>

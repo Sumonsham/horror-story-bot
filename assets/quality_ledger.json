@@ -157,5 +157,17 @@
   "faults": {},
   "vs_last": 4.0,
   "best10": 8.0
+ },
+ {
+  "at": "2026-12-28T06:12",
+  "kind": "horror",
+  "score": 7.0,
+  "severe": 0.06,
+  "faults": {
+   "story": 2,
+   "scale": 1
+  },
+  "vs_last": -1.0,
+  "best10": 8.0
  }
 ]

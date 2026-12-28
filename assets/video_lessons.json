@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-21T05:32",
-  "kind": "horror",
-  "score": 8.0,
-  "faults": {},
-  "notes": []
- },
- {
   "at": "2026-12-21T11:11",
   "kind": "horror",
   "score": 8.0,
@@ -128,5 +121,19 @@
   "score": 8.0,
   "faults": {},
   "notes": []
+ },
+ {
+  "at": "2026-12-28T06:12",
+  "kind": "horror",
+  "score": 7.0,
+  "faults": {
+   "story": 2,
+   "scale": 1
+  },
+  "notes": [
+   "Shows random objects and floor instead of the sinking boat scene.",
+   "Legs appear disproportionately massive relative to objects.",
+   "Shows a side view of the old man walking in a flashback instead of dialogue setting."
+  ]
  }
 ]

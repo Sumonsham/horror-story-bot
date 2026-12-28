@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <g id="muddy-flagstones">
+    <!-- Base Mud Layer -->
+    <path d="M 0 320 Q 100 310, 200 325 T 400 315 L 400 400 L 0 400 Z" fill="#0a130c" stroke="#1b1410" stroke-width="5" />
+    <path d="M 30 350 Q 120 340, 220 355 T 380 345 L 390 400 L 10 400 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" />
+
+    <!-- Broken Flagstone Slab 1 (Left Foreground) -->
+    <polygon points="15,310 135,290 120,385 10,390" fill="#425a72" stroke="#1b1410" stroke-width="5" />
+    <polygon points="25,315 125,298 115,375 20,380" fill="#5a4232" stroke="#1b1410" stroke-width="4" />
+    <!-- Slab 1 crack -->
+    <path d="M 60 305 L 75 340 L 50 365" fill="none" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Broken Flagstone Slab 2 (Center Back) -->
+    <polygon points="130,285 270,270 285,350 140,360" fill="#425a72" stroke="#1b1410" stroke-width="5" />
+    <polygon points="140,292 260,278 272,342 150,350" fill="#7a6650" stroke="#1b1410" stroke-width="4" />
+    <!-- Slab 2 broken edge & cel shade -->
+    <path d="M 180 280 L 195 320 L 230 310" fill="none" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Broken Flagstone Slab 3 (Right Foreground) -->
+    <polygon points="265,300 390,280 385,395 255,385" fill="#425a72" stroke="#1b1410" stroke-width="5" />
+    <polygon points="275,308 380,290 375,385 265,375" fill="#5a4232" stroke="#1b1410" stroke-width="4" />
+    <!-- Slab 3 texture/crack -->
+    <path d="M 320 300 L 305 345 L 350 370" fill="none" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Dislodged Small Slab Fragment -->
+    <polygon points="120,365 170,355 165,390 115,395" fill="#7a6650" stroke="#1b1410" stroke-width="4" />
+    <polygon points="125,370 162,362 158,385 120,388" fill="#5a4232" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Broken Wood Debris (Planks and Sticks) -->
+    <polygon points="80,335 150,320 155,330 85,345" fill="#64483a" stroke="#1b1410" stroke-width="5" />
+    <line x1="90" y1="337" x2="140" y2="327" stroke="#1b1410" stroke-width="4" />
+
+    <polygon points="200,340 285,325 288,335 203,350" fill="#5a4232" stroke="#1b1410" stroke-width="5" />
+    <line x1="210" y1="343" x2="275" y2="330" stroke="#1b1410" stroke-width="4" />
+
+    <polygon points="160,370 230,390 225,398 155,378" fill="#64483a" stroke="#1b1410" stroke-width="5" />
+    
+    <polygon points="235,310 250,370 242,372 227,312" fill="#64483a" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Reeds and Weeds (Bengali Marsh Vibe) -->
+    <!-- Reed Cluster 1 (Left) -->
+    <path d="M 35 390 Q 30 330, 15 280" fill="none" stroke="#284c3a" stroke-width="6" />
+    <path d="M 35 390 Q 30 330, 15 280" fill="none" stroke="#1b1410" stroke-width="5" />
+    
+    <path d="M 45 395 Q 45 325, 35 260" fill="none" stroke="#284c3a" stroke-width="5" />
+    <path d="M 45 395 Q 45 325, 35 260" fill="none" stroke="#1b1410" stroke-width="4" />
+
+    <path d="M 25 392 Q 15 340, 5 300" fill="none" stroke="#284c3a" stroke-width="4" />
+    <path d="M 25 392 Q 15 340, 5 300" fill="none" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Reed Cluster 2 (Center Crevices) -->
+    <path d="M 135 360 Q 140 310, 130 250" fill="none" stroke="#284c3a" stroke-width="5" />
+    <path d="M 135 360 Q 140 310, 130 250" fill="none" stroke="#1b1410" stroke-width="4" />
+
+    <path d="M 145 365 Q 155 315, 150 270" fill="none" stroke="#284c3a" stroke-width="4" />
+    <path d="M 145 365 Q 155 315, 150 270" fill="none" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Reed Cluster 3 (Right) -->
+    <path d="M 360 380 Q 370 320, 385 270" fill="none" stroke="#284c3a" stroke-width="6" />
+    <path d="M 360 380 Q 370 320, 385 270" fill="none" stroke="#1b1410" stroke-width="5" />
+
+    <path d="M 345 385 Q 350 330, 360 290" fill="none" stroke="#284c3a" stroke-width="4" />
+    <path d="M 345 385 Q 350 330, 360 290" fill="none" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Mud Patches & Puddles on Slabs -->
+    <path d="M 50 340 Q 65 330, 80 345 Q 70 360, 50 340 Z" fill="#0a130c" stroke="#1b1410" stroke-width="4" />
+    <path d="M 200 300 Q 220 295, 235 315 Q 215 320, 200 300 Z" fill="#0a130c" stroke="#1b1410" stroke-width="4" />
+    <path d="M 300 340 Q 330 335, 345 355 Q 315 365, 300 340 Z" fill="#0a130c" stroke="#1b1410" stroke-width="4" />
+  </g>
+</svg>

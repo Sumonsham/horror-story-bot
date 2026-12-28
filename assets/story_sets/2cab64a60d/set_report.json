@@ -1,0 +1,144 @@
+{
+ "ok": true,
+ "sets": [
+  {
+   "scene": 1,
+   "place": "inside traditional covered dinghy boat canopy",
+   "hour": 23.0,
+   "weather": "clear",
+   "file": "set_01.jpg"
+  },
+  {
+   "scene": 3,
+   "place": "ichamati canal river ghat",
+   "hour": 23.0,
+   "weather": "clear",
+   "file": "set_03.jpg"
+  },
+  {
+   "scene": 4,
+   "place": "inside boat canopy moving on canal",
+   "hour": 23.5,
+   "weather": "clear",
+   "file": "set_04.jpg"
+  },
+  {
+   "scene": 5,
+   "place": "ruined brick zamindari ghat",
+   "hour": 0.0,
+   "weather": "clear",
+   "file": "set_05.jpg"
+  },
+  {
+   "scene": 6,
+   "place": "narrow canal bend in dense fog",
+   "hour": 0.5,
+   "weather": "clear",
+   "file": "set_06.jpg"
+  },
+  {
+   "scene": 7,
+   "place": "inside boat canopy under flashlight beam",
+   "hour": 1.0,
+   "weather": "clear",
+   "file": "set_07.jpg"
+  },
+  {
+   "scene": 8,
+   "place": "boat forward opening under spotlight",
+   "hour": 1.2,
+   "weather": "clear",
+   "file": "set_08.jpg"
+  },
+  {
+   "scene": 9,
+   "place": "boat canopy interior on speeding river",
+   "hour": 1.5,
+   "weather": "clear",
+   "file": "set_09.jpg"
+  },
+  {
+   "scene": 10,
+   "place": "claustrophobic boat interior darkness",
+   "hour": 1.8,
+   "weather": "clear",
+   "file": "set_10.jpg"
+  },
+  {
+   "scene": 11,
+   "place": "boat interior pierced by red moon glow",
+   "hour": 2.0,
+   "weather": "clear",
+   "file": "set_11.jpg"
+  },
+  {
+   "scene": 12,
+   "place": "crimson boat interior chamber",
+   "hour": 2.0,
+   "weather": "clear",
+   "file": "set_12.jpg"
+  },
+  {
+   "scene": 13,
+   "place": "ruined river temple landing ghat",
+   "hour": 2.2,
+   "weather": "clear",
+   "file": "set_13.jpg"
+  },
+  {
+   "scene": 14,
+   "place": "impacted temple steps and cracked landing",
+   "hour": 2.2,
+   "weather": "clear",
+   "file": "set_14.jpg"
+  },
+  {
+   "scene": 15,
+   "place": "swirling canal vortex by temple stone ghat",
+   "hour": 2.5,
+   "weather": "clear",
+   "file": "set_15.jpg"
+  },
+  {
+   "scene": 16,
+   "place": "collapsing stone ghat at river canal edge",
+   "hour": 2.5,
+   "weather": "clear",
+   "file": "set_16.jpg"
+  },
+  {
+   "scene": 17,
+   "place": "muddy canal bank and misty paddy trail",
+   "hour": 3.0,
+   "weather": "clear",
+   "file": "set_17.jpg"
+  },
+  {
+   "scene": 19,
+   "place": "canal bank with police salvage shalti",
+   "hour": 12.0,
+   "weather": "clear",
+   "file": "set_19.jpg"
+  }
+ ],
+ "elements": {
+  "gemini": 35,
+  "procedural": 40
+ },
+ "dir": "/home/runner/work/horror-story-bot/horror-story-bot/assets/story_sets/2cab64a60d",
+ "vehicles": [
+  "choi-wala dinghy boat (covered country boat with arched bamboo canopy)",
+  "police wooden salvage boat (shalti)"
+ ],
+ "props": [
+  "hurricane lantern",
+  "earthen charcoal brazier (malsaa) with glowing embers",
+  "three-battery chrome flashlight",
+  "sacrificial curved blade (kharga) with engraved oil lamp symbol",
+  "ancient heavy brass ankle chain (nupur)",
+  "antique brass oil vessel (tel-pradeep)",
+  "surveyor's leather field bag",
+  "clay tea cup (bhaar)"
+ ],
+ "reference": true
+}

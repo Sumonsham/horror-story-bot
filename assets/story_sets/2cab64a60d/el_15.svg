@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- 1. INNER ARCHWAY DARK SHADOW (BACKGROUND VOID) -->
+  <path d="M 105 350 L 105 210 C 105 130, 150 100, 200 100 C 250 100, 295 130, 295 230 L 295 350 Z" 
+        fill="#182b1d" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <!-- Inner Arch Cel-Shade Shadow -->
+  <path d="M 105 210 C 105 130, 150 100, 200 100 C 225 100, 245 110, 255 125 C 210 120, 130 150, 125 240 L 125 350 L 105 350 Z" 
+        fill="#142218" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- 2. PLINTH AND STEPS (BASE TOUCHING Y=400) -->
+  <!-- Bottom Step -->
+  <path d="M 30 400 L 370 400 L 355 365 L 45 365 Z" 
+        fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Bottom Step Highlight Face -->
+  <path d="M 45 365 L 355 365 L 350 375 L 50 375 Z" 
+        fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  
+  <!-- Upper Step -->
+  <path d="M 55 365 L 345 365 L 335 335 L 65 335 Z" 
+        fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Upper Step Cel Shade -->
+  <path d="M 200 365 L 345 365 L 335 335 L 200 335 Z" 
+        fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- 3. PILLARS -->
+  <!-- Left Pillar Base -->
+  <path d="M 60 270 L 120 270 L 125 335 L 55 335 Z" 
+        fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Left Pillar Shaft -->
+  <path d="M 70 140 L 110 140 L 115 270 L 65 270 Z" 
+        fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Left Pillar Shaft Shadow -->
+  <path d="M 92 140 L 110 140 L 115 270 L 95 270 Z" 
+        fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Left Capital -->
+  <path d="M 60 125 L 120 125 L 125 140 L 55 140 Z" 
+        fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Right Pillar Base (Crumbled) -->
+  <path d="M 280 280 L 340 280 L 345 335 L 275 335 Z" 
+        fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Right Pillar Shaft (Jagged Top) -->
+  <path d="M 285 220 L 300 210 L 310 225 L 325 195 L 335 210 L 330 280 L 280 280 Z" 
+        fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- 4. MAIN ARCH STRUCTURE & SPANDREL -->
+  <!-- Outer Terracotta Arch Structure -->
+  <path d="M 55 125 C 55 45, 120 30, 200 30 C 280 30, 340 50, 345 140 L 325 140 C 320 100, 280 65, 200 65 C 130 65, 75 95, 75 140 L 55 140 Z" 
+        fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  
+  <!-- Right Side Crumbled Roof Edge -->
+  <path d="M 280 50 L 310 35 L 325 60 L 350 55 L 335 110 L 315 85 L 295 105 Z" 
+        fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Roof Cornice / Bengali Curved Eaves Detail -->
+  <path d="M 45 120 Q 200 15, 330 45 L 320 30 Q 200 5, 40 105 Z" 
+        fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- 5. INDIVIDUAL ARCH VOUSSOIRS (RADIAL BRICKS) -->
+  <path d="M 75 140 L 105 148 L 100 170 L 70 160 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M 78 120 L 108 132 L 103 150 L 73 138 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M 88 98 L 118 114 L 110 132 L 80 118 Z" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M 105 78 L 132 98 L 122 116 L 96 98 Z" fill="#f1be3c" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M 128 60 L 152 84 L 140 102 L 116 80 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M 155 48 L 176 75 L 162 92 L 142 68 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M 188 42 L 200 72 L 184 90 L 172 65 Z" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Keystone -->
+  <path d="M 195 25 L 215 25 L 210 65 L 190 65 Z" fill="#f1be3c" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M 212 43 L 228 68 L 214 90 L 200 70 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M 235 50 L 255 77 L 238 93 L 220 70 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M 260 62 L 282 86 L 264 104 L 244 82 Z" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M 280 80 L 302 100 L 284 120 L 265 100 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- 6. EXPOSED BRICKS & PEELING PLASTER DETAIL -->
+  <!-- Left Pillar Exposed Bricks Patch -->
+  <g>
+    <rect x="75" y="170" width="16" height="8" rx="2" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+    <rect x="93" y="170" width="14" height="8" rx="2" fill="#64483a" stroke="#1b1410" stroke-width="4"/>
+    <rect x="82" y="180" width="18" height="8" rx="2" fill="#64483a" stroke="#1b1410" stroke-width="4"/>
+    <rect x="75" y="190" width="14" height="8" rx="2" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+    <rect x="91" y="190" width="16" height="8" rx="2" fill="#f1be3c" stroke="#1b1410" stroke-width="4"/>
+  </g>
+
+  <!-- Crumbled Brick Stack on Right Broken Shaft -->
+  <g>
+    <rect x="300" y="180" width="18" height="9" rx="2" fill="#64483a" stroke="#1b1410" stroke-width="4"/>
+    <rect x="285" y="195" width="16" height="9" rx="2" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+    <rect x="303" y="195" width="18" height="9" rx="2" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+  </g>
+
+  <!-- Carved Terracotta Tiles / Wall Panels -->
+  <rect x="135" y="45" width="16" height="16" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+  <circle cx="143" cy="53" r="4" fill="#f1be3c" stroke="#1b1410" stroke-width="4"/>
+  
+  <rect x="250" y="55" width="16" height="16" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+  <circle cx="258" cy="63" r="4" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Structural Cracks -->
+  <path d="M 160 30 L 168 50 L 162 65 L 175 80" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 85 270 L 90 290 L 82 310" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- 7. HANGING VINTAGE LANTERN (NIGHT BENGALI ATMOSPHERE) -->
+  <!-- Chain -->
+  <path d="M 200 65 L 200 130" fill="none" stroke="#1b1410" stroke-width="4" stroke-dasharray="2 6" stroke-linecap="round"/>
+  <!-- Lantern Mount & Top -->
+  <path d="M 190 130 L 210 130 L 205 140 L 195 140 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Glowing Glass (Vivid Accent) -->
+  <path d="M 192 140 L 208 140 L 213 165 L 187 165 Z" fill="#f1be3c" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Inner Flame -->
+  <ellipse cx="200" cy="153" rx="4" ry="7" fill="#64483a" stroke="#1b1410" stroke-width="4"/>
+  <!-- Lantern Base -->
+  <path d="M 185 165 L 215 165 L 208 173 L 192 173 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 200 173 L 200 180" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- 8. OVERGROWN VINES AND LEAVES (RICH DETAILS) -->
+  <!-- Hanging Vine 1 (Right side ruin) -->
+  <path d="M 310 40 Q 290 80 320 120 T 300 190 T 315 250" fill="none" stroke="#1b1410" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 310 40 Q 290 80 320 120 T 300 190 T 315 250" fill="none" stroke="#182b1d" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Vine Leaves (Individual Shapes) -->
+  <!-- Leaf Group Right -->
+  <path d="M 315 90 C 330 85, 340 100, 325 105 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 295 110 C 280 115, 275 95, 290 95 Z" fill="#182b1d" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 315 135 C 335 135, 330 155, 310 150 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 305 165 C 285 160, 285 180, 300 180 Z" fill="#f1be3c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 310 210 C 330 210, 325 230, 305 225 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Vine Left Arch Overgrowth -->
+  <path d="M 50 110 Q 70 80 60 50" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 45 90 C 30 80, 40 65, 55 75 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 65 65 C 75 45, 90 60, 75 75 Z" fill="#182b1d" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 50 115 C 35 125, 30 105, 45 100 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Roots Crawling up Left Base -->
+  <path d="M 60 340 Q 80 310 65 280 T 80 250" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 60 340 Q 80 310 65 280 T 80 250" fill="none" stroke="#5a4232" stroke-width="3" stroke-linecap="round"/>
+  <!-- Moss tufts at base -->
+  <path d="M 50 335 Q 60 320 75 335 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 70 335 Q 85 322 95 335 Z" fill="#182b1d" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- 9. FALLEN DEBRIS AT BASE -->
+  <!-- Fallen Brick 1 -->
+  <path d="M 120 380 L 140 375 L 145 387 L 125 392 Z" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Fallen Brick 2 (Tilted) -->
+  <path d="M 290 380 L 310 385 L 305 396 L 285 391 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Chipped Stone Chunk -->
+  <path d="M 265 388 L 275 382 L 280 392 L 268 397 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- 10. WINTER FOG / MIST SWIRLS (SWALLOWING BASE & LOWER ARCH) -->
+  <!-- Stylized Flat 2D Fog Layer 1 (Background Low Mist) -->
+  <path d="M 20 395 C 60 365, 110 385, 150 370 C 190 355, 220 380, 270 365 C 320 350, 360 375, 385 360 L 390 400 L 15 400 Z" 
+        fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <!-- Stylized Flat 2D Fog Layer 2 (Foreground Swirls over Pillars) -->
+  <path d="M 30 388 C 70 388, 90 360, 130 368 C 170 376, 190 350, 230 360 C 270 370, 320 345, 375 375 L 375 400 L 30 400 Z" 
+        fill="#182b1d" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" opacity="0.9"/>
+
+  <!-- Mid-air Fog Tendril (Swirling through the archway) -->
+  <path d="M 85 305 C 120 285, 150 325, 190 300 C 230 275, 270 315, 310 290 C 330 278, 345 295, 360 285 C 350 305, 325 310, 300 305 C 260 325, 220 290, 180 315 C 140 335, 110 300, 75 320 Z" 
+        fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

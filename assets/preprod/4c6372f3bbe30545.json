@@ -1,0 +1,718 @@
+{
+ "era": "1980s",
+ "modern": true,
+ "scenes": [
+  {
+   "i": 0,
+   "world": "boat",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 23.5,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium shot inside the dark wooden boat canopy",
+   "staging": {
+    "people": {
+     "সুবিমল": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "নরাটর": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "none",
+    "shelter": true
+   },
+   "show": [
+    "narrow bamboo canopy",
+    "pitch black darkness",
+    "water dripping sound under floorboards"
+   ],
+   "variant": 67,
+   "angle": 0
+  },
+  {
+   "i": 1,
+   "world": "ghar",
+   "room": "flat",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 22.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "calm",
+   "camera": "wide shot of the Kolkata apartment room at night",
+   "staging": {
+    "people": {
+     "নরাটর": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "window",
+    "shelter": true
+   },
+   "show": [
+    "foggy window outside",
+    "warm yellow desk lamp",
+    "unlit room"
+   ],
+   "variant": 49,
+   "angle": 0
+  },
+  {
+   "i": 2,
+   "world": "pukur_ghat",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 23.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium shot of the misty river ghat and boat",
+   "staging": {
+    "people": {
+     "সুবিমল": {
+      "where": "roadside",
+      "posture": "stand",
+      "holds": "bag"
+     },
+     "ধীরেন": {
+      "where": "on_cot",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "fire",
+    "shelter": false
+   },
+   "show": [
+    "heavy white fog over muddy bank",
+    "coal fire malsha on bamboo platform",
+    "single covered wooden dinghy boat"
+   ],
+   "variant": 33,
+   "angle": 0
+  },
+  {
+   "i": 3,
+   "world": "boat",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 23.3,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "close up inside the moving boat under the canopy",
+   "staging": {
+    "people": {
+     "সুবিমল": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "ধীরেন": {
+      "where": "on_vehicle",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "fire",
+    "shelter": true
+   },
+   "show": [
+    "dim red glow of embers",
+    "thick river fog outside canopy",
+    "wooden boat gliding through water"
+   ],
+   "variant": 67,
+   "angle": 0
+  },
+  {
+   "i": 4,
+   "world": "pukur_ghat",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 23.8,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "wide shot showing the ruined brick ghat emerging from fog",
+   "staging": {
+    "people": {
+     "সুবিমল": {
+      "where": "on_vehicle",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "ধীরেন": {
+      "where": "on_vehicle",
+      "posture": "stand",
+      "holds": "stick"
+     },
+     "ভবানী": {
+      "where": "in_water_edge",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "lamp_post",
+    "shelter": false
+   },
+   "show": [
+    "ruined moss-covered brick landing ghat",
+    "flickering yellow oil lamp",
+    "spectral female figure on steps"
+   ],
+   "variant": 33,
+   "angle": 0
+  },
+  {
+   "i": 5,
+   "world": "boat",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 23.9,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium close-up inside the dark boat",
+   "staging": {
+    "people": {
+     "সুবিমল": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "ধীরেন": {
+      "where": "on_vehicle",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "none",
+    "shelter": true
+   },
+   "show": [
+    "dark narrow canal bend",
+    "freezing fog over dark water",
+    "icy grip on wrist"
+   ],
+   "variant": 67,
+   "angle": 0
+  },
+  {
+   "i": 6,
+   "world": "boat",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 0.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "close-up shot of the flashlight beam pointing at floorboards",
+   "staging": {
+    "people": {
+     "সুবিমল": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "torch"
+     },
+     "ধীরেন": {
+      "where": "on_vehicle",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "",
+    "shelter": true
+   },
+   "show": [
+    "three-battery Eveready flashlight beam",
+    "blood-stained sacrificial khara weapon",
+    "burning lamp symbol engraved on blade"
+   ],
+   "variant": 6,
+   "angle": 1
+  },
+  {
+   "i": 7,
+   "world": "boat",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 0.2,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "close-up on Dhiren's chained leg under torchlight",
+   "staging": {
+    "people": {
+     "সুবিমল": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "torch"
+     },
+     "ধীরেন": {
+      "where": "on_vehicle",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "",
+    "shelter": true
+   },
+   "show": [
+    "flashlight beam on Dhiren's leg",
+    "severe scars around ankle",
+    "iron shackles on skin"
+   ],
+   "variant": 32,
+   "angle": 2
+  },
+  {
+   "i": 8,
+   "world": "boat",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 0.4,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "wide shot looking down through floor gaps into dark water",
+   "staging": {
+    "people": {
+     "সুবিমল": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "ধীরেন": {
+      "where": "on_vehicle",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "none",
+    "shelter": true
+   },
+   "show": [
+    "dead coal malsha with ash",
+    "black bubbles rising in water",
+    "skeletal hands grasping boat bottom"
+   ],
+   "variant": 74,
+   "angle": 3
+  },
+  {
+   "i": 9,
+   "world": "boat",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 0.6,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium shot capturing Subimal reacting in terror inside the boat",
+   "staging": {
+    "people": {
+     "সুবিমল": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "ধীরেন": {
+      "where": "on_vehicle",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "none",
+    "shelter": true
+   },
+   "show": [
+    "Dhiren bowing with folded hands",
+    "heavy moss smell and tangled hair",
+    "invisible weight pressing down on shoulders"
+   ],
+   "variant": 43,
+   "angle": 4
+  },
+  {
+   "i": 10,
+   "world": "boat",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 0.8,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "close-up shot of the spectral figure appearing inside the boat",
+   "staging": {
+    "people": {
+     "সুবিমল": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "ভবানী": {
+      "where": "on_vehicle",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "moon",
+    "shelter": true
+   },
+   "show": [
+    "red moonlight piercing fog",
+    "tall shadowy figure in torn shroud",
+    "ghostly apparition inside canopy"
+   ],
+   "variant": 93,
+   "angle": 5
+  },
+  {
+   "i": 11,
+   "world": "boat",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 1.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "extreme close-up of Bhabani Devi's terrifying glowing eyes and nails",
+   "staging": {
+    "people": {
+     "সুবিমল": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "ভবানী": {
+      "where": "on_vehicle",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "moon",
+    "shelter": true
+   },
+   "show": [
+    "glowing fiery red coal eyes",
+    "black river water dripping from chin",
+    "long chisel-like fingernails digging into skin"
+   ],
+   "variant": 7,
+   "angle": 0
+  },
+  {
+   "i": 12,
+   "world": "pukur_ghat",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 1.2,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "fast-pacing wide shot of the boat rushing towards temple steps",
+   "staging": {
+    "people": {
+     "সুবিমল": {
+      "where": "on_vehicle",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "ধীরেন": {
+      "where": "on_vehicle",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "ভবানী": {
+      "where": "in_water_edge",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "lamp_post",
+    "shelter": false
+   },
+   "show": [
+    "ruined temple landing stage",
+    "clay coal malsha bowl",
+    "stone steps rushing closer"
+   ],
+   "variant": 33,
+   "angle": 0
+  },
+  {
+   "i": 13,
+   "world": "pukur_ghat",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 1.3,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "dynamic action shot of the boat crashing into the stone ghat",
+   "staging": {
+    "people": {
+     "সুবিমল": {
+      "where": "in_water_edge",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "ধীরেন": {
+      "where": "on_vehicle",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "ভবানী": {
+      "where": "in_water_edge",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "lamp_post",
+    "shelter": false
+   },
+   "show": [
+    "shattered wooden boat prow",
+    "heavy iron khara weapon",
+    "broken brass oil container smashing on stones"
+   ],
+   "variant": 13,
+   "angle": 1
+  },
+  {
+   "i": 14,
+   "world": "pukur_ghat",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 1.4,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "wide shot of the dark river vortex and sinking boat",
+   "staging": {
+    "people": {
+     "ধীরেন": {
+      "where": "in_water_edge",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "ভবানী": {
+      "where": "in_water_edge",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "none",
+    "shelter": false
+   },
+   "show": [
+    "extinguished brass lamp",
+    "swirling black water vortex",
+    "shattered boat sinking"
+   ],
+   "variant": 23,
+   "angle": 2
+  },
+  {
+   "i": 15,
+   "world": "pukur_ghat",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 1.5,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium shot of Dhiren being pulled into the dark water",
+   "staging": {
+    "people": {
+     "ধীরেন": {
+      "where": "in_water_edge",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "ভবানী": {
+      "where": "in_water_edge",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "none",
+    "shelter": false
+   },
+   "show": [
+    "long bluish hands choking Dhiren",
+    "Bhabani's form dragged into canal vortex",
+    "splintering wood of the boat"
+   ],
+   "variant": 1,
+   "angle": 3
+  },
+  {
+   "i": 16,
+   "world": "village_road",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 2.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "wide shot of Subimal crawling out of the riverbank into paddy fields",
+   "staging": {
+    "people": {
+     "সুবিমল": {
+      "where": "roadside",
+      "posture": "walk",
+      "holds": "none"
+     }
+    },
+    "light": "none",
+    "shelter": false
+   },
+   "show": [
+    "muddy riverbank",
+    "foggy paddy field trail",
+    "knee-deep sticky clay mud"
+   ],
+   "variant": 87,
+   "angle": 0
+  },
+  {
+   "i": 17,
+   "world": "ghar",
+   "room": "office",
+   "exterior": "station",
+   "establish": true,
+   "throne": false,
+   "hour": 8.0,
+   "weather": "clear",
+   "setpiece": "tea",
+   "shot_style": "calm",
+   "camera": "medium shot on Hasnabad police station verandah",
+   "staging": {
+    "people": {
+     "সুবিমল": {
+      "where": "veranda",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "daylight",
+    "shelter": true
+   },
+   "show": [
+    "soft morning sunlight",
+    "clay tea bhaad (cup)",
+    "police station verandah"
+   ],
+   "variant": 75,
+   "angle": 0
+  },
+  {
+   "i": 18,
+   "world": "pukur_ghat",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 12.0,
+   "weather": "clear",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium shot of the police salvage boat on the river under noon sun",
+   "staging": {
+    "people": {
+     "সুবিমল": {
+      "where": "on_vehicle",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "daylight",
+    "shelter": false
+   },
+   "show": [
+    "police salvage salti boat",
+    "rotting wooden boat wreck",
+    "ancient skeleton holding crushed brass oil container"
+   ],
+   "variant": 33,
+   "angle": 0
+  },
+  {
+   "i": 19,
+   "world": "ghar",
+   "room": "flat",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 23.0,
+   "weather": "clear",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "close-up inside Subimal's Kolkata bedroom focusing on the leather bag",
+   "staging": {
+    "people": {
+     "সুবিমল": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "bag"
+     }
+    },
+    "light": "lamp_post",
+    "shelter": true
+   },
+   "show": [
+    "bolted doors and windows",
+    "dimly lit yellow desk lamp",
+    "leather bag with burnt oil stain"
+   ],
+   "variant": 49,
+   "angle": 0
+  }
+ ],
+ "by": "gemini",
+ "key": "4c6372f3bbe30545"
+}
