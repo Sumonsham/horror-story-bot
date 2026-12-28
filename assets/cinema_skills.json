@@ -38,9 +38,9 @@
    "source_title": "Japanese horror",
    "url": "https://en.wikipedia.org/wiki/Japanese_horror",
    "day": "2026-12-08",
-   "used": 9,
+   "used": 10,
    "score": 0.0,
-   "last_used": "2026-12-24@14"
+   "last_used": "2026-12-28@14"
   },
   {
    "id": "c3c882e5a4",
@@ -52,9 +52,9 @@
    "source_title": "Rule of thirds",
    "url": "https://en.wikipedia.org/wiki/Rule_of_thirds",
    "day": "2026-12-10",
-   "used": 7,
+   "used": 8,
    "score": 0.0,
-   "last_used": "2026-12-24@20"
+   "last_used": "2026-12-28@14"
   },
   {
    "id": "a2824ba43c",
@@ -363,6 +363,47 @@
    "used": 1,
    "score": 0.0,
    "last_used": "2026-12-26@20"
+  },
+  {
+   "id": "7a947867ae",
+   "kind": "editing",
+   "name": "Occlusion Surface Match Stitching",
+   "how": "Drive the camera directly into an opaque, textureless surface—such as the back of an actor's dark garment, a doorway jamb, or a solid shadow—until the frame is entirely filled, then initiate the next take pulling away from a matching blocked surface. Align the direction of travel and shadow density across the transition in the edit timeline to simulate an unbroken single shot.",
+   "check": "Inspect the transition point to verify the cut is masked entirely within a momentary complete screen occlusion.",
+   "source": "wikipedia",
+   "source_title": "Wikipedia: Long take",
+   "url": "https://en.wikipedia.org/wiki/Long_take",
+   "day": "2026-12-28",
+   "used": 1,
+   "score": 0.0,
+   "last_used": "2026-12-28@14"
+  },
+  {
+   "id": "314990e72d",
+   "kind": "camera",
+   "name": "Continuous Multi-Plane Focus Staging",
+   "how": "Maintain a sustained, uncut camera take while choreographing subjects to move across distinct foreground, midground, and background zones. Rack focus fluidly from an immediate foreground detail to an advancing background threat, keeping both temporal and spatial continuity uninterrupted.",
+   "check": "Verify that a single continuous shot shifts optical focus between foreground and background subject planes without cutting.",
+   "source": "wikipedia",
+   "source_title": "Wikipedia: Long take",
+   "url": "https://en.wikipedia.org/wiki/Long_take",
+   "day": "2026-12-28",
+   "used": 1,
+   "score": 0.0,
+   "last_used": "2026-12-28@14"
+  },
+  {
+   "id": "dd882dc0ef",
+   "kind": "camera",
+   "name": "Inter-Spatial Continuous Threshold Tracking",
+   "how": "Follow a subject continuously as they traverse from exterior open grounds through narrow entry portals and into enclosed interior rooms within an uninterrupted take. Steer the camera smoothly through doorways and constricted passageways, compensating for changing spatial geometry and environmental light levels on the move.",
+   "check": "Observe that the camera crosses architectural boundaries between outside and inside environments in one unbroken shot.",
+   "source": "wikipedia",
+   "source_title": "Wikipedia: Long take",
+   "url": "https://en.wikipedia.org/wiki/Long_take",
+   "day": "2026-12-28",
+   "used": 0,
+   "score": 0.0
   }
  ],
  "days": {
@@ -469,6 +510,12 @@
   "2026-12-27": {
    "sources": [],
    "new": 0
+  },
+  "2026-12-28": {
+   "sources": [
+    "wikipedia"
+   ],
+   "new": 3
   }
  },
  "uses": {
@@ -695,6 +742,12 @@
    "a2824ba43c",
    "3990e88fef",
    "b667e2c5e1"
+  ],
+  "2026-12-28@14": [
+   "314990e72d",
+   "e89e4c9abf",
+   "c3c882e5a4",
+   "7a947867ae"
   ]
  },
  "studied": [
@@ -717,6 +770,8 @@
   "wiki:Jump scare",
   "writer:Mario Bava (Black Sabbath colour lighting)",
   "writer:Bengali film Bhooter Bhabishyat",
-  "wiki:Golden hour (photography)"
+  "wiki:Golden hour (photography)",
+  "wiki:Long take",
+  "writer:Ari Aster (Hereditary)"
  ]
 }
