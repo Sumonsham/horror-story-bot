@@ -24,9 +24,9 @@
    "source_title": "Japanese horror",
    "url": "https://en.wikipedia.org/wiki/Japanese_horror",
    "day": "2026-12-08",
-   "used": 15,
+   "used": 16,
    "score": 0.0,
-   "last_used": "2026-12-24@20"
+   "last_used": "2026-12-28@20"
   },
   {
    "id": "e89e4c9abf",
@@ -220,9 +220,9 @@
    "source_title": "Film noir",
    "url": "https://en.wikipedia.org/wiki/Film_noir",
    "day": "2026-12-18",
-   "used": 6,
+   "used": 7,
    "score": 0.0,
-   "last_used": "2026-12-25@14"
+   "last_used": "2026-12-28@20"
   },
   {
    "id": "e03ac57798",
@@ -234,9 +234,9 @@
    "source_title": "Film noir",
    "url": "https://en.wikipedia.org/wiki/Film_noir",
    "day": "2026-12-18",
-   "used": 3,
+   "used": 4,
    "score": 0.0,
-   "last_used": "2026-12-25@14"
+   "last_used": "2026-12-28@20"
   },
   {
    "id": "9533f89229",
@@ -402,8 +402,9 @@
    "source_title": "Wikipedia: Long take",
    "url": "https://en.wikipedia.org/wiki/Long_take",
    "day": "2026-12-28",
-   "used": 0,
-   "score": 0.0
+   "used": 1,
+   "score": 0.0,
+   "last_used": "2026-12-28@20"
   }
  ],
  "days": {
@@ -748,6 +749,12 @@
    "e89e4c9abf",
    "c3c882e5a4",
    "7a947867ae"
+  ],
+  "2026-12-28@20": [
+   "dd882dc0ef",
+   "d5870b45c4",
+   "e03ac57798",
+   "1c61710c85"
   ]
  },
  "studied": [
