@@ -1,18 +1,5 @@
 [
  {
-  "at": "2026-12-23T05:23",
-  "kind": "horror",
-  "score": 8.0,
-  "faults": {
-   "frame": 1,
-   "broken": 1
-  },
-  "notes": [
-   "Only bottom half of character visible due to cropping",
-   "Screen is completely blank grey static"
-  ]
- },
- {
   "at": "2026-12-23T10:58",
   "kind": "horror",
   "score": 8.0,
@@ -145,6 +132,23 @@
    "Character is standing outside by the carriage wheel instead of inside.",
    "Characters are standing outside on a road instead of being trapped inside.",
    "Character is walking outdoors next to a wheel instead of inside the carriage."
+  ]
+ },
+ {
+  "at": "2026-12-29T10:32",
+  "kind": "horror",
+  "score": 7.0,
+  "faults": {
+   "broken": 1,
+   "background": 1,
+   "mood": 2,
+   "weather": 1
+  },
+  "notes": [
+   "Frame is mostly dark and empty with no character visible.",
+   "Oversized ghostly figure behind the character looks pasted.",
+   "Horror scene rendered in bright daylight cartoon style.",
+   "Bright lighting ruins the spooky atmosphere of the ghost encounter."
   ]
  }
 ]

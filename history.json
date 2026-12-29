@@ -17267,11 +17267,11 @@
   "stats": {
    "likes": 0,
    "comments": 1,
-   "views": 21,
+   "views": 59,
    "length_s": 1067,
-   "yt_views": 21,
+   "yt_views": 59,
    "yt_analytics_wait": true,
-   "checked": "2026-12-28T08:34+00:00"
+   "checked": "2026-12-29T08:34+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -17284,13 +17284,7 @@
   "date": "2026-12-28T06:15+00:00",
   "lang": "bn",
   "slot": "2026-12-28@14",
-  "pending_comments": [
-   {
-    "id": "3634513440189737",
-    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1200806995933109",
-    "after": 1798518900.0
-   }
-  ],
+  "pending_comments": [],
   "pub_off": 0,
   "source": null,
   "idea_used": null,
@@ -17440,6 +17434,12 @@
    "yt_views": 2,
    "yt_analytics_wait": true,
    "checked": "2026-12-29T02:35+00:00"
+  },
+  "title_test": {
+   "result": "swapped",
+   "views_before": 6,
+   "at": "2026-12-29T08:34+00:00",
+   "thumb": true
   }
  },
  {
@@ -17613,10 +17613,6 @@
     "id": "2147774372521369",
     "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1839779603963165",
     "after": 1798605300.0
-   },
-   {
-    "id": "1839779603963165",
-    "text": "আপনি যদি ওই রাতে শুভাশিসের জায়গায় হতেন, গাড়ি থেকে কীভাবে পালাতেন? 😱\n\n📢 নতুন গল্পের খবর সবার আগে পেতে আমাদের Telegram চ্যানেলে যোগ দিন: https://t.me/dailyhorrorstory\n💬 গল্প নিয়ে রাতের আড্ডা: https://t.me/dailyhorroradda\n\n🗺️ বাংলার ভূতের মানচিত্র - আপনার জেলার গল্প খুঁজুন: https://sumonsham.github.io/horror-story-bot/map/"
    }
   ],
   "pub_off": 0,
@@ -17753,5 +17749,132 @@
   "diary": "লোকবিশ্বাস অনুযায়ী, পৌষ অমাবস্যার অন্ধকার রাতে কুয়াশাচ্ছন্ন গ্রামীণ মেঠো পথে বা খালে অপার্থিব শক্তির আনাগোনা বা অদ্ভুত শব্দের উপদ্রব বাড়ে বলে অনেকে মনে করেন।",
   "district": "bardhaman_p",
   "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-29-14.mp4"
+ },
+ {
+  "date": "2026-12-29T10:41+00:00",
+  "lang": "bn",
+  "slot": "2026-12-29@20",
+  "pending_comments": [
+   {
+    "id": "3094655994228950",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1170995529253126",
+    "after": 1798555500.0
+   },
+   {
+    "id": "3237515646453886",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1170995529253126",
+    "after": 1798626900.0
+   },
+   {
+    "id": "1170995529253126",
+    "text": "আপনার কি অমাবস্যার রাতে নিঝুম মাঠের মাঝে ভয় লেগেছে কখনো? 💀\n\n📢 নতুন গল্পের খবর সবার আগে পেতে আমাদের Telegram চ্যানেলে যোগ দিন: https://t.me/dailyhorrorstory\n💬 গল্প নিয়ে রাতের আড্ডা: https://t.me/dailyhorroradda\n\n🗺️ বাংলার ভূতের মানচিত্র - আপনার জেলার গল্প খুঁজুন: https://sumonsham.github.io/horror-story-bot/map/"
+   }
+  ],
+  "pub_off": 0,
+  "source": null,
+  "idea_used": null,
+  "trend_used": null,
+  "len_arm": null,
+  "listener_score": 5.0,
+  "fresh": null,
+  "style_pick": {
+   "sample": "style_sample_2.mp3",
+   "why": "story",
+   "also": null
+  },
+  "discovery_id": null,
+  "story_class": null,
+  "true_sources": null,
+  "crossover": null,
+  "opening": "flash",
+  "category": "karna",
+  "question_post": null,
+  "title_b": "অমাবস্যার রাতে খেজুর গাছের অভিশপ্ত রসচোর! 💀",
+  "theme": "a NEW story modelled on TODAY'S MODEL (the trending video described below)",
+  "format": "a listener's letter read out by the narrator, then the events play out",
+  "part": 0,
+  "continues": false,
+  "series_id": null,
+  "title": "পৌষ অমাবস্যার রসচোর | The Palm Sap Collector's Curse 💀",
+  "festival": null,
+  "summary": "পৌষ অমাবস্যার কনকনে ঠান্ডায় সরিষা গ্রামের এগারো নম্বর খেজুর গাছ থেকে রস চুরি করতে গিয়েছিল বাপ্পা আর টুবাই। কিন্তু সেখানে কাঁচা রসের বদলে গড়িয়ে পড়ল তাজা গরম রক্ত! দশ বছর আগের এক নৃশংস খুনের প্রতিশোধ কি আজ রাতে নেমে আসবে? শেষ পর্যন্ত দুই বন্ধু কি বেঁচে ফিরতে পারবে?",
+  "sequel_of": null,
+  "best_comment_id": null,
+  "special": "",
+  "viewer_story_id": null,
+  "classic_id": null,
+  "episode_summary": null,
+  "karna_origin": null,
+  "hidden": 0,
+  "mystery_answer": 0,
+  "facebook": "1170995529253126",
+  "youtube": "2WPu0DuTOAc",
+  "fb_reel": "3094655994228950",
+  "fb_story": "2227897117936102",
+  "fb_reel2": "3237515646453886",
+  "yt_short": "dtDOTGh9feE",
+  "thumb_src": "bot_repaired",
+  "timeline": {
+   "len": 679,
+   "parts": [
+    [
+     0,
+     "⚡ ঝলক"
+    ],
+    [
+     12,
+     "শুরু"
+    ],
+    [
+     47,
+     "পৌষের রাতে প্ল্যান"
+    ],
+    [
+     113,
+     "কুয়াশাঘেরা মেঠোপথ"
+    ],
+    [
+     163,
+     "সনাতন কাকুর সতর্কতা"
+    ],
+    [
+     234,
+     "গাছের কোঠরে গোপন ডায়েরি"
+    ],
+    [
+     312,
+     "গাছে জগন্নাথের প্রেতাত্মা"
+    ],
+    [
+     395,
+     "প্রেতাত্মার আক্রমণ"
+    ],
+    [
+     438,
+     "অভিশাপ ভঙ্গ"
+    ],
+    [
+     517,
+     "সনাতনের পাপাচার ও পরিণতি"
+    ],
+    [
+     597,
+     "অভিশপ্ত ভোর ও শিক্ষা"
+    ]
+   ]
+  },
+  "hook_style": "voice",
+  "diary": "লোকবিশ্বাস অনুযায়ী, অমাবস্যার রাতে অশুভ শক্তির প্রভাব বৃদ্ধি পায় এবং নির্জন খেজুর গাছ বা জলাশয়ের আশেপাশে অপার্থিব ঘটনার উপস্থিতি অনুভূত হয়। গ্রামবাংলার লোককথায় খেজুর গাছের রস সংগ্রহের সময় অশরীরী আত্মার অস্তিত্ব নিয়ে নানা প্রচলিত গল্প শোনা যায়।",
+  "district": "s24",
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-29-20.mp4"
+ },
+ {
+  "date": "2026-12-29T10:42+00:00",
+  "lang": "bn",
+  "kind": "old_short",
+  "from_video": "5qCbQQ3ee3I",
+  "title": "নোনা বিয়ের লগ্ন 😱 😱 #shorts",
+  "youtube": "phWhOzb-V1U",
+  "facebook": null
  }
 ]

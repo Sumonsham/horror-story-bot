@@ -189,5 +189,19 @@
   },
   "vs_last": -4.0,
   "best10": 8.0
+ },
+ {
+  "at": "2026-12-29T10:32",
+  "kind": "horror",
+  "score": 7.0,
+  "severe": 0.06,
+  "faults": {
+   "broken": 1,
+   "background": 1,
+   "mood": 2,
+   "weather": 1
+  },
+  "vs_last": 3.0,
+  "best10": 8.0
  }
 ]

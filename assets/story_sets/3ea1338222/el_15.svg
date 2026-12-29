@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Base Trampled Black Mud Foundation -->
+  <g stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Outermost Mud Spill Layer -->
+    <path d="M 25 340 C 20 310, 45 260, 95 230 C 145 200, 255 200, 310 230 C 365 260, 385 305, 375 345 C 365 385, 330 398, 280 400 L 110 400 C 60 398, 30 375, 25 340 Z" fill="#13261a" />
+    
+    <!-- Cel-shaded Raised Mud Edge -->
+    <path d="M 45 330 C 40 280, 85 225, 150 215 C 220 205, 305 220, 355 255 C 370 295, 355 350, 335 375 C 315 398, 275 400, 240 400 L 140 400 C 90 398, 50 365, 45 330 Z" fill="#284c3a" />
+
+    <!-- Trampled Earth Rings (Brown Night Soil) -->
+    <path d="M 65 315 C 60 250, 120 230, 200 230 C 285 230, 340 260, 335 320 C 330 375, 270 395, 195 395 C 120 395, 70 365, 65 315 Z" fill="#5a4232" />
+    <path d="M 85 320 C 80 270, 130 245, 200 245 C 270 245, 315 270, 315 320 C 315 365, 260 385, 195 385 C 135 385, 90 360, 85 320 Z" fill="#64483a" />
+
+    <!-- Open Muddy Center (Dark Hollow) -->
+    <ellipse cx="198" cy="322" rx="68" ry="38" fill="#13261a" />
+    <path d="M 150 325 C 150 305, 175 295, 205 295 C 235 295, 250 310, 245 325 C 240 340, 220 350, 190 350 C 165 350, 150 340, 150 325 Z" fill="#284c3a" />
+    <ellipse cx="192" cy="324" rx="32" ry="16" fill="#13261a" />
+
+    <!-- Mud Chunks Splattered in Center -->
+    <ellipse cx="180" cy="318" rx="8" ry="4" fill="#5a4232" />
+    <ellipse cx="215" cy="330" rx="9" ry="5" fill="#5a4232" />
+    <ellipse cx="195" cy="336" rx="6" ry="3" fill="#64483a" />
+    
+    <!-- Outer Scattered Mud Clods -->
+    <ellipse cx="60" cy="365" rx="14" ry="7" fill="#13261a" />
+    <ellipse cx="345" cy="360" rx="15" ry="8" fill="#13261a" />
+    <circle cx="105" cy="235" r="7" fill="#13261a" />
+    <circle cx="295" cy="230" r="8" fill="#13261a" />
+    <ellipse cx="125" cy="400" rx="16" ry="6" fill="#284c3a" />
+    <ellipse cx="280" cy="398" rx="18" ry="5" fill="#284c3a" />
+  </g>
+
+  <!-- Flattened, Trampled Straw and Broken Stalks Layer -->
+  <!-- Back/Upper Arc Straw -->
+  <g stroke="#1b1410" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Deep Mud-Stained Under-Straw -->
+    <polygon points="120,225 155,220 160,228 122,235" fill="#64483a" />
+    <polygon points="150,215 190,212 188,220 148,224" fill="#64483a" />
+    <polygon points="210,212 255,218 252,226 208,220" fill="#64483a" />
+    <polygon points="245,222 285,232 280,240 242,230" fill="#64483a" />
+    <polygon points="90,245 130,238 132,246 92,254" fill="#64483a" />
+    
+    <!-- Mid-Tone Flattened Stalks -->
+    <polygon points="95,235 145,242 143,249 93,242" fill="#7a6650" />
+    <polygon points="135,224 178,232 176,239 133,231" fill="#7a6650" />
+    <polygon points="170,218 222,224 220,232 168,226" fill="#7a6650" />
+    <polygon points="215,220 268,230 265,238 212,228" fill="#7a6650" />
+    <polygon points="255,230 305,246 301,254 251,238" fill="#7a6650" />
+    
+    <!-- Moonlit Bright Straw (Top Highlights) -->
+    <polygon points="110,228 152,232 150,237 108,233" fill="#ffef94" />
+    <polygon points="182,220 230,223 229,228 181,225" fill="#ffef94" />
+    <polygon points="238,226 282,236 280,242 236,231" fill="#ffef94" />
+
+    <!-- Left Flank Straw (Criss-crossed & Trampled) -->
+    <polygon points="52,295 108,272 112,279 56,303" fill="#64483a" />
+    <polygon points="45,320 115,290 118,298 48,328" fill="#7a6650" />
+    <polygon points="50,312 102,290 105,296 53,318" fill="#ffef94" />
+    <polygon points="58,275 118,265 120,273 60,283" fill="#7a6650" />
+    <polygon points="70,260 122,282 118,289 66,267" fill="#64483a" />
+    <polygon points="75,263 115,280 113,285 73,268" fill="#ffef94" />
+    <polygon points="38,340 102,326 100,334 36,348" fill="#64483a" />
+    <polygon points="45,348 118,332 116,340 43,356" fill="#7a6650" />
+    <polygon points="55,346 105,335 103,340 53,351" fill="#ffef94" />
+    <polygon points="50,368 125,355 123,364 48,377" fill="#64483a" />
+    <polygon points="62,382 138,362 140,370 64,390" fill="#7a6650" />
+    <polygon points="70,380 128,365 126,371 68,386" fill="#ffef94" />
+
+    <!-- Right Flank Straw (Radiating & Broken) -->
+    <polygon points="345,285 288,268 285,276 342,293" fill="#64483a" />
+    <polygon points="352,305 282,282 279,290 349,313" fill="#7a6650" />
+    <polygon points="340,303 290,286 288,292 338,309" fill="#ffef94" />
+    <polygon points="338,268 278,260 276,268 336,276" fill="#7a6650" />
+    <polygon points="325,255 275,272 278,280 328,263" fill="#64483a" />
+    <polygon points="318,258 282,271 280,277 316,264" fill="#ffef94" />
+    <polygon points="355,335 292,322 290,330 353,343" fill="#64483a" />
+    <polygon points="350,348 278,330 276,338 348,356" fill="#7a6650" />
+    <polygon points="338,346 288,332 286,338 336,352" fill="#ffef94" />
+    <polygon points="342,370 272,354 270,362 340,378" fill="#64483a" />
+    <polygon points="330,385 258,365 256,373 328,393" fill="#7a6650" />
+    <polygon points="318,382 268,368 266,374 316,388" fill="#ffef94" />
+
+    <!-- Forefront Straw Border (Bottom Ring Edge, Touching Base) -->
+    <!-- Tangled Muddy Base Layer -->
+    <polygon points="108,390 178,375 180,383 110,398" fill="#64483a" />
+    <polygon points="290,392 218,374 216,382 288,400" fill="#64483a" />
+    <polygon points="135,385 205,382 204,391 134,394" fill="#7a6650" />
+    <polygon points="190,382 265,384 265,393 190,391" fill="#7a6650" />
+    <polygon points="145,386 195,384 194,389 144,391" fill="#ffef94" />
+    <polygon points="202,385 252,386 252,391 202,390" fill="#ffef94" />
+    
+    <!-- Overlapping Stalks Pointing to Base -->
+    <polygon points="160,372 175,400 167,400 152,374" fill="#7a6650" />
+    <polygon points="172,378 185,400 178,400 165,379" fill="#ffef94" />
+    <polygon points="225,372 212,400 220,400 233,374" fill="#7a6650" />
+    <polygon points="238,375 248,400 241,400 231,377" fill="#64483a" />
+
+    <!-- Flattened Broken Straw Stems Intruding Into Center Mud -->
+    <!-- Left Stems poking inward -->
+    <polygon points="112,305 168,312 167,318 111,311" fill="#7a6650" />
+    <polygon points="120,307 158,312 157,316 119,311" fill="#ffef94" />
+    <polygon points="125,335 165,330 166,336 126,341" fill="#64483a" />
+    <polygon points="132,320 172,324 171,329 131,325" fill="#7a6650" />
+    <polygon points="136,322 165,325 164,328 135,325" fill="#ffef94" />
+
+    <!-- Right Stems poking inward -->
+    <polygon points="282,308 225,314 226,320 283,314" fill="#7a6650" />
+    <polygon points="275,310 235,314 236,318 276,314" fill="#ffef94" />
+    <polygon points="270,332 230,328 229,334 269,338" fill="#64483a" />
+    <polygon points="262,320 220,323 221,328 263,325" fill="#7a6650" />
+    <polygon points="255,322 228,324 229,327 256,325" fill="#ffef94" />
+
+    <!-- Top Edge of Mud Hole Stems poking downward -->
+    <polygon points="175,248 182,282 176,283 169,249" fill="#64483a" />
+    <polygon points="195,246 193,285 187,285 189,246" fill="#7a6650" />
+    <polygon points="193,252 192,278 189,278 190,252" fill="#ffef94" />
+    <polygon points="212,248 205,284 211,285 218,249" fill="#7a6650" />
+    <polygon points="214,255 209,280 212,281 217,256" fill="#ffef94" />
+    
+    <!-- Stray Crushed Straw Inside Mud Center -->
+    <polygon points="172,338 202,344 200,349 170,343" fill="#64483a" />
+    <polygon points="190,305 224,302 225,307 191,310" fill="#7a6650" />
+    <polygon points="196,306 218,304 219,307 197,309" fill="#ffef94" />
+    <polygon points="178,326 198,332 196,336 176,330" fill="#5a4232" />
+
+    <!-- Scattered Broken Twigs & Bent Bits around Perimeter -->
+    <!-- Bent Straw Knots -->
+    <polyline points="92,270 106,262 120,268" fill="none" stroke="#ffef94" stroke-width="4" />
+    <polyline points="278,266 295,260 306,272" fill="none" stroke="#ffef94" stroke-width="4" />
+    <polyline points="78,338 92,346 104,336" fill="none" stroke="#7a6650" stroke-width="4" />
+    <polyline points="302,342 316,348 328,336" fill="none" stroke="#7a6650" stroke-width="4" />
+    <polyline points="168,382 180,374 194,380" fill="none" stroke="#ffef94" stroke-width="4" />
+
+    <!-- Small Crushed Straw Chaff Dots/Blades -->
+    <polygon points="148,262 158,265 156,269 146,266" fill="#ffef94" />
+    <polygon points="234,264 246,262 247,266 235,268" fill="#ffef94" />
+    <polygon points="115,355 125,358 123,362 113,359" fill="#ffef94" />
+    <polygon points="272,358 284,356 285,360 273,362" fill="#ffef94" />
+    <polygon points="142,300 150,306 147,309 139,303" fill="#7a6650" />
+    <polygon points="248,302 256,298 258,302 250,306" fill="#7a6650" />
+  </g>
+</svg>
