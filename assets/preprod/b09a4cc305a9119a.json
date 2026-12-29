@@ -1,0 +1,587 @@
+{
+ "era": "modern",
+ "modern": true,
+ "scenes": [
+  {
+   "i": 0,
+   "world": "ghar",
+   "room": "studio",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 23.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium shot of the vintage tape recorder playing under dim amber light",
+   "staging": {
+    "people": {
+     "narrator": {
+      "where": "at_counter",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "vintage radio audio tape machine",
+    "old audio cassettes on the desk",
+    "flickering warm desk lamp",
+    "open diary with handwritten notes"
+   ],
+   "variant": 13,
+   "angle": 0
+  },
+  {
+   "i": 1,
+   "world": "village_road",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 18.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "wide tracking shot of a couple walking through thick fog",
+   "staging": {
+    "people": {
+     "রীনা": {
+      "where": "roadside",
+      "posture": "walk",
+      "holds": "bag"
+     },
+     "জালাল": {
+      "where": "roadside",
+      "posture": "walk",
+      "holds": "bag"
+     },
+     "চাচা": {
+      "where": "roadside",
+      "posture": "stand",
+      "holds": "stick"
+     }
+    },
+    "light": "none",
+    "shelter": false
+   },
+   "show": [
+    "dense white winter fog",
+    "narrow dirt path between bushes",
+    "distant hazy village huts"
+   ],
+   "variant": 62,
+   "angle": 0
+  },
+  {
+   "i": 2,
+   "world": "zamindar_bari",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 19.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium establishing shot of the dark mansion entrance with a glowing lamp",
+   "staging": {
+    "people": {
+     "রাবেয়া বেগম": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "lantern"
+     },
+     "রীনা": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "জালাল": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "massive weathered wooden gate",
+    "brass hurricane lamp on porch",
+    "cracked lime-plastered pillars"
+   ],
+   "variant": 57,
+   "angle": 0
+  },
+  {
+   "i": 3,
+   "world": "ghar",
+   "room": "bedroom",
+   "exterior": "zamindar_bari",
+   "establish": true,
+   "throne": false,
+   "hour": 20.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "low angle medium shot focusing under the wooden bed frame",
+   "staging": {
+    "people": {
+     "রীনা": {
+      "where": "on_floor",
+      "posture": "squat",
+      "holds": "none"
+     },
+     "জালাল": {
+      "where": "on_cot",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "large wooden four-poster bed",
+    "clay cooking pot under the bed",
+    "broken red wax seal",
+    "fallen silver toe ring"
+   ],
+   "variant": 52,
+   "angle": 0
+  },
+  {
+   "i": 4,
+   "world": "ghar",
+   "room": "bedroom",
+   "exterior": "zamindar_bari",
+   "establish": false,
+   "throne": false,
+   "hour": 24.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "close-up on the trembling wooden floorboards as cold draft blows",
+   "staging": {
+    "people": {
+     "রীনা": {
+      "where": "on_cot",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "জালাল": {
+      "where": "on_cot",
+      "posture": "lie",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "fog seeping through wooden wall cracks",
+    "flickering hurricane lamp casting long shadows",
+    "rough wooden floorboards"
+   ],
+   "variant": 39,
+   "angle": 1
+  },
+  {
+   "i": 5,
+   "world": "ghar",
+   "room": "bedroom",
+   "exterior": "zamindar_bari",
+   "establish": false,
+   "throne": false,
+   "hour": 0.5,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "extreme close-up shot reaching into the dark space beneath the bed",
+   "staging": {
+    "people": {
+     "রীনা": {
+      "where": "on_floor",
+      "posture": "squat",
+      "holds": "lantern"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "broken clay pot shards",
+    "thick coarse sea salt",
+    "blood-stained carved silver anklet"
+   ],
+   "variant": 29,
+   "angle": 2
+  },
+  {
+   "i": 6,
+   "world": "ghar",
+   "room": "bedroom",
+   "exterior": "zamindar_bari",
+   "establish": true,
+   "throne": false,
+   "hour": 1.0,
+   "weather": "wind",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium over-the-shoulder shot as the mother-in-law rushes in angrily",
+   "staging": {
+    "people": {
+     "রাবেয়া বেগম": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "রীনা": {
+      "where": "on_floor",
+      "posture": "squat",
+      "holds": "bag"
+     },
+     "জালাল": {
+      "where": "on_cot",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "handful of coarse salt",
+    "bloody silver anklet in palm",
+    "wide swinging wooden bedroom door"
+   ],
+   "variant": 11,
+   "angle": 3,
+   "_again": true
+  },
+  {
+   "i": 7,
+   "world": "ghar",
+   "room": "bedroom",
+   "exterior": "zamindar_bari",
+   "establish": false,
+   "throne": false,
+   "hour": 1.5,
+   "weather": "storm",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "wide dark shot showing the room plunging into absolute shadow",
+   "staging": {
+    "people": {
+     "জালাল": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "রীনা": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "none",
+    "shelter": true
+   },
+   "show": [
+    "unlit matchstick bending like soft dough",
+    "pitch black darkness swallowing the lantern light",
+    "rattling wooden wall planks"
+   ],
+   "variant": 74,
+   "angle": 4
+  },
+  {
+   "i": 8,
+   "world": "village_courtyard",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 2.0,
+   "weather": "wind",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium shot of the trio hammering desperately against the heavy front door",
+   "staging": {
+    "people": {
+     "জালাল": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "রীনা": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "রাবেয়া বেগম": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "massive locked mahogany courtyard gate",
+    "heavy iron door bolts",
+    "flickering hurricane lamp on wall bracket"
+   ],
+   "variant": 94,
+   "angle": 0
+  },
+  {
+   "i": 9,
+   "world": "ghar",
+   "room": "bedroom",
+   "exterior": "zamindar_bari",
+   "establish": false,
+   "throne": false,
+   "hour": 2.5,
+   "weather": "wind",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "wide dynamic shot capturing the mother being hurled into the wooden wall",
+   "staging": {
+    "people": {
+     "রাবেয়া বেগম": {
+      "where": "open_ground",
+      "posture": "run",
+      "holds": "none"
+     },
+     "জালাল": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "রীনা": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "moon",
+    "shelter": true
+   },
+   "show": [
+    "shattered terracotta shards on floor",
+    "scattered coarse salt grains",
+    "long ghostly dark hair lifting up the mother-in-law"
+   ],
+   "variant": 52,
+   "angle": 0
+  },
+  {
+   "i": 10,
+   "world": "village_courtyard",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 3.0,
+   "weather": "clear",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium close-up shot of the terrifying vengeful spirit bathed in blue moonlight",
+   "staging": {
+    "people": {
+     "জালাল": {
+      "where": "open_ground",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "রীনা": {
+      "where": "open_ground",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "moon",
+    "shelter": true
+   },
+   "show": [
+    "pale blue moonlight cutting through broken window slats",
+    "greenish moss-skinned female entity",
+    "bleeding dark eyes"
+   ],
+   "variant": 94,
+   "angle": 0
+  },
+  {
+   "i": 11,
+   "world": "village_courtyard",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 3.5,
+   "weather": "clear",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium tracking shot of the spirit hovering above the ground revealing past horrors",
+   "staging": {
+    "people": {
+     "জালাল": {
+      "where": "open_ground",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "moon",
+    "shelter": true
+   },
+   "show": [
+    "floating strands of jet-black ghost hair",
+    "mossy decaying skin texture",
+    "glowing bloody tear tracks"
+   ],
+   "variant": 50,
+   "angle": 1
+  },
+  {
+   "i": 12,
+   "world": "ghar",
+   "room": "bedroom",
+   "exterior": "zamindar_bari",
+   "establish": false,
+   "throne": false,
+   "hour": 4.0,
+   "weather": "wind",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "high angle shot of the floor collapsing as hair drags the mother into the dark gap",
+   "staging": {
+    "people": {
+     "জালাল": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "রাবেয়া বেগম": {
+      "where": "on_floor",
+      "posture": "lie",
+      "holds": "none"
+     }
+    },
+    "light": "moon",
+    "shelter": true
+   },
+   "show": [
+    "splitting wooden floor planks",
+    "glowing red abyss beneath the floor",
+    "torn red sari fabric in husband's hand"
+   ],
+   "variant": 52,
+   "angle": 0
+  },
+  {
+   "i": 13,
+   "world": "zamindar_bari",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 5.0,
+   "weather": "fog",
+   "setpiece": "bench",
+   "shot_style": "reverent",
+   "camera": "wide desolate shot of the ancestral courtyard at freezing foggy dawn",
+   "staging": {
+    "people": {
+     "জালাল": {
+      "where": "veranda",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "রীনা": {
+      "where": "doorway",
+      "posture": "walk",
+      "holds": "bag"
+     }
+    },
+    "light": "daylight",
+    "shelter": true
+   },
+   "show": [
+    "withered dried flower garland",
+    "fading blue dawn sky over courtyard",
+    "abandoned portable cassette recorder on bench"
+   ],
+   "variant": 57,
+   "angle": 0
+  },
+  {
+   "i": 14,
+   "world": "village_road",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 5.5,
+   "weather": "fog",
+   "setpiece": "busstop",
+   "shot_style": "tense",
+   "camera": "medium action shot of the bride waving frantically at the coming bus in the fog",
+   "staging": {
+    "people": {
+     "রীনা": {
+      "where": "roadside",
+      "posture": "run",
+      "holds": "bag"
+     }
+    },
+    "light": "daylight",
+    "shelter": false
+   },
+   "show": [
+    "yellow headlights cutting through highway fog",
+    "distant approaching rural bus",
+    "muddy footprints on asphalt road"
+   ],
+   "variant": 62,
+   "angle": 0
+  },
+  {
+   "i": 15,
+   "world": "ghar",
+   "room": "studio",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 22.0,
+   "weather": "clear",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "wide establishing shot of the radio station archive room at late night",
+   "staging": {
+    "people": {
+     "narrator": {
+      "where": "at_counter",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "archived audio cassette tapes in wooden rack",
+    "flickering table lamp in radio office",
+    "manila envelope marked with evidence"
+   ],
+   "variant": 13,
+   "angle": 0
+  }
+ ],
+ "by": "gemini",
+ "key": "b09a4cc305a9119a"
+}

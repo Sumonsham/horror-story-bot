@@ -97,7 +97,7 @@
  },
  "anirban": {
   "motif": "dark sitar drone",
-  "stories": 3
+  "stories": 4
  },
  "rini": {
   "motif": "soft eerie music box melody",
@@ -361,7 +361,7 @@
  },
  "haran": {
   "motif": "slow harmonium chord",
-  "stories": 4
+  "stories": 5
  },
  "arka roy": {
   "motif": "low tanpura drone",
@@ -837,6 +837,34 @@
  },
  "jagannath": {
   "motif": "bansuri flute soft",
+  "stories": 1
+ },
+ "soumyo": {
+  "motif": "low cello drone",
+  "stories": 1
+ },
+ "debjit": {
+  "motif": "single piano note reverb",
+  "stories": 1
+ },
+ "meher": {
+  "motif": "gentle santoor melody",
+  "stories": 1
+ },
+ "rina": {
+  "motif": "bansuri flute soft",
+  "stories": 1
+ },
+ "jalal": {
+  "motif": "glass wind chimes",
+  "stories": 1
+ },
+ "kashem": {
+  "motif": "bansuri flute soft",
+  "stories": 1
+ },
+ "rabeya": {
+  "motif": "low tanpura drone",
   "stories": 1
  }
 }

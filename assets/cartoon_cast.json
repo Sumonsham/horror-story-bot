@@ -15118,5 +15118,393 @@
    "missing_fields": [],
    "complete": false
   }
+ },
+ "499b3901c804": {
+  "name": "Rina",
+  "look": "A 19-year-old newlywed Bengali woman with large expressive black eyes, long braided hair, wearing a red saree covered by a dark green woolen coat, carrying a compact cassette recorder.",
+  "design": {
+   "skin": [
+    110,
+    150,
+    196
+   ],
+   "skin_dark": [
+    80,
+    112,
+    150
+   ],
+   "hair": [
+    22,
+    22,
+    26
+   ],
+   "hair_style": "bun",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    40,
+    40,
+    180
+   ],
+   "shirt_dark": [
+    31,
+    31,
+    140
+   ],
+   "lower": [
+    40,
+    40,
+    180
+   ],
+   "shawl": [
+    70,
+    120,
+    190
+   ],
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 0.94,
+   "build": 0.9,
+   "sari": true
+  },
+  "evidence": [
+   "মহিলা, তরুণ",
+   "hair: bun / braid",
+   "hair colour: black",
+   "saree (রং লেখা আছে)",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "large expressive black eyes",
+    "long braided hair",
+    "wearing a red saree covered by a dark green woolen coat"
+   ],
+   "not_drawn": [
+    "carrying a compact cassette recorder"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "a12a37d51112": {
+  "name": "Jalal",
+  "look": "A 28-year-old villager with short dark hair, wearing a grey kurta and a brown woolen shawl around his shoulders, carrying a worried facial expression.",
+  "design": {
+   "skin": [
+    98,
+    136,
+    182
+   ],
+   "skin_dark": [
+    70,
+    100,
+    138
+   ],
+   "hair": [
+    22,
+    22,
+    26
+   ],
+   "hair_style": "short",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    130,
+    132,
+    136
+   ],
+   "shirt_dark": [
+    101,
+    102,
+    106
+   ],
+   "lower": [
+    60,
+    70,
+    82
+   ],
+   "shawl": [
+    40,
+    70,
+    110
+   ],
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 0.92,
+   "build": 1.0,
+   "hem": 52,
+   "sleeve": "long"
+  },
+  "evidence": [
+   "পুরুষ, প্রাপ্তবয়স্ক",
+   "kurta",
+   "shawl",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "short dark hair",
+    "wearing a grey kurta",
+    "a brown woolen shawl around his shoulders"
+   ],
+   "not_drawn": [
+    "carrying a worried facial expression"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "21bf3aceab87": {
+  "name": "Kashem",
+  "look": "A 65-year-old rural grocery shopkeeper with a grey beard, wearing a faded cotton shirt and a checkered gamcha draped over his shoulder.",
+  "design": {
+   "skin": [
+    110,
+    150,
+    196
+   ],
+   "skin_dark": [
+    80,
+    112,
+    150
+   ],
+   "hair": [
+    225,
+    228,
+    230
+   ],
+   "hair_style": "bald",
+   "beard": [
+    150,
+    154,
+    160
+   ],
+   "moustache": null,
+   "shirt": [
+    210,
+    214,
+    218
+   ],
+   "shirt_dark": [
+    170,
+    175,
+    180
+   ],
+   "lower": [
+    196,
+    200,
+    204
+   ],
+   "shawl": null,
+   "feet": [
+    40,
+    48,
+    60
+   ],
+   "height": 1.0,
+   "build": 1.05,
+   "beard_len": "short",
+   "hem": 22,
+   "sleeve": "elbow"
+  },
+  "evidence": [
+   "পুরুষ, বৃদ্ধ",
+   "beard: 'grey beard'",
+   "shirt",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "a grey beard",
+    "wearing a faded cotton shirt"
+   ],
+   "not_drawn": [
+    "a checkered gamcha draped over his shoulder"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "1456cf55a2f1": {
+  "name": "Rabeya",
+  "look": "A stern 60-year-old matriarch in a deep red traditional saree, harsh unblinking eyes, holding a brass lantern with a cold, sinister composure, Standing at the threshold holding a brass hurricane lantern was mother-in-law Rabeya Begum. She wore an old red sari, her eyes fixed in a hard, rigid gaze.",
+  "design": {
+   "skin": [
+    106,
+    144,
+    186
+   ],
+   "skin_dark": [
+    78,
+    108,
+    146
+   ],
+   "hair": [
+    200,
+    204,
+    210
+   ],
+   "hair_style": "bun",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    30,
+    28,
+    140
+   ],
+   "shirt_dark": [
+    23,
+    21,
+    109
+   ],
+   "lower": [
+    30,
+    28,
+    140
+   ],
+   "shawl": [
+    215,
+    218,
+    222
+   ],
+   "feet": [
+    40,
+    48,
+    60
+   ],
+   "height": 0.9,
+   "build": 0.88,
+   "sari": true,
+   "carry": "lantern"
+  },
+  "evidence": [
+   "মহিলা, বৃদ্ধ",
+   "saree (রং লেখা আছে)",
+   "carries a lantern",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "harsh unblinking eyes",
+    "holding a brass lantern",
+    "her eyes fixed in a hard"
+   ],
+   "not_drawn": [
+    "a cold",
+    "sinister composure",
+    "rigid gaze"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "1ca4bc4e2a5c": {
+  "name": "Meher",
+  "look": "A horrifying vengeful spirit with decayed green-moss skin, hollow bleeding eyes, razor sharp teeth, long unkempt black hair floating in air, wearing a blood-stained silver anklet, Suspended against the courtyard wall was a tall female figure—her skin slimy and green like rotting moss, thick red blood weeping from her eyes, wearing the matching cursed anklet on her foot, with sharp demonic fangs inside her maw!",
+  "design": {
+   "skin": [
+    196,
+    206,
+    214
+   ],
+   "skin_dark": [
+    156,
+    164,
+    171
+   ],
+   "hair": [
+    22,
+    22,
+    26
+   ],
+   "hair_style": "open_long",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    60,
+    50,
+    160
+   ],
+   "shirt_dark": [
+    40,
+    34,
+    120
+   ],
+   "lower": [
+    60,
+    50,
+    160
+   ],
+   "shawl": [
+    70,
+    120,
+    190
+   ],
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 1.07,
+   "build": 0.9,
+   "sari": true,
+   "ghost": true,
+   "alpha": 0.78,
+   "float": 16.0,
+   "ink": [
+    60,
+    40,
+    50
+   ],
+   "glow_eyes": [
+    40,
+    40,
+    240
+   ],
+   "pale": true,
+   "mist": true
+  },
+  "evidence": [
+   "মহিলা, তরুণ",
+   "hair: messy",
+   "hair colour: black",
+   "ghost: see-through, floating, glowing eyes",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "decayed green-moss skin",
+    "hollow bleeding eyes",
+    "long unkempt black hair floating in air",
+    "Suspended against the courtyard wall was a tall female figure—her skin slimy",
+    "thick red blood weeping from her eyes"
+   ],
+   "not_drawn": [
+    "razor sharp teeth",
+    "wearing a blood-stained silver anklet",
+    "green like rotting moss",
+    "wearing the matching cursed anklet on her foot",
+    "sharp demonic fangs inside her maw!"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
  }
 }

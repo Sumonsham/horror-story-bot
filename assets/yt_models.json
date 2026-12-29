@@ -7127,10 +7127,674 @@
     "plot_two_lines": "A group of boys attempts to steal palm sap from a tree, but they are repeatedly thwarted and terrorized by a ghost. The ghost eventually forces them to serve it, leading to a series of comedic and spooky encounters.",
     "not_our_kind": false
    }
+  },
+  "2026-12-30@14": {
+   "id": "A6FHhap4pfo",
+   "title": "ভূতুড়ে ট্রেন — Part 1",
+   "views": 1912819,
+   "day": "2026-12-30",
+   "blueprint": {
+    "premise_kind": "a group of friends encounters a mysterious local who warns them of a recurring supernatural event, which they ignore to their peril",
+    "structure": [
+     "three friends arrive at a desolate, foggy railway station at night",
+     "an elderly station master with a lantern warns them to leave before 9:15 PM",
+     "the friends are confused and question the urgency of the warning",
+     "the station master reveals a tragic history of a past accident at that time",
+     "the friends dismiss the warning as superstition and decide to wait in the waiting room",
+     "the station master insists they lock the door and not open it for anyone",
+     "the friends enter the waiting room and lock the door",
+     "they joke about the strange old man, feeling safe inside",
+     "a train approaches, creating an eerie atmosphere",
+     "a ghostly entity appears outside the locked door, trying to get in",
+     "the entity breaks through the door, revealing its terrifying form",
+     "the friends are confronted by the ghost, realizing the warning was real"
+    ],
+    "hook": "the sudden, urgent warning from a mysterious, authoritative figure in a dark, atmospheric setting",
+    "setting": "a desolate, foggy railway station at night",
+    "era": "modern",
+    "mood": "eerie, suspenseful, foreboding",
+    "pacing": "slow build-up with a sudden, intense climax",
+    "characters": [
+     {
+      "role": "station master (ghost)",
+      "gender": "male",
+      "age": 60,
+      "build": "thin",
+      "height": "average",
+      "skin": "brown",
+      "hair": "short white hair",
+      "face": "white beard, stern expression",
+      "clothes": "khaki uniform, cap",
+      "colours": [
+       "#C2B280",
+       "#4B3621"
+      ],
+      "accessories": "handheld bell, lantern",
+      "manner": "urgent, authoritative, slightly ominous",
+      "ghost_form": "pale, gaunt face with hollow, dark eyes, tattered uniform"
+     },
+     {
+      "role": "three friends",
+      "gender": "male",
+      "age": 22,
+      "build": "average",
+      "height": "average",
+      "skin": "wheatish",
+      "hair": "short black, messy",
+      "face": "clean-shaven, expressive",
+      "clothes": "casual hoodies, leather jackets, jeans",
+      "colours": [
+       "#008080",
+       "#000000",
+       "#800000"
+      ],
+      "accessories": "none",
+      "manner": "curious, skeptical, increasingly fearful"
+     }
+    ],
+    "places": [
+     {
+      "name": "railway station platform",
+      "look": "damp, concrete platform, dim yellow overhead lights, railway tracks, fog"
+     },
+     {
+      "name": "waiting room",
+      "look": "wooden interior, old benches, locked wooden door, dim lighting"
+     }
+    ],
+    "vehicles": [
+     {
+      "name": "train",
+      "look": "old, rusted, dimly lit, approaching through thick fog"
+     }
+    ],
+    "props": [
+     {
+      "name": "hurricane lantern",
+      "look": "classic metal frame, glowing red light"
+     },
+     {
+      "name": "handheld bell",
+      "look": "small, brass, used for signaling"
+     }
+    ],
+    "look": "2D anime-style, vibrant but dark color palette, clean outlines, dramatic lighting and shading",
+    "backgrounds": [
+     {
+      "place": "railway station",
+      "layers": "foggy sky, distant train lights, station roof, platform, tracks",
+      "colours": [
+       "#2F4F4F",
+       "#708090",
+       "#FFFF00"
+      ],
+      "light": "dim yellow overhead lamps, red lantern light",
+      "moving": "thick, swirling fog"
+     }
+    ],
+    "board": [
+     {
+      "t": "0:00",
+      "shot": "wide",
+      "place": "platform",
+      "who": "friends and station master",
+      "action": "station master approaches, warning them",
+      "camera": "still"
+     },
+     {
+      "t": "0:01",
+      "shot": "medium",
+      "place": "platform",
+      "who": "station master",
+      "action": "station master rings bell and holds lantern",
+      "camera": "pan"
+     },
+     {
+      "t": "0:03",
+      "shot": "close",
+      "place": "platform",
+      "who": "station master",
+      "action": "station master speaks urgently",
+      "camera": "still"
+     },
+     {
+      "t": "0:05",
+      "shot": "medium",
+      "place": "platform",
+      "who": "friends",
+      "action": "friends listen, confused",
+      "camera": "still"
+     },
+     {
+      "t": "0:07",
+      "shot": "wide",
+      "place": "platform",
+      "who": "station master",
+      "action": "station master gestures to the tracks",
+      "camera": "push-in"
+     },
+     {
+      "t": "0:09",
+      "shot": "medium",
+      "place": "platform",
+      "who": "friends",
+      "action": "friends look at each other",
+      "camera": "still"
+     },
+     {
+      "t": "0:10",
+      "shot": "close",
+      "place": "platform",
+      "who": "friends",
+      "action": "one friend questions the situation",
+      "camera": "still"
+     },
+     {
+      "t": "0:12",
+      "shot": "medium",
+      "place": "platform",
+      "who": "friends",
+      "action": "friends discuss the oddity",
+      "camera": "still"
+     },
+     {
+      "t": "0:14",
+      "shot": "medium",
+      "place": "platform",
+      "who": "friends",
+      "action": "friend speaks to station master",
+      "camera": "still"
+     },
+     {
+      "t": "0:16",
+      "shot": "medium",
+      "place": "platform",
+      "who": "station master",
+      "action": "station master stops and looks at them",
+      "camera": "still"
+     },
+     {
+      "t": "0:18",
+      "shot": "close",
+      "place": "platform",
+      "who": "station master",
+      "action": "station master explains the history",
+      "camera": "still"
+     },
+     {
+      "t": "0:20",
+      "shot": "medium",
+      "place": "platform",
+      "who": "friends",
+      "action": "friends look concerned",
+      "camera": "still"
+     },
+     {
+      "t": "0:22",
+      "shot": "wide",
+      "place": "platform",
+      "who": "station master",
+      "action": "station master continues speaking",
+      "camera": "still"
+     },
+     {
+      "t": "0:24",
+      "shot": "medium",
+      "place": "platform",
+      "who": "friends",
+      "action": "friends look at the approaching train",
+      "camera": "still"
+     },
+     {
+      "t": "0:26",
+      "shot": "wide",
+      "place": "platform",
+      "who": "station master",
+      "action": "station master points to waiting room",
+      "camera": "still"
+     },
+     {
+      "t": "0:28",
+      "shot": "medium",
+      "place": "platform",
+      "who": "friends",
+      "action": "friends walk towards waiting room",
+      "camera": "pan"
+     },
+     {
+      "t": "0:30",
+      "shot": "close",
+      "place": "platform",
+      "who": "station master",
+      "action": "station master gives final warning",
+      "camera": "still"
+     },
+     {
+      "t": "0:32",
+      "shot": "medium",
+      "place": "platform",
+      "who": "friends",
+      "action": "friends enter waiting room",
+      "camera": "still"
+     },
+     {
+      "t": "0:34",
+      "shot": "medium",
+      "place": "waiting room",
+      "who": "friends",
+      "action": "friends lock the door",
+      "camera": "still"
+     },
+     {
+      "t": "0:36",
+      "shot": "close",
+      "place": "waiting room",
+      "who": "friends",
+      "action": "friends laugh, dismissing fear",
+      "camera": "still"
+     },
+     {
+      "t": "0:38",
+      "shot": "medium",
+      "place": "waiting room",
+      "who": "friends",
+      "action": "friends sit down",
+      "camera": "still"
+     },
+     {
+      "t": "0:40",
+      "shot": "wide",
+      "place": "waiting room",
+      "who": "friends",
+      "action": "friends look at the door",
+      "camera": "still"
+     },
+     {
+      "t": "0:42",
+      "shot": "close",
+      "place": "waiting room",
+      "who": "friends",
+      "action": "door starts shaking",
+      "camera": "still"
+     },
+     {
+      "t": "0:44",
+      "shot": "medium",
+      "place": "waiting room",
+      "who": "friends",
+      "action": "friends huddle in fear",
+      "camera": "still"
+     },
+     {
+      "t": "0:46",
+      "shot": "close",
+      "place": "waiting room",
+      "who": "ghost",
+      "action": "ghost appears through the door",
+      "camera": "still"
+     }
+    ],
+    "why_watched": "it effectively uses atmosphere and suspense to build a classic, relatable horror scenario",
+    "plot_two_lines": "three friends at a station are warned by an old man about a ghost train that appears at 9:15 PM. They ignore him, lock themselves in a room, and are eventually terrorized by the entity.",
+    "not_our_kind": false
+   }
+  },
+  "2026-12-30@20": {
+   "id": "WPWJTkp6L98",
+   "title": "সতীনের ঘরে শাকচুন্নী | Shakchunni Bhuter Golpo | Bangla Cartoon | Story Bird",
+   "views": 299117,
+   "day": "2026-12-30",
+   "blueprint": {
+    "premise_kind": "a newly married husband brings home a second wife, and the spirit of his tortured first wife haunts the household.",
+    "structure": [
+     "A man brings home a new bride, praising her beauty.",
+     "A green-skinned evil female spirit observes from a tree, plotting to torture the new bride.",
+     "The mother-in-law gifts old jewelry to the new bride, who questions its origins.",
+     "The husband dismisses the new bride's questions and tells her to finish household chores.",
+     "The spirit enters the house and torments the new bride by duplicating household events.",
+     "The husband visits the local shopkeeper and learns about the husband's past cruelty towards his first wife.",
+     "The spirit continues harassing the new bride with hair growth curses and mysterious occurrences.",
+     "A confrontation occurs when the spirit reveals herself to expose the husband's abusive past.",
+     "The family confronts the husband, and the spirit demands justice and reconciliation.",
+     "The husband and mother-in-law apologize, and the spirits finally find peace."
+    ],
+    "hook": "A warning screen about adult-oriented horror content immediately sets a suspenseful tone before the story begins.",
+    "setting": "rural village house, daytime and nighttime",
+    "era": "modern village setting",
+    "mood": "suspenseful, eerie, dramatic",
+    "pacing": "moderate narrative progression with dialogue-heavy interactions",
+    "characters": [
+     {
+      "role": "new bride",
+      "gender": "female",
+      "age": 22,
+      "build": "slender",
+      "height": "average",
+      "skin": "wheatish",
+      "hair": "long black hair, covered with a blue veil",
+      "face": "round face with expressive eyes",
+      "clothes": "blue saree with red border, flower garland",
+      "colours": [
+       "#2196F3",
+       "#F44336",
+       "#FFFFFF"
+      ],
+      "accessories": "traditional bangles and earrings",
+      "manner": "innocent, frightened, curious",
+      "ghost_form": null
+     },
+     {
+      "role": "husband",
+      "gender": "male",
+      "age": 28,
+      "build": "average",
+      "height": "average",
+      "skin": "wheatish",
+      "hair": "short black hair, neat beard",
+      "face": "sharp features, proud expression",
+      "clothes": "green kurta, colorful turban, gold chain, flower garland",
+      "colours": [
+       "#4CAF50",
+       "#9C27B0",
+       "#FFEB3B"
+      ],
+      "accessories": "gold necklace, gem-studded turban",
+      "manner": "arrogant, dismissive",
+      "ghost_form": null
+     },
+     {
+      "role": "mother-in-law",
+      "gender": "female",
+      "age": 55,
+      "build": "average",
+      "height": "short",
+      "skin": "wheatish",
+      "hair": "grey hair tied in a neat bun",
+      "face": "mature face with wrinkles",
+      "clothes": "red saree with yellow blouse",
+      "colours": [
+       "#F44336",
+       "#FFEB3B"
+      ],
+      "accessories": "gold earrings, bangles",
+      "manner": "dominant, strict",
+      "ghost_form": null
+     },
+     {
+      "role": "evil spirit (first wife / jalal's first wife)",
+      "gender": "female",
+      "age": 26,
+      "build": "slender",
+      "height": "tall",
+      "skin": "light green",
+      "hair": "long curly black hair",
+      "face": "sharp ears, glowing red eyes, pointy teeth",
+      "clothes": "pink draped cloth",
+      "colours": [
+       "#8BC34A",
+       "#E91E63"
+      ],
+      "accessories": "golden armlets and bangles",
+      "manner": "creepy, hovering, mischievous",
+      "ghost_form": "green skin, glowing red eyes, pointed ears, fangs, hair that can grow infinitely"
+     },
+     {
+      "role": "shopkeeper (chacha)",
+      "gender": "male",
+      "age": 60,
+      "build": "stout",
+      "height": "average",
+      "skin": "wheatish",
+      "hair": "grey beard and hair",
+      "face": "wise, weathered face",
+      "clothes": "green tunic, lungi",
+      "colours": [
+       "#009688",
+       "#FFFFFF"
+      ],
+      "accessories": "none",
+      "manner": "elderly, observant, advising",
+      "ghost_form": null
+     }
+    ],
+    "places": [
+     {
+      "name": "rural village house",
+      "look": "tin-roofed mud house with wooden doors, barred windows, front courtyard with flowering bushes, clay cooking stove inside the kitchen, wooden shelves with pottery and brass utensils."
+     },
+     {
+      "name": "village grocery shop",
+      "look": "small shop front labeled 'Rafiq Enterprise' with shelves stacked with grocery items, sacks of rice, baskets of eggs, and wooden counter."
+     }
+    ],
+    "vehicles": [],
+    "props": [
+     {
+      "name": "jewelry box",
+      "look": "red cardboard box with gold floral patterns containing traditional gold necklaces and bangles."
+     },
+     {
+      "name": "clay salt pot",
+      "look": "small earthen pot with lid and Bengali inscription 'লবণ' (salt)."
+     },
+     {
+      "name": "cooking knife (boti)",
+      "look": "traditional curved blade mounted on a wooden base for cutting vegetables."
+     }
+    ],
+    "look": "2D digital cartoon animation with clean black outlines, flat shading, and vibrant background environments.",
+    "backgrounds": [
+     {
+      "place": "village exterior daytime",
+      "layers": "blue sky with clouds / palm and banyan trees / tin-roofed mud houses / earthen courtyard with flowers",
+      "colours": [
+       "#2196F3",
+       "#4CAF50",
+       "#8D6E63",
+       "#FFEB3B"
+      ],
+      "light": "bright daylight",
+      "moving": "swaying leaves and passing clouds"
+     },
+     {
+      "place": "village exterior night",
+      "layers": "dark starry sky / distant mountains / silhouetted trees / low huts",
+      "colours": [
+       "#1A237E",
+       "#0D47A1",
+       "#263238"
+      ],
+      "light": "moonlight and star glow",
+      "moving": "twinkling stars"
+     }
+    ],
+    "board": [
+     {
+      "t": "00:04",
+      "shot": "wide",
+      "place": "village exterior",
+      "who": "none",
+      "action": "Establishing shot of palm tree, blue sky, and rooftops.",
+      "camera": "still"
+     },
+     {
+      "t": "00:06",
+      "shot": "medium",
+      "place": "house courtyard",
+      "who": "husband, new bride, mother-in-law",
+      "action": "Husband and new bride arrive at the house; mother-in-law greets them at the doorway.",
+      "camera": "still"
+     },
+     {
+      "t": "00:10",
+      "shot": "close-up",
+      "place": "house courtyard",
+      "who": "new bride",
+      "action": "New bride looks shy and surprised while being welcomed.",
+      "camera": "still"
+     },
+     {
+      "t": "00:16",
+      "shot": "close-up",
+      "place": "house courtyard",
+      "who": "husband",
+      "action": "Husband speaks to his mother praising the bride.",
+      "camera": "still"
+     },
+     {
+      "t": "00:20",
+      "shot": "wide",
+      "place": "house courtyard",
+      "who": "mother-in-law, husband, new bride",
+      "action": "The trio converses outside the house near the wooden bench.",
+      "camera": "still"
+     },
+     {
+      "t": "00:36",
+      "shot": "medium",
+      "place": "banyan tree",
+      "who": "evil spirit",
+      "action": "Green-skinned evil spirit sits on a tree branch, glaring with glowing red eyes.",
+      "camera": "still"
+     },
+     {
+      "t": "01:05",
+      "shot": "medium",
+      "place": "bedroom",
+      "who": "mother-in-law, new bride",
+      "action": "Mother-in-law brings a red box of jewelry and hands it to the new bride.",
+      "camera": "still"
+     },
+     {
+      "t": "01:28",
+      "shot": "medium",
+      "place": "bedroom",
+      "who": "husband, mother-in-law, new bride",
+      "action": "Husband enters the bedroom and scolds the new bride for asking too many questions.",
+      "camera": "still"
+     },
+     {
+      "t": "02:06",
+      "shot": "medium",
+      "place": "bedroom",
+      "who": "new bride",
+      "action": "New bride stands before the mirror admiring her jewelry when the spirit appears in the reflection.",
+      "camera": "still"
+     },
+     {
+      "t": "02:22",
+      "shot": "medium",
+      "place": "bedroom",
+      "who": "husband, new bride, mother-in-law",
+      "action": "New bride screams in fear; husband and mother-in-law rush in and dismiss her claims.",
+      "camera": "still"
+     },
+     {
+      "t": "03:33",
+      "shot": "medium",
+      "place": "village path",
+      "who": "mother-in-law, shopkeeper",
+      "action": "Mother-in-law talks to a villager outside about treating the new bride strictly.",
+      "camera": "still"
+     },
+     {
+      "t": "06:30",
+      "shot": "medium",
+      "place": "kitchen",
+      "who": "new bride",
+      "action": "New bride cooks in the kitchen while the spirit watches through the window.",
+      "camera": "still"
+     },
+     {
+      "t": "07:14",
+      "shot": "medium",
+      "place": "kitchen",
+      "who": "new bride",
+      "action": "Salt pot mysteriously moves and opens by itself, startling the new bride.",
+      "camera": "still"
+     },
+     {
+      "t": "09:21",
+      "shot": "medium",
+      "place": "dining room",
+      "who": "husband, mother-in-law, new bride",
+      "action": "Family sits at the dining table eating; husband complains about the food.",
+      "camera": "still"
+     },
+     {
+      "t": "11:04",
+      "shot": "wide",
+      "place": "grocery shop",
+      "who": "husband, shopkeeper",
+      "action": "Husband visits the local grocery shop and talks to the elderly shopkeeper.",
+      "camera": "still"
+     },
+     {
+      "t": "11:55",
+      "shot": "medium",
+      "place": "house exterior",
+      "who": "mother-in-law, new bride",
+      "action": "Mother-in-law gives instructions to the new bride in the courtyard.",
+      "camera": "still"
+     },
+     {
+      "t": "14:38",
+      "shot": "medium",
+      "place": "bedroom",
+      "who": "new bride",
+      "action": "New bride searches the wardrobe for answers but finds nothing.",
+      "camera": "still"
+     },
+     {
+      "t": "15:20",
+      "shot": "medium",
+      "place": "bedroom",
+      "who": "new bride, spirit",
+      "action": "The spirit reveals herself to the new bride and explains her past plight.",
+      "camera": "still"
+     },
+     {
+      "t": "16:09",
+      "shot": "medium",
+      "place": "bedroom",
+      "who": "husband, new bride",
+      "action": "Husband enters the room and questions the new bride again.",
+      "camera": "still"
+     },
+     {
+      "t": "17:11",
+      "shot": "medium",
+      "place": "bedroom",
+      "who": "husband, mother-in-law, new bride, spirit",
+      "action": "The spirit confronts the family, exposing the husband's cruelty towards his first wife.",
+      "camera": "still"
+     },
+     {
+      "t": "19:04",
+      "shot": "medium",
+      "place": "bedroom",
+      "who": "all characters",
+      "action": "The first wife spirit and the family reconcile after mutual apologies.",
+      "camera": "still"
+     },
+     {
+      "t": "20:33",
+      "shot": "wide",
+      "place": "house exterior",
+      "who": "none",
+      "action": "Fading shot of the village house as the spirit finds peace and departs.",
+      "camera": "still"
+     }
+    ],
+    "why_watched": "Engaging supernatural family drama blending domestic tension with classic vengeful ghost tropes.",
+    "plot_two_lines": "A man brings home a new bride while his tortured first wife's ghost haunts the household. The spirit ultimately reveals the husband's abuse, leading to remorse and reconciliation.",
+    "not_our_kind": false
+   }
   }
  },
  "used": [
   "-_NU-W_CdKY",
+  "A6FHhap4pfo",
   "ALJL9PiyJQU",
   "DQZTIhg7vR8",
   "FauA5PiRljM",
@@ -7142,6 +7806,7 @@
   "RYQRi7577fg",
   "TGqd6Gu87gQ",
   "US2aIRqPC9M",
+  "WPWJTkp6L98",
   "ZUT8411hekg",
   "b7i6RMiP6Qc",
   "dW8VH-tB8iQ",
