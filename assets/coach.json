@@ -1,5 +1,5 @@
 {
- "day": "2026-12-29",
+ "day": "2026-12-30",
  "counts": {
   "2026-11-13": {
    "yt": 4,
@@ -188,14 +188,14 @@
   "2026-12-29": {
    "yt": 29,
    "fb": 13636
+  },
+  "2026-12-30": {
+   "yt": 30,
+   "fb": 13634
   }
  },
  "openings": {
   "flash": [
-   30.0,
-   63.2,
-   27.3,
-   72.7,
    70.0,
    44.0,
    80.0,
@@ -203,7 +203,11 @@
    100.0,
    44.4,
    29.4,
-   59.3
+   59.3,
+   38.3,
+   33.3,
+   30.0,
+   61.9
   ],
   "question": [
    50.0,
@@ -233,10 +237,10 @@
  },
  "last_report": {
   "lines": [
-   "▶️ YouTube: 29 subscriber (+1 আজ, +11 এই সপ্তাহে)",
-   "📘 Facebook: 13636 follower (+0 আজ, -13 এই সপ্তাহে)",
-   "⏱️ ৩০ সেকেন্ড পরেও দেখছেন: প্রশ্ন 58% | ভয়ের ঝলক 56% | জায়গা-সময় 50%",
-   "📺 গড়ে ভিডিওর 6% দেখা হচ্ছে",
+   "▶️ YouTube: 30 subscriber (+1 আজ, +12 এই সপ্তাহে)",
+   "📘 Facebook: 13634 follower (-2 আজ, -15 এই সপ্তাহে)",
+   "⏱️ ৩০ সেকেন্ড পরেও দেখছেন: প্রশ্ন 58% | ভয়ের ঝলক 54% | জায়গা-সময় 50%",
+   "📺 গড়ে ভিডিওর 5% দেখা হচ্ছে",
    "📉 বেশিরভাগ লোক চলে যান ভিডিওর ~3%-এ",
    "🏆 সেরা: নোনা বিয়ের লগ্ন 😱 (👁 271)"
   ],
@@ -247,34 +251,34 @@
   "todo": []
  },
  "doctor": {
-  "day": "2026-12-29",
+  "day": "2026-12-30",
   "rows": 20,
   "rules": [
-   "Hook the listener within the first 15 seconds by starting directly with intense conflict or dialogue, cutting out slow preamble and static soundscape openings.",
-   "Reduce story length from 20-28 minutes down to 8-12 minutes to improve audience retention percentage above 25%.",
-   "Publish strictly one high-quality video per day instead of two mass-produced uploads to rebuild platform distribution.",
-   "Eliminate repetitive title buzzwords like 'পৌষ' and 'অভিশপ্ত'; use specific mystery-driven narrative titles under 60 characters without emoji clutter."
+   "Cut video duration down to 8-12 minutes until average watch percentage crosses at least 35%.",
+   "Hook listeners within the first 15 seconds with the central horrifying conflict instead of slow atmospheric build-up.",
+   "Remove repetitive filler words like 'পৌষ অমাবস্যা' or 'নিশি ডাক' from every single title.",
+   "Eliminate emoji spam (💀, 🚂, 👻) and hashtag stuffing from long-form titles.",
+   "Ensure voiceover tone and background sound effects change dynamics every 30 seconds to prevent early drop-off."
   ],
   "more": [
-   "classic",
    "rohoshyo",
-   "sotti"
+   "lokkotha",
+   "hospital"
   ],
   "fewer": [
-   "notun",
-   "manosik",
    "jongol",
-   "highway"
+   "highway",
+   "notun"
   ],
   "diagnosis_bn": [
-   "অধিকাংশ ভিডিওর অডিয়েন্স রিটেনশন অত্যন্ত কম, গড় দেখার হার মাত্র ১% থেকে ৭% (যেমন 'পৌষের শেষ উইল' ভিডিওতে মাত্র ১.০%), যার ফলে অ্যালগরিদম ভিডিও পুশ করা বন্ধ করে দিয়েছে।",
-   "প্রায় প্রতিটি ভিডিওতেই প্রথম ৩ শতাংশ সময়েই (yt_drop_at_pct: 3) দর্শকরা ভিডিও ছেড়ে বেরিয়ে যাচ্ছেন, অর্থাৎ শুরুর হুক বা ওপেনিং একেবারেই আকর্ষণীয় হচ্ছে না।",
-   "২০ থেকে ২৭ ডিসেম্বরের মধ্যে মোট ভিউ দ্রুত ৩৬৭ থেকে নেমে ১-এ এসে ঠেকেছে, প্রতিদিন দুটো করে দীর্ঘ ভিডিও দেওয়ায় চ্যানেলের রিচ নষ্ট হয়েছে।",
-   "প্রতিটি টাইটেলে 'পৌষ', 'অভিশপ্ত', 'শেষ', 'নিশি ডাক' বারবার হুবহু এক ছাঁচে ব্যবহার করায় দর্শকরা নতুনত্ব পাচ্ছেন না।"
+   "গড়ে অডিয়েন্স রিটেনশন অত্যন্ত কম (বেশিরভাগ ভিডিওতে মাত্র ০.৪% থেকে ৮% এর মধ্যে), যার ফলে ইউটিউব ভিডিও পুশ করছে না।",
+   "ভিডিও শুরু হতেই দর্শকরা চলে যাচ্ছে—রেকর্ড অনুযায়ী yt_drop_at_pct মাত্র ৩% সময়েই ঘটে যাচ্ছে (যেমন jongol ভিডিওতে গড় ওয়াচ টাইম মাত্র ৬ সেকেন্ড)।",
+   "ভিডিওর দৈর্ঘ্য ১৭ থেকে ২৭ মিনিট হলেও মানুষ গড়ে মাত্র ৫০-১০০ সেকেন্ড দেখছে, যা অ্যালগরিদমের চোখে অত্যন্ত নেতিবাচক।",
+   "টাইটেলগুলোতে অতিরিক্ত ক্লিশে এবং একই শব্দের পুনরাবৃত্তি হচ্ছে (যেমন 'পৌষ অমাবস্যা', 'নিশি ডাক', 'শেষ'), যা দেখতে স্প্যামের মতো লাগে।"
   ],
   "policy_bn": [
-   "প্রতিদিন হুবহু একই ফরম্যাটে যান্ত্রিক অডিও ড্রামা পোস্ট করায় ইউটিউব এটিকে 'repetitive/mass-produced content' হিসেবে ধরে মনিটাইজেশন বাতিল করতে পারে।",
-   "টাইটেল এবং ইমোজির অতিরিক্ত পুনরাবৃত্তি মেটাডাটা স্প্যাম ও ফেসবুকের 'low-effort unoriginal content' নীতি লঙ্ঘনের ঝুঁকিতে রয়েছে।"
+   "একই ধরণের থিম ('modelled on TODAY'S MODEL') এবং একই শব্দযুক্ত টাইটেল বারবার ব্যবহারের কারণে ইউটিউব 'repetitive / mass-produced content' হিসেবে ধরতে পারে।",
+   "এআই জেনারেটেড ভয়েস বা স্ক্রিপ্ট হলে ডিসক্লোজার লেবেল না দিলে মনিটাইজেশনে সমস্যা হতে পারে।"
   ],
   "data_enough": true
  }
