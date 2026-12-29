@@ -136,9 +136,9 @@
    "source_title": "Foley (filmmaking)",
    "url": "https://en.wikipedia.org/wiki/Foley_(sound_design)",
    "day": "2026-12-14",
-   "used": 5,
+   "used": 6,
    "score": 0.0,
-   "last_used": "2026-12-25@20"
+   "last_used": "2026-12-29@14"
   },
   {
    "id": "546f72ed38",
@@ -304,9 +304,9 @@
    "source_title": "Chiaroscuro",
    "url": "https://en.wikipedia.org/wiki/Chiaroscuro",
    "day": "2026-12-22",
-   "used": 2,
+   "used": 3,
    "score": 0.0,
-   "last_used": "2026-12-25@20"
+   "last_used": "2026-12-29@14"
   },
   {
    "id": "795920b3ee",
@@ -318,9 +318,9 @@
    "source_title": "Chiaroscuro",
    "url": "https://en.wikipedia.org/wiki/Chiaroscuro",
    "day": "2026-12-22",
-   "used": 2,
+   "used": 3,
    "score": 0.0,
-   "last_used": "2026-12-25@20"
+   "last_used": "2026-12-29@14"
   },
   {
    "id": "be094be717",
@@ -402,9 +402,9 @@
    "source_title": "Wikipedia: Long take",
    "url": "https://en.wikipedia.org/wiki/Long_take",
    "day": "2026-12-28",
-   "used": 1,
+   "used": 2,
    "score": 0.0,
-   "last_used": "2026-12-28@20"
+   "last_used": "2026-12-29@14"
   }
  ],
  "days": {
@@ -517,6 +517,10 @@
     "wikipedia"
    ],
    "new": 3
+  },
+  "2026-12-29": {
+   "sources": [],
+   "new": 0
   }
  },
  "uses": {
@@ -755,6 +759,12 @@
    "d5870b45c4",
    "e03ac57798",
    "1c61710c85"
+  ],
+  "2026-12-29@14": [
+   "dd882dc0ef",
+   "bee840124d",
+   "795920b3ee",
+   "d74d923496"
   ]
  },
  "studied": [
