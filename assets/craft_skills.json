@@ -417,6 +417,45 @@
    "day": "2026-12-28",
    "used": 0,
    "score": 0.0
+  },
+  {
+   "id": "06475f3c2e",
+   "kind": "atmosphere",
+   "name": "Absolute Darkness Acoustic Staging",
+   "how": "Confine characters to an environment stripped entirely of sight, such as a subterranean cave-in or a sudden electrical failure, where the reality of the scene exists solely through acoustic reverberations. Layer precise sound cues—scraping textures, erratic breath intervals, and proximity echoes—so that characters and listeners must deduce unseen horrors exclusively through hearing.",
+   "check": "Verify that visual descriptors are completely absent and the scene's tension is driven entirely by characters reacting to localized sound effects and acoustic space.",
+   "source": "wikipedia",
+   "source_title": "Radio drama - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Radio_drama",
+   "day": "2026-12-30",
+   "used": 0,
+   "score": 0.0
+  },
+  {
+   "id": "be9727b3ec",
+   "kind": "dialogue",
+   "name": "Dual Register Dissonance Monologue",
+   "how": "Interweave a character's spoken outward dialogue with their private, whispered internal thoughts within the same sequence. Use this auditory split to expose hidden psychological unravelling, concealed supernatural infection, or predatory deception while the character maintains an ordinary conversational front to their companions.",
+   "check": "Confirm that the script alternates between public spoken lines and private stream-of-consciousness asides that directly contradict the outward demeanor.",
+   "source": "wikipedia",
+   "source_title": "Radio drama - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Radio_drama",
+   "day": "2026-12-30",
+   "used": 0,
+   "score": 0.0
+  },
+  {
+   "id": "e68c9ae4ea",
+   "kind": "opening",
+   "name": "Simulated Dispatch Intrusion Hook",
+   "how": "Begin the audio experience by mimicking an authentic, mundane utilitarian transmission, such as a routine distress beacon, an air-traffic check-in, or an official weather warning. Gradually let panic, static interference, and incomprehensible background disturbances bleed into the broadcast before standard narration or dramatic exposition begins.",
+   "check": "Check that the opening sequence starts directly as a functional real-world transmission format without introductory literary scene-setting.",
+   "source": "wikipedia",
+   "source_title": "Radio drama - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Radio_drama",
+   "day": "2026-12-30",
+   "used": 0,
+   "score": 0.0
   }
  ],
  "days": {
@@ -533,6 +572,12 @@
   "2026-12-29": {
    "sources": [],
    "new": 0
+  },
+  "2026-12-30": {
+   "sources": [
+    "wikipedia"
+   ],
+   "new": 3
   }
  },
  "uses": {
@@ -696,6 +741,8 @@
   "writer:Henry James (The Turn of the Screw)",
   "wiki:Narrative hook",
   "wiki:Ghost story",
-  "writer:Arthur Machen"
+  "writer:Arthur Machen",
+  "writer:Rudyard Kipling (Indian ghost stories)",
+  "wiki:Radio drama"
  ]
 }
