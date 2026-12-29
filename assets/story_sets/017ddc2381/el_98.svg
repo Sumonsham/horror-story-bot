@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <g id="sluice-valve-assembly">
+    <!-- Base stone post / wall anchor mounting -->
+    <path d="M130,400 L140,220 L260,220 L270,400 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M140,220 L150,230 L250,230 L260,220 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    
+    <!-- Stone texture blocks / cracks -->
+    <path d="M140,300 L260,310" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+    <path d="M150,350 L250,355" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+    <path d="M165,240 L160,290" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+    <path d="M235,245 L240,295" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+    <path d="M185,315 L190,345" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Cel shade on stone post -->
+    <path d="M130,400 L140,220 L160,220 L150,400 Z" fill="#402e23" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Moss patches on stone (Bengali cartoon rich vegetation touch) -->
+    <path d="M132,380 C130,360 145,355 148,375 C150,390 135,395 132,380 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+    <path d="M255,390 C250,370 268,368 268,385 C268,400 258,400 255,390 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+    <path d="M145,235 C142,225 155,222 158,232 C160,242 148,245 145,235 Z" fill="#0a1612" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Center mount / bracket projecting forward -->
+    <rect x="175" y="195" width="50" height="50" rx="10" fill="#64483a" stroke="#1b1410" stroke-width="5"/>
+    <rect x="185" y="205" width="30" height="30" rx="5" fill="#7a6650" stroke="#1b1410" stroke-width="5"/>
+    
+    <!-- Central hub of the valve wheel -->
+    <circle cx="200" cy="150" r="30" fill="#64483a" stroke="#1b1410" stroke-width="5"/>
+    <circle cx="200" cy="150" r="15" fill="#4a79a7" stroke="#1b1410" stroke-width="5"/>
+
+    <!-- Spoke 1: Top -->
+    <path d="M190,130 L190,40 L210,40 L210,130 Z" fill="#64483a" stroke="#1b1410" stroke-width="5"/>
+    <path d="M200,130 L200,40 L210,40 L210,130 Z" fill="#7a6650" stroke="none"/> <!-- cel shade -->
+    
+    <!-- Spoke 2: Bottom-Right -->
+    <path d="M215,160 L280,215 L295,200 L230,145 Z" fill="#64483a" stroke="#1b1410" stroke-width="5"/>
+    <path d="M225,155 L287,208 L292,203 L230,145 Z" fill="#7a6650" stroke="none"/>
+
+    <!-- Spoke 3: Bottom-Left -->
+    <path d="M185,160 L120,215 L105,200 L170,145 Z" fill="#64483a" stroke="#1b1410" stroke-width="5"/>
+    <path d="M180,155 L118,208 L113,203 L175,145 Z" fill="#5a4232" stroke="none"/>
+
+    <!-- Spoke 4: Top-Right -->
+    <path d="M215,140 L280,85 L295,100 L230,155 Z" fill="#64483a" stroke="#1b1410" stroke-width="5"/>
+    <path d="M225,145 L287,92 L292,97 L230,155 Z" fill="#7a6650" stroke="none"/>
+
+    <!-- Spoke 5: Top-Left -->
+    <path d="M185,140 L120,85 L105,100 L170,155 Z" fill="#64483a" stroke="#1b1410" stroke-width="5"/>
+    <path d="M180,145 L118,92 L113,97 L175,155 Z" fill="#5a4232" stroke="none"/>
+
+    <!-- Outer Rim Segments (connecting the wheel) -->
+    <!-- Top-Right Rim -->
+    <path d="M212,38 C255,42 285,70 292,95 L275,105 C270,85 248,62 212,58 Z" fill="#64483a" stroke="#1b1410" stroke-width="5"/>
+    <!-- Right Rim -->
+    <path d="M295,105 C310,140 310,175 295,205 L275,195 C288,172 288,138 275,115 Z" fill="#64483a" stroke="#1b1410" stroke-width="5"/>
+    <!-- Bottom-Right Rim -->
+    <path d="M292,215 C285,240 255,268 212,272 L212,252 C248,248 270,225 275,205 Z" fill="#64483a" stroke="#1b1410" stroke-width="5"/>
+    <!-- Bottom-Left Rim -->
+    <path d="M188,272 C145,268 115,240 108,215 L125,205 C130,225 152,248 188,252 Z" fill="#64483a" stroke="#1b1410" stroke-width="5"/>
+    <!-- Left Rim -->
+    <path d="M105,205 C90,170 90,135 105,105 L125,115 C112,138 112,172 125,195 Z" fill="#64483a" stroke="#1b1410" stroke-width="5"/>
+    <!-- Top-Left Rim -->
+    <path d="M108,95 C115,70 145,42 188,38 L188,58 C152,62 130,85 125,105 Z" fill="#64483a" stroke="#1b1410" stroke-width="5"/>
+
+    <!-- Rust patches / grunge details on the wheel -->
+    <circle cx="150" cy="70" r="8" fill="#4a79a7" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="260" cy="240" r="10" fill="#4a79a7" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="95" cy="160" r="7" fill="#4a79a7" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="305" cy="150" r="6" fill="#4a79a7" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Night vines climbing up the stone post from bottom -->
+    <path d="M130,400 C110,360 140,320 125,280 C115,250 135,220 120,180" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+    
+    <!-- Distinct leaf shapes (vivid night greens #284c3a with dark outline) -->
+    <path d="M125,380 C110,385 105,370 120,365 C125,370 125,375 125,380 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+    <path d="M135,340 C150,345 155,330 140,325 C135,330 135,335 135,340 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+    <path d="M125,290 C105,295 100,280 120,275 C125,280 125,285 125,290 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+    <path d="M130,230 C145,235 150,220 135,215 C130,220 130,225 130,230 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Water leak / drip element at base to indicate sluice function -->
+    <path d="M200,400 C195,380 205,370 200,350" fill="none" stroke="#1b1410" stroke-width="4"/>
+    <ellipse cx="200" cy="395" rx="8" ry="3" fill="#4a79a7" stroke="#1b1410" stroke-width="4"/>
+  </g>
+</svg>

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <g id="broken-mud-embankment">
+    <!-- Canal Water Base (Night Time) -->
+    <path d="M 0 260 Q 200 240 400 270 L 400 400 L 0 400 Z" fill="#08120c" stroke="#1b1410" stroke-width="5" />
+    <path d="M 0 290 Q 220 275 400 305 L 400 400 L 0 400 Z" fill="#3f1b4c" stroke="#1b1410" stroke-width="5" />
+    <!-- Water ripple lines -->
+    <path d="M 60 320 Q 110 315 150 325" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round" />
+    <path d="M 220 350 Q 280 340 330 355" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round" />
+    <path d="M 100 375 Q 160 370 200 380" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round" />
+
+    <!-- Solid Embankment Base -->
+    <path d="M 0 120 L 140 110 Q 180 150 200 230 L 0 300 Z" fill="#5a4232" stroke="#1b1410" stroke-width="6" />
+
+    <!-- Slid Mud / Collapse Cavity (Depression) -->
+    <path d="M 130 110 Q 170 170 160 260 Q 110 240 90 200 Q 110 160 130 110 Z" fill="#3f1b4c" stroke="#1b1410" stroke-width="5" />
+
+    <!-- Slid Earth Masses in Water -->
+    <path d="M 140 250 Q 200 230 260 280 L 220 330 Q 150 310 140 250 Z" fill="#64483a" stroke="#1b1410" stroke-width="5" />
+    <path d="M 160 255 Q 190 245 220 270 L 200 300 Q 170 290 160 255 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" />
+    
+    <path d="M 60 270 Q 120 260 150 310 L 110 350 Q 60 330 60 270 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" />
+    <path d="M 75 285 Q 105 280 125 310 L 105 325 Q 85 315 75 285 Z" fill="#64483a" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Main Embankment Cel-Shading & Textures -->
+    <path d="M 0 120 L 140 110 Q 155 140 140 190 L 0 210 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5" />
+    <path d="M 0 180 L 120 165 Q 130 210 110 250 L 0 280 Z" fill="#64483a" stroke="#1b1410" stroke-width="5" />
+
+    <!-- Exposed Soil Layers / Cracks -->
+    <path d="M 135 125 L 155 160 L 140 200" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round" />
+    <path d="M 115 150 L 135 180" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round" />
+    <path d="M 150 210 L 180 230 L 165 260" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round" />
+
+    <!-- Clumps of Grass / Vegetation on Bank Top -->
+    <path d="M 10 122 L 15 95 L 25 120" fill="#284c3a" stroke="#1b1410" stroke-width="5" />
+    <path d="M 22 120 L 32 90 L 40 118" fill="#284c3a" stroke="#1b1410" stroke-width="5" />
+    <path d="M 38 118 L 48 92 L 55 116" fill="#284c3a" stroke="#1b1410" stroke-width="5" />
+
+    <path d="M 70 116 L 80 88 L 92 114" fill="#284c3a" stroke="#1b1410" stroke-width="5" />
+    <path d="M 88 114 L 98 85 L 108 112" fill="#284c3a" stroke="#1b1410" stroke-width="5" />
+
+    <!-- Hanging Roots over the Broken Edge -->
+    <path d="M 133 115 Q 125 150 130 180" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round" />
+    <path d="M 138 113 Q 145 140 138 175" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round" />
+    <path d="M 125 118 Q 115 140 120 160" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round" />
+
+    <!-- More Vegetation near Edge -->
+    <path d="M 118 113 L 110 88 L 125 110" fill="#284c3a" stroke="#1b1410" stroke-width="5" />
+    <path d="M 122 112 L 120 85 L 132 110" fill="#284c3a" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Foreground Weeds and Bushes -->
+    <path d="M 0 280 L 15 230 L 35 285" fill="#284c3a" stroke="#1b1410" stroke-width="5" />
+    <path d="M 25 285 L 42 240 L 55 290" fill="#284c3a" stroke="#1b1410" stroke-width="5" />
+    <path d="M 45 290 L 60 245 L 75 295" fill="#284c3a" stroke="#1b1410" stroke-width="5" />
+
+    <!-- Cel-shading / Highlights on Vegetation -->
+    <path d="M 15 95 L 18 110 L 22 120" fill="none" stroke="#08120c" stroke-width="4" />
+    <path d="M 32 90 L 36 105 L 40 118" fill="none" stroke="#08120c" stroke-width="4" />
+    <path d="M 80 88 L 86 102 L 92 114" fill="none" stroke="#08120c" stroke-width="4" />
+    <path d="M 98 85 L 103 98 L 108 112" fill="none" stroke="#08120c" stroke-width="4" />
+
+    <!-- Additional scattered rubble / debris blocks -->
+    <polygon points="145,210 160,205 165,220 150,225" fill="#7a6650" stroke="#1b1410" stroke-width="4" />
+    <polygon points="110,230 125,225 130,240 115,245" fill="#64483a" stroke="#1b1410" stroke-width="4" />
+  </g>
+</svg>

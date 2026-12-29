@@ -178,5 +178,16 @@
   "faults": {},
   "vs_last": 1.0,
   "best10": 8.0
+ },
+ {
+  "at": "2026-12-29T04:48",
+  "kind": "horror",
+  "score": 4.0,
+  "severe": 0.75,
+  "faults": {
+   "story": 12
+  },
+  "vs_last": -4.0,
+  "best10": 8.0
  }
 ]

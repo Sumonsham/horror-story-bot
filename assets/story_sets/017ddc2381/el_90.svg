@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Shattered lantern glass and canal rim, Bengali cartoon style -->
+  <g id="shattered-glass-scene">
+    
+    <!-- Canal rim bank base (earth/mud) -->
+    <path d="M 0,330 Q 150,310 400,340 L 400,400 L 0,400 Z" fill="#3f1b4c" stroke="#1b1410" stroke-width="6" stroke-linejoin="round"/>
+    <!-- Cel-shade on mud bank -->
+    <path d="M 0,350 Q 150,335 400,360 L 400,400 L 0,400 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Canal water edge / mud slope -->
+    <path d="M 0,310 Q 200,290 400,320 L 400,340 Q 200,310 0,330 Z" fill="#08120c" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Soil clumps / texture shapes near rim -->
+    <path d="M 40,325 Q 50,315 65,322 Q 70,330 55,335 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 180,315 Q 195,305 210,312 Q 215,322 195,325 Z" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 310,330 Q 325,320 340,328 Q 345,338 325,340 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Broken Lantern Metal Rim / Base Part left on ground -->
+    <path d="M 80,360 Q 110,340 140,355 L 135,370 Q 110,355 85,372 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 90,358 Q 110,346 130,356" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Sharp Yellowish Glass Shards (Scattered from center to right/left, touching bottom edge y=400) -->
+    
+    <!-- Shard 1 (Large central-left shard) -->
+    <polygon points="120,380 150,320 165,395" fill="#f4e04d" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="135,360 150,325 158,375" fill="#faea8c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Shard 2 (Medium shard pointing right) -->
+    <polygon points="150,390 190,350 215,400" fill="#f4e04d" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="170,375 190,355 202,390" fill="#faea8c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Shard 3 (Sharp upright triangle shard) -->
+    <polygon points="220,400 240,310 260,390" fill="#faea8c" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="232,380 242,320 250,375" fill="#fff5b8" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Shard 4 (Flat jagged shard lying down) -->
+    <polygon points="250,370 310,390 290,400 230,385" fill="#f4e04d" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="265,380 300,392 285,397 250,385" fill="#faea8c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Shard 5 (Small sharp chip far left) -->
+    <polygon points="70,395 90,370 100,400" fill="#faea8c" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Shard 6 (Small sharp chip far right) -->
+    <polygon points="320,385 350,350 365,390" fill="#f4e04d" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="330,375 345,355 355,380" fill="#faea8c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Shard 7 (Tiny sliver bottom edge center) -->
+    <polygon points="190,370 205,340 210,375" fill="#fff5b8" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Shard 8 (Scattered sideways fragment) -->
+    <polygon points="310,350 340,340 330,365" fill="#faea8c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Additional soil clumps around shards for integration -->
+    <path d="M 135,395 Q 145,385 160,392 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 200,385 Q 215,375 225,388 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 270,390 Q 285,380 295,395 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Small weeds/grass tufts growing along the canal bank -->
+    <!-- Grass tuft 1 -->
+    <path d="M 30,335 Q 20,310 15,295 Q 28,315 35,332 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 35,332 Q 40,305 45,290 Q 42,315 40,330 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Grass tuft 2 -->
+    <path d="M 360,345 Q 375,325 385,310 Q 370,330 355,342 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 350,342 Q 355,320 350,305 Q 345,325 342,340 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Grass tuft 3 (near broken glass) -->
+    <path d="M 95,350 Q 90,330 80,315 Q 92,332 98,348 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  </g>
+</svg>

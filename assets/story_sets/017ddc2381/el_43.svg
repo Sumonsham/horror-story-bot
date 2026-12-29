@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <g id="canal-reeds-and-bridge-edge">
+    <!-- Canal Bank Base (Dark Muddy/Earthy Night Tones) -->
+    <path d="M0,330 Q120,310 200,340 Q300,320 400,335 L400,400 L0,400 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <path d="M0,350 Q150,335 250,360 Q350,345 400,355 L400,400 L0,400 Z" fill="#3f2e22" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Wooden/Brick Bridge Abutment (Edge near water) -->
+    <path d="M280,260 L400,240 L400,340 Q340,330 280,330 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <!-- Cel-shade shadow on bridge edge -->
+    <path d="M330,250 L400,238 L400,340 Q360,332 330,332 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <!-- Wooden Planks / Brick lines on bridge abutment -->
+    <line x1="300" y1="275" x2="400" y2="260" stroke="#1b1410" stroke-width="4" stroke-linecap="round" />
+    <line x1="290" y1="300" x2="400" y2="285" stroke="#1b1410" stroke-width="4" stroke-linecap="round" />
+
+    <!-- Canal Water Layer at the base/edges -->
+    <path d="M0,370 Q100,360 200,375 Q300,365 400,372 L400,400 L0,400 Z" fill="#0e1b19" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <!-- Water reflection highlight (vivid night accent) -->
+    <path d="M50,385 Q120,380 180,388" fill="none" stroke="#284c3a" stroke-width="5" stroke-linecap="round" />
+    <path d="M220,382 Q280,390 340,384" fill="none" stroke="#284c3a" stroke-width="4" stroke-linecap="round" />
+
+    <!-- Deep Background Reeds / Grass (Darker Tone) -->
+    <path d="M20,400 L15,220 Q18,210 25,230 L35,400 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <path d="M60,400 L50,190 Q55,180 62,200 L75,400 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <path d="M120,400 L110,210 Q115,200 122,220 L135,400 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <path d="M220,400 L210,180 Q215,170 222,190 L235,400 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <path d="M260,400 L255,200 Q260,190 268,210 L275,400 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+    <!-- Foreground Tall Razor Grass & Reeds (Vivid/Bright & Cel-shaded) -->
+    <!-- Reed Cluster 1 (Left) -->
+    <path d="M40,400 Q30,250 15,140 Q20,135 28,150 Q42,260 55,400 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <path d="M15,140 Q20,135 28,150 Q22,250 30,400 Z" fill="#64483a" opacity="0" /> <!-- placeholder mentally for layer -->
+    <path d="M40,400 Q30,250 15,140 Q18,140 22,150 Q32,260 48,400 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" />
+    
+    <!-- Razor Grass Blade 1 -->
+    <path d="M80,400 L70,110 Q76,105 82,120 L95,400 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <path d="M80,400 L70,110 Q73,107 76,115 L85,400 Z" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Razor Grass Blade 2 (Taller, near bridge) -->
+    <path d="M240,400 L230,80 Q236,70 244,90 L255,400 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <path d="M240,400 L230,80 Q233,75 237,85 L245,400 Z" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Razor Grass Blade 3 -->
+    <path d="M270,400 L275,130 Q280,120 286,135 L285,400 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+    <!-- Distinct Separate Reeds & Thatch poking up near bridge edge -->
+    <path d="M295,400 L300,160 Q305,150 310,165 L315,400 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <path d="M312,400 L320,100 Q325,90 332,105 L335,400 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <path d="M320,100 Q325,90 332,105 L328,250 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <path d="M335,400 L345,120 Q350,110 356,125 L355,400 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    
+    <!-- Magical/Night Bengali Cartoon Accent: Mystic glowing flower buds (using #9c27b0) -->
+    <circle cx="76" cy="115" r="7" fill="#9c27b0" stroke="#1b1410" stroke-width="4" />
+    <circle cx="236" cy="85" r="8" fill="#9c27b0" stroke="#1b1410" stroke-width="4" />
+    <circle cx="322" cy="98" r="6" fill="#9c27b0" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Additional individual sharp grass blades for rich detail -->
+    <path d="M100,400 L110,170 L118,400 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <path d="M170,400 L165,150 L178,400 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <path d="M190,400 L195,125 L205,400 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <path d="M370,400 L375,190 L385,400 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Extra overlapping weed leaves near base for density -->
+    <path d="M0,400 Q20,370 50,400 Z" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <path d="M210,400 Q235,360 260,400 Z" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <path d="M290,400 Q320,350 350,400 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+  </g>
+</svg>

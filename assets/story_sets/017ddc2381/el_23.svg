@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <g stroke="#1b1410" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    
+    <!-- DISTANT BACKGROUND TREELINE (Ink-black distance & dark foliage at the bend) -->
+    <path d="M 180 160 Q 200 110 235 125 Q 260 95 295 120 Q 320 100 345 130 Q 370 115 390 145 L 400 160 L 400 230 L 220 200 Z" fill="#0b2214" />
+    <path d="M 210 135 Q 235 115 255 130 Q 280 110 305 130 Q 330 115 350 140 L 320 170 Z" fill="#284c3a" />
+
+    <!-- CANAL WATER BODY (Curving from bottom to mid-right distance) -->
+    <path d="M 30 400 C 100 380 135 340 160 290 C 195 220 215 170 230 145 L 290 148 C 275 180 250 230 285 300 C 315 350 345 380 400 395 L 400 400 Z" fill="#0b2214" />
+
+    <!-- WATER CEL-SHADING & MURKY REFLECTIONS -->
+    <!-- Shadow along left bank inside water -->
+    <path d="M 30 400 C 100 380 135 340 160 290 C 195 220 215 170 230 145 L 245 146 C 230 175 210 225 175 295 C 150 345 110 385 45 400 Z" fill="#284c3a" />
+    
+    <!-- Golden night water ripples / reflections -->
+    <path d="M 170 330 C 210 330 230 315 250 315 C 230 322 205 337 170 337 Z" fill="#af8f34" />
+    <path d="M 220 260 C 245 260 255 250 270 250 C 255 255 240 265 220 265 Z" fill="#af8f34" />
+    <path d="M 235 200 C 255 200 265 193 275 193 C 265 197 250 204 235 204 Z" fill="#af8f34" />
+    <path d="M 120 375 C 170 375 200 360 240 360 C 195 368 160 383 120 383 Z" fill="#284c3a" />
+    <path d="M 242 165 C 258 165 268 160 278 160 C 268 163 255 168 242 168 Z" fill="#af8f34" />
+
+    <!-- RIGHT MUD BANK -->
+    <!-- Base Mud -->
+    <path d="M 400 395 C 345 380 315 350 285 300 C 250 230 275 180 290 148 L 400 180 Z" fill="#5a4232" />
+    <!-- Mud Shadow -->
+    <path d="M 400 395 C 345 380 315 350 285 300 C 275 280 280 260 300 275 C 320 330 350 365 400 375 Z" fill="#64483a" />
+    <!-- Top Bank Wet Earth / Grass Layer -->
+    <path d="M 330 300 Q 360 260 400 240 L 400 180 L 290 148 Q 280 190 330 300 Z" fill="#284c3a" />
+
+    <!-- LEFT MUD BANK (Layered Bengali riverbank) -->
+    <!-- Bottom Mud Layer (Base) -->
+    <path d="M 0 400 L 30 400 C 100 380 135 340 160 290 C 195 220 215 170 230 145 L 0 120 Z" fill="#5a4232" />
+    <!-- Mud Shelf Cutout / Layer 2 (Wet earth) -->
+    <path d="M 0 350 C 60 340 90 310 120 260 C 150 200 170 160 185 135 L 0 100 Z" fill="#7a6650" />
+    <!-- Mud Shading / Deep Earth -->
+    <path d="M 20 385 C 75 370 105 330 135 280 C 150 255 140 270 120 295 C 95 325 60 360 0 375 L 0 395 Z" fill="#64483a" />
+    <!-- Top Ground Cover (Dark Grass Layer) -->
+    <path d="M 0 280 C 40 270 70 240 95 190 C 120 140 130 115 140 90 L 0 70 Z" fill="#284c3a" />
+
+    <!-- MOORING BAMBOO POLE (Stuck in left mud bank) -->
+    <polygon points="125,310 115,312 145,210 155,208" fill="#7a6650" />
+    <polygon points="125,310 115,312 120,295 128,294" fill="#5a4232" />
+    <!-- Rope wrapped on pole -->
+    <path d="M 136 240 Q 146 243 140 248" fill="none" stroke="#af8f34" stroke-width="5" />
+    <path d="M 134 246 Q 144 249 138 254" fill="none" stroke="#af8f34" stroke-width="5" />
+
+    <!-- WATER PLANTS / FLOATING LOTUS PADS (On canal surface) -->
+    <ellipse cx="190" cy="310" rx="14" ry="6" fill="#284c3a" />
+    <path d="M 190 310 L 204 310" fill="none" fill-rule="evenodd" />
+    <ellipse cx="230" cy="275" rx="18" ry="7" fill="#0b2214" />
+    <ellipse cx="226" cy="274" rx="12" ry="5" fill="#284c3a" />
+    <ellipse cx="260" cy="210" rx="10" ry="4" fill="#284c3a" />
+
+    <!-- REEDS AND TALL GRASS (Right Bank) -->
+    <path d="M 310 300 Q 300 240 285 210 Q 305 240 320 295 Z" fill="#af8f34" />
+    <path d="M 325 290 Q 320 220 305 180 Q 325 220 335 285 Z" fill="#284c3a" />
+    <path d="M 340 280 Q 350 210 345 170 Q 355 210 350 280 Z" fill="#af8f34" />
+    <path d="M 300 310 Q 280 270 260 250 Q 280 270 295 315 Z" fill="#0b2214" />
+
+    <!-- REEDS AND TALL GRASS (Left Edge & Bank) -->
+    <path d="M 110 270 Q 95 210 80 170 Q 100 210 118 265 Z" fill="#284c3a" />
+    <path d="M 125 260 Q 120 190 105 150 Q 125 190 132 255 Z" fill="#af8f34" />
+    <path d="M 140 240 Q 155 180 150 140 Q 160 180 148 238 Z" fill="#284c3a" />
+
+    <!-- OVERHANGING BANYAN / JUNGLE BRANCH AND LEAVES (Top Left) -->
+    <!-- Main thick branch -->
+    <path d="M 0 40 Q 60 45 110 85 L 90 105 Q 50 70 0 60 Z" fill="#5a4232" />
+    <path d="M 0 60 Q 50 70 90 105 L 80 112 Q 45 80 0 70 Z" fill="#64483a" />
+    
+    <!-- Clustered Flat Leaves (Bengali TV style layered leaf shapes) -->
+    <!-- Leaf Cluster 1 -->
+    <path d="M 80 75 Q 60 50 30 55 Q 40 80 70 85 Z" fill="#284c3a" />
+    <path d="M 50 63 L 75 78" fill="none" />
+    <!-- Leaf Cluster 2 -->
+    <path d="M 110 70 Q 130 40 100 20 Q 80 40 95 70 Z" fill="#0b2214" />
+    <!-- Leaf Cluster 3 (Highlights) -->
+    <path d="M 105 85 Q 145 75 150 105 Q 115 120 90 105 Z" fill="#284c3a" />
+    <path d="M 100 98 Q 130 90 145 100" fill="none" />
+    <path d="M 125 90 Q 160 95 170 120 Q 140 135 120 120 Z" fill="#af8f34" />
+    <!-- Hanging Vine Roots -->
+    <path d="M 40 65 Q 35 110 45 150" fill="none" stroke="#5a4232" stroke-width="5" />
+    <path d="M 75 90 Q 80 140 70 180" fill="none" stroke="#64483a" stroke-width="4" />
+    <path d="M 105 110 Q 115 150 110 195" fill="none" stroke="#5a4232" stroke-width="5" />
+
+    <!-- BANANA LEAF (Classic Bengali rural motif - bottom left foreground edge) -->
+    <g>
+      <path d="M -10 200 Q 40 180 85 215 Q 40 235 -10 240 Z" fill="#284c3a" />
+      <path d="M -10 200 Q 40 180 85 215" fill="none" stroke="#af8f34" stroke-width="4" />
+      <!-- Leaf cuts / slits -->
+      <path d="M 25 198 L 35 210" fill="none" />
+      <path d="M 50 200 L 60 218" fill="none" />
+      <path d="M 68 208 L 74 222" fill="none" />
+    </g>
+
+  </g>
+</svg>

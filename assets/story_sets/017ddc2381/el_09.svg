@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Canal Water / Muddy Base Bank -->
+  <g id="ground-base">
+    <!-- Bottom wet mud shelf -->
+    <path d="M 40 400 C 70 375, 140 370, 200 375 C 260 380, 315 365, 365 400 Z" fill="#13331f" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Upper mud patch -->
+    <path d="M 100 400 C 130 382, 180 380, 230 384 C 270 388, 290 380, 320 400 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Left Snapped Cross-Rail (Broken Fence Rail Dangling) -->
+  <g id="left-rail">
+    <!-- Shadow side of rail -->
+    <path d="M 160 215 L 75 240 L 70 262 L 155 242 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Main face of rail -->
+    <path d="M 160 205 L 80 230 L 60 242 L 75 240 L 158 220 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Splintered jagged end of snapped rail -->
+    <path d="M 60 242 L 72 248 L 65 255 L 78 252 L 70 262 L 82 250 Z" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Right Leaning Broken Cross-Rail -->
+  <g id="right-rail">
+    <!-- Dark/Underside -->
+    <path d="M 210 195 L 315 160 L 335 175 L 320 185 L 205 220 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Main top face -->
+    <path d="M 212 180 L 310 148 L 330 162 L 315 160 L 210 195 Z" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Jagged fracture shards at rail break -->
+    <polygon points="310,148 328,142 322,154 338,150 330,162 315,160" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="330,162 342,168 328,172 335,175 322,180" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Deep slit crack in wood beam -->
+    <path d="M 230 195 L 285 175" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Main Crooked Vertical Post (Heavily Leaning Left) -->
+  <g id="crooked-post">
+    <!-- Post Base Shadow Side (Right side in shadow) -->
+    <path d="M 205 385 L 245 385 L 210 65 L 180 60 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Post Main Front / Lit Facet -->
+    <path d="M 160 385 L 215 385 L 185 62 L 140 70 Z" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Weathered Highlight Ridge Strip -->
+    <path d="M 168 375 L 190 375 L 165 75 L 148 73 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Rotting Splintered Post Top -->
+    <polygon points="140,70 148,45 156,66 168,38 178,63 192,42 202,64 210,65 185,62" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Wood Decay Cavity (Hollow rot hole) -->
+    <ellipse cx="178" cy="140" rx="9" ry="22" fill="#1b1410" stroke="#1b1410" stroke-width="4"/>
+    <path d="M 174 125 C 172 135, 172 145, 176 155" fill="none" stroke="#5a4232" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Deep wood grain cracks along post -->
+    <path d="M 152 280 L 158 330" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 195 270 L 190 320" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 162 170 L 166 210" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 188 95 L 183 115" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Canal Water Moss / Rotting Algae Patches on Wood -->
+  <g id="wood-moss">
+    <!-- Basal moss colony -->
+    <path d="M 155 365 C 160 345, 175 350, 180 340 C 185 352, 205 348, 210 368 C 215 378, 170 382, 155 365 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 162 362 C 168 350, 180 352, 182 346 C 188 355, 198 352, 202 366 Z" fill="#13331f" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Mid-trunk damp patch -->
+    <path d="M 175 240 C 182 230, 195 232, 192 245 C 190 252, 182 255, 175 240 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Decaying Fungal Shelves (Canal Bracket Mushrooms) -->
+  <g id="bracket-fungi">
+    <!-- Upper small fungus -->
+    <path d="M 142 165 C 125 165, 122 178, 144 178 Z" fill="#e4b745" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 142 174 C 130 174, 128 178, 144 178 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Lower large bracket fungus -->
+    <path d="M 148 185 C 118 182, 115 204, 152 202 Z" fill="#e4b745" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Fungus underside cel-shade -->
+    <path d="M 148 197 C 126 197, 122 203, 152 202 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Old Rusted Iron Spike / Nail -->
+  <g id="iron-nail">
+    <ellipse cx="178" cy="202" rx="5" ry="4" fill="#1b1410" stroke="#1b1410" stroke-width="2"/>
+    <line x1="176" y1="202" x2="168" y2="204" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Coarse Coiled Jute Rope Lashing (Tying Post to Broken Crossbeam) -->
+  <g id="rope-binding">
+    <!-- Hanging loose frayed rope ends -->
+    <path d="M 188 232 C 185 255, 175 270, 180 290" fill="none" stroke="#e4b745" stroke-width="6" stroke-linecap="round"/>
+    <path d="M 188 232 C 185 255, 175 270, 180 290" fill="none" stroke="#1b1410" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 7"/>
+
+    <path d="M 194 230 C 196 250, 202 265, 198 282" fill="none" stroke="#7a6650" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 194 230 C 196 250, 202 265, 198 282" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 6"/>
+
+    <!-- Frayed ends tassels -->
+    <polygon points="176,288 182,300 185,288 179,286" fill="#e4b745" stroke="#1b1410" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="195,280 200,292 203,280 197,279" fill="#e4b745" stroke="#1b1410" stroke-width="3" stroke-linejoin="round"/>
+
+    <!-- Coil Turn 1 -->
+    <path d="M 152 224 C 175 235, 208 220, 218 206 L 222 215 C 210 230, 175 245, 150 234 Z" fill="#e4b745" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Coil Turn 2 -->
+    <path d="M 155 212 C 178 223, 210 208, 222 194 L 226 203 C 212 218, 178 233, 153 222 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Coil Turn 3 (Top wrap) -->
+    <path d="M 158 200 C 180 211, 212 196, 225 182 L 229 191 C 214 206, 180 221, 156 210 Z" fill="#e4b745" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Bulky Tied Knot -->
+    <ellipse cx="192" cy="223" rx="11" ry="9" fill="#e4b745" stroke="#1b1410" stroke-width="4"/>
+    <path d="M 186 219 C 192 225, 196 225, 199 220" fill="none" stroke="#7a6650" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Wild Canal Reeds & Spiky Mud Grass (Foreground Anchors) -->
+  <g id="canal-reeds">
+    <!-- Back darker reeds layer -->
+    <polygon points="100,400 108,350 115,400" fill="#13331f" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="122,400 135,335 140,400" fill="#13331f" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="230,400 248,340 252,400" fill="#13331f" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="265,400 282,345 288,400" fill="#13331f" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Front brighter night-green reeds -->
+    <polygon points="80,400 95,355 104,400" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="110,400 120,342 128,400" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="135,400 152,352 156,400" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Clump around post base right -->
+    <polygon points="215,400 228,348 238,400" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="245,400 262,330 270,400" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="280,400 305,358 310,400" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Accent yellowed dead reed blade -->
+    <polygon points="238,400 254,360 258,400" fill="#e4b745" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+</svg>

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- Canal Bank Ground -->
+  <path d="M 0 350 Q 200 330 400 350 L 400 400 L 0 400 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5"/>
+  <path d="M 50 360 Q 220 345 380 365 L 400 400 L 0 400 Z" fill="#122017" stroke="#1b1410" stroke-width="5"/>
+
+  <!-- Grass Tufts along the base -->
+  <path d="M 60 362 L 55 330 L 70 358 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+  <path d="M 72 360 L 80 335 L 85 361 Z" fill="#122017" stroke="#1b1410" stroke-width="4"/>
+  <path d="M 310 368 L 325 338 L 330 370 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+  <path d="M 324 370 L 340 345 L 345 372 Z" fill="#122017" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Leaning Canal Milestone / Marker -->
+  <g transform="rotate(12 180 360)">
+    <!-- Base Foundation / Dirt Patch -->
+    <ellipse cx="180" cy="370" rx="45" ry="15" fill="#5a4232" stroke="#1b1410" stroke-width="5"/>
+
+    <!-- Main Concrete Pillar (Curved Marker) -->
+    <!-- The pillar leans to the right, showing a slightly rounded top and curved body -->
+    <path d="M 140 130 
+             Q 135 250 142 368 
+             L 218 368 
+             Q 225 250 220 130 
+             Q 180 115 140 130 Z" 
+          fill="#7a6650" stroke="#1b1410" stroke-width="6"/>
+
+    <!-- Cel-shade shadow on the right side of the pillar -->
+    <path d="M 180 120 
+             Q 225 250 220 130 
+             Q 200 122 180 120
+             L 180 367
+             Q 215 250 218 368
+             Z" 
+          fill="#64483a" stroke="#1b1410" stroke-width="5"/>
+
+    <!-- Top Rounded Cap details -->
+    <path d="M 140 130 Q 180 115 220 130 Q 180 140 140 130 Z" fill="#a336bd" stroke="#1b1410" stroke-width="5"/>
+    <path d="M 180 122 Q 200 127 220 130 Q 180 140 180 122 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Black Fungus / Moss Patches (Asymmetrical organic shapes) -->
+    <!-- Top fungus patch -->
+    <path d="M 148 145 Q 165 140 175 155 Q 185 148 190 165 Q 160 180 145 160 Z" fill="#122017" stroke="#1b1410" stroke-width="5"/>
+    <path d="M 155 150 Q 168 148 172 158 Q 160 165 155 150 Z" fill="#284c3a" stroke="#1b1410" stroke-width="3"/>
+
+    <!-- Middle-left heavy fungus growth -->
+    <path d="M 142 200 Q 160 190 170 210 Q 185 205 188 230 Q 165 260 143 230 Q 138 215 142 200 Z" fill="#122017" stroke="#1b1410" stroke-width="5"/>
+    <path d="M 148 210 Q 162 205 165 220 Q 155 235 145 220 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Lower-right fungus streak -->
+    <path d="M 175 290 Q 195 280 215 300 Q 220 330 205 350 Q 180 340 178 310 Z" fill="#122017" stroke="#1b1410" stroke-width="5"/>
+    <path d="M 185 305 Q 200 300 205 320 Q 190 330 185 305 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Small scattered fungus spots -->
+    <path d="M 160 255 Q 172 250 175 265 Q 158 270 160 255 Z" fill="#122017" stroke="#1b1410" stroke-width="4"/>
+    <path d="M 195 180 Q 210 175 212 190 Q 190 195 195 180 Z" fill="#122017" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Cracks on the concrete -->
+    <path d="M 150 170 L 160 185 L 155 195" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 210 230 L 198 245 L 205 255" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 165 320 L 175 330 L 170 345" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Overgrown Weeds and Vines creeping up the milestone base -->
+  <path d="M 140 370 Q 130 330 145 300 Q 135 320 125 350 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+  <path d="M 142 330 Q 120 310 135 285 Q 125 305 110 325 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+  
+  <path d="M 225 365 Q 240 335 230 305 Q 245 325 255 350 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+  <path d="M 230 320 Q 250 300 240 275 Q 260 295 270 315 Z" fill="#122017" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Extra independent bold leaf shapes for rich look -->
+  <path d="M 125 350 Q 110 340 120 330 Q 135 340 125 350 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+  <path d="M 255 350 Q 275 345 265 330 Q 245 340 255 350 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+</svg>

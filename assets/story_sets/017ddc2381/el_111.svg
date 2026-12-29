@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Bengali 2D TV Cartoon Style Ancient Colonial Milestone at Night -->
+  <g id="milestone-scene">
+    
+    <!-- Ground / Earth Base -->
+    <path d="M 0 350 Q 200 340 400 350 L 400 400 L 0 400 Z" fill="#0f221a" stroke="#1b1410" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    
+    <!-- Ground highlight / cel-shade -->
+    <path d="M 0 370 Q 200 360 400 370 L 400 400 L 0 400 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+
+    <!-- Small roots and soil clumps near base -->
+    <path d="M 100 365 Q 110 355 125 360 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 280 370 Q 295 358 310 365 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Milestone Main Body (Rounded Colonial Pillar) -->
+    <!-- Base shadow/darker back layer -->
+    <path d="M 130 180 L 130 365 Q 200 380 270 365 L 270 180 Z" fill="#64483a" stroke="#1b1410" stroke-width="6" stroke-linejoin="round"/>
+
+    <!-- Main Stone Body (Cylindrical with rounded top) -->
+    <path d="M 130 180 C 130 110, 270 110, 270 180 L 270 360 C 270 365, 130 365, 130 360 Z" fill="#7a6650" stroke="#1b1410" stroke-width="6" stroke-linejoin="round"/>
+
+    <!-- Cel-shade right side of pillar -->
+    <path d="M 200 120 C 240 125, 265 150, 268 180 L 268 360 C 230 363, 200 363, 200 360 Z" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Colonial-era Plaque Indentation (Blank rectangle, no text as per rules) -->
+    <path d="M 160 200 L 240 200 L 240 280 L 160 280 Z" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 165 205 L 235 205 L 235 275 L 165 275 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Weathered Cracks & Damage on Stone -->
+    <path d="M 150 140 L 140 160 L 155 175" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 240 310 L 255 330 L 245 345" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="210" y1="125" x2="205" y2="145" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Yellow and Black Lichen (Moss patches) -->
+    <!-- Top-left lichen cluster -->
+    <path d="M 140 130 Q 150 120 165 130 Q 175 145 160 155 Q 140 155 140 130 Z" fill="#76c7ff" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 145 135 Q 152 130 158 138 Q 155 145 148 142 Z" fill="#0f221a" stroke="#1b1410" stroke-width="3" stroke-linejoin="round"/>
+
+    <!-- Top-right lichen cluster -->
+    <path d="M 230 120 Q 250 125 255 140 Q 250 160 235 150 Q 220 140 230 120 Z" fill="#76c7ff" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 238 130 Q 245 132 246 142 Q 238 144 235 136 Z" fill="#284c3a" stroke="#1b1410" stroke-width="3" stroke-linejoin="round"/>
+
+    <!-- Middle-body lichen drips and spots -->
+    <path d="M 132 220 Q 145 225 150 245 Q 140 260 132 250 Z" fill="#76c7ff" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 250 250 Q 268 260 265 280 Q 250 290 248 270 Z" fill="#76c7ff" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="185" cy="320" r="12" fill="#76c7ff" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="183" cy="318" r="5" fill="#0f221a" stroke="#1b1410" stroke-width="3"/>
+
+    <!-- Base / Foundation Block (Square stepped base common in colonial milestones) -->
+    <path d="M 110 360 L 290 360 L 290 390 L 110 390 Z" fill="#64483a" stroke="#1b1410" stroke-width="6" stroke-linejoin="round"/>
+    <!-- Base cel-shade -->
+    <path d="M 200 360 L 290 360 L 290 390 L 200 390 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Lichen on Base -->
+    <path d="M 115 375 Q 125 365 140 370 L 135 385 L 115 385 Z" fill="#76c7ff" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    
+    <!-- Extra detailed bricks/stones around base (drawn as separate shapes) -->
+    <path d="M 95 380 L 115 380 L 115 398 L 95 398 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 290 375 L 315 375 L 315 395 L 290 395 Z" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 295 380 L 310 380 L 310 392 L 295 392 Z" fill="#76c7ff" stroke="#1b1410" stroke-width="3" stroke-linejoin="round"/>
+
+    <!-- Foreground weeds / grass blades flanking the milestone (rich, separate shapes) -->
+    <path d="M 85 395 Q 90 360 100 350 Q 105 375 110 395 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 95 395 Q 102 370 115 360 Q 112 380 120 395 Z" fill="#0f221a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    
+    <path d="M 285 395 Q 292 365 305 355 Q 308 375 312 395 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 305 395 Q 315 370 325 360 Q 320 380 330 395 Z" fill="#0f221a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  </g>
+</svg>

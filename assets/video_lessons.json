@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-22T10:47",
-  "kind": "horror",
-  "score": 8.0,
-  "faults": {},
-  "notes": []
- },
- {
   "at": "2026-12-23T05:23",
   "kind": "horror",
   "score": 8.0,
@@ -135,5 +128,23 @@
   "score": 8.0,
   "faults": {},
   "notes": []
+ },
+ {
+  "at": "2026-12-29T04:48",
+  "kind": "horror",
+  "score": 4.0,
+  "faults": {
+   "story": 12
+  },
+  "notes": [
+   "Shows an outdoor ruin instead of inside the carriage as described.",
+   "Character is standing outdoors instead of inside the carriage cabin.",
+   "Background looks like an outdoor ruin instead of inside the carriage.",
+   "Shows an open outdoor setting instead of the enclosed carriage.",
+   "Shows an outdoor road and brick wall instead of the interior of the carriage.",
+   "Character is standing outside by the carriage wheel instead of inside.",
+   "Characters are standing outside on a road instead of being trapped inside.",
+   "Character is walking outdoors next to a wheel instead of inside the carriage."
+  ]
  }
 ]

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <g id="mud-path-gravel">
+    <!-- Base dark mud ground -->
+    <path d="M0,280 C60,265 140,270 200,285 C260,300 340,275 400,285 L400,400 L0,400 Z" fill="#08120c" stroke="#1b1410" stroke-width="6"/>
+
+    <!-- Mud texture clumps and undulations -->
+    <path d="M0,320 C80,310 160,335 240,315 C310,295 360,330 400,325 L400,400 L0,400 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5"/>
+    <path d="M30,350 C110,340 190,365 270,345 C320,330 370,355 400,350 L400,400 L0,400 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5"/>
+
+    <!-- Darker mud cel-shading pockets -->
+    <path d="M40,370 C90,360 130,380 180,365 L150,400 L20,400 Z" fill="#3f1b4c" stroke="#1b1410" stroke-width="4"/>
+    <path d="M220,380 C270,365 330,385 380,370 L390,400 L200,400 Z" fill="#3f1b4c" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Scattered Gravel Stone 1 (Bottom Right) -->
+    <path d="M300,340 L335,335 C350,345 345,365 325,370 L295,360 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5"/>
+    <path d="M305,345 L328,342 C338,348 335,360 320,363 Z" fill="#64483a" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Scattered Gravel Stone 2 (Center Left) -->
+    <path d="M70,310 L105,305 C120,315 115,335 95,340 L65,330 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5"/>
+    <path d="M75,315 L98,312 C108,318 105,330 90,333 Z" fill="#64483a" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Scattered Gravel Stone 3 (Center Right) -->
+    <path d="M230,320 L260,312 C275,322 270,342 250,347 L220,337 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5"/>
+    <path d="M235,325 L255,320 C265,326 262,337 248,340 Z" fill="#64483a" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Scattered Gravel Stone 4 (Lower Center) -->
+    <path d="M150,350 L185,345 C200,355 195,375 175,380 L145,370 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5"/>
+    <path d="M155,355 L178,352 C188,358 185,370 170,373 Z" fill="#64483a" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Small broken stone shards and pebbles (Rich detail) -->
+    <!-- Pebble A -->
+    <path d="M180,310 L195,308 C202,314 198,324 188,326 L175,320 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+    <path d="M183,313 L191,311 C195,315 193,321 187,322 Z" fill="#64483a" stroke="#1b1410" stroke-width="3"/>
+
+    <!-- Pebble B -->
+    <path d="M20,350 L38,345 C45,352 40,362 30,365 L15,360 Z" fill="#64483a" stroke="#1b1410" stroke-width="4"/>
+    <path d="M22,353 L33,350 C38,355 35,361 27,362 Z" fill="#7a6650" stroke="#1b1410" stroke-width="3"/>
+
+    <!-- Pebble C -->
+    <path d="M350,300 L370,295 C380,302 375,312 365,315 L345,310 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+    <path d="M353,303 L365,300 C371,304 368,310 360,312 Z" fill="#64483a" stroke="#1b1410" stroke-width="3"/>
+
+    <!-- Pebble D -->
+    <path d="M110,365 L125,362 C132,368 128,378 118,380 L105,375 Z" fill="#64483a" stroke="#1b1410" stroke-width="4"/>
+    
+    <!-- Pebble E -->
+    <path d="M260,355 L278,350 C285,357 280,367 270,370 L255,365 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Pebble F -->
+    <path d="M370,345 L385,342 C392,348 388,358 378,360 L365,355 Z" fill="#64483a" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Tiny gravel shards (angular broken bits) -->
+    <polygon points="135,335 145,330 150,340 140,345" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+    <polygon points="210,295 222,292 225,302 212,305" fill="#64483a" stroke="#1b1410" stroke-width="4"/>
+    <polygon points="50,335 60,330 65,338 55,342" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+    <polygon points="320,320 330,315 335,325 325,328" fill="#64483a" stroke="#1b1410" stroke-width="4"/>
+    <polygon points="200,360 210,355 215,365 205,368" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+    <polygon points="280,330 290,325 295,335 285,338" fill="#64483a" stroke="#1b1410" stroke-width="4"/>
+    <polygon points="90,380 100,375 105,385 95,388" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+    <polygon points="340,375 352,370 355,380 342,385" fill="#64483a" stroke="#1b1410" stroke-width="4"/>
+  </g>
+</svg>

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Bengali 2D Cartoon Style: Wooden boat moored on canal bank -->
+
+  <!-- CANAL WATER (Bottom-Left / Midground area) -->
+  <path d="M 0,260 Q 100,240 220,280 T 400,270 L 400,400 L 0,400 Z" fill="#285633" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- Water ripples / cel shading -->
+  <path d="M 40,310 Q 120,295 180,315" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 220,350 Q 300,335 360,355" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 80,370 Q 140,360 200,375" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- MUDDY CANAL BANK (Right side slope) -->
+  <path d="M 220,280 Q 310,250 400,230 L 400,400 L 220,400 Z" fill="#5e4636" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Bank cel shade -->
+  <path d="M 260,330 Q 330,310 400,290 L 400,400 L 260,400 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- STOUT TIMBER STAKE (Mooring post driven into the bank) -->
+  <path d="M 290,230 L 310,225 L 315,310 L 295,315 Z" fill="#7c5640" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Stake top ellipse / bevel -->
+  <ellipse cx="300" cy="227" rx="10" ry="4" fill="#b0906c" stroke="#1b1410" stroke-width="4"/>
+  <!-- Stake shadow tone -->
+  <path d="M 307,230 L 310,225 L 315,310 L 305,312 Z" fill="#5e4636" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- MOORING ROPE (Tied from stake to boat) -->
+  <path d="M 302,245 Q 260,250 205,232" fill="none" stroke="#1b1410" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 302,245 Q 260,250 205,232" fill="none" stroke="#ffe5aa" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- WOODEN DINGHY BOAT (Long, narrow, traditional Bengali country boat hull) -->
+  <!-- Hull Shadow/Bottom layer -->
+  <path d="M 50,330 Q 200,360 330,310 L 320,290 Q 200,335 60,305 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  
+  <!-- Main Hull Body (Warm Wood) -->
+  <path d="M 50,300 Q 200,330 330,280 L 315,245 Q 200,275 65,260 Z" fill="#b0906c" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  
+  <!-- Hull Interior / Inside Floor -->
+  <path d="M 75,265 Q 200,278 305,252 L 295,238 Q 200,260 85,250 Z" fill="#7c5640" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M 95,255 Q 200,266 285,244" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Wooden Plank Lines on Hull Exterior -->
+  <path d="M 80,283 Q 200,305 320,268" fill="none" stroke="#1b1410" stroke-width="4"/>
+  <path d="M 65,280 Q 120,292 180,290" fill="none" stroke="#7c5640" stroke-width="4"/>
+  <path d="M 200,298 Q 260,290 315,274" fill="none" stroke="#7c5640" stroke-width="4"/>
+
+  <!-- Boat Bow & Stern Posts (Traditional raised ends) -->
+  <!-- Bow (Left upright post) -->
+  <path d="M 50,300 L 40,260 L 52,255 L 65,260 Z" fill="#7c5640" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M 40,260 L 46,257" fill="none" stroke="#ffe5aa" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Stern (Right upright post) -->
+  <path d="M 330,280 L 342,235 L 328,230 L 315,245 Z" fill="#7c5640" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M 342,235 L 335,232" fill="none" stroke="#ffe5aa" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Boat Ribs / Cross Benches -->
+  <path d="M 120,258 L 125,277" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 180,262 L 187,285" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 240,256 L 248,278" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- LUSH BANK VEGETATION (Rich separate leaf shapes, vivid cartoon greens) -->
+  <!-- Back foliage cluster -->
+  <path d="M 330,240 Q 310,210 330,190 Q 350,170 375,190 Q 400,160 410,200 Q 430,230 380,250 Z" fill="#285633" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M 280,250 Q 270,220 290,200 Q 310,180 325,210 Q 350,190 360,230 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Foreground individual leaf tufts and bushes -->
+  <path d="M 350,260 Q 330,240 345,225 Q 360,210 375,235 Q 395,220 400,250 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M 230,280 Q 220,260 240,245 Q 260,230 270,260 Q 290,250 295,280 Z" fill="#285633" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M 255,290 Q 245,270 265,255 Q 285,240 295,270 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Sharp reed / grass blades sticking up near bank -->
+  <path d="M 310,260 L 305,200 L 315,255 Z" fill="#285633" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 320,255 L 325,185 L 332,250 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 365,240 L 375,170 L 380,235 Z" fill="#285633" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 385,245 L 400,185 L 395,250 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+</svg>

@@ -9201,7 +9201,7 @@
    "yt_views": 3,
    "yt_avg_s": 113,
    "yt_avg_pct": 13.1,
-   "checked": "2026-12-25T08:36+00:00"
+   "checked": "2026-12-29T02:35+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -9778,7 +9778,7 @@
    "yt_views": 2,
    "yt_avg_s": 8,
    "yt_avg_pct": 0.6,
-   "checked": "2026-12-25T08:36+00:00"
+   "checked": "2026-12-29T02:35+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -9955,7 +9955,7 @@
    "yt_views": 5,
    "yt_avg_s": 19,
    "yt_avg_pct": 1.2,
-   "checked": "2026-12-25T08:36+00:00"
+   "checked": "2026-12-29T02:35+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -10906,10 +10906,11 @@
    "comments": 2,
    "views": 18,
    "length_s": 2376,
-   "yt_views": 14,
-   "yt_avg_s": 614,
-   "yt_avg_pct": 25.8,
-   "checked": "2026-12-25T08:36+00:00"
+   "yt_views": 18,
+   "yt_avg_s": 440,
+   "yt_avg_pct": 18.6,
+   "yt_drop_at": 4,
+   "checked": "2026-12-29T02:35+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -11077,7 +11078,7 @@
    "yt_avg_s": 114,
    "yt_avg_pct": 8.3,
    "yt_drop_at": 3,
-   "checked": "2026-12-25T08:36+00:00"
+   "checked": "2026-12-29T02:35+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -11100,7 +11101,7 @@
    "yt_views": 7,
    "yt_avg_s": 22,
    "yt_avg_pct": 49.1,
-   "checked": "2026-12-25T08:36+00:00"
+   "checked": "2026-12-29T02:35+00:00"
   }
  },
  {
@@ -11914,12 +11915,12 @@
   "stats": {
    "likes": 0,
    "comments": 2,
-   "views": 3,
+   "views": 4,
    "length_s": 1709,
    "yt_views": 3,
    "yt_avg_s": 14,
    "yt_avg_pct": 0.9,
-   "checked": "2026-12-25T08:36+00:00"
+   "checked": "2026-12-29T02:35+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -12091,12 +12092,12 @@
   "stats": {
    "likes": 0,
    "comments": 2,
-   "views": 11,
+   "views": 13,
    "length_s": 1626,
-   "yt_views": 9,
-   "yt_avg_s": 699,
-   "yt_avg_pct": 43.0,
-   "checked": "2026-12-25T08:36+00:00"
+   "yt_views": 12,
+   "yt_avg_s": 490,
+   "yt_avg_pct": 30.1,
+   "checked": "2026-12-29T02:35+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -12931,13 +12932,13 @@
   "stats": {
    "likes": 0,
    "comments": 2,
-   "views": 149,
+   "views": 150,
    "length_s": 1888,
    "yt_views": 149,
    "yt_avg_s": 92,
    "yt_avg_pct": 4.9,
    "yt_drop_at": 3,
-   "checked": "2026-12-25T08:36+00:00"
+   "checked": "2026-12-29T02:35+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -14091,13 +14092,13 @@
   "stats": {
    "likes": 1,
    "comments": 2,
-   "views": 79,
+   "views": 81,
    "length_s": 2078,
-   "yt_views": 78,
-   "yt_avg_s": 153,
-   "yt_avg_pct": 7.4,
+   "yt_views": 80,
+   "yt_avg_s": 149,
+   "yt_avg_pct": 7.2,
    "yt_drop_at": 3,
-   "checked": "2026-12-25T08:36+00:00"
+   "checked": "2026-12-29T02:35+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -14120,7 +14121,7 @@
    "yt_views": 2,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-25T08:36+00:00"
+   "checked": "2026-12-29T02:35+00:00"
   }
  },
  {
@@ -14280,13 +14281,13 @@
   "stats": {
    "likes": 0,
    "comments": 2,
-   "views": 64,
+   "views": 75,
    "length_s": 1701,
-   "yt_views": 58,
-   "yt_avg_s": 132,
+   "yt_views": 71,
+   "yt_avg_s": 131,
    "yt_avg_pct": 7.8,
    "yt_drop_at": 3,
-   "checked": "2026-12-25T08:36+00:00"
+   "checked": "2026-12-29T02:35+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -14726,13 +14727,13 @@
   "stats": {
    "likes": 2,
    "comments": 2,
-   "views": 146,
+   "views": 153,
    "length_s": 1097,
-   "yt_views": 136,
-   "yt_avg_s": 38,
-   "yt_avg_pct": 3.5,
+   "yt_views": 149,
+   "yt_avg_s": 46,
+   "yt_avg_pct": 4.3,
    "yt_drop_at": 4,
-   "checked": "2026-12-25T08:36+00:00"
+   "checked": "2026-12-29T02:35+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -15202,13 +15203,13 @@
   "stats": {
    "likes": 1,
    "comments": 1,
-   "views": 209,
+   "views": 222,
    "length_s": 1716,
-   "yt_views": 91,
-   "yt_avg_s": 73,
-   "yt_avg_pct": 4.3,
+   "yt_views": 216,
+   "yt_avg_s": 98,
+   "yt_avg_pct": 5.7,
    "yt_drop_at": 3,
-   "checked": "2026-12-25T08:36+00:00"
+   "checked": "2026-12-29T02:35+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -15532,14 +15533,15 @@
   "district": "purulia",
   "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-22-14.mp4",
   "stats": {
-   "likes": 1,
+   "likes": 2,
    "comments": 1,
-   "views": 77,
+   "views": 159,
    "length_s": 1231,
-   "yt_views": 6,
-   "yt_avg_s": 625,
-   "yt_avg_pct": 50.8,
-   "checked": "2026-12-25T08:36+00:00"
+   "yt_views": 144,
+   "yt_avg_s": 77,
+   "yt_avg_pct": 6.3,
+   "yt_drop_at": 3,
+   "checked": "2026-12-29T02:35+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -15858,13 +15860,13 @@
   "stats": {
    "likes": 0,
    "comments": 1,
-   "views": 212,
+   "views": 269,
    "length_s": 1244,
-   "yt_views": 41,
-   "yt_avg_s": 37,
-   "yt_avg_pct": 3,
+   "yt_views": 265,
+   "yt_avg_s": 99,
+   "yt_avg_pct": 8.0,
    "yt_drop_at": 3,
-   "checked": "2026-12-26T02:33+00:00"
+   "checked": "2026-12-29T02:35+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -16811,11 +16813,12 @@
   "stats": {
    "likes": 0,
    "comments": 1,
-   "views": 38,
+   "views": 90,
    "length_s": 1655,
-   "yt_views": 38,
-   "yt_analytics_wait": true,
-   "checked": "2026-12-28T02:34+00:00"
+   "yt_views": 13,
+   "yt_avg_s": 6,
+   "yt_avg_pct": 0.4,
+   "checked": "2026-12-29T02:35+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -16962,11 +16965,12 @@
   "stats": {
    "likes": 0,
    "comments": 1,
-   "views": 4,
+   "views": 38,
    "length_s": 1047,
    "yt_views": 4,
-   "yt_analytics_wait": true,
-   "checked": "2026-12-27T08:35+00:00"
+   "yt_avg_s": 52,
+   "yt_avg_pct": 5.0,
+   "checked": "2026-12-29T02:35+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -17117,11 +17121,11 @@
   "stats": {
    "likes": 1,
    "comments": 1,
-   "views": 1,
+   "views": 34,
    "length_s": 1669,
-   "yt_views": 1,
+   "yt_views": 34,
    "yt_analytics_wait": true,
-   "checked": "2026-12-28T02:34+00:00"
+   "checked": "2026-12-29T02:35+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -17268,6 +17272,12 @@
    "yt_views": 21,
    "yt_analytics_wait": true,
    "checked": "2026-12-28T08:34+00:00"
+  },
+  "title_test": {
+   "result": "swapped",
+   "views_before": 56,
+   "at": "2026-12-29T02:36+00:00",
+   "thumb": true
   }
  },
  {
@@ -17421,7 +17431,16 @@
   "hook_style": "sound",
   "diary": "লোকবিশ্বাস অনুযায়ী, জলাশয়ের নির্জন ঘাটে বা গভীর কুয়াশায় অশরীরী আত্মার উপস্থিতি অনুভূত হয়, যা প্রায়শই কোনো পুরনো অভিশাপ বা অপূর্ণ আকাঙ্ক্ষার সাথে যুক্ত বলে মনে করা হয়। গ্রামীণ বাংলার লোককথায় এমন স্থানে ধাতব শব্দের ঝংকারকে অশুভ শক্তির সংকেত হিসেবে গণ্য করা হয়।",
   "district": "kolkata",
-  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-28-14.mp4"
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-28-14.mp4",
+  "stats": {
+   "likes": 1,
+   "comments": 1,
+   "views": 2,
+   "length_s": 1439,
+   "yt_views": 2,
+   "yt_analytics_wait": true,
+   "checked": "2026-12-29T02:35+00:00"
+  }
  },
  {
   "date": "2026-12-28T12:43+00:00",
@@ -17579,5 +17598,160 @@
   "diary": "লোকবিশ্বাস অনুযায়ী, বাংলার গ্রামীণ সমাজে পৌষ সংক্রান্তি বা শীতের অন্ধকার রাতে নিঝুম নদীর বাঁধে বা জনহীন মাঠে অপার্থিব বা অলৌকিক যাত্রার শব্দ শোনা যায়। প্রাচীনকালে অনেক দূর-দূরান্তে যাতায়াতের জন্য পালকি ব্যবহারের চল ছিল, আর সেই সংক্রান্ত নানা ভয় ও রহস্যময় কিবদন্তী আজও গ্রামীণ মানুষের মুখে মুখে ফেরে।",
   "district": "hooghly",
   "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-28-20.mp4"
+ },
+ {
+  "date": "2026-12-29T04:51+00:00",
+  "lang": "bn",
+  "slot": "2026-12-29@14",
+  "pending_comments": [
+   {
+    "id": "1187467123692152",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1839779603963165",
+    "after": 1798533900.0
+   },
+   {
+    "id": "2147774372521369",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1839779603963165",
+    "after": 1798605300.0
+   },
+   {
+    "id": "1839779603963165",
+    "text": "আপনি যদি ওই রাতে শুভাশিসের জায়গায় হতেন, গাড়ি থেকে কীভাবে পালাতেন? 😱\n\n📢 নতুন গল্পের খবর সবার আগে পেতে আমাদের Telegram চ্যানেলে যোগ দিন: https://t.me/dailyhorrorstory\n💬 গল্প নিয়ে রাতের আড্ডা: https://t.me/dailyhorroradda\n\n🗺️ বাংলার ভূতের মানচিত্র - আপনার জেলার গল্প খুঁজুন: https://sumonsham.github.io/horror-story-bot/map/"
+   }
+  ],
+  "pub_off": 0,
+  "source": null,
+  "idea_used": null,
+  "trend_used": null,
+  "len_arm": null,
+  "listener_score": 8.0,
+  "fresh": null,
+  "style_pick": {
+   "sample": "style_sample_3.mp3",
+   "why": "ghost, ghosts",
+   "also": null
+  },
+  "discovery_id": null,
+  "story_class": null,
+  "true_sources": null,
+  "crossover": null,
+  "opening": "flash",
+  "category": "gram",
+  "question_post": null,
+  "title_b": "বন্ধ টোঙ্গায় পঞ্চম বোনটি কে? 👻",
+  "theme": "a NEW story modelled on TODAY'S MODEL (the trending video described below)",
+  "format": "two friends telling ghost stories at night, and one story becomes real",
+  "part": 0,
+  "continues": false,
+  "series_id": null,
+  "title": "পৌষ অমাবস্যায় কারিগরদের ডাক",
+  "festival": null,
+  "summary": "Chapter 1: In Chapter 1, Subhashish and Dipankar take a hired wooden horse carriage along a foggy canal road in Purba Bardhaman on a freezing Poush Tuesday night. Bizarre occurrences mount—a dead smartphone crackles with static, wicker rasps sound from a heavy burlap sack, the horse panics at mustard seeds on a bridge, and lantern light turns violet. Subhashish notices five dyed scarves and living glass eyes in the mannequin inside Dipu's sack. Dipu then confesses a dark secret from one year ago",
+  "sequel_of": null,
+  "best_comment_id": null,
+  "special": "",
+  "viewer_story_id": null,
+  "classic_id": null,
+  "episode_summary": null,
+  "karna_origin": null,
+  "hidden": 0,
+  "mystery_answer": 0,
+  "facebook": "1839779603963165",
+  "youtube": "b1cORz7vR_I",
+  "fb_reel": "1187467123692152",
+  "fb_story": "2304524536785144",
+  "fb_reel2": "2147774372521369",
+  "yt_short": "PoqMhmAihHA",
+  "thumb_src": "bot",
+  "timeline": {
+   "len": 886,
+   "parts": [
+    [
+     0,
+     "⚡ ঝলক"
+    ],
+    [
+     7,
+     "শুরু"
+    ],
+    [
+     40,
+     "পর্ব ১: খালের রাস্তা"
+    ],
+    [
+     112,
+     "পর্ব ১: খালের রাস্তা"
+    ],
+    [
+     142,
+     "পর্ব ১: খালের রাস্তা"
+    ],
+    [
+     173,
+     "পর্ব ১: খালের রাস্তা"
+    ],
+    [
+     217,
+     "পর্ব ১: খালের রাস্তা"
+    ],
+    [
+     257,
+     "পর্ব ১: খালের রাস্তা"
+    ],
+    [
+     299,
+     "পর্ব ১: খালের রাস্তা"
+    ],
+    [
+     340,
+     "পর্ব ১: খালের রাস্তা"
+    ],
+    [
+     372,
+     "পর্ব ১: খালের রাস্তা"
+    ],
+    [
+     428,
+     "অদৃশ্য ছায়া"
+    ],
+    [
+     461,
+     "অবরুদ্ধ পথ"
+    ],
+    [
+     508,
+     "অন্ধকারের স্পর্শ"
+    ],
+    [
+     555,
+     "তাঁতের শব্দ"
+    ],
+    [
+     592,
+     "পাঁচ বোনের আবির্ভাব"
+    ],
+    [
+     646,
+     "ফাঁদের উন্মোচন"
+    ],
+    [
+     686,
+     "প্রতিশোধের ঋণ"
+    ],
+    [
+     733,
+     "ভোরের উন্মোচন"
+    ],
+    [
+     807,
+     "শেষ বার্তা"
+    ]
+   ]
+  },
+  "hook_style": "voice",
+  "district_week": "bardhaman_p",
+  "diary": "লোকবিশ্বাস অনুযায়ী, পৌষ অমাবস্যার অন্ধকার রাতে কুয়াশাচ্ছন্ন গ্রামীণ মেঠো পথে বা খালে অপার্থিব শক্তির আনাগোনা বা অদ্ভুত শব্দের উপদ্রব বাড়ে বলে অনেকে মনে করেন।",
+  "district": "bardhaman_p",
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-29-14.mp4"
  }
 ]

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Group with default cartoon outlines for consistency -->
+  <g stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    
+    <!-- Background Grass Tufts (Night Edge) -->
+    <path d="M 25 320 L 15 220 L 35 250 L 45 190 L 60 260 L 75 200 L 90 320 Z" fill="#0b2214" />
+    <path d="M 140 330 L 155 235 L 170 275 L 185 225 L 200 285 L 215 245 L 230 330 Z" fill="#0b2214" />
+    <path d="M 290 320 L 305 215 L 320 255 L 335 190 L 350 245 L 365 205 L 380 320 Z" fill="#0b2214" />
+
+    <!-- Distant Road Margin Dirt Base -->
+    <path d="M 0 335 Q 100 315 200 330 T 400 325 L 400 400 L 0 400 Z" fill="#284c3a" />
+    <path d="M 15 355 Q 125 340 235 350 T 400 345 L 400 400 L 15 400 Z" fill="#64483a" />
+
+    <!-- Termite-Eaten Log - Base Shadow Layer (Cel Shade) -->
+    <path d="M 55 295 Q 85 310 140 315 Q 250 335 365 290 L 350 265 Q 240 310 140 290 Q 85 285 55 270 Z" fill="#64483a" />
+
+    <!-- Main Rotting Log Body -->
+    <path d="M 55 230 Q 140 180 230 210 T 345 215 L 370 200 L 355 230 L 380 245 L 350 265 L 365 290 Q 250 335 140 315 Q 85 310 55 295 Z" fill="#5a4232" />
+
+    <!-- Left Hollow/Broken Log End (Exposed Rotting Rings) -->
+    <ellipse cx="55" cy="262" rx="20" ry="32" fill="#7a6650" />
+    <ellipse cx="53" cy="262" rx="13" ry="22" fill="#af8f34" />
+    <ellipse cx="51" cy="262" rx="7" ry="12" fill="#0b2214" />
+
+    <!-- Bark Ridges / Overlapping Flakes -->
+    <path d="M 95 225 Q 130 215 155 228 Q 125 238 95 225 Z" fill="#64483a" />
+    <path d="M 185 215 Q 225 210 255 222 Q 220 232 185 215 Z" fill="#64483a" />
+    <path d="M 275 225 Q 310 220 335 235 Q 300 245 275 225 Z" fill="#64483a" />
+
+    <!-- Termite Damage Gouges / Hollow Holes -->
+    <path d="M 135 240 C 125 240 120 265 140 275 C 160 280 180 265 170 245 C 165 235 145 235 135 240 Z" fill="#7a6650" />
+    <path d="M 140 248 C 132 248 130 262 143 268 C 155 272 167 262 161 250 Z" fill="#0b2214" />
+
+    <path d="M 235 250 C 225 250 220 270 240 280 C 260 285 275 270 265 255 Z" fill="#7a6650" />
+    <path d="M 241 257 C 233 257 230 269 243 275 C 253 277 263 269 257 260 Z" fill="#0b2214" />
+
+    <!-- Termite Sawdust / Frass Debris Piles -->
+    <path d="M 75 305 Q 100 285 120 310 Q 95 322 75 305 Z" fill="#af8f34" />
+    <path d="M 145 275 Q 165 260 180 278 Q 160 288 145 275 Z" fill="#af8f34" />
+    <path d="M 250 305 Q 280 288 300 312 Q 275 325 250 305 Z" fill="#af8f34" />
+
+    <!-- Wild Night Fungi / Mushrooms Growing on Decay -->
+    <!-- Mushroom Cluster 1 -->
+    <path d="M 108 218 L 110 195 L 116 195 L 114 218 Z" fill="#7a6650" />
+    <path d="M 98 197 C 98 180 128 180 128 197 Z" fill="#af8f34" />
+    
+    <!-- Mushroom Cluster 2 -->
+    <path d="M 206 210 L 209 182 L 216 182 L 213 210 Z" fill="#7a6650" />
+    <path d="M 197 184 C 197 165 228 165 228 184 Z" fill="#af8f34" />
+    <path d="M 221 212 L 225 192 L 231 192 L 227 212 Z" fill="#7a6650" />
+    <path d="M 216 194 C 216 180 240 180 240 194 Z" fill="#af8f34" />
+
+    <!-- Side Bracket Mushroom -->
+    <path d="M 300 245 L 315 240 L 317 246 L 302 250 Z" fill="#7a6650" />
+    <path d="M 310 232 C 324 225 330 248 316 254 Z" fill="#af8f34" />
+
+    <!-- Road Margin Pebbles & Stones -->
+    <ellipse cx="125" cy="380" rx="12" ry="7" fill="#7a6650" />
+    <ellipse cx="145" cy="390" rx="8" ry="5" fill="#5a4232" />
+    <ellipse cx="280" cy="385" rx="14" ry="8" fill="#7a6650" />
+    <ellipse cx="298" cy="390" rx="7" ry="4" fill="#af8f34" />
+
+    <!-- Foreground Grass Tufts (Overlapping Base) -->
+    <!-- Left FG Tuft -->
+    <path d="M 0 400 L 15 320 L 30 365 L 45 300 L 60 375 L 75 325 L 90 400 Z" fill="#284c3a" />
+    <path d="M 20 400 L 35 340 L 50 380 L 65 320 L 80 385 L 95 400 Z" fill="#0b2214" />
+
+    <!-- Middle FG Tuft -->
+    <path d="M 160 400 L 175 330 L 190 370 L 205 315 L 220 380 L 235 335 L 250 400 Z" fill="#284c3a" />
+    <path d="M 180 400 L 195 345 L 210 385 L 225 330 L 240 400 Z" fill="#0b2214" />
+
+    <!-- Right FG Tuft -->
+    <path d="M 310 400 L 325 315 L 340 360 L 355 295 L 370 365 L 385 310 L 400 400 Z" fill="#284c3a" />
+    <path d="M 330 400 L 345 335 L 360 375 L 375 325 L 390 400 Z" fill="#0b2214" />
+
+  </g>
+</svg>

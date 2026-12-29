@@ -1,0 +1,30 @@
+<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+  <g stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Vertical Posts -->
+    <path d="M40 400 V150 H90 V400 Z" fill="#5a4232"/>
+    <path d="M40 150 L65 140 L90 150" fill="#7a6650"/>
+    
+    <path d="M180 400 V120 H230 V400 Z" fill="#5a4232"/>
+    <path d="M180 120 L205 110 L230 120" fill="#7a6650"/>
+    
+    <path d="M320 400 V150 H370 V400 Z" fill="#5a4232"/>
+    <path d="M320 150 L345 140 L370 150" fill="#7a6650"/>
+    
+    <!-- Horizontal Rails -->
+    <path d="M40 180 H370 V220 H40 Z" fill="#64483a"/>
+    <path d="M40 280 H370 V320 H40 Z" fill="#64483a"/>
+    
+    <!-- Coir Rope Lashings -->
+    <path d="M60 170 H70 V230 H60 Z" fill="#ff5252"/>
+    <path d="M60 270 H70 V330 H60 Z" fill="#ff5252"/>
+    <path d="M200 140 H210 V230 H200 Z" fill="#ff5252"/>
+    <path d="M200 270 H210 V330 H200 Z" fill="#ff5252"/>
+    <path d="M340 170 H350 V230 H340 Z" fill="#ff5252"/>
+    <path d="M340 270 H350 V330 H340 Z" fill="#ff5252"/>
+    
+    <!-- Decorative Foliage accents (Bengali Night Theme) -->
+    <path d="M10 380 Q 25 350 40 380 Z" fill="#091e12"/>
+    <path d="M130 390 Q 155 360 180 390 Z" fill="#284c3a"/>
+    <path d="M270 385 Q 295 355 320 385 Z" fill="#091e12"/>
+  </g>
+</svg>
