@@ -122,9 +122,9 @@
    "source_title": "Foley (filmmaking)",
    "url": "https://en.wikipedia.org/wiki/Foley_(sound_design)",
    "day": "2026-12-14",
-   "used": 5,
+   "used": 6,
    "score": 0.0,
-   "last_used": "2026-12-26@14"
+   "last_used": "2026-12-29@20"
   },
   {
    "id": "d74d923496",
@@ -164,9 +164,9 @@
    "source_title": "Dutch angle",
    "url": "https://en.wikipedia.org/wiki/Dutch_angle",
    "day": "2026-12-16",
-   "used": 6,
+   "used": 7,
    "score": 0.0,
-   "last_used": "2026-12-26@14"
+   "last_used": "2026-12-29@20"
   },
   {
    "id": "9fa2d1d312",
@@ -332,9 +332,9 @@
    "source_title": "Golden hour (photography)",
    "url": "https://en.wikipedia.org/wiki/Golden_hour_(photography)",
    "day": "2026-12-26",
-   "used": 1,
+   "used": 2,
    "score": 0.0,
-   "last_used": "2026-12-26@14"
+   "last_used": "2026-12-29@20"
   },
   {
    "id": "0a6fe4e6d8",
@@ -346,9 +346,9 @@
    "source_title": "Golden hour (photography)",
    "url": "https://en.wikipedia.org/wiki/Golden_hour_(photography)",
    "day": "2026-12-26",
-   "used": 1,
+   "used": 2,
    "score": 0.0,
-   "last_used": "2026-12-26@14"
+   "last_used": "2026-12-29@20"
   },
   {
    "id": "07d36eeb7e",
@@ -765,6 +765,12 @@
    "bee840124d",
    "795920b3ee",
    "d74d923496"
+  ],
+  "2026-12-29@20": [
+   "7c70fe79ab",
+   "be094be717",
+   "0a6fe4e6d8",
+   "4ffb461061"
   ]
  },
  "studied": [
