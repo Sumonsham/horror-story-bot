@@ -192,9 +192,9 @@
    "source_title": "Dutch angle",
    "url": "https://en.wikipedia.org/wiki/Dutch_angle",
    "day": "2026-12-16",
-   "used": 6,
+   "used": 7,
    "score": 0.0,
-   "last_used": "2026-12-26@20"
+   "last_used": "2026-12-30@14"
   },
   {
    "id": "20e52cfd28",
@@ -405,6 +405,48 @@
    "used": 2,
    "score": 0.0,
    "last_used": "2026-12-29@14"
+  },
+  {
+   "id": "2cebbee601",
+   "kind": "composition",
+   "name": "Interstitial Space Contour Framing",
+   "how": "Position subjects and camera so the empty spaces between physical forms create bold, distinct geometric shapes against a high-contrast background. Focus the framing on the visual cutouts created between limbs, props, or architecture rather than on the foreground subjects themselves.",
+   "check": "The empty visual gaps formed between subjects or objects create distinct, readable outlines that dominate the composition.",
+   "source": "wikipedia",
+   "source_title": "Negative space",
+   "url": "https://en.wikipedia.org/wiki/Negative_space",
+   "day": "2026-12-30",
+   "used": 1,
+   "score": 0.0,
+   "last_used": "2026-12-30@14"
+  },
+  {
+   "id": "88dd79a520",
+   "kind": "lighting",
+   "name": "Off Screen Ephemeral Shadow Projection",
+   "how": "Project a sharp silhouette onto an illuminated background surface from an entity or structure located entirely outside the frame. Use a strong, single-point key light to carve out the presence of unseen space through the hard edges of the projected shadow.",
+   "check": "A clear cast shadow is visible across a lit wall or floor while its physical source remains completely off-camera.",
+   "source": "wikipedia",
+   "source_title": "Negative space",
+   "url": "https://en.wikipedia.org/wiki/Negative_space",
+   "day": "2026-12-30",
+   "used": 1,
+   "score": 0.0,
+   "last_used": "2026-12-30@14"
+  },
+  {
+   "id": "e6f6507974",
+   "kind": "sound",
+   "name": "Active Acoustic Air Space Pause",
+   "how": "Cut all ambient tracks and room tone to complete soundlessness immediately following a dense or loud audio moment. Sustain this absolute silence directly across visual motion to make the void in audio actively amplify the visual tension.",
+   "check": "The audio abruptly drops to total silence while intense on-screen movement or tension continues without sound.",
+   "source": "wikipedia",
+   "source_title": "Negative space",
+   "url": "https://en.wikipedia.org/wiki/Negative_space",
+   "day": "2026-12-30",
+   "used": 1,
+   "score": 0.0,
+   "last_used": "2026-12-30@14"
   }
  ],
  "days": {
@@ -521,6 +563,12 @@
   "2026-12-29": {
    "sources": [],
    "new": 0
+  },
+  "2026-12-30": {
+   "sources": [
+    "wikipedia"
+   ],
+   "new": 3
   }
  },
  "uses": {
@@ -771,6 +819,12 @@
    "be094be717",
    "0a6fe4e6d8",
    "4ffb461061"
+  ],
+  "2026-12-30@14": [
+   "59c4a1505b",
+   "88dd79a520",
+   "2cebbee601",
+   "e6f6507974"
   ]
  },
  "studied": [
@@ -795,6 +849,8 @@
   "writer:Bengali film Bhooter Bhabishyat",
   "wiki:Golden hour (photography)",
   "wiki:Long take",
-  "writer:Ari Aster (Hereditary)"
+  "writer:Ari Aster (Hereditary)",
+  "writer:Guillermo del Toro",
+  "wiki:Negative space"
  ]
 }
