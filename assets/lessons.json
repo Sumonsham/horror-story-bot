@@ -1,25 +1,25 @@
 {
  "horror_bn": {
-  "made": "2026-12-29T01:00+00:00",
+  "made": "2026-12-31T01:00+00:00",
   "lessons": [
-   "Cut the preamble: Viewer retention drops significantly within the first 60 seconds (most leave at 0:30-0:50), so start directly with the inciting incident.",
-   "Prioritize first-person narratives: Stories told by someone who lived through the event perform better than third-person radio dramas.",
-   "Tighten chapters: The data shows a consistent drop-off at the start of chapters; ensure each chapter ends on a high-tension cliffhanger to force the next click.",
-   "Focus on relatable settings: Stories involving transport (trains, buses) or specific local landmarks (ghats, hospitals) outperform generic 'haunted house' tropes.",
-   "Keep it concise: High-performing videos maintain a tighter focus on a single mystery rather than sprawling, multi-character radio plays."
+   "Reduce the preamble: Viewers consistently drop off between 0:30 and 1:15; start the horror event immediately rather than setting the scene for too long.",
+   "Prioritize first-person narratives: Stories told as personal experiences or 'that one time' perform significantly better than third-person radio-drama style narrations.",
+   "Focus on 'Poush' and 'Fog' themes: Seasonal, atmospheric horror set in winter, fog, or night-time travel resonates strongly with the current audience.",
+   "Tighten chapter pacing: The 'most_leave_in_chapter' data shows that introductory chapters are too slow; jump straight into the conflict or the 'creepy discovery'.",
+   "Keep stories concise: High-performing videos suggest that shorter, punchier narratives prevent the audience fatigue that leads to early exits."
   ],
   "titles": [
-   "Use high-stakes questions: Titles that ask the viewer what they would do in a terrifying situation (e.g., 'Would you board the train?') drive higher engagement.",
-   "Incorporate specific sensory details: Titles mentioning specific objects (clocks, tickets, empty pots) perform better than vague atmospheric titles.",
-   "Use emojis strategically: Titles with relevant, dark emojis (💀, 🚂, 🌊) consistently attract more clicks than text-only titles."
+   "Use high-stakes questions: Titles that pose a direct question (e.g., 'Why did the train stop?') drive more clicks than descriptive titles.",
+   "Incorporate specific, eerie imagery: Titles mentioning 'blood', 'curse', 'night bus', or 'cursed objects' perform better than generic horror labels.",
+   "Use emojis strategically: Titles with 1-2 relevant, dark emojis (💀, 🩸, 👻) act as visual hooks that improve click-through rates."
   ],
   "requests": [
-   "Stories involving haunted railway platforms and mysterious trains.",
-   "Narratives centered around cursed family heirlooms like wall clocks.",
-   "Tales featuring mysterious sounds or entities in foggy, isolated gardens.",
-   "Stories about inexplicable phenomena in empty kitchens or households (e.g., empty pots).",
-   "Accounts of being trapped in foggy, isolated river banks or ghats.",
-   "Exploration of the consequences of disturbing ancestral or cursed property."
+   "Stories involving cursed ancestral heirlooms or watches.",
+   "Scenarios involving being trapped in vehicles (buses/cars) during foggy nights.",
+   "Ghostly encounters in isolated, rural, or abandoned locations.",
+   "Stories involving mysterious sounds (anklets, tapping) under floors or in walls.",
+   "Moral dilemmas involving greed (e.g., picking up cursed objects for money).",
+   "Encounters with 'Nishi-dak' (the night call) in rural settings."
   ]
  }
 }

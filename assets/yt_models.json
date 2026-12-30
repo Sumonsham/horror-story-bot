@@ -7790,6 +7790,698 @@
     "plot_two_lines": "A man brings home a new bride while his tortured first wife's ghost haunts the household. The spirit ultimately reveals the husband's abuse, leading to remorse and reconciliation.",
     "not_our_kind": false
    }
+  },
+  "2026-12-31@14": {
+   "id": "XABKrwYn9qU",
+   "title": "আদর্শ ভূতের হোটেল | Adorsho Bhooter Hotel | Bhuter Mojar Golpo | Ssoftoons New Video",
+   "views": 561273,
+   "day": "2026-12-31",
+   "blueprint": {
+    "premise_kind": "a ghost, who is a skilled cook, helps a struggling human start a business, but the business becomes a source of conflict when other ghosts get involved.",
+    "structure": [
+     "A ghost laments his boring afterlife and lack of cooking opportunities.",
+     "A human woman, abandoned by her family, sits crying under a tree.",
+     "The ghost approaches the woman and offers to help her start a food business.",
+     "The woman sets up a small, makeshift hotel with the ghost's help.",
+     "The hotel becomes successful, but customers complain about the food's unusual taste.",
+     "The ghost reveals his identity and plans to help the woman further.",
+     "The woman struggles to manage the hotel, while the ghost continues to cook.",
+     "A local tantric (mystic) investigates the hotel, suspecting supernatural activity.",
+     "The ghost's wife, another ghost, appears, jealous of the ghost's new 'family'.",
+     "The ghost and his wife argue, causing chaos in the hotel.",
+     "The woman is caught in the middle of the ghostly conflict.",
+     "The ghost and his wife eventually reconcile, and the hotel continues to operate with a new, mysterious reputation."
+    ],
+    "hook": "The video starts with a dark, ominous text warning, immediately establishing a supernatural and slightly unsettling tone.",
+    "setting": "A rural village, primarily during the night.",
+    "era": "Modern village setting.",
+    "mood": "Eerie, humorous, and slightly suspenseful.",
+    "pacing": "Moderate, with a mix of dialogue-heavy scenes and comedic ghostly interactions.",
+    "characters": [
+     {
+      "role": "Ghost (Haru Jethu)",
+      "gender": "male",
+      "age": 80,
+      "build": "thin",
+      "height": "tall",
+      "skin": "greenish-grey",
+      "hair": "white, sparse",
+      "face": "long, with a white moustache and sharp, protruding teeth",
+      "clothes": "red dhoti",
+      "colours": [
+       "#4CAF50",
+       "#F44336"
+      ],
+      "accessories": "none",
+      "manner": "floats, speaks with a raspy, slightly mocking tone",
+      "ghost_form": "greenish-grey skin, sharp teeth, floats in the air"
+     },
+     {
+      "role": "Woman (Hotel Owner)",
+      "gender": "female",
+      "age": 25,
+      "build": "average",
+      "height": "average",
+      "skin": "wheatish",
+      "hair": "black, tied in a ponytail",
+      "face": "round, expressive",
+      "clothes": "blue kameez, yellow salwar, orange dupatta",
+      "colours": [
+       "#2196F3",
+       "#FFEB3B",
+       "#FF9800"
+      ],
+      "accessories": "gold hoop earrings",
+      "manner": "anxious, initially sad, then hardworking"
+     }
+    ],
+    "places": [
+     {
+      "name": "Roadside Hotel",
+      "look": "A simple, single-room structure made of bamboo and thatch, with a dark blue tarp roof. It has a wooden sign, a few wooden benches, and a small, rustic kitchen area."
+     },
+     {
+      "name": "Forest",
+      "look": "Dense, green trees with a path running through them, often depicted at night with a full moon."
+     }
+    ],
+    "vehicles": [],
+    "props": [
+     {
+      "name": "Cooking Utensils",
+      "look": "Traditional Indian metal pots and pans, often shown with steam rising from them."
+     }
+    ],
+    "look": "2D animation with bold outlines, flat colors, and minimal shading. The style is typical of modern Indian web cartoons.",
+    "backgrounds": [
+     {
+      "place": "Village at night",
+      "layers": "Sky with a large moon, distant trees, village huts, and a foreground path.",
+      "colours": [
+       "#1A237E",
+       "#263238",
+       "#455A64"
+      ],
+      "light": "Moonlight and faint lantern light from huts.",
+      "moving": "Clouds moving across the moon, flickering lantern light."
+     }
+    ],
+    "board": [
+     {
+      "t": "0:00",
+      "shot": "wide",
+      "place": "text screen",
+      "who": "none",
+      "action": "disclaimer text appears",
+      "camera": "still"
+     },
+     {
+      "t": "0:04",
+      "shot": "wide",
+      "place": "forest",
+      "who": "ghost",
+      "action": "ghost sitting on a tree branch",
+      "camera": "still"
+     },
+     {
+      "t": "0:06",
+      "shot": "medium",
+      "place": "forest",
+      "who": "ghost",
+      "action": "ghost talking to himself",
+      "camera": "still"
+     },
+     {
+      "t": "0:25",
+      "shot": "medium",
+      "place": "forest",
+      "who": "woman",
+      "action": "woman crying under a tree",
+      "camera": "still"
+     },
+     {
+      "t": "0:33",
+      "shot": "medium",
+      "place": "forest",
+      "who": "ghost",
+      "action": "ghost watching the woman",
+      "camera": "still"
+     },
+     {
+      "t": "0:45",
+      "shot": "medium",
+      "place": "forest",
+      "who": "ghost",
+      "action": "ghost talking to the woman",
+      "camera": "still"
+     },
+     {
+      "t": "0:48",
+      "shot": "medium",
+      "place": "forest",
+      "who": "woman",
+      "action": "woman looking surprised",
+      "camera": "still"
+     },
+     {
+      "t": "0:56",
+      "shot": "wide",
+      "place": "field",
+      "who": "woman, ghost",
+      "action": "woman walking, ghost floating behind",
+      "camera": "pan"
+     },
+     {
+      "t": "1:35",
+      "shot": "wide",
+      "place": "hotel site",
+      "who": "woman, ghost",
+      "action": "woman building the hotel",
+      "camera": "still"
+     },
+     {
+      "t": "1:44",
+      "shot": "medium",
+      "place": "hotel",
+      "who": "customers",
+      "action": "customers sitting at the hotel",
+      "camera": "still"
+     },
+     {
+      "t": "1:59",
+      "shot": "medium",
+      "place": "hotel",
+      "who": "ghost",
+      "action": "ghost watching the customers",
+      "camera": "still"
+     },
+     {
+      "t": "2:06",
+      "shot": "wide",
+      "place": "hotel",
+      "who": "woman",
+      "action": "woman entering the hotel",
+      "camera": "still"
+     },
+     {
+      "t": "2:12",
+      "shot": "medium",
+      "place": "hotel",
+      "who": "woman, ghost",
+      "action": "ghost appearing in smoke",
+      "camera": "still"
+     },
+     {
+      "t": "2:30",
+      "shot": "close",
+      "place": "hotel",
+      "who": "none",
+      "action": "pots cooking on the stove",
+      "camera": "still"
+     },
+     {
+      "t": "2:47",
+      "shot": "medium",
+      "place": "hotel",
+      "who": "woman",
+      "action": "woman looking confused",
+      "camera": "still"
+     },
+     {
+      "t": "2:52",
+      "shot": "medium",
+      "place": "hotel",
+      "who": "ghost",
+      "action": "ghost laughing",
+      "camera": "still"
+     },
+     {
+      "t": "3:17",
+      "shot": "wide",
+      "place": "hotel",
+      "who": "woman",
+      "action": "woman standing in front of the hotel",
+      "camera": "still"
+     },
+     {
+      "t": "3:20",
+      "shot": "medium",
+      "place": "hotel",
+      "who": "customers",
+      "action": "customers eating",
+      "camera": "still"
+     },
+     {
+      "t": "3:48",
+      "shot": "medium",
+      "place": "hotel",
+      "who": "woman, ghost",
+      "action": "ghost floating",
+      "camera": "still"
+     },
+     {
+      "t": "4:12",
+      "shot": "wide",
+      "place": "hotel",
+      "who": "woman, customers",
+      "action": "customers entering",
+      "camera": "still"
+     },
+     {
+      "t": "4:28",
+      "shot": "wide",
+      "place": "village",
+      "who": "none",
+      "action": "aerial view of the village",
+      "camera": "still"
+     },
+     {
+      "t": "4:30",
+      "shot": "medium",
+      "place": "hotel",
+      "who": "tantric, man",
+      "action": "tantric and man talking",
+      "camera": "still"
+     },
+     {
+      "t": "4:50",
+      "shot": "medium",
+      "place": "hotel",
+      "who": "tantric, man",
+      "action": "tantric looking at the hotel",
+      "camera": "still"
+     },
+     {
+      "t": "5:03",
+      "shot": "close",
+      "place": "hotel",
+      "who": "tantric",
+      "action": "tantric looking at a picture",
+      "camera": "still"
+     },
+     {
+      "t": "5:17",
+      "shot": "medium",
+      "place": "hotel",
+      "who": "tantric",
+      "action": "tantric talking",
+      "camera": "still"
+     }
+    ],
+    "why_watched": "The combination of supernatural elements, humor, and a relatable human struggle makes it engaging for a wide audience.",
+    "plot_two_lines": "A ghost helps an abandoned woman start a successful hotel, but their business faces challenges when other ghosts and a local tantric get involved. The story explores the humorous and chaotic interactions between the human and supernatural worlds.",
+    "not_our_kind": false
+   }
+  },
+  "2026-12-31@20": {
+   "id": "ilFu8hjOIG8",
+   "title": "পেত্নী | Petni | Bangla Horror Story | Bengali Horror Animation | কুয়োতলার ভয়ংকর রহস্য",
+   "views": 361128,
+   "day": "2026-12-31",
+   "blueprint": {
+    "premise_kind": "a newlywed bride hears strange whispers and sees shadowy apparitions at night near a well, while village elders and her husband dismiss her fears",
+    "structure": [
+     "introductory warning and subscriber comments",
+     "husband and wife in bed at night hearing eerie sounds",
+     "wife looks out the window and sees a bloody-handed ghost at the well",
+     "mother-in-law enters, slaps the wife for spreading bad omens, and threatens her",
+     "husband dismisses it as wind and warns her not to pry",
+     "next day, mother-in-law orders wife to fetch water from the well instead of the pond",
+     "wife meets an old man on the path who warns her about the well's dark secrets",
+     "wife tells her husband; he refuses to move out until he is paid by his contractor",
+     "wife returns to the well at night, encounters a ghostly figure who grabs her",
+     "old man intervenes, husband and elder arrive, revealing a chilling web of secrets"
+    ],
+    "hook": "unsettling nocturnal sounds combined with a mysterious red-handed apparition at a rural well in the dead of night",
+    "setting": "rural village with a traditional mud-and-thatch homestead, a village pathway, a riverbank, and a courtyard with a stone well; night and daytime",
+    "era": "contemporary rural Bengal",
+    "mood": "suspenseful, eerie, claustrophobic, and ominous",
+    "pacing": "slow burn with sudden startling reveals and intense conversational tension",
+    "characters": [
+     {
+      "role": "wife (Shefali)",
+      "gender": "female",
+      "age": 24,
+      "build": "average",
+      "height": "average",
+      "skin": "wheatish",
+      "hair": "black hair tied in a neat bun",
+      "face": "expressive eyes with sindoor on parting",
+      "clothes": "green saree with yellow blouse",
+      "colours": [
+       "#1b5e20",
+       "#fbc02d",
+       "#c62828"
+      ],
+      "accessories": "silver necklace, bangles, earrings",
+      "manner": "anxious, observant, easily startled",
+      "ghost_form": null
+     },
+     {
+      "role": "husband (Sanjay)",
+      "gender": "male",
+      "age": 28,
+      "build": "average",
+      "height": "tall",
+      "skin": "wheatish",
+      "hair": "short black, side-parted with moustache",
+      "face": "calm, dismissive expression",
+      "clothes": "teal shirt and dark trousers",
+      "colours": [
+       "#00838f",
+       "#37474f"
+      ],
+      "accessories": "none",
+      "manner": "pragmatic, dismissive of supernatural fears",
+      "ghost_form": null
+     },
+     {
+      "role": "mother-in-law",
+      "gender": "female",
+      "age": 60,
+      "build": "average",
+      "height": "short",
+      "skin": "dark",
+      "hair": "grey hair in a bun",
+      "face": "stern, wrinkled face with a red bindi",
+      "clothes": "white saree with red traditional border",
+      "colours": [
+       "#ffffff",
+       "#b71c1c",
+       "#4e342e"
+      ],
+      "accessories": "silver earrings",
+      "manner": "strict, aggressive, secretive",
+      "ghost_form": null
+     },
+     {
+      "role": "old man (Madhi Dadu)",
+      "gender": "male",
+      "age": 70,
+      "build": "thin",
+      "height": "short",
+      "skin": "dark",
+      "hair": "white messy hair and beard",
+      "face": "gaunt face with piercing eyes",
+      "clothes": "tattered white vest and lungi with a checked gamchha",
+      "colours": [
+       "#d7ccc8",
+       "#5d4037",
+       "#b71c1c"
+      ],
+      "accessories": "none",
+      "manner": "eccentric, cryptic, wandering teller of truths",
+      "ghost_form": {
+       "eyes": "glowing white pupils",
+       "teeth": "yellowed and uneven",
+       "skin": "pale greyish tint",
+       "clothes": "tattered white garments"
+      }
+     },
+     {
+      "role": "well ghost woman",
+      "gender": "female",
+      "age": 25,
+      "build": "slender",
+      "height": "average",
+      "skin": "greyish pale",
+      "hair": "long untamed black hair covering shoulders",
+      "face": "hollow eyes, dark circles, expressionless",
+      "clothes": "red saree",
+      "colours": [
+       "#b71c1c",
+       "#212121"
+      ],
+      "accessories": "none",
+      "manner": "slow, creepy movements, sudden appearances",
+      "ghost_form": {
+       "eyes": "completely black sockets",
+       "teeth": "sharp pale teeth",
+       "skin": "ashy grey tone",
+       "clothes": "tattered dark red saree"
+      }
+     }
+    ],
+    "places": [
+     {
+      "name": "homestead bedroom",
+      "look": "mud-plastered walls, dark wooden bed with patterned blanket, bedside table with earthen pitcher and alarm clock, small barred wooden window"
+     },
+     {
+      "name": "courtyard well",
+      "look": "cylindrical stone masonry well with a wooden pulley wheel and bucket hanging above, surrounded by dirt ground and bamboo thickets"
+     },
+     {
+      "name": "village pathway",
+      "look": "dirt path flanked by jackfruit trees, banana plants, tall grass, and distant thatched-roof mud houses under a blue sky"
+     }
+    ],
+    "vehicles": [],
+    "props": [
+     {
+      "name": "clay pitcher",
+      "look": "brown terracotta water pot with rounded body"
+     },
+     {
+      "name": "metal bucket",
+      "look": "galvanized steel water bucket with wire handle"
+     },
+     {
+      "name": "brass utensils",
+      "look": "shiny brass plates, bowls, and small cups used for washing"
+     }
+    ],
+    "look": "2D digital animation with clean black outlines, flat and gradient cel shading, detailed hand-painted backgrounds with atmospheric lighting",
+    "backgrounds": [
+     {
+      "place": "homestead exterior at night",
+      "layers": "dark blue night sky / thatched roof mud house / courtyard ground with earthen pots and firewood",
+      "colours": [
+       "#1a237e",
+       "#37474f",
+       "#263238"
+      ],
+      "light": "dim moonlight casting blue shadows",
+      "moving": "drifting fog and flickering fireflies"
+     },
+     {
+      "place": "village road in daylight",
+      "layers": "bright blue sky / distant green fields and trees / dirt path with scattered leaves",
+      "colours": [
+       "#42a5f5",
+       "#81c784",
+       "#795548"
+      ],
+      "light": "bright harsh daylight",
+      "moving": "rustling leaves in the breeze"
+     }
+    ],
+    "board": [
+     {
+      "t": "0:00",
+      "shot": "static",
+      "place": "title screen",
+      "who": "none",
+      "action": "warning text about 16+ adult horror content",
+      "camera": "still"
+     },
+     {
+      "t": "0:10",
+      "shot": "static",
+      "place": "title card",
+      "who": "none",
+      "action": "AtmaToons Bangla logo with demonic skull graphic",
+      "camera": "still"
+     },
+     {
+      "t": "0:22",
+      "shot": "wide",
+      "place": "homestead exterior",
+      "who": "none",
+      "action": "nighttime exterior of the mud house with eerie wind sound",
+      "camera": "still"
+     },
+     {
+      "t": "0:31",
+      "shot": "medium",
+      "place": "bedroom",
+      "who": "Shefali and Sanjay",
+      "action": "Shefali wakes up suddenly in bed hearing strange sounds outside",
+      "camera": "still"
+     },
+     {
+      "t": "0:50",
+      "shot": "over-the-shoulder",
+      "place": "bedroom",
+      "who": "Shefali and Sanjay",
+      "action": "Shefali tries to wake sleeping Sanjay to tell him about the noise",
+      "camera": "push-in"
+     },
+     {
+      "t": "1:26",
+      "shot": "medium",
+      "place": "bedroom",
+      "who": "Shefali",
+      "action": "Shefali listens intently to grinding stone sounds coming from outside",
+      "camera": "still"
+     },
+     {
+      "t": "1:43",
+      "shot": "wide",
+      "place": "bedroom",
+      "who": "Shefali",
+      "action": "Shefali gets out of bed and walks toward the window",
+      "camera": "pan"
+     },
+     {
+      "t": "2:02",
+      "shot": "wide",
+      "place": "courtyard well",
+      "who": "ghost woman",
+      "action": "a woman in a red saree sits by the well washing bloody bangles",
+      "camera": "still"
+     },
+     {
+      "t": "2:23",
+      "shot": "medium",
+      "place": "bedroom/doorway",
+      "who": "mother-in-law",
+      "action": "mother-in-law enters the room abruptly and confronts Shefali",
+      "camera": "still"
+     },
+     {
+      "t": "2:53",
+      "shot": "close-up",
+      "place": "bedroom",
+      "who": "mother-in-law and Shefali",
+      "action": "mother-in-law threatens Shefali not to look out the window at night",
+      "camera": "push-in"
+     },
+     {
+      "t": "3:46",
+      "shot": "medium",
+      "place": "bedroom",
+      "who": "Shefali and Sanjay",
+      "action": "morning arrives; Shefali tells Sanjay what she saw, but he dismisses it",
+      "camera": "still"
+     },
+     {
+      "t": "4:34",
+      "shot": "wide",
+      "place": "courtyard",
+      "who": "Shefali",
+      "action": "Shefali washes utensils in the courtyard during daytime",
+      "camera": "still"
+     },
+     {
+      "t": "4:46",
+      "shot": "medium",
+      "place": "courtyard",
+      "who": "mother-in-law and Shefali",
+      "action": "mother-in-law scolds Shefali for taking too long with chores",
+      "camera": "still"
+     },
+     {
+      "t": "5:17",
+      "shot": "medium",
+      "place": "courtyard",
+      "who": "mother-in-law",
+      "action": "mother-in-law kicks and breaks a water pitcher, forbidding pond water use",
+      "camera": "still"
+     },
+     {
+      "t": "7:49",
+      "shot": "wide",
+      "place": "village path",
+      "who": "Shefali and Madhi Dadu",
+      "action": "Shefali carrying water pitcher meets Madhi Dadu on the path",
+      "camera": "pan"
+     },
+     {
+      "t": "7:59",
+      "shot": "close-up",
+      "place": "village path",
+      "who": "Madhi Dadu",
+      "action": "Madhi Dadu laughs crazily and warns her about new brides disappearing",
+      "camera": "push-in"
+     },
+     {
+      "t": "9:00",
+      "shot": "medium",
+      "place": "village path",
+      "who": "Shefali and Madhi Dadu",
+      "action": "Shefali questions the old man about his cryptic warnings",
+      "camera": "still"
+     },
+     {
+      "t": "11:53",
+      "shot": "wide",
+      "place": "riverbank",
+      "who": "Shefali and Madhi Dadu",
+      "action": "Shefali sits crying by the river steps; Madhi Dadu approaches her",
+      "camera": "still"
+     },
+     {
+      "t": "12:10",
+      "shot": "medium",
+      "place": "riverbank",
+      "who": "Shefali and Madhi Dadu",
+      "action": "Shefali asks about the old man who frightened her near the well",
+      "camera": "still"
+     },
+     {
+      "t": "16:06",
+      "shot": "medium",
+      "place": "bedroom",
+      "who": "Shefali",
+      "action": "night falls again; Shefali is alone in the room as mother-in-law is away",
+      "camera": "still"
+     },
+     {
+      "t": "16:32",
+      "shot": "wide",
+      "place": "courtyard well",
+      "who": "Shefali",
+      "action": "Shefali goes to the well at night to fetch water herself",
+      "camera": "pan"
+     },
+     {
+      "t": "16:52",
+      "shot": "medium",
+      "place": "courtyard well",
+      "who": "Shefali and well ghost",
+      "action": "ghost woman emerges from the well and grabs Shefali from behind",
+      "camera": "push-in"
+     },
+     {
+      "t": "17:43",
+      "shot": "wide",
+      "place": "courtyard",
+      "who": "Madhi Dadu and Shefali",
+      "action": "Madhi Dadu arrives shouting to let her go, creating commotion",
+      "camera": "still"
+     },
+     {
+      "t": "18:42",
+      "shot": "medium",
+      "place": "room",
+      "who": "mother-in-law and Shefali",
+      "action": "mother-in-law interrogates terrified Shefali after the incident",
+      "camera": "still"
+     },
+     {
+      "t": "22:22",
+      "shot": "wide",
+      "place": "village path",
+      "who": "Sanjay, Madhi Dadu, and village elder",
+      "action": "men gather outside discussing the ongoing curse and missing brides",
+      "camera": "still"
+     }
+    ],
+    "why_watched": "engaging blend of eerie folklore, domestic suspense, and supernatural mystery kept viewers hooked till the twist ending",
+    "plot_two_lines": "A newlywed woman discovers her in-laws' dark secret involving the sacrifice of previous brides down a cursed well. With the help of an eccentric villager, she uncovers the truth and fights to escape the same fate.",
+    "not_our_kind": false
+   }
   }
  },
  "used": [
@@ -7807,11 +8499,13 @@
   "TGqd6Gu87gQ",
   "US2aIRqPC9M",
   "WPWJTkp6L98",
+  "XABKrwYn9qU",
   "ZUT8411hekg",
   "b7i6RMiP6Qc",
   "dW8VH-tB8iQ",
   "dYBqWWdG4Mg",
   "gKu8B4sop3M",
+  "ilFu8hjOIG8",
   "o0nppsmUJCs",
   "oA4BHO2tF68",
   "oaAgoq9xpAg",

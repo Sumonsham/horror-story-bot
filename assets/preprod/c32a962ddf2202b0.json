@@ -1,0 +1,669 @@
+{
+ "era": "modern",
+ "modern": true,
+ "scenes": [
+  {
+   "i": 0,
+   "world": "ghar",
+   "room": "hall",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 0.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "close-up tracking the scraping sound along the dark mud wall",
+   "staging": {
+    "people": {
+     "सुभाषिश": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "fire",
+    "shelter": true
+   },
+   "show": [
+    "pitch dark mud walls",
+    "faint blue ember light",
+    "heavy iron ladle scraping a copper dekchi",
+    "wet scratch sound along the mud wall"
+   ],
+   "variant": 1,
+   "angle": 0
+  },
+  {
+   "i": 1,
+   "world": "village_road",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 23.5,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium shot panning across the foggy forest road towards the bus",
+   "staging": {
+    "people": {
+     "ভবেশ মণ্ডল": {
+      "where": "roadside",
+      "posture": "stand",
+      "holds": "bag"
+     },
+     "সুभाषिश": {
+      "where": "roadside",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "none",
+    "shelter": false
+   },
+   "show": [
+    "dense winter fog",
+    "bus stuck in the Sal forest",
+    "Bhabesh Mandal in patched coat and monkey cap",
+    "heavy jute sack on Bhabesh's shoulder"
+   ],
+   "variant": 36,
+   "angle": 0
+  },
+  {
+   "i": 2,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "village_courtyard",
+   "establish": true,
+   "throne": false,
+   "hour": 23.8,
+   "weather": "fog",
+   "setpiece": "shop",
+   "shot_style": "tense",
+   "camera": "wide shot showing the cramped mud dhaba entrance from outside the forest",
+   "staging": {
+    "people": {
+     "موسومی": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "ভবেশ মণ্ডল": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "bag"
+     },
+     "सुभाषिश": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "lamp_post",
+    "shelter": true
+   },
+   "show": [
+    "dry branch door barricade",
+    "kerosene lamp illumination",
+    "sal-wood plank jammed on rear window",
+    "smell of burnt mustard oil"
+   ],
+   "variant": 75,
+   "angle": 0
+  },
+  {
+   "i": 3,
+   "world": "ghar",
+   "room": "kitchen",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 24.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium shot focusing on Bhabesh turning his neck toward the dark corner",
+   "staging": {
+    "people": {
+     "ভবেশ মণ্ডল": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "सुभाषिश": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "موسومی": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "fire",
+    "shelter": true
+   },
+   "show": [
+    "brass vessel with water on clay stove",
+    "faint glowing embers",
+    "Bhabesh sitting far away on a wooden stool",
+    "dark corner of the mud floor"
+   ],
+   "variant": 53,
+   "angle": 0
+  },
+  {
+   "i": 4,
+   "world": "ghar",
+   "room": "kitchen",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 24.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "close-up on Subhasish's hand touching the freezing brass lid",
+   "staging": {
+    "people": {
+     "सुभाषिश": {
+      "where": "on_floor",
+      "posture": "squat",
+      "holds": "none"
+     },
+     "موسومی": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "ভবেশ মণ্ডল": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "fire",
+    "shelter": true
+   },
+   "show": [
+    "covered brass dekchi on the stove",
+    "ice-cold metal lid",
+    "Mousumi warning with raised hand"
+   ],
+   "variant": 36,
+   "angle": 1
+  },
+  {
+   "i": 5,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 0.5,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "low angle shot tracking the torch light falling on the white ice around the stove",
+   "staging": {
+    "people": {
+     "सुभाषिश": {
+      "where": "on_floor",
+      "posture": "squat",
+      "holds": "torch"
+     },
+     "موسومی": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "ভবেশ মণ্ডল": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "",
+    "shelter": true
+   },
+   "show": [
+    "ten-kilo brass dekchi moving on its own",
+    "pencil torch light on the floor",
+    "white ice crystals around the clay stove instead of ash"
+   ],
+   "variant": 75,
+   "angle": 0
+  },
+  {
+   "i": 6,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 0.8,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "close-up on Bhabesh's icy hand grabbing Subhasish's wrist",
+   "staging": {
+    "people": {
+     "ভবেশ মণ্ডল": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "सुभाषिश": {
+      "where": "on_floor",
+      "posture": "squat",
+      "holds": "none"
+     }
+    },
+    "light": "lamp_post",
+    "shelter": true
+   },
+   "show": [
+    "damp jute sack in the corner",
+    "foul odor emitting from the bag",
+    "Bhabesh gripping Subhasish's wrist with iron-like frozen fingers"
+   ],
+   "variant": 58,
+   "angle": 1
+  },
+  {
+   "i": 7,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 1.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium close-up on Bhabesh's face whispering the confession",
+   "staging": {
+    "people": {
+     "ভবেশ মণ্ডল": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "सुभाषिश": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "lamp_post",
+    "shelter": true
+   },
+   "show": [
+    "Bhabesh's unblinking bloodshot eyes",
+    "dimming lantern light",
+    "fissured mud walls"
+   ],
+   "variant": 4,
+   "angle": 2
+  },
+  {
+   "i": 8,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "village_courtyard",
+   "establish": true,
+   "throne": false,
+   "hour": 1.2,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "wide shot showing the sudden plunge into darkness as the hurricane lamp shatters",
+   "staging": {
+    "people": {
+     "موسومی": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "सुभाषिश": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "none",
+    "shelter": true
+   },
+   "show": [
+    "shattered kerosene lamp chimney",
+    "absolute pitch darkness",
+    "wooden door jammed as if sealed with cement"
+   ],
+   "variant": 54,
+   "angle": 3,
+   "_again": true
+  },
+  {
+   "i": 9,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 1.4,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "close-up on the unnatural blue flame of the matchstick pointing upward",
+   "staging": {
+    "people": {
+     "सुभाषिश": {
+      "where": "on_floor",
+      "posture": "squat",
+      "holds": "none"
+     },
+     "موسومی": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "fire",
+    "shelter": true
+   },
+   "show": [
+    "white frozen stove",
+    "breath turning into thick fog",
+    "matchstick with an eerie dark blue flame"
+   ],
+   "variant": 87,
+   "angle": 4
+  },
+  {
+   "i": 10,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 1.5,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "tilt-up shot from the blue flame to the skeletal shadow hanging from the roof",
+   "staging": {
+    "people": {
+     "सुभाषिश": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "ভবেশ মণ্ডল": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "fire",
+    "shelter": true
+   },
+   "show": [
+    "blue lit thatched roof",
+    "living skeletal shadow hanging in mid-air",
+    "ash-grey skin and empty hollow eye sockets"
+   ],
+   "variant": 65,
+   "angle": 5
+  },
+  {
+   "i": 11,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "village_courtyard",
+   "establish": true,
+   "throne": false,
+   "hour": 1.6,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium shot panning from kneeling Bhabesh to the twisting specter",
+   "staging": {
+    "people": {
+     "ভবেশ মণ্ডল": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "सुभाषिश": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "fire",
+    "shelter": true
+   },
+   "show": [
+    "Bhabesh kneeling on the ice-covered floor",
+    "saliva dripping from Bhabesh's mouth",
+    "specter's torso twisting 180 degrees towards Subhasish"
+   ],
+   "variant": 91,
+   "angle": 0,
+   "_again": true
+  },
+  {
+   "i": 12,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 1.7,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "action shot of Mousumi throwing salt and Subhasish breaking the wooden window",
+   "staging": {
+    "people": {
+     "موسومی": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "सुभाषिश": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "stick"
+     }
+    },
+    "light": "fire",
+    "shelter": true
+   },
+   "show": [
+    "Mousumi shattering a thick glass rock-salt jar on the floor",
+    "coarse salt crystals flying",
+    "Subhasish striking the rear window with a heavy sal-wood log"
+   ],
+   "variant": 77,
+   "angle": 1
+  },
+  {
+   "i": 13,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 1.8,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "wide shot showing Bhabesh being hoisted into the air by misty hands",
+   "staging": {
+    "people": {
+     "ভবেশ মণ্ডল": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "सुभाषिश": {
+      "where": "on_floor",
+      "posture": "run",
+      "holds": "none"
+     },
+     "موسومی": {
+      "where": "on_floor",
+      "posture": "run",
+      "holds": "none"
+     }
+    },
+    "light": "fire",
+    "shelter": true
+   },
+   "show": [
+    "specter shrieking in agony from salt",
+    "foggy mist hands grabbing Bhabesh's neck",
+    "Bhabesh hoisted up against the central sal-wood pillar"
+   ],
+   "variant": 62,
+   "angle": 2
+  },
+  {
+   "i": 14,
+   "world": "village_road",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 2.0,
+   "weather": "fog",
+   "setpiece": "lamppost",
+   "shot_style": "tense",
+   "camera": "tracking shot running behind Subhasish and Mousumi along the foggy forest road",
+   "staging": {
+    "people": {
+     "सुभाषिश": {
+      "where": "roadside",
+      "posture": "run",
+      "holds": "none"
+     },
+     "موسومی": {
+      "where": "roadside",
+      "posture": "run",
+      "holds": "none"
+     }
+    },
+    "light": "none",
+    "shelter": false
+   },
+   "show": [
+    "dense white winter fog",
+    "forest highway white road markings",
+    "distant forest checkpoint lamppost glow"
+   ],
+   "variant": 36,
+   "angle": 0
+  },
+  {
+   "i": 15,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "village_courtyard",
+   "establish": false,
+   "throne": false,
+   "hour": 7.5,
+   "weather": "fog",
+   "setpiece": "shop",
+   "shot_style": "tense",
+   "camera": "wide establishing shot of the ruined dhaba in morning fog with police arriving",
+   "staging": {
+    "people": {
+     "सुभाषिश": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "daylight",
+    "shelter": true
+   },
+   "show": [
+    "ruined Bonalata dhaba exterior",
+    "morning sunlight cutting through fog",
+    "unmelted ice on tin roof",
+    "police officers with revolvers entering"
+   ],
+   "variant": 75,
+   "angle": 0
+  },
+  {
+   "i": 16,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 7.8,
+   "weather": "clear",
+   "setpiece": "",
+   "shot_style": "intimate",
+   "camera": "medium shot focusing on Bhabesh's lifeless body clutching the coal",
+   "staging": {
+    "people": {
+     "सुभाषिश": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "daylight",
+    "shelter": true
+   },
+   "show": [
+    "Bhabesh Mandal's lifeless body leaning against the central pillar",
+    "dark bluish skin across the corpse",
+    "hands clutching a handful of burnt ash and coal"
+   ],
+   "variant": 58,
+   "angle": 1
+  },
+  {
+   "i": 17,
+   "world": "ghar",
+   "room": "flat",
+   "exterior": "city_street",
+   "establish": true,
+   "throne": false,
+   "hour": 23.5,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "pan from the foggy Kolkata balcony down to the coal rolling on the dark study room floor",
+   "staging": {
+    "people": {
+     "सुभाषिश": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "moon",
+    "shelter": true
+   },
+   "show": [
+    "Kolkata apartment balcony with winter night fog",
+    "tea cup frosting over",
+    "burnt coal rolling out of coat pocket onto the floor",
+    "shadow in the room corner"
+   ],
+   "variant": 92,
+   "angle": 0
+  }
+ ],
+ "by": "gemini",
+ "key": "c32a962ddf2202b0"
+}

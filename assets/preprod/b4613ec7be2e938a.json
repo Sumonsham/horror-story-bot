@@ -1,0 +1,633 @@
+{
+ "era": "19th century",
+ "modern": false,
+ "scenes": [
+  {
+   "i": 0,
+   "world": "village_courtyard",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 23.5,
+   "weather": "fog",
+   "setpiece": "well",
+   "shot_style": "tense",
+   "camera": "Wide shot of the foggy courtyard panning towards the sealed stone well under dark sky.",
+   "staging": {
+    "people": {
+     "सुमन": {
+      "where": "veranda",
+      "posture": "stand",
+      "holds": "lantern"
+     }
+    },
+    "light": "lantern",
+    "shelter": false
+   },
+   "show": [
+    "thick winter fog",
+    "deep stone well with iron plate",
+    "cracked brick courtyard",
+    "dim kerosene lamp"
+   ],
+   "variant": 39,
+   "angle": 0
+  },
+  {
+   "i": 1,
+   "world": "village_road",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 18.0,
+   "weather": "fog",
+   "setpiece": "cart",
+   "shot_style": "tense",
+   "camera": "Interior car shot focusing on the worried faces of passengers through the foggy window.",
+   "staging": {
+    "people": {
+     "সুমন": {
+      "where": "on_vehicle",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "বিমলা দেবী": {
+      "where": "on_vehicle",
+      "posture": "sit",
+      "holds": "bag"
+     }
+    },
+    "light": "none",
+    "shelter": true
+   },
+   "show": [
+    "steamy car windshield",
+    "muddy dirt path outside",
+    "thick white mist swallowing headlights"
+   ],
+   "variant": 72,
+   "angle": 0
+  },
+  {
+   "i": 2,
+   "world": "zamindar_bari",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 20.5,
+   "weather": "fog",
+   "setpiece": "bench",
+   "shot_style": "tense",
+   "camera": "Medium shot of the massive rusted gate as an old brass key unlocks it.",
+   "staging": {
+    "people": {
+     "সুমন": {
+      "where": "roadside",
+      "posture": "stand",
+      "holds": "bag"
+     },
+     "বিমলা দেবী": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "moon",
+    "shelter": false
+   },
+   "show": [
+    "heavy rusted iron gate",
+    "vintage brass key",
+    "luggage bags on damp mud",
+    "overgrown mango tree"
+   ],
+   "variant": 53,
+   "angle": 0
+  },
+  {
+   "i": 3,
+   "world": "ghar",
+   "room": "bedroom",
+   "exterior": "zamindar_bari",
+   "establish": true,
+   "throne": false,
+   "hour": 21.0,
+   "weather": "fog",
+   "setpiece": "shrine",
+   "shot_style": "calm",
+   "camera": "Over-the-shoulder shot inside the dim bedroom as the lantern is lit on the shelf.",
+   "staging": {
+    "people": {
+     "সুমন": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "বিমলা দেবী": {
+      "where": "on_cot",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "mahogany wooden bed",
+    "double-door old almirah",
+    "flickering kerosene lantern",
+    "peeling damp walls"
+   ],
+   "variant": 68,
+   "angle": 0
+  },
+  {
+   "i": 4,
+   "world": "village_courtyard",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 21.5,
+   "weather": "fog",
+   "setpiece": "well",
+   "shot_style": "tense",
+   "camera": "Close-up shot of the muddy well cover viewed through the broken iron window bars.",
+   "staging": {
+    "people": {
+     "সুমন": {
+      "where": "veranda",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "বিমলা দেবী": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "moon",
+    "shelter": false
+   },
+   "show": [
+    "fresh ash-gray mud on iron well plate",
+    "cracked window grill",
+    "thick swirling mist"
+   ],
+   "variant": 39,
+   "angle": 0
+  },
+  {
+   "i": 5,
+   "world": "village_road",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 21.75,
+   "weather": "fog",
+   "setpiece": "haystack",
+   "shot_style": "tense",
+   "camera": "Low angle shot of the old man appearing behind the bamboo fence in thick fog.",
+   "staging": {
+    "people": {
+     "সুমন": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "বিমলা দেবী": {
+      "where": "veranda",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "মাধি দাদু": {
+      "where": "roadside",
+      "posture": "stand",
+      "holds": "stick"
+     }
+    },
+    "light": "moon",
+    "shelter": false
+   },
+   "show": [
+    "ash-gray tattered tunic",
+    "bamboo grove in deep fog",
+    "dry fallen autumn leaves"
+   ],
+   "variant": 72,
+   "angle": 0
+  },
+  {
+   "i": 6,
+   "world": "ghar",
+   "room": "corridor",
+   "exterior": "zamindar_bari",
+   "establish": false,
+   "throne": false,
+   "hour": 22.25,
+   "weather": "fog",
+   "setpiece": "bench",
+   "shot_style": "tense",
+   "camera": "Pan shot down the dark corridor reacting to unseen dragging sounds outside.",
+   "staging": {
+    "people": {
+     "সুমন": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "বিমলা দেবী": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "none",
+    "shelter": true
+   },
+   "show": [
+    "pitch dark hallway",
+    "heavy metal scraping marks on floor",
+    "wooden bolted door"
+   ],
+   "variant": 11,
+   "angle": 0
+  },
+  {
+   "i": 7,
+   "world": "ghar",
+   "room": "bedroom",
+   "exterior": "zamindar_bari",
+   "establish": false,
+   "throne": false,
+   "hour": 22.5,
+   "weather": "fog",
+   "setpiece": "shop",
+   "shot_style": "tense",
+   "camera": "Close-up push-in on the damaged portrait found inside the open drawer.",
+   "staging": {
+    "people": {
+     "সুমন": {
+      "where": "on_floor",
+      "posture": "",
+      "holds": "none"
+     },
+     "বিমলা দেবী": {
+      "where": "on_cot",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "damaged photograph with gouged eyes",
+    "wooden almirah drawer",
+    "fading handwritten text"
+   ],
+   "variant": 68,
+   "angle": 0
+  },
+  {
+   "i": 8,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "zamindar_bari",
+   "establish": false,
+   "throne": false,
+   "hour": 22.75,
+   "weather": "fog",
+   "setpiece": "shop",
+   "shot_style": "tense",
+   "camera": "Over-the-shoulder shot reaching inside the dark clay pot for the hidden key.",
+   "staging": {
+    "people": {
+     "সুমন": {
+      "where": "on_floor",
+      "posture": "",
+      "holds": "none"
+     },
+     "বিমলা দেবী": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "earthen storage jar",
+    "red vermilion stains",
+    "rusted antique iron key"
+   ],
+   "variant": 28,
+   "angle": 0
+  },
+  {
+   "i": 9,
+   "world": "ghar",
+   "room": "bedroom",
+   "exterior": "zamindar_bari",
+   "establish": false,
+   "throne": false,
+   "hour": 23.25,
+   "weather": "fog",
+   "setpiece": "shrine",
+   "shot_style": "tense",
+   "camera": "Close-up shot of the window grill where the old man's glowing face appears abruptly.",
+   "staging": {
+    "people": {
+     "সুমন": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "বিমলা দেবী": {
+      "where": "on_cot",
+      "posture": "",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "milky white glowing eyes",
+    "frost-covered window grill",
+    "cold blue exterior fog"
+   ],
+   "variant": 68,
+   "angle": 0
+  },
+  {
+   "i": 10,
+   "world": "ghar",
+   "room": "bedroom",
+   "exterior": "zamindar_bari",
+   "establish": false,
+   "throne": false,
+   "hour": 23.58,
+   "weather": "fog",
+   "setpiece": "shrine",
+   "shot_style": "tense",
+   "camera": "Medium shot of the bedroom door with frost spreading and unseen hands pushing outside.",
+   "staging": {
+    "people": {
+     "सुमन": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "বিমলা দেবী": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "none",
+    "shelter": true
+   },
+   "show": [
+    "frozen ice crystals on glass",
+    "slimy wet handprints on wooden door",
+    "blue arctic lighting"
+   ],
+   "variant": 75,
+   "angle": 1
+  },
+  {
+   "i": 11,
+   "world": "village_courtyard",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 23.75,
+   "weather": "fog",
+   "setpiece": "well",
+   "shot_style": "tense",
+   "camera": "Wide angle shot through window looking at the stone well opening on its own.",
+   "staging": {
+    "people": {
+     "सुमन": {
+      "where": "veranda",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "বিমলা দেবী": {
+      "where": "on_floor",
+      "posture": "",
+      "holds": "none"
+     },
+     "মাধি দাদু": {
+      "where": "open_ground",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "moon",
+    "shelter": false
+   },
+   "show": [
+    "heavy iron well cover sliding open by itself",
+    "two pale decaying hands",
+    "ghostly blue moonlight"
+   ],
+   "variant": 39,
+   "angle": 0
+  },
+  {
+   "i": 12,
+   "world": "ghar",
+   "room": "bedroom",
+   "exterior": "zamindar_bari",
+   "establish": false,
+   "throne": false,
+   "hour": 23.92,
+   "weather": "fog",
+   "setpiece": "shrine",
+   "shot_style": "tense",
+   "camera": "Low angle tracking shot of black water flooding up through the bedroom floor tiles.",
+   "staging": {
+    "people": {
+     "सुमन": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "বিমলা দেবী": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "black muddy water oozing from floor cracks",
+    "glowing hot antique key",
+    "shivering wooden floorboards"
+   ],
+   "variant": 68,
+   "angle": 0
+  },
+  {
+   "i": 13,
+   "world": "ghar",
+   "room": "bedroom",
+   "exterior": "zamindar_bari",
+   "establish": false,
+   "throne": false,
+   "hour": 23.97,
+   "weather": "fog",
+   "setpiece": "bench",
+   "shot_style": "tense",
+   "camera": "Full shot of the broken doorway framing the terrifying female entity standing in mist.",
+   "staging": {
+    "people": {
+     "सुमन": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "বিমলা দেবী": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "ছোট বৌঠান": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "none",
+    "shelter": true
+   },
+   "show": [
+    "shattered wooden door panels",
+    "tattered red saree",
+    "empty hollow dark eye sockets"
+   ],
+   "variant": 75,
+   "angle": 1
+  },
+  {
+   "i": 14,
+   "world": "ghar",
+   "room": "bedroom",
+   "exterior": "zamindar_bari",
+   "establish": false,
+   "throne": false,
+   "hour": 24.0,
+   "weather": "fog",
+   "setpiece": "shrine",
+   "shot_style": "tense",
+   "camera": "Medium shot of Bimala Devi being dragged into the air by invisible grips.",
+   "staging": {
+    "people": {
+     "सुमन": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "বিমলা দেবী": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "ছোট বৌঠান": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "long grayish ghostly fingers",
+    "levitating body caught in air",
+    "intense dark blue ambient mist"
+   ],
+   "variant": 17,
+   "angle": 2
+  },
+  {
+   "i": 15,
+   "world": "village_courtyard",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": null,
+   "weather": "fog",
+   "setpiece": "well",
+   "shot_style": "tense",
+   "camera": "Wide shot of the stone well slamming shut under moonlight as fog thickens.",
+   "staging": {
+    "people": {
+     "सुमन": {
+      "where": "veranda",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "মাধি দাদু": {
+      "where": "open_ground",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "moon",
+    "shelter": false
+   },
+   "show": [
+    "heavy iron well plate slamming shut",
+    "rippling dark well water",
+    "vanishing spirit shadows"
+   ],
+   "variant": 39,
+   "angle": 0
+  },
+  {
+   "i": 16,
+   "world": "village_courtyard",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 8.0,
+   "weather": "clear",
+   "setpiece": "well",
+   "shot_style": "calm",
+   "camera": "Wide morning shot of police officers gathered near the well under pale daylight.",
+   "staging": {
+    "people": {
+     "सुमन": {
+      "where": "open_ground",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "daylight",
+    "shelter": false
+   },
+   "show": [
+    "pale foggy daylight",
+    "police uniform caps",
+    "antique brass key on muddy ground"
+   ],
+   "variant": 15,
+   "angle": 1
+  }
+ ],
+ "by": "gemini",
+ "key": "b4613ec7be2e938a"
+}

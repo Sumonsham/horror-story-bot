@@ -309,7 +309,7 @@
  },
  "bhabesh": {
   "motif": "dark sitar drone",
-  "stories": 2
+  "stories": 3
  },
  "constable paresh ghorai": {
   "motif": "glass wind chimes",
@@ -589,7 +589,7 @@
  },
  "subhashish": {
   "motif": "single piano note reverb",
-  "stories": 1
+  "stories": 2
  },
  "bhanu": {
   "motif": "distant temple bell",
@@ -677,7 +677,7 @@
  },
  "bimala": {
   "motif": "eerie flute melody",
-  "stories": 1
+  "stories": 2
  },
  "nishi entity": {
   "motif": "distant temple bell",
@@ -865,6 +865,26 @@
  },
  "rabeya": {
   "motif": "low tanpura drone",
+  "stories": 1
+ },
+ "chhaya-pret": {
+  "motif": "gentle santoor melody",
+  "stories": 1
+ },
+ "mousumi": {
+  "motif": "eerie flute melody",
+  "stories": 1
+ },
+ "suman": {
+  "motif": "eerie flute melody",
+  "stories": 1
+ },
+ "madhi dadu": {
+  "motif": "gentle santoor melody",
+  "stories": 1
+ },
+ "well ghost woman": {
+  "motif": "slow harmonium chord",
   "stories": 1
  }
 }
