@@ -9624,7 +9624,7 @@
    "yt_views": 1,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-27T08:35+00:00"
+   "checked": "2026-12-30T08:35+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -10561,7 +10561,7 @@
    "yt_views": 5,
    "yt_avg_s": 409,
    "yt_avg_pct": 21.7,
-   "checked": "2026-12-27T08:35+00:00"
+   "checked": "2026-12-30T08:35+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -10744,7 +10744,7 @@
    "yt_avg_s": 204,
    "yt_avg_pct": 16.7,
    "yt_drop_at": 3,
-   "checked": "2026-12-27T08:35+00:00"
+   "checked": "2026-12-30T08:35+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -11406,7 +11406,7 @@
    "yt_views": 6,
    "yt_avg_s": 195,
    "yt_avg_pct": 13.2,
-   "checked": "2026-12-27T08:35+00:00"
+   "checked": "2026-12-30T08:35+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -11580,10 +11580,10 @@
    "comments": 2,
    "views": 3,
    "length_s": 1920,
-   "yt_views": 2,
-   "yt_avg_s": 1,
-   "yt_avg_pct": 0.1,
-   "checked": "2026-12-27T08:35+00:00"
+   "yt_views": 3,
+   "yt_avg_s": 8,
+   "yt_avg_pct": 0.5,
+   "checked": "2026-12-30T08:35+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -11747,7 +11747,7 @@
    "yt_views": 3,
    "yt_avg_s": 16,
    "yt_avg_pct": 0.9,
-   "checked": "2026-12-27T08:35+00:00"
+   "checked": "2026-12-30T08:35+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -11769,7 +11769,7 @@
    "yt_views": 1,
    "yt_avg_s": 0,
    "yt_avg_pct": 0,
-   "checked": "2026-12-27T08:35+00:00"
+   "checked": "2026-12-30T08:35+00:00"
   }
  },
  {
@@ -12593,12 +12593,12 @@
   "stats": {
    "likes": 0,
    "comments": 2,
-   "views": 4,
+   "views": 5,
    "length_s": 2508,
-   "yt_views": 3,
-   "yt_avg_s": 10,
-   "yt_avg_pct": 0.4,
-   "checked": "2026-12-27T08:35+00:00"
+   "yt_views": 4,
+   "yt_avg_s": 15,
+   "yt_avg_pct": 0.6,
+   "checked": "2026-12-30T08:35+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -12768,13 +12768,13 @@
   "stats": {
    "likes": 1,
    "comments": 2,
-   "views": 44,
+   "views": 46,
    "length_s": 1715,
-   "yt_views": 43,
-   "yt_avg_s": 134,
-   "yt_avg_pct": 7.9,
+   "yt_views": 44,
+   "yt_avg_s": 131,
+   "yt_avg_pct": 7.7,
    "yt_drop_at": 3,
-   "checked": "2026-12-27T08:35+00:00"
+   "checked": "2026-12-30T08:35+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -13759,7 +13759,7 @@
    "yt_avg_s": 42,
    "yt_avg_pct": 3.1,
    "yt_drop_at": 3,
-   "checked": "2026-12-27T08:35+00:00"
+   "checked": "2026-12-30T08:35+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -14428,13 +14428,13 @@
   "stats": {
    "likes": 1,
    "comments": 2,
-   "views": 118,
+   "views": 122,
    "length_s": 2410,
-   "yt_views": 118,
+   "yt_views": 119,
    "yt_avg_s": 84,
    "yt_avg_pct": 3.5,
    "yt_drop_at": 3,
-   "checked": "2026-12-27T08:35+00:00"
+   "checked": "2026-12-30T08:35+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -15375,13 +15375,13 @@
   "stats": {
    "likes": 0,
    "comments": 1,
-   "views": 256,
+   "views": 271,
    "length_s": 1337,
-   "yt_views": 249,
-   "yt_avg_s": 101,
-   "yt_avg_pct": 7.6,
+   "yt_views": 265,
+   "yt_avg_s": 110,
+   "yt_avg_pct": 8.2,
    "yt_drop_at": 3,
-   "checked": "2026-12-27T08:35+00:00"
+   "checked": "2026-12-30T08:35+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -17122,11 +17122,13 @@
   "stats": {
    "likes": 1,
    "comments": 1,
-   "views": 34,
+   "views": 57,
    "length_s": 1669,
-   "yt_views": 34,
-   "yt_analytics_wait": true,
-   "checked": "2026-12-29T02:35+00:00"
+   "yt_views": 11,
+   "yt_avg_s": 19,
+   "yt_avg_pct": 1.2,
+   "yt_drop_at": 4,
+   "checked": "2026-12-30T08:35+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -17270,11 +17272,13 @@
   "stats": {
    "likes": 0,
    "comments": 1,
-   "views": 59,
+   "views": 62,
    "length_s": 1067,
-   "yt_views": 59,
-   "yt_analytics_wait": true,
-   "checked": "2026-12-29T08:34+00:00"
+   "yt_views": 26,
+   "yt_avg_s": 155,
+   "yt_avg_pct": 14.5,
+   "yt_drop_at": 4,
+   "checked": "2026-12-30T08:35+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -17433,11 +17437,11 @@
   "stats": {
    "likes": 1,
    "comments": 1,
-   "views": 2,
+   "views": 47,
    "length_s": 1439,
-   "yt_views": 2,
+   "yt_views": 47,
    "yt_analytics_wait": true,
-   "checked": "2026-12-29T02:35+00:00"
+   "checked": "2026-12-30T08:35+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -17614,13 +17618,7 @@
   "date": "2026-12-29T04:51+00:00",
   "lang": "bn",
   "slot": "2026-12-29@14",
-  "pending_comments": [
-   {
-    "id": "2147774372521369",
-    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1839779603963165",
-    "after": 1798605300.0
-   }
-  ],
+  "pending_comments": [],
   "pub_off": 0,
   "source": null,
   "idea_used": null,
@@ -17763,6 +17761,12 @@
    "yt_views": 4,
    "yt_analytics_wait": true,
    "checked": "2026-12-30T02:34+00:00"
+  },
+  "title_test": {
+   "result": "swapped",
+   "views_before": 32,
+   "at": "2026-12-30T08:35+00:00",
+   "thumb": true
   }
  },
  {
@@ -17872,7 +17876,16 @@
   "hook_style": "voice",
   "diary": "লোকবিশ্বাস অনুযায়ী, অমাবস্যার রাতে অশুভ শক্তির প্রভাব বৃদ্ধি পায় এবং নির্জন খেজুর গাছ বা জলাশয়ের আশেপাশে অপার্থিব ঘটনার উপস্থিতি অনুভূত হয়। গ্রামবাংলার লোককথায় খেজুর গাছের রস সংগ্রহের সময় অশরীরী আত্মার অস্তিত্ব নিয়ে নানা প্রচলিত গল্প শোনা যায়।",
   "district": "s24",
-  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-29-20.mp4"
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-29-20.mp4",
+  "stats": {
+   "likes": 0,
+   "comments": 1,
+   "views": 14,
+   "length_s": 679,
+   "yt_views": 14,
+   "yt_analytics_wait": true,
+   "checked": "2026-12-30T08:35+00:00"
+  }
  },
  {
   "date": "2026-12-29T10:42+00:00",
@@ -17881,7 +17894,15 @@
   "from_video": "5qCbQQ3ee3I",
   "title": "নোনা বিয়ের লগ্ন 😱 😱 #shorts",
   "youtube": "phWhOzb-V1U",
-  "facebook": null
+  "facebook": null,
+  "stats": {
+   "likes": 0,
+   "comments": 0,
+   "views": 49,
+   "yt_views": 49,
+   "yt_analytics_wait": true,
+   "checked": "2026-12-30T08:35+00:00"
+  }
  },
  {
   "date": "2026-12-30T05:19+00:00",
@@ -17897,10 +17918,6 @@
     "id": "1805302337207557",
     "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1127640726964834",
     "after": 1798691700.0
-   },
-   {
-    "id": "1127640726964834",
-    "text": "দেবজিতের জায়গায় আপনারা থাকলে লোভের টানে ওই পিতলের বলটা কি ব্যাগে ভরতেন? 💬\n\n📢 নতুন গল্পের খবর সবার আগে পেতে আমাদের Telegram চ্যানেলে যোগ দিন: https://t.me/dailyhorrorstory\n💬 গল্প নিয়ে রাতের আড্ডা: https://t.me/dailyhorroradda\n\n🗺️ বাংলার ভূতের মানচিত্র - আপনার জেলার গল্প খুঁজুন: https://sumonsham.github.io/horror-story-bot/map/"
    }
   ],
   "pub_off": 0,
@@ -18024,5 +18041,154 @@
   "diary": "লোকবিশ্বাস অনুযায়ী, বাংলার গ্রামীণ অঞ্চলে যেসব ট্রেন দুর্ঘটনা বা আকস্মিক মৃত্যুর ঘটনা ঘটে, সেই সমস্ত পরিত্যক্ত রেললাইন ও স্টেশনগুলিতে অশরীরী আত্মাদের আনাগোনা এবং ঘণ্টা বাজার শব্দ শোনা যায় বলে স্থানীয় মানুষের মধ্যে প্রচলিত রয়েছে।",
   "district": "bankura",
   "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-30-14.mp4"
+ },
+ {
+  "date": "2026-12-30T11:57+00:00",
+  "lang": "bn",
+  "slot": "2026-12-30@20",
+  "pending_comments": [
+   {
+    "id": "1138334409242477",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1191749187167744",
+    "after": 1798641900.0
+   },
+   {
+    "id": "1189046386967151",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1191749187167744",
+    "after": 1798713300.0
+   },
+   {
+    "id": "1191749187167744",
+    "text": "আপনার ঘরের মেঝের নিচে এমন নূপুরের শব্দ শুনলে আপনি কী করতেন? 😱\n\n📢 নতুন গল্পের খবর সবার আগে পেতে আমাদের Telegram চ্যানেলে যোগ দিন: https://t.me/dailyhorrorstory\n💬 গল্প নিয়ে রাতের আড্ডা: https://t.me/dailyhorroradda\n\n🗺️ বাংলার ভূতের মানচিত্র - আপনার জেলার গল্প খুঁজুন: https://sumonsham.github.io/horror-story-bot/map/"
+   }
+  ],
+  "pub_off": 0,
+  "source": null,
+  "idea_used": null,
+  "trend_used": null,
+  "len_arm": null,
+  "listener_score": 8.0,
+  "fresh": null,
+  "style_pick": {
+   "sample": "style_sample_2.mp3",
+   "why": "story",
+   "also": null
+  },
+  "discovery_id": null,
+  "story_class": null,
+  "true_sources": null,
+  "crossover": null,
+  "opening": "flash",
+  "category": "tantrik",
+  "question_post": null,
+  "title_b": "শিমুলপুরের সেই অভিশপ্ত কাঁচা মেঝের রহস্য 💀",
+  "theme": "a NEW story modelled on TODAY'S MODEL (the trending video described below)",
+  "format": "a listener's letter read out by the narrator, then the events play out",
+  "part": 0,
+  "continues": false,
+  "series_id": null,
+  "title": "পৌষ রাতের বন্ধ মেঝে ও সেই অভিশপ্ত নূপুর 🩸 😱",
+  "festival": null,
+  "summary": "পৌষ মাসের কনকনে কুয়াশা রাতে শিমুলপুর গ্রামের ঐতিহ্যবাহী শেখবাড়িতে পা রাখল নতুন বউ রীনা। কিন্তু রাতের অন্ধকারে ঘরের কাঁচা মেঝের নিচ থেকে ভেসে আসতে শুরু করল পচা নোনতা গন্ধ আর রূপোর নূপুরের ভারী ছমছম শব্দ! মাটির হাঁড়ির মোমের সিল ভাঙতেই সামনে এল এক রক্ত হিম করা জোড়া খুনের ঘটনা। রীনা কি শেষ পর্যন্ত এই মৃত্যুদণ্ড থেকে বাঁচতে পেরেছিল?",
+  "sequel_of": null,
+  "best_comment_id": null,
+  "special": "",
+  "viewer_story_id": null,
+  "classic_id": null,
+  "episode_summary": null,
+  "karna_origin": null,
+  "hidden": 0,
+  "mystery_answer": 0,
+  "facebook": "1191749187167744",
+  "youtube": "WOXJOJy-rpM",
+  "fb_reel": "1138334409242477",
+  "fb_story": "1029808326408677",
+  "fb_reel2": "1189046386967151",
+  "yt_short": "RyBVjDjkGPA",
+  "thumb_src": "bot",
+  "timeline": {
+   "len": 1242,
+   "parts": [
+    [
+     0,
+     "⚡ ঝলক"
+    ],
+    [
+     8,
+     "শুরু"
+    ],
+    [
+     38,
+     "অভিশপ্ত টেপ রেকর্ডার"
+    ],
+    [
+     98,
+     "কুয়াশাচ্ছন্ন শিমুলপুর"
+    ],
+    [
+     181,
+     "দেউড়ির গোড়ায় কড়া নজর"
+    ],
+    [
+     243,
+     "খাটের নিচের গোপন হাঁড়ি"
+    ],
+    [
+     349,
+     "মেঝের তলার নূপুরধ্বনি"
+    ],
+    [
+     434,
+     "রক্তাক্ত নূপুর আবিষ্কার"
+    ],
+    [
+     491,
+     "রাবেয়া বেগমের তন্ত্রসাধনা"
+    ],
+    [
+     599,
+     "বরফশীতল অন্ধকার ও মেঝের গর্জন"
+    ],
+    [
+     658,
+     "আবদ্ধ দেউড়ি"
+    ],
+    [
+     709,
+     "ফাটা হাঁড়ি ও আক্রমণ"
+    ],
+    [
+     764,
+     "মেহেরের সত্য প্রকাশ"
+    ],
+    [
+     847,
+     "অভিশাপের ইতিহাস"
+    ],
+    [
+     910,
+     "মেঝের গভীরে বিলীন"
+    ],
+    [
+     1040,
+     "ভোরের নীরবতা"
+    ],
+    [
+     1109,
+     "পলায়ন ও মুক্তি"
+    ],
+    [
+     1140,
+     "পলায়ন ও মুক্তি"
+    ],
+    [
+     1166,
+     "শেষ সতর্কবার্তা"
+    ]
+   ]
+  },
+  "hook_style": "sound",
+  "diary": "লোকবিশ্বাস অনুযায়ী, গ্রামবাংলার পুরনো ভিটে বা মাটির মেঝের নিচে গুপ্তধন বা কোনো অশুভ শক্তির অস্তিত্ব থাকার কথা প্রচলিত আছে। অনেক ক্ষেত্রে লোককথা বলে যে, বাড়ির ভিত্তিপ্রস্তর স্থাপনের সময় কোনো বিশেষ আচার বা বলিদান সংক্রান্ত স্মৃতি দীর্ঘকাল ধরে লোকমুখে রহস্যময় গল্প হিসেবে টিকে থাকে।",
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-30-20.mp4"
  }
 ]

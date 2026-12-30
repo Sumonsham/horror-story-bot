@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Morning Sun Disc swallowed by fog -->
+  <g id="morning-sun">
+    <circle cx="285" cy="115" r="42" fill="#ffca28" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 285 73 A 42 42 0 0 1 327 115 L 285 115 Z" fill="#ffe082" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Distant Forest Line (Canopies partially engulfed) -->
+  <g id="distant-trees">
+    <!-- Left Tree Canopy Layer -->
+    <path d="M 12 180 C 10 130, 45 105, 80 120 C 95 95, 140 90, 160 125 C 185 115, 215 140, 205 180 C 190 205, 150 215, 110 210 C 65 215, 20 210, 12 180 Z" fill="#2d4a32" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Left Canopy Cel-Shade Highlights -->
+    <path d="M 35 140 C 45 115, 75 115, 85 130 C 105 105, 135 105, 150 130 C 170 125, 190 145, 185 170 C 160 160, 140 165, 125 155 C 100 160, 75 150, 50 165 C 40 155, 35 145, 35 140 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    
+    <!-- Distant Palm Tree (Bengali rural signature) poking out of mist -->
+    <!-- Trunk emerging from mist -->
+    <path d="M 218 200 L 226 105 L 234 105 L 228 200 Z" fill="#7c5640" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 226 105 L 230 105 L 225 200 L 221 200 Z" fill="#5e4636" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Palm Fronds -->
+    <path d="M 230 105 C 210 80, 175 80, 160 95 C 180 100, 200 110, 230 105 Z" fill="#2d4a32" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 230 105 C 220 70, 205 55, 190 55 C 205 75, 215 90, 230 105 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 230 105 C 235 65, 245 50, 255 50 C 250 70, 245 90, 230 105 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 230 105 C 250 75, 275 75, 295 90 C 275 95, 255 105, 230 105 Z" fill="#2d4a32" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 230 105 C 245 95, 280 110, 290 125 C 270 120, 250 118, 230 105 Z" fill="#2d4a32" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Right Canopy Cluster (swallowed by fog base) -->
+    <path d="M 270 190 C 265 150, 295 130, 325 140 C 340 120, 375 125, 390 150 C 405 165, 400 195, 385 210 C 350 215, 305 215, 270 190 Z" fill="#2d4a32" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 285 165 C 300 145, 325 145, 335 155 C 350 135, 375 140, 380 160 C 370 175, 355 170, 340 175 C 320 168, 305 175, 285 165 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Emerging Tree Trunks being engulfed -->
+    <path d="M 68 220 L 72 170 L 82 170 L 88 220 Z" fill="#5e4636" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 140 220 L 145 180 L 153 180 L 157 220 Z" fill="#7c5640" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 335 220 L 338 185 L 347 185 L 350 220 Z" fill="#5e4636" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Deep Mist Wall - Rear Puffs (Tinted with morning warmth & tree shadow) -->
+  <g id="rear-mist-wall">
+    <path d="M -10 260 C 15 220, 65 215, 95 235 C 130 210, 185 205, 215 235 C 250 205, 310 200, 345 230 C 375 215, 410 230, 415 270 L 415 340 L -10 340 Z" fill="#b0906c" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M -10 250 C 20 210, 70 205, 105 225 C 145 195, 200 195, 235 225 C 275 195, 335 195, 370 225 C 395 215, 415 230, 415 260 L 415 330 L -10 330 Z" fill="#cad5cb" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Main Dense Opaque Mist Wall (Mid Layer - Rolling Billows) -->
+  <g id="mid-mist-wall">
+    <!-- Mid mist body with shading -->
+    <path d="M -10 295 C 15 255, 60 250, 85 270 C 115 240, 175 235, 205 265 C 240 235, 305 230, 340 260 C 370 240, 410 255, 415 295 L 415 375 L -10 375 Z" fill="#d0dad2" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    
+    <!-- Mid mist highlight tier -->
+    <path d="M -10 285 C 15 245, 55 240, 80 260 C 110 230, 165 225, 195 255 C 230 225, 290 220, 325 250 C 355 230, 400 245, 415 280 L 415 360 L -10 360 Z" fill="#e8ece9" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    
+    <!-- Dense Cloud Billow Curls inside the mid layer -->
+    <path d="M 50 270 C 70 255, 100 265, 105 285" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 160 255 C 185 240, 220 250, 225 275" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 280 250 C 305 235, 340 245, 348 270" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Massive Foreground Fog Roll (Heavy, Opaque, Ground-level Swell) -->
+  <g id="foreground-mist-banks">
+    <!-- Base Shadow Billow -->
+    <path d="M -10 340 C 25 300, 80 295, 115 325 C 155 290, 225 290, 265 325 C 305 295, 370 300, 415 335 L 415 400 L -10 400 Z" fill="#c4d1c7" stroke="#1b1410" stroke-width="6" stroke-linejoin="round"/>
+
+    <!-- Dominant Pure Opaque Fog Puffs -->
+    <!-- Puff 1 (Left) -->
+    <path d="M -15 375 C -15 320, 35 295, 80 320 C 105 305, 135 315, 145 340 C 120 375, 70 385, -15 385 Z" fill="#f4f7f4" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 5 350 C 25 335, 55 335, 70 350" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+    
+    <!-- Puff 2 (Center-Left High Billow) -->
+    <path d="M 110 350 C 115 305, 160 285, 205 305 C 235 290, 275 305, 280 345 C 250 375, 165 380, 110 350 Z" fill="#f4f7f4" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Shading contour inside Puff 2 -->
+    <path d="M 140 335 C 160 315, 195 315, 215 330 C 235 320, 260 330, 265 350 C 240 365, 180 370, 140 335 Z" fill="#dce4de" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 165 325 C 180 315, 205 320, 215 335" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Puff 3 (Center-Right Sweeping Billow) -->
+    <path d="M 245 365 C 255 315, 310 300, 350 325 C 380 310, 415 325, 415 370 C 390 395, 305 400, 245 365 Z" fill="#f4f7f4" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Shading contour inside Puff 3 -->
+    <path d="M 285 345 C 305 330, 335 330, 350 345 C 370 335, 395 345, 405 365 C 375 385, 325 380, 285 345 Z" fill="#dce4de" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 305 340 C 320 330, 340 335, 350 350" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Swirling Mist Tendrils (Swallowing foreground base) -->
+    <path d="M 45 375 C 80 355, 125 365, 140 390 C 100 405, 55 400, 45 375 Z" fill="#ffffff" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 180 370 C 210 350, 255 355, 275 380 C 245 400, 200 400, 180 370 Z" fill="#ffffff" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 310 370 C 335 350, 375 355, 395 380 C 370 405, 330 400, 310 370 Z" fill="#ffffff" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Floating cartoon mist swirls -->
+    <path d="M 75 300 C 60 295, 45 305, 50 315 C 55 325, 75 320, 85 315" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 215 280 C 200 275, 185 285, 190 295 C 195 305, 215 300, 225 295" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 360 285 C 345 280, 330 290, 335 300 C 340 310, 360 305, 370 300" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Ground bank slivers touching bottom edge y=400, partially swallowed -->
+  <g id="ground-edge">
+    <!-- Left mud bank touching y=400 -->
+    <path d="M -5 390 Q 25 380, 60 392 Q 85 400, 95 400 L -5 400 Z" fill="#5e4636" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 10 390 Q 35 382, 55 392 L 45 400 L 0 400 Z" fill="#7c5640" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Rural Grass tufts emerging through fog -->
+    <path d="M 20 390 L 15 375 L 25 385 L 30 370 L 35 388 Z" fill="#2d4a32" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 65 395 L 68 380 L 75 390 L 82 378 L 85 398 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Right ground mound touching y=400 -->
+    <path d="M 290 400 Q 320 382, 360 385 Q 390 388, 405 395 L 405 400 Z" fill="#5e4636" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 325 390 Q 355 384, 385 388 L 395 400 L 315 400 Z" fill="#7c5640" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 335 388 L 340 372 L 346 385 L 354 370 L 358 390 Z" fill="#2d4a32" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Final low mist wisp overlapping ground at the very bottom -->
+    <path d="M 115 400 C 130 385, 170 385, 185 400 Z" fill="#f4f7f4" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 240 400 C 255 388, 280 388, 295 400 Z" fill="#f4f7f4" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+</svg>

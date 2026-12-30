@@ -1,0 +1,64 @@
+{
+ "ok": true,
+ "sets": [
+  {
+   "scene": 2,
+   "place": "narrow dirt road outside village boundary",
+   "hour": 18.0,
+   "weather": "clear",
+   "file": "set_02.jpg"
+  },
+  {
+   "scene": 11,
+   "place": "central courtyard under moonlight",
+   "hour": 1.0,
+   "weather": "clear",
+   "file": "set_11.jpg"
+  },
+  {
+   "scene": 12,
+   "place": "central courtyard under supernatural shroud",
+   "hour": 1.1,
+   "weather": "clear",
+   "file": "set_12.jpg"
+  },
+  {
+   "scene": 15,
+   "place": "main asphalt road at freezing sunrise",
+   "hour": 6.0,
+   "weather": "clear",
+   "file": "set_15.jpg"
+  },
+  {
+   "scene": 16,
+   "place": "rural bus stopped on foggy asphalt road",
+   "hour": 6.1,
+   "weather": "clear",
+   "file": "set_16.jpg"
+  }
+ ],
+ "elements": {
+  "gemini": 5,
+  "procedural": 35
+ },
+ "dir": "/home/runner/work/horror-story-bot/horror-story-bot/assets/story_sets/00740e9983",
+ "vehicles": [
+  "rural passenger bus"
+ ],
+ "props": [
+  "vintage spool audio tape console",
+  "ribbon studio microphone",
+  "brown jute-tied parcel box",
+  "hurricane lantern",
+  "carved silver finger ring",
+  "cracked earthen salt pot",
+  "broken red sealing wax pieces",
+  "crusted silver nupur ankle ornament",
+  "box of damp matches",
+  "withered yellow marigold garland",
+  "portable audio cassette recorder",
+  "clear plastic audio cassette tape",
+  "kraft paper postal envelope"
+ ],
+ "reference": true
+}

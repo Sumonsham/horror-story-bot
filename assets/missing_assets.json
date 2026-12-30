@@ -1,10 +1,18 @@
 {
  "pitch black darkness": {
-  "n": 5,
+  "n": 6,
   "examples": [
    "d1d38a02f6dec601: pitch black darkness",
    "481012dfa9872777: pitch black darkness",
    "6d027ce7485359a5: pitch black darkness"
+  ]
+ },
+ "trembling hands": {
+  "n": 4,
+  "examples": [
+   "481012dfa9872777: trembling hands",
+   "6d027ce7485359a5: trembling hands",
+   "35901291ec9e02fb: trembling hands"
   ]
  },
  "mud walls": {
@@ -21,14 +29,6 @@
    "a31859d013c3dfd2: cloth bundle",
    "a31859d013c3dfd2: cloth bundle",
    "a31859d013c3dfd2: cloth bundle"
-  ]
- },
- "trembling hands": {
-  "n": 3,
-  "examples": [
-   "481012dfa9872777: trembling hands",
-   "6d027ce7485359a5: trembling hands",
-   "35901291ec9e02fb: trembling hands"
   ]
  },
  "sal leaf package": {
