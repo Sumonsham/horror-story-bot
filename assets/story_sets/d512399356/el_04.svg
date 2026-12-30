@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Railway Tracks and Dark Ballast (Night Scene) -->
+  <!-- Base Ground / Embankment -->
+  <path d="M0,280 C120,270 280,270 400,280 L400,400 L0,400 Z" fill="#1b4332" stroke="#1b1410" stroke-width="6"/>
+
+  <!-- Ballast / Jagged Stones (Dark night tones with earthy highlights) -->
+  <!-- Left Side Stones -->
+  <path d="M10,390 L25,360 L45,375 L60,340 L85,355 L100,330 L130,350 L140,320 L170,345 L190,325 L210,350 L230,330 L255,355 L275,335 L300,360 L320,335 L345,365 L370,340 L395,380 L395,400 L5,400 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5"/>
+  
+  <!-- Individual jagged ballast rock shapes for rich detail -->
+  <polygon points="35,385 55,370 70,390 40,400" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+  <polygon points="80,365 110,350 120,375 95,390" fill="#64483a" stroke="#1b1410" stroke-width="4"/>
+  <polygon points="135,375 160,355 185,380 150,400" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+  <polygon points="205,365 230,345 250,370 220,395" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+  <polygon points="270,370 295,350 315,380 285,400" fill="#64483a" stroke="#1b1410" stroke-width="4"/>
+  <polygon points="330,360 355,340 375,375 340,390" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+
+  <polygon points="20,345 45,330 60,355 30,365" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+  <polygon points="90,335 115,320 135,345 100,360" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+  <polygon points="160,330 185,315 210,340 175,355" fill="#64483a" stroke="#1b1410" stroke-width="4"/>
+  <polygon points="230,335 255,320 275,345 240,360" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+  <polygon points="300,330 325,315 350,340 310,355" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Wooden Sleepers (Ties) receding into perspective -->
+  <polygon points="15,380 40,390 35,400 10,390" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+  <line x1="10" y1="390" x2="40" y2="390" stroke="#1b1410" stroke-width="4"/>
+
+  <polygon points="45,355 80,367 75,378 40,366" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+  <line x1="42" y1="361" x2="78" y2="373" stroke="#1b1410" stroke-width="4"/>
+
+  <polygon points="85,335 125,348 120,359 80,346" fill="#64483a" stroke="#1b1410" stroke-width="4"/>
+  <line x1="82" y1="340" x2="122" y2="353" stroke="#1b1410" stroke-width="4"/>
+
+  <polygon points="130,318 175,332 170,343 125,329" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+  <line x1="127" y1="324" x2="172" y2="338" stroke="#1b1410" stroke-width="4"/>
+
+  <polygon points="180,305 230,318 225,329 175,316" fill="#64483a" stroke="#1b1410" stroke-width="4"/>
+  <line x1="177" y1="310" x2="227" y2="323" stroke="#1b1410" stroke-width="4"/>
+
+  <polygon points="235,295 290,307 285,318 230,306" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+  <line x1="232" y1="300" x2="287" y2="312" stroke="#1b1410" stroke-width="4"/>
+
+  <polygon points="295,286 355,297 350,308 290,297" fill="#64483a" stroke="#1b1410" stroke-width="4"/>
+  <line x1="292" y1="291" x2="352" y2="302" stroke="#1b1410" stroke-width="4"/>
+
+  <polygon points="360,280 400,288 395,298 355,290" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Twin Rusted Steel Rails (Left Rail) -->
+  <path d="M120,240 L195,305 L215,315 L390,350 L390,362 L210,325 L190,315 L115,250 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5"/>
+  <!-- Left Rail Top Edge (Rust highlight #ffb703) -->
+  <path d="M115,250 L190,315 L210,325 L390,362 L390,368 L210,331 L190,321 L115,256 Z" fill="#ffb703" stroke="#1b1410" stroke-width="5"/>
+
+  <!-- Twin Rusted Steel Rails (Right Rail) -->
+  <path d="M260,240 L240,305 L230,315 L10,350 L10,362 L225,325 L235,315 L255,250 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5"/>
+  <!-- Right Rail Top Edge (Rust highlight #ffb703) -->
+  <path d="M255,250 L235,315 L225,325 L10,362 L10,368 L225,331 L235,321 L250,256 Z" fill="#ffb703" stroke="#1b1410" stroke-width="5"/>
+
+  <!-- Spike details / Fishplates (Adds graphic richness) -->
+  <rect x="187" y="312" width="6" height="5" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+  <rect x="232" y="312" width="6" height="5" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+  <rect x="168" y="323" width="7" height="6" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+  <rect x="221" y="323" width="7" height="6" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+</svg>

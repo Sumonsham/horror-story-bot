@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-23T10:58",
-  "kind": "horror",
-  "score": 8.0,
-  "faults": {},
-  "notes": []
- },
- {
   "at": "2026-12-24T04:36",
   "kind": "horror",
   "score": 8.0,
@@ -150,5 +143,12 @@
    "Horror scene rendered in bright daylight cartoon style.",
    "Bright lighting ruins the spooky atmosphere of the ghost encounter."
   ]
+ },
+ {
+  "at": "2026-12-30T05:16",
+  "kind": "horror",
+  "score": 8.0,
+  "faults": {},
+  "notes": []
  }
 ]
