@@ -178,9 +178,9 @@
    "source_title": "Dutch angle",
    "url": "https://en.wikipedia.org/wiki/Dutch_angle",
    "day": "2026-12-16",
-   "used": 5,
+   "used": 6,
    "score": 0.0,
-   "last_used": "2026-12-27@14"
+   "last_used": "2026-12-30@20"
   },
   {
    "id": "59c4a1505b",
@@ -206,9 +206,9 @@
    "source_title": "Film noir",
    "url": "https://en.wikipedia.org/wiki/Film_noir",
    "day": "2026-12-18",
-   "used": 4,
+   "used": 5,
    "score": 0.0,
-   "last_used": "2026-12-26@20"
+   "last_used": "2026-12-30@20"
   },
   {
    "id": "d5870b45c4",
@@ -248,9 +248,9 @@
    "source_title": "Point-of-view shot",
    "url": "https://en.wikipedia.org/wiki/Point-of-view_shot",
    "day": "2026-12-20",
-   "used": 6,
+   "used": 7,
    "score": 0.0,
-   "last_used": "2026-12-27@14"
+   "last_used": "2026-12-30@20"
   },
   {
    "id": "f051184fab",
@@ -360,9 +360,9 @@
    "source_title": "Golden hour (photography)",
    "url": "https://en.wikipedia.org/wiki/Golden_hour_(photography)",
    "day": "2026-12-26",
-   "used": 1,
+   "used": 2,
    "score": 0.0,
-   "last_used": "2026-12-26@20"
+   "last_used": "2026-12-30@20"
   },
   {
    "id": "7a947867ae",
@@ -825,6 +825,12 @@
    "88dd79a520",
    "2cebbee601",
    "e6f6507974"
+  ],
+  "2026-12-30@20": [
+   "9533f89229",
+   "07d36eeb7e",
+   "20e52cfd28",
+   "9fa2d1d312"
   ]
  },
  "studied": [
