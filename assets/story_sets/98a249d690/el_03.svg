@@ -1,0 +1,110 @@
+<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+  <g id="stone-well" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    
+    <!-- Shadow Base / Ground Contact -->
+    <path d="M 45,390 C 120,405 280,405 355,390 C 370,395 380,400 390,400 L 10,400 C 20,400 30,395 45,390 Z" fill="#0d2b1d" />
+
+    <!-- Masonry Wall - Row 4 (Bottom Row) -->
+    <path d="M 60,345 C 100,358 140,362 180,362 L 175,398 C 135,398 95,393 55,382 Z" fill="#284c3a" />
+    <path d="M 180,362 C 220,362 260,358 300,348 L 305,387 C 265,395 220,398 175,398 Z" fill="#0d2b1d" />
+    <path d="M 300,348 C 320,342 338,335 350,328 L 358,362 C 342,372 325,380 305,387 Z" fill="#5a4232" />
+    <path d="M 60,345 C 50,340 42,335 38,330 L 32,362 C 38,370 46,376 55,382 Z" fill="#64483a" />
+
+    <!-- Masonry Wall - Row 3 -->
+    <path d="M 40,295 C 48,300 58,306 70,311 L 65,350 C 52,344 42,338 36,332 Z" fill="#5a4232" />
+    <path d="M 70,311 C 110,324 150,329 195,329 L 192,365 C 150,365 105,360 65,350 Z" fill="#7a6650" />
+    <path d="M 195,329 C 235,329 275,324 315,312 L 312,350 C 272,360 230,365 192,365 Z" fill="#284c3a" />
+    <path d="M 315,312 C 330,307 345,300 358,292 L 362,325 C 348,335 330,343 312,350 Z" fill="#0d2b1d" />
+
+    <!-- Masonry Wall - Row 2 -->
+    <path d="M 45,258 C 85,272 130,278 170,278 L 168,312 C 125,312 80,305 40,292 Z" fill="#284c3a" />
+    <path d="M 170,278 C 215,278 260,272 300,259 L 302,295 C 260,308 212,312 168,312 Z" fill="#0d2b1d" />
+    <path d="M 300,259 C 322,251 342,242 355,232 L 360,265 C 345,278 322,288 302,295 Z" fill="#64483a" />
+    <path d="M 45,258 C 38,255 32,250 28,245 L 25,275 C 30,282 35,287 40,292 Z" fill="#5a4232" />
+
+    <!-- Masonry Wall - Row 1 (Under Rim) -->
+    <path d="M 32,225 C 70,238 115,245 160,245 L 158,276 C 112,276 68,268 28,254 Z" fill="#7a6650" />
+    <path d="M 160,245 C 205,245 250,238 290,226 L 292,257 C 250,270 202,276 158,276 Z" fill="#284c3a" />
+    <path d="M 290,226 C 318,217 342,206 360,192 L 364,222 C 342,238 316,249 292,257 Z" fill="#0d2b1d" />
+
+    <!-- Mortar / Shadow Accent Line Overlay on Well Body -->
+    <path d="M 30,232 C 110,260 290,260 365,225" fill="none" stroke="#1b1410" stroke-width="4" />
+    <path d="M 35,285 C 115,315 285,315 360,280" fill="none" stroke="#1b1410" stroke-width="4" />
+    <path d="M 45,340 C 120,368 280,368 355,335" fill="none" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Overhanging Stone Coping / Rim Base Base Shadow -->
+    <ellipse cx="200" cy="210" rx="172" ry="38" fill="#0d2b1d" />
+
+    <!-- Stone Coping / Lip Outer Rim -->
+    <path d="M 28,210 C 28,230 105,246 200,246 C 295,246 372,230 372,210 L 372,195 C 372,215 295,231 200,231 C 105,231 28,215 28,195 Z" fill="#5a4232" />
+    
+    <!-- Coping Top Edge Highlight -->
+    <path d="M 28,195 C 28,215 105,231 200,231 C 295,231 372,215 372,195 L 368,188 C 368,206 293,222 200,222 C 107,222 32,206 32,188 Z" fill="#7a6650" />
+
+    <!-- Flat Heavy Black Iron Well Cover - Lower Rim/Thickness -->
+    <path d="M 40,190 C 40,208 111,222 200,222 C 289,222 360,208 360,190 L 360,182 C 360,200 289,214 200,214 C 111,214 40,200 40,182 Z" fill="#0d2b1d" />
+
+    <!-- Main Iron Cover Plate (Top Flat Surface) -->
+    <ellipse cx="200" cy="182" rx="160" ry="32" fill="#284c3a" />
+    <!-- Cel-Shade Tone on Iron Cover (Right Side Shadow) -->
+    <path d="M 200,150 C 289,150 360,164 360,182 C 360,200 289,214 200,214 Z" fill="#0d2b1d" />
+
+    <!-- Iron Cover Metal Segment Lines / Seams -->
+    <path d="M 40,182 C 111,196 289,196 360,182" fill="none" stroke="#1b1410" stroke-width="5" />
+    <!-- Center Split Seam (Two halves of iron lid) -->
+    <path d="M 200,150 C 198,170 198,194 200,214" fill="none" stroke="#1b1410" stroke-width="5" />
+
+    <!-- Iron Reinforcement Straps (Left & Right) -->
+    <!-- Left Strap -->
+    <path d="M 115,154 C 113,172 113,192 115,208" fill="none" stroke="#1b1410" stroke-width="8" />
+    <path d="M 115,154 C 113,172 113,192 115,208" fill="none" stroke="#64483a" stroke-width="4" />
+    <!-- Right Strap -->
+    <path d="M 285,154 C 283,172 283,192 285,208" fill="none" stroke="#1b1410" stroke-width="8" />
+    <path d="M 285,154 C 283,172 283,192 285,208" fill="none" stroke="#284c3a" stroke-width="4" />
+
+    <!-- Iron Handle Rings on Lid -->
+    <!-- Left Handle Ring -->
+    <ellipse cx="115" cy="180" rx="8" ry="12" fill="#0d2b1d" />
+    <ellipse cx="115" cy="180" rx="4" ry="6" fill="#284c3a" />
+    <!-- Right Handle Ring -->
+    <ellipse cx="285" cy="180" rx="8" ry="12" fill="#0d2b1d" />
+    <ellipse cx="285" cy="180" rx="4" ry="6" fill="#0d2b1d" />
+
+    <!-- Center Hasp / Locking Mechanism Bracket -->
+    <rect x="186" y="185" width="28" height="32" rx="4" fill="#5a4232" />
+    <rect x="192" y="178" width="16" height="14" rx="3" fill="#0d2b1d" />
+    <!-- Hasp Metal Loop -->
+    <path d="M 194,190 C 194,182 206,182 206,190 L 206,202 L 194,202 Z" fill="#7a6650" />
+
+    <!-- Heavy Brass Padlock (Vivid Highlight Element #ffaa2b) -->
+    <!-- Padlock Shackle / U-bar -->
+    <path d="M 193,204 C 193,194 207,194 207,204 L 207,212 L 193,212 Z" fill="#7a6650" />
+    <!-- Padlock Body Shadow -->
+    <rect x="186" y="210" width="28" height="26" rx="5" fill="#64483a" />
+    <!-- Padlock Main Body (Bright Amber/Gold Accent) -->
+    <rect x="184" y="208" width="28" height="26" rx="5" fill="#ffaa2b" />
+    <!-- Padlock Cel-Shade Half -->
+    <path d="M 198,208 L 207,208 C 210,208 212,210 212,213 L 212,229 C 212,232 210,234 207,234 L 198,234 Z" fill="#5a4232" />
+    <!-- Padlock Keyhole -->
+    <circle cx="198" cy="218" r="3" fill="#1b1410" />
+    <polygon points="196,218 200,218 201,226 195,226" fill="#1b1410" />
+
+    <!-- Moon/Night Light Rim Highlights on Well Lip Edge -->
+    <path d="M 36,192 C 70,178 130,170 200,170" fill="none" stroke="#ffaa2b" stroke-width="4" />
+
+    <!-- Base Grass Tufts Overlapping Bottom (Grounding Well to y=400) -->
+    <!-- Left Grass Patch -->
+    <path d="M 5,400 L 18,375 L 28,400 L 42,368 L 55,400 Z" fill="#284c3a" />
+    <path d="M 12,400 L 22,382 L 32,400 L 48,376 L 58,400 Z" fill="#0d2b1d" />
+    <!-- Mid-Left Grass -->
+    <path d="M 110,400 L 122,378 L 132,400 L 145,372 L 158,400 Z" fill="#0d2b1d" />
+    <path d="M 118,400 L 126,384 L 138,400 Z" fill="#284c3a" />
+    <!-- Mid-Right Grass -->
+    <path d="M 240,400 L 252,370 L 265,400 L 278,375 L 290,400 Z" fill="#284c3a" />
+    <path d="M 248,400 L 258,378 L 270,400 L 282,382 L 295,400 Z" fill="#0d2b1d" />
+    <!-- Right Grass Patch -->
+    <path d="M 330,400 L 345,365 L 358,400 L 372,370 L 388,400 Z" fill="#0d2b1d" />
+    <path d="M 340,400 L 350,375 L 362,400 L 378,378 L 392,400 Z" fill="#284c3a" />
+
+  </g>
+</svg>

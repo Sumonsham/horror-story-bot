@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Bengali Cartoon Style Homestead Roofline with Terracotta Tiles and Foliage -->
+
+  <!-- Overhanging Banana and Mango Foliage (Background Layer) -->
+  <g id="foliage-back" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Large Tropical Leaves on Left -->
+    <path d="M -15,85 C 30,50 85,65 115,110 C 75,115 35,110 -15,85 Z" fill="#4f7a4a"/>
+    <path d="M -10,85 C 40,75 80,95 105,108" fill="none"/>
+    <path d="M 20,40 C 70,25 125,50 145,95 C 105,95 65,80 20,40 Z" fill="#15803d"/>
+    <path d="M 25,40 C 70,45 105,70 135,92" fill="none"/>
+
+    <!-- Lush Foliage Behind Ridge on Right -->
+    <path d="M 270,95 C 295,45 350,35 395,65 C 380,95 340,110 270,95 Z" fill="#4f7a4a"/>
+    <path d="M 290,90 C 330,65 365,65 385,68" fill="none"/>
+    <path d="M 315,120 C 350,80 400,85 415,115 C 385,130 350,135 315,120 Z" fill="#15803d"/>
+    <!-- Leaf Sprout on Top Center -->
+    <path d="M 180,60 C 205,15 245,20 260,45 C 235,55 210,65 180,60 Z" fill="#15803d"/>
+    <path d="M 195,50 C 220,32 245,35 255,42" fill="none"/>
+  </g>
+
+  <!-- Mud Wall and Veranda Posts (Base touching bottom y=400) -->
+  <g id="walls-and-posts" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Main Clay/Mud Wall Base -->
+    <path d="M 35,270 L 35,400 L 365,400 L 365,270 Z" fill="#cdb592"/>
+    <!-- Wall Cel-Shading Shadow under Eaves -->
+    <polygon points="35,270 365,270 365,305 35,315" fill="#6e5440"/>
+    
+    <!-- Wooden Support Pillars / Posts -->
+    <!-- Left Pillar -->
+    <rect x="65" y="275" width="22" height="125" fill="#8e5e44"/>
+    <path d="M 65,275 L 74,275 L 74,400 L 65,400 Z" fill="#6e5440"/>
+    <!-- Center Left Pillar -->
+    <rect x="155" y="275" width="22" height="125" fill="#8e5e44"/>
+    <path d="M 155,275 L 164,275 L 164,400 L 155,400 Z" fill="#6e5440"/>
+    <!-- Center Right Pillar -->
+    <rect x="245" y="275" width="22" height="125" fill="#8e5e44"/>
+    <path d="M 245,275 L 254,275 L 254,400 L 245,400 Z" fill="#6e5440"/>
+    <!-- Right Pillar -->
+    <rect x="325" y="275" width="22" height="125" fill="#8e5e44"/>
+    <path d="M 325,275 L 334,275 L 334,400 L 325,400 Z" fill="#6e5440"/>
+
+    <!-- Bamboo/Wood Crossbeam -->
+    <rect x="25" y="260" width="350" height="20" rx="4" fill="#8e5e44"/>
+    <rect x="25" y="272" width="350" height="8" rx="2" fill="#6e5440"/>
+
+    <!-- Exposed Clay Bricks Detail at Base -->
+    <rect x="98" y="360" width="45" height="16" rx="3" fill="#8e5e44"/>
+    <rect x="108" y="380" width="40" height="16" rx="3" fill="#6e5440"/>
+    <rect x="278" y="365" width="40" height="18" rx="3" fill="#8e5e44"/>
+  </g>
+
+  <!-- Bamboo Rafter Ends under the Curved Eave -->
+  <g id="rafters" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <circle cx="45" cy="252" r="7" fill="#cdb592"/>
+    <circle cx="80" cy="248" r="7" fill="#cdb592"/>
+    <circle cx="115" cy="245" r="7" fill="#cdb592"/>
+    <circle cx="150" cy="243" r="7" fill="#cdb592"/>
+    <circle cx="185" cy="242" r="7" fill="#cdb592"/>
+    <circle cx="220" cy="242" r="7" fill="#cdb592"/>
+    <circle cx="255" cy="243" r="7" fill="#cdb592"/>
+    <circle cx="290" cy="245" r="7" fill="#cdb592"/>
+    <circle cx="325" cy="248" r="7" fill="#cdb592"/>
+    <circle cx="360" cy="252" r="7" fill="#cdb592"/>
+  </g>
+
+  <!-- Main Terracotta Curved Roof Body (Bengali "Chala" Shape) -->
+  <g id="roof-body" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Under Roof Bed / Terracotta Base -->
+    <path d="M 5,248 C 110,230 290,230 395,248 L 360,110 C 270,95 130,95 40,110 Z" fill="#8e5e44"/>
+
+    <!-- Terracotta Tile Courses (Layer 3 - Upper Slope) -->
+    <!-- Shade foundation -->
+    <path d="M 38,122 C 125,108 275,108 362,122 L 354,155 C 265,140 135,140 46,155 Z" fill="#8e5e44"/>
+    <!-- Individual Tapered Clay Tiles - Row 3 -->
+    <path d="M 40,118 Q 58,150 56,155 Q 73,153 70,116 Z" fill="#cdb592"/>
+    <path d="M 75,115 Q 92,150 90,154 Q 108,152 105,114 Z" fill="#8e5e44"/>
+    <path d="M 110,114 Q 128,148 126,153 Q 144,151 141,113 Z" fill="#cdb592"/>
+    <path d="M 146,113 Q 163,148 162,152 Q 180,150 178,112 Z" fill="#8e5e44"/>
+    <path d="M 183,112 Q 200,147 200,152 Q 218,150 216,112 Z" fill="#cdb592"/>
+    <path d="M 221,112 Q 237,148 238,152 Q 255,151 253,113 Z" fill="#8e5e44"/>
+    <path d="M 258,113 Q 273,149 275,153 Q 292,152 289,114 Z" fill="#cdb592"/>
+    <path d="M 294,114 Q 308,150 312,154 Q 329,153 325,115 Z" fill="#8e5e44"/>
+    <path d="M 330,116 Q 343,151 349,155 Q 363,154 360,119 Z" fill="#cdb592"/>
+
+    <!-- Terracotta Tile Courses (Layer 2 - Mid Slope) -->
+    <path d="M 30,158 C 120,142 280,142 370,158 L 382,202 C 285,185 115,185 18,202 Z" fill="#6e5440"/>
+    <!-- Individual Overlapping Curved Tiles - Row 2 -->
+    <path d="M 25,160 Q 42,198 40,202 Q 62,200 58,157 Z" fill="#8e5e44"/>
+    <path d="M 64,157 Q 80,197 78,201 Q 100,199 97,155 Z" fill="#cdb592"/>
+    <path d="M 103,155 Q 119,196 118,200 Q 140,198 137,154 Z" fill="#8e5e44"/>
+    <path d="M 143,154 Q 158,195 158,199 Q 180,198 178,153 Z" fill="#cdb592"/>
+    <path d="M 184,153 Q 198,195 199,199 Q 220,198 218,153 Z" fill="#8e5e44"/>
+    <path d="M 224,153 Q 237,195 240,199 Q 261,198 258,154 Z" fill="#cdb592"/>
+    <path d="M 264,154 Q 276,196 280,200 Q 301,199 297,155 Z" fill="#8e5e44"/>
+    <path d="M 303,155 Q 314,197 321,201 Q 341,200 336,157 Z" fill="#cdb592"/>
+    <path d="M 342,157 Q 352,198 362,202 Q 380,201 372,160 Z" fill="#8e5e44"/>
+
+    <!-- Terracotta Tile Courses (Layer 1 - Bottom Eave Edge with Downward Curve) -->
+    <!-- Roof Flange Shade Base -->
+    <path d="M 10,208 C 115,190 285,190 390,208 L 400,246 C 290,228 110,228 0,246 Z" fill="#6e5440"/>
+    
+    <!-- Large Front Terracotta Edge Tiles with Scalloped / Fluted Eaves -->
+    <path d="M 5,208 Q 23,246 17,252 Q 45,248 42,205 Z" fill="#8e5e44"/>
+    <path d="M 45,205 Q 60,246 56,250 Q 86,246 82,203 Z" fill="#cdb592"/>
+    <path d="M 85,203 Q 98,245 96,248 Q 126,244 122,201 Z" fill="#8e5e44"/>
+    <path d="M 125,201 Q 137,243 137,247 Q 166,244 163,200 Z" fill="#cdb592"/>
+    <path d="M 166,200 Q 176,243 177,246 Q 207,244 205,200 Z" fill="#8e5e44"/>
+    <path d="M 208,200 Q 216,243 218,246 Q 248,244 246,200 Z" fill="#cdb592"/>
+    <path d="M 249,200 Q 255,243 258,247 Q 288,244 286,201 Z" fill="#8e5e44"/>
+    <path d="M 289,201 Q 294,245 299,248 Q 328,246 325,203 Z" fill="#cdb592"/>
+    <path d="M 328,203 Q 333,246 340,250 Q 368,248 363,205 Z" fill="#8e5e44"/>
+    <path d="M 366,205 Q 371,246 382,252 Q 403,247 395,208 Z" fill="#cdb592"/>
+
+    <!-- Bottom Scalloped Lip Rim (The Fluted Underside) -->
+    <path d="M 2,246 C 4,258 20,258 24,248 C 28,260 55,258 60,246 C 64,258 95,256 99,245 C 105,256 135,255 140,244 C 146,255 175,255 180,244 C 187,255 216,255 222,244 C 228,255 257,255 262,244 C 269,256 298,256 304,245 C 310,257 339,258 344,247 C 350,260 376,260 380,248 C 385,258 398,256 400,246" fill="#6e5440"/>
+  </g>
+
+  <!-- Terracotta Ridge Cap (The Curved Top of the Bengali Roof) -->
+  <g id="roof-ridge" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Main Top Ridge Roll -->
+    <path d="M 30,112 C 120,86 280,86 370,112 C 375,100 365,85 345,82 C 265,68 135,68 55,82 C 35,85 25,100 30,112 Z" fill="#8e5e44"/>
+    
+    <!-- Decorative Clay Ridge Crest Rings / Segments -->
+    <path d="M 50,83 C 48,103 62,106 64,81" fill="#cdb592"/>
+    <path d="M 90,77 C 88,99 104,101 106,75" fill="#8e5e44"/>
+    <path d="M 135,72 C 133,96 150,97 152,71" fill="#cdb592"/>
+    <path d="M 185,70 C 183,95 201,95 203,70" fill="#8e5e44"/>
+    <path d="M 235,71 C 233,96 251,96 253,72" fill="#cdb592"/>
+    <path d="M 285,75 C 283,99 300,99 302,77" fill="#8e5e44"/>
+    <path d="M 328,81 C 327,103 342,104 344,83" fill="#cdb592"/>
+
+    <!-- Left and Right Ridge Finials / Terracotta "Kalsi" Motifs -->
+    <!-- Left Finial -->
+    <path d="M 40,85 C 20,83 15,62 30,55 C 42,50 48,68 40,85 Z" fill="#8e5e44"/>
+    <circle cx="28" cy="54" r="6" fill="#fef08a"/>
+    <!-- Right Finial -->
+    <path d="M 360,85 C 380,83 385,62 370,55 C 358,50 352,68 360,85 Z" fill="#8e5e44"/>
+    <circle cx="372" cy="54" r="6" fill="#fef08a"/>
+  </g>
+
+  <!-- Glowing Soft Dawn Light Highlights (Vivid Pale Dawn Yellow #fef08a) -->
+  <g id="dawn-glow-highlights" stroke="#1b1410" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Sunlit Highlights on the Terracotta Ridge -->
+    <path d="M 60,78 C 130,68 270,68 340,78" fill="none" stroke="#fef08a" stroke-width="5"/>
+
+    <!-- Dawn Light Shimmer on Top Tile Edges -->
+    <path d="M 46,120 Q 56,122 70,119" fill="none" stroke="#fef08a"/>
+    <path d="M 115,116 Q 126,118 141,115" fill="none" stroke="#fef08a"/>
+    <path d="M 188,114 Q 200,116 216,114" fill="none" stroke="#fef08a"/>
+    <path d="M 262,115 Q 275,117 289,116" fill="none" stroke="#fef08a"/>
+    <path d="M 333,118 Q 345,121 358,121" fill="none" stroke="#fef08a"/>
+
+    <!-- Dawn Light Crests on Mid Tile Ribs -->
+    <path d="M 68,160 L 76,192" fill="none" stroke="#fef08a"/>
+    <path d="M 147,156 L 155,190" fill="none" stroke="#fef08a"/>
+    <path d="M 227,155 L 236,190" fill="none" stroke="#fef08a"/>
+    <path d="M 306,158 L 317,192" fill="none" stroke="#fef08a"/>
+
+    <!-- Glowing Terracotta Eave Lip Tips Catching Horizontal Dawn Sunlight -->
+    <path d="M 45,208 L 54,244" fill="none" stroke="#fef08a"/>
+    <path d="M 125,204 L 134,242" fill="none" stroke="#fef08a"/>
+    <path d="M 207,203 L 215,241" fill="none" stroke="#fef08a"/>
+    <path d="M 288,204 L 295,242" fill="none" stroke="#fef08a"/>
+    <path d="M 366,208 L 374,246" fill="none" stroke="#fef08a"/>
+
+    <!-- Dawn Gilded Lower Rim Curves -->
+    <path d="M 18,247 Q 38,244 56,246" fill="none" stroke="#fef08a"/>
+    <path d="M 98,243 Q 118,241 138,243" fill="none" stroke="#fef08a"/>
+    <path d="M 178,242 Q 198,241 218,242" fill="none" stroke="#fef08a"/>
+    <path d="M 260,242 Q 280,242 299,244" fill="none" stroke="#fef08a"/>
+    <path d="M 342,246 Q 360,245 380,248" fill="none" stroke="#fef08a"/>
+
+    <!-- Dawn Highlight Specks on Veranda Beam -->
+    <path d="M 65,263 L 130,263" fill="none" stroke="#fef08a" stroke-width="3"/>
+    <path d="M 215,263 L 285,263" fill="none" stroke="#fef08a" stroke-width="3"/>
+  </g>
+
+  <!-- Foreground Overhanging Palm / Banana Frond (Top Framing) -->
+  <g id="foliage-front" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Big Stylized Palm Leaf Dropping from Top-Right -->
+    <path d="M 410,10 C 340,15 285,55 260,110 C 290,95 350,75 410,65 Z" fill="#15803d"/>
+    <path d="M 405,18 C 345,30 305,65 264,107" fill="none"/>
+    <!-- Leaf Serrations / Splits -->
+    <path d="M 325,58 L 310,78" fill="none"/>
+    <path d="M 355,45 L 345,68" fill="none"/>
+    <path d="M 385,32 L 380,55" fill="none"/>
+    
+    <!-- Morning Sunlit Leaf Edge -->
+    <path d="M 285,42 C 270,70 262,95 260,110" fill="none" stroke="#fef08a" stroke-width="4"/>
+
+    <!-- Small Leaf Cluster on Far Left Eave -->
+    <path d="M -5,170 C 25,160 55,175 60,195 C 35,198 10,195 -5,170 Z" fill="#15803d"/>
+    <path d="M 0,172 C 25,175 45,185 58,193" fill="none"/>
+    <path d="M 12,166 C 30,163 48,172 58,178" fill="none" stroke="#fef08a" stroke-width="4"/>
+  </g>
+</svg>

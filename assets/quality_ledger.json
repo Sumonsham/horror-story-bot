@@ -232,5 +232,18 @@
   },
   "vs_last": 0.0,
   "best10": 8.0
+ },
+ {
+  "at": "2026-12-31T11:28",
+  "kind": "horror",
+  "score": 4.0,
+  "severe": 0.56,
+  "faults": {
+   "story": 7,
+   "mood": 1,
+   "frame": 2
+  },
+  "vs_last": -4.0,
+  "best10": 8.0
  }
 ]

@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Night Ground Patch -->
+  <g id="ground">
+    <!-- Base soil mound -->
+    <path d="M 50 400 Q 110 375 200 375 Q 290 375 350 400 Z" fill="#0d2b1d" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 75 400 Q 130 382 200 382 Q 270 382 325 400 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Wild grass tufts at base -->
+    <path d="M 60 400 L 68 376 L 78 400 L 88 372 L 98 400 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 300 400 L 310 374 L 320 400 L 332 378 L 340 400 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 68 400 L 73 383 L 80 400 Z" fill="#0d2b1d" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 318 400 L 324 384 L 331 400 Z" fill="#0d2b1d" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Terracotta Pillar Base -->
+  <g id="terracotta-base">
+    <!-- Bottom stepped slab -->
+    <path d="M 115 388 L 130 365 L 270 365 L 285 388 Z" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Shade on base right side -->
+    <path d="M 215 365 L 270 365 L 285 388 L 225 388 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    
+    <!-- Decorative carved brick notches on bottom slab -->
+    <rect x="142" y="371" width="16" height="10" rx="3" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+    <rect x="172" y="371" width="16" height="10" rx="3" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+    <rect x="212" y="371" width="16" height="10" rx="3" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+    <rect x="242" y="371" width="16" height="10" rx="3" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Middle pedestal tier -->
+    <path d="M 135 365 L 145 345 L 255 345 L 265 365 Z" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 205 345 L 255 345 L 265 365 L 210 365 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Highlight strip left -->
+    <path d="M 140 365 L 148 347 L 165 347 L 155 365 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Pedestal ring / molding -->
+    <rect x="140" y="335" width="120" height="12" rx="5" fill="#7a6650" stroke="#1b1410" stroke-width="5"/>
+    <path d="M 210 335 L 255 335 C 258 335 260 337 260 341 C 260 345 258 347 255 347 L 210 347 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+  </g>
+
+  <!-- Lower Kalash (Bulbous Clay Body) -->
+  <g id="lower-bulb">
+    <!-- Main bulb shape -->
+    <path d="M 145 335 C 130 300 135 270 170 255 L 230 255 C 265 270 270 300 255 335 Z" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Cel-shade right -->
+    <path d="M 200 255 C 220 265 240 280 242 305 C 244 320 240 330 236 335 L 255 335 C 270 300 265 270 230 255 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Highlight left -->
+    <path d="M 154 328 C 144 305 146 280 168 262 L 175 268 C 158 282 156 305 165 325 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Carved Terracotta Lotus Petals on Bulb -->
+    <!-- Petal Left -->
+    <path d="M 152 320 Q 160 285 174 290 Q 165 315 160 324 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Petal Mid-Left -->
+    <path d="M 172 328 Q 185 280 195 285 Q 186 320 180 332 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Petal Mid-Right (Shaded) -->
+    <path d="M 198 332 Q 206 283 218 288 Q 212 322 206 331 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Petal Right (Shaded) -->
+    <path d="M 224 324 Q 228 290 242 295 Q 234 316 228 322 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Pillar Waist & Decorative Rings -->
+  <g id="pillar-neck">
+    <!-- Lower neck band -->
+    <path d="M 166 257 L 160 235 L 240 235 L 234 257 Z" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 205 235 L 240 235 L 234 257 L 205 257 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Central Ornamental Ring with clay beads -->
+    <rect x="150" y="223" width="100" height="14" rx="6" fill="#7a6650" stroke="#1b1410" stroke-width="5"/>
+    <path d="M 205 223 L 244 223 C 248 223 250 225 250 229 C 250 234 248 237 244 237 L 205 237 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Terracotta bead reliefs -->
+    <circle cx="165" cy="230" r="4" fill="#ffaa2b" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="182" cy="230" r="4" fill="#ffaa2b" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="200" cy="230" r="4" fill="#ffaa2b" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="218" cy="230" r="4" fill="#64483a" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="235" cy="230" r="4" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Upper flute of the pillar waist -->
+    <path d="M 162 223 L 155 195 L 245 195 L 238 223 Z" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 205 195 L 245 195 L 238 223 L 205 223 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Left vertical rib highlight -->
+    <line x1="175" y1="198" x2="178" y2="220" stroke="#7a6650" stroke-width="5" stroke-linecap="round"/>
+    <line x1="190" y1="197" x2="191" y2="221" stroke="#7a6650" stroke-width="5" stroke-linecap="round"/>
+    <line x1="220" y1="197" x2="218" y2="221" stroke="#5a4232" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Pillar Capital & Oil Catching Dish -->
+  <g id="pillar-top">
+    <!-- Support collar -->
+    <path d="M 148 195 L 140 178 L 260 178 L 252 195 Z" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 205 178 L 260 178 L 252 195 L 205 195 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Scalloped hanging clay fringes (jhalor motif) -->
+    <polygon points="144,195 152,183 160,195" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="164,195 172,183 180,195" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="184,195 192,183 200,195" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="204,195 212,183 220,195" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="224,195 232,183 240,195" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="242,195 248,183 254,195" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Large wide flared terracotta dish -->
+    <path d="M 120 162 C 120 175 145 182 200 182 C 255 182 280 175 280 162 Z" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Dish shadow side -->
+    <path d="M 200 182 C 248 182 278 176 280 162 C 250 162 220 172 200 182 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5"/>
+    
+    <!-- Dish upper rim lip -->
+    <ellipse cx="200" cy="162" rx="80" ry="14" fill="#7a6650" stroke="#1b1410" stroke-width="5"/>
+    <!-- Inner dish hollow (dark night shade inside) -->
+    <ellipse cx="200" cy="161" rx="70" ry="10" fill="#5a4232" stroke="#1b1410" stroke-width="5"/>
+    <ellipse cx="195" cy="161" rx="55" ry="6" fill="#0d2b1d" stroke="#1b1410" stroke-width="4"/>
+  </g>
+
+  <!-- Brass Diya (Oil Lamp) -->
+  <g id="brass-diya">
+    <!-- Diya round brass base -->
+    <path d="M 180 160 L 176 150 L 224 150 L 220 160 Z" fill="#ffaa2b" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 205 150 L 224 150 L 220 160 L 205 160 Z" fill="#64483a" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Diya ornamental handle loop (right side) -->
+    <path d="M 235 138 C 265 135 272 110 252 105 C 240 102 232 112 236 122 C 240 128 250 125 248 118" fill="none" stroke="#1b1410" stroke-width="6" stroke-linecap="round"/>
+    <path d="M 235 138 C 265 135 272 110 252 105 C 240 102 232 112 236 122 C 240 128 250 125 248 118" fill="none" stroke="#ffaa2b" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Diya brass bowl body -->
+    <!-- Outer bowl contour with pinched spout on the left -->
+    <path d="M 130 120 Q 148 152 200 152 Q 244 152 250 128 Q 235 125 200 125 Q 155 125 130 120 Z" fill="#ffaa2b" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Cel-shade on right underside of brass bowl -->
+    <path d="M 200 152 Q 244 152 250 128 Q 230 126 210 138 Q 200 148 200 152 Z" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    
+    <!-- Diya upper rim oval -->
+    <path d="M 130 120 C 145 110 220 110 248 124 C 235 133 160 133 130 120 Z" fill="#ffaa2b" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    
+    <!-- Pool of mustard oil inside -->
+    <ellipse cx="192" cy="122" rx="46" ry="6" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+    <ellipse cx="188" cy="122" rx="36" ry="4" fill="#0d2b1d" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Rolled cotton wick (sholita) extending to the left spout -->
+    <path d="M 160 120 Q 142 118 132 112" fill="none" stroke="#1b1410" stroke-width="6" stroke-linecap="round"/>
+    <path d="M 160 120 Q 142 118 132 112" fill="none" stroke="#7a6650" stroke-width="4" stroke-linecap="round"/>
+    <!-- Charred black wick tip -->
+    <circle cx="132" cy="112" r="3" fill="#1b1410"/>
+  </g>
+
+  <!-- Warm Flickering Fire / Flame -->
+  <g id="lamp-flame">
+    <!-- Outer orange flame -->
+    <path d="M 132 112 C 112 100 110 70 128 50 C 132 45 130 35 134 22 C 142 38 158 48 160 62 C 163 78 152 98 132 112 Z" fill="#ffaa2b" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Mid yellow flame layer -->
+    <path d="M 133 110 C 120 98 122 75 132 60 C 134 52 133 42 136 34 C 141 46 150 56 151 68 C 153 80 146 98 133 110 Z" fill="#ffe642" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Inner brilliant core / tear -->
+    <path d="M 133 107 C 126 98 127 82 134 72 C 135 68 135 58 137 52 C 140 60 144 68 144 76 C 145 86 141 98 133 107 Z" fill="#ffffff" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Little detached flickering sparks/embers -->
+    <!-- Spark 1 -->
+    <path d="M 144 18 C 147 13 149 13 150 18 C 150 22 145 23 144 18 Z" fill="#ffaa2b" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Spark 2 -->
+    <circle cx="120" cy="38" r="3.5" fill="#ffaa2b" stroke="#1b1410" stroke-width="4"/>
+    <!-- Spark 3 -->
+    <circle cx="166" cy="46" r="3" fill="#ffe642" stroke="#1b1410" stroke-width="4"/>
+  </g>
+
+  <!-- Cartoon Flame Glow Glint on Pillar Left Edge -->
+  <g id="warm-light-reflection">
+    <!-- Brass rim reflected fire glint -->
+    <path d="M 134 122 Q 140 134 150 140" fill="none" stroke="#ffe642" stroke-width="4" stroke-linecap="round"/>
+    <!-- Terracotta upper rim warmth -->
+    <path d="M 125 163 Q 130 172 142 176" fill="none" stroke="#ffaa2b" stroke-width="4" stroke-linecap="round"/>
+    <!-- Terracotta bulb left highlight edge -->
+    <path d="M 142 278 Q 138 296 148 318" fill="none" stroke="#ffaa2b" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>

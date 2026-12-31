@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Courtyard Base Stones / Earth -->
+  <g id="courtyard-ground">
+    <ellipse cx="90" cy="382" rx="65" ry="16" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <ellipse cx="310" cy="380" rx="70" ry="17" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 20 395 C 40 375, 110 375, 150 390 C 180 375, 250 375, 290 390 C 330 375, 380 380, 395 400 L 5 400 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="45,370 75,365 95,378 60,385" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="305,365 345,360 360,375 320,382" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Well Wooden Uprights and Crossbeam -->
+  <g id="wooden-frame">
+    <!-- Left Post -->
+    <path d="M 85 70 L 105 70 L 102 240 L 82 240 Z" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 85 70 L 92 70 L 89 240 L 82 240 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Right Post -->
+    <path d="M 295 70 L 315 70 L 318 240 L 298 240 Z" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 308 70 L 315 70 L 318 240 L 311 240 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Crossbeam -->
+    <path d="M 70 50 L 330 50 L 328 72 L 68 72 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 70 65 L 329 65 L 328 72 L 68 72 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Center Pulley Support & Wheel -->
+    <rect x="194" y="72" width="12" height="20" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="200" cy="100" r="16" fill="#64483a" stroke="#1b1410" stroke-width="5"/>
+    <circle cx="200" cy="100" r="6" fill="#1b1410" stroke="#1b1410" stroke-width="2"/>
+    <path d="M 197 116 L 197 140" fill="none" stroke="#7a6650" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Well Outer Cylinder Stone Bricks (Background of the Surge) -->
+  <g id="well-bricks">
+    <!-- Base Row 4 -->
+    <path d="M 98 310 L 142 315 L 140 355 L 94 348 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 146 315 L 198 318 L 196 360 L 144 356 Z" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 202 318 L 254 315 L 256 356 L 200 360 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 258 315 L 302 310 L 306 348 L 260 355 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Row 3 -->
+    <path d="M 95 265 L 132 268 L 130 306 L 93 302 Z" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 136 268 L 182 270 L 180 310 L 134 307 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 186 270 L 234 270 L 232 310 L 184 310 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 238 270 L 274 268 L 276 307 L 236 310 Z" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 278 268 L 305 265 L 307 302 L 280 306 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Row 2 -->
+    <path d="M 94 220 L 140 223 L 138 262 L 92 258 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 144 223 L 198 225 L 196 264 L 142 263 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 202 225 L 256 223 L 258 263 L 200 264 Z" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 260 223 L 306 220 L 308 258 L 262 262 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Row 1 (Rim Level) -->
+    <path d="M 96 175 L 148 178 L 146 216 L 94 212 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 152 178 L 202 180 L 200 218 L 150 217 Z" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 206 180 L 252 178 L 250 217 L 204 218 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 256 178 L 304 175 L 306 212 L 254 216 Z" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Moss clinging on side bricks -->
+    <path d="M 90 230 C 95 220, 110 225, 115 235 C 120 245, 105 255, 92 250 Z" fill="#064e3b" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 290 280 C 295 270, 312 272, 310 285 C 308 295, 295 300, 288 295 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 92 295 C 102 290, 110 300, 105 310 C 95 315, 90 305, 92 295 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Black Water Surge Mound (Erupting out from inside the well) -->
+  <g id="water-surge-core">
+    <!-- Deepest mass bubbling above rim -->
+    <path d="M 100 170 C 90 130, 130 90, 175 95 C 190 75, 225 75, 245 95 C 285 90, 315 130, 300 170 C 280 160, 260 175, 230 165 C 190 175, 160 160, 130 170 C 115 160, 105 165, 100 170 Z" fill="#064e3b" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Secondary bubbling swell layer -->
+    <path d="M 115 160 C 110 125, 140 105, 175 115 C 195 95, 230 100, 240 120 C 275 110, 290 145, 280 168 C 250 155, 225 162, 195 152 C 165 165, 140 152, 115 160 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- High curved water-dome shadow -->
+    <path d="M 155 125 C 170 105, 205 105, 220 125 C 235 110, 265 120, 260 140 C 235 130, 215 138, 195 128 C 170 140, 150 132, 140 142 C 140 130, 145 125, 155 125 Z" fill="#064e3b" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Vivid night highlights on top swell -->
+    <path d="M 180 98 C 195 88, 220 88, 235 100 C 220 102, 195 100, 180 98 Z" fill="#38bdf8" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 128 128 C 140 115, 160 118, 168 128 C 152 126, 138 128, 128 128 Z" fill="#38bdf8" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 252 122 C 265 118, 280 128, 282 138 C 272 132, 260 130, 252 122 Z" fill="#38bdf8" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Cascading Torrent Spilling Over The Rim -->
+  <g id="cascading-spills">
+    <!-- Left Major Spilling Tongue -->
+    <path d="M 98 172 C 85 190, 75 220, 80 255 C 85 285, 105 310, 112 335 C 115 345, 105 355, 95 360 C 85 360, 72 345, 70 320 C 65 280, 70 230, 85 185 C 90 175, 95 170, 98 172 Z" fill="#064e3b" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 80 220 C 78 250, 88 280, 98 310 C 95 280, 85 250, 88 220 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 76 250 C 74 270, 78 290, 84 305 C 80 290, 78 270, 78 250 Z" fill="#38bdf8" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Right Overflow Torrent -->
+    <path d="M 282 170 C 300 190, 315 220, 312 260 C 310 290, 290 325, 292 355 C 285 355, 278 345, 280 330 C 285 295, 300 270, 298 235 C 295 205, 285 185, 275 175 Z" fill="#064e3b" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 298 225 C 305 255, 302 285, 292 315 C 298 285, 305 255, 300 225 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 306 250 C 310 268, 306 288, 298 305 C 304 290, 306 270, 306 250 Z" fill="#38bdf8" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Massive Center Burst / Bulge Pouring Forward Down Well Face -->
+    <path d="M 125 172 C 140 162, 175 165, 190 178 C 210 165, 245 162, 265 174 C 275 195, 260 215, 265 240 C 270 270, 255 295, 240 320 C 230 335, 225 360, 215 375 C 205 380, 195 380, 185 372 C 175 355, 180 335, 170 315 C 160 295, 142 275, 145 245 C 148 220, 130 198, 125 172 Z" fill="#064e3b" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Front Wave Mid-tone & Overlap Volumes -->
+    <path d="M 145 185 C 165 175, 190 185, 205 182 C 225 180, 245 175, 255 190 C 250 220, 260 250, 248 275 C 235 300, 238 330, 225 355 C 218 340, 222 315, 228 295 C 238 265, 240 240, 232 215 C 215 225, 190 215, 172 225 C 155 220, 148 200, 145 185 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Lower cascading wave lip -->
+    <path d="M 160 255 C 180 245, 215 245, 235 258 C 240 280, 225 305, 215 325 C 195 330, 175 320, 168 300 C 160 280, 158 268, 160 255 Z" fill="#064e3b" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Center Highlights (Gleaming Cyan Night Edges) -->
+    <path d="M 152 182 C 175 170, 205 178, 225 172 C 245 170, 252 178, 258 185" fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 175 252 C 195 245, 215 245, 230 255" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 180 320 C 195 315, 210 318, 220 326" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Thick Spreading Surge Pool On Courtyard Floor (Touches y=400) -->
+  <g id="ground-surge-pool">
+    <!-- Huge dark surging pool expanding across ground -->
+    <path d="M 35 390 C 20 380, 45 360, 75 365 C 105 350, 145 360, 175 352 C 215 345, 255 350, 290 355 C 325 348, 365 360, 380 375 C 395 390, 385 400, 365 400 L 35 400 C 25 400, 25 395, 35 390 Z" fill="#064e3b" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Inner surging pool layer -->
+    <path d="M 60 388 C 75 372, 115 370, 145 375 C 185 362, 235 362, 270 372 C 310 368, 345 375, 360 388 C 365 398, 340 400, 320 400 L 80 400 C 65 400, 55 396, 60 388 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Vivid cyan foam crests and reflection ripples on the floor -->
+    <path d="M 75 378 C 95 368, 125 370, 140 380" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 165 365 C 190 358, 220 358, 245 366" fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 270 372 C 295 365, 325 368, 345 378" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 110 392 C 140 386, 180 386, 210 394" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 235 392 C 265 385, 295 388, 315 395" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Spreading water tendrils creeping onto courtyard dry ground -->
+    <path d="M 40 378 C 25 375, 12 385, 5 395 C 15 398, 30 392, 40 388 Z" fill="#064e3b" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 365 372 C 380 370, 392 380, 398 392 C 388 395, 375 385, 365 380 Z" fill="#064e3b" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Splashing Globules & Flying Droplets -->
+  <g id="splashes">
+    <!-- Left flying droplets -->
+    <circle cx="62" cy="340" r="7" fill="#064e3b" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="50" cy="315" r="5" fill="#38bdf8" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="70" cy="290" r="6" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+    <path d="M 52 270 C 48 260, 58 255, 60 265 C 60 275, 54 275, 52 270 Z" fill="#38bdf8" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Right flying droplets -->
+    <circle cx="335" cy="335" r="7" fill="#064e3b" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="348" cy="310" r="5" fill="#38bdf8" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="328" cy="280" r="6" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+    <path d="M 340 260 C 345 250, 335 245, 332 255 C 330 265, 338 268, 340 260 Z" fill="#38bdf8" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Center burst splash crowns -->
+    <circle cx="150" cy="345" r="6" fill="#38bdf8" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="245" cy="350" r="7" fill="#38bdf8" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="132" cy="205" r="5" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="272" cy="208" r="5" fill="#064e3b" stroke="#1b1410" stroke-width="4"/>
+  </g>
+</svg>

@@ -1,0 +1,213 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Gabled Roof / Canopy Thatch & Timber -->
+  <g id="roof-structure" stroke="#1b1410" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Ridge Beam Finial -->
+    <polygon points="194,18 206,18 208,34 192,34" fill="#5a4232" />
+    <circle cx="200" cy="16" r="6" fill="#7a6650" />
+    <path d="M 197 10 L 203 10" stroke="#38bdf8" stroke-width="3" />
+
+    <!-- Left Roof Thatch Layers -->
+    <path d="M 196,30 L 130,70 L 140,82 L 202,42 Z" fill="#5a4232" />
+    <path d="M 196,30 L 132,68" stroke="#38bdf8" stroke-width="4" />
+    <path d="M 145,62 L 78,102 L 90,116 L 155,76 Z" fill="#64483a" />
+    <path d="M 145,62 L 80,100" stroke="#38bdf8" stroke-width="4" />
+    <!-- Thatch cut details / fringe left -->
+    <polygon points="76,104 60,116 75,118 68,126 84,120 86,112" fill="#7a6650" />
+    <polygon points="128,72 118,84 130,83 124,93 138,85" fill="#7a6650" />
+
+    <!-- Right Roof Thatch Layers -->
+    <path d="M 204,30 L 270,70 L 260,82 L 198,42 Z" fill="#5a4232" />
+    <path d="M 255,62 L 322,102 L 310,116 L 245,76 Z" fill="#64483a" />
+    <!-- Thatch cut details / fringe right -->
+    <polygon points="324,104 340,116 325,118 332,126 316,120 314,112" fill="#5a4232" />
+    <polygon points="272,72 282,84 270,83 276,93 262,85" fill="#5a4232" />
+
+    <!-- Moss patch on thatch -->
+    <path d="M 160,65 Q 175,55 185,68 Q 170,75 160,65 Z" fill="#064e3b" />
+    <path d="M 220,60 Q 235,52 240,64 Q 228,70 220,60 Z" fill="#284c3a" />
+
+    <!-- Rafter Beams Visible Underneath -->
+    <polygon points="193,42 90,108 98,118 200,52" fill="#5a4232" />
+    <polygon points="207,42 310,108 302,118 200,52" fill="#5a4232" />
+    <!-- Horizontal Tie Beam -->
+    <polygon points="118,94 282,94 282,108 118,108" fill="#64483a" />
+    <path d="M 124,97 L 276,97" stroke="#38bdf8" stroke-width="3" />
+  </g>
+
+  <!-- Main Wooden Frame (Crossbeam, Posts, Angle Struts) -->
+  <g id="wooden-frame" stroke="#1b1410" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Main Crossbeam -->
+    <polygon points="62,114 338,114 338,136 62,136" fill="#64483a" />
+    <!-- Crossbeam Shading & Blue Light Rim -->
+    <polygon points="62,128 338,128 338,136 62,136" fill="#5a4232" />
+    <path d="M 64,117 L 336,117" stroke="#38bdf8" stroke-width="3" />
+    <!-- Beam Wooden Pegs -->
+    <circle cx="98" cy="125" r="3" fill="#1b1410" />
+    <circle cx="302" cy="125" r="3" fill="#1b1410" />
+
+    <!-- Diagonal Struts -->
+    <!-- Left Strut -->
+    <polygon points="98,168 138,136 148,142 108,178" fill="#5a4232" />
+    <path d="M 104,174 L 144,140" stroke="#38bdf8" stroke-width="3" />
+    <!-- Right Strut -->
+    <polygon points="302,168 262,136 252,142 292,178" fill="#5a4232" />
+
+    <!-- Left Pillar Post -->
+    <polygon points="86,136 112,136 112,328 86,328" fill="#64483a" />
+    <polygon points="100,136 112,136 112,328 100,328" fill="#5a4232" />
+    <path d="M 89,138 L 89,325" stroke="#38bdf8" stroke-width="3" />
+    <!-- Wood grain / notches on left post -->
+    <path d="M 88,210 L 98,214" stroke="#1b1410" stroke-width="4" />
+    <path d="M 88,260 L 96,263" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Right Pillar Post -->
+    <polygon points="288,136 314,136 314,328 288,328" fill="#64483a" />
+    <polygon points="302,136 314,136 314,328 302,328" fill="#5a4232" />
+    <path d="M 291,138 L 291,325" stroke="#38bdf8" stroke-width="3" />
+    <!-- Wood grain on right post -->
+    <path d="M 290,230 L 298,233" stroke="#1b1410" stroke-width="4" />
+  </g>
+
+  <!-- Pulley Wheel & Mount -->
+  <g id="pulley-mechanism" stroke="#1b1410" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Center Mounting Iron Bracket -->
+    <polygon points="194,136 206,136 204,168 196,168" fill="#284c3a" />
+    
+    <!-- Pulley Wheel (Outer Rim) -->
+    <circle cx="200" cy="180" r="32" fill="#5a4232" />
+    <circle cx="200" cy="180" r="23" fill="#1b1410" />
+    <circle cx="200" cy="180" r="19" fill="#7a6650" />
+    
+    <!-- Wheel Spokes -->
+    <line x1="200" y1="161" x2="200" y2="199" stroke="#1b1410" stroke-width="4" />
+    <line x1="181" y1="180" x2="219" y2="180" stroke="#1b1410" stroke-width="4" />
+    <line x1="186" y1="166" x2="214" y2="194" stroke="#1b1410" stroke-width="4" />
+    <line x1="186" y1="194" x2="214" y2="166" stroke="#1b1410" stroke-width="4" />
+    
+    <!-- Center Axle Pin -->
+    <circle cx="200" cy="180" r="8" fill="#64483a" />
+    <circle cx="200" cy="180" r="4" fill="#38bdf8" />
+
+    <!-- Wheel Moonlight Highlight -->
+    <path d="M 175,164 C 182,154 194,150 206,150" fill="none" stroke="#38bdf8" stroke-width="4" />
+
+    <!-- Rope looping over pulley wheel -->
+    <path d="M 174,285 L 174,180 C 174,146 226,146 226,180 L 226,224" fill="none" stroke="#7a6650" stroke-width="6" />
+    <path d="M 174,285 L 174,180 C 174,146 226,146 226,180 L 226,224" fill="none" stroke="#38bdf8" stroke-width="2" />
+  </g>
+
+  <!-- Wooden Bucket & Water Dripping -->
+  <g id="bucket-and-drips" stroke="#1b1410" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Hanging Wire / Bucket Handle -->
+    <path d="M 212,236 L 226,220 L 240,236" fill="none" stroke="#284c3a" stroke-width="5" />
+    <circle cx="226" cy="220" r="3" fill="#38bdf8" stroke="none" />
+
+    <!-- Bucket Body -->
+    <polygon points="208,236 244,236 238,276 214,276" fill="#64483a" />
+    <!-- Shading on bucket side -->
+    <polygon points="228,236 244,236 238,276 226,276" fill="#5a4232" />
+    <!-- Metal Hoops on Bucket -->
+    <path d="M 207,247 L 243,247" stroke="#284c3a" stroke-width="4" />
+    <path d="M 211,265 L 240,265" stroke="#284c3a" stroke-width="4" />
+    <!-- Blue Moonlight Glint on Rim and Side -->
+    <path d="M 209,237 L 214,275" stroke="#38bdf8" stroke-width="3" />
+    <ellipse cx="226" cy="236" rx="17" ry="4" fill="#064e3b" stroke="#1b1410" stroke-width="4" />
+    <ellipse cx="226" cy="236" rx="14" ry="2" fill="#38bdf8" />
+
+    <!-- Water Overflowing & Dripping Drops -->
+    <!-- Water Spill Lip -->
+    <path d="M 206,238 Q 204,244 207,248 Q 211,245 210,238 Z" fill="#38bdf8" stroke="#1b1410" stroke-width="3" />
+    <path d="M 238,239 Q 242,246 239,252 Q 236,245 237,239 Z" fill="#064e3b" stroke="#1b1410" stroke-width="3" />
+
+    <!-- Dripping Dark Water Streams & Droplets under Blue Light -->
+    <!-- Central stream -->
+    <path d="M 224,277 C 223,285 221,295 224,302 C 226,295 226,285 225,277 Z" fill="#064e3b" stroke="#1b1410" stroke-width="3" />
+    <path d="M 223,280 L 223,298" stroke="#38bdf8" stroke-width="2" />
+
+    <!-- Large Falling Drop 1 -->
+    <path d="M 224,310 C 220,316 220,323 224,325 C 228,323 228,316 224,310 Z" fill="#064e3b" stroke="#1b1410" stroke-width="3" />
+    <circle cx="223" cy="322" r="2" fill="#38bdf8" />
+
+    <!-- Smaller Droplet 2 -->
+    <path d="M 224,334 C 221,338 221,343 224,345 C 227,343 227,338 224,334 Z" fill="#064e3b" stroke="#1b1410" stroke-width="3" />
+    <circle cx="223" cy="342" r="1.5" fill="#38bdf8" />
+
+    <!-- Side Drop from Corner -->
+    <path d="M 213,280 C 210,285 210,290 213,293 C 216,290 216,285 213,280 Z" fill="#064e3b" stroke="#1b1410" stroke-width="3" />
+    <circle cx="212" cy="290" r="1.5" fill="#38bdf8" />
+
+    <path d="M 237,284 C 235,288 235,293 237,295 C 239,293 239,288 237,284 Z" fill="#064e3b" stroke="#1b1410" stroke-width="3" />
+
+    <!-- Deep Drop near Well Opening -->
+    <ellipse cx="224" cy="358" rx="2.5" ry="4" fill="#38bdf8" stroke="#1b1410" stroke-width="2" />
+  </g>
+
+  <!-- Stone Well Base (Touches y=400, Fills Bottom) -->
+  <g id="stone-well-base" stroke="#1b1410" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Well Interior Darkness / Deep Water Level -->
+    <ellipse cx="200" cy="330" rx="122" ry="24" fill="#064e3b" />
+    <ellipse cx="200" cy="336" rx="90" ry="14" fill="#1b1410" />
+
+    <!-- Left Hanging Rope disappearing into well -->
+    <line x1="174" y1="280" x2="174" y2="338" stroke="#7a6650" stroke-width="6" />
+    <line x1="174" y1="280" x2="174" y2="338" stroke="#1b1410" stroke-width="1" />
+
+    <!-- Well Circular Stone Rim Structure -->
+    <!-- Top Rim Stones (arranged along curve) -->
+    <path d="M 68,328 C 80,314 135,310 162,312 L 160,328 C 135,326 82,328 68,328 Z" fill="#284c3a" />
+    <path d="M 162,312 C 185,310 215,310 238,312 L 240,328 C 215,326 185,326 160,328 Z" fill="#064e3b" />
+    <path d="M 238,312 C 265,310 320,314 332,328 L 332,328 C 318,328 265,326 240,328 Z" fill="#284c3a" />
+    <!-- Rim Blue Light Highlights -->
+    <path d="M 72,320 C 110,312 160,312 180,312" stroke="#38bdf8" stroke-width="3" fill="none" />
+
+    <!-- Well Wall Body (Courses of Curved Cut Stone down to y=400) -->
+    <!-- Course 1 (y: ~328 to 352) -->
+    <path d="M 66,328 L 115,328 L 112,352 L 64,350 Z" fill="#284c3a" />
+    <path d="M 67,331 L 112,331" stroke="#38bdf8" stroke-width="3" />
+    <path d="M 115,328 L 172,328 L 170,352 L 112,352 Z" fill="#064e3b" />
+    <path d="M 172,328 L 228,328 L 228,352 L 170,352 Z" fill="#284c3a" />
+    <path d="M 228,328 L 285,328 L 286,352 L 228,352 Z" fill="#064e3b" />
+    <path d="M 285,328 L 334,328 L 336,350 L 286,352 Z" fill="#284c3a" />
+
+    <!-- Course 2 (y: ~350 to 376) -->
+    <path d="M 64,350 L 95,352 L 92,376 L 62,374 Z" fill="#064e3b" />
+    <path d="M 64,354 L 92,354" stroke="#38bdf8" stroke-width="3" />
+    <path d="M 95,352 L 150,352 L 148,376 L 92,376 Z" fill="#284c3a" />
+    <path d="M 150,352 L 208,352 L 208,376 L 148,376 Z" fill="#064e3b" />
+    <path d="M 208,352 L 265,352 L 266,376 L 208,376 Z" fill="#284c3a" />
+    <path d="M 265,352 L 305,352 L 306,376 L 266,376 Z" fill="#064e3b" />
+    <path d="M 305,352 L 336,350 L 338,374 L 306,376 Z" fill="#284c3a" />
+
+    <!-- Course 3 - Base Course Touching Ground at y=400 -->
+    <path d="M 62,374 L 110,376 L 108,400 L 58,400 Z" fill="#284c3a" />
+    <path d="M 62,378 L 105,378" stroke="#38bdf8" stroke-width="3" />
+    <path d="M 110,376 L 168,376 L 166,400 L 108,400 Z" fill="#064e3b" />
+    <path d="M 168,376 L 232,376 L 232,400 L 166,400 Z" fill="#284c3a" />
+    <path d="M 232,376 L 290,376 L 292,400 L 232,400 Z" fill="#064e3b" />
+    <path d="M 290,376 L 338,374 L 342,400 L 292,400 Z" fill="#284c3a" />
+
+    <!-- Water Drips Splashing on Stones -->
+    <path d="M 220,332 C 224,332 228,336 226,344 C 220,344 218,336 220,332 Z" fill="#38bdf8" stroke="#1b1410" stroke-width="2" />
+    <path d="M 226,354 Q 228,362 227,368 Q 224,362 226,354 Z" fill="#38bdf8" />
+  </g>
+
+  <!-- Ground Moss & Night Foliage at Bottom Edge -->
+  <g id="ground-vegetation" stroke="#1b1410" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Left Grass Mound & Blades (Base touching y=400) -->
+    <path d="M 46,400 Q 50,380 62,375 Q 75,390 85,400 Z" fill="#064e3b" />
+    <path d="M 48,398 L 44,372 Q 54,380 58,398 Z" fill="#284c3a" />
+    <path d="M 45,374 L 42,370" stroke="#38bdf8" stroke-width="3" />
+    <path d="M 68,400 Q 72,370 82,366 Q 84,385 90,400 Z" fill="#064e3b" />
+    <path d="M 80,368 L 84,364" stroke="#38bdf8" stroke-width="3" />
+
+    <!-- Center Weed Clump Sprouting from Well Base -->
+    <path d="M 185,400 Q 188,382 196,384 Q 198,394 200,400 Z" fill="#064e3b" />
+    <path d="M 198,400 Q 204,378 212,382 Q 210,394 214,400 Z" fill="#284c3a" />
+
+    <!-- Right Grass Tuft touching y=400 -->
+    <path d="M 315,400 Q 320,380 328,382 Q 332,392 338,400 Z" fill="#064e3b" />
+    <path d="M 334,400 Q 342,370 354,374 Q 348,390 352,400 Z" fill="#284c3a" />
+    <path d="M 350,373 L 354,370" stroke="#38bdf8" stroke-width="3" />
+    <path d="M 348,400 Q 358,384 366,388 L 362,400 Z" fill="#064e3b" />
+  </g>
+</svg>

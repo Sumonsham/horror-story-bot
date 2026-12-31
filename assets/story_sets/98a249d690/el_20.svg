@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Earth Mound Base -->
+  <path d="M-10 400 Q 70 365 190 375 Q 310 360 410 400 Z" fill="#0d331e" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M 20 400 Q 110 375 210 382 Q 320 370 395 400 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M 120 400 Q 180 385 270 387 Q 340 380 370 400 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Left Post Shadow/Base Side -->
+  <path d="M 72 130 L 63 385 L 102 385 L 108 140 L 98 115 L 85 138 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Left Post Main Body -->
+  <path d="M 72 130 L 63 385 L 88 385 L 96 142 L 85 138 Z" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Left Post Top Jagged Cut -->
+  <polygon points="72,130 85,138 98,115 108,140 92,148 78,135" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Left Post Cracks & Knots -->
+  <path d="M 78 175 L 82 240 L 76 270" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="85" cy="300" rx="6" ry="12" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+  <ellipse cx="85" cy="300" rx="2" ry="5" fill="#1b1410"/>
+
+  <!-- Middle Post (Tallest, Decayed, Leaning slightly right) -->
+  <!-- Middle Post Shadow Body -->
+  <path d="M 190 75 L 175 385 L 230 385 L 238 95 L 222 65 L 208 85 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Middle Post Light Facing -->
+  <path d="M 190 75 L 175 385 L 208 385 L 220 90 L 208 85 Z" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Middle Post Weathered Top Facets -->
+  <polygon points="190,75 208,85 222,65 212,55" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="222,65 238,95 220,90" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Middle Post Weathering Cracks -->
+  <path d="M 205 110 L 202 180 L 208 215 L 201 290" fill="none" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 202 180 L 194 205" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+  <polygon points="188,320 184,350 193,338" fill="#1b1410" stroke="#1b1410" stroke-width="2"/>
+
+  <!-- Right Post (Rotten, Broken Top Stake) -->
+  <!-- Right Post Dark Side -->
+  <path d="M 312 185 L 295 385 L 348 385 L 356 220 L 335 170 L 325 200 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Right Post Light Side -->
+  <path d="M 312 185 L 295 385 L 326 385 L 338 215 L 325 200 Z" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Right Post Splintered Top -->
+  <polygon points="312,185 325,200 335,170 345,210 356,220 330,210" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Right Post Crack -->
+  <path d="M 320 230 L 324 285 L 316 325" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Decayed Connecting Bamboo Rail (Left to Middle) -->
+  <path d="M 45 225 L 180 200 L 182 224 L 43 250 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M 45 225 L 180 200 L 181 214 L 44 238 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Split end of rail -->
+  <polygon points="45,225 30,232 44,238 25,246 43,250" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Broken Slanted Bamboo Rail (Middle to Right, Sagging/Hanging) -->
+  <path d="M 215 220 L 330 270 L 325 292 L 210 240 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M 215 220 L 330 270 L 328 281 L 212 230 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Broken splintered right rail end -->
+  <polygon points="330,270 355,282 338,288 350,298 325,292" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Jute Rope Bindings (Coir lashings - Bengali rural fence detail) -->
+  <!-- Left Post Ropes -->
+  <path d="M 68 220 Q 86 226 104 218" fill="none" stroke="#ffb300" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 68 220 Q 86 226 104 218" fill="none" stroke="#1b1410" stroke-width="6" stroke-dasharray="4 4" stroke-linecap="round"/>
+  <path d="M 67 232 Q 85 238 103 230" fill="none" stroke="#ffb300" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 67 232 Q 85 238 103 230" fill="none" stroke="#1b1410" stroke-width="6" stroke-dasharray="4 4" stroke-linecap="round"/>
+  <!-- Hanging frayed rope tail on Left Post -->
+  <path d="M 74 236 Q 66 260 72 278" fill="none" stroke="#ffb300" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 74 236 Q 66 260 72 278" fill="none" stroke="#1b1410" stroke-width="5" stroke-dasharray="3 4" stroke-linecap="round"/>
+
+  <!-- Middle Post Ropes (Crossed lashings) -->
+  <path d="M 183 206 Q 206 216 226 212" fill="none" stroke="#ffb300" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 183 206 Q 206 216 226 212" fill="none" stroke="#1b1410" stroke-width="6" stroke-dasharray="4 4" stroke-linecap="round"/>
+  <path d="M 182 222 Q 204 230 224 224" fill="none" stroke="#ffb300" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 182 222 Q 204 230 224 224" fill="none" stroke="#1b1410" stroke-width="6" stroke-dasharray="4 4" stroke-linecap="round"/>
+  <path d="M 186 235 L 222 205" fill="none" stroke="#ffb300" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 186 235 L 222 205" fill="none" stroke="#1b1410" stroke-width="5" stroke-dasharray="3 4" stroke-linecap="round"/>
+
+  <!-- Right Post Ropes -->
+  <path d="M 302 245 Q 324 256 342 248" fill="none" stroke="#ffb300" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 302 245 Q 324 256 342 248" fill="none" stroke="#1b1410" stroke-width="6" stroke-dasharray="4 4" stroke-linecap="round"/>
+  <path d="M 300 258 Q 321 268 340 260" fill="none" stroke="#ffb300" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 300 258 Q 321 268 340 260" fill="none" stroke="#1b1410" stroke-width="6" stroke-dasharray="4 4" stroke-linecap="round"/>
+
+  <!-- Decaying Shelf Fungi / Bracket Mushrooms on Middle Post -->
+  <path d="M 172 265 C 158 265 152 274 165 277 C 174 279 178 274 176 268 Z" fill="#ffb300" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 170 274 C 158 274 156 278 165 280 C 172 281 176 278 174 275 Z" fill="#5a4232" stroke="#1b1410" stroke-width="3" stroke-linejoin="round"/>
+  
+  <path d="M 175 285 C 163 285 158 293 169 296 C 177 298 181 293 179 288 Z" fill="#ffb300" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 173 293 C 164 293 162 297 169 298 C 175 299 178 296 176 294 Z" fill="#5a4232" stroke="#1b1410" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- Wild Night Grass / Foliage Tufts at Base -->
+  <!-- Left Grass Cluster -->
+  <path d="M 35 400 L 40 355 L 52 388 L 68 345 L 75 395 L 90 360 L 98 400 Z" fill="#0d331e" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M 45 400 L 52 368 L 60 392 L 72 358 L 80 400 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  
+  <!-- Middle Grass Cluster (Around Center Post Base) -->
+  <path d="M 140 400 L 152 350 L 165 385 L 180 340 L 192 388 L 210 348 L 222 392 L 235 358 L 248 400 Z" fill="#0d331e" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M 155 400 L 168 362 L 178 390 L 195 352 L 208 390 L 225 365 L 235 400 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Highlight blade -->
+  <polygon points="178,390 195,352 188,392" fill="#ffb300" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Right Grass Cluster -->
+  <path d="M 275 400 L 285 362 L 298 388 L 315 345 L 328 385 L 345 350 L 358 392 L 375 360 L 385 400 Z" fill="#0d331e" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M 288 400 L 302 370 L 314 392 L 330 358 L 342 390 L 360 368 L 370 400 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Highlight blade -->
+  <polygon points="314,392 330,358 324,392" fill="#ffb300" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Small Stones/Earth Clods at Bottom Edge -->
+  <ellipse cx="120" cy="392" rx="14" ry="7" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+  <ellipse cx="117" cy="390" rx="9" ry="4" fill="#7a6650"/>
+  <ellipse cx="265" cy="394" rx="10" ry="5" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+</svg>
