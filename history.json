@@ -13101,9 +13101,11 @@
    "comments": 2,
    "views": 17,
    "length_s": 1977,
-   "yt_views": 17,
-   "yt_analytics_wait": true,
-   "checked": "2026-12-30T02:34+00:00"
+   "yt_views": 16,
+   "yt_avg_s": 22,
+   "yt_avg_pct": 1.1,
+   "yt_drop_at": 4,
+   "checked": "2026-12-31T02:35+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -13920,13 +13922,13 @@
   "stats": {
    "likes": 2,
    "comments": 2,
-   "views": 62,
+   "views": 72,
    "length_s": 2139,
-   "yt_views": 57,
-   "yt_avg_s": 47,
-   "yt_avg_pct": 2.2,
+   "yt_views": 70,
+   "yt_avg_s": 41,
+   "yt_avg_pct": 1.9,
    "yt_drop_at": 3,
-   "checked": "2026-12-28T02:34+00:00"
+   "checked": "2026-12-31T02:35+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -14575,12 +14577,12 @@
   "stats": {
    "likes": 1,
    "comments": 2,
-   "views": 9,
+   "views": 12,
    "length_s": 1732,
-   "yt_views": 9,
-   "yt_avg_s": 211,
-   "yt_avg_pct": 12.2,
-   "checked": "2026-12-28T02:34+00:00"
+   "yt_views": 11,
+   "yt_avg_s": 282,
+   "yt_avg_pct": 16.3,
+   "checked": "2026-12-31T02:35+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -16503,12 +16505,13 @@
   "stats": {
    "likes": 0,
    "comments": 1,
-   "views": 62,
+   "views": 95,
    "length_s": 1201,
-   "yt_views": 9,
-   "yt_avg_s": 36,
-   "yt_avg_pct": 3.0,
-   "checked": "2026-12-28T02:34+00:00"
+   "yt_views": 89,
+   "yt_avg_s": 72,
+   "yt_avg_pct": 6.0,
+   "yt_drop_at": 3,
+   "checked": "2026-12-31T02:35+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -17604,11 +17607,12 @@
   "stats": {
    "likes": 2,
    "comments": 1,
-   "views": 76,
+   "views": 131,
    "length_s": 1432,
-   "yt_views": 76,
-   "yt_analytics_wait": true,
-   "checked": "2026-12-30T02:34+00:00"
+   "yt_views": 5,
+   "yt_avg_s": 20,
+   "yt_avg_pct": 1.4,
+   "checked": "2026-12-31T02:35+00:00"
   },
   "title_test": {
    "result": "kept",
@@ -17757,11 +17761,11 @@
   "stats": {
    "likes": 0,
    "comments": 1,
-   "views": 4,
+   "views": 43,
    "length_s": 886,
-   "yt_views": 4,
+   "yt_views": 43,
    "yt_analytics_wait": true,
-   "checked": "2026-12-30T02:34+00:00"
+   "checked": "2026-12-31T02:35+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -17880,6 +17884,12 @@
    "yt_views": 14,
    "yt_analytics_wait": true,
    "checked": "2026-12-30T08:35+00:00"
+  },
+  "title_test": {
+   "result": "swapped",
+   "views_before": 25,
+   "at": "2026-12-31T02:35+00:00",
+   "thumb": true
   }
  },
  {
@@ -18030,7 +18040,16 @@
   "hook_style": "sound",
   "diary": "লোকবিশ্বাস অনুযায়ী, বাংলার গ্রামীণ অঞ্চলে যেসব ট্রেন দুর্ঘটনা বা আকস্মিক মৃত্যুর ঘটনা ঘটে, সেই সমস্ত পরিত্যক্ত রেললাইন ও স্টেশনগুলিতে অশরীরী আত্মাদের আনাগোনা এবং ঘণ্টা বাজার শব্দ শোনা যায় বলে স্থানীয় মানুষের মধ্যে প্রচলিত রয়েছে।",
   "district": "bankura",
-  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-30-14.mp4"
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-30-14.mp4",
+  "stats": {
+   "likes": 1,
+   "comments": 1,
+   "views": 7,
+   "length_s": 1153,
+   "yt_views": 7,
+   "yt_analytics_wait": true,
+   "checked": "2026-12-31T02:35+00:00"
+  }
  },
  {
   "date": "2026-12-30T11:57+00:00",
@@ -18171,5 +18190,159 @@
   "hook_style": "sound",
   "diary": "লোকবিশ্বাস অনুযায়ী, গ্রামবাংলার পুরনো ভিটে বা মাটির মেঝের নিচে গুপ্তধন বা কোনো অশুভ শক্তির অস্তিত্ব থাকার কথা প্রচলিত আছে। অনেক ক্ষেত্রে লোককথা বলে যে, বাড়ির ভিত্তিপ্রস্তর স্থাপনের সময় কোনো বিশেষ আচার বা বলিদান সংক্রান্ত স্মৃতি দীর্ঘকাল ধরে লোকমুখে রহস্যময় গল্প হিসেবে টিকে থাকে।",
   "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-30-20.mp4"
+ },
+ {
+  "date": "2026-12-31T05:26+00:00",
+  "lang": "bn",
+  "slot": "2026-12-31@14",
+  "pending_comments": [
+   {
+    "id": "4241980252768859",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=2929103490807975",
+    "after": 1798712100.0
+   },
+   {
+    "id": "1214585774548299",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=2929103490807975",
+    "after": 1798783500.0
+   },
+   {
+    "id": "2929103490807975",
+    "text": "আপনি এমন জঙ্গলে পড়লে কী করতেন? 🌲\n\n📢 নতুন গল্পের খবর সবার আগে পেতে আমাদের Telegram চ্যানেলে যোগ দিন: https://t.me/dailyhorrorstory\n💬 গল্প নিয়ে রাতের আড্ডা: https://t.me/dailyhorroradda\n\n🗺️ বাংলার ভূতের মানচিত্র - আপনার জেলার গল্প খুঁজুন: https://sumonsham.github.io/horror-story-bot/map/"
+   }
+  ],
+  "pub_off": 90,
+  "source": null,
+  "idea_used": null,
+  "trend_used": null,
+  "len_arm": null,
+  "listener_score": 5.0,
+  "fresh": null,
+  "style_pick": {
+   "sample": "style_sample_3.mp3",
+   "why": "ghost",
+   "also": "style_sample_1.mp3"
+  },
+  "discovery_id": null,
+  "story_class": null,
+  "true_sources": null,
+  "crossover": null,
+  "opening": "flash",
+  "category": "jayga",
+  "question_post": null,
+  "title_b": "শালবনের পেতলে ঢাকা অভিশপ্ত ভাত 🍲",
+  "theme": "a NEW story modelled on TODAY'S MODEL (the trending video described below)",
+  "format": "told in first person by someone who lived through it ('that night I...'), as if sharing a true experience",
+  "part": 0,
+  "continues": false,
+  "series_id": null,
+  "title": "বাঁকুড়ার বনলতা ধাবা | হাড় কাঁপানো ভৌতিক গল্প | Sal Forest Dhaba Horror",
+  "festival": null,
+  "summary": "৩১শে ডিসেম্বরের রাতে বাস আটকে এক অচেনা ধাবায় আশ্রয় নিয়েছিল সুভাষিশ। কিন্তু উনুনের লাল কয়লার ওপর বরফ জমছিল কেন? জানুন হাড় হিম করা এক বাস্তব অভিজ্ঞতার গল্প।",
+  "sequel_of": null,
+  "best_comment_id": null,
+  "special": "",
+  "viewer_story_id": null,
+  "classic_id": null,
+  "episode_summary": null,
+  "karna_origin": null,
+  "hidden": 0,
+  "mystery_answer": 0,
+  "facebook": "2929103490807975",
+  "youtube": "AP-XentlneE",
+  "fb_reel": "4241980252768859",
+  "fb_story": "2626742687752728",
+  "fb_reel2": "1214585774548299",
+  "yt_short": "-ZmA-Tlhl8U",
+  "thumb_src": "bot_repaired",
+  "timeline": {
+   "len": 1472,
+   "parts": [
+    [
+     0,
+     "⚡ ঝলক"
+    ],
+    [
+     7,
+     "শুরু"
+    ],
+    [
+     40,
+     "অন্ধকারের আহ্বান"
+    ],
+    [
+     123,
+     "শালবনের জঙ্গল পথ"
+    ],
+    [
+     213,
+     "বনলতা ধাবা"
+    ],
+    [
+     315,
+     "অস্বাভাবিক শৈত্য"
+    ],
+    [
+     386,
+     "তর্পণের হাঁড়ি"
+    ],
+    [
+     481,
+     "উনুন থমকে যায়"
+    ],
+    [
+     547,
+     "চটের থলের রহস্য"
+    ],
+    [
+     631,
+     "শ্মশানের তুক"
+    ],
+    [
+     714,
+     "আবদ্ধ দরজার আতঙ্ক"
+    ],
+    [
+     789,
+     "নীল আগুনের সংকেত"
+    ],
+    [
+     870,
+     "চালার নিচে ছায়া-প্রেত"
+    ],
+    [
+     943,
+     "পৈশাচিক চুক্তি"
+    ],
+    [
+     1001,
+     "সৈন্ধব নুনের বাণ"
+    ],
+    [
+     1083,
+     "প্রতারকের শাস্তি"
+    ],
+    [
+     1151,
+     "জঙ্গল পথে পলায়ন"
+    ],
+    [
+     1179,
+     "সকালের ধ্বংসাবশেষ"
+    ],
+    [
+     1227,
+     "ধ্বংসস্তূপে মর্মান্তিক পরিণতি"
+    ],
+    [
+     1287,
+     "কলকাতা ও অধরা অভিশাপ"
+    ]
+   ]
+  },
+  "hook_style": "sound",
+  "diary": "লোকবিশ্বাস অনুযায়ী, গভীর অরণ্যের নির্জন পথে মাঝরাতে অচেনা কোনো স্থানে আশ্রয় নেওয়া বিপজ্জনক বলে গণ্য করা হয়। গ্রামবাংলার লোককথায় এমন অনেক জনশ্রুতি আছে যেখানে পথচলতি মানুষকে বিভ্রান্ত করার জন্য অশুভ শক্তি মায়াবী পরিবেশ তৈরি করে।",
+  "district": "bankura",
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2026-12-31-14.mp4"
  }
 ]

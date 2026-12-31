@@ -221,5 +221,16 @@
   "faults": {},
   "vs_last": 0.0,
   "best10": 8.0
+ },
+ {
+  "at": "2026-12-31T05:24",
+  "kind": "horror",
+  "score": 8.0,
+  "severe": 0.06,
+  "faults": {
+   "broken": 1
+  },
+  "vs_last": 0.0,
+  "best10": 8.0
  }
 ]
