@@ -94,9 +94,9 @@
    "source_title": "Silhouette",
    "url": "https://en.wikipedia.org/wiki/Silhouette",
    "day": "2026-12-12",
-   "used": 7,
+   "used": 8,
    "score": 0.0,
-   "last_used": "2026-12-27@14"
+   "last_used": "2026-12-31@14"
   },
   {
    "id": "71c63768cd",
@@ -150,9 +150,9 @@
    "source_title": "Foley (filmmaking)",
    "url": "https://en.wikipedia.org/wiki/Foley_(sound_design)",
    "day": "2026-12-14",
-   "used": 5,
+   "used": 6,
    "score": 0.0,
-   "last_used": "2026-12-26@20"
+   "last_used": "2026-12-31@14"
   },
   {
    "id": "7c70fe79ab",
@@ -262,9 +262,9 @@
    "source_title": "Point-of-view shot",
    "url": "https://en.wikipedia.org/wiki/Point-of-view_shot",
    "day": "2026-12-20",
-   "used": 6,
+   "used": 7,
    "score": 0.0,
-   "last_used": "2026-12-27@20"
+   "last_used": "2026-12-31@14"
   },
   {
    "id": "b667e2c5e1",
@@ -290,9 +290,9 @@
    "source_title": "Chiaroscuro",
    "url": "https://en.wikipedia.org/wiki/Chiaroscuro",
    "day": "2026-12-22",
-   "used": 3,
+   "used": 4,
    "score": 0.0,
-   "last_used": "2026-12-27@14"
+   "last_used": "2026-12-31@14"
   },
   {
    "id": "bee840124d",
@@ -569,6 +569,10 @@
     "wikipedia"
    ],
    "new": 3
+  },
+  "2026-12-31": {
+   "sources": [],
+   "new": 0
   }
  },
  "uses": {
@@ -831,6 +835,12 @@
    "07d36eeb7e",
    "20e52cfd28",
    "9fa2d1d312"
+  ],
+  "2026-12-31@14": [
+   "f051184fab",
+   "305ebc4dee",
+   "f006fc1b24",
+   "546f72ed38"
   ]
  },
  "studied": [
