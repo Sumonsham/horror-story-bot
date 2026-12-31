@@ -80,9 +80,9 @@
    "source_title": "Rule of thirds",
    "url": "https://en.wikipedia.org/wiki/Rule_of_thirds",
    "day": "2026-12-10",
-   "used": 8,
+   "used": 9,
    "score": 0.0,
-   "last_used": "2026-12-27@20"
+   "last_used": "2026-12-31@20"
   },
   {
    "id": "f006fc1b24",
@@ -108,9 +108,9 @@
    "source_title": "Silhouette",
    "url": "https://en.wikipedia.org/wiki/Silhouette",
    "day": "2026-12-12",
-   "used": 9,
+   "used": 10,
    "score": 0.0,
-   "last_used": "2026-12-24@20"
+   "last_used": "2026-12-31@20"
   },
   {
    "id": "4ffb461061",
@@ -374,9 +374,9 @@
    "source_title": "Wikipedia: Long take",
    "url": "https://en.wikipedia.org/wiki/Long_take",
    "day": "2026-12-28",
-   "used": 1,
+   "used": 2,
    "score": 0.0,
-   "last_used": "2026-12-28@14"
+   "last_used": "2026-12-31@20"
   },
   {
    "id": "314990e72d",
@@ -388,9 +388,9 @@
    "source_title": "Wikipedia: Long take",
    "url": "https://en.wikipedia.org/wiki/Long_take",
    "day": "2026-12-28",
-   "used": 1,
+   "used": 2,
    "score": 0.0,
-   "last_used": "2026-12-28@14"
+   "last_used": "2026-12-31@20"
   },
   {
    "id": "dd882dc0ef",
@@ -841,6 +841,12 @@
    "305ebc4dee",
    "f006fc1b24",
    "546f72ed38"
+  ],
+  "2026-12-31@20": [
+   "314990e72d",
+   "71c63768cd",
+   "3990e88fef",
+   "7a947867ae"
   ]
  },
  "studied": [
