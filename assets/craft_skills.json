@@ -582,6 +582,12 @@
   "2026-12-31": {
    "sources": [],
    "new": 0
+  },
+  "2027-01-01": {
+   "sources": [
+    "wikipedia"
+   ],
+   "new": 0
   }
  },
  "uses": {
@@ -747,6 +753,8 @@
   "wiki:Ghost story",
   "writer:Arthur Machen",
   "writer:Rudyard Kipling (Indian ghost stories)",
-  "wiki:Radio drama"
+  "wiki:Radio drama",
+  "wiki:Three-act structure",
+  "writer:Sheridan Le Fanu"
  ]
 }
