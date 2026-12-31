@@ -1,0 +1,650 @@
+{
+ "era": "1990s rural Bengal",
+ "modern": false,
+ "scenes": [
+  {
+   "i": 0,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 22.5,
+   "weather": "fog",
+   "setpiece": "shrine",
+   "shot_style": "tense",
+   "camera": "Low angle tracking shot from the broom moving across the cold floor towards Subrata.",
+   "staging": {
+    "people": {
+     "ভবানী চরণ": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "সুব্রত": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "fire",
+    "shelter": true
+   },
+   "show": [
+    "dusty mud floor",
+    "creeping dry palm leaf broom",
+    "dim brass oil lamp",
+    "glowing red charcoal brazier"
+   ],
+   "variant": 80,
+   "angle": 0
+  },
+  {
+   "i": 1,
+   "world": "village_road",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 19.5,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "Following medium shot walking backward in front of Manjudi and Subrata.",
+   "staging": {
+    "people": {
+     "মঞ্জুদি": {
+      "where": "roadside",
+      "posture": "walk",
+      "holds": "none"
+     },
+     "সুব্রত": {
+      "where": "roadside",
+      "posture": "walk",
+      "holds": "none"
+     }
+    },
+    "light": "moon",
+    "shelter": false
+   },
+   "show": [
+    "dense gray fog over paddy fields",
+    "narrow dirt path",
+    "heavy winter shawls"
+   ],
+   "variant": 18,
+   "angle": 0
+  },
+  {
+   "i": 2,
+   "world": "village_courtyard",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 22.0,
+   "weather": "fog",
+   "setpiece": "tubewell",
+   "shot_style": "tense",
+   "camera": "Wide static shot focusing on the old broom leaning against the dark tubewell.",
+   "staging": {
+    "people": {
+     "মঞ্জুদি": {
+      "where": "open_ground",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "সুব্রত": {
+      "where": "open_ground",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "moon",
+    "shelter": false
+   },
+   "show": [
+    "abandoned dark courtyard",
+    "old tubewell by the wall",
+    "rotting straw and algae"
+   ],
+   "variant": 46,
+   "angle": 0
+  },
+  {
+   "i": 3,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 22.2,
+   "weather": "clear",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "Medium eye-level shot capturing Manjudi hiding her artificial bun.",
+   "staging": {
+    "people": {
+     "ভবানী চরণ": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "মঞ্জুদি": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "সুব্রত": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "fire",
+    "shelter": true
+   },
+   "show": [
+    "heavy sal-wood door",
+    "burnt incense smoke",
+    "woven mat on cold mud floor"
+   ],
+   "variant": 80,
+   "angle": 0
+  },
+  {
+   "i": 4,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 22.3,
+   "weather": "clear",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "Close-up on Manjudi's face staring blankly at the dark corner.",
+   "staging": {
+    "people": {
+     "মঞ্জুদি": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "সুব্রত": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "fire",
+    "shelter": true
+   },
+   "show": [
+    "heavy brass pot in the middle",
+    "dark doorway corner"
+   ],
+   "variant": 78,
+   "angle": 1
+  },
+  {
+   "i": 5,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 22.4,
+   "weather": "clear",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "Medium close-up on Bhabani Charan striking the brass pot with the iron rod.",
+   "staging": {
+    "people": {
+     "ভবানী চরণ": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "stick"
+     },
+     "মঞ্জুদি": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lamp_post",
+    "shelter": true
+   },
+   "show": [
+    "rusted iron rod",
+    "flickering yellow wick lamp",
+    "tightening skin on face"
+   ],
+   "variant": 88,
+   "angle": 2
+  },
+  {
+   "i": 6,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 22.5,
+   "weather": "clear",
+   "setpiece": "",
+   "shot_style": "epic",
+   "camera": "Wide chaotic shot showing the brass pot sliding across the mud floor by itself.",
+   "staging": {
+    "people": {
+     "সুব্রত": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "ভবানী চরণ": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "fire",
+    "shelter": true
+   },
+   "show": [
+    "sliding brass pot",
+    "standing palm leaf broom"
+   ],
+   "variant": 2,
+   "angle": 3
+  },
+  {
+   "i": 7,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 22.6,
+   "weather": "clear",
+   "setpiece": "bench",
+   "shot_style": "tense",
+   "camera": "Close-up pointing down at the undisturbed dust layer on the mud floor.",
+   "staging": {
+    "people": {
+     "ভবানী চরণ": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "stick"
+     },
+     "সুব্রত": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "fire",
+    "shelter": true
+   },
+   "show": [
+    "undisturbed dust trail",
+    "wooden cot"
+   ],
+   "variant": 67,
+   "angle": 4
+  },
+  {
+   "i": 8,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 22.7,
+   "weather": "clear",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "Medium two-shot of Subrata leaning away from Manjudi in horror.",
+   "staging": {
+    "people": {
+     "সুব্রত": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "মঞ্জুদি": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "ভবানী চরণ": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "fire",
+    "shelter": true
+   },
+   "show": [
+    "stagnant pond mud smell",
+    "cheap jatra makeup scent"
+   ],
+   "variant": 85,
+   "angle": 5
+  },
+  {
+   "i": 9,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 22.8,
+   "weather": "clear",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "Medium shot of Bhabani hurriedly throwing salt across the wooden doorway.",
+   "staging": {
+    "people": {
+     "ভবানী চরণ": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "মঞ্জুদি": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "fire",
+    "shelter": true
+   },
+   "show": [
+    "dark glowing charcoal embers",
+    "salt scattered on doorstep"
+   ],
+   "variant": 47,
+   "angle": 0
+  },
+  {
+   "i": 10,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 23.0,
+   "weather": "clear",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "Close-up on Manjudi's eyes rolling back into white blanks in the red glow.",
+   "staging": {
+    "people": {
+     "মঞ্জুদি": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "সুব্রত": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "fire",
+    "shelter": true
+   },
+   "show": [
+    "fully extinguished mustard oil lamp",
+    "inverted white eyes"
+   ],
+   "variant": 57,
+   "angle": 1
+  },
+  {
+   "i": 11,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 23.1,
+   "weather": "clear",
+   "setpiece": "",
+   "shot_style": "epic",
+   "camera": "Wide shot looking up at the thatched roof where spectral voices echo from the bamboo beams.",
+   "staging": {
+    "people": {
+     "সুব্রত": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "ভবানী চরণ": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "fire",
+    "shelter": true
+   },
+   "show": [
+    "frozen iron latch",
+    "thatched bamboo roof structure"
+   ],
+   "variant": 10,
+   "angle": 2
+  },
+  {
+   "i": 12,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 23.2,
+   "weather": "clear",
+   "setpiece": "",
+   "shot_style": "epic",
+   "camera": "Rapid dynamic panning shot following the spinning broom erasing the protective white circle.",
+   "staging": {
+    "people": {
+     "ভবানী চরণ": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "fire",
+    "shelter": true
+   },
+   "show": [
+    "spinning palm leaf broom cyclone",
+    "snapped sacred thread on floor"
+   ],
+   "variant": 64,
+   "angle": 3
+  },
+  {
+   "i": 13,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 23.3,
+   "weather": "clear",
+   "setpiece": "",
+   "shot_style": "epic",
+   "camera": "Low angle startling shot of the skeletal bahurupi figure dropping from the roof beams.",
+   "staging": {
+    "people": {
+     "সুব্রত": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "fire",
+    "shelter": true
+   },
+   "show": [
+    "white burial shroud rags",
+    "chalky makeup on skeleton face"
+   ],
+   "variant": 7,
+   "angle": 4
+  },
+  {
+   "i": 14,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 23.4,
+   "weather": "clear",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "Medium tracking shot as Bhabani hurls the heavy brass pot blindly into the dark.",
+   "staging": {
+    "people": {
+     "ভবানী চরণ": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "সুব্রত": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "fire",
+    "shelter": true
+   },
+   "show": [
+    "torn black Kali jacket",
+    "stitched closed lips"
+   ],
+   "variant": 17,
+   "angle": 5
+  },
+  {
+   "i": 15,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 23.5,
+   "weather": "clear",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "Close-up shot of the heavy brass pot slamming down over the writhing, living clump of hair on the floor.",
+   "staging": {
+    "people": {
+     "ভবানী চরণ": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "মঞ্জুদি": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "fire",
+    "shelter": true
+   },
+   "show": [
+    "dislodged cursed wig",
+    "crawling matted dead hair"
+   ],
+   "variant": 75,
+   "angle": 0
+  },
+  {
+   "i": 16,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 5.5,
+   "weather": "clear",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "Medium shot of Bhabani sealing the brass pot with river clay and ash.",
+   "staging": {
+    "people": {
+     "ভবানী চরণ": {
+      "where": "on_floor",
+      "posture": "squat",
+      "holds": "none"
+     },
+     "সুব্রত": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "মঞ্জুদি": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "window",
+    "shelter": true
+   },
+   "show": [
+    "wet charcoal clay sealing the brass pot",
+    "early morning gray light at cracks"
+   ],
+   "variant": 29,
+   "angle": 1
+  },
+  {
+   "i": 17,
+   "world": "village_road",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 6.5,
+   "weather": "fog",
+   "setpiece": "bench",
+   "shot_style": "comic",
+   "camera": "Medium close-up inside the moving train compartment focusing on Manjudi's cold hands on her lap.",
+   "staging": {
+    "people": {
+     "মঞ্জুদি": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "সুব্রত": {
+      "where": "on_bench",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "window",
+    "shelter": true
+   },
+   "show": [
+    "wooden passenger bench",
+    "foggy glass window",
+    "pale winter morning light"
+   ],
+   "variant": 18,
+   "angle": 0
+  }
+ ],
+ "by": "gemini",
+ "key": "e926c38ca7c7a44a"
+}

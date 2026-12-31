@@ -15844,5 +15844,633 @@
    "missing_fields": [],
    "complete": true
   }
+ },
+ "2c094a891574": {
+  "name": "Subrata",
+  "look": "A scared 25-year-old municipality clerk with neat black hair, fair skin, wearing a simple cotton dhoti and light jacket, clutching his shawl nervously.",
+  "design": {
+   "skin": [
+    125,
+    165,
+    212
+   ],
+   "skin_dark": [
+    97,
+    128,
+    165
+   ],
+   "hair": [
+    22,
+    22,
+    26
+   ],
+   "hair_style": "short",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    60,
+    120,
+    160
+   ],
+   "shirt_dark": [
+    44,
+    90,
+    120
+   ],
+   "lower": [
+    228,
+    230,
+    232
+   ],
+   "shawl": [
+    60,
+    70,
+    90
+   ],
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 0.97,
+   "build": 0.92,
+   "dhoti": true
+  },
+  "evidence": [
+   "পুরুষ, তরুণ",
+   "skin: 'fair'",
+   "hair colour: black",
+   "dhoti",
+   "shawl",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "neat black hair",
+    "fair skin",
+    "wearing a simple cotton dhoti",
+    "clutching his shawl nervously"
+   ],
+   "not_drawn": [
+    "light jacket"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "ee560451c616": {
+  "name": "Manju",
+  "look": "A 30-year-old pale woman in a traditional blue cotton saree, with an unnaturally bulky hair bun pinned behind her head and cold blueish fingers.",
+  "design": {
+   "skin": [
+    196,
+    206,
+    214
+   ],
+   "skin_dark": [
+    152,
+    160,
+    166
+   ],
+   "hair": [
+    18,
+    18,
+    22
+   ],
+   "hair_style": "bun",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    150,
+    96,
+    52
+   ],
+   "shirt_dark": [
+    117,
+    74,
+    40
+   ],
+   "lower": [
+    150,
+    96,
+    52
+   ],
+   "shawl": [
+    70,
+    120,
+    190
+   ],
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 0.94,
+   "build": 0.9,
+   "sari": true
+  },
+  "evidence": [
+   "মহিলা, প্রাপ্তবয়স্ক",
+   "skin: 'pale'",
+   "hair: bun / braid",
+   "saree (রং লেখা আছে)",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "an unnaturally bulky hair bun pinned behind her head"
+   ],
+   "not_drawn": [
+    "cold blueish fingers"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "91416760d96f": {
+  "name": "Bhabani",
+  "look": "An imposing 60-year-old village tantrik with a gray beard, stern sunken eyes, bare chest wrapped in red cloth and sacred thread, smeared with ash.",
+  "design": {
+   "skin": [
+    110,
+    150,
+    196
+   ],
+   "skin_dark": [
+    80,
+    112,
+    150
+   ],
+   "hair": [
+    225,
+    228,
+    230
+   ],
+   "hair_style": "bald",
+   "beard": [
+    150,
+    154,
+    160
+   ],
+   "moustache": null,
+   "shirt": [
+    40,
+    40,
+    180
+   ],
+   "shirt_dark": [
+    31,
+    31,
+    140
+   ],
+   "lower": [
+    196,
+    200,
+    204
+   ],
+   "shawl": null,
+   "feet": [
+    40,
+    48,
+    60
+   ],
+   "height": 1.0,
+   "build": 1.05,
+   "beard_len": "short"
+  },
+  "evidence": [
+   "পুরুষ, বৃদ্ধ",
+   "beard: 'gray beard'",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "a gray beard",
+    "stern sunken eyes",
+    "bare chest wrapped in red cloth"
+   ],
+   "not_drawn": [
+    "sacred thread",
+    "smeared",
+    "ash"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "cdc453b71e2e": {
+  "name": "Kanai",
+  "look": "A gaunt spectral bahurupi spirit wrapped in a soiled white shroud, face painted with faded white chalk and red forehead dot, with glowing yellow hollow eyes.",
+  "design": {
+   "skin": [
+    196,
+    206,
+    214
+   ],
+   "skin_dark": [
+    156,
+    164,
+    171
+   ],
+   "hair": [
+    20,
+    20,
+    24
+   ],
+   "hair_style": "short",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    228,
+    230,
+    232
+   ],
+   "shirt_dark": [
+    177,
+    179,
+    180
+   ],
+   "lower": [
+    228,
+    230,
+    232
+   ],
+   "shawl": null,
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 0.97,
+   "build": 0.92,
+   "ghost": true,
+   "alpha": 0.78,
+   "float": 16.0,
+   "ink": [
+    60,
+    40,
+    50
+   ],
+   "glow_eyes": [
+    210,
+    240,
+    250
+   ],
+   "pale": true,
+   "mist": true
+  },
+  "evidence": [
+   "পুরুষ, তরুণ",
+   "ghost: see-through, floating, glowing eyes",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "face painted",
+    "glowing yellow hollow eyes"
+   ],
+   "not_drawn": [
+    "faded white chalk",
+    "red forehead dot"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "d1c2d9544d66": {
+  "name": "Nitai",
+  "look": "A terrifying spirit in torn black Kali costume, skeletal limbs, chalky grey skin, and lips tightly stitched together with thick black string.",
+  "design": {
+   "skin": [
+    196,
+    206,
+    214
+   ],
+   "skin_dark": [
+    156,
+    164,
+    171
+   ],
+   "hair": [
+    20,
+    20,
+    24
+   ],
+   "hair_style": "short",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    34,
+    32,
+    36
+   ],
+   "shirt_dark": [
+    26,
+    24,
+    28
+   ],
+   "lower": [
+    34,
+    32,
+    36
+   ],
+   "shawl": null,
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 0.97,
+   "build": 0.92,
+   "ghost": true,
+   "alpha": 0.78,
+   "float": 16.0,
+   "ink": [
+    60,
+    40,
+    50
+   ],
+   "glow_eyes": [
+    210,
+    240,
+    250
+   ],
+   "pale": true,
+   "mist": true
+  },
+  "evidence": [
+   "পুরুষ, তরুণ",
+   "ghost: see-through, floating, glowing eyes",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "chalky grey skin"
+   ],
+   "not_drawn": [
+    "skeletal limbs",
+    "lips tightly stitched together",
+    "thick black string"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "234c6313c831": {
+  "name": "Bishakha",
+  "look": "A sixteen-year-old village girl with long dark hair, wearing a simple cotton salwar kameez, wide terrified eyes, and trembling hands holding a brass lantern, Hands, feet, and blood slowly drying and turning pale white",
+  "design": {
+   "skin": [
+    196,
+    206,
+    214
+   ],
+   "skin_dark": [
+    152,
+    160,
+    166
+   ],
+   "hair": [
+    18,
+    18,
+    22
+   ],
+   "hair_style": "bun",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    228,
+    230,
+    232
+   ],
+   "shirt_dark": [
+    177,
+    179,
+    180
+   ],
+   "lower": [
+    228,
+    230,
+    232
+   ],
+   "shawl": [
+    70,
+    120,
+    190
+   ],
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 0.94,
+   "build": 0.9,
+   "sari": true,
+   "carry": "lantern"
+  },
+  "evidence": [
+   "মহিলা, তরুণ",
+   "skin: 'pale'",
+   "carries a lantern",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "long dark hair",
+    "wide terrified eyes",
+    "trembling hands holding a brass lantern",
+    "feet",
+    "turning pale white"
+   ],
+   "not_drawn": [
+    "wearing a simple cotton salwar kameez",
+    "blood slowly drying"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "edae31d7d0b3": {
+  "name": "Aloka",
+  "look": "A middle-aged mother with pale skin, a cold and expressionless face, wearing a faded saree, with blueish burnt skin on her forehead instead of a red sindoor tip, No pupils left, completely white stone-like still eyes, with blue toxic rotten mud dripping down her pale forehead",
+  "design": {
+   "skin": [
+    196,
+    206,
+    214
+   ],
+   "skin_dark": [
+    152,
+    160,
+    166
+   ],
+   "hair": [
+    18,
+    18,
+    22
+   ],
+   "hair_style": "bun",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    60,
+    50,
+    160
+   ],
+   "shirt_dark": [
+    40,
+    34,
+    120
+   ],
+   "lower": [
+    60,
+    50,
+    160
+   ],
+   "shawl": [
+    70,
+    120,
+    190
+   ],
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 0.94,
+   "build": 0.9,
+   "sari": true,
+   "tilak": [
+    30,
+    30,
+    190
+   ]
+  },
+  "evidence": [
+   "মহিলা, প্রাপ্তবয়স্ক",
+   "skin: 'pale'",
+   "tilak / sindoor",
+   "saree",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "pale skin",
+    "expressionless face",
+    "wearing a faded saree",
+    "blueish burnt skin on her forehead instead of a red sindoor tip",
+    "completely white stone-like still eyes",
+    "blue toxic rotten mud dripping down her pale forehead"
+   ],
+   "not_drawn": [
+    "a cold"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
+ },
+ "de8877d350bb": {
+  "name": "Malia Mashi",
+  "look": "A terrifying cursed witch with sagging skin, yellow fat deposits over skeletal bones, matted dirty hair sweeping the floor, glowing red eyes in deep sockets, and long blue claws, A hideous ugly figure crawling on all fours, rubbing her knees on the floor",
+  "design": {
+   "skin": [
+    196,
+    206,
+    214
+   ],
+   "skin_dark": [
+    156,
+    164,
+    171
+   ],
+   "hair": [
+    200,
+    204,
+    210
+   ],
+   "hair_style": "topknot",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    215,
+    218,
+    222
+   ],
+   "shirt_dark": [
+    175,
+    178,
+    182
+   ],
+   "lower": [
+    215,
+    218,
+    222
+   ],
+   "shawl": [
+    215,
+    218,
+    222
+   ],
+   "feet": [
+    40,
+    48,
+    60
+   ],
+   "height": 0.9,
+   "build": 1.22,
+   "sari": true,
+   "ghost": true,
+   "alpha": 0.78,
+   "float": 16.0,
+   "ink": [
+    60,
+    40,
+    50
+   ],
+   "glow_eyes": [
+    210,
+    240,
+    250
+   ],
+   "pale": true,
+   "mist": true
+  },
+  "evidence": [
+   "মহিলা, বৃদ্ধ",
+   "hair: matted, tied on top",
+   "build: chubby",
+   "ghost: see-through, floating, glowing eyes",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "sagging skin",
+    "yellow fat deposits over skeletal bones",
+    "matted dirty hair sweeping the floor",
+    "glowing red eyes in deep sockets"
+   ],
+   "not_drawn": [
+    "long blue claws",
+    "rubbing her knees on the floor"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
  }
 }

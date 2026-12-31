@@ -8482,6 +8482,689 @@
     "plot_two_lines": "A newlywed woman discovers her in-laws' dark secret involving the sacrifice of previous brides down a cursed well. With the help of an eccentric villager, she uncovers the truth and fights to escape the same fate.",
     "not_our_kind": false
    }
+  },
+  "2027-01-01@14": {
+   "id": "khEXUgjbEsw",
+   "title": "ভূতের অত্যাচার ২ 🤪| Ghostly Trouble 2 👻 Bangla Funny Video | Ababa Team",
+   "views": 1293649,
+   "day": "2027-01-01",
+   "blueprint": {
+    "premise_kind": "a man accuses ghosts of stealing his wedding biryani and seeks a tantrik to catch them",
+    "structure": [
+     "a man runs in panic claiming ghosts took his biryani",
+     "he checks shoes and confronts family members",
+     "ghosts watch from afar plotting further mischief",
+     "the man consults a village tantrik",
+     "the tantrik holds a ritual with sacred objects",
+     "ghosts are caught and brought to justice",
+     "comical chaos ensues during the confrontation",
+     "the tantrik sorts out the ghostly dispute",
+     "peace returns to the household"
+    ],
+    "hook": "a man runs frantically screaming about ghosts stealing food",
+    "setting": "rural village house and courtyard, day and night",
+    "era": "modern",
+    "mood": "comedic horror",
+    "pacing": "fast-paced slapstick",
+    "characters": [
+     {
+      "role": "protagonist husband",
+      "gender": "male",
+      "age": 28,
+      "build": "average",
+      "height": "average",
+      "skin": "wheatish",
+      "hair": "short black",
+      "face": "expressive",
+      "clothes": "white panjabi and lungi",
+      "colours": [
+       "#ffffff",
+       "#000000"
+      ],
+      "accessories": "black cap",
+      "manner": "frantic and dramatic",
+      "ghost_form": null
+     },
+     {
+      "role": "wife",
+      "gender": "male",
+      "age": 25,
+      "build": "thin",
+      "height": "average",
+      "skin": "wheatish",
+      "hair": "long black wig",
+      "face": "made up",
+      "clothes": "blue kameez and colorful dupatta",
+      "colours": [
+       "#0000ff",
+       "#ff0000"
+      ],
+      "accessories": "fake hair",
+      "manner": "argumentative",
+      "ghost_form": null
+     },
+     {
+      "role": "tantrik",
+      "gender": "male",
+      "age": 35,
+      "build": "stout",
+      "height": "average",
+      "skin": "dark",
+      "hair": "black",
+      "face": "white ash on forehead",
+      "clothes": "red shawl",
+      "colours": [
+       "#ff0000",
+       "#ffffff"
+      ],
+      "accessories": "sacred thread and metal pot",
+      "manner": "dramatic and authoritative",
+      "ghost_form": null
+     },
+     {
+      "role": "ghost one",
+      "gender": "male",
+      "age": 25,
+      "build": "thin",
+      "height": "average",
+      "skin": "white painted",
+      "hair": "white shroud",
+      "face": "clown makeup",
+      "clothes": "white shroud",
+      "colours": [
+       "#ffffff",
+       "#ff0000"
+      ],
+      "accessories": "red bindi",
+      "manner": "creepy yet funny",
+      "ghost_form": "white shroud with white face paint and red bindi"
+     },
+     {
+      "role": "ghost two",
+      "gender": "male",
+      "age": 26,
+      "build": "thin",
+      "height": "average",
+      "skin": "white painted",
+      "hair": "dreadlocks",
+      "face": "stitched makeup",
+      "clothes": "white tunic",
+      "colours": [
+       "#ffffff",
+       "#000000"
+      ],
+      "accessories": "dreadlocks",
+      "manner": "mischievous",
+      "ghost_form": "white tunic with dreadlocks and stitched facial makeup"
+     }
+    ],
+    "places": [
+     {
+      "name": "village courtyard",
+      "look": "mud floor, tin roof verandah, clothes hanging on bamboo pole, clay pots"
+     },
+     {
+      "name": "tantrik room",
+      "look": "bare mud walls, straw doll, burning wood fire, smoke"
+     }
+    ],
+    "vehicles": [],
+    "props": [
+     {
+      "name": "metal pot",
+      "look": "aluminium cooking pot"
+     },
+     {
+      "name": "broom",
+      "look": "traditional bamboo broom"
+     }
+    ],
+    "look": "bright digital video with high contrast and slapstick sound effects",
+    "backgrounds": [
+     {
+      "place": "village courtyard",
+      "layers": "sky, trees, tin shed, mud floor",
+      "colours": [
+       "#87ceeb",
+       "#8b4513",
+       "#228b22"
+      ],
+      "light": "natural sunlight",
+      "moving": "wind blowing leaves"
+     }
+    ],
+    "board": [
+     {
+      "t": "0:00",
+      "shot": "wide",
+      "place": "village courtyard",
+      "who": "husband",
+      "action": "runs frantically shouting about ghosts",
+      "camera": "following pan"
+     },
+     {
+      "t": "0:02",
+      "shot": "medium",
+      "place": "courtyard",
+      "who": "ghosts",
+      "action": "appear behind him making spooky gestures",
+      "camera": "static"
+     },
+     {
+      "t": "0:05",
+      "shot": "close-up",
+      "place": "courtyard",
+      "who": "ghosts",
+      "action": "whisper and plot against the family",
+      "camera": "static"
+     },
+     {
+      "t": "0:10",
+      "shot": "wide",
+      "place": "alley",
+      "who": "husband",
+      "action": "escapes through brick alleyway",
+      "camera": "tracking"
+     },
+     {
+      "t": "0:13",
+      "shot": "medium",
+      "place": "courtyard",
+      "who": "husband",
+      "action": "inspects shoes and complains",
+      "camera": "static"
+     },
+     {
+      "t": "0:20",
+      "shot": "wide",
+      "place": "courtyard",
+      "who": "husband",
+      "action": "finds shoes missing and gets angry",
+      "camera": "static"
+     },
+     {
+      "t": "0:30",
+      "shot": "medium",
+      "place": "alley",
+      "who": "ghosts",
+      "action": "sneak around laughing",
+      "camera": "static"
+     },
+     {
+      "t": "0:40",
+      "shot": "wide",
+      "place": "gate",
+      "who": "husband",
+      "action": "slams gate in frustration",
+      "camera": "static"
+     },
+     {
+      "t": "0:54",
+      "shot": "medium",
+      "place": "verandah",
+      "who": "husband and brother",
+      "action": "argue about missing shoes",
+      "camera": "static"
+     },
+     {
+      "t": "1:10",
+      "shot": "close-up",
+      "place": "verandah",
+      "who": "husband",
+      "action": "accuses family members",
+      "camera": "static"
+     },
+     {
+      "t": "1:30",
+      "shot": "medium",
+      "place": "courtyard",
+      "who": "ghosts",
+      "action": "discuss their mischief",
+      "camera": "static"
+     },
+     {
+      "t": "1:41",
+      "shot": "wide",
+      "place": "verandah",
+      "who": "husband and wife",
+      "action": "argue about food and prayers",
+      "camera": "static"
+     },
+     {
+      "t": "2:00",
+      "shot": "medium",
+      "place": "courtyard",
+      "who": "family members",
+      "action": "gather and continue arguing",
+      "camera": "static"
+     },
+     {
+      "t": "2:30",
+      "shot": "close-up",
+      "place": "courtyard",
+      "who": "husband",
+      "action": "gets beaten up by wife in disguise",
+      "camera": "static"
+     },
+     {
+      "t": "3:00",
+      "shot": "wide",
+      "place": "courtyard",
+      "who": "family",
+      "action": "chaos and shouting over food",
+      "camera": "static"
+     },
+     {
+      "t": "3:18",
+      "shot": "medium",
+      "place": "verandah",
+      "who": "ghosts",
+      "action": "spy on the family dispute",
+      "camera": "static"
+     },
+     {
+      "t": "4:00",
+      "shot": "close-up",
+      "place": "courtyard",
+      "who": "husband",
+      "action": "demands money and answers",
+      "camera": "static"
+     },
+     {
+      "t": "5:00",
+      "shot": "wide",
+      "place": "courtyard",
+      "who": "wife",
+      "action": "brings empty cooking pots",
+      "camera": "static"
+     },
+     {
+      "t": "6:00",
+      "shot": "medium",
+      "place": "courtyard",
+      "who": "husband",
+      "action": "makes phone call complaining about ghosts",
+      "camera": "static"
+     },
+     {
+      "t": "7:18",
+      "shot": "wide",
+      "place": "night path",
+      "who": "family",
+      "action": "walk through dark village path to tantrik",
+      "camera": "following"
+     },
+     {
+      "t": "7:34",
+      "shot": "medium",
+      "place": "tantrik room",
+      "who": "tantrik",
+      "action": "sits by fire performing rituals",
+      "camera": "static"
+     },
+     {
+      "t": "8:00",
+      "shot": "wide",
+      "place": "tantrik room",
+      "who": "family and tantrik",
+      "action": "explain their ghost problem",
+      "camera": "static"
+     },
+     {
+      "t": "9:10",
+      "shot": "close-up",
+      "place": "courtyard",
+      "who": "husband",
+      "action": "falls down comically",
+      "camera": "static"
+     },
+     {
+      "t": "10:31",
+      "shot": "medium",
+      "place": "tantrik room",
+      "who": "tantrik",
+      "action": "invokes spells to catch ghosts",
+      "camera": "static"
+     },
+     {
+      "t": "11:50",
+      "shot": "wide",
+      "place": "courtyard",
+      "who": "ghosts",
+      "action": "sneaking near kitchen",
+      "camera": "static"
+     }
+    ],
+    "why_watched": "humorous blend of ghost tropes and domestic arguments with slapstick comedy",
+    "plot_two_lines": "a man accuses supernatural entities of stealing his wedding biryani and enlists a village tantrik. after much chaos and comedy, the mystery of the missing food is resolved.",
+    "not_our_kind": false
+   }
+  },
+  "2027-01-01@20": {
+   "id": "QRea1YUnMeI",
+   "title": "ডাইনি পাড়াতে কি শুধু একজন ই মানুষ? পর্ব ১",
+   "views": 891255,
+   "day": "2027-01-01",
+   "blueprint": {
+    "premise_kind": "a secret society of witches or creatures in a neighborhood where normal human traits or physical differences give someone away",
+    "structure": [
+     "introduce the neighborhood of witches and the secret rule about their bodies",
+     "show the protagonist's mother and her abnormal blind/white eyes and backwards feet",
+     "explain the ritual of washing feet and hiding one's correct body parts",
+     "a rainy night forces the protagonist to run home barefoot",
+     "a witch neighbor spots the human footprints and investigates",
+     "the protagonist manages to match her footprint to her mother's to fool the witch",
+     "the witch leaves, but the mother reveals she knew all along"
+    ],
+    "hook": "a spooky narration about an entire neighborhood of witches where a slip of the foot means death",
+    "setting": "a village alleyway at night under a full moon",
+    "era": "timeless modern-mythological village",
+    "mood": "creepy, suspenseful, eerie",
+    "pacing": "fast, tension-building",
+    "characters": [
+     {
+      "role": "protagonist (daughter)",
+      "gender": "female",
+      "age": 16,
+      "build": "slender",
+      "height": "average",
+      "skin": "wheatish",
+      "hair": "long black hair",
+      "face": "round face with blank expression",
+      "clothes": "green and red skirt with yellow sash",
+      "colours": [
+       "#1b4d3e",
+       "#8b0000",
+       "#ffd700"
+      ],
+      "accessories": "anklet",
+      "manner": "cautious, fearful",
+      "ghost_form": null
+     },
+     {
+      "role": "mother (witch)",
+      "gender": "female",
+      "age": 40,
+      "build": "slender",
+      "height": "tall",
+      "skin": "fair",
+      "hair": "long black hair",
+      "face": "white blank eyes, red bindi",
+      "clothes": "green sari with yellow sash",
+      "colours": [
+       "#1b4d3e",
+       "#8b0000",
+       "#ffd700"
+      ],
+      "accessories": "gold earrings, glass bangles",
+      "manner": "ominous, chilling",
+      "ghost_form": null
+     },
+     {
+      "role": "neighbor witch (mashi)",
+      "gender": "female",
+      "age": 45,
+      "build": "stout",
+      "height": "tall",
+      "skin": "pale blue-grey",
+      "hair": "long dark blue hair",
+      "face": "yellow glowing eyes, sharp jagged teeth",
+      "clothes": "dark blue cloak",
+      "colours": [
+       "#2c3e50",
+       "#f1c40f"
+      ],
+      "accessories": "none",
+      "manner": "creeping on all fours like an animal",
+      "ghost_form": {
+       "eyes": "glowing yellow",
+       "teeth": "jagged sharp vampire-like teeth",
+       "skin": "greyish blue",
+       "clothes": "dark blue robe"
+      }
+     }
+    ],
+    "places": [
+     {
+      "name": "village alley",
+      "look": "brick walls, stone paved path, hanging festive flags, wall-mounted lanterns, full moon sky"
+     },
+     {
+      "name": "house interior",
+      "look": "red wooden floor, brass water bowl for washing feet, brick walls"
+     }
+    ],
+    "vehicles": [],
+    "props": [
+     {
+      "name": "brass water bowl",
+      "look": "round polished brass bowl with water ripples"
+     },
+     {
+      "name": "wall lantern",
+      "look": "black metal frame with warm glowing light"
+     }
+    ],
+    "look": "2D vector cartoon animation, thick black outlines, flat coloring with minimal shading, clean digital art",
+    "backgrounds": [
+     {
+      "place": "night alleyway",
+      "layers": "sky with full moon and hanging colorful flags / dark blue walls / stone tiled floor",
+      "colours": [
+       "#0b1d3a",
+       "#2c3e50",
+       "#7f8c8d"
+      ],
+      "light": "warm yellow lantern light and moonlight",
+      "moving": "falling rain drops"
+     }
+    ],
+    "board": [
+     {
+      "t": "0:00",
+      "shot": "wide",
+      "place": "alleyway",
+      "who": "group of witch girls",
+      "action": "walking away from camera under moonlit alley",
+      "camera": "still"
+     },
+     {
+      "t": "0:03",
+      "shot": "close",
+      "place": "interior",
+      "who": "mother",
+      "action": "standing with eyes closed, hands raised",
+      "camera": "still"
+     },
+     {
+      "t": "0:06",
+      "shot": "close",
+      "place": "interior",
+      "who": "mother",
+      "action": "eyes open as blank white orbs",
+      "camera": "still"
+     },
+     {
+      "t": "0:08",
+      "shot": "close",
+      "place": "interior",
+      "who": "mother",
+      "action": "looking shocked with wide eyes",
+      "camera": "still"
+     },
+     {
+      "t": "0:11",
+      "shot": "wide",
+      "place": "alleyway",
+      "who": "witch figure",
+      "action": "standing facing camera with backward feet circled in red",
+      "camera": "still"
+     },
+     {
+      "t": "0:13",
+      "shot": "macro",
+      "place": "alleyway",
+      "who": "feet",
+      "action": "close-up of backward-facing bare feet",
+      "camera": "still"
+     },
+     {
+      "t": "0:15",
+      "shot": "medium",
+      "place": "interior",
+      "who": "mother and daughter",
+      "action": "washing straight feet over brass water bowl",
+      "camera": "still"
+     },
+     {
+      "t": "0:17",
+      "shot": "medium",
+      "place": "interior",
+      "who": "mother and daughter",
+      "action": "daughter turns back towards mother",
+      "camera": "still"
+     },
+     {
+      "t": "0:21",
+      "shot": "top-down",
+      "place": "interior",
+      "who": "mother's hands",
+      "action": "measuring long cloth with measuring tape",
+      "camera": "still"
+     },
+     {
+      "t": "0:27",
+      "shot": "close",
+      "place": "alleyway",
+      "who": "foot and sandal",
+      "action": "sandal breaking in rain puddle",
+      "camera": "still"
+     },
+     {
+      "t": "0:32",
+      "shot": "wide",
+      "place": "alleyway",
+      "who": "daughter",
+      "action": "running barefoot in rain",
+      "camera": "pan"
+     },
+     {
+      "t": "0:34",
+      "shot": "close",
+      "place": "alleyway",
+      "who": "witch neighbor",
+      "action": "smiling menacingly with sharp teeth",
+      "camera": "still"
+     },
+     {
+      "t": "0:37",
+      "shot": "wide",
+      "place": "alleyway",
+      "who": "witch neighbor",
+      "action": "crawling on all fours in mud",
+      "camera": "still"
+     },
+     {
+      "t": "0:39",
+      "shot": "close",
+      "place": "wall",
+      "who": "witch neighbor's hand",
+      "action": "touching wall and counting footprints",
+      "camera": "pan"
+     },
+     {
+      "t": "0:43",
+      "shot": "close",
+      "place": "alleyway",
+      "who": "witch neighbor",
+      "action": "realizing footsteps lead inside door",
+      "camera": "still"
+     },
+     {
+      "t": "0:45",
+      "shot": "medium",
+      "place": "doorway",
+      "who": "daughter",
+      "action": "standing shocked inside doorway",
+      "camera": "still"
+     },
+     {
+      "t": "0:50",
+      "shot": "close",
+      "place": "doorway",
+      "who": "witch neighbor",
+      "action": "demanding to check footprints",
+      "camera": "still"
+     },
+     {
+      "t": "0:52",
+      "shot": "medium",
+      "place": "doorway",
+      "who": "mother and daughter",
+      "action": "standing side by side holding hands",
+      "camera": "still"
+     },
+     {
+      "t": "0:57",
+      "shot": "close",
+      "place": "doorway",
+      "who": "hands",
+      "action": "holding and pressing fingers together to align tracks",
+      "camera": "still"
+     },
+     {
+      "t": "1:03",
+      "shot": "close",
+      "place": "alleyway floor",
+      "who": "foot",
+      "action": "matching human foot over backward footprint",
+      "camera": "still"
+     },
+     {
+      "t": "1:06",
+      "shot": "wide",
+      "place": "alleyway",
+      "who": "witch neighbor",
+      "action": "giving up and walking away",
+      "camera": "still"
+     },
+     {
+      "t": "1:08",
+      "shot": "medium",
+      "place": "interior",
+      "who": "mother and daughter",
+      "action": "resuming foot washing ritual",
+      "camera": "still"
+     },
+     {
+      "t": "1:12",
+      "shot": "close",
+      "place": "interior",
+      "who": "mother",
+      "action": "asking daughter to turn and face her",
+      "camera": "still"
+     },
+     {
+      "t": "1:15",
+      "shot": "close",
+      "place": "interior",
+      "who": "daughter",
+      "action": "crying and asking mother when she knew",
+      "camera": "still"
+     },
+     {
+      "t": "1:18",
+      "shot": "close",
+      "place": "interior",
+      "who": "mother",
+      "action": "replying with eerie smile asking who taught her to walk",
+      "camera": "still"
+     }
+    ],
+    "why_watched": "tension built on a unique physical anomaly rule in a closed witch community with a chilling twist ending",
+    "plot_two_lines": "A human girl living among witches must hide her normal straight feet from her mother and neighbors. When a witch discovers her footprints, the girl cleverly tricks her, only to discover her mother knew her secret all along.",
+    "not_our_kind": false
+   }
   }
  },
  "used": [
@@ -8495,6 +9178,7 @@
   "LZDrU0bYXe0",
   "NvG-lReibC4",
   "OSzqtSiJYxU",
+  "QRea1YUnMeI",
   "RYQRi7577fg",
   "TGqd6Gu87gQ",
   "US2aIRqPC9M",
@@ -8506,6 +9190,7 @@
   "dYBqWWdG4Mg",
   "gKu8B4sop3M",
   "ilFu8hjOIG8",
+  "khEXUgjbEsw",
   "o0nppsmUJCs",
   "oA4BHO2tF68",
   "oaAgoq9xpAg",

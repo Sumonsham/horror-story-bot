@@ -1,371 +1,245 @@
 {
  "horror_bn": {
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "topics": [
-   "A night-shift toll plaza worker in rural Bankura hears desperate knocking from inside a sealed container truck that passed through without a driver.",
-   "During an immersion ceremony at a crowded Hooghly river ghat, a college student pulls a drowning girl ashore who whispers she died forty years ago.",
-   "A food delivery executive accepting a late-night order to an abandoned apartment complex in Dumdum finds every intercom playing his own voice.",
-   "Two cousins exploring a locked-down ancestral mansion in Murshidabad realize the vintage landline phone keeps ringing with their own future phone numbers.",
-   "A tired night-train passenger waking up at an isolated platform near Purulia sees his co-passenger stepping outside into thin air without opening the door.",
-   "A local cable TV technician repairing a transmission wire on a rainy midnight discovers a live local broadcast showing his exact bedroom from behind."
+   "A village blacksmith in rural Bankura unknowingly forges an iron dagger for a starving Pishach living under the cremation\n ghat, leading to a blood debt.",
+   "Two university students taking a shortcut through a dense Purulia sal forest encounter a shape-shifting Pishachini disguised as a lost bride seeking shelter.",
+   "A night-shift toll plaza worker on the Durgapur Expressway hears eerie scratching sounds from inside a locked container truck transporting an ancient Pishach en",
+   "An elderly blind radio repairman in old Kolkata tunes into a dead frequency and starts hearing the terrifying diary entries of a trapped Korno Pishach.",
+   "A group of amateur trekking vloggers pitch their tents near a dried-up riverbed in Jharkhand, only to realize the surrounding rocks are resting places of seven ",
+   "A greedy landlord demolishes an abandoned heritage mansion in Chandannagar, unearthing a sealed cellar where a powerful Pishachini has awaited her sacrifice for"
   ],
   "hashtags": [
-   "#bengalihorrorstory",
-   "#pretkotha",
-   "#horrorpodcast",
-   "#ghost",
-   "#Pretkotha",
-   "#HorrorPodcast",
-   "#BengaliPodcast",
-   "#bhootghar",
-   "#grambanglarvutergolpo",
-   "#banglabhutergolpo",
    "#BhuterGolpo",
-   "#BanglaHorrorStories"
+   "#BanglaGhostStories",
+   "#PishachGolpo",
+   "#BhayankarGolpo",
+   "#SundaySuspense",
+   "#HorrorStoriesBangla",
+   "#BhootKiKahani",
+   "#BanglaSuspense",
+   "#DarkWebGolpo",
+   "#SupernaturalBangla"
   ],
   "keywords": [
-   "sotti bhuter ghotona",
-   "bengali horror stories",
-   "vuther golpo",
-   "true ghost story bangla",
+   "পিশাচের গল্প",
+   "ভয়ঙ্কর পিশাচের গল্প",
+   "korno pishach golpo",
+   "pishach golpo bangla",
+   "ভৌতিক গল্প",
    "bhoot ki kahani",
-   "haunted house investigation india",
-   "real paranormal experience",
-   "bhoyonkor bhuter golpo"
+   "pishachini golpo",
+   "bengali horror audio story"
+  ],
+  "style": {},
+  "real": [],
+  "from_cat": "karna"
+ },
+ "horror_bn_shohor": {
+  "date": "2027-01-01",
+  "topics": [
+   "A software engineer rents a cheap flat in a newly developed high-rise in Rajarhat, Kolkata, only to realize the lift automatically stops at a floor that doesn't",
+   "A long-distance truck driver takes a deserted shortcut through the Purulia forests at midnight and picks up a hitchhiker who asks to be dropped off at a graveya",
+   "A delivery executive takes a late-night food order to an old colonial mansion in North Kolkata, but the customer who opens the door matches a photograph from a ",
+   "A college student studying late for exams in a rented mess room in Gariahat hears heavy footsteps dragging across the locked terrace every night at precisely 2:",
+   "A night-shift call center worker booking a ride-share cab in Gurgaon gets picked up by a driver who refuses to look in the rearview mirror while taking turns do",
+   "A family shifts into an independent house in a quiet suburban lane in Siliguri, unaware that the massive peepal tree shading their balcony was once used for loc"
+  ],
+  "hashtags": [
+   "#Pretkotha",
+   "#PretkothaPodcast",
+   "#HorrorPodcast",
+   "#BengaliHorror",
+   "#BanglaHorror",
+   "#GhostStory",
+   "#TrueGhostStory",
+   "#RealGhostStory",
+   "#HorrorStory",
+   "#ScaryStory",
+   "#BhuterGolpo",
+   "#BanglaHorrorStory"
+  ],
+  "keywords": [
+   "bangla bhuter golpo",
+   "real ghost experience bangla",
+   "bengali horror story audio",
+   "sotti bhuter ghotona",
+   "bhoot ki kahani hindi",
+   "horror audio story india",
+   "noida flat ghost story",
+   "kolkata bhuter golpo"
   ],
   "style": {
    "tags": [
-    "vuter golpo",
-    "bhooter golpo",
-    "pretkotha",
-    "bengali horror story",
-    "bengali ghost story",
-    "bangla horror podcast",
     "bangla horror story",
+    "bengali horror story",
+    "bangla ghost story",
+    "real ghost story bangla",
+    "true ghost story",
+    "bhuter golpo bangla",
+    "vuter golpo",
+    "bhoyer golpo",
+    "bangla horror podcast",
+    "bengali ghost story",
     "sotti bhuter golpo",
-    "vowtik golpo",
-    "pishach",
-    "taranath tantrik",
-    "bengali horror stories",
-    "suspense story in bengali",
-    "bengali thriller story",
-    "horror stories"
+    "real horror incident",
+    "true paranormal story",
+    "real haunted story",
+    "paranormal experience bangla"
    ],
    "hashtags": [
-    "#bengalihorrorstory",
-    "#pretkotha",
-    "#horrorpodcast",
-    "#ghost",
     "#Pretkotha",
+    "#PretkothaPodcast",
     "#HorrorPodcast",
-    "#BengaliPodcast",
-    "#bhootghar",
-    "#grambanglarvutergolpo",
-    "#banglabhutergolpo"
+    "#BengaliHorror",
+    "#BanglaHorror",
+    "#GhostStory",
+    "#TrueGhostStory",
+    "#RealGhostStory",
+    "#HorrorStory",
+    "#ScaryStory"
    ],
-   "title_style": "Titles are moderately long and structured with separators like '|' to combine an intriguing story hook with brand tags. They feature high-curiosity Bengali phrases like 'সত্যি ভৌতিক ঘটনা' (true ghost story) and urgent descriptors like 'ভয়ংকর' (terrifying) to instantly pull clicks.",
-   "thumb_style": "Thumbnails feature dark, high-contrast night aesthetics with moody blues and fiery red accents. They prominently display terrifying supernatural entities alongside distressed human characters or real hosts under dramatic lighting.",
-   "thumb_text_style": "Short Bengali text of 4 to 8 large, bold words highlighting the central mystery or quote of the story."
+   "title_style": "Titles are punchy and sensational, mixing English curiosity hooks with Bengali horror tropes, serial episode numbers, and high-impact emojis like 😱 or 🎭. They use dramatic qualifiers like 'সত্যি ভৌতিক ঘটনা' (true ghost experience) and capitalization to create instant intrigue.",
+   "thumb_style": "Thumbnails feature dark, cinematic lighting with high-contrast color grading, often utilizing eerie blue-grey tones or blood-red accents. They prominently display terrified human couples or individuals alongside terrifying, shadowy paranormal figures and bold, glowing Bengali or English title text.",
+   "thumb_text_style": "Short, ultra-bold text phrases consisting of 3 to 6 words in contrasting yellow or white colors, designed to instantly highlight the core theme or location of the horror story."
   },
   "real": [
    {
-    "id": "LZDrU0bYXe0",
-    "title": "তার খিদে | হাড় কাঁপানো ভয়ের গল্প | Bengali Horror Stories | Vuther Golpo | Bhoot Ghar",
-    "views": 716882,
-    "age": "3 days ago"
+    "id": "pYrrAcgXHa0",
+    "title": "I shifted into a Flat in NOIDA and What Happened after that is Horribly Disturbing....",
+    "views": 280634,
+    "age": "6 days ago"
    },
    {
-    "id": "hqCd5slf3aM",
-    "title": "পিশাচ ভরে লাশ না পোড়ার সত্যি ভৌতিক ঘটনা | @Pretkotha Live Horror Podcast | Ananya Special Episode",
-    "views": 394034,
-    "age": "2 days ago"
+    "id": "wNcJCgpC-d8",
+    "title": "ঝাড়খণ্ডের অভিশপ্ত ভুতুড়ে হোটেলের সত্যি ভৌতিক ঘটনা | @Pretkotha Episode 672 | Real Ghost Experience",
+    "views": 147857,
+    "age": "4 days ago"
    },
    {
     "id": "q9WmUtAIL3E",
     "title": "জল খেয়ে জ্বিনের কবলে পড়ার সত্যি ভৌতিক ঘটনা | Pretkotha Episode 671 | True Horror Story | Real Ghost",
-    "views": 140242,
-    "age": "5 days ago"
+    "views": 146998,
+    "age": "6 days ago"
+   },
+   {
+    "id": "Caml_xnwJjc",
+    "title": "ভূতুড়ে মাস্ক 🎭| Bangla horror cartoon 2026 | Bangla horror cartoon | Bhuter Golpo",
+    "views": 114442,
+    "age": "3 days ago"
    },
    {
     "id": "MJYdKbvob-I",
     "title": "আয়নার মেয়েটা বলল, “আমার জায়গা ফিরিয়ে দাও!” 😱 | ভূতের গল্প #Shorts #viral #reels",
-    "views": 105507,
-    "age": "2 days ago"
-   },
-   {
-    "id": "A3qMSCYwhjU",
-    "title": "দমদমের Haunted বাড়িতে Paranormal Investigation | Ghostly Call Recording | Sotti Bhuter Ghotona",
-    "views": 89830,
-    "age": "6 days ago"
-   },
-   {
-    "id": "RjZbflgv_9Y",
-    "title": "বড়ানগরের সত্যি ভৌতিক ঘটনা | Pretkotha True Horror Story | Pretkotha Podcast |",
-    "views": 54737,
-    "age": "5 days ago"
-   },
-   {
-    "id": "Ymg8vt41g7c",
-    "title": "ঝাড়খণ্ডে Haunted House এ প্রেতাত্মার পজেশন রাত 3টে | Ghostly Call Recording | Sotti Bhuter Ghotona",
-    "views": 45535,
+    "views": 108672,
     "age": "3 days ago"
    },
    {
-    "id": "uNnw_McGPPg",
-    "title": "রাতের শেষ নৌকা | ভৌতিক কথা | New Voutik Kahini | Sotti Bhuter Ghotona | Bhoot Fm | Pretkotha",
-    "views": 7111,
-    "age": "1 days ago"
-   },
-   {
-    "id": "y6ZE5zn28v8",
-    "title": "😱 ১০০ বছরের পুরোনো ভয়ংকর জায়গা! 👻 | Haunted Place Challenge#HauntedPlace #Horror",
-    "views": 1530,
-    "age": "0 days ago"
-   },
-   {
-    "id": "knLvTpchIZs",
-    "title": "একই বন্ধু দুই জায়গায়! 😱 আসল রাকিব কোনটা? | বাংলা ভূতের গল্প – Part 1 #shorts",
-    "views": 1313,
-    "age": "3 days ago"
-   },
-   {
-    "id": "rNq3qJ9IB9Y",
-    "title": "The House Where the Light Never Goes Out | Bengali Horror Story #ghoststory #horrorstories",
-    "views": 1306,
+    "id": "Jpimd9Wf2JU",
+    "title": "কলকাতার রাস্তায় একের পর এক ভয়ংকর ভৌতিক ঘটনা - আতঙ্কে কাঁপল শহর | Bengali Horror Thriller Movie",
+    "views": 55016,
     "age": "2 days ago"
    },
    {
-    "id": "0jQ9ToIrOt4",
-    "title": "সন্ধ্যা হলেই ১টা রাস্তা হয়ে যায় ৫টা! 😱 মুর্শিদাবাদের ভয়ংকর রহস্য | Haunted Road Mystery",
-    "views": 1256,
-    "age": "5 days ago"
-   },
-   {
-    "id": "Fx4RZrfd1ck",
-    "title": "Haunted Place Exploration – Part 1 | Exploring a Mysterious Abandoned Place",
-    "views": 1131,
-    "age": "4 days ago"
-   },
-   {
-    "id": "UVwy0fq3-Gg",
-    "title": "অভিশপ্ত শ্মশান 😱 | Abhishapto Shoshan | Bengali Horror Cartoon | ভূতের কার্টুন",
-    "views": 885,
-    "age": "6 days ago"
-   },
-   {
-    "id": "-u8QkxOdGnk",
-    "title": "ভূত এক জায়গায় বাঁধা, কিন্তু প্রেত? ভয়ংকর বাংলা গল্প Part-1 #BanglaStory",
-    "views": 863,
-    "age": "0 days ago"
-   }
-  ],
-  "from_cat": "jayga"
- },
- "horror_bn_shohor": {
-  "date": "2026-12-28",
-  "topics": [
-   "A tired cab driver taking a final late-night fare near a deserted Howrah flyover discovers his passenger has no reflections in the rearview mirror.",
-   "A young couple renting a suspiciously cheap apartment in Ballygunge realizes the eerie three knocks on the adjoining sealed wall happen every night at precisely",
-   "Two teenage boys climbing an old haunted banyan tree in a rural Bengal village accidentally disturb a malevolent spirit guarding the branches.",
-   "A nighttime security guard patrolling a desolate multi-story residential complex in North Bengal hears phantom footsteps climbing the empty stairwells.",
-   "A college student looking into her antique bedroom mirror notices her reflection refuses to copy her movements and starts smiling menacingly.",
-   "A night-shift worker boarding the last empty bus heading toward Rajarhat watches in horror as the conductor punches tickets for invisible passengers."
-  ],
-  "hashtags": [
-   "#bhuterstory",
-   "#bengaliaudiostory",
-   "#ভূতেরগল্প",
-   "#BhuterGolpo",
-   "#bhuterstary",
-   "#horrorstoryanimation",
-   "#horrorstories",
-   "#bengalihorrorstory",
-   "#bengalistory",
-   "#bengalihorrorStory",
-   "#banglahorror",
-   "#bhootkahani"
-  ],
-  "keywords": [
-   "bangla bhuter golpo",
-   "bengali horror audio story",
-   "real ghost story in bengali",
-   "bhuter golpo new",
-   "bhoot ki kahani",
-   "bengali horror story",
-   "bhuter ghotona",
-   "animated bhuter golpo"
-  ],
-  "style": {
-   "tags": [
-    "bangla bhuter golpo",
-    "ভূতের গল্প",
-    "bhuter golpo",
-    "bangla bhuter golpo bhayankar",
-    "bengali horror animation",
-    "bangla animated horror story",
-    "bhutercartoonbangla",
-    "bhuter",
-    "ghost",
-    "bengali",
-    "golpo",
-    "thakurmar",
-    "bhoot",
-    "new",
-    "vuter"
-   ],
-   "hashtags": [
-    "#bhuterstory",
-    "#bengaliaudiostory",
-    "#ভূতেরগল্প",
-    "#BhuterGolpo",
-    "#bhuterstary",
-    "#horrorstoryanimation",
-    "#horrorstories",
-    "#bengalihorrorstory",
-    "#bengalistory",
-    "#bengalihorrorStory"
-   ],
-   "title_style": "Titles combine catchy Bengali hooks about specific locations with high-search keywords like 'Bhuter Golpo' and trending hashtags. They feature moderate length, use vertical bars ('|') to separate story names from genres, and occasionally include dramatic descriptive phrases like '(হাড় হীম করা ভূতের গল্প)' to maximize clicks.",
-   "thumb_style": "Thumbnails feature dark, eerie nighttime environments with high-contrast lighting from sources like flashlights or full moons. They prominently display terrified human reactions alongside grotesque ghosts or monsters in dynamic, cinematic compositions with large, stylish Bengali text.",
-   "thumb_text_style": "A short 2-4 word dramatic title in large, white, stylized Bengali font placed prominently across the scene."
-  },
-  "real": [
-   {
-    "id": "OSzqtSiJYxU",
-    "title": "bhuter cartoon bangla ep 22 #bhutercartoon #horror #horrorstories",
-    "views": 474063,
-    "age": "4 days ago"
-   },
-   {
-    "id": "n8pF6HZVuoA",
-    "title": "Mora Dighi | Bhuter Golpo | Bengali Horror Story | Gram Banglar Bhuter Golpo",
-    "views": 105210,
-    "age": "5 days ago"
-   },
-   {
-    "id": "Vz9DNfIpLB0",
-    "title": "বালিগঞ্জের সেই ফ্ল্যাটে (হাড় হীম করা ভূতের গল্প) Bengali Horror Audio Story | Ankita Ghoush |Horror",
-    "views": 33114,
-    "age": "6 days ago"
-   },
-   {
-    "id": "3jzwyYFXjf4",
-    "title": "পাশের ফ্ল্যাট ২ বছর যাবৎ বন্ধ কিন্তু প্রতি রাতে দেয়ালে ৩ টোকা কে মারে ? #3danimation #bhutergolpo",
-    "views": 14456,
-    "age": "6 days ago"
-   },
-   {
-    "id": "CLFKne_O_fM",
-    "title": "bhuter cartoon bangla ep 17 #bhutercartoon #bhutergolpo  #horror",
-    "views": 12317,
+    "id": "4UNYu_LFmao",
+    "title": "রাত দুটোর বেল | দরজার বাইরে কে? | Raat Dutor Bell | Bhuter Cartoon | Bengali Horror Cartoon",
+    "views": 47420,
     "age": "6 days ago"
    },
    {
     "id": "LJ4hEQJaQu4",
     "title": "ভূতের গাছ দখল! | Bhuter Gach Dokhol | Bangla Bhuter Golpo | RaterGolpo",
-    "views": 9229,
-    "age": "0 days ago"
+    "views": 42875,
+    "age": "4 days ago"
    },
    {
-    "id": "1A8yTzcbC4w",
-    "title": "Bengali Horror Audio Story | একানড়ে | রাজারহাটের শেষ তালগাছ | Basu Continuum |",
-    "views": 8283,
-    "age": "3 days ago"
-   },
-   {
-    "id": "cs5f1MlYhfo",
-    "title": " উত্তরবঙ্গের একটি বাড়িতে ঘটা ভৌতিক ঘটনা | New Voutik Kahini | Bhuter Ghotona | Bhoot Fm | Pretkotha",
-    "views": 7786,
+    "id": "wsjfgHbehAU",
+    "title": "শুক্রবার রাতের ভূতের স্কুল 😱 হাজিরা খাতায় আমার নাম! | Bangla Horror Story.. #viral #horror #shorts",
+    "views": 15913,
     "age": "5 days ago"
    },
    {
     "id": "UcA_RDmsKX4",
     "title": "আয়নার ভেতরে কে?  #viralvideo #cartoon #banglebhutergolpo #moralstories",
-    "views": 6258,
-    "age": "0 days ago"
-   },
-   {
-    "id": "6e0z5es8zMU",
-    "title": "কোলকাতার সেই অভিশপ্ত ব্রিজ ভুলেও রাতে একা যাবেন না | Bengali Real Horror Story ",
-    "views": 6119,
-    "age": "5 days ago"
+    "views": 6358,
+    "age": "4 days ago"
    },
    {
     "id": "lCy7H6UrGfs",
     "title": "Kolkata ট্যাক্সি ড্রাইভারের ভূতের ঘটনা | Sotti Bhuter Ghotona | Bengali Horror Story",
-    "views": 2027,
+    "views": 3161,
+    "age": "6 days ago"
+   },
+   {
+    "id": "o6HxF1QexK4",
+    "title": "কলকাতা আন্তর্জাতিক বইমেলায় প্রকাশিতব্য অন্যতম সেরা ভূতের গল্পের বইগুলি🔥📚| দেখে নাও ভৌতিক বই #horror",
+    "views": 2864,
+    "age": "4 days ago"
+   },
+   {
+    "id": "QdDP0a35GUQ",
+    "title": "ফ্ল্যাটে ভাড়া গিয়ে কোন ভৌতিক অভিজ্ঞতার সম্মুখীন হয়েছিলো সেই মেয়েটি? | হারহিম করা সত্য ঘটনা ",
+    "views": 2232,
     "age": "2 days ago"
    },
    {
-    "id": "944tLV09mTM",
-    "title": "🎬 রাত ১২টার কলকাতা — Episode 03 #ai #aianimation #aicartoon #aistorytelling",
-    "views": 2017,
-    "age": "6 days ago"
-   },
-   {
-    "id": "iWWF320_V68",
-    "title": "কলকাতার সেই অজানা আতঙ্ক! 😨 | The Stoneman Mystery | Real Horror Story in Bengali #Shorts",
-    "views": 1823,
-    "age": "6 days ago"
-   },
-   {
-    "id": "wClK7O_4T4g",
-    "title": "রাত ১২টার শেষ বাস | ভৌতিক গল্প | Bangla Horror Story | 2D Animated Bhuter Golpo",
-    "views": 1797,
-    "age": "5 days ago"
+    "id": "fxYWw64mRgI",
+    "title": "কলকাতার সেই শেষ ট্রাম! 😱 মধ্যরাতে ট্রামের ভেতরে কে ছিল? | ভয়ংকর ভৌতিক গল্প 👻 #shorts #shortvideo",
+    "views": 2119,
+    "age": "3 days ago"
    },
    {
     "id": "lW6GZBvTJVU",
     "title": "সস্তায় ফ্ল্যাট ভাড়া নিয়ে ভয়ঙ্কর বিপদে পড়লাম [Bangla Horror Story] #horrorstory #banglaanimation",
-    "views": 1793,
-    "age": "2 days ago"
+    "views": 1923,
+    "age": "6 days ago"
    }
   ],
   "youtube_top": [
-   "bhuter cartoon bangla ep 22 #bhutercartoon #horror #horrorstories (474,063)",
-   "Mora Dighi | Bhuter Golpo | Bengali Horror Story | Gram Banglar Bhuter Golpo (105,210)",
-   "বালিগঞ্জের সেই ফ্ল্যাটে (হাড় হীম করা ভূতের গল্প) Bengali Horror Audio Story | Ankita Ghoush |Horror (33,114)",
-   "পাশের ফ্ল্যাট ২ বছর যাবৎ বন্ধ কিন্তু প্রতি রাতে দেয়ালে ৩ টোকা কে মারে ? #3danimation #bhutergolpo (14,456)",
-   "bhuter cartoon bangla ep 17 #bhutercartoon #bhutergolpo  #horror (12,317)",
-   "ভূতের গাছ দখল! | Bhuter Gach Dokhol | Bangla Bhuter Golpo | RaterGolpo (9,229)",
-   "Bengali Horror Audio Story | একানড়ে | রাজারহাটের শেষ তালগাছ | Basu Continuum | (8,283)",
-   " উত্তরবঙ্গের একটি বাড়িতে ঘটা ভৌতিক ঘটনা | New Voutik Kahini | Bhuter Ghotona | Bhoot Fm | Pretkotha (7,786)",
-   "আয়নার ভেতরে কে?  #viralvideo #cartoon #banglebhutergolpo #moralstories (6,258)",
-   "কোলকাতার সেই অভিশপ্ত ব্রিজ ভুলেও রাতে একা যাবেন না | Bengali Real Horror Story  (6,119)"
+   "I shifted into a Flat in NOIDA and What Happened after that is Horribly Disturbing.... (280,634)",
+   "ঝাড়খণ্ডের অভিশপ্ত ভুতুড়ে হোটেলের সত্যি ভৌতিক ঘটনা | @Pretkotha Episode 672 | Real Ghost Experience (147,857)",
+   "জল খেয়ে জ্বিনের কবলে পড়ার সত্যি ভৌতিক ঘটনা | Pretkotha Episode 671 | True Horror Story | Real Ghost (146,998)",
+   "ভূতুড়ে মাস্ক 🎭| Bangla horror cartoon 2026 | Bangla horror cartoon | Bhuter Golpo (114,442)",
+   "আয়নার মেয়েটা বলল, “আমার জায়গা ফিরিয়ে দাও!” 😱 | ভূতের গল্প #Shorts #viral #reels (108,672)",
+   "কলকাতার রাস্তায় একের পর এক ভয়ংকর ভৌতিক ঘটনা - আতঙ্কে কাঁপল শহর | Bengali Horror Thriller Movie (55,016)",
+   "রাত দুটোর বেল | দরজার বাইরে কে? | Raat Dutor Bell | Bhuter Cartoon | Bengali Horror Cartoon (47,420)",
+   "ভূতের গাছ দখল! | Bhuter Gach Dokhol | Bangla Bhuter Golpo | RaterGolpo (42,875)",
+   "শুক্রবার রাতের ভূতের স্কুল 😱 হাজিরা খাতায় আমার নাম! | Bangla Horror Story.. #viral #horror #shorts (15,913)",
+   "আয়নার ভেতরে কে?  #viralvideo #cartoon #banglebhutergolpo #moralstories (6,358)"
   ],
   "from": "youtube"
  },
  "horror_bn_karna": {
-  "date": "2026-12-29",
+  "date": "2027-01-01",
   "topics": [
-   "A rural night-guard patrolling a harvested paddy field finds a starving entity feasting on buried offerings, only to realize the creature has marked his shadow.",
-   "Two cousins taking a shortcut through an abandoned brick kiln encounter a shape-shifting female spirit who mimics their grandmother's voice after sunset.",
-   "A lone train ticket collector working the graveyard shift at an old junction platform boards an empty compartment occupied by a weeping bride with backward feet",
-   "An amateur archaeologist unearthing ancient terracotta plaques in a remote Bengal village accidentally summons a ritualistic blood-drinker bound to the soil.",
-   "A city doctor visiting his ancestral village gets trapped inside a locked-down mansion during a storm while a malevolent entity whispers secrets from behind the",
-   "Three teenage boys playing hide-and-seek near a drying riverbed accidentally disturb a restless guardian spirit that demands a life for every broken oath."
+   "A village blacksmith in rural Bankura unknowingly forges an iron dagger for a starving Pishach living under the cremation\n ghat, leading to a blood debt.",
+   "Two university students taking a shortcut through a dense Purulia sal forest encounter a shape-shifting Pishachini disguised as a lost bride seeking shelter.",
+   "A night-shift toll plaza worker on the Durgapur Expressway hears eerie scratching sounds from inside a locked container truck transporting an ancient Pishach en",
+   "An elderly blind radio repairman in old Kolkata tunes into a dead frequency and starts hearing the terrifying diary entries of a trapped Korno Pishach.",
+   "A group of amateur trekking vloggers pitch their tents near a dried-up riverbed in Jharkhand, only to realize the surrounding rocks are resting places of seven ",
+   "A greedy landlord demolishes an abandoned heritage mansion in Chandannagar, unearthing a sealed cellar where a powerful Pishachini has awaited her sacrifice for"
   ],
   "hashtags": [
    "#BhuterGolpo",
-   "#BanglaHorror",
+   "#BanglaGhostStories",
    "#PishachGolpo",
+   "#BhayankarGolpo",
+   "#SundaySuspense",
+   "#HorrorStoriesBangla",
    "#BhootKiKahani",
-   "#HorrorStories",
    "#BanglaSuspense",
-   "#VhoyongkorGolpo",
-   "#GhostStory",
-   "#BanglaAudioStory",
-   "#Bhoi"
+   "#DarkWebGolpo",
+   "#SupernaturalBangla"
   ],
   "keywords": [
-   "bhuter golpo",
-   "bhoot ki kahani",
+   "পিশাচের গল্প",
+   "ভয়ঙ্কর পিশাচের গল্প",
+   "korno pishach golpo",
    "pishach golpo bangla",
-   "bhoyongkor golpo",
-   "bangla horror audio story",
-   "vhotike golpo",
-   "scary ghost stories bangla",
-   "new bhuter golpo"
+   "ভৌতিক গল্প",
+   "bhoot ki kahani",
+   "pishachini golpo",
+   "bengali horror audio story"
   ],
   "style": {},
   "real": [],
@@ -2783,282 +2657,282 @@
   "from": "youtube"
  },
  "_yt_api": {
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "q": {
    "bhuter golpo cartoon": [
     {
      "id": "A6FHhap4pfo",
      "title": "ভূতুড়ে ট্রেন — Part 1",
-     "views": 2219921,
-     "age": "5 days ago"
+     "views": 2400001,
+     "age": "6 days ago"
+    },
+    {
+     "id": "Z1QX5P5SrZ4",
+     "title": "কেকের ভেতরে ডাইনির সংসার | Cake er Vetore Dainir Songsar | Christmas 2026 | Borodin 2026 | Cartoon",
+     "views": 783722,
+     "age": "6 days ago"
     },
     {
      "id": "TGqd6Gu87gQ",
      "title": "জ্বলন্ত পাহাড় || Jwalanta Pahar || Horror Suspence Story || Bhoirab Trantik",
-     "views": 814427,
-     "age": "4 days ago"
-    },
-    {
-     "id": "7ex6cxw7mT0",
-     "title": "ফুচকা বিক্রি করতে আসে এক মাথাহীন লোক! তারপর যা ঘটল, কেউ ভাবতেও পারেনি! 😱",
-     "views": 671628,
-     "age": "3 days ago"
+     "views": 870633,
+     "age": "5 days ago"
     },
     {
      "id": "LZDrU0bYXe0",
      "title": "তার খিদে | হাড় কাঁপানো ভয়ের গল্প | Bengali Horror Stories | Vuther Golpo | Bhoot Ghar",
-     "views": 716882,
-     "age": "3 days ago"
-    },
-    {
-     "id": "ye9zV7M9TVo",
-     "title": "লিফটে উঠলে পেছনে তাকাবেন না! | ওজন বেশি | ভূতের গল্প #shorts",
-     "views": 867440,
-     "age": "5 days ago"
-    },
-    {
-     "id": "o0nppsmUJCs",
-     "title": "রাতের অন্ধকারে মাথাহীন কনে! 😱 আসল রহস্য জানলে অবাক হবেন | Bengali Horror Story",
-     "views": 511592,
-     "age": "5 days ago"
-    },
-    {
-     "id": "8FtR5nS_NBU",
-     "title": "উল্টো পায়ের ভূত! 😱 | Bangla Horror Story | Bengali Ghost Story #Shorts",
-     "views": 710043,
-     "age": "6 days ago"
-    },
-    {
-     "id": "WbTvbVQVIsg",
-     "title": "কানামাছি তো সন্ধেতেই শেষ… রাতে চোখ বেঁধে কে খুঁজছে আমাদের? | ভূতের গল্প",
-     "views": 502076,
-     "age": "5 days ago"
-    },
-    {
-     "id": "geNjEggHI-c",
-     "title": "আমার বউ প্রতি রাতে গায়ের চামড়া খুলে রাখতো কিন্তু কেন?",
-     "views": 605948,
-     "age": "6 days ago"
-    },
-    {
-     "id": "XABKrwYn9qU",
-     "title": "আদর্শ ভূতের হোটেল | Adorsho Bhooter Hotel | Bhuter Mojar Golpo | Ssoftoons New Video",
-     "views": 561273,
-     "age": "2 days ago"
-    },
-    {
-     "id": "WPWJTkp6L98",
-     "title": "সতীনের ঘরে শাকচুন্নী | Shakchunni Bhuter Golpo | Bangla Cartoon | Story Bird",
-     "views": 424440,
-     "age": "1 days ago"
-    },
-    {
-     "id": "b_okJeCzDBg",
-     "title": "গরুর গোয়ালের কোণে থাকা শাকচুন্নি | Bhuter Cartoon | GOYAL ER SAKCHUNNI | Horror Stories Bengali",
-     "views": 382073,
-     "age": "5 days ago"
-    },
-    {
-     "id": "AUPvkYa_acc",
-     "title": "সে আমার স্বামী নয়! 😨 | পুকুর পাড়ে মায়া | Bangla Horror Story #shorts",
-     "views": 376932,
-     "age": "3 days ago"
-    },
-    {
-     "id": "neDHnxzA3tI",
-     "title": "দিনে আমরা ঘর সাজাই, রাতে কে যেন সব বদলে দেয়! 😱 | ছমছমপুর | Bhuter Cartoon",
-     "views": 339312,
-     "age": "4 days ago"
-    },
-    {
-     "id": "1P0vBd_LsAk",
-     "title": "Khejur Dihir Bhuture Mathe Picnic -  Bhuter Cartoon | Bristi Veja Shiter Rate Bhuture Picnic Cartoon",
-     "views": 336185,
-     "age": "2 days ago"
-    }
-   ],
-   "ভূতের গল্প কার্টুন": [
-    {
-     "id": "A6FHhap4pfo",
-     "title": "ভূতুড়ে ট্রেন — Part 1",
-     "views": 2219921,
-     "age": "5 days ago"
-    },
-    {
-     "id": "THUdS5s4Pio",
-     "title": "Bhoot Wala Scary Spooky सीढियाँ 😱👹👻 #shorts #bhoot #bhootwala #bhootwalacartoon #bhootbhoot #cartoon",
-     "views": 2632513,
-     "age": "6 days ago"
-    },
-    {
-     "id": "TGqd6Gu87gQ",
-     "title": "জ্বলন্ত পাহাড় || Jwalanta Pahar || Horror Suspence Story || Bhoirab Trantik",
-     "views": 814427,
+     "views": 827996,
      "age": "4 days ago"
     },
     {
      "id": "7ex6cxw7mT0",
      "title": "ফুচকা বিক্রি করতে আসে এক মাথাহীন লোক! তারপর যা ঘটল, কেউ ভাবতেও পারেনি! 😱",
-     "views": 671628,
-     "age": "3 days ago"
+     "views": 738877,
+     "age": "4 days ago"
     },
     {
      "id": "rC-p5PvYBms",
      "title": "Never Buy Fuchka at Midnight! 😱 Headless Ghost Seller 🥶",
-     "views": 543387,
-     "age": "2 days ago"
+     "views": 581353,
+     "age": "3 days ago"
     },
     {
-     "id": "LZDrU0bYXe0",
-     "title": "তার খিদে | হাড় কাঁপানো ভয়ের গল্প | Bengali Horror Stories | Vuther Golpo | Bhoot Ghar",
-     "views": 716882,
-     "age": "3 days ago"
+     "id": "QRea1YUnMeI",
+     "title": "ডাইনি পাড়াতে কি শুধু একজন ই মানুষ? পর্ব ১",
+     "views": 891255,
+     "age": "4 days ago"
     },
     {
      "id": "ye9zV7M9TVo",
      "title": "লিফটে উঠলে পেছনে তাকাবেন না! | ওজন বেশি | ভূতের গল্প #shorts",
-     "views": 867440,
-     "age": "5 days ago"
+     "views": 881260,
+     "age": "6 days ago"
     },
     {
      "id": "o0nppsmUJCs",
      "title": "রাতের অন্ধকারে মাথাহীন কনে! 😱 আসল রহস্য জানলে অবাক হবেন | Bengali Horror Story",
-     "views": 511592,
-     "age": "5 days ago"
-    },
-    {
-     "id": "8FtR5nS_NBU",
-     "title": "উল্টো পায়ের ভূত! 😱 | Bangla Horror Story | Bengali Ghost Story #Shorts",
-     "views": 710043,
+     "views": 543320,
      "age": "6 days ago"
     },
     {
      "id": "WbTvbVQVIsg",
      "title": "কানামাছি তো সন্ধেতেই শেষ… রাতে চোখ বেঁধে কে খুঁজছে আমাদের? | ভূতের গল্প",
-     "views": 502076,
-     "age": "5 days ago"
-    },
-    {
-     "id": "geNjEggHI-c",
-     "title": "আমার বউ প্রতি রাতে গায়ের চামড়া খুলে রাখতো কিন্তু কেন?",
-     "views": 605948,
+     "views": 576102,
      "age": "6 days ago"
     },
     {
      "id": "XABKrwYn9qU",
      "title": "আদর্শ ভূতের হোটেল | Adorsho Bhooter Hotel | Bhuter Mojar Golpo | Ssoftoons New Video",
-     "views": 561273,
-     "age": "2 days ago"
+     "views": 651473,
+     "age": "3 days ago"
     },
     {
      "id": "WPWJTkp6L98",
      "title": "সতীনের ঘরে শাকচুন্নী | Shakchunni Bhuter Golpo | Bangla Cartoon | Story Bird",
-     "views": 424440,
-     "age": "1 days ago"
+     "views": 508246,
+     "age": "2 days ago"
     },
     {
      "id": "b_okJeCzDBg",
      "title": "গরুর গোয়ালের কোণে থাকা শাকচুন্নি | Bhuter Cartoon | GOYAL ER SAKCHUNNI | Horror Stories Bengali",
-     "views": 382073,
+     "views": 451618,
+     "age": "6 days ago"
+    },
+    {
+     "id": "ilFu8hjOIG8",
+     "title": "পেত্নী | Petni | Bangla Horror Story | Bengali Horror Animation | কুয়োতলার ভয়ংকর রহস্য",
+     "views": 404459,
+     "age": "2 days ago"
+    },
+    {
+     "id": "1P0vBd_LsAk",
+     "title": "Khejur Dihir Bhuture Mathe Picnic -  Bhuter Cartoon | Bristi Veja Shiter Rate Bhuture Picnic Cartoon",
+     "views": 406135,
+     "age": "3 days ago"
+    }
+   ],
+   "ভূতের গল্প কার্টুন": [
+    {
+     "id": "ww5mtDz4qWA",
+     "title": "বার্ষিক পরীক্ষা শেষে দাদুবাড়ির চড়ুইভাতি | দাদুবাড়ির চড়ুইভাতি পর্ব ১-৩",
+     "views": 2292779,
+     "age": "6 days ago"
+    },
+    {
+     "id": "A6FHhap4pfo",
+     "title": "ভূতুড়ে ট্রেন — Part 1",
+     "views": 2400001,
+     "age": "6 days ago"
+    },
+    {
+     "id": "TGqd6Gu87gQ",
+     "title": "জ্বলন্ত পাহাড় || Jwalanta Pahar || Horror Suspence Story || Bhoirab Trantik",
+     "views": 870633,
      "age": "5 days ago"
     },
     {
-     "id": "AUPvkYa_acc",
-     "title": "সে আমার স্বামী নয়! 😨 | পুকুর পাড়ে মায়া | Bangla Horror Story #shorts",
-     "views": 376932,
+     "id": "LZDrU0bYXe0",
+     "title": "তার খিদে | হাড় কাঁপানো ভয়ের গল্প | Bengali Horror Stories | Vuther Golpo | Bhoot Ghar",
+     "views": 827996,
+     "age": "4 days ago"
+    },
+    {
+     "id": "7ex6cxw7mT0",
+     "title": "ফুচকা বিক্রি করতে আসে এক মাথাহীন লোক! তারপর যা ঘটল, কেউ ভাবতেও পারেনি! 😱",
+     "views": 738877,
+     "age": "4 days ago"
+    },
+    {
+     "id": "QRea1YUnMeI",
+     "title": "ডাইনি পাড়াতে কি শুধু একজন ই মানুষ? পর্ব ১",
+     "views": 891255,
+     "age": "4 days ago"
+    },
+    {
+     "id": "ye9zV7M9TVo",
+     "title": "লিফটে উঠলে পেছনে তাকাবেন না! | ওজন বেশি | ভূতের গল্প #shorts",
+     "views": 881260,
+     "age": "6 days ago"
+    },
+    {
+     "id": "o0nppsmUJCs",
+     "title": "রাতের অন্ধকারে মাথাহীন কনে! 😱 আসল রহস্য জানলে অবাক হবেন | Bengali Horror Story",
+     "views": 543320,
+     "age": "6 days ago"
+    },
+    {
+     "id": "WbTvbVQVIsg",
+     "title": "কানামাছি তো সন্ধেতেই শেষ… রাতে চোখ বেঁধে কে খুঁজছে আমাদের? | ভূতের গল্প",
+     "views": 576102,
+     "age": "6 days ago"
+    },
+    {
+     "id": "XABKrwYn9qU",
+     "title": "আদর্শ ভূতের হোটেল | Adorsho Bhooter Hotel | Bhuter Mojar Golpo | Ssoftoons New Video",
+     "views": 651473,
+     "age": "3 days ago"
+    },
+    {
+     "id": "f6zcGKEGEmo",
+     "title": "The Last Car 😱 | True Horror Story #shorts #viralshorts #pixtoonshorror",
+     "views": 812596,
+     "age": "6 days ago"
+    },
+    {
+     "id": "WPWJTkp6L98",
+     "title": "সতীনের ঘরে শাকচুন্নী | Shakchunni Bhuter Golpo | Bangla Cartoon | Story Bird",
+     "views": 508246,
+     "age": "2 days ago"
+    },
+    {
+     "id": "b_okJeCzDBg",
+     "title": "গরুর গোয়ালের কোণে থাকা শাকচুন্নি | Bhuter Cartoon | GOYAL ER SAKCHUNNI | Horror Stories Bengali",
+     "views": 451618,
+     "age": "6 days ago"
+    },
+    {
+     "id": "ilFu8hjOIG8",
+     "title": "পেত্নী | Petni | Bangla Horror Story | Bengali Horror Animation | কুয়োতলার ভয়ংকর রহস্য",
+     "views": 404459,
+     "age": "2 days ago"
+    },
+    {
+     "id": "1P0vBd_LsAk",
+     "title": "Khejur Dihir Bhuture Mathe Picnic -  Bhuter Cartoon | Bristi Veja Shiter Rate Bhuture Picnic Cartoon",
+     "views": 406135,
      "age": "3 days ago"
     }
    ],
    "bangla bhuter cartoon": [
     {
-     "id": "wW1iBZHjz3Q",
-     "title": "এক সাহসী যুবক ট্রেনের হন শুনে করলো কি 😬🚨 #train #comedy #funny #viral #love #cartoon #freefire",
-     "views": 1882149,
+     "id": "khEXUgjbEsw",
+     "title": "ভূতের অত্যাচার ২ 🤪| Ghostly Trouble 2 👻 Bangla Funny Video | Ababa Team",
+     "views": 1293649,
+     "age": "2 days ago"
+    },
+    {
+     "id": "Z1QX5P5SrZ4",
+     "title": "কেকের ভেতরে ডাইনির সংসার | Cake er Vetore Dainir Songsar | Christmas 2026 | Borodin 2026 | Cartoon",
+     "views": 783722,
      "age": "6 days ago"
     },
     {
      "id": "TGqd6Gu87gQ",
      "title": "জ্বলন্ত পাহাড় || Jwalanta Pahar || Horror Suspence Story || Bhoirab Trantik",
-     "views": 814427,
-     "age": "4 days ago"
-    },
-    {
-     "id": "Z1QX5P5SrZ4",
-     "title": "কেকের ভেতরে ডাইনির সংসার | Cake er Vetore Dainir Songsar | Christmas 2026 | Borodin 2026 | Cartoon",
-     "views": 677390,
+     "views": 870633,
      "age": "5 days ago"
-    },
-    {
-     "id": "7ex6cxw7mT0",
-     "title": "ফুচকা বিক্রি করতে আসে এক মাথাহীন লোক! তারপর যা ঘটল, কেউ ভাবতেও পারেনি! 😱",
-     "views": 671628,
-     "age": "3 days ago"
     },
     {
      "id": "LZDrU0bYXe0",
      "title": "তার খিদে | হাড় কাঁপানো ভয়ের গল্প | Bengali Horror Stories | Vuther Golpo | Bhoot Ghar",
-     "views": 716882,
-     "age": "3 days ago"
+     "views": 827996,
+     "age": "4 days ago"
     },
     {
-     "id": "FauA5PiRljM",
-     "title": "ভূতের রস চুরি🌴🤣|| Bhooter Rosh Churi || Bangla New Funny Video || Bhoot Comedy Video 2026 | Mojamel",
-     "views": 608199,
-     "age": "6 days ago"
+     "id": "7ex6cxw7mT0",
+     "title": "ফুচকা বিক্রি করতে আসে এক মাথাহীন লোক! তারপর যা ঘটল, কেউ ভাবতেও পারেনি! 😱",
+     "views": 738877,
+     "age": "4 days ago"
+    },
+    {
+     "id": "rC-p5PvYBms",
+     "title": "Never Buy Fuchka at Midnight! 😱 Headless Ghost Seller 🥶",
+     "views": 581353,
+     "age": "3 days ago"
     },
     {
      "id": "mQ5W7j7wREw",
      "title": "প্রতিদিন রাতে একটি মেয়ে নিখোঁজ 😨 ভূতের বরযাত্রীর ভয়ংকর রহস্য | Bengali Horror Story",
-     "views": 452548,
-     "age": "5 days ago"
+     "views": 474524,
+     "age": "6 days ago"
     },
     {
      "id": "o0nppsmUJCs",
      "title": "রাতের অন্ধকারে মাথাহীন কনে! 😱 আসল রহস্য জানলে অবাক হবেন | Bengali Horror Story",
-     "views": 511592,
-     "age": "5 days ago"
-    },
-    {
-     "id": "8FtR5nS_NBU",
-     "title": "উল্টো পায়ের ভূত! 😱 | Bangla Horror Story | Bengali Ghost Story #Shorts",
-     "views": 710043,
+     "views": 543320,
      "age": "6 days ago"
     },
     {
      "id": "WbTvbVQVIsg",
      "title": "কানামাছি তো সন্ধেতেই শেষ… রাতে চোখ বেঁধে কে খুঁজছে আমাদের? | ভূতের গল্প",
-     "views": 502076,
-     "age": "5 days ago"
+     "views": 576102,
+     "age": "6 days ago"
     },
     {
      "id": "XABKrwYn9qU",
      "title": "আদর্শ ভূতের হোটেল | Adorsho Bhooter Hotel | Bhuter Mojar Golpo | Ssoftoons New Video",
-     "views": 561273,
-     "age": "2 days ago"
-    },
-    {
-     "id": "Ph1ukA25Dp8",
-     "title": "খেজুর গাছ কাঁদে কেন? রাতে কান্না, সাথে পোলাওয়ের গন্ধ! | Bangla Cartoon 2027",
-     "views": 354095,
+     "views": 651473,
      "age": "3 days ago"
     },
     {
      "id": "WPWJTkp6L98",
      "title": "সতীনের ঘরে শাকচুন্নী | Shakchunni Bhuter Golpo | Bangla Cartoon | Story Bird",
-     "views": 424440,
-     "age": "1 days ago"
+     "views": 508246,
+     "age": "2 days ago"
+    },
+    {
+     "id": "pstDqoqXZP8",
+     "title": "নাগিন দের মোমো গ্রাম | Nagin Momo Village | Notun Bangla Golpo | Tuni Pakhi Cartoon | Moral Story",
+     "views": 473130,
+     "age": "4 days ago"
     },
     {
      "id": "b_okJeCzDBg",
      "title": "গরুর গোয়ালের কোণে থাকা শাকচুন্নি | Bhuter Cartoon | GOYAL ER SAKCHUNNI | Horror Stories Bengali",
-     "views": 382073,
-     "age": "5 days ago"
+     "views": 451618,
+     "age": "6 days ago"
     },
     {
      "id": "ilFu8hjOIG8",
      "title": "পেত্নী | Petni | Bangla Horror Story | Bengali Horror Animation | কুয়োতলার ভয়ংকর রহস্য",
-     "views": 361128,
-     "age": "1 days ago"
+     "views": 404459,
+     "age": "2 days ago"
+    },
+    {
+     "id": "cXCHU4tJJfA",
+     "title": "গোপাল ও ভূতের দাপট | Gopal Bhar Season- 2 | Episode - 7",
+     "views": 355742,
+     "age": "4 days ago"
     }
    ]
   }

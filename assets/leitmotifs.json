@@ -117,7 +117,7 @@
  },
  "kanai": {
   "motif": "low cello drone",
-  "stories": 3
+  "stories": 4
  },
  "tirtho": {
   "motif": "single piano note reverb",
@@ -301,7 +301,7 @@
  },
  "subrata": {
   "motif": "soft eerie music box melody",
-  "stories": 3
+  "stories": 4
  },
  "paresh": {
   "motif": "single piano note reverb",
@@ -513,7 +513,7 @@
  },
  "bhabani": {
   "motif": "dark sitar drone",
-  "stories": 3
+  "stories": 4
  },
  "subal": {
   "motif": "slow harmonium chord",
@@ -665,7 +665,7 @@
  },
  "nitai": {
   "motif": "soft eerie music box melody",
-  "stories": 1
+  "stories": 2
  },
  "nishi": {
   "motif": "low cello drone",
@@ -885,6 +885,18 @@
  },
  "well ghost woman": {
   "motif": "slow harmonium chord",
+  "stories": 1
+ },
+ "manju": {
+  "motif": "dark sitar drone",
+  "stories": 1
+ },
+ "bishakha": {
+  "motif": "low cello drone",
+  "stories": 1
+ },
+ "aloka": {
+  "motif": "soft eerie music box melody",
   "stories": 1
  }
 }

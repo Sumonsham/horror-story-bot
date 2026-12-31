@@ -1,0 +1,257 @@
+{
+ "era": "rural Bengal, 19th century Poush night",
+ "modern": false,
+ "scenes": [
+  {
+   "i": 0,
+   "world": "ghar",
+   "room": "bedroom",
+   "exterior": "village_courtyard",
+   "establish": true,
+   "throne": false,
+   "hour": 23.0,
+   "weather": "wind",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium interior: mother sitting on the floor with cold hands, daughter looking down at mud prints",
+   "staging": {
+    "people": {
+     "বিশাখা": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "অলকা": {
+      "where": "on_floor",
+      "posture": "squat",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "dim brass lantern",
+    "red sindoor missing from forehead",
+    "mud footprints on the floor",
+    "brass box in the corner"
+   ],
+   "variant": 37,
+   "angle": 0
+  },
+  {
+   "i": 1,
+   "world": "ghar",
+   "room": "hall",
+   "exterior": "village_courtyard",
+   "establish": false,
+   "throne": false,
+   "hour": 23.5,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "close doorway: daughter pointing at large claw-marked mud prints on the threshold",
+   "staging": {
+    "people": {
+     "বিশাখা": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "অলকা": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "wooden threshold",
+    "muddy giant footprints with four curved claws"
+   ],
+   "variant": 20,
+   "angle": 0
+  },
+  {
+   "i": 2,
+   "world": "ghar",
+   "room": "bedroom",
+   "exterior": "village_courtyard",
+   "establish": false,
+   "throne": false,
+   "hour": 0.0,
+   "weather": "wind",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "close interior: opening brass trunk and reading notebook pages by matchstick light",
+   "staging": {
+    "people": {
+     "বিশাখা": {
+      "where": "on_floor",
+      "posture": "squat",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "heavy brass trunk",
+    "matchbox",
+    "red ink handwritten notebook"
+   ],
+   "variant": 37,
+   "angle": 0
+  },
+  {
+   "i": 3,
+   "world": "ghar",
+   "room": "bedroom",
+   "exterior": "village_courtyard",
+   "establish": false,
+   "throne": false,
+   "hour": 0.1,
+   "weather": "wind",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium interior: mother snatching the notebook away from daughter",
+   "staging": {
+    "people": {
+     "বিশাখা": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "অলকা": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "torn notebook page",
+    "dim glowing match"
+   ],
+   "variant": 27,
+   "angle": 1
+  },
+  {
+   "i": 4,
+   "world": "ghar",
+   "room": "hall",
+   "exterior": "village_courtyard",
+   "establish": false,
+   "throne": false,
+   "hour": 0.2,
+   "weather": "storm",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "wide doorway: front door breaking open as a terrifying shadowy figure crawls in",
+   "staging": {
+    "people": {
+     "বিশাখা": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "অলকা": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "মালিয়া মাসি": {
+      "where": "on_floor",
+      "posture": "",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "broken wooden door bolts",
+    "skeletal shadow with matted hair"
+   ],
+   "variant": 20,
+   "angle": 0
+  },
+  {
+   "i": 5,
+   "world": "ghar",
+   "room": "hall",
+   "exterior": "village_courtyard",
+   "establish": false,
+   "throne": false,
+   "hour": 0.3,
+   "weather": "storm",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "close doorway: daughter stepping and pressing her feet onto mother's mud footprints",
+   "staging": {
+    "people": {
+     "বিশাখা": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "অলকা": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "muddy footprints on floor",
+    "overlapping feet"
+   ],
+   "variant": 15,
+   "angle": 1
+  },
+  {
+   "i": 6,
+   "world": "ghar",
+   "room": "hall",
+   "exterior": "village_courtyard",
+   "establish": false,
+   "throne": false,
+   "hour": 0.4,
+   "weather": "clear",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "close interior: daughter unable to lift feet, staring at mother's white stone eyes",
+   "staging": {
+    "people": {
+     "বিশাখা": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "অলকা": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "rooted feet merging with mud floor",
+    "pure white blind eyes",
+    "blue blood on forehead"
+   ],
+   "variant": 53,
+   "angle": 2
+  }
+ ],
+ "by": "gemini",
+ "key": "3d9bd981156e72ad"
+}
