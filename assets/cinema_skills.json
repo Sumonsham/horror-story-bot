@@ -136,9 +136,9 @@
    "source_title": "Foley (filmmaking)",
    "url": "https://en.wikipedia.org/wiki/Foley_(sound_design)",
    "day": "2026-12-14",
-   "used": 6,
+   "used": 7,
    "score": 0.0,
-   "last_used": "2026-12-29@14"
+   "last_used": "2027-01-01@20"
   },
   {
    "id": "546f72ed38",
@@ -304,9 +304,9 @@
    "source_title": "Chiaroscuro",
    "url": "https://en.wikipedia.org/wiki/Chiaroscuro",
    "day": "2026-12-22",
-   "used": 3,
+   "used": 4,
    "score": 0.0,
-   "last_used": "2026-12-29@14"
+   "last_used": "2027-01-01@20"
   },
   {
    "id": "795920b3ee",
@@ -402,9 +402,9 @@
    "source_title": "Wikipedia: Long take",
    "url": "https://en.wikipedia.org/wiki/Long_take",
    "day": "2026-12-28",
-   "used": 2,
+   "used": 3,
    "score": 0.0,
-   "last_used": "2026-12-29@14"
+   "last_used": "2027-01-01@20"
   },
   {
    "id": "2cebbee601",
@@ -458,8 +458,9 @@
    "source_title": "Blue hour",
    "url": "https://en.wikipedia.org/wiki/Blue_hour",
    "day": "2027-01-01",
-   "used": 0,
-   "score": 0.0
+   "used": 1,
+   "score": 0.0,
+   "last_used": "2027-01-01@20"
   },
   {
    "id": "181b864c97",
@@ -900,6 +901,12 @@
    "181b864c97",
    "1a17304b85",
    "b667e2c5e1"
+  ],
+  "2027-01-01@20": [
+   "dd882dc0ef",
+   "bee840124d",
+   "af13ed7a40",
+   "d74d923496"
   ]
  },
  "studied": [
