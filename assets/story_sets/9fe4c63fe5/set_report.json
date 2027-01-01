@@ -1,0 +1,18 @@
+{
+ "ok": true,
+ "sets": [],
+ "elements": {
+  "gemini": 0,
+  "procedural": 0
+ },
+ "dir": "/home/runner/work/horror-story-bot/horror-story-bot/assets/story_sets/9fe4c63fe5",
+ "vehicles": [],
+ "props": [
+  "brass hurricane lantern",
+  "brass water bowl",
+  "tarnished brass chest",
+  "wooden matchbox with matches",
+  "ancient manuscript pages with red ink writing"
+ ],
+ "reference": true
+}

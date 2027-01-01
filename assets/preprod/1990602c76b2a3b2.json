@@ -1,0 +1,288 @@
+{
+ "era": "old rural bengal",
+ "modern": false,
+ "scenes": [
+  {
+   "i": 0,
+   "world": "ghar",
+   "room": "bedroom",
+   "exterior": "village_courtyard",
+   "establish": true,
+   "throne": false,
+   "hour": 23.5,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium shot panning from the cold fog outside the window to Alka sitting on the mud floor",
+   "staging": {
+    "people": {
+     "Bishakha": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "Alka": {
+      "where": "on_floor",
+      "posture": "squat",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "dim brass lantern",
+    "mud floor with dirt smears",
+    "heavy wooden door",
+    "copper chest in corner"
+   ],
+   "variant": 37,
+   "angle": 0
+  },
+  {
+   "i": 1,
+   "world": "ghar",
+   "room": "hall",
+   "exterior": "village_courtyard",
+   "establish": false,
+   "throne": false,
+   "hour": 23.7,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "low angle close up tracking giant claw impressions on the threshold",
+   "staging": {
+    "people": {
+     "Bishakha": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "Alka": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "monstrous claw marks on mud floor",
+    "heavy wooden threshold",
+    "dim lantern glow"
+   ],
+   "variant": 20,
+   "angle": 0
+  },
+  {
+   "i": 2,
+   "world": "ghar",
+   "room": "bedroom",
+   "exterior": "village_courtyard",
+   "establish": false,
+   "throne": false,
+   "hour": 24.0,
+   "weather": "wind",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "close up on the open brass chest and red ink text on yellowed paper",
+   "staging": {
+    "people": {
+     "Bishakha": {
+      "where": "on_floor",
+      "posture": "squat",
+      "holds": "book"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "heavy brass chest",
+    "red ink written old notebook pages",
+    "matchbox"
+   ],
+   "variant": 37,
+   "angle": 0
+  },
+  {
+   "i": 3,
+   "world": "ghar",
+   "room": "bedroom",
+   "exterior": "village_courtyard",
+   "establish": false,
+   "throne": false,
+   "hour": null,
+   "weather": "wind",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium two shot showing Alka snatching the book from Bishakha's hands",
+   "staging": {
+    "people": {
+     "Bishakha": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "Alka": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "book"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "old notebook",
+    "brass lantern flickering"
+   ],
+   "variant": 27,
+   "angle": 1
+  },
+  {
+   "i": 4,
+   "world": "ghar",
+   "room": "hall",
+   "exterior": "village_courtyard",
+   "establish": false,
+   "throne": false,
+   "hour": null,
+   "weather": "wind",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "wide shot of the door smashing inwards under violent wind",
+   "staging": {
+    "people": {
+     "Bishakha": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "Alka": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "broken wooden door panels",
+    "muddy footprints inside"
+   ],
+   "variant": 20,
+   "angle": 0
+  },
+  {
+   "i": 5,
+   "world": "ghar",
+   "room": "hall",
+   "exterior": "village_courtyard",
+   "establish": false,
+   "throne": false,
+   "hour": null,
+   "weather": "wind",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "low angle tracking shot of Malia Mashi crawling on all fours into the room",
+   "staging": {
+    "people": {
+     "Bishakha": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "Alka": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "skeletal shadow figure crawling on all fours",
+    "glowing fiery red eyes"
+   ],
+   "variant": 15,
+   "angle": 1
+  },
+  {
+   "i": 6,
+   "world": "ghar",
+   "room": "hall",
+   "exterior": "village_courtyard",
+   "establish": false,
+   "throne": false,
+   "hour": null,
+   "weather": "wind",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "close up on Bishakha's feet aligning precisely with Alka's mud footprints",
+   "staging": {
+    "people": {
+     "Bishakha": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "Alka": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "muddy footprints on floor",
+    "shaking tin roof"
+   ],
+   "variant": 53,
+   "angle": 2
+  },
+  {
+   "i": 7,
+   "world": "ghar",
+   "room": "hall",
+   "exterior": "village_courtyard",
+   "establish": false,
+   "throne": false,
+   "hour": null,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "close up on Alka's face revealing blank white eyes as Bishakha's legs turn to wood",
+   "staging": {
+    "people": {
+     "Bishakha": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "Alka": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "blank white stone-like eyes",
+    "blue blood trickle on pale forehead",
+    "roots fixing feet to floor"
+   ],
+   "variant": 3,
+   "angle": 3
+  }
+ ],
+ "by": "gemini",
+ "key": "1990602c76b2a3b2"
+}
