@@ -9165,6 +9165,624 @@
     "plot_two_lines": "A human girl living among witches must hide her normal straight feet from her mother and neighbors. When a witch discovers her footprints, the girl cleverly tricks her, only to discover her mother knew her secret all along.",
     "not_our_kind": false
    }
+  },
+  "2027-01-02@14": {
+   "id": "DjIne5ET7ew",
+   "title": "কাটা নখগুলো মেঝে থেকে নিজেই হেঁটে গেল… দরজার ওপাশে কে পরল ওগুলো? 😨 | নখ | Bengali Horror Story",
+   "views": 376864,
+   "day": "2027-01-02",
+   "blueprint": {
+    "premise_kind": "a common childhood taboo forbidden by elders turns out to be a supernatural rule enforced by ghosts who reclaim lost nail clippings",
+    "structure": [
+     "introduction of the taboo (never cut nails at night)",
+     "child cuts nails at night anyway, leaving them on the floor",
+     "nighttime sounds and eerie movement of the nail clippings toward the door",
+     "child hides under blanket, terrified",
+     "grandma tells the reason: ghosts collect discarded night-cut nails to make or open locks",
+     "next morning at school, teacher's nails are burnt and he asks why",
+     "child realizes teachers and elders follow the same nocturnal ritual",
+     "conclusion: the child stops cutting nails at night, but the quiet waiting continues"
+    ],
+    "hook": "the narrator asks why nobody ever says why you shouldn't cut nails at night, then confesses he found out because one night he trembled.",
+    "setting": "rural village house, night and morning",
+    "era": "contemporary rural Bengal",
+    "mood": "creepy, suspenseful, folkloric",
+    "pacing": "slow build with rhythmic jump scares and eerie sound design",
+    "characters": [
+     {
+      "role": "boy (protagonist)",
+      "gender": "male",
+      "age": 10,
+      "build": "average",
+      "height": "short",
+      "skin": "wheatish",
+      "hair": "short black under wool cap",
+      "face": "round innocent face with big fearful eyes",
+      "clothes": "blue sweater, red muffler, grey trousers, red-white winter hat",
+      "colours": [
+       "#1a5276",
+       "#c0392b",
+       "#7f8c8d"
+      ],
+      "accessories": "nail cutter, winter cap and scarf",
+      "manner": "curious, frightened, obedient",
+      "ghost_form": null
+     },
+     {
+      "role": "thamma (grandmother)",
+      "gender": "female",
+      "age": 65,
+      "build": "average",
+      "height": "short",
+      "skin": "wheatish",
+      "hair": "white hair tied in a neat bun",
+      "face": "wrinkled kind face with round spectacles",
+      "clothes": "purple saree with grey shawl",
+      "colours": [
+       "#6c3483",
+       "#5d6d7e",
+       "#f2f4f4"
+      ],
+      "accessories": "round glasses",
+      "manner": "calm, knowledgeable about folklore",
+      "ghost_form": null
+     },
+     {
+      "role": "head sir (school teacher)",
+      "gender": "male",
+      "age": 45,
+      "build": "thin",
+      "height": "tall",
+      "skin": "brown",
+      "hair": "short black greying at temples",
+      "face": "strict sharp features",
+      "clothes": "formal shirt and trousers",
+      "colours": [
+       "#2c3e50",
+       "#bdc3c7"
+      ],
+      "accessories": "wooden cane",
+      "manner": "strict, authoritarian",
+      "ghost_form": null
+     }
+    ],
+    "places": [
+     {
+      "name": "village house veranda",
+      "look": "wooden floorboards, thatched sloping roof, mud walls painted green, clay pots, wooden pillars, earthen steps"
+     },
+     {
+      "name": "bedroom at night",
+      "look": "wooden door with heavy bolt, straw mat on the floor, wooden bed with quilt, wall calendar, hurricane lantern casting warm yellow glow"
+     },
+     {
+      "name": "village school classroom",
+      "look": "wooden desk, chalkboard with Bengali alphabets and math equations written in chalk, wooden cane, barred window showing green trees outside"
+     }
+    ],
+    "vehicles": [],
+    "props": [
+     {
+      "name": "hurricane lantern",
+      "look": "metal base with glass chimney enclosing a flickering yellow flame"
+     },
+     {
+      "name": "nail clipper",
+      "look": "small stainless steel pocket nail cutter"
+     },
+     {
+      "name": "wooden cane",
+      "look": "long polished bamboo stick used by the teacher"
+     }
+    ],
+    "look": "2D digital animation with bold black outlines, muted earthy color palette, warm interior lighting, soft vignette shading",
+    "backgrounds": [
+     {
+      "place": "night sky with crescent moon",
+      "layers": "dark brown gradient sky, three crescent shapes drifting, faint wind streaks",
+      "colours": [
+       "#1b120c",
+       "#4a2306",
+       "#8c5626"
+      ],
+      "light": "faint moonlight and glowing embers",
+      "moving": "drifting crescent moon-like shapes, floating dust particles"
+     }
+    ],
+    "board": [
+     {
+      "t": "0:00",
+      "shot": "wide",
+      "place": "night sky",
+      "who": "none",
+      "action": "crescent shapes floating against a dark brown textured night sky with embers",
+      "camera": "still"
+     },
+     {
+      "t": "0:16",
+      "shot": "medium",
+      "place": "title screen",
+      "who": "none",
+      "action": "Bengali title 'নখ' (Nakh) appears next to a crescent moon over dark tree silhouettes",
+      "camera": "still"
+     },
+     {
+      "t": "0:20",
+      "shot": "close",
+      "place": "school desk",
+      "who": "boy's hands",
+      "action": "two hands resting on wooden desk with chalkboard behind showing math equation",
+      "camera": "still"
+     },
+     {
+      "t": "0:26",
+      "shot": "medium",
+      "place": "school classroom",
+      "who": "boy",
+      "action": "boy sitting at desk wearing winter cap, looking apprehensive",
+      "camera": "still"
+     },
+     {
+      "t": "0:30",
+      "shot": "medium",
+      "place": "veranda",
+      "who": "thamma and boy",
+      "action": "boy sitting beside grandmother on veranda, asking for nail clipper",
+      "camera": "still"
+     },
+     {
+      "t": "0:35",
+      "shot": "close",
+      "place": "veranda",
+      "who": "thamma and boy",
+      "action": "thamma refuses to give the clipper at night, explaining the rule",
+      "camera": "still"
+     },
+     {
+      "t": "0:46",
+      "shot": "medium",
+      "place": "veranda",
+      "who": "boy",
+      "action": "boy sits alone at night, pondering why he always wakes up late",
+      "camera": "still"
+     },
+     {
+      "t": "0:55",
+      "shot": "medium",
+      "place": "bedroom",
+      "who": "boy and sleeping thamma",
+      "action": "boy sits on floor mat with hurricane lantern, deciding to cut his nails anyway",
+      "camera": "still"
+     },
+     {
+      "t": "1:00",
+      "shot": "close",
+      "place": "bedroom floor",
+      "who": "boy's hands",
+      "action": "nail cutter clips nails one by one, clippings falling onto the floor",
+      "camera": "still"
+     },
+     {
+      "t": "1:10",
+      "shot": "medium",
+      "place": "bedroom bed",
+      "who": "boy under quilt",
+      "action": "boy tries to sleep but hears scratching sounds on the floor",
+      "camera": "still"
+     },
+     {
+      "t": "1:21",
+      "shot": "wide",
+      "place": "dark void",
+      "who": "nail clippings",
+      "action": "cut nail clippings crawl and slide across the floor toward the door gap",
+      "camera": "still"
+     },
+     {
+      "t": "1:35",
+      "shot": "medium",
+      "place": "bedroom",
+      "who": "boy",
+      "action": "boy wakes up, watching the door from his bed",
+      "camera": "still"
+     },
+     {
+      "t": "1:39",
+      "shot": "close",
+      "place": "door gap",
+      "who": "fingers",
+      "action": "strange pale fingers with nail clippings slide under the door",
+      "camera": "still"
+     },
+     {
+      "t": "1:44",
+      "shot": "medium",
+      "place": "bedroom",
+      "who": "boy",
+      "action": "boy sits up in terror, listening to the creaks",
+      "camera": "still"
+     },
+     {
+      "t": "1:52",
+      "shot": "medium",
+      "place": "bed",
+      "who": "boy and sleeping thamma",
+      "action": "boy tries to wake thamma up, but she murmurs to stay quiet",
+      "camera": "still"
+     },
+     {
+      "t": "2:00",
+      "shot": "medium",
+      "place": "bedroom door",
+      "who": "unseen entity",
+      "action": "door latch slowly lifts up from below inch by inch",
+      "camera": "pan up"
+     },
+     {
+      "t": "2:11",
+      "shot": "medium",
+      "place": "bedroom",
+      "who": "boy and thamma",
+      "action": "boy asks thamma why the blade was on the floor; thamma questions him",
+      "camera": "still"
+     },
+     {
+      "t": "2:33",
+      "shot": "close",
+      "place": "dark void",
+      "who": "ghost hand",
+      "action": "ghostly skeletal hand collects discarded nail clippings from the floor",
+      "camera": "still"
+     },
+     {
+      "t": "2:53",
+      "shot": "medium",
+      "place": "bedroom door",
+      "who": "unseen entity",
+      "action": "a thin finger enters through the door gap, trying to lift the latch using a nail",
+      "camera": "still"
+     },
+     {
+      "t": "3:27",
+      "shot": "medium",
+      "place": "boy",
+      "who": "boy",
+      "action": "boy feels something tickling his neck, touches his scarf and finds a stray nail attached",
+      "camera": "push-in"
+     },
+     {
+      "t": "4:01",
+      "shot": "medium",
+      "place": "bedroom floor",
+      "who": "boy and thamma",
+      "action": "thamma holds boy's waist as he tries to hold his hands still",
+      "camera": "still"
+     },
+     {
+      "t": "4:06",
+      "shot": "close",
+      "place": "floor gap",
+      "who": "fingers",
+      "action": "all fingers emerge from under the door, one touching the boy's clenched fist",
+      "camera": "still"
+     },
+     {
+      "t": "4:42",
+      "shot": "medium",
+      "place": "lantern area",
+      "who": "hands",
+      "action": "lantern burns with a strange odor as a nail falls into the flame and shrivels",
+      "camera": "still"
+     },
+     {
+      "t": "5:04",
+      "shot": "close",
+      "place": "door gap",
+      "who": "fingers",
+      "action": "small flames ignite on each finger tip under the door, causing them to recoil",
+      "camera": "still"
+     },
+     {
+      "t": "5:25",
+      "shot": "medium",
+      "place": "bedroom",
+      "who": "boy and thamma",
+      "action": "boy and thamma sit holding hands until dawn breaks",
+      "camera": "still"
+     },
+     {
+      "t": "5:50",
+      "shot": "medium",
+      "place": "veranda",
+      "who": "thamma and boy",
+      "action": "morning arrives; thamma and boy stand outside the doorway",
+      "camera": "still"
+     }
+    ],
+    "why_watched": "combines a relatable childhood superstition with chilling supernatural consequences and atmospheric sound design.",
+    "plot_two_lines": "A boy cuts his nails at night despite his grandmother's warning, summoning ghostly entities that come to collect the discarded clippings to open doors. The next day at school, he discovers his teacher has the same nocturnal secret.",
+    "not_our_kind": false
+   }
+  },
+  "2027-01-02@20": {
+   "id": "eFP6ax6QmIY",
+   "title": "ফিরে আসবোই I হাড় কাঁপানো ভয়ের গল্প I Grambanglar Bhuter GolpoI Bhuter Cartoon Bangla IHorror Story",
+   "views": 305033,
+   "day": "2027-01-02",
+   "blueprint": {
+    "premise_kind": " villagers investigate spooky noises at night and discover a ghost",
+    "structure": [
+     "villagers walking at night hear crying sounds",
+     "they gather under a banyan tree and discuss eerie happenings",
+     "one villager shares his terrifying encounter with an old ghost woman",
+     "the crowd is skeptical until they experience the haunting firsthand",
+     "strange sounds and cold hand touches terrify everyone",
+     "they go to the club room for safety",
+     "the ghost follows them and shakes the doors",
+     "they realize only the sound of the cremation bell can repel the ghost",
+     "one brave soul goes to get the bell and returns successfully"
+    ],
+    "hook": "crying sounds in the dark accompanied by floating ghost forms",
+    "setting": "rural village at night",
+    "era": "traditional Bengal village setting",
+    "mood": "creepy and suspenseful",
+    "pacing": "slow build with sudden jump scares",
+    "characters": [
+     {
+      "role": "elderly villager",
+      "gender": "male",
+      "age": 65,
+      "build": "thin",
+      "height": "average",
+      "skin": "dark",
+      "hair": "short white",
+      "face": "wrinkled with moustache",
+      "clothes": "white dhoti and kurta",
+      "colours": [
+       "#ffffff",
+       "#f5f5f5"
+      ],
+      "accessories": "shoulder cloth",
+      "manner": "talks with authority and fear",
+      "ghost_form": null
+     },
+     {
+      "role": "middle-aged villager",
+      "gender": "male",
+      "age": 45,
+      "build": "average",
+      "height": "average",
+      "skin": "wheatish",
+      "hair": "curly black",
+      "face": "round face",
+      "clothes": "vest and lungi",
+      "colours": [
+       "#ffffff",
+       "#d2b48c"
+      ],
+      "accessories": "gamchha",
+      "manner": "nervous and talkative",
+      "ghost_form": null
+     },
+     {
+      "role": "old ghost woman",
+      "gender": "female",
+      "age": 80,
+      "build": "gaunt",
+      "height": "tall",
+      "skin": "blue-grey",
+      "hair": "long white messy hair",
+      "face": "hollow eyes, sharp teeth",
+      "clothes": "white saree with red border",
+      "colours": [
+       "#ffffff",
+       "#808080"
+      ],
+      "accessories": "bangles",
+      "manner": "creepy floating and cackling",
+      "ghost_form": "dark blue skin, glowing red eyes, sharp fangs, glowing aura"
+     }
+    ],
+    "places": [
+     {
+      "name": "club room",
+      "look": "tin roof, green windows, sign board reading sabuj sangha, hanging lantern outside"
+     },
+     {
+      "name": "banyan tree area",
+      "look": "large banyan tree with hanging roots, dirt path, open fields around"
+     }
+    ],
+    "vehicles": [],
+    "props": [
+     {
+      "name": "hurricane lantern",
+      "look": "green glass body with handle and glowing yellow flame"
+     },
+     {
+      "name": "cremation bell",
+      "look": "traditional brass hand bell"
+     }
+    ],
+    "look": "2D digital animation with bold black outlines and flat shading",
+    "backgrounds": [
+     {
+      "place": "village at night",
+      "layers": "dark blue sky / distant trees / mud huts / foreground bushes",
+      "colours": [
+       "#1a237e",
+       "#0d1b2a"
+      ],
+      "light": "lantern glow",
+      "moving": "drifting smoke and leaves"
+     }
+    ],
+    "board": [
+     {
+      "t": "0:09",
+      "shot": "wide",
+      "place": "village street",
+      "who": "two villagers",
+      "action": "walking along the path carrying goods",
+      "camera": "panning right"
+     },
+     {
+      "t": "0:25",
+      "shot": "medium",
+      "place": "village path",
+      "who": "two villagers",
+      "action": "talking about strange crying noises",
+      "camera": "still"
+     },
+     {
+      "t": "0:49",
+      "shot": "wide",
+      "place": "village path",
+      "who": "villagers",
+      "action": "meeting another villager wrapped in a shawl",
+      "camera": "pan"
+     },
+     {
+      "t": "1:03",
+      "shot": "close-up",
+      "place": "village path",
+      "who": "villager in shawl",
+      "action": "describing dead bodies found in houses",
+      "camera": "push-in"
+     },
+     {
+      "t": "2:28",
+      "shot": "wide",
+      "place": "banyan tree",
+      "who": "group of villagers",
+      "action": "gathering around discussing the terror",
+      "camera": "still"
+     },
+     {
+      "t": "3:05",
+      "shot": "medium",
+      "place": "banyan tree",
+      "who": "sitting villager",
+      "action": "narrating his encounter with the ghost old woman",
+      "camera": "push-in"
+     },
+     {
+      "t": "3:48",
+      "shot": "medium",
+      "place": "abandoned courtyard",
+      "who": "old ghost woman",
+      "action": "cooking in a pot and shouting at the villager",
+      "camera": "still"
+     },
+     {
+      "t": "5:29",
+      "shot": "close-up",
+      "place": "abandoned courtyard",
+      "who": "old ghost woman",
+      "action": "laughing maniacally while stirring the pot",
+      "camera": "push-in"
+     },
+     {
+      "t": "7:08",
+      "shot": "close-up",
+      "place": "village path",
+      "who": "villager and ghost",
+      "action": "ghost grabs the villager's hand with ice-cold fingers",
+      "camera": "still"
+     },
+     {
+      "t": "7:29",
+      "shot": "close-up",
+      "place": "ghost face",
+      "who": "old ghost woman",
+      "action": "smiling with terrifying red eyes",
+      "camera": "push-in"
+     },
+     {
+      "t": "10:28",
+      "shot": "wide",
+      "place": "club room interior",
+      "who": "group of villagers",
+      "action": "sitting together in fear and discussing",
+      "camera": "still"
+     },
+     {
+      "t": "11:11",
+      "shot": "wide",
+      "place": "cremation ground",
+      "who": "mysterious woman",
+      "action": "meditating near a funeral pyre",
+      "camera": "pan"
+     },
+     {
+      "t": "12:33",
+      "shot": "medium",
+      "place": "club room outside",
+      "who": "ghost",
+      "action": "approaching the club room door floating",
+      "camera": "push-in"
+     },
+     {
+      "t": "12:44",
+      "shot": "close-up",
+      "place": "club room door",
+      "who": "ghost hand",
+      "action": "scratching and banging on the door",
+      "camera": "still"
+     },
+     {
+      "t": "13:32",
+      "shot": "medium",
+      "place": "window",
+      "who": "ghost",
+      "action": "peering through window bars taunting",
+      "camera": "push-in"
+     },
+     {
+      "t": "17:00",
+      "shot": "medium",
+      "place": "club room exterior",
+      "who": "villager",
+      "action": "attacked by ghost outside the door",
+      "camera": "still"
+     },
+     {
+      "t": "17:33",
+      "shot": "close-up",
+      "place": "roof",
+      "who": "ghost",
+      "action": "crawling on the roof upside down",
+      "camera": "pan"
+     },
+     {
+      "t": "18:30",
+      "shot": "medium",
+      "place": "club room interior",
+      "who": "elderly villager",
+      "action": "explaining that cremation bell sound can stop the ghost",
+      "camera": "still"
+     },
+     {
+      "t": "19:17",
+      "shot": "medium",
+      "place": "club room interior",
+      "who": "brave villager",
+      "action": "volunteering to fetch the cremation bell",
+      "camera": "push-in"
+     },
+     {
+      "t": "20:50",
+      "shot": "wide",
+      "place": "club room exterior",
+      "who": "villagers",
+      "action": "watching him leave into the dark",
+      "camera": "still"
+     }
+    ],
+    "why_watched": "engaging rural horror atmosphere with strong suspense and folk-lore elements",
+    "plot_two_lines": "villagers gather at night in panic as a terrifying old female ghost haunts their area. They figure out that only the sound of a cremation bell can stop her.",
+    "not_our_kind": false
+   }
   }
  },
  "used": [
@@ -9172,6 +9790,7 @@
   "A6FHhap4pfo",
   "ALJL9PiyJQU",
   "DQZTIhg7vR8",
+  "DjIne5ET7ew",
   "FauA5PiRljM",
   "FrPK2igQO04",
   "GVR8LQXY5Tc",
@@ -9188,6 +9807,7 @@
   "b7i6RMiP6Qc",
   "dW8VH-tB8iQ",
   "dYBqWWdG4Mg",
+  "eFP6ax6QmIY",
   "gKu8B4sop3M",
   "ilFu8hjOIG8",
   "khEXUgjbEsw",

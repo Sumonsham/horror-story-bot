@@ -16472,5 +16472,259 @@
    "missing_fields": [],
    "complete": false
   }
+ },
+ "9f7188e773a2": {
+  "name": "Parimal Biswas",
+  "look": "42 years old Bengali villager, short black hair, copper skin, wearing a blue wool cardigan over a white kurta and dhoti with a worried face.",
+  "design": {
+   "skin": [
+    98,
+    136,
+    182
+   ],
+   "skin_dark": [
+    70,
+    100,
+    138
+   ],
+   "hair": [
+    22,
+    22,
+    26
+   ],
+   "hair_style": "short",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    228,
+    230,
+    232
+   ],
+   "shirt_dark": [
+    177,
+    179,
+    180
+   ],
+   "lower": [
+    228,
+    230,
+    232
+   ],
+   "shawl": null,
+   "feet": [
+    30,
+    36,
+    46
+   ],
+   "height": 1.0,
+   "build": 1.0,
+   "hem": 52,
+   "sleeve": "long",
+   "dhoti": true
+  },
+  "evidence": [
+   "পুরুষ, প্রাপ্তবয়স্ক",
+   "hair colour: black",
+   "kurta",
+   "dhoti",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "42 years old Bengali villager",
+    "short black hair",
+    "copper skin",
+    "wearing a blue wool cardigan over a white kurta",
+    "dhoti",
+    "a worried face"
+   ],
+   "not_drawn": [],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": true
+  }
+ },
+ "1ca58183e7e7": {
+  "name": "Haradhan Chakrabarti",
+  "look": "65 years old Bengali villager, thin graying hair, deeply wrinkled face, dark skin, wearing a brown woolen shawl wrapped over a faded yellow kurta.",
+  "design": {
+   "skin": [
+    64,
+    94,
+    132
+   ],
+   "skin_dark": [
+    49,
+    73,
+    102
+   ],
+   "hair": [
+    150,
+    154,
+    160
+   ],
+   "hair_style": "short",
+   "beard": [
+    215,
+    218,
+    222
+   ],
+   "moustache": null,
+   "shirt": [
+    60,
+    190,
+    230
+   ],
+   "shirt_dark": [
+    46,
+    148,
+    179
+   ],
+   "lower": [
+    196,
+    200,
+    204
+   ],
+   "shawl": [
+    40,
+    70,
+    110
+   ],
+   "feet": [
+    40,
+    48,
+    60
+   ],
+   "height": 1.0,
+   "build": 0.86,
+   "hem": 52,
+   "sleeve": "long"
+  },
+  "evidence": [
+   "পুরুষ, বৃদ্ধ",
+   "skin: 'dark skin'",
+   "hair: short",
+   "hair colour: gray",
+   "kurta",
+   "shawl",
+   "build: thin",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "65 years old Bengali villager",
+    "thin graying hair",
+    "deeply wrinkled face",
+    "dark skin",
+    "wearing a brown woolen shawl wrapped over a faded yellow kurta"
+   ],
+   "not_drawn": [],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": true
+  }
+ },
+ "a1c40431820f": {
+  "name": "Mokshada",
+  "look": "Spectral elderly woman ghost, rot-pale blue skin, hollow pitch-black eye sockets, wild tangled white hair, wearing a tattered red-bordered white saree, floating above ground, Wearing a tattered dirty white saree with a red border... and wild tangled dazzling white hair!, That bluish skeletal body, semi-rotten face, and a demonic figure with sharp yellow dirty teeth!",
+  "design": {
+   "skin": [
+    196,
+    206,
+    214
+   ],
+   "skin_dark": [
+    156,
+    164,
+    171
+   ],
+   "hair": [
+    225,
+    228,
+    230
+   ],
+   "hair_style": "open_long",
+   "beard": null,
+   "moustache": null,
+   "shirt": [
+    228,
+    230,
+    232
+   ],
+   "shirt_dark": [
+    177,
+    179,
+    180
+   ],
+   "lower": [
+    228,
+    230,
+    232
+   ],
+   "shawl": [
+    215,
+    218,
+    222
+   ],
+   "feet": [
+    40,
+    48,
+    60
+   ],
+   "height": 0.9,
+   "build": 0.88,
+   "sari": true,
+   "border": [
+    40,
+    40,
+    180
+   ],
+   "ghost": true,
+   "alpha": 0.78,
+   "float": 16.0,
+   "ink": [
+    60,
+    40,
+    50
+   ],
+   "glow_eyes": [
+    210,
+    240,
+    250
+   ],
+   "pale": true,
+   "mist": true
+  },
+  "evidence": [
+   "মহিলা, বৃদ্ধ",
+   "skin: 'pale'",
+   "hair: messy",
+   "hair colour: white",
+   "saree (রং লেখা আছে) + border",
+   "ghost: see-through, floating, glowing eyes",
+   "Gemini: রং / জিনিস মিলিয়ে দেখেছে (শুধু লেখায় থাকা শব্দ নেওয়া হয়েছে)"
+  ],
+  "source": "gemini+rules",
+  "audit": {
+   "drawn": [
+    "rot-pale blue skin",
+    "hollow pitch-black eye sockets",
+    "wild tangled white hair",
+    "wearing a tattered red-bordered white saree",
+    "a red border",
+    "wild tangled dazzling white hair!",
+    "semi-rotten face",
+    "a demonic figure"
+   ],
+   "not_drawn": [
+    "floating above ground",
+    "sharp yellow dirty teeth!"
+   ],
+   "not_appearance": [],
+   "missing_fields": [],
+   "complete": false
+  }
  }
 }

@@ -1,0 +1,577 @@
+{
+ "era": "1994",
+ "modern": true,
+ "scenes": [
+  {
+   "i": 0,
+   "world": "ghar",
+   "room": "studio",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 23.5,
+   "weather": "clear",
+   "setpiece": "",
+   "shot_style": "calm",
+   "camera": "Medium shot of the recording studio, focusing on the glowing red ON AIR sign.",
+   "staging": {
+    "people": {
+     "सুব্রতবাবু": {
+      "where": "at_counter",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lamp_post",
+    "shelter": true
+   },
+   "show": [
+    "red ON AIR bulb glowing",
+    "soundproof acoustic foam walls",
+    "microphone stand"
+   ],
+   "variant": 38,
+   "angle": 0
+  },
+  {
+   "i": 1,
+   "world": "village_courtyard",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 17.5,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "Wide shot of the ancestral Bengal cottage veranda engulfed in thick winter fog.",
+   "staging": {
+    "people": {
+     "বান্টু": {
+      "where": "veranda",
+      "posture": "sit",
+      "holds": "book"
+     },
+     "ঠাকুমা": {
+      "where": "veranda",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "নৃপেনবাবু": {
+      "where": "veranda",
+      "posture": "stand",
+      "holds": "lantern"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "warm lantern on mud veranda",
+    "dense white winter mist",
+    "slate and textbook in hands"
+   ],
+   "variant": 5,
+   "angle": 0
+  },
+  {
+   "i": 2,
+   "world": "village_courtyard",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 18.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "Close-up on Nripenbabu's gloved hand grabbing Buntu's arm at the edge of the veranda.",
+   "staging": {
+    "people": {
+     "বান্টু": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "bag"
+     },
+     "নৃপেনবাবু": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "glove on hand",
+    "blue evening mist",
+    "metal nail clipper in pocket"
+   ],
+   "variant": 95,
+   "angle": 1
+  },
+  {
+   "i": 3,
+   "world": "ghar",
+   "room": "kitchen",
+   "exterior": "village_courtyard",
+   "establish": true,
+   "throne": false,
+   "hour": 18.2,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "Medium shot inside the rustic kitchen as Thamma pulls Buntu behind the door.",
+   "staging": {
+    "people": {
+     "বান্টু": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "ঠাকুমা": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "diya"
+     }
+    },
+    "light": "lamp_post",
+    "shelter": true
+   },
+   "show": [
+    "flickering mustard-oil lamp pradip",
+    "mud kitchen doorway",
+    "anchol fold"
+   ],
+   "variant": 15,
+   "angle": 0
+  },
+  {
+   "i": 4,
+   "world": "ghar",
+   "room": "classroom",
+   "exterior": "school",
+   "establish": true,
+   "throne": false,
+   "hour": 19.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "Medium shot of the dilapidated school room as Nripenbabu draws a chalk circle around the cot.",
+   "staging": {
+    "people": {
+     "বান্টু": {
+      "where": "on_cot",
+      "posture": "sit",
+      "holds": "book"
+     },
+     "নৃপেনবাবু": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "stick"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "damp peeling whitewash walls",
+    "hurricane lamp on desk",
+    "white chalk circle on red cement floor"
+   ],
+   "variant": 80,
+   "angle": 0
+  },
+  {
+   "i": 5,
+   "world": "ghar",
+   "room": "classroom",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 20.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "Low angle shot of Buntu looking under the high wooden cot into pitch darkness.",
+   "staging": {
+    "people": {
+     "বান্টু": {
+      "where": "on_cot",
+      "posture": "squat",
+      "holds": "book"
+     },
+     "নৃপেনবাবু": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "dark mahogany cabinet like a coffin",
+    "slate and pencil",
+    "scratching marks on floor"
+   ],
+   "variant": 7,
+   "angle": 1
+  },
+  {
+   "i": 6,
+   "world": "ghar",
+   "room": "classroom",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 20.5,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "Medium shot of Buntu shaking the heavy iron chain on the locked wooden door.",
+   "staging": {
+    "people": {
+     "বান্টু": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "নৃপেনবাবু": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "heavy iron chain on door",
+    "rusty iron nail on wall",
+    "shawl and winter bag hanging"
+   ],
+   "variant": 29,
+   "angle": 2
+  },
+  {
+   "i": 7,
+   "world": "ghar",
+   "room": "classroom",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 21.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "Close-up of Buntu's hands inspecting the stained glove on the old wooden writing desk.",
+   "staging": {
+    "people": {
+     "বান্টু": {
+      "where": "at_counter",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "নৃপেনবাবু": {
+      "where": "at_counter",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "torn diary page with red ink"
+   ],
+   "variant": 75,
+   "angle": 3
+  },
+  {
+   "i": 8,
+   "world": "ghar",
+   "room": "classroom",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 21.5,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "Medium shot of Nripenbabu holding brass tea glasses near the wooden cot.",
+   "staging": {
+    "people": {
+     "বান্টু": {
+      "where": "on_cot",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "নৃপেনবাবু": {
+      "where": "on_cot",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "two brass glasses with red tea",
+    "hollow sunken eyes",
+    "cracked wooden desk"
+   ],
+   "variant": 10,
+   "angle": 4
+  },
+  {
+   "i": 9,
+   "world": "ghar",
+   "room": "classroom",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 24.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "Close-up of the pendulum clock striking midnight as the lantern flame turns blue.",
+   "staging": {
+    "people": {
+     "বান্টু": {
+      "where": "on_cot",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "নৃপেনবাবু": {
+      "where": "on_cot",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "wall clock pointing at midnight",
+    "blue-tinted hurricane flame",
+    "muddy water puddle on floor"
+   ],
+   "variant": 32,
+   "angle": 5
+  },
+  {
+   "i": 10,
+   "world": "ghar",
+   "room": "classroom",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": null,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "Medium shot of muddy hands emerging from beneath the wooden cot, holding a nail cutter.",
+   "staging": {
+    "people": {
+     "বান্টু": {
+      "where": "on_cot",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "নৃপেনবাবু": {
+      "where": "on_cot",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "muddy skinless hands with long black nails",
+    "shiny steel nail cutter",
+    "creaking wooden bed frame"
+   ],
+   "variant": 6,
+   "angle": 0
+  },
+  {
+   "i": 11,
+   "world": "ghar",
+   "room": "classroom",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": null,
+   "weather": "storm",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "Medium shot of Buntu kicking Nripenbabu in the stomach as they struggle on the floor.",
+   "staging": {
+    "people": {
+     "বান্টু": {
+      "where": "on_floor",
+      "posture": "run",
+      "holds": "none"
+     },
+     "নৃপেনবাবু": {
+      "where": "on_floor",
+      "posture": "lie",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "winter window pane lashed by cold wind",
+    "nail cutter slipping on floor",
+    "overcoat on floor"
+   ],
+   "variant": 52,
+   "angle": 1
+  },
+  {
+   "i": 12,
+   "world": "ghar",
+   "room": "classroom",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": null,
+   "weather": "storm",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "Close-up of Buntu striking Nripenbabu's hand with the rusty iron nail cutter.",
+   "staging": {
+    "people": {
+     "বান্টু": {
+      "where": "on_cot",
+      "posture": "stand",
+      "holds": "bag"
+     },
+     "নৃপেনবাবু": {
+      "where": "on_floor",
+      "posture": "lie",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "matted wet hair and blind white eye sockets",
+    "rusty iron nail cutter in Buntu's hand",
+    "fading chalk circle"
+   ],
+   "variant": 67,
+   "angle": 2
+  },
+  {
+   "i": 13,
+   "world": "ghar",
+   "room": "classroom",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": null,
+   "weather": "storm",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "Wide shot of the dark shadow entity pulling Nripenbabu under the wooden cot.",
+   "staging": {
+    "people": {
+     "বান্টু": {
+      "where": "doorway",
+      "posture": "run",
+      "holds": "none"
+     },
+     "নৃপেনবাবু": {
+      "where": "on_floor",
+      "posture": "lie",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "mossy shadow hand grasping Nripenbabu's neck",
+    "broken chalk circle",
+    "heavy brass key on coat pocket"
+   ],
+   "variant": 21,
+   "angle": 3
+  },
+  {
+   "i": 14,
+   "world": "village_road",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": null,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "calm",
+   "camera": "Wide tracking shot of Buntu running wildly through foggy Radhanagar paddy fields.",
+   "staging": {
+    "people": {
+     "বান্টু": {
+      "where": "roadside",
+      "posture": "run",
+      "holds": "none"
+     },
+     "ঠাকুমা": {
+      "where": "roadside",
+      "posture": "walk",
+      "holds": "lantern"
+     }
+    },
+    "light": "lantern",
+    "shelter": false
+   },
+   "show": [
+    "heavy brass key in Buntu's hand",
+    "foggy winter paddy fields",
+    "villagers with lanterns rushing"
+   ],
+   "variant": 48,
+   "angle": 0
+  },
+  {
+   "i": 15,
+   "world": "ghar",
+   "room": "studio",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": null,
+   "weather": "clear",
+   "setpiece": "",
+   "shot_style": "calm",
+   "camera": "Medium shot of the radio studio at midnight under the dim crimson glow.",
+   "staging": {
+    "people": {
+     "সুব্রতবাবু": {
+      "where": "at_counter",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lamp_post",
+    "shelter": true
+   },
+   "show": [
+    "red ON AIR bulb glowing",
+    "acoustic foam walls",
+    "microphone stand in darkness"
+   ],
+   "variant": 38,
+   "angle": 0
+  }
+ ],
+ "by": "gemini",
+ "key": "caa34efd7c34094f"
+}

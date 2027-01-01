@@ -66,6 +66,13 @@
    "a31859d013c3dfd2: bamboo thicket outside"
   ]
  },
+ "red on air bulb glowing": {
+  "n": 2,
+  "examples": [
+   "caa34efd7c34094f: red ON AIR bulb glowing",
+   "caa34efd7c34094f: red ON AIR bulb glowing"
+  ]
+ },
  "wooden spinning top with jute": {
   "n": 1,
   "examples": [
@@ -1804,12 +1811,6 @@
   "n": 1,
   "examples": [
    "6510dc8b80bc89d8: golden dawn sunlight"
-  ]
- },
- "black slate on chest": {
-  "n": 1,
-  "examples": [
-   "6510dc8b80bc89d8: black slate on chest"
   ]
  }
 }

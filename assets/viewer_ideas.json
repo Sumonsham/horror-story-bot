@@ -1,5 +1,5 @@
 {
- "read_day": "2026-12-26",
+ "read_day": "2027-01-02",
  "ideas": [
   {
    "idea": "Getting trapped alone at a desolate midnight railway station",
@@ -70,6 +70,38 @@
    "day": "2026-12-26",
    "used": true,
    "used_day": "2026-12-28"
+  },
+  {
+   "idea": "A horror story about getting trapped in a foggy garden on a winter night",
+   "count": 1,
+   "day": "2027-01-02",
+   "used": true,
+   "used_day": "2027-01-02"
+  },
+  {
+   "idea": "A ghostly encounter when a wall clock starts running backwards at midnight",
+   "count": 1,
+   "day": "2027-01-02",
+   "used": true,
+   "used_day": "2027-01-02"
+  },
+  {
+   "idea": "Hearing mysterious sounds of an empty cooking pot in an isolated room at night",
+   "count": 1,
+   "day": "2027-01-02",
+   "used": false
+  },
+  {
+   "idea": "A spooky night river journey trapped in dense fog",
+   "count": 1,
+   "day": "2027-01-02",
+   "used": false
+  },
+  {
+   "idea": "Hearing anklet bells ringing from underneath the floorboards at night",
+   "count": 1,
+   "day": "2027-01-02",
+   "used": false
   }
  ]
 }
