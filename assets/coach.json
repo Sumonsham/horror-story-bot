@@ -1,5 +1,5 @@
 {
- "day": "2027-01-01",
+ "day": "2027-01-02",
  "counts": {
   "2026-11-13": {
    "yt": 4,
@@ -200,6 +200,10 @@
   "2027-01-01": {
    "yt": 30,
    "fb": 13634
+  },
+  "2027-01-02": {
+   "yt": 30,
+   "fb": 13633
   }
  },
  "openings": {
@@ -223,7 +227,8 @@
    60.0,
    61.1,
    50.0,
-   58.3
+   58.3,
+   70.0
   ],
   "place": [
    25.0,
@@ -245,9 +250,9 @@
  },
  "last_report": {
   "lines": [
-   "▶️ YouTube: 30 subscriber (+0 আজ, +8 এই সপ্তাহে)",
-   "📘 Facebook: 13634 follower (-1 আজ, -13 এই সপ্তাহে)",
-   "⏱️ ৩০ সেকেন্ড পরেও দেখছেন: প্রশ্ন 58% | জায়গা-সময় 50% | ভয়ের ঝলক 46%",
+   "▶️ YouTube: 30 subscriber (+0 আজ, +5 এই সপ্তাহে)",
+   "📘 Facebook: 13633 follower (-1 আজ, -12 এই সপ্তাহে)",
+   "⏱️ ৩০ সেকেন্ড পরেও দেখছেন: প্রশ্ন 60% | জায়গা-সময় 50% | ভয়ের ঝলক 46%",
    "📺 গড়ে ভিডিওর 6% দেখা হচ্ছে",
    "📉 বেশিরভাগ লোক চলে যান ভিডিওর ~3%-এ",
    "🏆 সেরা: ইছামতীর শেষ বাসে নিশির ডাক 🚌 (👁 319)"
@@ -259,33 +264,33 @@
   "todo": []
  },
  "doctor": {
-  "day": "2027-01-01",
+  "day": "2027-01-02",
   "rows": 20,
   "rules": [
-   "Cut story length down to 8-12 minutes maximum until average retention crosses 30%.",
-   "Hook listeners within the first 15 seconds with a sharp scary question or audio clue instead of slow voice or sound intro.",
-   "Ban repetitive words like 'পৌষ', 'শেষ', and 'নিশির ডাক' from the next five titles.",
-   "Stop publishing twice daily; post only one well-polished story every alternate day to prevent algorithm burnout."
+   "Hook the listener within the first 15 seconds with the central horrifying moment or dialogue before introducing music or backstories.",
+   "Cut story length from 20-27 minutes down to 8-12 minutes until average retention rises above 25%.",
+   "Ban the overused words 'পৌষ' and 'শেষ' from the next 5 titles; write unique, curiosity-evoking titles specific to each plot.",
+   "Reduce upload frequency from twice daily to once daily or 4 times a week to avoid algorithmic spam classification.",
+   "Include a clean Bengali title without cluttering multiple emojis and redundant hashtags in long-form video titles."
   ],
   "more": [
-   "hostel",
    "classic",
-   "highway"
+   "shohor"
   ],
   "fewer": [
-   "jongol",
    "sotti",
-   "karna"
+   "karna",
+   "jayga"
   ],
   "diagnosis_bn": [
-   "ভিডিও শুরু হতেই দর্শক চলে যাচ্ছে; অধিকাংশ ভিডিওতে মাত্র ৩% থেকে ৪% সময়েই (yt_drop_at_pct: 3-4) দর্শকরা বের হয়ে যাচ্ছে।",
-   "গড় দেখার সময় মারাত্মক কম; ১৭-২৮ মিনিটের ভিডিওতে দর্শক গড়ে মাত্র ২০ থেকে ৮০ সেকেন্ড থাকছে (yt_avg_pct প্রায় সবকটিতেই ০.৪% থেকে ৭.২%)।",
-   "টাইটেলগুলোতে অতিরিক্ত পুনরাবৃত্তি; প্রায় সব টাইটেলে 'পৌষ', 'শেষ', 'নিশির ডাক' থাকায় নতুনত্ব না পেয়ে ভিউ ৩১৯ থেকে কমে এক অঙ্কে (২-৭ ভিউ) নেমে এসেছে।",
-   "ফেসবুকে ১৩,৬৩৪ ফলোয়ার থাকলেও ভিডিওতে ভিউ আসছে না বললেই চলে (views_all বনাম yt_views প্রায় সমান, অর্থাৎ FB অরগানিক রিচ শূন্য)।"
+   "দর্শকরা ভিডিও শুরুর ৩% থেকে ৫% সময়ের মধ্যেই দেখা বন্ধ করে দিচ্ছেন (যেমন 'আনারস বাগানের' ভিডিওতে গড় ওয়াচটাইম মাত্র ৩০ সেকেন্ড বা ১.৮%)।",
+   "ভিডিও ১৭ থেকে ২৭ মিনিট লম্বা হলেও দর্শকরা গড়ে মাত্র ১৫ থেকে ৭৫ সেকেন্ড দেখছেন, ব্যতিক্রম কেবল 'হাসনাবাদ ঘাট' (১৫৫ সেকেন্ড বা ১৪.৫%)।",
+   "২৪ ডিসেম্বরের ভিডিওতে যেখানে ১৭৯-১৯২ ভিউ ছিল, ৩১ ডিসেম্বরের ভিডিওগুলোতে তা নেমে ৩ থেকে ৫ ভিউতে ঠেকেছে।",
+   "টানা প্রায় ১২টি ভিডিওর শিরোনামে একই ধরনের শব্দ ('পৌষ', 'পৌষ অমাবস্যা', 'শেষ') থাকায় টাইটেলগুলো দর্শকের কাছে একঘেয়ে ও পুনরাবৃত্তিমূলক লাগছে।"
   ],
   "policy_bn": [
-   "একই ফরম্যাট ও বারবার একই শব্দের শিরোনাম ব্যবহারের ফলে ইউটিউবের 'Repetitive / Mass-produced content' পলিসিতে পড়ার ঝুঁকি রয়েছে।",
-   "ভিডিওতে স্থির ছবির ওপর সামান্য অডিও যোগ করে ঘনঘন পোস্ট করলে ফেসবুকের 'Limited Originality of Content' নিয়মে পেজের মনিটাইজেশন বন্ধ হতে পারে।"
+   "দিনে দুটি করে ২০ মিনিটের একই কাঠামোর অডিও আপলোড করলে ইউটিউবের 'Repetitive / Mass-produced content' নিয়মে চ্যানেল বাতিল হতে পারে।",
+   "টাইটেল ও মেটাডেটায় একই শব্দের অতিরিক্ত পুনরাবৃত্তি মেটাডাটা স্প্যাম ও ফেসবুকের 'Low-effort / Unoriginal content' ফ্ল্যাগের ঝুঁকি তৈরি করে।"
   ],
   "data_enough": true
  }
