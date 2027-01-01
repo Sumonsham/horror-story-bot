@@ -1,0 +1,46 @@
+{
+ "ok": true,
+ "sets": [
+  {
+   "scene": 2,
+   "place": "misty village dirt road through paddy fields",
+   "hour": 19.5,
+   "weather": "clear",
+   "file": "set_02.jpg"
+  },
+  {
+   "scene": 3,
+   "place": "abandoned village courtyard outside mud sanctum",
+   "hour": 22.0,
+   "weather": "clear",
+   "file": "set_03.jpg"
+  },
+  {
+   "scene": 19,
+   "place": "passenger train compartment",
+   "hour": 7.0,
+   "weather": "clear",
+   "file": "set_19.jpg"
+  }
+ ],
+ "elements": {
+  "gemini": 4,
+  "procedural": 19
+ },
+ "dir": "/home/runner/work/horror-story-bot/horror-story-bot/assets/story_sets/e5c124bb4e",
+ "vehicles": [
+  "wooden passenger train"
+ ],
+ "props": [
+  "sealed brass pot",
+  "traditional palm leaf broom",
+  "clay charcoal brazier",
+  "brass oil wick lamp",
+  "woven satranji mat",
+  "low wooden chowki",
+  "rusted iron trident rod",
+  "terracotta kolshi",
+  "iron door latch"
+ ],
+ "reference": true
+}

@@ -173,5 +173,10 @@
   "at": "20:00",
   "off": 0,
   "why": "most plays at +0 min (-30 min: 0 (8), +0 min: 0 (5))"
+ },
+ "2027-01-01@14": {
+  "at": "15:30",
+  "off": 90,
+  "why": "most plays at +90 min (+90 min: 0 (3))"
  }
 }

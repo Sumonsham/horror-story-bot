@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-26T04:44",
-  "kind": "horror",
-  "score": 8.0,
-  "faults": {},
-  "notes": []
- },
- {
   "at": "2026-12-26T11:26",
   "kind": "horror",
   "score": 4.0,
@@ -155,5 +148,12 @@
    "Prompt specifies bedroom doorway, but visuals show an outdoor mud hut at night",
    "Prompt specifies morning courtyard, but the visual shows a dark nighttime bedroom"
   ]
+ },
+ {
+  "at": "2027-01-01T05:29",
+  "kind": "horror",
+  "score": 8.0,
+  "faults": {},
+  "notes": []
  }
 ]
