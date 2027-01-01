@@ -276,9 +276,9 @@
    "source_title": "Point-of-view shot",
    "url": "https://en.wikipedia.org/wiki/Point-of-view_shot",
    "day": "2026-12-20",
-   "used": 5,
+   "used": 6,
    "score": 0.0,
-   "last_used": "2026-12-27@20"
+   "last_used": "2027-01-01@14"
   },
   {
    "id": "305ebc4dee",
@@ -388,9 +388,9 @@
    "source_title": "Wikipedia: Long take",
    "url": "https://en.wikipedia.org/wiki/Long_take",
    "day": "2026-12-28",
-   "used": 2,
+   "used": 3,
    "score": 0.0,
-   "last_used": "2026-12-31@20"
+   "last_used": "2027-01-01@14"
   },
   {
    "id": "dd882dc0ef",
@@ -447,6 +447,47 @@
    "used": 1,
    "score": 0.0,
    "last_used": "2026-12-30@14"
+  },
+  {
+   "id": "af13ed7a40",
+   "kind": "colour",
+   "name": "Zenith to Horizon Chromatic Split",
+   "how": "Grade the upper sky into a dense, deep indigo-blue using cool cyan-blue midtone and highlight pushes while preserving a narrow band of muted amber-orange along the lowest horizon line. This produces a stark vertical color division between encroaching nocturnal coldness above and the final fading indirect twilight below.",
+   "check": "The sky exhibits a clear vertical color gradient progressing from dark indigo overhead down to a thin, muted warm glow anchored at the horizon.",
+   "source": "wikipedia",
+   "source_title": "Blue hour",
+   "url": "https://en.wikipedia.org/wiki/Blue_hour",
+   "day": "2027-01-01",
+   "used": 0,
+   "score": 0.0
+  },
+  {
+   "id": "181b864c97",
+   "kind": "lighting",
+   "name": "Nautical Twilight Window Beacon Punctuation",
+   "how": "Underexpose the outdoor environment beneath the soft blue ambient sky, then place an isolated high-saturation tungsten or lantern source inside an open window or door. The warm interior luminescence punches through the cool natural twilight, isolating the solitary human refuge against the vast exterior darkness.",
+   "check": "A single interior opening shines with warm orange-gold light that sharply punctures an otherwise uniformly cold blue dusk landscape.",
+   "source": "wikipedia",
+   "source_title": "Blue hour",
+   "url": "https://en.wikipedia.org/wiki/Blue_hour",
+   "day": "2027-01-01",
+   "used": 1,
+   "score": 0.0,
+   "last_used": "2027-01-01@14"
+  },
+  {
+   "id": "1a17304b85",
+   "kind": "composition",
+   "name": "Nautical Horizon Silhouette Edge Staging",
+   "how": "Frame looming figures, dilapidated structures, or isolated trees directly against the brightest lower portion of the nautical sky just after sunset. Expose for the sky's lingering indirect glow so foreground subjects register as graphic, hard-edged black cutouts without bleeding into murky shadows.",
+   "check": "Foreground elements appear as crisp black silhouettes cleanly contoured against a luminous deep-blue and twilight-tinted horizon.",
+   "source": "wikipedia",
+   "source_title": "Blue hour",
+   "url": "https://en.wikipedia.org/wiki/Blue_hour",
+   "day": "2027-01-01",
+   "used": 1,
+   "score": 0.0,
+   "last_used": "2027-01-01@14"
   }
  ],
  "days": {
@@ -573,6 +614,12 @@
   "2026-12-31": {
    "sources": [],
    "new": 0
+  },
+  "2027-01-01": {
+   "sources": [
+    "wikipedia"
+   ],
+   "new": 3
   }
  },
  "uses": {
@@ -847,6 +894,12 @@
    "71c63768cd",
    "3990e88fef",
    "7a947867ae"
+  ],
+  "2027-01-01@14": [
+   "314990e72d",
+   "181b864c97",
+   "1a17304b85",
+   "b667e2c5e1"
   ]
  },
  "studied": [
@@ -873,6 +926,8 @@
   "wiki:Long take",
   "writer:Ari Aster (Hereditary)",
   "writer:Guillermo del Toro",
-  "wiki:Negative space"
+  "wiki:Negative space",
+  "wiki:Blue hour",
+  "writer:Ritwik Ghatak"
  ]
 }
