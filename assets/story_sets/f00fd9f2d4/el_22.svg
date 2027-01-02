@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Bengali 2D TV Cartoon: Steaming Brass Tea Tumbler (Night Scene) -->
+  
+  <!-- BACKGROUND NIGHT SURFACE / WOODEN STOOL (Stands on bottom edge y=400) -->
+  <g id="night-surface">
+    <!-- Bottom Base Shadow Block -->
+    <path d="M 10 380 L 390 380 L 400 400 L 0 400 Z" fill="#0e2617" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Surface Top Plank -->
+    <path d="M 30 355 L 370 355 L 390 380 L 10 380 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Surface Plank Cel Shading Accent -->
+    <path d="M 30 355 L 180 355 L 195 380 L 10 380 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+
+  <!-- BRASS TUMBLER ASSEMBLY -->
+  <g id="brass-tumbler">
+    <!-- Tumbler Base Ring Shadow -->
+    <ellipse cx="200" cy="357" rx="66" ry="14" fill="#0e2617" stroke="#1b1410" stroke-width="5"/>
+    
+    <!-- Tumbler Base Ring -->
+    <ellipse cx="200" cy="354" rx="64" ry="12" fill="#5a4232" stroke="#1b1410" stroke-width="5"/>
+    <ellipse cx="200" cy="352" rx="58" ry="9" fill="#7a6650" stroke="#1b1410" stroke-width="5"/>
+
+    <!-- Tumbler Lower Body (Tapered) -->
+    <!-- Base Body Shape -->
+    <path d="M 142 352 L 128 275 L 272 275 L 258 352 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Lower Body Light Side (Cel Shade - Left) -->
+    <path d="M 142 352 L 128 275 L 200 275 L 200 353 Z" fill="#e67e22" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Lower Body Far Right Dark Shadow -->
+    <path d="M 238 275 L 272 275 L 258 352 L 230 352 Z" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Middle Decorative Brass Grooves / Bands (Classic Bengali/Indian Tumbler Ridges) -->
+    <!-- Lower Ridge Band -->
+    <path d="M 124 275 C 124 260, 124 260, 122 252 L 278 252 C 276 260, 276 260, 276 275 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 124 275 C 124 260, 124 260, 122 252 L 200 252 L 200 275 Z" fill="#e67e22" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 242 252 L 278 252 C 276 260, 276 260, 276 275 L 240 275 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Upper Ridge Band -->
+    <path d="M 122 252 C 122 244, 120 240, 118 234 L 282 234 C 280 240, 278 244, 278 252 Z" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 122 252 C 122 244, 120 240, 118 234 L 200 234 L 200 252 Z" fill="#e67e22" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Upper Body (Flared Upper Section) -->
+    <path d="M 118 234 L 102 175 L 298 175 L 282 234 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Upper Body Light Side (Cel Shade - Left) -->
+    <path d="M 118 234 L 102 175 L 200 175 L 200 234 Z" fill="#e67e22" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Upper Body Far Right Shadow -->
+    <path d="M 250 175 L 298 175 L 282 234 L 242 234 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Bright Brass Vertical Highlight Bar -->
+    <path d="M 145 175 L 158 175 L 168 234 L 155 234 Z" fill="#e67e22" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Tumbler Outer Flared Rim Lip -->
+    <ellipse cx="200" cy="175" rx="100" ry="20" fill="#e67e22" stroke="#1b1410" stroke-width="5"/>
+    <ellipse cx="200" cy="178" rx="94" ry="16" fill="#7a6650" stroke="#1b1410" stroke-width="5"/>
+    
+    <!-- Inner Rim & Tea Surface -->
+    <ellipse cx="200" cy="175" rx="88" ry="14" fill="#5a4232" stroke="#1b1410" stroke-width="5"/>
+    <!-- Hot Bengali Milk Tea (Cha) Surface -->
+    <ellipse cx="200" cy="176" rx="82" ry="11" fill="#64483a" stroke="#1b1410" stroke-width="4"/>
+    <ellipse cx="195" cy="177" rx="72" ry="8" fill="#e67e22" stroke="#1b1410" stroke-width="4"/>
+    
+    <!-- Tea Foam / Milk Bubbles -->
+    <ellipse cx="160" cy="178" rx="14" ry="4" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="225" cy="176" r="4" fill="#64483a" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="236" cy="177" r="3" fill="#e67e22" stroke="#1b1410" stroke-width="4"/>
+  </g>
+
+  <!-- STEAM CURLS RISING (Cartoon Stylized 2D Steam Shapes) -->
+  <g id="steam-curls">
+    <!-- Left Steam Swirl -->
+    <path d="M 140 155 C 115 130, 95 105, 115 80 C 130 60, 155 65, 145 42 C 135 25, 110 30, 105 45 C 98 62, 115 75, 95 98 C 80 118, 105 142, 125 158 Z" fill="#ffffff" stroke="#1b1410" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Left Steam Cel Shade Accent -->
+    <path d="M 115 80 C 130 60, 155 65, 145 42 C 138 32, 122 30, 115 40 C 124 55, 110 68, 102 85 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Right Steam Swirl -->
+    <path d="M 255 160 C 280 135, 298 110, 275 80 C 255 55, 280 35, 262 20 C 245 10, 232 25, 238 40 C 245 58, 222 72, 242 98 C 255 118, 238 142, 230 162 Z" fill="#ffffff" stroke="#1b1410" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Right Steam Cel Shade Accent -->
+    <path d="M 275 80 C 255 55, 280 35, 262 20 C 252 14, 240 22, 245 32 C 255 48, 235 62, 248 84 Z" fill="#0e2617" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Central Tall Steam Column -->
+    <path d="M 195 160 C 175 130, 168 100, 190 70 C 210 45, 235 50, 220 28 C 210 12, 185 12, 175 28 C 160 48, 178 68, 158 92 C 145 110, 152 140, 178 160 Z" fill="#ffffff" stroke="#1b1410" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Center Steam Cel Shade Accent -->
+    <path d="M 190 70 C 210 45, 235 50, 220 28 C 212 18, 195 16, 185 24 C 196 38, 178 52, 168 74 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Floating Top Steam Puff 1 -->
+    <path d="M 205 22 C 195 12, 210 2, 222 8 C 230 14, 220 26, 205 22 Z" fill="#ffffff" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    
+    <!-- Floating Top Steam Puff 2 -->
+    <circle cx="135" cy="25" r="9" fill="#ffffff" stroke="#1b1410" stroke-width="5"/>
+  </g>
+</svg>

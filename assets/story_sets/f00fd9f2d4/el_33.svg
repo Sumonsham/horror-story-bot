@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Old Brick School Building for Bengali 2D Cartoon (Night with Golden Mist) -->
+  
+  <!-- Main Building Wall (Red Brick) -->
+  <path d="M 40,400 L 40,160 L 360,160 L 360,400 Z" fill="#64483a" stroke="#1b1410" stroke-width="5" />
+  
+  <!-- Brick Pattern Highlights / Cel Shading for Wall -->
+  <path d="M 60,190 L 340,190 L 340,380 L 60,380 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" />
+  <path d="M 70,210 L 120,210 L 120,230 L 70,230 Z" fill="#64483a" stroke="#1b1410" stroke-width="4" />
+  <path d="M 140,210 L 190,210 L 190,230 L 140,230 Z" fill="#64483a" stroke="#1b1410" stroke-width="4" />
+  <path d="M 210,210 L 260,210 L 260,230 L 210,230 Z" fill="#64483a" stroke="#1b1410" stroke-width="4" />
+  <path d="M 280,210 L 330,210 L 330,230 L 280,230 Z" fill="#64483a" stroke="#1b1410" stroke-width="4" />
+  
+  <path d="M 70,270 L 120,270 L 120,290 L 70,290 Z" fill="#64483a" stroke="#1b1410" stroke-width="4" />
+  <path d="M 140,270 L 190,270 L 190,290 L 140,290 Z" fill="#64483a" stroke="#1b1410" stroke-width="4" />
+  <path d="M 210,270 L 260,270 L 260,290 L 210,290 Z" fill="#64483a" stroke="#1b1410" stroke-width="4" />
+  <path d="M 280,270 L 330,270 L 330,290 L 280,290 Z" fill="#64483a" stroke="#1b1410" stroke-width="4" />
+
+  <!-- Wooden Arched School Windows -->
+  <!-- Left Window -->
+  <path d="M 80,180 L 130,180 L 130,260 L 80,260 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5" />
+  <path d="M 85,185 L 125,185 L 125,255 L 85,255 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" />
+  <line x1="105" y1="185" x2="105" y2="255" stroke="#1b1410" stroke-width="4" />
+  <line x1="85" y1="220" x2="125" y2="220" stroke="#1b1410" stroke-width="4" />
+
+  <!-- Right Window -->
+  <path d="M 270,180 L 320,180 L 320,260 L 270,260 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5" />
+  <path d="M 275,185 L 315,185 L 315,255 L 275,255 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" />
+  <line x1="295" y1="185" x2="295" y2="255" stroke="#1b1410" stroke-width="4" />
+  <line x1="275" y1="220" x2="315" y2="220" stroke="#1b1410" stroke-width="4" />
+
+  <!-- Wooden School Entrance Door (Closed) -->
+  <path d="M 170,280 L 230,280 L 230,400 L 170,400 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" />
+  <path d="M 176,286 L 224,286 L 224,395 L 176,395 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" />
+  <line x1="200" y1="286" x2="200" y2="395" stroke="#1b1410" stroke-width="4" />
+  <circle cx="190" cy="345" r="5" fill="#f1c40f" stroke="#1b1410" stroke-width="3" />
+  <circle cx="210" cy="345" r="5" fill="#f1c40f" stroke="#1b1410" stroke-width="3" />
+
+  <!-- Corrugated Tin / Tiled Roof Overhang -->
+  <path d="M 20,140 L 380,140 L 360,165 L 40,165 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" />
+  <line x1="80" y1="140" x2="90" y2="165" stroke="#1b1410" stroke-width="4" />
+  <line x1="140" y1="140" x2="150" y2="165" stroke="#1b1410" stroke-width="4" />
+  <line x1="200" y1="140" x2="210" y2="165" stroke="#1b1410" stroke-width="4" />
+  <line x1="260" y1="140" x2="270" y2="165" stroke="#1b1410" stroke-width="4" />
+  <line x1="320" y1="140" x2="330" y2="165" stroke="#1b1410" stroke-width="4" />
+
+  <!-- Golden Morning Mist / Glow Layers (Atmosphere) -->
+  <path d="M 0,330 Q 100,310 200,330 T 400,330 L 400,400 L 0,400 Z" fill="#f1c40f" opacity="0.35" stroke="#1b1410" stroke-width="5" />
+  <path d="M 0,260 Q 150,230 300,260 T 400,260 L 400,360 L 0,360 Z" fill="#f1c40f" opacity="0.25" stroke="#1b1410" stroke-width="5" />
+
+  <!-- Overgrown Foliage / Bush / Vines on the Left -->
+  <path d="M 20,400 L 20,330 Q 40,320 50,340 Q 70,310 90,340 Q 110,310 130,350 L 140,400 Z" fill="#27ae60" stroke="#1b1410" stroke-width="5" />
+  <path d="M 30,400 L 30,350 Q 50,340 60,360 Q 80,330 100,370 L 120,400 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" />
+
+  <!-- Overgrown Foliage / Bush on the Right -->
+  <path d="M 380,400 L 380,340 Q 360,320 340,350 Q 320,320 300,350 Q 280,330 260,370 L 260,400 Z" fill="#27ae60" stroke="#1b1410" stroke-width="5" />
+  <path d="M 370,400 L 370,360 Q 350,340 330,370 Q 310,340 290,380 L 270,400 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" />
+
+  <!-- Separate Leaf Shapes (Rich cartoon texture) -->
+  <circle cx="55" cy="330" r="14" fill="#27ae60" stroke="#1b1410" stroke-width="4" />
+  <circle cx="85" cy="320" r="18" fill="#27ae60" stroke="#1b1410" stroke-width="4" />
+  <circle cx="115" cy="340" r="15" fill="#27ae60" stroke="#1b1410" stroke-width="4" />
+  
+  <circle cx="345" cy="335" r="16" fill="#27ae60" stroke="#1b1410" stroke-width="4" />
+  <circle cx="315" cy="325" r="14" fill="#27ae60" stroke="#1b1410" stroke-width="4" />
+  <circle cx="285" cy="345" r="17" fill="#27ae60" stroke="#1b1410" stroke-width="4" />
+
+</svg>

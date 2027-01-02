@@ -1,0 +1,638 @@
+{
+ "era": "1994",
+ "modern": true,
+ "scenes": [
+  {
+   "i": 0,
+   "world": "ghar",
+   "room": "studio",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 0.0,
+   "weather": "clear",
+   "setpiece": "",
+   "shot_style": "calm",
+   "camera": "medium shot of the narrator speaking intently into the vintage microphone under a deep red glow",
+   "staging": {
+    "people": {
+     "কথক": {
+      "where": "at_counter",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lamp_post",
+    "shelter": true
+   },
+   "show": [
+    "red ON AIR bulb glowing",
+    "soundproof acoustic foam walls",
+    "narrator sitting by the mic",
+    "dark shadows around the studio"
+   ],
+   "variant": 38,
+   "angle": 0
+  },
+  {
+   "i": 1,
+   "world": "village_courtyard",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 17.5,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "wide shot of the misty village courtyard with a warm lantern glowing on the mud veranda",
+   "staging": {
+    "people": {
+     "বান্টু": {
+      "where": "veranda",
+      "posture": "sit",
+      "holds": "book"
+     },
+     "নৃপেনবাবু": {
+      "where": "veranda",
+      "posture": "stand",
+      "holds": "lantern"
+     },
+     "ঠাকুমা": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "thick white winter fog",
+    "warm glowing hurricane lantern",
+    "math textbook open on mud veranda",
+    "boy wearing warm shawl"
+   ],
+   "variant": 5,
+   "angle": 0
+  },
+  {
+   "i": 2,
+   "world": "village_road",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 18.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "close-up on the unnatural grip of the gloved hand holding the boy's wrist on the dark path",
+   "staging": {
+    "people": {
+     "বান্টু": {
+      "where": "roadside",
+      "posture": "stand",
+      "holds": "bag"
+     },
+     "নৃপেনবাবু": {
+      "where": "roadside",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "moon",
+    "shelter": false
+   },
+   "show": [
+    "gloved hand gripping boy's wrist",
+    "blue evening fog rolling over path",
+    "shadowy trees in background"
+   ],
+   "variant": 48,
+   "angle": 0
+  },
+  {
+   "i": 3,
+   "world": "ghar",
+   "room": "kitchen",
+   "exterior": "village_courtyard",
+   "establish": true,
+   "throne": false,
+   "hour": 18.2,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium shot inside the rustic mud kitchen as the grandmother pulls the boy close by the doorway",
+   "staging": {
+    "people": {
+     "ঠাকুমা": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "diya"
+     },
+     "বান্টু": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "lamp_post",
+    "shelter": true
+   },
+   "show": [
+    "flickering mustard oil pradip",
+    "grandmother pulling boy behind door",
+    "mud wall kitchen interior"
+   ],
+   "variant": 15,
+   "angle": 0
+  },
+  {
+   "i": 4,
+   "world": "school",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 21.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "wide shot of the decaying school quarters interior with the white chalk ring on the floor",
+   "staging": {
+    "people": {
+     "নৃপেনবাবু": {
+      "where": "on_floor",
+      "posture": "squat",
+      "holds": "stick"
+     },
+     "বান্টু": {
+      "where": "on_cot",
+      "posture": "sit",
+      "holds": "book"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "damp peeling whitewash walls",
+    "chalk circle drawn around cot legs",
+    "flickering hurricane lamp on desk"
+   ],
+   "variant": 47,
+   "angle": 0
+  },
+  {
+   "i": 5,
+   "world": "school",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 21.2,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium shot focusing on the boy sitting nervously on the high wooden cot near the dark wardrobe",
+   "staging": {
+    "people": {
+     "বান্টু": {
+      "where": "on_cot",
+      "posture": "sit",
+      "holds": "book"
+     },
+     "নৃপেনবাবু": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "heavy mahogany wardrobe looking like a coffin",
+    "slate and pencil in boy's hand",
+    "dim orange lamp glow"
+   ],
+   "variant": 26,
+   "angle": 1
+  },
+  {
+   "i": 6,
+   "world": "school",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 21.5,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "low angle close-up of the boy peering into the terrifying darkness underneath the wooden cot",
+   "staging": {
+    "people": {
+     "বান্টু": {
+      "where": "on_floor",
+      "posture": "squat",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "boy kneeling by the wooden cot",
+    "pitch black void under the bed",
+    "dust particles floating in lantern beam"
+   ],
+   "variant": 36,
+   "angle": 2
+  },
+  {
+   "i": 7,
+   "world": "school",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 21.8,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium shot of the boy frantically shaking the heavy locked door while the schoolmaster watches",
+   "staging": {
+    "people": {
+     "বান্টু": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "নৃপেনবাবু": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "bag"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "heavy iron padlock on wooden door",
+    "winter shawl hanging from rusted wall nail",
+    "panicking boy shaking door chain"
+   ],
+   "variant": 86,
+   "angle": 3
+  },
+  {
+   "i": 8,
+   "world": "school",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 22.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "over-the-shoulder close shot of the diary page and stained gloves on the desk under yellow lamp light",
+   "staging": {
+    "people": {
+     "বান্টু": {
+      "where": "at_counter",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "নৃপেনবাবু": {
+      "where": "at_counter",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "old wooden writing desk",
+    "gloves stained with dark muddy patches",
+    "torn diary page with red ink writing"
+   ],
+   "variant": 23,
+   "angle": 4
+  },
+  {
+   "i": 9,
+   "world": "school",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 23.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium shot of the schoolmaster holding out a brass glass with hollow, staring eyes",
+   "staging": {
+    "people": {
+     "নৃপেনবাবু": {
+      "where": "on_cot",
+      "posture": "sit",
+      "holds": "basket"
+     },
+     "বান্টু": {
+      "where": "on_cot",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "two brass glasses with steaming red tea",
+    "sunken eyes of the schoolmaster",
+    "flickering smoky lantern"
+   ],
+   "variant": 33,
+   "angle": 5
+  },
+  {
+   "i": 10,
+   "world": "school",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 0.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "wide shot showing the chalk circle beginning to dissolve as blue light fills the decaying room",
+   "staging": {
+    "people": {
+     "বান্টু": {
+      "where": "on_cot",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "নৃপেনবাবু": {
+      "where": "on_cot",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "pendulum clock striking twelve",
+    "hurricane flame turning bluish green",
+    "puddle of pond sludge water on chalk floor"
+   ],
+   "variant": 59,
+   "angle": 0
+  },
+  {
+   "i": 11,
+   "world": "school",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 0.2,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "low close-up shot of the mud-caked clawed hands crawling out from beneath the wooden cot",
+   "staging": {
+    "people": {
+     "বান্টু": {
+      "where": "on_cot",
+      "posture": "sit",
+      "holds": "none"
+     },
+     "নৃপেনবাবু": {
+      "where": "on_cot",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "skinless muddy hands emerging under the cot",
+    "long sharpened black nail extensions",
+    "shining steel nail clipper in master's hand"
+   ],
+   "variant": 45,
+   "angle": 1
+  },
+  {
+   "i": 12,
+   "world": "school",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 0.4,
+   "weather": "storm",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "dynamic medium shot of the boy struggling violently and kicking against the lunging master",
+   "staging": {
+    "people": {
+     "বান্টু": {
+      "where": "on_cot",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "নৃপেনবাবু": {
+      "where": "on_floor",
+      "posture": "lie",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "boy kicking desperately at schoolmaster",
+    "overturned brass tea glass on floor",
+    "shaking wooden bed frame"
+   ],
+   "variant": 62,
+   "angle": 2
+  },
+  {
+   "i": 13,
+   "world": "school",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 0.6,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "close-up of the rusty iron nail clipper striking against the monstrous entity's black hand",
+   "staging": {
+    "people": {
+     "বান্টু": {
+      "where": "on_cot",
+      "posture": "squat",
+      "holds": "stick"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "matted wet hair and socketless white eyes",
+    "rusted iron nail clipper clutched in boy's hand",
+    "fading chalk dust circle on floor"
+   ],
+   "variant": 12,
+   "angle": 3
+  },
+  {
+   "i": 14,
+   "world": "school",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 0.8,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "wide shot as the dark swamp entity bypasses the boy and grabs the screaming schoolmaster by the throat",
+   "staging": {
+    "people": {
+     "নৃপেনবাবু": {
+      "where": "on_floor",
+      "posture": "lie",
+      "holds": "none"
+     },
+     "বান্টু": {
+      "where": "doorway",
+      "posture": "run",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "moss-covered shadow grabbing schoolmaster's neck",
+    "discarded heavy winter overcoat on floor",
+    "brass key gleaming near door"
+   ],
+   "variant": 14,
+   "angle": 4
+  },
+  {
+   "i": 15,
+   "world": "village_road",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 1.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "calm",
+   "camera": "tracking wide shot of the boy running desperately through the foggy paddy fields towards lantern lights",
+   "staging": {
+    "people": {
+     "বান্টু": {
+      "where": "roadside",
+      "posture": "run",
+      "holds": "bag"
+     }
+    },
+    "light": "lantern",
+    "shelter": false
+   },
+   "show": [
+    "heavy brass key in boy's shaking hand",
+    "villagers carrying lanterns through fog",
+    "vast dark paddy fields under winter sky"
+   ],
+   "variant": 48,
+   "angle": 0
+  },
+  {
+   "i": 16,
+   "world": "school",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 6.0,
+   "weather": "clear",
+   "setpiece": "",
+   "shot_style": "intimate",
+   "camera": "medium shot inside the sunlit morning room showing piles of clipped nails left on the barren floor",
+   "staging": {
+    "people": {
+     "ঠাকুমা": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "বান্টু": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "window",
+    "shelter": true
+   },
+   "show": [
+    "empty room with no blood or body",
+    "piles of clipped human nails scattered on floor",
+    "grandmother hugging crying boy tightly"
+   ],
+   "variant": 47,
+   "angle": 0
+  },
+  {
+   "i": 17,
+   "world": "ghar",
+   "room": "studio",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 2.0,
+   "weather": "clear",
+   "setpiece": "",
+   "shot_style": "calm",
+   "camera": "close-up of the microphone under the dim red studio light as the midnight broadcast concludes",
+   "staging": {
+    "people": {
+     "কথক": {
+      "where": "at_counter",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lamp_post",
+    "shelter": true
+   },
+   "show": [
+    "glowing red ON AIR bulb in silence",
+    "vintage microphone on wooden desk",
+    "dark acoustic foam walls"
+   ],
+   "variant": 38,
+   "angle": 0
+  }
+ ],
+ "by": "gemini",
+ "key": "a517d51985d70e69"
+}

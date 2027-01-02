@@ -1,0 +1,77 @@
+{
+ "ok": true,
+ "sets": [
+  {
+   "scene": 3,
+   "place": "edge of mud veranda under thatched eaves",
+   "hour": 17.5,
+   "weather": "clear",
+   "file": "set_03.jpg"
+  },
+  {
+   "scene": 5,
+   "place": "dilapidated schoolmaster bedroom quarters",
+   "hour": 18.5,
+   "weather": "clear",
+   "file": "set_05.jpg"
+  },
+  {
+   "scene": 6,
+   "place": "dilapidated schoolmaster bedroom quarters",
+   "hour": 19.5,
+   "weather": "clear",
+   "file": "set_06.jpg"
+  },
+  {
+   "scene": 8,
+   "place": "dilapidated schoolmaster bedroom quarters",
+   "hour": 20.0,
+   "weather": "clear",
+   "file": "set_08.jpg"
+  },
+  {
+   "scene": 10,
+   "place": "dilapidated schoolmaster bedroom quarters",
+   "hour": 21.0,
+   "weather": "clear",
+   "file": "set_10.jpg"
+  },
+  {
+   "scene": 11,
+   "place": "dilapidated schoolmaster bedroom quarters",
+   "hour": 0.0,
+   "weather": "clear",
+   "file": "set_11.jpg"
+  },
+  {
+   "scene": 16,
+   "place": "foggy winter paddy fields of radhanagar",
+   "hour": 0.6000000000000014,
+   "weather": "clear",
+   "file": "set_16.jpg"
+  },
+  {
+   "scene": 17,
+   "place": "village dirt path beside school yard",
+   "hour": 0.6000000000000014,
+   "weather": "clear",
+   "file": "set_17.jpg"
+  }
+ ],
+ "elements": {
+  "gemini": 12,
+  "procedural": 25
+ },
+ "dir": "/home/runner/work/horror-story-bot/horror-story-bot/assets/story_sets/f00fd9f2d4",
+ "vehicles": [],
+ "props": [
+  "hurricane lantern",
+  "brass betel nut box (paner kouto)",
+  "rusty iron nail cutter",
+  "terracotta oil lamp (pradip)",
+  "wooden takhtaposh",
+  "woolen gloves",
+  "heavy brass padlock"
+ ],
+ "reference": true
+}

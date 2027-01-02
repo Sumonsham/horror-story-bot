@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- TRADITIONAL BENGALI WOODEN BED EDGE (BASE TOUCHES Y=400) -->
+  <g id="bed-base">
+    <!-- Left Bed Leg -->
+    <rect x="20" y="310" width="45" height="90" rx="4" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="20" y="355" width="45" height="45" rx="2" fill="#0e2617" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Right Bed Leg -->
+    <rect x="335" y="310" width="45" height="90" rx="4" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="335" y="355" width="45" height="45" rx="2" fill="#0e2617" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Bed Front Wooden Rail -->
+    <rect x="0" y="330" width="400" height="60" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Bed Rail Shadow (Lower cel-shade) -->
+    <path d="M 0 365 L 400 365 L 400 390 L 0 390 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Wooden Carved Panels on Frame -->
+    <rect x="65" y="342" width="60" height="16" rx="4" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+    <rect x="170" y="342" width="60" height="16" rx="4" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+    <rect x="275" y="342" width="60" height="16" rx="4" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Bengali Kantha Quilt / Mattress Base Layer -->
+    <path d="M -10 250 C 70 240, 150 250, 230 242 C 310 236, 360 248, 410 242 L 410 335 L -10 335 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Mattress Night Shadow Cel-Tone -->
+    <path d="M -10 292 C 120 286, 260 298, 410 290 L 410 335 L -10 335 Z" fill="#0e2617" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Traditional Embroidered Kantha Trim (Vivid Terracotta #e67e22) -->
+    <path d="M -10 260 C 100 250, 250 260, 410 253 L 410 276 C 250 283, 100 273, -10 283 Z" fill="#e67e22" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Kantha Stitch Pattern Elements -->
+    <polygon points="35,263 45,275 25,275" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="95,260 105,272 85,272" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="155,262 165,274 145,274" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="215,260 225,272 205,272" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="275,261 285,273 265,273" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="335,259 345,271 325,271" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+
+  <!-- BENGALI SLATE WRITING TABLET (RESTING TILTED ON BED EDGE) -->
+  <g id="slate-tablet" transform="translate(195, 180) rotate(-8)">
+    
+    <!-- Outer Wooden Frame Drop Cel-Shadow -->
+    <rect x="-106" y="-142" width="212" height="274" rx="14" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Main Wooden Frame Surface -->
+    <rect x="-100" y="-146" width="200" height="266" rx="12" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Inner Wooden Frame Bevel Tone -->
+    <rect x="-88" y="-134" width="176" height="242" rx="8" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Corner Joinery Wooden Pegs & Lines -->
+    <polygon points="-100,-115 -70,-146 -64,-140 -94,-109" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="-82" cy="-128" r="5" fill="#e67e22" stroke="#1b1410" stroke-width="3"/>
+
+    <polygon points="100,-115 70,-146 64,-140 94,-109" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="82" cy="-128" r="5" fill="#e67e22" stroke="#1b1410" stroke-width="3"/>
+
+    <polygon points="-100,95 -70,124 -64,118 -94,89" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="-82" cy="108" r="5" fill="#e67e22" stroke="#1b1410" stroke-width="3"/>
+
+    <polygon points="100,95 70,124 64,118 94,89" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="82" cy="108" r="5" fill="#e67e22" stroke="#1b1410" stroke-width="3"/>
+
+    <!-- Frame Hanger Hole -->
+    <circle cx="0" cy="-133" r="8" fill="#0e2617" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Hanging Jute Thread Loop -->
+    <path d="M -7 -136 C -16 -165, -8 -185, 0 -192 C 8 -185, 16 -165, 7 -136 Z" fill="#e67e22" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- BLACK STONE SLATE SURFACE -->
+    <rect x="-68" y="-110" width="136" height="194" rx="5" fill="#1e252e" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Slate Stone Bottom Cel-Shade -->
+    <path d="M -68 10 L 68 -32 L 68 79 C 68 82, 65 84, 62 84 L -62 84 C -65 84, -68 82, -68 79 Z" fill="#12171d" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- CHALK PRACTICE LINES & DRAWINGS -->
+    <!-- Chalk Rule Guide Lines -->
+    <rect x="-58" y="-82" width="116" height="3" fill="#607685" stroke="#1b1410" stroke-width="3" rx="1"/>
+    <rect x="-58" y="-42" width="116" height="3" fill="#607685" stroke="#1b1410" stroke-width="3" rx="1"/>
+    <rect x="-58" y="-2" width="116" height="3" fill="#607685" stroke="#1b1410" stroke-width="3" rx="1"/>
+    <rect x="-58" y="38" width="116" height="3" fill="#607685" stroke="#1b1410" stroke-width="3" rx="1"/>
+
+    <!-- Chalk Sun Motif -->
+    <circle cx="-35" cy="-62" r="10" fill="#d2e3ed" stroke="#1b1410" stroke-width="4"/>
+    <polygon points="-35,-78 -32,-73 -38,-73" fill="#d2e3ed" stroke="#1b1410" stroke-width="3"/>
+    <polygon points="-35,-46 -32,-51 -38,-51" fill="#d2e3ed" stroke="#1b1410" stroke-width="3"/>
+    <polygon points="-51,-62 -46,-59 -46,-65" fill="#d2e3ed" stroke="#1b1410" stroke-width="3"/>
+    <polygon points="-19,-62 -24,-59 -24,-65" fill="#d2e3ed" stroke="#1b1410" stroke-width="3"/>
+
+    <!-- Chalk Lotus Motif -->
+    <path d="M 26 -30 C 16 -14, 36 -14, 26 -30 Z" fill="#d2e3ed" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 26 -30 C 6 -24, 16 -4, 26 -30 Z" fill="#b0c6d4" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 26 -30 C 46 -24, 36 -4, 26 -30 Z" fill="#b0c6d4" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Practice Curves / Alphabetic Strokes -->
+    <path d="M -46 -10 Q -32 -26 -16 -10 T 14 -10" fill="#202730" stroke="#1b1410" stroke-width="6" stroke-linecap="round"/>
+    <path d="M -46 -10 Q -32 -26 -16 -10 T 14 -10" fill="#d2e3ed" stroke="#d2e3ed" stroke-width="3" stroke-linecap="round"/>
+
+    <path d="M -40 22 Q -25 6 -10 22 Q 5 38 20 22" fill="#202730" stroke="#1b1410" stroke-width="6" stroke-linecap="round"/>
+    <path d="M -40 22 Q -25 6 -10 22 Q 5 38 20 22" fill="#b0c6d4" stroke="#b0c6d4" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Geometric Practice Shapes -->
+    <polygon points="-30,48 -10,74 -50,74" fill="#b0c6d4" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="28" cy="61" r="13" fill="#d2e3ed" stroke="#1b1410" stroke-width="4"/>
+  </g>
+
+  <!-- CHALK STICK ("KHORI MAATI") RESTING ON MATTRESS -->
+  <g id="chalk-stick" transform="translate(315, 270) rotate(22)">
+    <!-- String tying chalk -->
+    <path d="M -35 -25 C -20 -10, -10 0, -3 8 L 2 4 C -5 -4, -15 -14, -30 -29 Z" fill="#e67e22" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <!-- White Chalk Cylinder -->
+    <rect x="-7" y="-22" width="14" height="44" rx="4" fill="#f0f7fb" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Chalk Tip Cel-Shadow -->
+    <path d="M -7 10 L 7 10 L 5 20 L -5 20 Z" fill="#b8cbd7" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+</svg>

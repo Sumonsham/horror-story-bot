@@ -31,6 +31,14 @@
    "a31859d013c3dfd2: cloth bundle"
   ]
  },
+ "red on air bulb glowing": {
+  "n": 3,
+  "examples": [
+   "caa34efd7c34094f: red ON AIR bulb glowing",
+   "caa34efd7c34094f: red ON AIR bulb glowing",
+   "a517d51985d70e69: red ON AIR bulb glowing"
+  ]
+ },
  "sal leaf package": {
   "n": 2,
   "examples": [
@@ -64,13 +72,6 @@
   "examples": [
    "a31859d013c3dfd2: bamboo thicket outside",
    "a31859d013c3dfd2: bamboo thicket outside"
-  ]
- },
- "red on air bulb glowing": {
-  "n": 2,
-  "examples": [
-   "caa34efd7c34094f: red ON AIR bulb glowing",
-   "caa34efd7c34094f: red ON AIR bulb glowing"
   ]
  },
  "wooden spinning top with jute": {

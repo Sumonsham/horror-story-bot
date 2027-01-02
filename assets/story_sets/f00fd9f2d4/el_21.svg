@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- BACKGROUND NIGHT SHADOW UNDER COT -->
+  <g id="under-cot-shadow">
+    <polygon points="0,335 285,335 345,400 0,400" fill="#0e2617" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+
+  <!-- TAKHTAPOSH WOODEN CORNER LEG (PAYE) -->
+  <g id="cot-leg">
+    <!-- Base block touching y=400 -->
+    <polygon points="270,330 340,330 350,400 270,400" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Leg Cel-shade (Night Side) -->
+    <polygon points="310,330 340,330 350,400 315,400" fill="#0e2617" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Turned Leg - Lower Ring -->
+    <rect x="265" y="305" width="80" height="25" rx="5" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="305" y="305" width="40" height="25" rx="2" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Turned Leg - Sphere Knob -->
+    <ellipse cx="305" cy="275" rx="42" ry="30" fill="#7a6650" stroke="#1b1410" stroke-width="5"/>
+    <!-- Sphere Shadow -->
+    <path d="M 305,245 A 42,30 0 0,1 347,275 A 42,30 0 0,1 305,305 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5"/>
+
+    <!-- Turned Leg - Upper Joint -->
+    <rect x="268" y="225" width="74" height="20" rx="4" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+
+  <!-- COT FRAME APRON (FRONT & SIDE BOARDS) -->
+  <g id="cot-frame">
+    <!-- Front Apron Board -->
+    <polygon points="0,255 285,255 285,335 0,335" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Front Apron Cel-Shade (Bottom Half) -->
+    <polygon points="0,295 285,295 285,335 0,335" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Side Apron Board (Perspective extending right) -->
+    <polygon points="285,255 400,215 400,285 285,335" fill="#3a271d" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="285,295 400,250 400,285 285,335" fill="#0e2617" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Corner Joint Plate / Carving Detail -->
+    <rect x="268" y="255" width="20" height="80" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+
+  <!-- COT TOP PLANKS (TAKHTA SURFACE) -->
+  <g id="cot-planks">
+    <!-- Plank 3 (Back) -->
+    <polygon points="0,170 240,170 400,130 400,155 255,195 0,195" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="240,170 400,130 400,155 255,195" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Plank 2 (Middle) -->
+    <polygon points="0,195 255,195 400,155 400,185 270,225 0,225" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="255,195 400,155 400,185 270,225" fill="#0e2617" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Plank 1 (Front edge) -->
+    <polygon points="0,225 270,225 400,185 400,215 285,255 0,255" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Plank 1 Highlight edge -->
+    <polygon points="0,225 270,225 285,235 0,235" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+
+  <!-- TRADITIONAL BENGALI GAMCHA (CHECKERED CLOTH DRAPED ON COT) -->
+  <g id="gamcha-cloth">
+    <!-- Main Folded Cloth Body -->
+    <path d="M 30,220 L 155,205 L 175,270 L 145,290 L 120,275 L 20,285 Z" fill="#c0392b" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Overhanging Draped Corner -->
+    <path d="M 20,285 L 120,275 L 110,315 L 15,310 Z" fill="#962d22" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Gamcha Checkered Stripes -->
+    <polygon points="50,217 70,215 85,280 65,282" fill="#e67e22" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="100,212 120,210 135,275 115,277" fill="#e67e22" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="25,240 160,225 165,242 27,257" fill="#f39c12" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Night Shadow on Cloth -->
+    <path d="M 120,208 L 155,205 L 175,270 L 150,280 Z" fill="#0e2617" opacity="0.4" stroke="#1b1410" stroke-width="4"/>
+  </g>
+
+  <!-- BRASS TUMBLER 1 (LEFT / BACK) -->
+  <g id="tea-tumbler-1">
+    <!-- Shadow on wood/cloth -->
+    <ellipse cx="205" cy="198" rx="26" ry="10" fill="#0e2617" stroke="#1b1410" stroke-width="5"/>
+
+    <!-- Tumbler Base Rim -->
+    <path d="M 188,194 L 222,194 L 225,199 L 185,199 Z" fill="#d35400" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Tumbler Body -->
+    <path d="M 183,135 L 188,194 L 222,194 L 227,135 Z" fill="#e67e22" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Body Cel-Shade (Right Dark Side) -->
+    <path d="M 205,135 L 205,194 L 222,194 L 227,135 Z" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Decorative Brass Ribbed Bands -->
+    <path d="M 184,152 L 226,152 L 225,160 L 185,160 Z" fill="#f39c12" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 205,152 L 226,152 L 225,160 L 205,160 Z" fill="#d35400" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Top Rim Outer -->
+    <ellipse cx="205" cy="135" rx="22" ry="7" fill="#f39c12" stroke="#1b1410" stroke-width="5"/>
+
+    <!-- Tea Liquid Inside -->
+    <ellipse cx="205" cy="135" rx="18" ry="5" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+    <!-- Milk Tea Surface Highlight -->
+    <ellipse cx="203" cy="135" rx="14" ry="3.5" fill="#e67e22" stroke="#1b1410" stroke-width="4"/>
+  </g>
+
+  <!-- BRASS TUMBLER 2 (RIGHT / FRONT - LARGER) -->
+  <g id="tea-tumbler-2">
+    <!-- Shadow on wood -->
+    <ellipse cx="120" cy="218" rx="32" ry="12" fill="#0e2617" stroke="#1b1410" stroke-width="5"/>
+
+    <!-- Base Ring -->
+    <path d="M 98,212 L 142,212 L 146,219 L 94,219 Z" fill="#d35400" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Main Body -->
+    <path d="M 92,142 L 98,212 L 142,212 L 148,142 Z" fill="#e67e22" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Body Cel-Shade (Right Dark Side) -->
+    <path d="M 120,142 L 120,212 L 142,212 L 148,142 Z" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Night Ambient Reflective Shadow -->
+    <path d="M 134,142 L 134,212 L 142,212 L 148,142 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Decorative Brass Ribbed Bands -->
+    <path d="M 93,162 L 147,162 L 146,172 L 94,172 Z" fill="#f39c12" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 120,162 L 147,162 L 146,172 L 120,172 Z" fill="#d35400" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Top Rim Lip -->
+    <ellipse cx="120" cy="142" rx="28" ry="9" fill="#f39c12" stroke="#1b1410" stroke-width="5"/>
+
+    <!-- Tea Liquid Inside -->
+    <ellipse cx="120" cy="142" rx="23" ry="7" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+    <!-- Hot Bengali Milk Tea Layer -->
+    <ellipse cx="118" cy="142" rx="18" ry="5" fill="#e67e22" stroke="#1b1410" stroke-width="4"/>
+    <ellipse cx="115" cy="142" rx="10" ry="3" fill="#f39c12" stroke="#1b1410" stroke-width="4"/>
+  </g>
+
+  <!-- STEAM RISING FROM TEA TUMBLERS (2D CARTOON STYLE) -->
+  <g id="steam-wisps">
+    <!-- Steam 1 (Tumbler 1) -->
+    <path d="M 205,125 
+             C 190,105 220,90 205,70 
+             C 190,50 215,35 200,20 
+             C 215,30 205,45 220,65 
+             C 235,85 210,105 215,125 Z" 
+          fill="#e0e6ed" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+
+    <!-- Steam 1 Cel-Shade Tone -->
+    <path d="M 205,125 
+             C 195,110 215,95 205,70 
+             C 200,58 208,45 200,20 
+             C 205,30 205,45 220,65 
+             C 228,78 212,105 215,125 Z" 
+          fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Steam 2 (Tumbler 2 - Main Foreground) -->
+    <path d="M 115,132 
+             C 95,105 135,85 110,55 
+             C 90,30 125,15 115,5 
+             C 135,20 115,40 135,65 
+             C 155,90 120,110 130,132 Z" 
+          fill="#e0e6ed" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+
+    <!-- Steam 2 Cel-Shade Tone -->
+    <path d="M 115,132 
+             C 102,115 125,95 110,55 
+             C 100,40 118,22 115,5 
+             C 125,20 115,40 135,65 
+             C 145,78 122,110 130,132 Z" 
+          fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Small Extra Steam Puff -->
+    <circle cx="100" cy="50" r="7" fill="#e0e6ed" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="225" cy="40" r="6" fill="#e0e6ed" stroke="#1b1410" stroke-width="4"/>
+  </g>
+</svg>

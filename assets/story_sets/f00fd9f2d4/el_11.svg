@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Main Wall Group -->
+  <g id="mud-wall-element">
+    
+    <!-- Exposed Mud Wall Base Structure -->
+    <path d="M 45 400 L 52 95 L 348 95 L 355 400 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+    
+    <!-- Mud Wall Cel-Shade (Night Shadow Left Side) -->
+    <path d="M 45 400 L 52 95 L 180 95 L 165 400 Z" fill="#422f23" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+
+    <!-- Exposed Terracotta Bricks in Wall Cavities -->
+    <!-- Cavity 1 (Upper Left Peeled Area) -->
+    <path d="M 75 135 L 145 130 L 160 210 L 80 225 Z" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="85" y="142" width="28" height="14" rx="3" fill="#e67e22" stroke="#1b1410" stroke-width="4"/>
+    <rect x="118" y="140" width="24" height="14" rx="3" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+    <rect x="92" y="161" width="30" height="14" rx="3" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+    <rect x="126" y="159" width="25" height="14" rx="3" fill="#e67e22" stroke="#1b1410" stroke-width="4"/>
+    <rect x="83" y="180" width="26" height="14" rx="3" fill="#e67e22" stroke="#1b1410" stroke-width="4"/>
+    <rect x="114" y="178" width="32" height="14" rx="3" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+    <rect x="95" y="199" width="30" height="14" rx="3" fill="#e67e22" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Cavity 2 (Lower Right Peeled Area) -->
+    <path d="M 230 220 L 325 210 L 335 320 L 240 335 Z" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="245" y="225" width="32" height="15" rx="3" fill="#e67e22" stroke="#1b1410" stroke-width="4"/>
+    <rect x="282" y="222" width="35" height="15" rx="3" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+    <rect x="238" y="245" width="30" height="15" rx="3" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+    <rect x="273" y="243" width="34" height="15" rx="3" fill="#e67e22" stroke="#1b1410" stroke-width="4"/>
+    <rect x="312" y="241" width="16" height="15" rx="2" fill="#e67e22" stroke="#1b1410" stroke-width="4"/>
+    <rect x="250" y="265" width="36" height="15" rx="3" fill="#e67e22" stroke="#1b1410" stroke-width="4"/>
+    <rect x="291" y="263" width="32" height="15" rx="3" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+    <rect x="242" y="285" width="32" height="15" rx="3" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+    <rect x="279" y="283" width="36" height="15" rx="3" fill="#e67e22" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Traditional Bengali Mud Wall Niche (Khop) -->
+    <path d="M 185 140 C 185 115 225 115 225 140 L 225 185 L 185 185 Z" fill="#281a12" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 180 185 L 230 185 L 233 193 L 177 193 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Small Terracotta Lamp (Pradip) inside Niche -->
+    <path d="M 196 185 C 193 175 215 175 212 185 Z" fill="#e67e22" stroke="#1b1410" stroke-width="4"/>
+    <path d="M 204 174 C 204 168 209 166 209 163 C 206 168 201 170 204 174 Z" fill="#e67e22" stroke="#1b1410" stroke-width="3"/>
+
+    <!-- Main Peeling Whitewash Plaster Layer -->
+    <!-- Plaster Cel-Shadow Base -->
+    <path d="M 47 400 L 52 95 L 348 95 L 355 400 
+             L 340 400 L 338 325 L 328 325 L 320 205 L 225 215 L 230 135 L 180 135 L 170 220 L 163 215 L 148 125 L 70 130 L 60 400 Z" 
+          fill="#8e8675" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Top Main Whitewash Body (Aged Night Tint Whitewash) -->
+    <path d="M 48 95 
+             L 348 95 
+             L 353 310 
+             L 332 322 
+             L 322 212 
+             L 238 222 
+             L 228 208 
+             L 228 138 
+             L 182 138 
+             L 168 212 
+             L 155 215 
+             L 142 132 
+             L 78 138 
+             L 68 232 
+             L 50 240 Z" 
+          fill="#b8af9c" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Lower Whitewash Plaster Section -->
+    <path d="M 46 270 L 62 260 L 75 350 L 52 400 Z" fill="#b8af9c" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 160 400 L 175 260 L 225 250 L 235 400 Z" fill="#b8af9c" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 160 400 L 175 260 L 195 256 L 185 400 Z" fill="#8e8675" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Peeling Plaster Flakes / Curled Edges -->
+    <polygon points="78,138 90,148 74,152" fill="#d4cbba" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="142,132 130,145 148,148" fill="#d4cbba" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="168,212 180,222 160,225" fill="#d4cbba" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="238,222 225,232 242,238" fill="#d4cbba" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="332,322 318,328 330,335" fill="#d4cbba" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="62,260 72,272 58,276" fill="#d4cbba" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Cracks in Whitewash Surface -->
+    <polyline points="290,95 280,125 295,145 288,170" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="110,95 115,115 105,128" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="200,260 210,290 202,320" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Night Damp Wall Stains (Olive Green & Deep Water Marks) -->
+    <!-- Damp Trickles from Roof & Cavities -->
+    <path d="M 90 95 Q 85 140 100 170 Q 95 200 90 225 L 104 225 Q 110 190 102 165 Q 112 130 104 95 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 260 95 Q 268 150 255 190 L 268 190 Q 282 145 274 95 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 310 95 Q 315 140 325 180 L 335 180 Q 325 135 322 95 Z" fill="#0e2617" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 148 215 Q 140 280 152 340 L 162 340 Q 150 275 158 215 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Large Damp Patches -->
+    <path d="M 52 220 Q 75 210 80 240 Q 70 265 52 255 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 315 280 Q 345 270 348 310 Q 325 330 310 305 Z" fill="#0e2617" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Overlapping Moss Patches (Base & Corners) -->
+    <!-- Dark Moss Base Layer (#0e2617) -->
+    <path d="M 35 400 
+             Q 30 350 55 340 
+             Q 70 320 95 335 
+             Q 120 310 145 330 
+             Q 175 300 205 325 
+             Q 235 295 270 320 
+             Q 300 300 330 325 
+             Q 360 315 365 400 Z" 
+          fill="#0e2617" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Olive Green Moss Foreground Layer (#284c3a) -->
+    <path d="M 35 400 
+             Q 40 365 65 355 
+             Q 80 345 105 358 
+             Q 130 335 155 350 
+             Q 180 325 215 345 
+             Q 245 320 275 340 
+             Q 310 325 335 345 
+             Q 360 340 365 400 Z" 
+          fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Individual Moss Tufts / Clumps -->
+    <circle cx="65" cy="355" r="14" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="80" cy="365" r="10" fill="#0e2617" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="140" cy="340" r="16" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="158" cy="352" r="12" fill="#0e2617" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="225" cy="335" r="18" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="285" cy="335" r="15" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="302" cy="348" r="11" fill="#0e2617" stroke="#1b1410" stroke-width="4"/>
+    <circle cx="342" cy="342" r="16" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Small Moss Clusters growing in wall cracks -->
+    <path d="M 165 215 C 158 205 175 195 180 210 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+    <path d="M 235 215 C 228 205 245 198 248 212 Z" fill="#0e2617" stroke="#1b1410" stroke-width="4"/>
+    <path d="M 125 135 C 120 125 135 120 138 132 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+    <path d="M 322 315 C 315 305 330 300 332 312 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Top Roof Coping (Bengali Rural Mud House Overhang / Thatch Edge) -->
+    <!-- Shadow under Roof overhang -->
+    <path d="M 30 102 L 370 102 L 360 116 L 40 116 Z" fill="#1b1410" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    
+    <!-- Main Thatch / Bamboo Edge Beam -->
+    <path d="M 25 80 
+             Q 100 92 200 88 
+             Q 300 92 375 80 
+             L 385 105 
+             Q 290 115 200 110 
+             Q 110 115 15 105 Z" 
+          fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Roof Edge Cel Shade Layer -->
+    <path d="M 25 80 
+             Q 100 92 200 88 
+             Q 300 92 375 80 
+             L 378 93 
+             Q 295 102 200 98 
+             Q 105 102 20 93 Z" 
+          fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Thatch Straw Fringe Overhang Details -->
+    <polygon points="30,103 42,122 50,104" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="65,104 78,125 85,105" fill="#e67e22" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="105,105 115,124 125,106" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="145,106 158,126 166,107" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="185,107 195,128 205,107" fill="#e67e22" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="225,107 238,125 245,106" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="265,106 275,127 285,105" fill="#e67e22" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="305,105 318,124 326,104" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="340,103 352,121 360,102" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Bamboo Binding Ribbing Lines on Roof Top -->
+    <line x1="75" y1="86" x2="70" y2="106" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+    <line x1="150" y1="89" x2="148" y2="108" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+    <line x1="245" y1="89" x2="247" y2="108" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+    <line x1="325" y1="86" x2="330" y2="105" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+
+  </g>
+</svg>

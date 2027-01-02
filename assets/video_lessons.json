@@ -1,27 +1,5 @@
 [
  {
-  "at": "2026-12-27T05:29",
-  "kind": "horror",
-  "score": 4.0,
-  "faults": {
-   "background": 3,
-   "frame": 2,
-   "scale": 2,
-   "story": 1,
-   "weather": 1
-  },
-  "notes": [
-   "Objects floating with no proper background context for pump-shed.",
-   "Legs are awkwardly cut off at the top edge of the frame.",
-   "Missing the actual ghost figure described in the narration.",
-   "The backpack/stove object looks oddly sized on the floor.",
-   "Lower body shot without showing the hanging ghost described.",
-   "Plain background doesn't match the canal bank setting.",
-   "Rain effect shown indoors or incorrectly for the scene.",
-   "Background doesn't match the narration of the canal scene."
-  ]
- },
- {
   "at": "2026-12-27T12:18",
   "kind": "horror",
   "score": 8.0,
@@ -142,5 +120,18 @@
   "score": 8.0,
   "faults": {},
   "notes": []
+ },
+ {
+  "at": "2027-01-02T05:21",
+  "kind": "horror",
+  "score": 8.0,
+  "faults": {
+   "broken": 3
+  },
+  "notes": [
+   "Empty background frame without any characters or proper scene elements",
+   "Empty background frame showing only floor and gloves without context",
+   "Empty background frame showing only tea glasses on floor"
+  ]
  }
 ]
