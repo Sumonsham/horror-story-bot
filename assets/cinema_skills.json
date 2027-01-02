@@ -192,9 +192,9 @@
    "source_title": "Dutch angle",
    "url": "https://en.wikipedia.org/wiki/Dutch_angle",
    "day": "2026-12-16",
-   "used": 7,
+   "used": 8,
    "score": 0.0,
-   "last_used": "2026-12-30@14"
+   "last_used": "2027-01-02@20"
   },
   {
    "id": "20e52cfd28",
@@ -416,9 +416,9 @@
    "source_title": "Negative space",
    "url": "https://en.wikipedia.org/wiki/Negative_space",
    "day": "2026-12-30",
-   "used": 1,
+   "used": 2,
    "score": 0.0,
-   "last_used": "2026-12-30@14"
+   "last_used": "2027-01-02@20"
   },
   {
    "id": "88dd79a520",
@@ -430,9 +430,9 @@
    "source_title": "Negative space",
    "url": "https://en.wikipedia.org/wiki/Negative_space",
    "day": "2026-12-30",
-   "used": 1,
+   "used": 2,
    "score": 0.0,
-   "last_used": "2026-12-30@14"
+   "last_used": "2027-01-02@20"
   },
   {
    "id": "e6f6507974",
@@ -444,9 +444,9 @@
    "source_title": "Negative space",
    "url": "https://en.wikipedia.org/wiki/Negative_space",
    "day": "2026-12-30",
-   "used": 1,
+   "used": 2,
    "score": 0.0,
-   "last_used": "2026-12-30@14"
+   "last_used": "2027-01-02@20"
   },
   {
    "id": "af13ed7a40",
@@ -917,6 +917,12 @@
    "be094be717",
    "0a6fe4e6d8",
    "4ffb461061"
+  ],
+  "2027-01-02@20": [
+   "59c4a1505b",
+   "88dd79a520",
+   "2cebbee601",
+   "e6f6507974"
   ]
  },
  "studied": [
