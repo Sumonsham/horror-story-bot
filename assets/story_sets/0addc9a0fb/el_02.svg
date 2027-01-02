@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Bengali Club Room Facade (Night) -->
+
+  <!-- Foundation & Concrete Plinth Base -->
+  <path d="M 25 370 L 375 370 L 385 400 L 15 400 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <line x1="20" y1="382" x2="380" y2="382" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Dull Red-Brick Lower Wall Base Structure -->
+  <rect x="40" y="180" width="320" height="190" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Cel-Shade Shadow on Lower Wall Right Side -->
+  <path d="M 320 180 L 360 180 L 360 370 L 320 370 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Individual Brick Shapes -->
+  <!-- Row 1 -->
+  <rect x="52" y="195" width="42" height="18" rx="2" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+  <rect x="104" y="195" width="22" height="18" rx="2" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+  <rect x="274" y="195" width="38" height="18" rx="2" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+  <rect x="322" y="195" width="26" height="18" rx="2" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Row 2 -->
+  <rect x="48" y="223" width="25" height="18" rx="2" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+  <rect x="83" y="223" width="43" height="18" rx="2" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+  <rect x="274" y="223" width="30" height="18" rx="2" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+  <rect x="314" y="223" width="36" height="18" rx="2" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Row 3 -->
+  <rect x="52" y="251" width="40" height="18" rx="2" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+  <rect x="102" y="251" width="24" height="18" rx="2" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+  <rect x="274" y="251" width="44" height="18" rx="2" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+  <rect x="328" y="251" width="22" height="18" rx="2" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Row 4 -->
+  <rect x="48" y="279" width="30" height="18" rx="2" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+  <rect x="88" y="279" width="38" height="18" rx="2" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+  <rect x="274" y="279" width="32" height="18" rx="2" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+  <rect x="316" y="279" width="34" height="18" rx="2" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Row 5 (Below window level) -->
+  <rect x="52" y="340" width="38" height="18" rx="2" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+  <rect x="100" y="340" width="44" height="18" rx="2" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+  <rect x="154" y="340" width="42" height="18" rx="2" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+  <rect x="206" y="340" width="40" height="18" rx="2" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+  <rect x="256" y="340" width="44" height="18" rx="2" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+  <rect x="310" y="340" width="38" height="18" rx="2" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Corrugated Tin Upper Wall Section -->
+  <rect x="40" y="80" width="320" height="100" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  
+  <!-- Tin Wall Shadow Right -->
+  <rect x="300" y="80" width="60" height="100" fill="#183a2b" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Vertical Corrugation Flutes (Tin Sheet Ribs) -->
+  <line x1="65" y1="80" x2="65" y2="180" stroke="#183a2b" stroke-width="6"/>
+  <line x1="65" y1="80" x2="65" y2="180" stroke="#1b1410" stroke-width="4"/>
+  <line x1="95" y1="80" x2="95" y2="180" stroke="#183a2b" stroke-width="6"/>
+  <line x1="95" y1="80" x2="95" y2="180" stroke="#1b1410" stroke-width="4"/>
+  <line x1="125" y1="80" x2="125" y2="180" stroke="#183a2b" stroke-width="6"/>
+  <line x1="125" y1="80" x2="125" y2="180" stroke="#1b1410" stroke-width="4"/>
+  <line x1="155" y1="80" x2="155" y2="180" stroke="#183a2b" stroke-width="6"/>
+  <line x1="155" y1="80" x2="155" y2="180" stroke="#1b1410" stroke-width="4"/>
+  <line x1="185" y1="80" x2="185" y2="180" stroke="#183a2b" stroke-width="6"/>
+  <line x1="185" y1="80" x2="185" y2="180" stroke="#1b1410" stroke-width="4"/>
+  <line x1="215" y1="80" x2="215" y2="180" stroke="#183a2b" stroke-width="6"/>
+  <line x1="215" y1="80" x2="215" y2="180" stroke="#1b1410" stroke-width="4"/>
+  <line x1="245" y1="80" x2="245" y2="180" stroke="#183a2b" stroke-width="6"/>
+  <line x1="245" y1="80" x2="245" y2="180" stroke="#1b1410" stroke-width="4"/>
+  <line x1="275" y1="80" x2="275" y2="180" stroke="#183a2b" stroke-width="6"/>
+  <line x1="275" y1="80" x2="275" y2="180" stroke="#1b1410" stroke-width="4"/>
+  <line x1="335" y1="80" x2="335" y2="180" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Horizontal Batten / Tin-to-Brick Joint Strip -->
+  <rect x="35" y="174" width="330" height="12" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Overhanging Sloped Corrugated Tin Roof Eave -->
+  <polygon points="15,70 385,70 395,98 5,98" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Roof Eave Cel-Shade Underbelly -->
+  <polygon points="5,98 395,98 390,108 10,108" fill="#183a2b" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Corrugated Roof Flutes (Angled) -->
+  <line x1="45" y1="70" x2="35" y2="98" stroke="#1b1410" stroke-width="5"/>
+  <line x1="85" y1="70" x2="75" y2="98" stroke="#1b1410" stroke-width="5"/>
+  <line x1="125" y1="70" x2="115" y2="98" stroke="#1b1410" stroke-width="5"/>
+  <line x1="165" y1="70" x2="155" y2="98" stroke="#1b1410" stroke-width="5"/>
+  <line x1="205" y1="70" x2="195" y2="98" stroke="#1b1410" stroke-width="5"/>
+  <line x1="245" y1="70" x2="235" y2="98" stroke="#1b1410" stroke-width="5"/>
+  <line x1="285" y1="70" x2="275" y2="98" stroke="#1b1410" stroke-width="5"/>
+  <line x1="325" y1="70" x2="315" y2="98" stroke="#1b1410" stroke-width="5"/>
+  <line x1="365" y1="70" x2="355" y2="98" stroke="#1b1410" stroke-width="5"/>
+
+  <!-- Top Roof Ridge Cap -->
+  <polygon points="25,48 375,48 385,70 15,70" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Ridge Shadow Right -->
+  <polygon points="310,48 375,48 385,70 320,70" fill="#183a2b" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Twin Wooden Shutters Frame -->
+  <rect x="135" y="175" width="130" height="145" fill="#1b1410" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Shutter Reveal/Ledge -->
+  <rect x="140" y="180" width="120" height="135" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Left Shutter -->
+  <rect x="144" y="184" width="54" height="127" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Left Shutter Planks & Z-Brace -->
+  <line x1="162" y1="184" x2="162" y2="311" stroke="#1b1410" stroke-width="4"/>
+  <line x1="180" y1="184" x2="180" y2="311" stroke="#1b1410" stroke-width="4"/>
+  <polyline points="144,195 198,250 144,305" fill="none" stroke="#5a4232" stroke-width="8" stroke-linejoin="round"/>
+  <polyline points="144,195 198,250 144,305" fill="none" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Right Shutter (Darker Cel Tone) -->
+  <rect x="202" y="184" width="54" height="127" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Right Shutter Planks & Z-Brace -->
+  <line x1="220" y1="184" x2="220" y2="311" stroke="#1b1410" stroke-width="4"/>
+  <line x1="238" y1="184" x2="238" y2="311" stroke="#1b1410" stroke-width="4"/>
+  <polyline points="256,195 202,250 256,305" fill="none" stroke="#5a4232" stroke-width="8" stroke-linejoin="round"/>
+  <polyline points="256,195 202,250 256,305" fill="none" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Heavy Wooden Window Sill -->
+  <rect x="130" y="315" width="140" height="14" rx="2" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Hanging Iron Hasp & Staple Assembly (Central Shutter Lock) -->
+  <!-- Iron Base Plates on Wooden Shutters -->
+  <circle cx="188" cy="248" r="6" fill="#183a2b" stroke="#1b1410" stroke-width="4"/>
+  <circle cx="212" cy="248" r="6" fill="#183a2b" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Hinged Iron Staple Bar -->
+  <rect x="186" y="244" width="22" height="8" rx="2" fill="#5a4232" stroke="#1b1410" stroke-width="4"/>
+
+  <!-- Hanging Iron Hasp Loop (Dangling downward at night) -->
+  <path d="M 203 246 L 201 278 C 201 285 193 285 193 278 L 195 246 Z" fill="#183a2b" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Slot in the hasp -->
+  <ellipse cx="197" cy="272" rx="2" ry="5" fill="#1b1410" stroke="#1b1410" stroke-width="2"/>
+
+  <!-- Big Bengali Village Padlock (Taala) Hanging -->
+  <path d="M 197 274 C 197 266 211 266 211 274 L 211 282 L 197 282 Z" fill="none" stroke="#1b1410" stroke-width="4"/>
+  <rect x="193" y="280" width="22" height="20" rx="3" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Keyhole detail -->
+  <circle cx="204" cy="288" r="2" fill="#1b1410" stroke="#1b1410" stroke-width="2"/>
+  <line x1="204" y1="290" x2="204" y2="295" stroke="#1b1410" stroke-width="3"/>
+
+  <!-- Club Night Lamp Hanging from Eave (Yellow Accent Light) -->
+  <!-- Wire -->
+  <line x1="200" y1="108" x2="200" y2="135" stroke="#1b1410" stroke-width="4"/>
+  <!-- Green Metal Lamp Shade -->
+  <polygon points="180,145 220,145 208,135 192,135" fill="#183a2b" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Glowing Bulb (#ffd166) -->
+  <circle cx="200" cy="151" r="7" fill="#ffd166" stroke="#1b1410" stroke-width="4"/>
+  <!-- Bulb Rim Highlight -->
+  <ellipse cx="200" cy="146" rx="10" ry="2" fill="#ffd166" stroke="#1b1410" stroke-width="3"/>
+
+  <!-- Creeping Night Foliage Overhanging Club Shed Corners -->
+  <!-- Left Side Night Vine & Leaves -->
+  <path d="M 5 60 C 25 65 35 90 25 115 C 20 130 10 145 5 155" fill="none" stroke="#1b1410" stroke-width="5"/>
+  <path d="M 15 75 C 35 65 50 80 40 95 C 30 110 15 90 15 75 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 28 98 C 48 95 55 115 42 125 C 30 135 22 110 28 98 Z" fill="#183a2b" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 8 120 C 25 125 30 145 18 152 C 5 160 2 135 8 120 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Right Side Night Leaves -->
+  <path d="M 395 55 C 375 65 365 95 375 120" fill="none" stroke="#1b1410" stroke-width="5"/>
+  <path d="M 380 65 C 360 60 348 78 358 92 C 370 105 385 85 380 65 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 365 92 C 345 95 342 115 355 124 C 368 132 375 110 365 92 Z" fill="#183a2b" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+</svg>

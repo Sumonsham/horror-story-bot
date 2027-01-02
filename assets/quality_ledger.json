@@ -274,5 +274,16 @@
   },
   "vs_last": 0.0,
   "best10": 8.0
+ },
+ {
+  "at": "2027-01-02T11:19",
+  "kind": "horror",
+  "score": 8.0,
+  "severe": 0.0,
+  "faults": {
+   "broken": 2
+  },
+  "vs_last": 0.0,
+  "best10": 8.0
  }
 ]

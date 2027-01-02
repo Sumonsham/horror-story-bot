@@ -18052,11 +18052,13 @@
   "stats": {
    "likes": 1,
    "comments": 1,
-   "views": 20,
+   "views": 189,
    "length_s": 1153,
-   "yt_views": 20,
-   "yt_analytics_wait": true,
-   "checked": "2027-01-01T02:35+00:00"
+   "yt_views": 12,
+   "yt_avg_s": 335,
+   "yt_avg_pct": 29.1,
+   "yt_drop_at": 4,
+   "checked": "2027-01-02T08:34+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -18202,11 +18204,12 @@
   "stats": {
    "likes": 1,
    "comments": 1,
-   "views": 16,
+   "views": 162,
    "length_s": 1242,
-   "yt_views": 16,
-   "yt_analytics_wait": true,
-   "checked": "2027-01-01T08:34+00:00"
+   "yt_views": 2,
+   "yt_avg_s": 17,
+   "yt_avg_pct": 1.4,
+   "checked": "2027-01-02T08:34+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -18356,11 +18359,11 @@
   "stats": {
    "likes": 0,
    "comments": 1,
-   "views": 3,
+   "views": 77,
    "length_s": 1472,
-   "yt_views": 3,
+   "yt_views": 77,
    "yt_analytics_wait": true,
-   "checked": "2027-01-01T02:35+00:00"
+   "checked": "2027-01-02T08:34+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -18506,11 +18509,11 @@
   "stats": {
    "likes": 1,
    "comments": 1,
-   "views": 5,
+   "views": 75,
    "length_s": 1178,
-   "yt_views": 5,
+   "yt_views": 75,
    "yt_analytics_wait": true,
-   "checked": "2027-01-01T08:34+00:00"
+   "checked": "2027-01-02T08:34+00:00"
   },
   "title_test": {
    "result": "swapped",
@@ -18530,23 +18533,17 @@
   "stats": {
    "likes": 1,
    "comments": 0,
-   "views": 117,
-   "yt_views": 117,
+   "views": 141,
+   "yt_views": 141,
    "yt_analytics_wait": true,
-   "checked": "2027-01-01T08:34+00:00"
+   "checked": "2027-01-02T08:34+00:00"
   }
  },
  {
   "date": "2027-01-01T05:32+00:00",
   "lang": "bn",
   "slot": "2027-01-01@14",
-  "pending_comments": [
-   {
-    "id": "1191742166984933",
-    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1821222612506970",
-    "after": 1798869900.0
-   }
-  ],
+  "pending_comments": [],
   "pub_off": 90,
   "source": null,
   "idea_used": null,
@@ -18691,6 +18688,12 @@
    "yt_views": 1,
    "yt_analytics_wait": true,
    "checked": "2027-01-02T02:34+00:00"
+  },
+  "title_test": {
+   "result": "swapped",
+   "views_before": 1,
+   "at": "2027-01-02T08:34+00:00",
+   "thumb": true
   }
  },
  {
@@ -18795,7 +18798,16 @@
   },
   "hook_style": "voice",
   "diary": "লোকবিশ্বাস অনুযায়ী, পৌষ সংক্রান্তি বা শীতের অমাবস্যার রাতে গ্রামের নির্জন বাঁশঝাড় ও কাঁচা বাড়িতে অশুভ শক্তির প্রভাব বা মাঘী পূর্ণিমার আগের রাতগুলোতে অলৌকিক ছায়ার আনাগোনা বাড়ে বলে গ্রামীণ সমাজে প্রচলিত আছে। অনেক সময়েই গ্রামীণ লোককথায় মায়েরা পরিবারকে বাঁচাতে অপশক্তির সাথে গোপন চুক্তির নানা রূপকথা বা কিংবদন্তির উল্লেখ পাওয়া যায়।",
-  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2027-01-01-20.mp4"
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2027-01-01-20.mp4",
+  "stats": {
+   "likes": 1,
+   "comments": 1,
+   "views": 1,
+   "length_s": 927,
+   "yt_views": 1,
+   "yt_analytics_wait": true,
+   "checked": "2027-01-02T08:34+00:00"
+  }
  },
  {
   "date": "2027-01-02T05:23+00:00",
@@ -18811,10 +18823,6 @@
     "id": "1869734127631688",
     "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1215585590833593",
     "after": 1798956300.0
-   },
-   {
-    "id": "1215585590833593",
-    "text": "আপনি কি কখনো রাতে নখ কাটার পর কোনো অদ্ভুত শব্দ শুনেছেন? 😨\n\n📢 নতুন গল্পের খবর সবার আগে পেতে আমাদের Telegram চ্যানেলে যোগ দিন: https://t.me/dailyhorrorstory\n💬 গল্প নিয়ে রাতের আড্ডা: https://t.me/dailyhorroradda\n\n🗺️ বাংলার ভূতের মানচিত্র - আপনার জেলার গল্প খুঁজুন: https://sumonsham.github.io/horror-story-bot/map/"
    }
   ],
   "pub_off": 90,
@@ -18950,5 +18958,159 @@
   "diary": "লোকবিশ্বাস অনুযায়ী, অমাবস্যার রাতে অশুভ শক্তির প্রভাব বৃদ্ধি পায় এবং এই সময়ে নখ কাটা বা চুল ছাঁটার মতো কাজ থেকে বিরত থাকার রীতি প্রচলিত আছে। গ্রামীণ লোককথায় বিশ্বাস করা হয় যে, এই ধরনের বিশেষ তিথিতে মানুষের শরীরের অংশ অশুভ আত্মার কবলে পড়তে পারে।",
   "district": "kolkata",
   "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2027-01-02-14.mp4"
+ },
+ {
+  "date": "2027-01-02T11:27+00:00",
+  "lang": "bn",
+  "slot": "2027-01-02@20",
+  "pending_comments": [
+   {
+    "id": "2305631306961282",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1529229219132405",
+    "after": 1798899300.0
+   },
+   {
+    "id": "2109341869722329",
+    "text": "👉 পুরো গল্প শুনতে ক্লিক করুন এই লিংকে: https://www.facebook.com/watch/?v=1529229219132405",
+    "after": 1798970700.0
+   },
+   {
+    "id": "1529229219132405",
+    "text": "আপনি কি একা রাতে কোনো শ্মশানের পথ হেঁটে যাওয়ার সাহস দেখাবেন? 😱\n\n📢 নতুন গল্পের খবর সবার আগে পেতে আমাদের Telegram চ্যানেলে যোগ দিন: https://t.me/dailyhorrorstory\n💬 গল্প নিয়ে রাতের আড্ডা: https://t.me/dailyhorroradda\n\n🗺️ বাংলার ভূতের মানচিত্র - আপনার জেলার গল্প খুঁজুন: https://sumonsham.github.io/horror-story-bot/map/"
+   }
+  ],
+  "pub_off": -30,
+  "source": null,
+  "idea_used": null,
+  "trend_used": null,
+  "len_arm": null,
+  "listener_score": 4.0,
+  "fresh": null,
+  "style_pick": {
+   "sample": "style_sample_2.mp3",
+   "why": "horror, story",
+   "also": null
+  },
+  "discovery_id": null,
+  "story_class": null,
+  "true_sources": null,
+  "crossover": null,
+  "opening": "question",
+  "category": "notun",
+  "question_post": null,
+  "title_b": "শ্মশানের অভিশপ্ত ঘণ্টা কে চুরি করেছিল? 😱",
+  "theme": "a NEW story modelled on TODAY'S MODEL (the trending video described below)",
+  "format": "a listener's letter read out by the narrator, then the events play out",
+  "part": 0,
+  "continues": false,
+  "series_id": null,
+  "title": "নিমতলী ক্লাবরুমের সেই অভিশাপ 🔔 😱",
+  "festival": null,
+  "summary": "নিমতলী তরুণ সংঘের ক্লাবরুমে পৌষের রাতে আটকে পড়েছেন পরিমল ও হারাধন। কিন্তু কবাটের ফুটো দিয়ে বাইরে তাকাতেই দেখা গেল এক বীভৎস ছায়া, যার পা শূন্যে ভাসছে! কেন চল্লিশ বছর আগের বিদেহী আত্মা তাদের রক্তের জন্য ছটফট করছে? তারা কি পারবে কালকের সূর্য দেখতে?",
+  "sequel_of": null,
+  "best_comment_id": null,
+  "special": "",
+  "viewer_story_id": null,
+  "classic_id": null,
+  "episode_summary": null,
+  "karna_origin": null,
+  "hidden": 0,
+  "mystery_answer": 0,
+  "facebook": "1529229219132405",
+  "youtube": "sQz2iQyx590",
+  "fb_reel": "2305631306961282",
+  "fb_story": "1722000069659452",
+  "fb_reel2": "2109341869722329",
+  "yt_short": "yuAxp4zeTbk",
+  "thumb_src": "bot",
+  "timeline": {
+   "len": 1216,
+   "parts": [
+    [
+     0,
+     "⚡ ঝলক"
+    ],
+    [
+     13,
+     "শুরু"
+    ],
+    [
+     39,
+     "1"
+    ],
+    [
+     74,
+     "2"
+    ],
+    [
+     145,
+     "3"
+    ],
+    [
+     199,
+     "4"
+    ],
+    [
+     275,
+     "5"
+    ],
+    [
+     334,
+     "6"
+    ],
+    [
+     388,
+     "7"
+    ],
+    [
+     449,
+     "8"
+    ],
+    [
+     503,
+     "9"
+    ],
+    [
+     570,
+     "10"
+    ],
+    [
+     623,
+     "11"
+    ],
+    [
+     699,
+     "12"
+    ],
+    [
+     745,
+     "13"
+    ],
+    [
+     795,
+     "14"
+    ],
+    [
+     873,
+     "15"
+    ],
+    [
+     952,
+     "16"
+    ],
+    [
+     1009,
+     "ভোরের নতুন আলো"
+    ],
+    [
+     1069,
+     "শেষ শিহরণ"
+    ]
+   ]
+  },
+  "hook_style": "sound",
+  "diary": "লোকবিশ্বাস অনুযায়ী, শ্মশানের ধারের প্রাচীন বটগাছে অশরীরী আত্মা বা প্রেতাত্মার বাস থাকে, এবং গভীর রাতে এই ধরনের গাছ বা নির্জন ক্লাবরুমের আশপাশে অপরিচিত মানুষের উপস্থিতি বিপদ ডেকে আনতে পারে।",
+  "district": "bardhaman_p",
+  "backup": "https://github.com/Sumonsham/horror-story-bot/releases/download/videos/2027-01-02-20.mp4"
  }
 ]

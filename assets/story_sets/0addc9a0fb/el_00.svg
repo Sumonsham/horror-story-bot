@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Gnarled cremation post / bamboo boundary -->
+  <g id="bamboo-stakes">
+    <path d="M75 180 L68 290 L82 290 L87 180 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M72 215 L85 215" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+    <path d="M70 250 L83 250" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+    <!-- Angled post -->
+    <path d="M60 210 L105 300 L93 305 L50 215 Z" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Broken hanging clay pot shard on stake -->
+    <path d="M78 175 C70 175 66 185 70 192 C74 198 84 198 88 190 C90 182 86 175 78 175 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+  </g>
+
+  <!-- Wild river reeds / marsh grass on upper bank -->
+  <g id="back-reeds">
+    <path d="M295 210 C290 150 270 110 250 85 C265 115 272 155 275 210 Z" fill="#183a2b" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M305 210 C310 145 325 105 345 75 C332 110 322 150 318 210 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M285 220 C275 160 250 125 225 105 C245 135 258 175 265 220 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M320 220 C335 165 355 130 380 110 C360 140 345 175 335 220 Z" fill="#183a2b" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M300 215 C298 140 290 115 282 95 C292 125 298 165 302 215 Z" fill="#183a2b" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+
+  <!-- High embankment mud slope -->
+  <path d="M120 280 C160 250 210 220 285 205 C335 195 375 190 400 190 L400 310 L120 310 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Dark embankment soil cut -->
+  <path d="M130 285 C185 255 250 230 330 220 L400 215 L400 270 C360 275 300 285 240 300 C190 312 150 320 130 325 Z" fill="#183a2b" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- High Fog Layer Behind Ghat Steps -->
+  <g id="fog-layer-back">
+    <path d="M140 240 C155 220 185 220 200 235 C215 225 240 225 255 240 C270 230 300 235 310 255 C325 245 355 250 365 270 L130 270 C125 255 130 245 140 240 Z" fill="#e3edf2" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Old cracked brick ghat steps (Embankment steps descending to water) -->
+  <g id="ghat-steps">
+    <!-- Top step (tread and riser) -->
+    <path d="M170 305 L360 250 L395 255 L215 315 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M170 305 L215 315 L215 328 L170 318 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M215 315 L395 255 L395 268 L215 328 Z" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Middle step -->
+    <path d="M135 325 L330 270 L370 275 L180 338 Z" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M135 325 L180 338 L180 352 L135 338 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M180 338 L370 275 L370 288 L180 352 Z" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Bottom submerged step -->
+    <path d="M100 350 L290 295 L335 302 L145 365 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M100 350 L145 365 L145 380 L100 365 Z" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M145 365 L335 302 L335 318 L145 380 Z" fill="#183a2b" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Individual loose weathered ghat bricks -->
+    <path d="M230 295 L260 286 L272 290 L242 299 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M280 280 L315 270 L324 273 L290 283 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M195 325 L225 316 L235 319 L205 328 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M150 348 L178 340 L186 343 L158 351 Z" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Half-burnt cremation wood pyre logs on the bank -->
+  <g id="cremation-logs">
+    <!-- Base charred log -->
+    <path d="M250 260 L320 240 L325 252 L255 272 Z" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Diagonal charred log -->
+    <path d="M265 275 L310 225 L322 232 L277 282 Z" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Glowing embers at burnt log tip -->
+    <path d="M262 272 L272 265 L276 274 L266 280 Z" fill="#ffd166" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="282" cy="265" r="4" fill="#ffd166" stroke="#1b1410" stroke-width="3"/>
+    <!-- Smouldering ash patch -->
+    <path d="M245 273 C255 268 285 265 295 272 C285 278 260 282 245 273 Z" fill="#183a2b" stroke="#1b1410" stroke-width="4"/>
+  </g>
+
+  <!-- Traditional earthen cremation pot (Handi) & Clay lamp (Pradeep) -->
+  <g id="ritual-earthenware">
+    <!-- Funeral clay pot (Handi) upright on step -->
+    <path d="M345 240 C340 240 338 236 342 233 C345 230 357 230 360 233 C364 236 362 240 357 240 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M342 240 C332 245 330 258 338 266 C346 272 358 272 365 265 C372 258 368 245 360 240 Z" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M346 242 C350 246 358 246 361 242" stroke="#1b1410" stroke-width="4" fill="none"/>
+
+    <!-- Clay lamp (Pradeep) on step edge -->
+    <path d="M195 315 C190 315 186 319 188 323 C192 327 206 327 210 323 C212 319 205 315 195 315 Z" fill="#7a6650" stroke="#1b1410" stroke-width="4"/>
+    <!-- Golden Diya Flame -->
+    <path d="M190 316 C190 311 194 306 195 299 C197 306 201 311 200 316 C199 319 191 319 190 316 Z" fill="#ffd166" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Yellow light reflection on stone -->
+    <ellipse cx="197" cy="326" rx="14" ry="4" fill="#ffd166" stroke="#1b1410" stroke-width="3"/>
+  </g>
+
+  <!-- Mid-level thick rolling fog obscuring bank -->
+  <g id="mid-fog">
+    <path d="M80 320 C95 295 125 295 145 310 C165 295 195 290 215 310 C235 295 270 295 285 315 C305 305 335 310 345 325 C360 315 390 320 400 335 L400 365 C380 360 360 365 345 355 C325 365 295 360 280 350 C260 365 230 360 210 345 C195 360 160 355 145 345 C130 360 100 355 85 340 Z" fill="#d9e8ed" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Dark pond water body -->
+  <g id="pond-water">
+    <!-- Murky night water surface -->
+    <path d="M0 340 L115 340 C140 355 170 365 210 370 C260 375 320 370 400 375 L400 400 L0 400 Z" fill="#183a2b" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Water wake / ripples -->
+    <path d="M25 365 C55 360 90 368 120 365" fill="none" stroke="#284c3a" stroke-width="5" stroke-linecap="round"/>
+    <path d="M70 385 C110 380 150 388 190 384" fill="none" stroke="#284c3a" stroke-width="5" stroke-linecap="round"/>
+    <path d="M220 390 C260 385 300 392 340 388" fill="none" stroke="#284c3a" stroke-width="4" stroke-linecap="round"/>
+    <!-- Flickering golden water reflection of diya -->
+    <path d="M185 372 L210 372" stroke="#ffd166" stroke-width="4" stroke-linecap="round"/>
+    <path d="M190 382 L205 382" stroke="#ffd166" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Foreground rolling white fog puff layer (obscuring pond & water bank) -->
+  <g id="foreground-fog">
+    <!-- Big billowy low-lying fog banks -->
+    <path d="M-15 390 C-10 360 15 350 35 365 C55 345 90 340 115 360 C135 345 175 345 195 365 C215 350 250 350 270 370 C290 355 330 355 350 375 C370 365 395 370 415 390 L415 410 L-15 410 Z" fill="#ffffff" stroke="#1b1410" stroke-width="6" stroke-linejoin="round"/>
+    <!-- Subtle cel-shade puff line inside fog -->
+    <path d="M35 365 C50 375 75 375 90 365" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+    <path d="M120 365 C135 378 165 378 180 365" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+    <path d="M200 370 C215 382 245 380 258 370" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+    <path d="M275 375 C290 388 320 388 335 375" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Detached low drifting mist wisps -->
+    <path d="M15 330 C30 320 55 320 70 330 C80 325 95 328 100 335 C85 345 30 345 15 330 Z" fill="#ffffff" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M305 335 C320 325 340 325 355 332 C365 328 375 330 380 338 C365 346 320 348 305 335 Z" fill="#ffffff" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+</svg>

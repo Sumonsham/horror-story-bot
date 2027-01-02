@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Background Foliage & Tree Canopy Frame -->
+  <g id="bank-vegetation" stroke="#1b1410" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Distant Dark Green Jungle Bush Clumps -->
+    <path d="M-10,190 Q20,130 70,160 Q110,120 160,150 Q190,130 220,165 L220,220 L-10,220 Z" fill="#3e5a42" />
+    <path d="M180,170 Q230,110 290,140 Q340,110 390,150 Q420,130 430,180 L430,230 L180,230 Z" fill="#3e5a42" />
+
+    <!-- Foreground Upper Overhanging Leaves -->
+    <path d="M-20,70 Q20,30 65,70 Q105,40 135,85 Q165,115 130,145 Q85,175 40,150 Q-15,145 -20,70 Z" fill="#2d6a4f" />
+    <path d="M10,95 Q50,75 80,105 Q110,135 75,155 Q40,160 10,95 Z" fill="#3e5a42" />
+    
+    <path d="M270,60 Q320,15 370,45 Q420,35 425,95 Q425,145 385,160 Q335,175 300,140 Q265,105 270,60 Z" fill="#2d6a4f" />
+    <path d="M315,75 Q355,55 385,85 Q400,120 370,140 Q335,145 315,75 Z" fill="#3e5a42" />
+    
+    <!-- Bamboo Poles/Markers on bank -->
+    <path d="M75,110 L82,230" fill="none" stroke="#5e4636" stroke-width="6" />
+    <path d="M72,110 L85,110 M73,150 L84,150 M75,190 L85,190" fill="none" />
+    
+    <path d="M340,90 L335,230" fill="none" stroke="#5e4636" stroke-width="6" />
+    <path d="M333,105 L345,105 M333,145 L344,145 M331,185 L342,185" fill="none" />
+  </g>
+
+  <!-- Earthen Shore & Brick Ghat Steps (Left & Center) -->
+  <g id="ghat-and-bank" stroke="#1b1410" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Sloping Mud Shoreline -->
+    <path d="M-10,210 Q90,210 160,225 Q260,230 410,215 L410,270 L-10,270 Z" fill="#5e4636" />
+    <path d="M20,225 Q100,220 170,235 Q270,240 400,225 L400,250 L20,250 Z" fill="#7c5640" />
+
+    <!-- Terracotta Brick Ghat Steps (Descending into the pond) -->
+    <!-- Top Step / Platform -->
+    <polygon points="30,205 150,205 140,220 20,220" fill="#b0906c" />
+    <polygon points="20,220 140,220 140,228 20,228" fill="#7c5640" />
+    
+    <!-- Step Bricks Details -->
+    <path d="M60,205 L55,220 M90,205 L85,220 M120,205 L115,220" fill="none" stroke-width="4" />
+
+    <!-- Second Step -->
+    <polygon points="15,228 145,228 135,245 5,245" fill="#b0906c" />
+    <polygon points="5,245 135,245 135,253 5,253" fill="#7c5640" />
+    <path d="M45,228 L40,245 M80,228 L75,245 M115,228 L110,245" fill="none" stroke-width="4" />
+
+    <!-- Third Step (Submerged partially) -->
+    <polygon points="0,253 140,253 130,272 -10,272" fill="#b0906c" />
+    <polygon points="-10,272 130,272 130,282 -10,282" fill="#5e4636" />
+    <path d="M35,253 L30,272 M75,253 L70,272 M110,253 L105,272" fill="none" stroke-width="4" />
+
+    <!-- Lowest Step -->
+    <polygon points="-10,282 125,282 115,298 -10,298" fill="#7c5640" />
+  </g>
+
+  <!-- Cremation Pyre Platform (Chita) & Clay Pots on Right Bank -->
+  <g id="cremation-pyre" stroke="#1b1410" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Pyre Base Foundation (Stone/Earthen raised mound) -->
+    <polygon points="220,220 330,215 355,245 235,252" fill="#7c5640" />
+    <polygon points="235,252 355,245 350,260 230,268" fill="#5e4636" />
+
+    <!-- Stacked Heavy Wood Logs for Pyre -->
+    <!-- Layer 1 (Bottom logs) -->
+    <rect x="235" y="232" width="105" height="12" rx="5" fill="#5e4636" />
+    <circle cx="237" cy="238" r="5" fill="#b0906c" />
+    
+    <rect x="245" y="222" width="95" height="12" rx="5" fill="#7c5640" />
+    <circle cx="247" cy="228" r="5" fill="#b0906c" />
+
+    <!-- Cross Layer Logs -->
+    <path d="M250,222 L260,202 L274,202 L264,222 Z" fill="#5e4636" />
+    <path d="M280,222 L290,202 L304,202 L294,222 Z" fill="#7c5640" />
+    <path d="M310,222 L320,202 L334,202 L324,222 Z" fill="#5e4636" />
+
+    <!-- Top Logs Stack -->
+    <rect x="250" y="194" width="85" height="11" rx="5" fill="#7c5640" />
+    <circle cx="253" cy="199" r="4" fill="#b0906c" />
+    <rect x="258" y="185" width="72" height="10" rx="4" fill="#5e4636" />
+    <circle cx="260" cy="190" r="4" fill="#b0906c" />
+
+    <!-- Sacred Earthen Pitchers / Shoshan Kalash (Clay Pots) on bank -->
+    <!-- Large Clay Pot -->
+    <ellipse cx="205" cy="245" rx="14" ry="12" fill="#7c5640" />
+    <path d="M198,234 L212,234 L214,231 L196,231 Z" fill="#b0906c" />
+    <ellipse cx="205" cy="231" rx="8" ry="3" fill="#5e4636" />
+    <path d="M194,244 Q205,254 216,244" fill="none" stroke-width="4" />
+
+    <!-- Small Clay Pot -->
+    <ellipse cx="184" cy="250" rx="10" ry="9" fill="#b0906c" />
+    <path d="M178,242 L190,242 L191,239 L177,239 Z" fill="#7c5640" />
+    <ellipse cx="184" cy="239" rx="6" ry="2" fill="#5e4636" />
+  </g>
+
+  <!-- Pond Water Body & Dawn Morning Sky Reflections -->
+  <!-- Base water reaches bottom y=400 -->
+  <g id="water-and-reflections" stroke="#1b1410" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Deep Water Layer (Filling pond down to y=400) -->
+    <path d="M-10,265 Q80,260 160,268 Q280,250 410,260 L410,400 L-10,400 Z" fill="#2d6a4f" />
+
+    <!-- Large Reflection Block of Amber Dawn Sky -->
+    <path d="M25,278 Q110,270 210,282 Q310,268 390,280 L380,310 Q280,325 180,305 Q80,325 15,310 Z" fill="#b0906c" />
+
+    <!-- Bright Peach Reflection Bands (Calm Water Mirroring Morning Horizon) -->
+    <path d="M40,286 Q120,280 200,290 Q290,278 365,288 L355,304 Q280,314 185,298 Q95,316 35,302 Z" fill="#ffdda1" />
+
+    <!-- Lower Reflective Water Sheet -->
+    <path d="M-10,320 Q90,310 200,325 Q320,310 410,325 L410,380 Q300,360 200,380 Q100,360 -10,378 Z" fill="#3e5a42" />
+
+    <!-- Broad Amber/Peach Glowing Ripple Shards -->
+    <path d="M40,332 Q140,322 250,335 Q330,324 380,334 L370,352 Q300,342 220,355 Q120,342 30,352 Z" fill="#b0906c" />
+    
+    <path d="M70,338 Q150,330 240,342 Q310,332 355,340 L345,348 Q290,344 225,350 Q135,342 60,348 Z" fill="#ffdda1" />
+
+    <!-- Foreground Water Ripples Near Bottom Edge -->
+    <path d="M20,382 Q100,372 190,382 Q280,374 370,382 L360,394 Q280,388 180,394 Q90,386 10,395 Z" fill="#ffdda1" />
+    
+    <path d="M110,362 Q180,356 260,364 L250,372 Q180,366 100,372 Z" fill="#ffdda1" />
+    
+    <!-- Still Water Ripple Lines -->
+    <path d="M5,300 C60,295 100,305 140,300" fill="none" stroke-width="4" />
+    <path d="M230,296 C290,290 330,302 385,296" fill="none" stroke-width="4" />
+    <path d="M45,365 C105,360 145,368 185,365" fill="none" stroke-width="4" />
+    <path d="M280,368 C320,362 360,370 395,365" fill="none" stroke-width="4" />
+  </g>
+
+  <!-- Reeds & Water Lilies (Pond Edge Detail) -->
+  <g id="aquatic-details" stroke="#1b1410" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Floating Lily Pads -->
+    <path d="M15,315 C35,310 45,325 35,332 C25,338 5,332 15,315 Z" fill="#2d6a4f" />
+    <path d="M360,305 C380,300 395,315 380,322 C365,328 350,320 360,305 Z" fill="#2d6a4f" />
+    <path d="M330,322 C345,318 355,328 345,335 C335,340 320,332 330,322 Z" fill="#3e5a42" />
+
+    <!-- Reeds / Marsh Grass Tufts on Right Bank Edge -->
+    <path d="M375,260 Q385,210 405,195 Q395,225 390,260 Z" fill="#2d6a4f" />
+    <path d="M365,265 Q370,225 380,210 Q375,235 375,265 Z" fill="#3e5a42" />
+    <path d="M385,268 Q405,230 415,220 Q405,245 398,268 Z" fill="#2d6a4f" />
+
+    <!-- Reeds on Left Ghat Edge -->
+    <path d="M-5,245 Q15,215 15,190 Q5,220 -2,245 Z" fill="#2d6a4f" />
+    <path d="M8,252 Q28,230 35,210 Q20,235 12,252 Z" fill="#3e5a42" />
+  </g>
+</svg>

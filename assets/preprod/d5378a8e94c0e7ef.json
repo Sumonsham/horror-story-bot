@@ -1,0 +1,677 @@
+{
+ "era": "contemporary rural Bengal",
+ "modern": true,
+ "scenes": [
+  {
+   "i": 0,
+   "world": "ghar",
+   "room": "studio",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 23.5,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "slow push-in on narrator face",
+   "staging": {
+    "people": {
+     "narrator": {
+      "where": "at_counter",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lamp_post",
+    "shelter": true
+   },
+   "show": [
+    "dim desk lamp casting long shadow",
+    "storyteller speaking solemnly",
+    "audio microphone on wooden desk",
+    "fog swirling behind window glass"
+   ],
+   "variant": 45,
+   "angle": 0
+  },
+  {
+   "i": 1,
+   "world": "village_courtyard",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 23.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium shot panning right past foggy brick wall",
+   "staging": {
+    "people": {
+     "Parimal": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "Haradhan": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "lantern"
+     }
+    },
+    "light": "lantern",
+    "shelter": false
+   },
+   "show": [
+    "unburnt mud-brick clubroom facade",
+    "brass padlock hanging on wooden door",
+    "thick winter mist wrapping banyan branches",
+    "Parimal pulling woolen shawl tightly",
+    "Haradhan holding hurricane lantern"
+   ],
+   "variant": 67,
+   "angle": 0
+  },
+  {
+   "i": 2,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "village_courtyard",
+   "establish": true,
+   "throne": false,
+   "hour": 23.2,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "calm",
+   "camera": "wide interior shot showing locked clubroom",
+   "staging": {
+    "people": {
+     "Parimal": {
+      "where": "on_floor",
+      "posture": "squat",
+      "holds": "none"
+     },
+     "Haradhan": {
+      "where": "on_cot",
+      "posture": "sit",
+      "holds": "lantern"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "heavy wooden crossbar latched across door",
+    "yellow lantern flame flickering weakly",
+    "damp mud floor and unplastered brick walls",
+    "wooden chest containing silver puja utensils"
+   ],
+   "variant": 50,
+   "angle": 0
+  },
+  {
+   "i": 3,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "village_courtyard",
+   "establish": false,
+   "throne": false,
+   "hour": 23.4,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "low angle push-in toward shivering Parimal",
+   "staging": {
+    "people": {
+     "Parimal": {
+      "where": "on_floor",
+      "posture": "sit",
+      "holds": "book"
+     },
+     "Haradhan": {
+      "where": "on_cot",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "subscription register spread on old newspaper",
+    "closed wooden slatted window shuddering",
+    "dimming yellow wick in kerosene lamp",
+    "dragging sound vibration along mud floor"
+   ],
+   "variant": 24,
+   "angle": 1
+  },
+  {
+   "i": 4,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "village_courtyard",
+   "establish": false,
+   "throne": false,
+   "hour": 23.6,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "medium shot tracking shadow across window frame",
+   "staging": {
+    "people": {
+     "Parimal": {
+      "where": "on_floor",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "Haradhan": {
+      "where": "on_cot",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "lantern",
+    "shelter": true
+   },
+   "show": [
+    "distorted silhouette through shutter cracks",
+    "bone scraping against metallic bell outside",
+    "shadows dancing violently across mud wall",
+    "Haradhan holding head in grim apprehension"
+   ],
+   "variant": 14,
+   "angle": 2
+  },
+  {
+   "i": 5,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "village_courtyard",
+   "establish": true,
+   "throne": false,
+   "hour": 23.8,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "tilted down close shot of seeping dark mud liquid",
+   "staging": {
+    "people": {
+     "Parimal": {
+      "where": "on_cot",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "Haradhan": {
+      "where": "on_cot",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "fire",
+    "shelter": true
+   },
+   "show": [
+    "lantern flame turning poisonous icy blue",
+    "foul black marsh water seeping under door",
+    "cowrie jewelry jingling through door gap",
+    "men drawing feet back in disgust"
+   ],
+   "variant": 92,
+   "angle": 3,
+   "_again": true
+  },
+  {
+   "i": 6,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "village_courtyard",
+   "establish": false,
+   "throne": false,
+   "hour": 23.9,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "tight profile shot on Parimal eye at peephole",
+   "staging": {
+    "people": {
+     "Parimal": {
+      "where": "doorway",
+      "posture": "squat",
+      "holds": "none"
+     },
+     "Haradhan": {
+      "where": "under_roof",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "fire",
+    "shelter": true
+   },
+   "show": [
+    "Parimal leaning eye into natural wood knot-hole",
+    "sharp claw scratches gouging door plank exterior",
+    "Haradhan frantically waving arms to stop him",
+    "frost creeping along door hinges"
+   ],
+   "variant": 25,
+   "angle": 4
+  },
+  {
+   "i": 7,
+   "world": "village_courtyard",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 24.0,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "vignette POV push-in directly into the hollow sockets",
+   "staging": {
+    "people": {
+     "Mokshada Spirit": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "moon",
+    "shelter": false
+   },
+   "show": [
+    "peeling wooden door knot-hole perspective",
+    "soiled tattered red-bordered white sari",
+    "pale ghostly feet hovering above cold ground",
+    "snapping neck revealing pitch-black hollow eye sockets"
+   ],
+   "variant": 67,
+   "angle": 0
+  },
+  {
+   "i": 8,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "village_courtyard",
+   "establish": false,
+   "throne": false,
+   "hour": 0.1,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "high angle looking down at fallen Parimal",
+   "staging": {
+    "people": {
+     "Parimal": {
+      "where": "on_floor",
+      "posture": "lie",
+      "holds": "none"
+     },
+     "Haradhan": {
+      "where": "under_roof",
+      "posture": "sit",
+      "holds": "none"
+     }
+    },
+    "light": "fire",
+    "shelter": true
+   },
+   "show": [
+    "Parimal recoiling and crashing onto mud floor",
+    "paralyzed face with wide terrified eyes",
+    "Haradhan trembling against wooden chest",
+    "pale vapor puffing from their mouths"
+   ],
+   "variant": 50,
+   "angle": 0
+  },
+  {
+   "i": 9,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "village_courtyard",
+   "establish": false,
+   "throne": false,
+   "hour": 0.2,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "dutch tilt shot of shuddering door beam",
+   "staging": {
+    "people": {
+     "Parimal": {
+      "where": "on_floor",
+      "posture": "squat",
+      "holds": "none"
+     },
+     "Haradhan": {
+      "where": "under_roof",
+      "posture": "squat",
+      "holds": "none"
+     }
+    },
+    "light": "fire",
+    "shelter": true
+   },
+   "show": [
+    "massive thuds bending wooden door inwards",
+    "white frost crystalizing across iron door bolt",
+    "dust trickling down from thatched rafters",
+    "Parimal shouting while grasping Haradhan shoulders"
+   ],
+   "variant": 24,
+   "angle": 1
+  },
+  {
+   "i": 10,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "village_courtyard",
+   "establish": false,
+   "throne": false,
+   "hour": 0.3,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "close-up of Haradhan ashen guilty expression",
+   "staging": {
+    "people": {
+     "Parimal": {
+      "where": "under_roof",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "Haradhan": {
+      "where": "on_floor",
+      "posture": "squat",
+      "holds": "none"
+     }
+    },
+    "light": "fire",
+    "shelter": true
+   },
+   "show": [
+    "five pointed black talons scraping wood exterior",
+    "Haradhan choking and clutching his own throat",
+    "pale ghostly vapor swirling under doorsill",
+    "whispering voice echoing from the cold dark"
+   ],
+   "variant": 14,
+   "angle": 2
+  },
+  {
+   "i": 11,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "village_courtyard",
+   "establish": true,
+   "throne": false,
+   "hour": 0.4,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "rapid tracking down to mist hand pulling ankle",
+   "staging": {
+    "people": {
+     "Parimal": {
+      "where": "doorway",
+      "posture": "lie",
+      "holds": "none"
+     },
+     "Haradhan": {
+      "where": "under_roof",
+      "posture": "squat",
+      "holds": "none"
+     }
+    },
+    "light": "none",
+    "shelter": true
+   },
+   "show": [
+    "lantern glass exploding into sparkling shards",
+    "heavy babla wooden bolt snapping cleanly in half",
+    "freezing ethereal mist hand grasping Parimal ankle",
+    "darkness swallowing the entire clubroom"
+   ],
+   "variant": 92,
+   "angle": 3,
+   "_again": true
+  },
+  {
+   "i": 12,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "village_courtyard",
+   "establish": false,
+   "throne": false,
+   "hour": 0.5,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "wide low angle looking out clubroom entrance",
+   "staging": {
+    "people": {
+     "Mokshada Spirit": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "none"
+     },
+     "Haradhan": {
+      "where": "under_roof",
+      "posture": "squat",
+      "holds": "none"
+     },
+     "Parimal": {
+      "where": "on_floor",
+      "posture": "lie",
+      "holds": "none"
+     }
+    },
+    "light": "moon",
+    "shelter": true
+   },
+   "show": [
+    "clubroom doors swinging wide open into black fog",
+    "ghastly skeletal apparition floating at doorway",
+    "phosphorescent blue light illuminating bony hands",
+    "swirling fog pouring across threshold floor"
+   ],
+   "variant": 25,
+   "angle": 4
+  },
+  {
+   "i": 13,
+   "world": "ghar",
+   "room": "shed",
+   "exterior": "village_courtyard",
+   "establish": false,
+   "throne": false,
+   "hour": 0.6,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "intimate",
+   "camera": "medium shot between pleading Haradhan and monster",
+   "staging": {
+    "people": {
+     "Haradhan": {
+      "where": "doorway",
+      "posture": "squat",
+      "holds": "none"
+     },
+     "Parimal": {
+      "where": "under_roof",
+      "posture": "squat",
+      "holds": "none"
+     },
+     "Mokshada Spirit": {
+      "where": "doorway",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "moon",
+    "shelter": true
+   },
+   "show": [
+    "Haradhan weeping with raised folded palms",
+    "tears streaming down weathered face",
+    "spirit hovering inches away with outstretched claws",
+    "Parimal pointing outward toward banyan tree"
+   ],
+   "variant": 15,
+   "angle": 5
+  },
+  {
+   "i": 14,
+   "world": "shmashan",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 0.7,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "handheld tracking Haradhan digging into mud",
+   "staging": {
+    "people": {
+     "Haradhan": {
+      "where": "open_ground",
+      "posture": "squat",
+      "holds": "none"
+     },
+     "Mokshada Spirit": {
+      "where": "open_ground",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "moon",
+    "shelter": false
+   },
+   "show": [
+    "ancient gnarled banyan tree roots in mist",
+    "Haradhan digging frantically into frozen mud",
+    "verdigris-covered ancient bronze bell exposed",
+    "spirit icy blue hands tightening around his throat"
+   ],
+   "variant": 17,
+   "angle": 0
+  },
+  {
+   "i": 15,
+   "world": "shmashan",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 0.8,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "epic",
+   "camera": "dramatic push-in on chiming bronze bell",
+   "staging": {
+    "people": {
+     "Haradhan": {
+      "where": "open_ground",
+      "posture": "squat",
+      "holds": "none"
+     },
+     "Mokshada Spirit": {
+      "where": "open_ground",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "moon",
+    "shelter": false
+   },
+   "show": [
+    "heavy brass clapper striking ancient bell rim",
+    "concentric sound waves rippling through winter fog",
+    "screaming apparition disintegrating into wisps of mist",
+    "Haradhan collapsing exhausted over the bell"
+   ],
+   "variant": 44,
+   "angle": 1
+  },
+  {
+   "i": 16,
+   "world": "shmashan",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 6.0,
+   "weather": "clear",
+   "setpiece": "shrine",
+   "shot_style": "reverent",
+   "camera": "wide morning shot bathed in warm golden light",
+   "staging": {
+    "people": {
+     "Haradhan": {
+      "where": "open_ground",
+      "posture": "squat",
+      "holds": "diya"
+     },
+     "Parimal": {
+      "where": "open_ground",
+      "posture": "stand",
+      "holds": "none"
+     }
+    },
+    "light": "daylight",
+    "shelter": false
+   },
+   "show": [
+    "soft golden morning dawn filtering through banyan leaves",
+    "gleaming cleansed bronze bell resting on stone base",
+    "fresh red hibiscus flowers offered before the bell",
+    "Haradhan and Parimal bowing heads in reverence"
+   ],
+   "variant": 50,
+   "angle": 2
+  },
+  {
+   "i": 17,
+   "world": "bansh_bon",
+   "room": "",
+   "exterior": "",
+   "establish": false,
+   "throne": false,
+   "hour": 6.5,
+   "weather": "fog",
+   "setpiece": "",
+   "shot_style": "tense",
+   "camera": "slow panning wide shot following two men walking",
+   "staging": {
+    "people": {
+     "Haradhan": {
+      "where": "roadside",
+      "posture": "walk",
+      "holds": "stick"
+     },
+     "Parimal": {
+      "where": "roadside",
+      "posture": "walk",
+      "holds": "none"
+     }
+    },
+    "light": "daylight",
+    "shelter": false
+   },
+   "show": [
+    "village dirt track flanked by misty bamboo groves",
+    "morning sunbeams cutting through bamboo foliage",
+    "two exhausted men walking home wrapped in shawls",
+    "distant silhouette of old clubroom with scratch marks"
+   ],
+   "variant": 77,
+   "angle": 0
+  }
+ ],
+ "by": "gemini",
+ "key": "d5378a8e94c0e7ef"
+}

@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- BACKGROUND VEGETATION & BANANA GROVE -->
+  <g id="foliage-back">
+    <!-- Deep background canopy -->
+    <path d="M 15 260 C 5 210, 25 150, 75 145 C 95 110, 150 105, 175 135 C 215 115, 270 130, 275 175 C 310 160, 360 170, 375 210 C 395 240, 385 285, 365 310 L 30 310 Z" 
+          fill="#2d6a4f" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    
+    <!-- Mid-ground foliage clumps & shading -->
+    <path d="M 60 180 C 80 150, 130 145, 145 175 C 165 150, 215 155, 225 190 C 245 180, 275 190, 280 220 L 50 240 Z" 
+          fill="#3e5a42" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Bengali Banana Leaves (Left) -->
+    <path d="M 90 170 C 40 140, 5 170, -5 215 C 20 210, 45 195, 75 195 Z" 
+          fill="#3e5a42" stroke="#1b1410" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M 85 172 C 35 120, 20 85, 5 80 C 15 105, 35 125, 70 150 Z" 
+          fill="#2d6a4f" stroke="#1b1410" stroke-width="4.5" stroke-linejoin="round"/>
+
+    <!-- Banana Leaves (Right) -->
+    <path d="M 290 190 C 330 140, 370 130, 395 140 C 385 165, 360 175, 310 195 Z" 
+          fill="#3e5a42" stroke="#1b1410" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M 305 185 C 345 160, 380 180, 405 215 C 375 215, 350 205, 320 200 Z" 
+          fill="#2d6a4f" stroke="#1b1410" stroke-width="4.5" stroke-linejoin="round"/>
+  </g>
+
+  <!-- MORNING KITCHEN SMOKE SPIRALING UPWARD -->
+  <g id="morning-smoke">
+    <!-- Lower smoke puff -->
+    <path d="M 125 150 C 115 135, 120 120, 135 120 C 145 120, 155 128, 150 140 C 160 135, 175 142, 170 155 C 160 165, 135 165, 125 150 Z" 
+          fill="#ffdda1" fill-opacity="0.85" stroke="#1b1410" stroke-width="4.5" stroke-linejoin="round"/>
+    <!-- Middle curling puff -->
+    <path d="M 140 115 C 130 95, 145 80, 160 82 C 170 70, 195 72, 198 90 C 210 92, 215 108, 202 118 C 190 128, 155 128, 140 115 Z" 
+          fill="#ffdda1" fill-opacity="0.9" stroke="#1b1410" stroke-width="4.5" stroke-linejoin="round"/>
+    <!-- Upper expanding puff -->
+    <path d="M 175 75 C 160 55, 180 35, 198 38 C 208 22, 235 25, 240 45 C 255 48, 260 68, 245 80 C 230 92, 190 90, 175 75 Z" 
+          fill="#ffdda1" fill-opacity="0.95" stroke="#1b1410" stroke-width="4.5" stroke-linejoin="round"/>
+    <!-- Topmost dissolving wisp -->
+    <path d="M 220 35 C 215 18, 230 8, 245 10 C 255 5, 272 12, 270 24 C 280 28, 278 42, 265 46 C 250 50, 230 48, 220 35 Z" 
+          fill="#ffdda1" stroke="#1b1410" stroke-width="4.5" stroke-linejoin="round"/>
+  </g>
+
+  <!-- DISTANT SECONDARY HUT (RIGHT) -->
+  <g id="distant-hut">
+    <!-- Shadow wall side -->
+    <polygon points="225,270 250,250 250,330 225,335" 
+             fill="#5e4636" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Main mud wall -->
+    <polygon points="250,250 345,245 340,330 250,330" 
+             fill="#7c5640" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Small window -->
+    <rect x="280" y="265" width="28" height="25" rx="3" 
+          fill="#5e4636" stroke="#1b1410" stroke-width="4"/>
+    <line x1="294" y1="265" x2="294" y2="290" stroke="#1b1410" stroke-width="4"/>
+    <line x1="280" y1="277" x2="308" y2="277" stroke="#1b1410" stroke-width="4"/>
+
+    <!-- Thatched roof - shaded inner layer -->
+    <path d="M 215 265 Q 285 220 355 240 L 360 252 Q 285 235 210 275 Z" 
+          fill="#b0906c" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Thatched roof - main curved top (Do-Chala style) -->
+    <path d="M 215 265 C 240 220, 275 195, 345 200 C 365 225, 365 235, 355 242 C 295 225, 245 240, 215 265 Z" 
+          fill="#ffdda1" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Roof thatch scallops/ribs -->
+    <path d="M 260 207 Q 275 225 285 244 M 295 203 Q 310 222 320 241 M 325 205 Q 338 220 348 238" 
+          stroke="#b0906c" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- MAIN NIMTALI CLAY HUT (LEFT/CENTER) -->
+  <g id="main-hut">
+    <!-- Hut Base / Raised Mud Plinth (Dawa) -->
+    <polygon points="35,365 235,345 245,375 30,390" 
+             fill="#5e4636" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="40,355 230,338 235,355 35,372" 
+             fill="#b0906c" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Back shadow wall / interior of veranda -->
+    <polygon points="55,250 215,240 215,345 55,360" 
+             fill="#7c5640" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Mud Wall Cel-Shade (Left side in shadow) -->
+    <path d="M 55 250 L 105 247 L 105 355 L 55 360 Z" 
+          fill="#5e4636" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Traditional Bengali Wooden Doorway (Open into dark room) -->
+    <path d="M 125 348 L 125 265 C 125 255, 160 255, 160 265 L 160 344 Z" 
+          fill="#1b1410" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 120 347 L 120 263 C 120 250, 165 250, 165 263 L 165 343" 
+          fill="none" stroke="#b0906c" stroke-width="4"/>
+
+    <!-- Bamboo Wooden Support Posts -->
+    <rect x="70" y="248" width="8" height="110" 
+          fill="#5e4636" stroke="#1b1410" stroke-width="4.5"/>
+    <rect x="185" y="242" width="8" height="106" 
+          fill="#b0906c" stroke="#1b1410" stroke-width="4.5"/>
+
+    <!-- Painted Clay Wall Art (Traditional Alpona triangle border) -->
+    <polygon points="68,335 76,325 84,335" fill="#ffdda1" stroke="#1b1410" stroke-width="3"/>
+    <polygon points="88,334 96,324 104,334" fill="#ffdda1" stroke="#1b1410" stroke-width="3"/>
+
+    <!-- Thatched Eaves Under-layer (Shade tone #b0906c) -->
+    <path d="M 20 255 C 55 240, 120 235, 235 240 L 245 252 C 160 248, 70 258, 15 272 Z" 
+          fill="#b0906c" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Scalloped Thatched Eaves Rim Detail -->
+    <path d="M 18 268 Q 30 264 42 267 Q 58 262 72 265 Q 90 260 108 263 Q 128 258 145 262 Q 165 257 185 260 Q 205 254 225 258 Q 238 252 245 254" 
+          fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+
+    <!-- Main Curved Bengali Thatched Roof (Do-Chala: #ffdda1) -->
+    <path d="M 22 255 C 45 200, 85 162, 135 160 C 185 162, 215 205, 236 242 C 175 232, 90 235, 22 255 Z" 
+          fill="#ffdda1" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Bamboo Thatch Binding Battens (Curved horizontal ties) -->
+    <path d="M 45 232 C 85 212, 145 212, 212 222" 
+          fill="none" stroke="#b0906c" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 68 200 C 100 185, 145 185, 188 195" 
+          fill="none" stroke="#b0906c" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M 100 173 C 120 166, 145 166, 162 172" 
+          fill="none" stroke="#b0906c" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Thatch Ridge Cap (Top crown of the hut) -->
+    <path d="M 100 168 C 120 156, 145 156, 168 168 C 150 160, 118 160, 100 168 Z" 
+          fill="#5e4636" stroke="#1b1410" stroke-width="4.5" stroke-linejoin="round"/>
+
+    <!-- Vertical straw texture ridges -->
+    <path d="M 85 208 L 78 240 M 115 192 L 112 232 M 145 190 L 148 230 M 175 198 L 182 232" 
+          stroke="#b0906c" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- FOREGROUND YARD, EARTHEN POTS & GRASS -->
+  <g id="foreground">
+    <!-- Clay Matka / Kolshi (Water pot 1 - large) -->
+    <ellipse cx="205" cy="365" rx="15" ry="13" 
+             fill="#7c5640" stroke="#1b1410" stroke-width="4.5"/>
+    <path d="M 197 353 C 197 347, 213 347, 213 353" 
+          fill="#5e4636" stroke="#1b1410" stroke-width="4"/>
+    <ellipse cx="205" cy="352" rx="7" ry="2.5" 
+             fill="#b0906c" stroke="#1b1410" stroke-width="3.5"/>
+    <!-- Pot cel-shade -->
+    <path d="M 195 368 C 198 375, 212 376, 217 370 C 213 374, 198 373, 195 368 Z" 
+          fill="#5e4636"/>
+
+    <!-- Clay Matka (Pot 2 - small tilted) -->
+    <circle cx="225" cy="370" r="10" 
+            fill="#b0906c" stroke="#1b1410" stroke-width="4"/>
+    <ellipse cx="227" cy="363" rx="5" ry="2" 
+             fill="#7c5640" stroke="#1b1410" stroke-width="3"/>
+
+    <!-- Bottom ground landscape (Touches y=400) -->
+    <path d="M -5 375 Q 80 365, 170 375 Q 270 360, 405 368 L 405 400 L -5 400 Z" 
+          fill="#3e5a42" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Lower mound layer -->
+    <path d="M -5 388 Q 110 380, 220 390 Q 320 378, 405 385 L 405 400 L -5 400 Z" 
+          fill="#2d6a4f" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Bengali cartoon tufts of grass -->
+    <!-- Grass clump Left -->
+    <path d="M 18 378 L 12 358 C 18 365, 22 368, 25 376 Z" 
+          fill="#2d6a4f" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 24 376 L 27 352 C 30 362, 32 368, 33 375 Z" 
+          fill="#2d6a4f" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 32 376 L 39 360 C 38 368, 36 372, 35 377 Z" 
+          fill="#2d6a4f" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Grass clump Center -->
+    <path d="M 160 385 L 155 368 C 160 374, 163 378, 166 384 Z" 
+          fill="#ffdda1" stroke="#1b1410" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M 166 384 L 170 362 C 173 372, 174 377, 174 384 Z" 
+          fill="#3e5a42" stroke="#1b1410" stroke-width="3.5" stroke-linejoin="round"/>
+
+    <!-- Grass clump Right -->
+    <path d="M 340 380 L 333 360 C 340 366, 345 370, 348 378 Z" 
+          fill="#2d6a4f" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 347 378 L 352 355 C 356 364, 358 370, 357 378 Z" 
+          fill="#3e5a42" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 356 378 L 366 362 C 363 370, 362 374, 360 380 Z" 
+          fill="#2d6a4f" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Courtyard stones/mud clods -->
+    <ellipse cx="120" cy="385" rx="9" ry="4.5" 
+             fill="#b0906c" stroke="#1b1410" stroke-width="3.5"/>
+    <ellipse cx="275" cy="382" rx="12" ry="5" 
+             fill="#5e4636" stroke="#1b1410" stroke-width="4"/>
+  </g>
+</svg>

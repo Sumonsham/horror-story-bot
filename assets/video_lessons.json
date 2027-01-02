@@ -1,12 +1,5 @@
 [
  {
-  "at": "2026-12-27T12:18",
-  "kind": "horror",
-  "score": 8.0,
-  "faults": {},
-  "notes": []
- },
- {
   "at": "2026-12-28T06:12",
   "kind": "horror",
   "score": 7.0,
@@ -132,6 +125,17 @@
    "Empty background frame without any characters or proper scene elements",
    "Empty background frame showing only floor and gloves without context",
    "Empty background frame showing only tea glasses on floor"
+  ]
+ },
+ {
+  "at": "2027-01-02T11:19",
+  "kind": "horror",
+  "score": 8.0,
+  "faults": {
+   "broken": 2
+  },
+  "notes": [
+   "Frame is mostly black/empty showing only a door edge"
   ]
  }
 ]

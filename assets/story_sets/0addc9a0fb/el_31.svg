@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Left Tree Trunk Base & Banyan Limb -->
+  <g id="banyan-tree">
+    <!-- Main Trunk on Left -->
+    <path d="M-10,400 L-10,95 Q40,90 85,115 L95,145 Q80,240 75,400 Z" fill="#7c5640" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <!-- Trunk Shadow / Cel Shade -->
+    <path d="M-10,400 L-10,130 Q30,120 70,140 Q55,250 50,400 Z" fill="#5e4636" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    
+    <!-- Heavy Horizontal Limb across top -->
+    <path d="M60,105 Q150,75 260,80 Q340,85 410,70 L410,130 Q330,140 240,130 Q145,145 75,135 Z" fill="#7c5640" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <!-- Limb Under-Shading -->
+    <path d="M85,128 Q150,138 240,130 Q330,140 410,130 L410,105 Q330,120 250,110 Q150,115 85,128 Z" fill="#5e4636" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+    <!-- Bark Texture Knots -->
+    <ellipse cx="45" cy="220" rx="10" ry="22" fill="#5e4636" stroke="#1b1410" stroke-width="4" />
+    <path d="M45,208 C40,215 40,225 45,232" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round" />
+    <ellipse cx="140" cy="108" rx="14" ry="6" fill="#5e4636" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Aerial Roots Dropping to Ground (Base touches y=400) -->
+    <!-- Root 1 (Left-Center) -->
+    <path d="M80,135 Q105,250 90,400" fill="none" stroke="#5e4636" stroke-width="9" stroke-linecap="round" />
+    <path d="M80,135 Q105,250 90,400" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round" />
+
+    <!-- Root 2 (Right side, thick) -->
+    <path d="M330,120 Q315,220 335,310 Q345,360 340,400 L355,400 Q360,350 350,300 Q335,210 350,115 Z" fill="#7c5640" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <!-- Root 2 Cel Shade -->
+    <path d="M340,400 L355,400 Q360,350 350,300 Q335,210 350,115 L342,117 Q328,215 342,305 Q350,355 340,400 Z" fill="#5e4636" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Root 3 (Far Right thin hanging) -->
+    <path d="M375,110 Q390,240 375,400" fill="none" stroke="#5e4636" stroke-width="8" stroke-linecap="round" />
+    <path d="M375,110 Q390,240 375,400" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round" />
+  </g>
+
+  <!-- Foliage / Banyan Leaves (Upper canopy) -->
+  <g id="banyan-leaves">
+    <!-- Leaf Clusters: Base Dark Greens (#3e5a42) and Vibrant Mid-Greens (#2d6a4f) -->
+    <!-- Cluster Left -->
+    <path d="M10,75 C-10,50 5,20 30,35 C45,15 75,25 70,55 C90,45 105,70 85,90 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="5" />
+    <path d="M15,65 C5,45 20,30 35,42 C50,25 70,35 65,60 C70,68 60,82 45,78 Z" fill="#2d6a4f" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Cluster Center-Left -->
+    <path d="M110,65 C100,35 130,20 150,40 C170,15 200,30 195,60 C210,65 205,85 185,85 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="5" />
+    <path d="M125,58 C120,40 140,30 155,45 C170,30 190,40 185,62 C175,75 150,70 140,65 Z" fill="#2d6a4f" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Individual detailed cartoon leaves hanging down -->
+    <path d="M60,110 Q50,140 70,150 Q80,130 60,110 Z" fill="#2d6a4f" stroke="#1b1410" stroke-width="4" />
+    <path d="M60,110 L68,145" fill="none" stroke="#1b1410" stroke-width="4" />
+
+    <path d="M120,115 Q140,145 125,160 Q110,140 120,115 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="4" />
+    <path d="M120,115 L126,152" fill="none" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Cluster Right -->
+    <path d="M250,60 C260,25 295,25 310,45 C335,25 365,40 360,70 C385,75 385,100 360,110 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="5" />
+    <path d="M265,55 C275,35 300,35 310,50 C330,38 350,50 348,72 C340,90 320,85 305,75 Z" fill="#2d6a4f" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Hanging leaves right -->
+    <path d="M295,115 Q310,145 300,160 Q285,140 295,115 Z" fill="#2d6a4f" stroke="#1b1410" stroke-width="4" />
+    <path d="M360,115 Q380,135 365,155 Q350,135 360,115 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="4" />
+  </g>
+
+  <!-- Jute Rope Wrapping on Branch -->
+  <g id="rope-wrap">
+    <!-- Rope Coils around the limb -->
+    <path d="M182,82 L198,135 L212,133 L196,80 Z" fill="#b0906c" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <path d="M195,80 L211,133 L225,131 L209,79 Z" fill="#ffdda1" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <path d="M208,79 L224,131 L238,129 L222,81 Z" fill="#b0906c" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <!-- Rope Knot underneath branch -->
+    <ellipse cx="205" cy="138" rx="18" ry="10" fill="#5e4636" stroke="#1b1410" stroke-width="5" />
+    <path d="M194,135 C198,145 212,145 216,135" fill="none" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Suspension Rope Loop hanging down to Bell Crown -->
+    <path d="M197,144 L197,175 L203,175 L203,144 Z" fill="#5e4636" stroke="#1b1410" stroke-width="5" />
+    <path d="M207,144 L207,175 L213,175 L213,144 Z" fill="#b0906c" stroke="#1b1410" stroke-width="5" />
+  </g>
+
+  <!-- Heavy Antique Brass Cremation Bell -->
+  <g id="cremation-bell">
+    <!-- Top Hanging Loop / Bell Handle -->
+    <path d="M190,175 C190,152 220,152 220,175 Z" fill="#b0906c" stroke="#1b1410" stroke-width="5" />
+    <ellipse cx="205" cy="173" rx="6" ry="6" fill="#5e4636" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Bell Mount / Crown Finial -->
+    <path d="M185,178 L225,178 L221,192 L189,192 Z" fill="#ffdda1" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <path d="M205,178 L225,178 L221,192 L205,192 Z" fill="#b0906c" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Bell Body -->
+    <!-- Base Bell Shape (Yellow-Brass #ffdda1) -->
+    <path d="M189,192 Q175,230 145,260 Q140,265 135,273 L275,273 Q270,265 265,260 Q235,230 221,192 Z" fill="#ffdda1" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+    <!-- Bell Body Shadow / Dark Brass Cel Shade (Right side, #b0906c) -->
+    <path d="M205,192 Q202,230 215,260 Q225,270 235,273 L275,273 Q270,265 265,260 Q235,230 221,192 Z" fill="#b0906c" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+    <!-- Antique Heavy Rim / Lip of the Bell -->
+    <path d="M130,273 C130,266 280,266 280,273 L283,288 C283,296 127,296 127,288 Z" fill="#ffdda1" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <!-- Rim Shadow (Right side) -->
+    <path d="M205,270 C240,270 280,269 280,273 L283,288 C283,296 215,296 205,296 Z" fill="#b0906c" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+    <!-- Decorative Ridges / Bands on Antique Bell -->
+    <path d="M165,225 Q205,233 245,225" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round" />
+    <path d="M152,245 Q205,255 258,245" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round" />
+    <path d="M136,280 Q205,288 274,280" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round" />
+
+    <!-- Inside Hollow & Cavity Shadow of Bell -->
+    <path d="M135,288 C145,305 265,305 275,288 Z" fill="#1b1410" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  </g>
+
+  <!-- Iron Clapper & Long Jute Pull-Rope (Reaches bottom edge y=400) -->
+  <g id="clapper-and-pull-rope">
+    <!-- Hanging Heavy Metal Clapper / Tongue -->
+    <path d="M201,288 L201,315 L209,315 L209,288 Z" fill="#5e4636" stroke="#1b1410" stroke-width="4" />
+    <!-- Clapper Ball -->
+    <circle cx="205" cy="322" r="13" fill="#5e4636" stroke="#1b1410" stroke-width="5" />
+    <circle cx="202" cy="319" r="4" fill="#7c5640" stroke="none" />
+
+    <!-- Clapper Eyelet / Ring for Rope -->
+    <path d="M200,335 C200,342 210,342 210,335 Z" fill="none" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Jute Pull Rope Tied to Clapper, Hanging to Ground -->
+    <!-- Knot at Clapper -->
+    <ellipse cx="205" cy="342" rx="7" ry="5" fill="#b0906c" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Rope Section 1 -->
+    <path d="M202,347 L202,370 L208,370 L208,347 Z" fill="#b0906c" stroke="#1b1410" stroke-width="4" />
+    <line x1="202" y1="353" x2="208" y2="357" stroke="#1b1410" stroke-width="3" />
+    <line x1="202" y1="361" x2="208" y2="365" stroke="#1b1410" stroke-width="3" />
+
+    <!-- Big Intermediate Grip Knot -->
+    <circle cx="205" cy="374" r="7" fill="#ffdda1" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Rope Section 2 reaching y=400 -->
+    <path d="M202,381 L202,400 L208,400 L208,381 Z" fill="#b0906c" stroke="#1b1410" stroke-width="4" />
+    <line x1="202" y1="387" x2="208" y2="391" stroke="#1b1410" stroke-width="3" />
+    <line x1="202" y1="395" x2="208" y2="399" stroke="#1b1410" stroke-width="3" />
+  </g>
+
+  <!-- Ground Mound / Roots Base Touching Bottom y=400 -->
+  <g id="ground-base">
+    <!-- Earth mound on left -->
+    <path d="M-10,400 L-10,380 Q40,375 80,390 Q120,385 140,400 Z" fill="#3e5a42" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    
+    <!-- Shoshankatha Grass Tufts at base of trunk & roots -->
+    <path d="M20,385 L28,365 L36,388 L45,360 L50,392 Z" fill="#2d6a4f" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <path d="M315,400 L325,375 L335,395 L345,370 L355,400 Z" fill="#2d6a4f" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+  </g>
+</svg>

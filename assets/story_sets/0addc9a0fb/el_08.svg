@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- BACKGROUND DITCH & EARTHEN CUT EMBANKMENTS -->
+  <g id="cremation-ditch-ground" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Deep Ditch Base Floor -->
+    <path d="M 30 380 L 70 340 L 150 345 L 250 340 L 330 348 L 370 385 L 380 400 L 20 400 Z" fill="#061009" />
+    
+    <!-- Left Cut Bank (Mud & Overhanging Turf) -->
+    <path d="M 0 320 Q 45 315 75 330 L 90 370 L 40 400 L 0 400 Z" fill="#284c3a" />
+    <path d="M 15 328 Q 50 325 70 338 L 80 365 L 50 385 L 10 350 Z" fill="#5a4232" />
+    <polygon points="5,335 20,338 18,348 2,342" fill="#7a6650" />
+    <polygon points="25,350 42,352 38,362 20,358" fill="#64483a" />
+
+    <!-- Right Cut Bank -->
+    <path d="M 400 315 Q 355 310 325 328 L 310 368 L 360 400 L 400 400 Z" fill="#284c3a" />
+    <path d="M 385 324 Q 350 322 330 335 L 320 362 L 350 385 L 390 345 Z" fill="#5a4232" />
+    <polygon points="375,340 392,345 388,355 370,350" fill="#64483a" />
+    <polygon points="345,352 362,354 358,365 340,360" fill="#7a6650" />
+
+    <!-- Charred Cremation Logs in the Ditch Pit -->
+    <!-- Log 1 (Left tilted) -->
+    <path d="M 95 365 L 140 315 L 155 325 L 110 378 Z" fill="#061009" />
+    <ellipse cx="147" cy="320" rx="8" ry="6" fill="#5a4232" />
+    <!-- Log 2 (Right crossing) -->
+    <path d="M 290 370 L 240 310 L 225 320 L 275 380 Z" fill="#061009" />
+    <ellipse cx="233" cy="315" rx="8" ry="6" fill="#64483a" />
+
+    <!-- Broken Cremation Hearth Bricks scattered along the ditch road -->
+    <polygon points="120,380 145,376 142,392 117,395" fill="#64483a" />
+    <polygon points="122,378 143,376 141,384 120,386" fill="#7a6650" />
+    
+    <polygon points="160,368 185,366 182,378 157,380" fill="#5a4232" />
+    
+    <polygon points="265,375 292,372 290,388 262,390" fill="#64483a" />
+    <polygon points="266,374 290,372 288,380 264,382" fill="#7a6650" />
+
+    <polygon points="225,382 248,380 246,394 222,395" fill="#5a4232" />
+
+    <!-- Submerged broken earthen road track disappearing into the center ditch -->
+    <path d="M 130 400 L 165 355 L 200 355 L 180 400 Z" fill="#5a4232" />
+    <path d="M 220 400 L 205 355 L 235 355 L 270 400 Z" fill="#64483a" />
+  </g>
+
+  <!-- REAR DENSE MIST BILLOWS (CEL SHADOW LAYER) -->
+  <g id="rear-fog-shading" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Massive dark-toned cold mist billow bank in the background -->
+    <path d="M 70 270 
+             C 40 240, 20 180, 70 140 
+             C 70 90, 140 70, 180 100 
+             C 210 60, 290 60, 320 110 
+             C 370 110, 400 170, 370 230 
+             C 390 270, 370 320, 330 330 
+             C 290 340, 280 300, 250 310 
+             C 210 320, 180 300, 150 320 
+             C 110 330, 80 300, 70 270 Z" 
+          fill="#284c3a" />
+
+    <path d="M 85 255 
+             C 65 220, 50 170, 95 135 
+             C 105 85, 160 80, 195 105 
+             C 230 75, 295 80, 315 125 
+             C 360 130, 375 185, 350 235 
+             C 370 275, 335 315, 305 315 
+             C 270 315, 255 295, 225 300 
+             C 185 305, 170 290, 140 305 
+             C 105 310, 85 285, 85 255 Z" 
+          fill="#4a7c82" />
+  </g>
+
+  <!-- MAIN MIDGROUND MIST BANK (VIVID CYAN-PALE FOG BILLOWS) -->
+  <g id="main-mist-bank" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Huge upper cloud swell -->
+    <path d="M 80 230 
+             C 50 190, 75 130, 130 130 
+             C 145 90, 210 90, 235 125 
+             C 275 100, 330 120, 335 170 
+             C 375 190, 370 250, 330 270 
+             C 340 300, 305 330, 270 315 
+             C 240 335, 180 335, 150 305 
+             C 120 325, 80 300, 85 265 
+             C 65 255, 65 240, 80 230 Z" 
+          fill="#90e0ef" />
+
+    <!-- Mist Puff Lobe Left -->
+    <path d="M 90 220 
+             C 80 180, 120 155, 145 175 
+             C 170 160, 200 175, 195 205 
+             C 170 235, 110 245, 90 220 Z" 
+          fill="#90e0ef" />
+
+    <!-- Mist Puff Lobe Center Top -->
+    <path d="M 170 145 
+             C 185 115, 235 115, 250 145 
+             C 270 145, 285 170, 270 195 
+             C 240 205, 185 200, 170 145 Z" 
+          fill="#90e0ef" />
+
+    <!-- Mist Puff Lobe Right -->
+    <path d="M 260 180 
+             C 275 140, 330 145, 335 190 
+             C 360 215, 340 260, 305 255 
+             C 275 255, 250 220, 260 180 Z" 
+          fill="#90e0ef" />
+  </g>
+
+  <!-- CEL-SHADE INNER DETAILS & CONTOUR CREASES IN MIST -->
+  <g id="mist-creases" stroke="#1b1410" stroke-width="5" stroke-linecap="round" fill="none">
+    <!-- Stylized cloud billow outlines inside mist -->
+    <path d="M 125 155 Q 155 170 165 200" />
+    <path d="M 215 130 Q 235 155 230 185" />
+    <path d="M 290 145 Q 315 175 300 210" />
+    <path d="M 120 250 Q 150 270 190 260" />
+    <path d="M 230 255 Q 270 270 295 240" />
+    <path d="M 160 215 Q 200 240 240 215" />
+    
+    <!-- Cartoon Swirl curls indicating thick vapor density -->
+    <path d="M 155 175 A 15 15 0 1 1 145 160" />
+    <path d="M 265 170 A 14 14 0 1 1 275 185" />
+    <path d="M 205 250 A 12 12 0 1 0 215 265" />
+  </g>
+
+  <!-- FOREGROUND LOW-CREEPING DENSE MIST (OBLITERATING ROAD AND PIT) -->
+  <g id="creeping-fog-tongues" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Big tongue sweeping across the road from left to right -->
+    <path d="M 30 330 
+             C 70 310, 110 320, 135 295 
+             C 170 265, 230 270, 255 300 
+             C 285 290, 335 300, 350 330 
+             C 320 350, 280 340, 250 355 
+             C 200 340, 150 350, 110 335 
+             C 75 355, 40 350, 30 330 Z" 
+          fill="#90e0ef" />
+
+    <!-- Cel shade on creeping mist tongue -->
+    <path d="M 135 295 Q 165 315 205 315 Q 240 315 255 300 Q 240 335 200 335 Q 155 335 135 295 Z" fill="#4a7c82" />
+
+    <!-- Low billows rolling on the earthen ditch floor and touching boundary -->
+    <path d="M 80 365 
+             C 105 345, 140 345, 160 365 
+             C 185 350, 225 350, 245 365 
+             C 275 355, 305 365, 315 385 
+             C 290 400, 250 390, 220 400 
+             L 110 400 
+             C 90 395, 75 380, 80 365 Z" 
+          fill="#90e0ef" />
+
+    <!-- Tendril curling forward over the mud edge -->
+    <path d="M 175 370 
+             C 195 360, 220 365, 225 380 
+             C 210 395, 185 395, 175 380 
+             C 165 375, 170 370, 175 370 Z" 
+          fill="#90e0ef" />
+
+    <!-- Swirling mist wisp hovering low near left bank -->
+    <path d="M 45 300 C 65 290, 85 295, 80 310 C 65 315, 50 310, 45 300 Z" fill="#90e0ef" />
+
+    <!-- Swirling mist wisp hovering near right charred logs -->
+    <path d="M 310 295 C 335 285, 355 295, 350 310 C 330 315, 315 310, 310 295 Z" fill="#90e0ef" />
+  </g>
+
+  <!-- FOREGROUND ACCENT DETAILS: CLODS & DRIFT -->
+  <g id="foreground-accents" stroke="#1b1410" stroke-width="4" stroke-linecap="round">
+    <!-- Tufts of eerie ditch grass poking through edge -->
+    <path d="M 25 320 L 20 305 M 25 320 L 30 308 M 25 320 L 35 315" fill="none" />
+    <path d="M 370 315 L 365 300 M 370 315 L 375 302 M 370 315 L 380 308" fill="none" />
+    
+    <!-- Road boundary pebbles being engulfed -->
+    <circle cx="105" cy="385" r="4" fill="#7a6650" />
+    <circle cx="295" cy="390" r="5" fill="#5a4232" />
+    
+    <!-- Tiny floating smoke / mist wisp curls detached from main bank -->
+    <path d="M 100 130 C 115 120, 125 128, 120 135 C 110 140, 95 138, 100 130 Z" fill="#90e0ef" stroke-width="4" />
+    <path d="M 290 105 C 305 95, 315 105, 310 112 C 300 118, 285 115, 290 105 Z" fill="#90e0ef" stroke-width="4" />
+  </g>
+</svg>

@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Gnarled Tree Root Base -->
+  <g id="root-base">
+    <!-- Deep under-root shadow mass touching ground -->
+    <path d="M 10 400 L 10 370 C 40 360, 60 375, 95 365 C 130 355, 145 375, 190 370 C 235 365, 270 380, 315 365 C 345 355, 375 375, 395 370 L 395 400 Z"
+          fill="#5e4636" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+    <!-- Main twisted root body -->
+    <path d="M 0 400 L 0 350 C 25 330, 50 315, 80 300 C 110 285, 140 270, 200 270 C 265 270, 290 280, 335 305 C 365 322, 385 345, 400 370 L 400 400 Z"
+          fill="#7c5640" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+    <!-- Cel shade under-edge on root -->
+    <path d="M 30 340 C 70 325, 115 315, 170 315 C 230 315, 290 330, 340 355 C 320 375, 280 380, 240 372 C 185 362, 140 378, 85 365 C 55 358, 40 348, 30 340 Z"
+          fill="#5e4636" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+    <!-- Clean polished root plateau (supporting the lamp) -->
+    <ellipse cx="200" cy="272" rx="105" ry="24"
+             fill="#b0906c" stroke="#1b1410" stroke-width="5" />
+
+    <!-- Plateau upper surface highlight tone -->
+    <path d="M 125 272 C 145 258, 245 258, 275 270 C 250 262, 160 262, 125 272 Z"
+          fill="#ffdda1" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Foreground root spurs and knuckles touching bottom edge -->
+    <path d="M 45 400 C 40 370, 70 345, 105 345 C 130 345, 145 365, 150 400 Z"
+          fill="#7c5640" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <path d="M 60 400 C 65 375, 85 360, 105 360 C 120 360, 135 378, 140 400 Z"
+          fill="#5e4636" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <path d="M 260 400 C 265 365, 290 345, 325 345 C 355 345, 370 370, 380 400 Z"
+          fill="#7c5640" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <path d="M 280 400 C 285 375, 305 360, 325 360 C 345 360, 360 378, 368 400 Z"
+          fill="#5e4636" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Bark grain contours on main root -->
+    <path d="M 130 300 C 160 308, 230 308, 270 298"
+          fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round" />
+    <path d="M 160 330 C 190 338, 225 338, 255 328"
+          fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round" />
+  </g>
+
+  <!-- Green Moss & Bilva Leaves around the clean root -->
+  <g id="foliage">
+    <!-- Left moss cushion -->
+    <path d="M 50 335 C 40 315, 65 295, 85 305 C 100 290, 125 305, 120 325 C 105 335, 70 345, 50 335 Z"
+          fill="#2d6a4f" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <path d="M 65 315 C 75 305, 95 305, 105 315 C 95 325, 75 325, 65 315 Z"
+          fill="#3e5a42" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Sacred leaf sprig on root (left) -->
+    <path d="M 95 290 C 80 270, 95 250, 110 260 C 120 275, 105 295, 95 290 Z"
+          fill="#3e5a42" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <path d="M 110 260 C 105 240, 125 235, 135 250 C 140 265, 125 275, 110 260 Z"
+          fill="#2d6a4f" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Right moss cluster -->
+    <path d="M 285 320 C 280 300, 305 285, 325 295 C 345 285, 365 305, 355 325 C 340 340, 305 335, 285 320 Z"
+          fill="#2d6a4f" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <path d="M 300 305 C 310 295, 335 298, 340 312 C 328 320, 310 318, 300 305 Z"
+          fill="#3e5a42" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Loose offering leaf resting on root plateau -->
+    <path d="M 275 282 C 295 270, 310 282, 300 292 C 285 298, 270 290, 275 282 Z"
+          fill="#3e5a42" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <line x1="278" y1="287" x2="298" y2="284" stroke="#1b1410" stroke-width="4" stroke-linecap="round" />
+  </g>
+
+  <!-- Clay Pradeep (Earthen Votive Lamp) -->
+  <g id="clay-pradeep">
+    <!-- Lamp Pedestal / Ring Foot -->
+    <ellipse cx="200" cy="273" rx="38" ry="10"
+             fill="#5e4636" stroke="#1b1410" stroke-width="5" />
+    <ellipse cx="200" cy="270" rx="38" ry="9"
+             fill="#7c5640" stroke="#1b1410" stroke-width="5" />
+
+    <!-- Outer Clay Bowl - Shadow Half -->
+    <path d="M 120 220 C 120 262, 155 272, 200 272 C 245 272, 280 262, 280 220 C 275 252, 240 264, 200 264 C 150 264, 125 245, 120 220 Z"
+          fill="#5e4636" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+    <!-- Outer Clay Bowl - Body -->
+    <path d="M 120 220 C 120 258, 155 268, 200 268 C 245 268, 280 258, 280 220 C 285 210, 270 202, 255 204 C 220 208, 180 208, 145 204 C 130 202, 115 210, 120 220 Z"
+          fill="#7c5640" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+    <!-- Terracotta Decorative Thumb-Indent Rim Band -->
+    <path d="M 122 215 C 145 228, 255 228, 278 215 C 270 224, 245 234, 200 234 C 155 234, 130 224, 122 215 Z"
+          fill="#b0906c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Pinched Spout & Interior Hollow -->
+    <!-- Interior cavity (dark recess) -->
+    <ellipse cx="200" cy="208" rx="68" ry="20"
+             fill="#5e4636" stroke="#1b1410" stroke-width="5" />
+
+    <!-- Golden Mustard Oil / Ghee pool inside -->
+    <ellipse cx="202" cy="210" rx="54" ry="14"
+             fill="#ffdda1" stroke="#1b1410" stroke-width="4" />
+    <!-- Oil surface shade tone -->
+    <path d="M 155 211 C 170 221, 230 221, 250 211 C 235 219, 175 219, 155 211 Z"
+          fill="#b0906c" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Pinched spout lip at the front (classic Bengali prodip beak) -->
+    <path d="M 180 206 C 190 208, 195 218, 200 222 C 205 218, 210 208, 220 206 C 212 214, 206 226, 200 226 C 194 226, 188 214, 180 206 Z"
+          fill="#b0906c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Earthen Lamp Rim Highlight Arc -->
+    <path d="M 132 208 C 155 198, 245 198, 268 208"
+          fill="none" stroke="#ffdda1" stroke-width="4" stroke-linecap="round" />
+
+    <!-- Rolled Cotton Wick (Sholte) resting in spout -->
+    <path d="M 200 218 C 197 210, 198 195, 200 185"
+          fill="none" stroke="#1b1410" stroke-width="6" stroke-linecap="round" />
+    <path d="M 200 218 C 197 210, 198 195, 200 185"
+          fill="none" stroke="#ffdda1" stroke-width="4" stroke-linecap="round" />
+    <!-- Charred tip of wick -->
+    <circle cx="200" cy="184" r="3.5" fill="#1b1410" />
+  </g>
+
+  <!-- Sacred Flame (Daylight Glow - Stylized Cartoon Flame) -->
+  <g id="lamp-flame">
+    <!-- Outer Bright Flame -->
+    <path d="M 200 80 C 175 125, 165 155, 178 178 C 188 195, 212 195, 222 178 C 235 155, 225 125, 200 80 Z"
+          fill="#ffdda1" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+    <!-- Inner Flame Shade / Warm Core -->
+    <path d="M 200 80 C 188 120, 182 145, 190 170 C 193 176, 205 182, 212 178 C 220 160, 218 135, 200 80 Z"
+          fill="#b0906c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Innermost Bright Teardrop Core -->
+    <path d="M 200 135 C 190 155, 190 170, 197 178 C 203 178, 208 170, 206 155 C 204 145, 202 140, 200 135 Z"
+          fill="#ffdda1" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+  </g>
+</svg>

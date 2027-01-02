@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- Back Layer: Deep Churned Mud Mound -->
+  <path d="M -10,400 L -10,230 Q 30,210 65,225 Q 110,190 150,210 Q 185,160 240,175 Q 290,145 345,180 Q 380,165 410,195 L 410,400 Z"
+        fill="#10271b" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+  <!-- Mid-depth Mud Ruts and Clods -->
+  <path d="M 215,175 Q 255,145 315,160 Q 355,185 365,220 Q 315,225 270,205 Q 240,215 215,175 Z"
+        fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  <path d="M 50,225 Q 90,195 140,205 Q 170,225 160,250 Q 115,260 70,245 Z"
+        fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  <path d="M 125,210 Q 175,170 230,185 Q 250,220 220,245 Q 170,240 125,210 Z"
+        fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+  <!-- Embedded Large Loose Stone 1 -->
+  <path d="M 75,200 Q 105,185 120,205 Q 125,230 100,240 Q 70,230 75,200 Z"
+        fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  <path d="M 85,225 Q 105,235 118,218 Q 123,228 100,238 Q 78,230 85,225 Z"
+        fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+  <!-- Frost on Stone 1 -->
+  <path d="M 85,195 Q 105,188 115,198 Q 108,206 95,203 Q 86,206 85,195 Z"
+        fill="#74c0fc" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+  <!-- Middle Ridge of Mud -->
+  <path d="M -10,320 Q 40,280 95,295 Q 140,250 210,260 Q 280,240 335,270 Q 380,250 410,280 L 410,400 L -10,400 Z"
+        fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+  <!-- Main Mud Clods & Heavy Soil Churns -->
+  <path d="M 130,260 Q 180,235 245,245 Q 275,275 250,305 Q 195,310 145,285 Z"
+        fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  <path d="M 155,278 Q 200,255 245,260 Q 252,285 225,300 Q 185,302 155,278 Z"
+        fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+  <path d="M 15,295 Q 65,270 115,285 Q 135,320 90,340 Q 40,335 15,295 Z"
+        fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  <path d="M 285,265 Q 345,245 385,275 Q 395,315 350,330 Q 300,320 285,265 Z"
+        fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+  <!-- Dry Banyan Leaf 1 (Stuck in mud rut, left) -->
+  <g>
+    <path d="M 45,270 C 40,240 80,230 100,245 C 115,260 100,285 75,285 C 55,285 48,280 45,270 Z"
+          fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <!-- Leaf shade half -->
+    <path d="M 45,270 C 65,275 85,275 100,245 C 115,260 100,285 75,285 C 55,285 48,280 45,270 Z"
+          fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <!-- Leaf main vein -->
+    <path d="M 45,270 Q 75,260 100,245"
+          fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round" />
+    <path d="M 38,274 L 46,270"
+          fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round" />
+  </g>
+
+  <!-- Ice / Frost Patch in Mud Depression -->
+  <path d="M 180,245 Q 215,235 240,245 Q 225,258 195,255 Z"
+        fill="#74c0fc" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+  <path d="M 280,250 Q 315,235 335,250 Q 310,260 285,255 Z"
+        fill="#74c0fc" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+  <!-- Frozen Dark Mud Bulges (Lower Midground) -->
+  <path d="M -15,350 Q 55,315 130,335 Q 210,305 285,325 Q 365,295 415,335 L 415,400 L -15,400 Z"
+        fill="#10271b" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+  <!-- Loose Stones (Scattered) -->
+  <!-- Stone 2 -->
+  <path d="M 185,315 Q 210,300 230,315 Q 235,335 210,345 Q 185,340 185,315 Z"
+        fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  <path d="M 190,332 Q 215,342 228,328 Q 225,338 210,344 Q 192,341 190,332 Z"
+        fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+  <path d="M 195,308 Q 212,305 222,312 Q 215,318 202,315 Z"
+        fill="#74c0fc" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+  <!-- Stone 3 (Small angular pebble) -->
+  <polygon points="140,350 160,340 170,355 155,368 138,360"
+           fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  <polygon points="145,344 158,342 165,350 152,349"
+           fill="#74c0fc" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+  <!-- Stone 4 (Right side) -->
+  <path d="M 315,340 Q 345,325 365,345 Q 355,370 330,370 Q 310,360 315,340 Z"
+        fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  <path d="M 325,333 Q 345,328 358,338 Q 348,345 332,342 Z"
+        fill="#74c0fc" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+  <!-- Dry Banyan Leaf 2 (Centre, broad, oval with blunt tip) -->
+  <g>
+    <path d="M 235,345 C 230,310 275,295 305,310 C 330,325 325,360 285,365 C 255,370 240,360 235,345 Z"
+          fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <path d="M 235,345 C 265,355 285,350 305,310 C 330,325 325,360 285,365 C 255,370 240,360 235,345 Z"
+          fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <path d="M 235,345 Q 275,335 305,310"
+          fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round" />
+    <!-- Leaf side veins -->
+    <path d="M 255,340 Q 260,330 268,328"
+          fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round" />
+    <path d="M 272,335 Q 280,325 292,322"
+          fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round" />
+    <!-- Stem -->
+    <path d="M 226,350 L 236,345"
+          fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round" />
+    <!-- Frost rim on leaf edge -->
+    <path d="M 270,300 Q 295,305 305,312 Q 295,318 280,312 Z"
+          fill="#74c0fc" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+  </g>
+
+  <!-- Foreground Churned Heavy Clods & Trenches -->
+  <path d="M -10,365 Q 45,345 105,360 Q 130,390 80,405 L -10,405 Z"
+        fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  <path d="M 75,370 Q 130,340 185,365 Q 165,405 110,405 Z"
+        fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  <path d="M 160,365 Q 225,345 270,375 Q 240,405 180,402 Z"
+        fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  <path d="M 255,365 Q 320,345 375,360 Q 410,380 410,405 L 265,405 Z"
+        fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+  <!-- Dry Banyan Leaf 3 (Foreground left, partially buried in frozen mud) -->
+  <g>
+    <path d="M 60,385 C 45,365 70,345 95,355 C 110,365 105,390 85,395 Z"
+          fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <path d="M 60,385 C 75,385 85,380 95,355 C 110,365 105,390 85,395 Z"
+          fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <path d="M 60,385 Q 80,372 95,355"
+          fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round" />
+  </g>
+
+  <!-- Frost and Ice Crystals Sheets on Mud Crests -->
+  <!-- Frost Sheet 1 -->
+  <polygon points="15,352 28,348 45,355 58,346 72,354 85,349 95,356 80,362 55,358 35,363 20,358"
+           fill="#74c0fc" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+  <!-- Frost Sheet 2 (Center ridge) -->
+  <polygon points="180,350 200,342 215,350 232,343 248,353 235,360 215,354 195,362"
+           fill="#74c0fc" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+  <!-- Frost Sheet 3 (Right edge) -->
+  <polygon points="345,348 362,340 380,347 395,338 405,348 390,357 375,352 358,359"
+           fill="#74c0fc" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+  <!-- Small Frozen Mud Spatters / Chunks -->
+  <circle cx="128" cy="330" r="7"
+          fill="#10271b" stroke="#1b1410" stroke-width="4" />
+  <circle cx="282" cy="335" r="6"
+          fill="#10271b" stroke="#1b1410" stroke-width="4" />
+  <circle cx="252" cy="232" r="5"
+          fill="#10271b" stroke="#1b1410" stroke-width="4" />
+  <circle cx="62" cy="215" r="6"
+          fill="#284c3a" stroke="#1b1410" stroke-width="4" />
+
+  <!-- Tiny Ice Glaze Shards -->
+  <polygon points="120,382 132,374 140,384 128,388"
+           fill="#74c0fc" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+  <polygon points="280,385 295,378 302,386 288,392"
+           fill="#74c0fc" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+  <!-- Bottom Edge Solid Base Line Anchor -->
+  <line x1="-10" y1="400" x2="410" y2="400"
+        stroke="#1b1410" stroke-width="6" stroke-linecap="square" />
+</svg>

@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Dense Background Night Mist Layer -->
+  <g id="bg-mist">
+    <!-- Mist Cluster 1 (Left & Center High) -->
+    <path d="M 40 220 
+             C 30 180, 70 150, 110 160 
+             C 130 130, 180 130, 205 160 
+             C 240 140, 280 165, 275 200 
+             C 305 210, 315 250, 285 275 
+             C 255 300, 190 290, 160 280 
+             C 110 295, 60 270, 50 240 Z" 
+          fill="#74c0fc" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    
+    <!-- Mist Cluster 2 (Right High) -->
+    <path d="M 230 180 
+             C 245 130, 305 125, 335 155 
+             C 370 150, 395 185, 380 220 
+             C 395 250, 365 285, 330 275 
+             C 300 285, 260 260, 255 230 
+             C 235 220, 225 200, 230 180 Z" 
+          fill="#74c0fc" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  </g>
+
+  <!-- Distant Spooky Cremation Stakes / Bamboo Posts -->
+  <g id="cremation-posts">
+    <!-- Left Bamboo Stake -->
+    <polygon points="68,140 76,135 84,270 73,270" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <polygon points="68,140 72,137 77,270 73,270" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <!-- Cross piece tied -->
+    <polygon points="55,175 92,165 94,174 57,184" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <!-- Angular cut bamboo top right -->
+    <polygon points="310,120 318,105 326,260 316,260" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <polygon points="310,120 314,112 320,260 316,260" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+  </g>
+
+  <!-- Midground Bank / Mud Mound -->
+  <g id="pond-bank-mud">
+    <!-- Upper Dark Bank Earth -->
+    <path d="M 15 320 
+             C 60 240, 160 230, 230 240 
+             C 290 250, 360 230, 390 280 
+             L 395 380 L 10 380 Z" 
+          fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    
+    <!-- Cel-shade shadow on mud slope -->
+    <path d="M 30 315 
+             C 90 270, 170 265, 235 275 
+             C 300 285, 355 270, 385 305 
+             L 390 350 L 20 350 Z" 
+          fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  </g>
+
+  <!-- Broken Cremation Ghat Bricks / Steps -->
+  <g id="ghat-steps">
+    <!-- Top Step Bricks -->
+    <!-- Brick 1 -->
+    <polygon points="90,260 135,255 130,270 85,275" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <polygon points="85,275 130,270 128,278 83,283" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <!-- Brick 2 -->
+    <polygon points="142,254 185,252 182,267 138,269" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <polygon points="138,269 182,267 180,275 136,277" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <!-- Brick 3 (Half sunken) -->
+    <polygon points="192,253 230,255 226,270 189,268" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <polygon points="189,268 226,270 224,277 187,275" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Middle Step (Broken Slab) -->
+    <polygon points="65,285 240,278 235,302 60,310" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <polygon points="60,310 235,302 230,314 55,322" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+    <!-- Crack details in middle step -->
+    <polyline points="120,283 125,295 118,306" fill="none" stroke="#1b1410" stroke-width="4" />
+    <polyline points="180,280 175,294 182,304" fill="none" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Dislodged lower brick -->
+    <polygon points="230,305 265,295 272,310 236,320" fill="#7a6650" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <polygon points="236,320 272,310 268,318 233,327" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Lowest Submerged Step -->
+    <polygon points="45,325 210,316 205,335 40,345" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <polygon points="40,345 205,335 200,347 36,356" fill="#10271b" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  </g>
+
+  <!-- Half-burned Cremation Wood Logs (Chita-kaath) -->
+  <g id="cremation-logs">
+    <!-- Slanted Log 1 -->
+    <g>
+      <polygon points="255,275 325,245 332,258 262,289" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+      <!-- Charred End -->
+      <ellipse cx="258" cy="282" rx="6" ry="8" fill="#1b1410" stroke="#1b1410" stroke-width="4" />
+      <!-- Dark burnt bark cel-shade -->
+      <polygon points="262,289 332,258 330,265 260,294" fill="#10271b" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    </g>
+
+    <!-- Slanted Cross Log 2 -->
+    <g>
+      <polygon points="280,240 295,300 282,304 268,244" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+      <ellipse cx="288" cy="302" rx="7" ry="4" fill="#10271b" stroke="#1b1410" stroke-width="4" />
+    </g>
+  </g>
+
+  <!-- Bengali Earthen Ritual Pot (Matir Hari / Kalash) Left on Ghat -->
+  <g id="earthen-pot">
+    <!-- Pot Body -->
+    <circle cx="105" cy="245" r="16" fill="#64483a" stroke="#1b1410" stroke-width="5" />
+    <!-- Pot Shade -->
+    <path d="M 94 240 C 94 255, 110 261, 118 255 C 108 262, 95 252, 94 240 Z" fill="#5a4232" stroke="#1b1410" stroke-width="4" />
+    <!-- Pot Rim Neck -->
+    <ellipse cx="105" cy="231" rx="9" ry="4" fill="#7a6650" stroke="#1b1410" stroke-width="4" />
+    <ellipse cx="105" cy="230" rx="6" ry="2" fill="#1b1410" stroke="#1b1410" stroke-width="4" />
+  </g>
+
+  <!-- Motionless Black Pond Water Rim -->
+  <g id="black-water">
+    <!-- Black Motionless Water Pool - Touches y=400 (Bottom Edge) -->
+    <path d="M -5 345 
+             C 80 330, 160 345, 235 330 
+             C 290 320, 350 335, 405 320 
+             L 405 400 
+             L -5 400 Z" 
+          fill="#10271b" stroke="#1b1410" stroke-width="6" stroke-linejoin="round" />
+
+    <!-- Cel-shade Water Depth Band -->
+    <path d="M -5 370 
+             C 100 360, 220 375, 320 355 
+             C 360 350, 390 355, 405 350 
+             L 405 400 
+             L -5 400 Z" 
+          fill="#1b1410" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Water Surface Rim Glow / Cold Stylized Reflections (#74c0fc) -->
+    <!-- Still Reflection Line 1 -->
+    <polygon points="50,352 110,350 130,354 70,356" fill="#74c0fc" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <!-- Still Reflection Line 2 -->
+    <polygon points="170,358 250,354 235,362 155,364" fill="#74c0fc" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <!-- Still Reflection Line 3 -->
+    <polygon points="280,348 350,344 365,350 295,353" fill="#74c0fc" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <!-- Small Sharp Reflection Glint -->
+    <polygon points="120,378 180,376 170,381 110,382" fill="#74c0fc" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <polygon points="220,380 270,378 260,383 215,384" fill="#74c0fc" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+  </g>
+
+  <!-- Swamp Reeds / Dark Bengali Kash Grass Clumps at Edge -->
+  <g id="water-reeds">
+    <!-- Left Reed Clump -->
+    <path d="M 15 360 L 22 280 L 29 360 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <path d="M 28 360 L 38 265 L 44 360 Z" fill="#10271b" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <path d="M 2 365 L 8 300 L 17 365 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Right Bank Wild Reeds Behind Fog -->
+    <path d="M 355 340 L 368 250 L 376 340 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <path d="M 340 345 L 350 270 L 358 345 Z" fill="#10271b" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <path d="M 370 340 L 385 260 L 392 340 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+  </g>
+
+  <!-- Foreground Low Dense Night Mist Creeping Across Water Rim -->
+  <g id="fg-low-mist">
+    <!-- Creeping Mist Puff Left -->
+    <path d="M -10 375 
+             C 15 345, 55 340, 75 360 
+             C 95 340, 135 345, 145 370 
+             C 125 390, 80 395, 60 385 
+             C 40 398, 5 395, -10 385 Z" 
+          fill="#74c0fc" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    
+    <!-- Creeping Mist Center Floating Low -->
+    <path d="M 160 375 
+             C 175 350, 215 345, 235 365 
+             C 255 350, 290 350, 305 370 
+             C 285 390, 240 395, 225 385 
+             C 200 395, 175 390, 160 375 Z" 
+          fill="#74c0fc" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+    <!-- Creeping Mist Puff Right Boundary -->
+    <path d="M 315 365 
+             C 330 340, 370 335, 395 355 
+             C 410 365, 415 385, 395 395 
+             C 375 400, 340 395, 325 385 
+             C 315 380, 310 370, 315 365 Z" 
+          fill="#74c0fc" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  </g>
+</svg>

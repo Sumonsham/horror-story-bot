@@ -1,0 +1,239 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <!-- Bengali Cartoon Verandah with Corrugated Tin Roof Eaves -->
+  
+  <!-- BACKGROUND OVERHANG & RAFTERS SHADOW -->
+  <g id="under-eaves-shadow">
+    <polygon points="10,95 390,55 390,135 10,165" fill="#061009" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+  </g>
+
+  <!-- WOODEN RAFTER TAILS (Under roof) -->
+  <g id="wooden-rafters">
+    <!-- Rafter 1 -->
+    <polygon points="35,110 55,108 50,158 30,160" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <polygon points="45,109 55,108 50,158 40,159" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    
+    <!-- Rafter 2 -->
+    <polygon points="95,102 115,100 110,150 90,152" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <polygon points="105,101 115,100 110,150 100,151" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    
+    <!-- Rafter 3 -->
+    <polygon points="155,95 175,93 170,143 150,145" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <polygon points="165,94 175,93 170,143 160,144" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Rafter 4 -->
+    <polygon points="215,88 235,86 230,136 210,138" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <polygon points="225,87 235,86 230,136 220,137" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Rafter 5 -->
+    <polygon points="275,81 295,79 290,129 270,131" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <polygon points="285,80 295,79 290,129 280,130" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Rafter 6 -->
+    <polygon points="335,74 355,72 350,122 330,124" fill="#64483a" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <polygon points="345,73 355,72 350,122 340,123" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+  </g>
+
+  <!-- MAIN HORIZONTAL SUPPORT BEAM (Eaves lintel) -->
+  <g id="main-beam">
+    <polygon points="15,128 385,88 385,122 15,162" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <!-- Cel-shade shadow on lower half of beam -->
+    <polygon points="15,145 385,105 385,122 15,162" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <!-- Wooden peg joints -->
+    <circle cx="75" cy="144" r="5" fill="#1b1410" stroke="#1b1410" stroke-width="2" />
+    <circle cx="315" cy="118" r="5" fill="#1b1410" stroke="#1b1410" stroke-width="2" />
+  </g>
+
+  <!-- VERANDAH PILLARS & BASE STRUCTURE (Touches Y=400) -->
+  <g id="verandah-pillars">
+    <!-- Plinth Base at bottom -->
+    <polygon points="20,382 380,382 380,400 20,400" fill="#5a4232" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <polygon points="30,370 370,370 370,382 30,382" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+
+    <!-- Left Pillar Base -->
+    <polygon points="45,350 95,350 100,370 40,370" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <polygon points="45,350 70,350 65,370 40,370" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    
+    <!-- Left Main Pillar Shaft -->
+    <polygon points="50,158 90,154 90,350 50,350" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <!-- Left Pillar Cel-Shade -->
+    <polygon points="72,156 90,154 90,350 72,350" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    
+    <!-- Left Pillar Capital / Bracket -->
+    <polygon points="35,150 105,142 100,165 40,172" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <!-- Diagonal wooden strut (Left) -->
+    <polygon points="88,210 135,148 150,152 93,225" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <polygon points="88,210 100,215 142,155 135,148" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Right Pillar Base -->
+    <polygon points="290,350 340,350 345,370 285,370" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <polygon points="290,350 315,350 310,370 285,370" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    
+    <!-- Right Main Pillar Shaft -->
+    <polygon points="295,130 335,126 335,350 295,350" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <!-- Right Pillar Cel-Shade -->
+    <polygon points="317,128 335,126 335,350 317,350" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    
+    <!-- Right Pillar Capital / Bracket -->
+    <polygon points="280,122 350,114 345,137 285,144" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <!-- Diagonal wooden strut (Right) -->
+    <polygon points="297,185 245,135 235,144 292,200" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <polygon points="292,200 285,195 240,140 235,144" fill="#5a4232" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Verandah Wooden Railing -->
+    <!-- Top Rail -->
+    <polygon points="90,265 295,265 295,280 90,280" fill="#7a6650" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <!-- Bottom Rail -->
+    <polygon points="90,330 295,330 295,345 90,345" fill="#64483a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    
+    <!-- Vertical Balusters / Slats -->
+    <polygon points="115,280 130,280 130,330 115,330" fill="#5a4232" stroke="#1b1410" stroke-width="4" />
+    <polygon points="123,280 130,280 130,330 123,330" fill="#061009" stroke="#1b1410" stroke-width="3" />
+    
+    <polygon points="150,280 165,280 165,330 150,330" fill="#5a4232" stroke="#1b1410" stroke-width="4" />
+    <polygon points="158,280 165,280 165,330 158,330" fill="#061009" stroke="#1b1410" stroke-width="3" />
+
+    <polygon points="185,280 200,280 200,330 185,330" fill="#5a4232" stroke="#1b1410" stroke-width="4" />
+    <polygon points="193,280 200,280 200,330 193,330" fill="#061009" stroke="#1b1410" stroke-width="3" />
+
+    <polygon points="220,280 235,280 235,330 220,330" fill="#5a4232" stroke="#1b1410" stroke-width="4" />
+    <polygon points="228,280 235,280 235,330 228,330" fill="#061009" stroke="#1b1410" stroke-width="3" />
+
+    <polygon points="255,280 270,280 270,330 255,330" fill="#5a4232" stroke="#1b1410" stroke-width="4" />
+    <polygon points="263,280 270,280 270,330 263,330" fill="#061009" stroke="#1b1410" stroke-width="3" />
+  </g>
+
+  <!-- NIGHT TIME CLIMBING CREEPERS & LEAVES -->
+  <g id="creeper-vines">
+    <!-- Vine stem winding around left pillar -->
+    <path d="M 45,360 Q 35,300 55,250 Q 75,210 50,180" fill="none" stroke="#061009" stroke-width="5" stroke-linecap="round" />
+    
+    <!-- Cartoon leaves on pillar -->
+    <path d="M 40,310 C 25,305 20,290 35,285 C 45,290 45,305 40,310 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" />
+    <path d="M 52,280 C 65,270 75,280 65,295 C 55,295 50,288 52,280 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" />
+    <path d="M 38,245 C 20,240 25,225 40,225 C 48,230 45,242 38,245 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" />
+    <path d="M 60,215 C 75,205 82,218 70,228 C 60,228 58,220 60,215 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" />
+    <path d="M 35,185 C 18,180 22,165 38,168 C 45,172 42,182 35,185 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Corner foliage clump upper left -->
+    <path d="M 10,130 C 5,115 18,105 30,115 C 32,128 20,135 10,130 Z" fill="#284c3a" stroke="#1b1410" stroke-width="4" />
+    <path d="M 22,122 C 26,112 35,110 38,118 C 36,125 30,128 22,122 Z" fill="#061009" stroke="#1b1410" stroke-width="4" />
+  </g>
+
+  <!-- CORRUGATED TIN ROOF (Jagged metal eaves) -->
+  <g id="corrugated-tin-roof">
+    <!-- Corrugation Rib 1 -->
+    <polygon points="5,0 42,0 32,106 -5,110" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <polygon points="25,0 42,0 32,106 15,108" fill="#061009" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Corrugation Rib 2 -->
+    <polygon points="42,0 80,0 70,102 32,106" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <polygon points="62,0 80,0 70,102 52,104" fill="#061009" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Corrugation Rib 3 -->
+    <polygon points="80,0 118,0 108,98 70,102" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <polygon points="100,0 118,0 108,98 90,100" fill="#061009" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Corrugation Rib 4 -->
+    <polygon points="118,0 156,0 146,94 108,98" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <polygon points="138,0 156,0 146,94 128,96" fill="#061009" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Corrugation Rib 5 -->
+    <polygon points="156,0 194,0 184,90 146,94" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <polygon points="176,0 194,0 184,90 166,92" fill="#061009" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Corrugation Rib 6 -->
+    <polygon points="194,0 232,0 222,86 184,90" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <polygon points="214,0 232,0 222,86 204,88" fill="#061009" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Corrugation Rib 7 -->
+    <polygon points="232,0 270,0 260,82 222,86" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <polygon points="252,0 270,0 260,82 242,84" fill="#061009" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Corrugation Rib 8 -->
+    <polygon points="270,0 308,0 298,78 260,82" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <polygon points="290,0 308,0 298,78 280,80" fill="#061009" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Corrugation Rib 9 -->
+    <polygon points="308,0 346,0 336,74 298,78" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <polygon points="328,0 346,0 336,74 318,76" fill="#061009" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Corrugation Rib 10 -->
+    <polygon points="346,0 384,0 374,70 336,74" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <polygon points="366,0 384,0 374,70 356,72" fill="#061009" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Corrugation Rib 11 (Edge) -->
+    <polygon points="384,0 412,0 402,67 374,70" fill="#284c3a" stroke="#1b1410" stroke-width="5" stroke-linejoin="round" />
+    <polygon points="398,0 412,0 402,67 388,68" fill="#061009" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- JAGGED OVERHANGING METAL EAVES RIM (Characteristic sharp crimped teeth of corrugated iron) -->
+    <path d="M -5,110 L 15,108 L 22,118 L 32,106 
+             L 52,104 L 59,114 L 70,102 
+             L 90,100 L 97,110 L 108,98 
+             L 128,96 L 135,106 L 146,94 
+             L 166,92 L 173,102 L 184,90 
+             L 204,88 L 211,98 L 222,86 
+             L 242,84 L 249,94 L 260,82 
+             L 280,80 L 287,90 L 298,78 
+             L 318,76 L 325,86 L 336,74 
+             L 356,72 L 363,82 L 374,70 
+             L 394,68 L 402,67" 
+          fill="none" stroke="#1b1410" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+
+    <!-- RUST PATCHES ON OLD CORRUGATED SHEET (Bengali rural realism) -->
+    <path d="M 68,45 C 65,35 78,32 75,48 C 72,55 69,52 68,45 Z" fill="#64483a" stroke="#1b1410" stroke-width="4" />
+    <path d="M 180,38 C 176,28 190,26 186,40 C 183,46 181,44 180,38 Z" fill="#64483a" stroke="#1b1410" stroke-width="4" />
+    <path d="M 296,25 C 292,15 304,14 301,27 C 299,32 297,30 296,25 Z" fill="#64483a" stroke="#1b1410" stroke-width="4" />
+  </g>
+
+  <!-- COLD CONDENSATION BEADS & DRIPPING WATER DROPLETS (#90e0ef) -->
+  <g id="condensation-droplets">
+    <!-- Bead 1 - hanging at peak 1 -->
+    <path d="M 20,116 C 18,122 17,127 22,127 C 27,127 26,122 24,116 Z" fill="#90e0ef" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <!-- Falling drop below peak 1 -->
+    <ellipse cx="22" cy="148" rx="4" ry="6" fill="#90e0ef" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Bead 2 - at peak 2 -->
+    <path d="M 57,112 C 55,118 54,123 59,123 C 64,123 63,118 61,112 Z" fill="#90e0ef" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Bead 3 - hanging elongated teardrop at peak 3 -->
+    <path d="M 95,108 C 93,116 91,123 97,123 C 103,123 101,116 99,108 Z" fill="#90e0ef" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <!-- Falling drop below peak 3 -->
+    <ellipse cx="97" cy="140" rx="3.5" ry="5.5" fill="#90e0ef" stroke="#1b1410" stroke-width="4" />
+    <circle cx="97" cy="162" r="3" fill="#90e0ef" stroke="#1b1410" stroke-width="3" />
+
+    <!-- Bead 4 - small dew bead at peak 4 -->
+    <circle cx="135" cy="110" r="4.5" fill="#90e0ef" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Bead 5 - dripping teardrop at peak 5 -->
+    <path d="M 171,100 C 169,108 167,115 173,115 C 179,115 177,108 175,100 Z" fill="#90e0ef" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <!-- Falling droplet in verandah air -->
+    <ellipse cx="173" cy="132" rx="4" ry="6" fill="#90e0ef" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Bead 6 - small droplet at peak 6 -->
+    <circle cx="211" cy="102" r="4" fill="#90e0ef" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Bead 7 - elongated drop at peak 7 -->
+    <path d="M 247,92 C 245,100 244,106 249,106 C 254,106 253,100 251,92 Z" fill="#90e0ef" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <!-- Mid-air drop -->
+    <ellipse cx="249" cy="120" rx="3.5" ry="5.5" fill="#90e0ef" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Bead 8 - cold condensation at peak 8 -->
+    <circle cx="287" cy="94" r="4.5" fill="#90e0ef" stroke="#1b1410" stroke-width="4" />
+    <circle cx="287" cy="112" r="3" fill="#90e0ef" stroke="#1b1410" stroke-width="3" />
+
+    <!-- Bead 9 - at peak 9 -->
+    <path d="M 323,84 C 321,91 320,97 325,97 C 330,97 329,91 327,84 Z" fill="#90e0ef" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" />
+    <ellipse cx="325" cy="110" rx="3.5" ry="5" fill="#90e0ef" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Bead 10 - corner drop at peak 10 -->
+    <circle cx="363" cy="86" r="4" fill="#90e0ef" stroke="#1b1410" stroke-width="4" />
+
+    <!-- Scattered cold condensation beads resting along the corrugated metal slopes -->
+    <circle cx="66" cy="72" r="3.5" fill="#90e0ef" stroke="#1b1410" stroke-width="3" />
+    <circle cx="104" cy="65" r="4" fill="#90e0ef" stroke="#1b1410" stroke-width="3" />
+    <circle cx="143" cy="58" r="3" fill="#90e0ef" stroke="#1b1410" stroke-width="3" />
+    <circle cx="218" cy="55" r="3.5" fill="#90e0ef" stroke="#1b1410" stroke-width="3" />
+    <circle cx="256" cy="46" r="4" fill="#90e0ef" stroke="#1b1410" stroke-width="3" />
+    <circle cx="332" cy="38" r="3.5" fill="#90e0ef" stroke="#1b1410" stroke-width="3" />
+  </g>
+</svg>
